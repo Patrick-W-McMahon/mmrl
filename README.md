@@ -1,19 +1,50 @@
-# MMRL: Multimedia Relay Library
+<p align="center">
+  <img src="docs/assets/mmrl-banner.svg" alt="MMRL: Multimedia Relay Library for video, audio, and images" width="100%">
+</p>
 
-MMRL is an early-stage native library for discovering video, audio, and image sources on websites that a primary downloader does not support. It is a standalone open-source project; it does not require Media Studio.
+# Multimedia Relay Library
 
-## Planned interface
+**Native media discovery for C and C++ applications, with Lua adapters for site-specific rules.**
 
-- One C-compatible public header for C and C++ projects.
-- Static and shared CMake build targets. On Windows the shared build will ship a DLL and import library, named distinctly from the static library.
-- The calling app supplies an explicit Lua adapter directory when configuring a library instance. No implicit search relative to the DLL or working directory.
-- Trusted Lua adapters describe website-specific matching and extraction. The native host owns networking, limits, and file access. Adapters return structured media candidates instead of downloading files.
-- If no adapter matches, try generic direct-media and standard-stream discovery. Access controls, DRM, and browser session cookies are out of scope for the first milestone.
+[MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-## Status
+> **Project status: Design stage.** The architecture below is proposed. There are no supported sites, public headers, installation commands, or downloadable builds yet.
 
-Planning and initial setup. Lua adapters, discovery, and binary releases are not available yet.
+MMRL is intended to help a host application find video, audio, and image sources on pages its primary downloader cannot handle. It returns media candidates to the host rather than taking over the application's download or conversion workflow. MMRL is a standalone library and is not tied to Media Studio.
 
-## License
+## How it fits together
 
-MIT. See [LICENSE](LICENSE).
+```mermaid
+flowchart LR
+    A["C or C++ host"] --> B["Public C API"]
+    B --> C["Native discovery core"]
+    C --> D{"Matching site adapter?"}
+    D -->|Yes| E["Lua adapter<br/>Caller-supplied directory"]
+    D -->|No match| F["Generic discovery<br/>Direct media and standard streams"]
+    E --> G["Validated media candidates"]
+    F --> G
+    G --> H["Host decides how to handle them"]
+```
+
+The native core owns networking and validation. Lua supplies the site rules. The host passes an explicit adapter directory and receives results or a clear unsupported response. See the [architecture guide](docs/architecture.md) for layer responsibilities and trust boundaries.
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | Planned integration lifecycle, C/C++ interface, and Windows library choices |
+| [Architecture](docs/architecture.md) | Discovery layers, routing, and trust boundaries |
+| [Lua adapter guide](docs/lua-adapters.md) | Directory layout, rule lifecycle, and fixture expectations |
+
+## First milestone
+
+1. Build a native skeleton with one C-compatible header and static and shared targets.
+2. Verify that a C program and a C++ program can link each target.
+3. Load one trusted Lua adapter from a caller-supplied directory and test it with a local fixture.
+4. Add generic discovery for direct media sources and report when no supported source is found.
+
+## Project resources
+
+[Contribute](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
+
+MMRL is licensed under the [MIT License](LICENSE).
