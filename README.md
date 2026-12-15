@@ -8,7 +8,7 @@
 
 [MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-> **Project status: Design stage.** The architecture below is proposed. There are no supported sites, public headers, installation commands, or downloadable builds yet.
+> **Project status: C ABI bootstrap.** The public header and source builds expose only the ABI version. Media discovery and Lua adapters are still planned. No downloadable builds or install targets are available.
 
 MMRL is intended to help a host application find video, audio, and image sources on pages its primary downloader cannot handle. It returns media candidates to the host rather than taking over the application's download or conversion workflow. MMRL is a standalone library and is not tied to Media Studio.
 
@@ -38,8 +38,8 @@ The native core owns networking and validation. Lua supplies the site rules. The
 
 ## First milestone
 
-1. Build a native skeleton with one C-compatible header and static and shared targets.
-2. Verify that a C program and a C++ program can link each target.
+1. Bootstrap complete: one C-compatible header and static and shared targets.
+2. Bootstrap complete: C and C++ smoke tests link both forms.
 3. Load one trusted Lua adapter from a caller-supplied directory and test it with a local fixture.
 4. Add generic discovery for direct media sources and report when no supported source is found.
 
