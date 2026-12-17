@@ -1,10 +1,12 @@
 # Getting started
 
-MMRL is at milestone 1 of the [roadmap](roadmap.md): it loads Lua site adapters and returns media candidates through a C API. The host supplies the network transport for now, through a fetch callback. The built-in transport, downloading and the CLI come in later milestones.
+MMRL is at milestone 2 of the [roadmap](roadmap.md): it loads Lua site adapters, fetches pages with its built-in transport or a host callback, finds media on sites with no adapter, and returns media candidates through a C API. Downloading and the CLI come in later milestones.
 
 ## Build and test
 
-You need CMake 3.16 or later and a C++17 compiler. Lua is included in `third_party/`, so there is nothing else to install.
+You need CMake 3.16 or later and a C++17 compiler. Lua is included in `third_party/`.
+
+The built-in transport uses WinHTTP on Windows, which comes with the system. On Linux and macOS it uses libcurl: macOS ships it, and on Debian or Ubuntu install `libcurl4-openssl-dev`. Without libcurl, MMRL builds with no transport and the host must pass a fetch callback. `-DMMRL_TRANSPORT=CURL`, `WINHTTP` or `NONE` picks one yourself.
 
 On Windows, from the repository root with Visual Studio's C++ tools:
 
@@ -24,7 +26,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-The tests link C and C++ programs against both the static and the shared library, and run the discovery tests against local fixtures. No test uses the network.
+The tests link C and C++ programs against both the static and the shared library, and run the discovery tests against local fixtures. The transport test starts a small HTTP server on 127.0.0.1 and talks to it through the built-in transport; it is skipped in a build with no transport. No test leaves the machine.
 
 ## Pick a library form
 
@@ -38,21 +40,13 @@ Both forms share one C header, `mmrl/mmrl.h`. MMRL is written in C++, so when yo
 ## Use the API
 
 1. Ship a directory of trusted adapters with your application, and pass its absolute path in the config. MMRL never guesses it from the DLL location or the working directory.
-2. Give MMRL a fetch callback. It is called with an absolute http(s) URL and writes the response into a sink.
-3. Call `mmrl_discover` with a URL you have permission to process.
+2. Let MMRL fetch with its built-in transport, or give it a fetch callback that uses your own HTTP client. A callback is called with an absolute http(s) URL, can read the request's method, headers and body from the sink, and writes the response into the sink.
+3. Call `mmrl_discover` with a URL you have permission to process. If no adapter lists the URL's host, MMRL runs generic discovery on the page.
 4. Read the media candidates, or handle the status code. MMRL finding a candidate does not mean a download is authorized.
 
 ```c
 #include <mmrl/mmrl.h>
 #include <stdio.h>
-
-static mmrl_status fetch(void *user_data, const char *url, mmrl_fetch_sink *sink) {
-    /* Make the request with your HTTP client, then: */
-    /* mmrl_fetch_sink_set_status(sink, http_status); */
-    /* mmrl_fetch_sink_write(sink, body, body_size); */
-    (void)user_data; (void)url; (void)sink;
-    return MMRL_ERR_FETCH;
-}
 
 int main(void) {
     mmrl_config config;
@@ -62,7 +56,7 @@ int main(void) {
 
     mmrl_config_init(&config);
     config.adapter_dir = "C:/Program Files/MyApp/adapters";
-    config.fetch = fetch;
+    config.user_agent = "MyApp/1.0"; /* Optional; the built-in transport is used because config.fetch is NULL. */
 
     if (mmrl_create(&config, &mmrl) != MMRL_OK) {
         fprintf(stderr, "%s\n", mmrl_last_create_error());
@@ -71,10 +65,11 @@ int main(void) {
 
     mmrl_status status = mmrl_discover(mmrl, "https://video.example.com/watch/42", &result);
     if (status == MMRL_OK) {
-        printf("%s\n", mmrl_result_title(result) ? mmrl_result_title(result) : "(no title)");
+        printf("%s (%s)\n", mmrl_result_title(result) ? mmrl_result_title(result) : "(no title)",
+               mmrl_result_adapter(result));
         for (i = 0; i < mmrl_result_media_count(result); ++i) {
             const mmrl_media *m = mmrl_result_media(result, i);
-            printf("%s %dx%d %s\n", m->format_id, m->width, m->height, m->url);
+            printf("%s %s %dx%d %s\n", m->format_id, m->protocol, m->width, m->height, m->url);
         }
         mmrl_result_free(result);
     } else {
@@ -86,16 +81,31 @@ int main(void) {
 }
 ```
 
+To use your own HTTP client, set `config.fetch` to a callback:
+
+```c
+static mmrl_status fetch(void *user_data, const char *url, mmrl_fetch_sink *sink) {
+    /* Read mmrl_fetch_sink_method, the request headers and body, make the request, then: */
+    /* mmrl_fetch_sink_set_status(sink, http_status); */
+    /* mmrl_fetch_sink_add_header(sink, "Content-Type", content_type); */
+    /* mmrl_fetch_sink_set_final_url(sink, url_after_redirects); */
+    /* mmrl_fetch_sink_write(sink, body, body_size); */
+    return MMRL_OK;
+}
+```
+
+A non-2xx response is still `MMRL_OK` from the callback; return an error status only when no response arrived, and say why with `mmrl_fetch_sink_set_error`.
+
 ### Status codes
 
 | Status | Meaning |
 | --- | --- |
 | `MMRL_OK` | The result holds at least one media candidate. |
-| `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host. Generic discovery arrives in milestone 2. |
+| `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host, and generic discovery found no media there (or is turned off, or there is no way to fetch). |
 | `MMRL_ERR_NO_MEDIA` | An adapter handled the URL but found no media. |
 | `MMRL_ERR_ADAPTER` | An adapter failed to load or raised an error. The message names it. |
 | `MMRL_ERR_INVALID_RESULT` | An adapter returned something MMRL rejected, such as a non-http URL. |
-| `MMRL_ERR_FETCH` | The fetch callback failed, or there is none. |
+| `MMRL_ERR_FETCH` | A request failed: no response, a timeout, a bad redirect, an adapter that required a 2xx status and got another, or no way to fetch at all. |
 | `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached. |
 | `MMRL_ERR_INVALID_ARGUMENT`, `MMRL_ERR_IO`, `MMRL_ERR_OUT_OF_MEMORY`, `MMRL_ERR_INTERNAL` | Bad input, an unreadable adapter directory, or an internal failure. |
 
@@ -112,8 +122,22 @@ Each field of `mmrl_config` left at 0 uses its default.
 | `adapter_memory_limit` | 64 MiB | Each adapter's Lua state |
 | `adapter_instruction_limit` | 100,000 (thousands of Lua VM instructions) | Each call into an adapter |
 
+### Transport and discovery settings
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `fetch`, `fetch_user_data` | none | Your HTTP client. When set, the built-in transport is not used. |
+| `disable_builtin_transport` | 0 | Nonzero: never use the built-in transport, even with no callback. |
+| `disable_generic` | 0 | Nonzero: no generic discovery; unknown hosts give `MMRL_ERR_UNSUPPORTED`. |
+| `user_agent` | `mmrl/<version>` | The built-in transport's User-Agent. Adapters can override it per request. |
+| `proxy` | the system setting | `host:port` or `http://host:port`. An empty string means no proxy. |
+| `timeout_ms` | 30000 | Per request, built-in transport. |
+| `max_redirects` | 10 | Built-in transport. Redirects only go to http and https URLs. |
+
+`mmrl_has_builtin_transport()` tells you whether this build has a transport. The built-in transport fetches whatever URL an adapter asks for, including addresses on your local network; adapters are trusted code, so ship only adapters you have reviewed.
+
 ### Threads
 
-An instance is not thread-safe. Use one instance per thread, or serialize calls to it. Separate instances share nothing.
+An instance is not thread-safe. Use one instance per thread, or serialize calls to it. Separate instances share nothing, and the built-in transport can serve several instances on different threads at once.
 
 See [Lua adapters](lua-adapters.md) for writing adapters, and [Architecture](architecture.md) for how the parts fit.

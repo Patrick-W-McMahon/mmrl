@@ -8,7 +8,7 @@
 
 [MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-> **Project status: milestone 1 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters and returns media candidates through its C API. The built-in network transport, downloading, post-processing and the command-line tool are still planned. No release builds are available yet.
+> **Project status: milestone 2 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, and returns media candidates through its C API. Downloading, post-processing and the command-line tool are still planned. No release builds are available yet.
 
 MMRL aims to do everything [yt-dlp](https://github.com/yt-dlp/yt-dlp) does, as a native library for C and C++ applications with a command-line tool on top. Site rules live in Lua adapters, so a site can be added or fixed without rebuilding the library. A host can use discovery on its own and handle downloads itself, or, once those milestones land, let MMRL download and post-process too.
 
@@ -41,8 +41,9 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 
 1. Done: C header, static and shared libraries, C and C++ link tests.
 2. Done: Lua adapter framework with a sandbox, limits, result checks and fixture tests.
-3. Next: built-in HTTP transport and generic discovery for direct media and standard streams.
-4. Then: the full info model and playlists, format selection, downloading, post-processing with ffmpeg, the `mmrl` command, authentication and site coverage.
+3. Done: built-in HTTP transport (WinHTTP or libcurl) and generic discovery for direct media, HTML5 players, Open Graph and JSON-LD.
+4. Next: the full info model, playlists and yt-dlp-compatible JSON output.
+5. Then: format selection, downloading, post-processing with ffmpeg, the `mmrl` command, authentication and site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 

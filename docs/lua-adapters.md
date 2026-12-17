@@ -61,11 +61,12 @@ Each media entry:
 | --- | --- | --- |
 | `kind` | string | `"video"`, `"audio"` or `"image"` |
 | `url` | string | Absolute `http` or `https` URL. Use `mmrl.resolve_url` for relative links. |
-| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result; MMRL assigns `video-1`, `audio-2` and so on when it is missing. |
+| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result; MMRL assigns `video-1`, `video-2`, `audio-1` and so on when it is missing. |
 | `ext` | string, optional | File extension without the dot, letters and digits only. MMRL lowercases it. |
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels |
 | `bitrate_kbps` | number, optional | Kilobits per second |
+| `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
 
 MMRL rejects a result that breaks these rules with `MMRL_ERR_INVALID_RESULT` and a message naming the field. Unknown fields are ignored, so adapters can carry fields that later versions will read.
 
@@ -77,13 +78,39 @@ MMRL adds a global `mmrl` table:
 
 | Function | Returns |
 | --- | --- |
-| `mmrl.fetch(url)` | A table with `status` (HTTP status), `body` (string) and `url` (final URL after redirects). Raises an error if the request fails or a limit is reached. A non-2xx status is not an error; check `status`. |
+| `mmrl.fetch(url [, options])` | A response table (below). Raises an error if the request fails or a limit is reached. A non-2xx status is not an error unless you ask for `require_ok`; check `status`. |
 | `mmrl.resolve_url(base, ref)` | `ref` resolved against `base` as a browser would, or `nil` if the result is not an http(s) URL. Removes `.` and `..` segments. |
 | `mmrl.json_decode(text)` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. Raises an error on invalid JSON. |
 | `mmrl.html_unescape(text)` | Text with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric character references decoded. |
 | `mmrl.null` | A value that stands for JSON `null`. |
 
-Adapters never open network connections. `mmrl.fetch` checks the URL and asks the host's fetch callback, or the built-in transport once it exists, to make the request. URLs with credentials (`user:password@`) are refused.
+Adapters never open network connections. `mmrl.fetch` checks the URL and the options, then asks the host's fetch callback, or the built-in transport, to make the request. URLs with credentials (`user:password@`) are refused, the fragment is never sent, and bytes outside printable ASCII are percent-encoded.
+
+### Fetch options
+
+| Option | Type | Meaning |
+| --- | --- | --- |
+| `method` | string | `"GET"` (the default), `"POST"` or `"HEAD"`. A `body` without a method means `"POST"`. |
+| `headers` | table | Header name to value, for example `{ Referer = page.url, Range = "bytes=0-1023" }`. Headers that belong to the connection (`Host`, `Content-Length`, `Transfer-Encoding`, `Connection` and similar) are refused, and so are values with line breaks. |
+| `body` | string | The POST body. Set `Content-Type` in `headers` to match. |
+| `max_bytes` | integer | A smaller size limit for this response than the host's `max_response_bytes`. |
+| `truncate` | boolean | Past the size limit, keep the first bytes and set `truncated` instead of failing. |
+| `require_ok` | boolean | Fail with `MMRL_ERR_FETCH` ("HTTP 404 from ...") unless the status is 2xx. |
+
+### Response fields
+
+| Field | Meaning |
+| --- | --- |
+| `status` | The HTTP status code |
+| `url` | The final URL after redirects |
+| `body` | The body, as a string of bytes |
+| `headers` | Header names in lowercase to values. A header sent more than once is joined with `", "`. |
+| `content_type` | The media type from `Content-Type`, lowercased and without parameters, or `nil` |
+| `truncated` | `true` if `truncate` cut the body short |
+
+## Generic discovery
+
+When no adapter lists a URL's host, MMRL runs its built-in generic adapter (`src/generic.lua`, compiled into the library). It recognizes a direct link to a media file, playlist or picture by its content type or extension, and on an HTML page it reads `<video>`, `<audio>` and `<source>` tags, Open Graph and Twitter card tags, and JSON-LD `VideoObject` and `AudioObject` data. A site that builds its player in script needs an adapter of its own. The name `generic` is reserved, and hosts can turn generic discovery off with `disable_generic`.
 
 ## Limits
 
@@ -102,6 +129,6 @@ Each new adapter needs:
 - A small synthetic or redistributable page fixture under `tests/fixtures/pages/<host>/`.
 - An expected positive result and a no-match case in `tests/discover_test.c`.
 
-The test fetch callback serves `https://<host>/<path>` from `tests/fixtures/pages/<host>/<path>`, adding `.html` when the last path segment has no extension, and answers 404 for anything missing. See `tests/fixtures/adapters/good/example-video.lua` for a complete example.
+The test fetch callback serves `https://<host>/<path>` from `tests/fixtures/pages/<host>/<path>`, adding `.html` when the last path segment has no extension, sets `Content-Type` from the extension, and answers 404 for anything missing. See `tests/fixtures/adapters/good/example-video.lua` for a complete example.
 
 Do not commit credentials, cookies, private URLs or pages copied from a real site without permission. See [Contributing](../CONTRIBUTING.md).

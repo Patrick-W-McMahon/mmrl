@@ -13,7 +13,7 @@ The first README roadmap stopped at discovery: MMRL would find media and the hos
 | 1. One C header, static and shared targets | Milestone 0, done |
 | 2. C and C++ smoke tests for both forms | Milestone 0, done |
 | 3. Load a trusted Lua adapter from a caller-supplied directory, test it with a local fixture | Milestone 1, done |
-| 4. Generic discovery for direct media, report when nothing is supported | Milestone 2 |
+| 4. Generic discovery for direct media, report when nothing is supported | Milestone 2, done |
 
 ## Feature map
 
@@ -22,13 +22,13 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | yt-dlp area | What it covers | MMRL | Milestone |
 | --- | --- | --- | --- |
 | Extractor framework | Per-site extractors, URL matching, plugins | Done: Lua adapters, host-name matching, sandbox, limits | 1 |
-| Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Next | 2 |
-| Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Next: built-in transport | 2 |
-| Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Planned | 3 |
-| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Planned | 3 |
-| Search | `ytsearch:`-style prefixes | Planned | 3 |
-| JSON output | `-j`, `-J`, `--print`, `--simulate` | Planned | 3 |
-| Formats | Multiple formats per item, `-F` listing | Started: candidates carry kind, size and bitrate | 3 |
+| Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Done except embeds: following an `<iframe>` into another site's adapter comes with milestone 3 | 2, 3 |
+| Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Done: built-in transport, redirects, timeouts, headers, POST, proxies. Retries, rate limits and IP version choice come with downloading | 2, 5 |
+| Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Next | 3 |
+| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Next | 3 |
+| Search | `ytsearch:`-style prefixes | Next | 3 |
+| JSON output | `-j`, `-J`, `--print`, `--simulate` | Next | 3 |
+| Formats | Multiple formats per item, `-F` listing | Started: candidates carry kind, size, bitrate and protocol | 3 |
 | Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Planned, same syntax | 4 |
 | HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Planned | 5 |
 | Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Planned | 5 |
@@ -43,7 +43,7 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Planned | 7 |
 | Progress | Progress output and templates, quiet and verbose modes | Planned | 7 |
 | Authentication | `--username`/`--password`, `.netrc`, two-factor prompts, video passwords | Planned | 8 |
-| Cookies | Netscape cookie files, cookies from a browser profile | Planned | 8 |
+| Cookies | Cookies kept across a discovery's requests, Netscape cookie files, cookies from a browser profile | Planned | 8 |
 | Site coverage | yt-dlp ships over a thousand extractors | Planned, adapter by adapter | 9 |
 | Updates | `-U` self-update, update channels | Planned: library releases plus signed adapter bundles | 9 |
 | Embedding API | yt-dlp's Python `YoutubeDL` class | Started: C API | 1 onward |
@@ -66,19 +66,25 @@ One C header, static and shared libraries, C and C++ link tests.
 - MMRL checks every result: URL schemes, unique format IDs, field types and ranges.
 - Tests run against local fixtures only.
 
-### 2. Transport and generic discovery
+### 2. Transport and generic discovery (done)
 
-- Built-in HTTP(S) client used when the host gives no fetch callback: WinHTTP on Windows and libcurl elsewhere, or libcurl everywhere. To be decided at the start of the milestone.
-- Redirect limits, timeouts, retries, custom headers, proxy support, cookies within a discovery.
-- Request options for adapters: method, headers, POST bodies, `Range`.
-- Generic discovery when no adapter matches: direct media URLs by content type, HTML5 media tags, Open Graph and JSON-LD video objects, HLS and DASH manifest links.
-- A clear "no supported source" result, with fixture tests for each case.
+- Built-in transport, used when the host gives no fetch callback: WinHTTP on Windows, libcurl on Linux and macOS (`MMRL_TRANSPORT` picks or turns it off). Only http and https, on the first request and every redirect.
+- Config for the user agent, proxy, per-request timeout and redirect limit.
+- Request options for adapters: method (`GET`, `POST`, `HEAD`), headers (including `Range`), POST bodies, a smaller size limit, truncating instead of failing, and failing on non-2xx statuses. Responses carry headers and the content type.
+- Fetch callbacks can read the request (method, headers, body) and report response headers and an error message.
+- Every media candidate has a protocol: `http`, `hls` or `dash`, set by the adapter or worked out from the extension and media type.
+- Generic discovery when no adapter lists the host: direct links to media files, playlists and pictures by content type or extension; HTML5 `<video>`, `<audio>` and `<source>` tags; Open Graph and Twitter card tags; JSON-LD `VideoObject` and `AudioObject`; `<base href>`. It is a Lua file compiled into the library and runs in the same sandbox as other adapters.
+- When generic discovery finds nothing, the result is "unsupported", with a message that says so.
+- Tests: fixture pages for each generic case, request options through a test callback, and a loopback HTTP server that checks the real transport (redirects, a redirect to `file:`, redirect loops, POST, size limits, timeouts) on every CI platform.
+
+Moved to later milestones: retries and rate limits (5), cookies kept across a discovery (8), following embeds into other adapters (3).
 
 ### 3. Info model, playlists and JSON output
 
 - Extend results to yt-dlp's info fields: uploader, channel, dates, duration, description, tags, counts, thumbnails, chapters, subtitles, and per-format codecs, frame rate, sizes and protocol.
 - Playlist results with lazy, paged entries.
 - Search prefixes routed to adapters.
+- Generic discovery follows `<iframe>` embeds into the adapter for the embedded site.
 - Serialize results to yt-dlp-compatible JSON, so existing tools that read `yt-dlp -J` can read MMRL.
 
 ### 4. Format selection and sorting
