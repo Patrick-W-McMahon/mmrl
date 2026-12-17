@@ -27,6 +27,7 @@ constexpr std::size_t kMaxThumbnails = 256;
 constexpr std::size_t kMaxChapters = 4096;
 constexpr std::size_t kMaxLanguages = 512;
 constexpr std::size_t kMaxTracks = 32;
+constexpr std::size_t kMaxListFragments = 100000;
 constexpr double kMaxCount = 9007199254740991.0; /* 2^53 - 1. */
 constexpr double kMinTimestamp = -62135596800.0; /* 0001-01-01. */
 constexpr double kMaxTimestamp = 253402300799.0; /* 9999-12-31. */
@@ -140,6 +141,8 @@ std::string read_lua_string(lua_State *L, int index) {
     return std::string(s, len);
 }
 
+}  // namespace
+
 /* Checks text: UTF-8, no NUL, no control characters except (when multiline) tab and newlines. */
 bool valid_text(const std::string &s, std::size_t max, bool multiline) {
     if (s.size() > max || !is_valid_utf8(s)) return false;
@@ -151,12 +154,6 @@ bool valid_text(const std::string &s, std::size_t max, bool multiline) {
     return true;
 }
 
-bool valid_date(const std::string &s) {
-    if (s.size() != 8 || !std::all_of(s.begin(), s.end(), [](char c) { return c >= '0' && c <= '9'; })) return false;
-    int month = (s[4] - '0') * 10 + (s[5] - '0');
-    int day = (s[6] - '0') * 10 + (s[7] - '0');
-    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
-}
 
 bool valid_language(const std::string &s) {
     if (s.empty() || s.size() > 35) return false;
@@ -166,12 +163,6 @@ bool valid_language(const std::string &s) {
     return true;
 }
 
-bool one_of(const std::string &s, std::initializer_list<const char *> values) {
-    for (const char *v : values) {
-        if (s == v) return true;
-    }
-    return false;
-}
 
 bool id_char(char c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' ||
@@ -184,6 +175,22 @@ bool valid_format_id(const std::string &s) {
 
 bool codec_char(char c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.';
+}
+
+namespace {
+
+bool valid_date(const std::string &s) {
+    if (s.size() != 8 || !std::all_of(s.begin(), s.end(), [](char c) { return c >= '0' && c <= '9'; })) return false;
+    int month = (s[4] - '0') * 10 + (s[5] - '0');
+    int day = (s[6] - '0') * 10 + (s[7] - '0');
+    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
+}
+
+bool one_of(const std::string &s, std::initializer_list<const char *> values) {
+    for (const char *v : values) {
+        if (s == v) return true;
+    }
+    return false;
 }
 
 /* Reads the string at the top of the stack. */
@@ -357,6 +364,10 @@ Value read_subtitles(lua_State *L, const std::string &path) {
                     }
                     for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
                     track.set("ext", Value::string(std::move(ext)));
+                } else if (key == "protocol") {
+                    std::string protocol = expect_string(L, p);
+                    if (protocol == "hls") track.set("protocol", Value::string("m3u8_native"));
+                    else if (protocol != "http") bad(L, p, "must be \"http\" or \"hls\"");
                 } else if (key == "name") {
                     std::string name = expect_string(L, p);
                     if (!valid_text(name, 256, false)) bad(L, p, "must be one line of UTF-8 text");
@@ -426,6 +437,51 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
         case Kind::Subtitles: return read_subtitles(L, path);
     }
     bad(L, path, "has an unknown kind");
+}
+
+/* fragments: a token from the manifest helpers, or a list of { url = } or { path = [, duration = ] }. */
+void read_fragments(lua_State *L, const std::string &path, MediaCandidate &m) {
+    if (lua_type(L, -1) == LUA_TSTRING) {
+        std::string token = read_lua_string(L, -1);
+        const DiscoverContext::FragmentSet *set = find_fragment_set(discover_context_of(L), token);
+        if (!set) bad(L, path, "is not a fragment list from this discovery");
+        m.fragments = set->fragments;
+        m.ism = set->ism;
+        return;
+    }
+    if (!lua_istable(L, -1)) bad(L, path, "must be a list or a token from the manifest helpers");
+    auto list = std::make_shared<FragmentList>();
+    int t = lua_gettop(L);
+    for_each_item(L, t, path, kMaxListFragments, [&](std::size_t i) {
+        std::string item_path = index_path(path, i);
+        int item = lua_gettop(L);
+        if (!lua_istable(L, item)) bad(L, item_path, "must be a table");
+        Fragment f;
+        bool has_location = false;
+        for_each_field(L, item, item_path, [&](const std::string &key) {
+            std::string p = join(item_path, key);
+            if (key == "url") {
+                if (has_location) bad(L, p, "cannot be given with path");
+                f.location = expect_url(L, p);
+                has_location = true;
+            } else if (key == "path") {
+                if (has_location) bad(L, p, "cannot be given with url");
+                std::string fragment_path = expect_string(L, p);
+                if (fragment_path.empty() || !valid_text(fragment_path, 4096, false)) bad(L, p, "must be one line of text");
+                f.location = std::move(fragment_path);
+                f.is_path = true;
+                has_location = true;
+            } else if (key == "duration") {
+                f.duration = expect_number(L, p, 0, 1e7);
+            } else {
+                bad(L, p, "is not a fragment field");
+            }
+        });
+        if (!has_location) bad(L, join(item_path, "url"), "or path is required");
+        list->push_back(std::move(f));
+    });
+    if (list->empty()) bad(L, path, "must list at least one fragment");
+    m.fragments = std::move(list);
 }
 
 MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
@@ -513,16 +569,41 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.has_drm = lua_toboolean(L, -1) != 0;
         } else if (key == "protocol") {
             std::string protocol = expect_string(L, p);
-            if (protocol != "http" && protocol != "hls" && protocol != "dash") {
-                bad(L, p, "must be \"http\", \"hls\" or \"dash\"");
+            if (protocol != "http" && protocol != "hls" && protocol != "dash" && protocol != "ism") {
+                bad(L, p, "must be \"http\", \"hls\", \"dash\" or \"ism\"");
             }
             m.protocol = std::move(protocol);
+        } else if (key == "manifest_url") {
+            m.manifest_url = expect_url(L, p);
+        } else if (key == "fragment_base_url") {
+            m.fragment_base_url = expect_url(L, p);
+        } else if (key == "container") {
+            std::string container = expect_string(L, p);
+            if (container.empty() || container.size() > 32 || !std::all_of(container.begin(), container.end(), codec_char)) {
+                bad(L, p, "must be a container name such as \"mp4_dash\"");
+            }
+            m.container = std::move(container);
+        } else if (key == "fragments") {
+            read_fragments(L, p, m);
         } else {
             bad(L, p, "is not a media field");
         }
     });
     if (!has_kind) bad(L, join(path, "kind"), "must be \"video\", \"audio\" or \"image\"");
     if (!has_url) bad(L, join(path, "url"), "must be an absolute http(s) URL");
+    if (m.fragments) {
+        for (const Fragment &f : *m.fragments) {
+            if (f.is_path && !m.fragment_base_url) {
+                bad(L, join(path, "fragment_base_url"), "is required when fragments use a path");
+            }
+        }
+        if (m.protocol.empty() || m.protocol == "http") {
+            bad(L, join(path, "protocol"), "must be \"dash\", \"hls\" or \"ism\" when fragments are given");
+        }
+    }
+    if (m.protocol == "ism" && !m.ism) {
+        bad(L, join(path, "fragments"), "must come from mmrl.ism_formats for an \"ism\" format");
+    }
     return m;
 }
 

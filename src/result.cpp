@@ -281,11 +281,13 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
 std::string ytdlp_protocol(const MediaCandidate &m) {
     if (m.protocol == "hls") return "m3u8_native";
     if (m.protocol == "dash") return "http_dash_segments";
+    if (m.protocol == "ism") return "ism";
     return m.url.compare(0, 6, "https:") == 0 ? "https" : "http";
 }
 
 std::string format_ext(const MediaCandidate &m) {
     if (m.ext && *m.ext != "m3u8" && *m.ext != "mpd") return *m.ext;
+    if (m.protocol == "ism") return m.kind == MMRL_MEDIA_AUDIO ? "isma" : "ismv";
     if (m.protocol == "hls" || m.protocol == "dash") return m.kind == MMRL_MEDIA_AUDIO ? "m4a" : "mp4";
     std::string ext = url_ext(m.url);
     if (!ext.empty()) return ext;
@@ -333,6 +335,10 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.dynamic_range) f.set("dynamic_range", Value::string(*m.dynamic_range));
     else if (vcodec != "none" && m.kind == MMRL_MEDIA_VIDEO) f.set("dynamic_range", Value::string("SDR"));
     if (m.has_drm) f.set("has_drm", Value::boolean(true));
+    if (m.manifest_url) f.set("manifest_url", Value::string(*m.manifest_url));
+    if (m.fragment_base_url) f.set("fragment_base_url", Value::string(*m.fragment_base_url));
+    if (m.container) f.set("container", Value::string(*m.container));
+
     if (!m.filesize && !m.filesize_approx && duration && *duration > 0 && m.bitrate_kbps > 0) {
         f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * m.bitrate_kbps * 128.0)));
     }
@@ -351,6 +357,18 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.format_note) format += " (" + *m.format_note + ")";
     f.set("format", Value::string(format));
     return f;
+}
+
+/* yt-dlp's "fragments" list. Kept out of format_json, which the sorter calls often. */
+Value fragments_json(const FragmentList &fragments) {
+    Value list = Value::array();
+    for (const Fragment &frag : fragments) {
+        Value item = Value::object();
+        item.set(frag.is_path ? "path" : "url", Value::string(frag.location));
+        if (frag.duration) item.set("duration", Value::number(*frag.duration));
+        list.push(std::move(item));
+    }
+    return list;
 }
 
 std::optional<double> duration_of(const mmrl_result &r) {
@@ -374,7 +392,11 @@ Value to_json_value(const mmrl_result &r) {
         /* Worst first, as yt-dlp lists them, with its default sort order. */
         std::vector<FormatEntry> entries = sorted_format_entries(r, SortOptions{});
         Value formats = Value::array();
-        for (FormatEntry &e : entries) formats.push(std::move(e.format));
+        for (FormatEntry &e : entries) {
+            const MediaCandidate &c = r.candidates[e.candidate];
+            if (c.fragments) e.format.set("fragments", fragments_json(*c.fragments));
+            formats.push(std::move(e.format));
+        }
         out.set("formats", std::move(formats));
         out.set("_type", Value::string("video"));
     } else {

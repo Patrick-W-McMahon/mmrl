@@ -75,6 +75,8 @@ int fail(lua_State *L, mmrl_status status, const char *message) {
 
 }  // namespace
 
+DiscoverContext *discover_context_of(lua_State *L) { return runtime_of(L)->context; }
+
 bool is_valid_utf8(std::string_view s) {
     std::size_t i = 0;
     while (i < s.size()) {
@@ -408,6 +410,69 @@ int host_resolve_url(lua_State *L) {
     return 1;
 }
 
+/*
+ * mmrl.m3u8_formats(text, url [, options]), mmrl.mpd_formats(...) and
+ * mmrl.ism_formats(...) -> media, subtitles  (or nil, message)
+ *
+ * text is the manifest, url where it was fetched from (after redirects).
+ * options: id (yt-dlp's m3u8_id, mpd_id or ism_id), ext (HLS only),
+ * preference, quality and live (HLS only).
+ */
+using ManifestParser = ManifestResult (*)(std::string_view, const std::string &, const ManifestOptions &);
+
+int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
+    std::string_view text = check_sv(L, 1);
+    std::string_view url = check_sv(L, 2);
+    ManifestOptions options;
+    if (!lua_isnoneornil(L, 3)) {
+        luaL_checktype(L, 3, LUA_TTABLE);
+        lua_getfield(L, 3, "id");
+        if (lua_isstring(L, -1)) options.id = std::string(lua_tostring(L, -1));
+        else if (!lua_isnil(L, -1)) return luaL_error(L, "%s option 'id' must be a string", name);
+        lua_pop(L, 1);
+        lua_getfield(L, 3, "ext");
+        if (lua_isstring(L, -1)) options.ext = std::string(lua_tostring(L, -1));
+        else if (!lua_isnil(L, -1)) return luaL_error(L, "%s option 'ext' must be a string", name);
+        lua_pop(L, 1);
+        for (const char *key : {"preference", "quality"}) {
+            lua_getfield(L, 3, key);
+            if (lua_type(L, -1) == LUA_TNUMBER) {
+                double v = static_cast<double>(lua_tonumber(L, -1));
+                (std::string(key) == "preference" ? options.preference : options.quality) = v;
+            } else if (!lua_isnil(L, -1)) {
+                return luaL_error(L, "%s option '%s' must be a number", name, key);
+            }
+            lua_pop(L, 1);
+        }
+        lua_getfield(L, 3, "live");
+        if (lua_isboolean(L, -1)) options.live = lua_toboolean(L, -1) != 0;
+        else if (!lua_isnil(L, -1)) return luaL_error(L, "%s option 'live' must be a boolean", name);
+        lua_pop(L, 1);
+    }
+    if (!parse_http_url(url)) return luaL_error(L, "%s: the manifest URL must be an absolute http(s) URL", name);
+    if (!runtime_of(L)->context) return fail(L, MMRL_ERR_ADAPTER, "the manifest helpers can only be called during extract");
+    ManifestResult result;
+    std::string message;
+    try {
+        result = parser(text, std::string(url), options);
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    } catch (const std::exception &e) {
+        message = e.what();
+    }
+    if (!message.empty()) {
+        lua_pushnil(L);
+        lua_pushlstring(L, message.data(), message.size());
+        return 2;
+    }
+    push_manifest_media(L, result, runtime_of(L)->context);
+    return 2;
+}
+
+int host_m3u8_formats(lua_State *L) { return host_manifest(L, parse_m3u8, "mmrl.m3u8_formats"); }
+int host_mpd_formats(lua_State *L) { return host_manifest(L, parse_mpd, "mmrl.mpd_formats"); }
+int host_ism_formats(lua_State *L) { return host_manifest(L, parse_ism, "mmrl.ism_formats"); }
+
 bool opt_bool_field(lua_State *L, int table, const char *field) {
     lua_getfield(L, table, field);
     bool value = false;
@@ -667,6 +732,9 @@ void open_sandbox(lua_State *L) {
         {"json_decode", host_json_decode},
         {"html_unescape", host_html_unescape},
         {"adapter_for", host_adapter_for},
+        {"m3u8_formats", host_m3u8_formats},
+        {"mpd_formats", host_mpd_formats},
+        {"ism_formats", host_ism_formats},
         {nullptr, nullptr},
     };
     luaL_newlib(L, host);

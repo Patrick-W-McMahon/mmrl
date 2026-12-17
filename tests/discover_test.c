@@ -33,6 +33,7 @@ static int failures = 0;
         }                                                                                \
     } while (0)
 
+static int json_has(const mmrl_result *result, const char *needle);
 static int str_eq(const char *a, const char *b) { return a && b && strcmp(a, b) == 0; }
 
 static void fixture_path(char *out, size_t size, const char *relative) {
@@ -356,6 +357,73 @@ static void test_generic(void) {
     CHECK_STATUS(mmrl_discover(instance, "https://video.example.com/watch/42", &r), MMRL_OK);
     CHECK(r && str_eq(mmrl_result_adapter(r), "example-video"));
     mmrl_result_free(r);
+    mmrl_destroy(instance);
+}
+
+static void test_manifests(void) {
+    mmrl_instance *instance = create("adapters/manifests", serve_fixture, NULL, NULL);
+    mmrl_result *r = NULL;
+    const char *json;
+    if (!instance) return;
+
+    /* A master playlist straight from a link: its variants, its audio group and its subtitles. */
+    r = generic(instance, "https://generic.example/media/master.m3u8", "master.m3u8", 3);
+    if (r) {
+        CHECK(str_eq(mmrl_result_media(r, 0)->format_id, "hls-aud-Main"));
+        CHECK(mmrl_result_media(r, 0)->kind == MMRL_MEDIA_AUDIO);
+        CHECK(media_is(r, 1, MMRL_MEDIA_VIDEO, "https://generic.example/media/hls/720.m3u8", "hls", "mp4", NULL, 1280, 720));
+        CHECK(str_eq(mmrl_result_media(r, 1)->format_id, "hls-1280"));
+        CHECK(str_eq(mmrl_result_media(r, 1)->acodec, "none"));
+        json = mmrl_result_json(r);
+        CHECK(json_has(r, "\"manifest_url\": \"https://generic.example/media/master.m3u8\""));
+        CHECK(json_has(r, "\"subtitles\": {\"en\": [{\"ext\": \"vtt\", \"protocol\": \"m3u8_native\", \"url\": \"https://generic.example/media/hls/subs-en.m3u8\"}]}"));
+        if (!json_has(r, "\"subtitles\"")) fprintf(stderr, "  %s\n", json);
+    }
+    mmrl_result_free(r);
+
+    /* A page that links a master playlist gets the playlist's formats. */
+    r = generic(instance, "https://generic.example/hls-page", "HLS page", 3);
+    if (r) CHECK(str_eq(mmrl_result_media(r, 2)->format_id, "hls-640"));
+    mmrl_result_free(r);
+
+    /* A DASH manifest: segment templates become fragment lists. */
+    r = generic(instance, "https://generic.example/media/dash/stream.mpd", "stream.mpd", 2);
+    if (r) {
+        CHECK(media_is(r, 0, MMRL_MEDIA_VIDEO, "https://generic.example/media/dash/stream.mpd", "dash", "mp4", NULL, 1280, 720));
+        CHECK(media_is(r, 1, MMRL_MEDIA_AUDIO, "https://generic.example/media/dash/stream.mpd", "dash", "m4a", NULL, 0, 0));
+        CHECK(json_has(r, "\"fragment_base_url\": \"https://generic.example/media/dash/\""));
+        CHECK(json_has(r, "\"fragments\": [{\"path\": \"v-v1-init.mp4\"}, {\"path\": \"v-v1-1.m4s\", \"duration\": 4.0}, {\"path\": \"v-v1-2.m4s\", \"duration\": 4.0}]"));
+        if (!json_has(r, "v-v1-2.m4s")) fprintf(stderr, "  %s\n", mmrl_result_json(r));
+    }
+    mmrl_result_free(r);
+
+    /* Smooth Streaming, through an adapter. */
+    r = NULL;
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/ism", &r), MMRL_OK);
+    if (r) {
+        CHECK(mmrl_result_media_count(r) == 1);
+        CHECK(str_eq(mmrl_result_media(r, 0)->protocol, "ism"));
+        CHECK(str_eq(mmrl_result_media(r, 0)->format_id, "mss-video-1000"));
+        CHECK(json_has(r, "\"protocol\": \"ism\""));
+        CHECK(json_has(r, "QualityLevels(1000000)/Fragments(video=20000000)"));
+        if (!json_has(r, "QualityLevels")) fprintf(stderr, "  %s\n", mmrl_result_json(r));
+    }
+    mmrl_result_free(r);
+
+    /* A fragment list written by the adapter. */
+    r = NULL;
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/list", &r), MMRL_OK);
+    if (r) CHECK(json_has(r, "{\"url\": \"https://cdn.stream.example/2.m4s\", \"duration\": 2.0}"));
+    mmrl_result_free(r);
+
+    r = NULL;
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/bad-token", &r), MMRL_ERR_INVALID_RESULT);
+    CHECK(strstr(mmrl_last_error(instance), "not a fragment list from this discovery") != NULL);
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/bad-ism", &r), MMRL_ERR_INVALID_RESULT);
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/bad-path", &r), MMRL_ERR_INVALID_RESULT);
+    CHECK(strstr(mmrl_last_error(instance), "fragment_base_url") != NULL);
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/parse-error", &r), MMRL_ERR_NO_MEDIA);
+    CHECK(r == NULL);
     mmrl_destroy(instance);
 }
 
@@ -880,6 +948,7 @@ int main(void) {
     test_without_fetch_callback();
     test_request_options();
     test_generic();
+    test_manifests();
     test_sandbox();
     test_limits_and_bad_results();
     test_response_size_limit();

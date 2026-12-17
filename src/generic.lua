@@ -2,9 +2,12 @@
 -- URL's host. It handles a link straight to a media file or playlist, and a
 -- page that names its media in plain HTML: <video>, <audio> and <source>
 -- tags, Open Graph and Twitter card tags, and JSON-LD VideoObject or
--- AudioObject data. Sites that build their player in script need an adapter.
+-- AudioObject data. HLS, DASH and Smooth Streaming manifests are read into
+-- their formats. Sites that build their player in script need an adapter.
 
 local MAX_PAGE_BYTES = 4 * 1024 * 1024
+local MAX_MANIFEST_BYTES = 8 * 1024 * 1024
+local MAX_PAGE_MANIFESTS = 4
 
 local MEDIA_EXTENSIONS = {
   mp4 = "video", m4v = "video", webm = "video", mkv = "video", mov = "video",
@@ -43,12 +46,14 @@ local function classify_type(mime)
   if not mime then return nil end
   if mime:find("mpegurl", 1, true) then return "video", "hls" end
   if mime == "application/dash+xml" then return "video", "dash" end
+  if mime == "application/vnd.ms-sstr+xml" then return "video", "ism" end
   local top = mime:match("^(%a+)/")
   if top == "video" or top == "audio" then return top, "http" end
   return nil
 end
 
-local function classify_ext(ext)
+local function classify_ext(ext, url)
+  if url and url:lower():match("^[^?#]*%.isml?/manifest$") then return "video", "ism" end
   local kind = ext and MEDIA_EXTENSIONS[ext]
   if not kind then return nil end
   if ext == "m3u8" then return kind, "hls" end
@@ -103,7 +108,7 @@ local function collector(base)
     url = url:gsub("#.*$", "")
     if seen[url] then return end
     local kind, protocol = classify_type(info.mime_type)
-    if not kind then kind, protocol = classify_ext(url_ext(url)) end
+    if not kind then kind, protocol = classify_ext(url_ext(url), url) end
     if info.kind then kind = info.kind end
     if not kind then return end
     seen[url] = true
@@ -326,6 +331,64 @@ local function base_url(html, lower, page_url)
   return page_url
 end
 
+-- Reads a manifest into its formats, the way yt-dlp's generic extractor does:
+-- ids start "hls", "dash" or "mss". Returns media and subtitles, or nil.
+local PARSERS = {
+  hls = { fn = "m3u8_formats", id = "hls" },
+  dash = { fn = "mpd_formats", id = "dash" },
+  ism = { fn = "ism_formats", id = "mss" },
+}
+
+local function manifest_formats(protocol, body, url, id)
+  local parser = PARSERS[protocol]
+  if not parser then return nil end
+  local media, subtitles = mmrl[parser.fn](body, url, { id = id or parser.id })
+  if not media or #media == 0 then return nil end
+  return media, subtitles
+end
+
+-- Adds one manifest's formats and subtitles, skipping format ids already used.
+local function merge_formats(into, ids, subs, media, subtitles)
+  for _, m in ipairs(media) do
+    if not m.format_id or not ids[m.format_id] then
+      if m.format_id then ids[m.format_id] = true end
+      into[#into + 1] = m
+    end
+  end
+  for lang, tracks in pairs(subtitles or {}) do
+    subs[lang] = subs[lang] or {}
+    for _, t in ipairs(tracks) do
+      if #subs[lang] < 32 then subs[lang][#subs[lang] + 1] = t end
+    end
+  end
+end
+
+-- Swaps manifest links found on a page for their formats, fetching at most a few.
+local function expand_manifests(media)
+  local out, ids, subs, fetched = {}, {}, {}, 0
+  local counts = {}
+  for _, m in ipairs(media) do
+    local expanded = false
+    if PARSERS[m.protocol] and fetched < MAX_PAGE_MANIFESTS then
+      fetched = fetched + 1
+      local ok, r = pcall(mmrl.fetch, m.url, { max_bytes = MAX_MANIFEST_BYTES, require_ok = true })
+      if ok and r and not r.truncated then
+        counts[m.protocol] = (counts[m.protocol] or 0) + 1
+        local id = PARSERS[m.protocol].id
+        if counts[m.protocol] > 1 then id = id .. "-" .. counts[m.protocol] end
+        local formats, subtitles = manifest_formats(m.protocol, r.body, r.url, id)
+        if formats then
+          merge_formats(out, ids, subs, formats, subtitles)
+          expanded = true
+        end
+      end
+    end
+    if not expanded and m.protocol ~= "ism" then out[#out + 1] = m end
+  end
+  if next(subs) == nil then subs = nil end
+  return out, subs
+end
+
 local function file_title(url)
   local name = url:match("^[^?#]*/([^/?#]+)")
   return name and clean_text((name:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)))
@@ -341,9 +404,17 @@ return {
     local kind, protocol = classify_type(r.content_type)
     if not kind and r.content_type and r.content_type:match("^image/") then kind, protocol = "image", "http" end
     if not kind and (r.content_type == nil or r.content_type == "application/octet-stream" or r.content_type == "binary/octet-stream") then
-      kind, protocol = classify_ext(url_ext(r.url))
+      kind, protocol = classify_ext(url_ext(r.url), r.url)
     end
     if kind then
+      if PARSERS[protocol] and not r.truncated then
+        local media, subtitles = manifest_formats(protocol, r.body, r.url)
+        if media then
+          if next(subtitles) == nil then subtitles = nil end
+          return { title = file_title(r.url), media = media, subtitles = subtitles }
+        end
+      end
+      if protocol == "ism" then return nil end
       local found = collector(r.url)
       found.add(r.url, { kind = kind, mime_type = r.content_type })
       return { title = file_title(r.url), media = found.list() }
@@ -364,8 +435,8 @@ return {
     local ld_name = from_json_ld(html, lower, found.add)
     local title = page_title(html, lower, meta) or clean_text(ld_name)
 
-    local media = found.list()
-    if #media > 0 then return { title = title, media = media } end
+    local media, subtitles = expand_manifests(found.list())
+    if #media > 0 then return { title = title, media = media, subtitles = subtitles } end
 
     -- No media of its own: follow players embedded from sites an adapter knows.
     local players = embeds.list()

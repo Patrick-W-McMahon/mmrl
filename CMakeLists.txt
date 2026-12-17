@@ -61,6 +61,7 @@ set(MMRL_SOURCES
     src/outtmpl.cpp
     src/xml.cpp
     src/manifest.cpp
+    src/manifest_lua.cpp
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp

@@ -3,6 +3,7 @@
 
 #include "mmrl/mmrl.h"
 #include "format_select.hpp"
+#include "manifest.hpp"
 #include "value.hpp"
 
 #include <cstddef>
@@ -129,7 +130,31 @@ struct DiscoverContext {
     const Limits *limits = nullptr;
     const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
     std::size_t fetch_count = 0;
+    /* Fragment lists handed to the adapter as "mmrl-fragments:<n>" tokens by the manifest helpers. */
+    struct FragmentSet {
+        std::shared_ptr<const FragmentList> fragments;
+        std::shared_ptr<const IsmParams> ism;
+    };
+    std::vector<FragmentSet> fragment_sets;
 };
+
+constexpr std::size_t kMaxFragmentSets = 4096;
+
+/* The fragment set a token names, or nullptr. */
+const DiscoverContext::FragmentSet *find_fragment_set(const DiscoverContext *context, std::string_view token);
+
+/* Result checks shared with the manifest helpers (result_reader.cpp). */
+bool valid_text(const std::string &s, std::size_t max, bool multiline);
+bool valid_language(const std::string &s);
+bool valid_format_id(const std::string &s);
+bool id_char(char c);
+bool codec_char(char c);
+
+/* The DiscoverContext of the adapter call running in L, or nullptr (adapter.cpp). */
+DiscoverContext *discover_context_of(lua_State *L);
+
+/* The manifest helpers: push a list of media tables and a subtitles table (manifest_lua.cpp). */
+void push_manifest_media(lua_State *L, const ManifestResult &result, DiscoverContext *context);
 
 /* True if s is well-formed UTF-8 (no overlongs, surrogates or values past U+10FFFF). */
 bool is_valid_utf8(std::string_view s);
@@ -143,7 +168,7 @@ struct MediaCandidate {
     int width = 0;
     int height = 0;
     double bitrate_kbps = 0.0;
-    std::string protocol; /* "http", "hls" or "dash". Filled in if the adapter left it out. */
+    std::string protocol; /* "http", "hls", "dash" or "ism". Filled in if the adapter left it out. */
     std::optional<std::string> vcodec;
     std::optional<std::string> acodec;
     double fps = 0.0;
@@ -162,6 +187,12 @@ struct MediaCandidate {
     std::optional<double> source_preference;
     std::optional<std::string> dynamic_range; /* SDR, HDR10, HDR10+, HDR12, HLG or DV. */
     bool has_drm = false;
+    /* Added for downloading (milestone 5). */
+    std::optional<std::string> manifest_url;
+    std::optional<std::string> fragment_base_url;
+    std::optional<std::string> container;
+    std::shared_ptr<const FragmentList> fragments;
+    std::shared_ptr<const IsmParams> ism;
 };
 
 /* What an adapter function returned, checked (result_reader.cpp). */
