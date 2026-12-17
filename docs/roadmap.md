@@ -134,6 +134,7 @@ Known differences from yt-dlp:
 Known differences from yt-dlp:
 
 - yt-dlp's `--compat-options allow-unsafe-ext` is not offered.
+- The chapters file given to ffmpeg has LF line ends on every system; yt-dlp writes CRLF on Windows.
 - A file name's extension from the download step is not checked against yt-dlp's list of safe extensions; post-processing checks every extension it writes.
 
 ### 6b. More post-processing (next)

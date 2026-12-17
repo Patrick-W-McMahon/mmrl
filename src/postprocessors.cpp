@@ -598,8 +598,8 @@ std::vector<std::string> chapter_opts(const Value &chapters, const std::string &
         auto title = str(ch, "title");
         if (title && !title->empty()) content += "title=" + ffmpeg_escape(*title) + "\n";
     }
-    /* Text mode, as yt-dlp writes it (CRLF on Windows). */
-    std::ofstream f(path_from_utf8(metadata_filename));
+    /* LF line ends on every system, as yt-dlp writes them on Linux and macOS (its Windows CRLF is not copied). */
+    std::ofstream f(path_from_utf8(metadata_filename), std::ios::binary);
     f << content;
     if (!f) throw PostProcessingError{"Unable to write " + metadata_filename};
     return {"-map_metadata", "1"};

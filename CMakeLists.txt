@@ -48,6 +48,11 @@ add_custom_command(
     VERBATIM)
 add_custom_target(mmrl_generic_lua DEPENDS "${mmrl_generic_cpp}")
 
+# Keep floating-point results the same as Python's (no fused multiply-add).
+if(NOT MSVC)
+    add_compile_options(-ffp-contract=off)
+endif()
+
 set(MMRL_SOURCES
     src/mmrl.cpp
     src/adapter.cpp
