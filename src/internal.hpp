@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 struct lua_State;
@@ -75,10 +76,32 @@ struct Limits {
 
 /* ---- Discovery state shared with adapters ---- */
 
+/* Settings for the built-in transport. */
+struct TransportConfig {
+    std::string user_agent;
+    std::optional<std::string> proxy; /* Nothing: system setting. Empty: no proxy. */
+    unsigned long timeout_ms = 30000;
+    unsigned int max_redirects = 10;
+};
+
 struct Fetcher {
     mmrl_fetch_fn fetch = nullptr;
     void *user_data = nullptr;
+    bool builtin = false;
 };
+
+/* ---- Built-in transport (transport_*.cpp) ---- */
+
+/* True when this build has a built-in transport. */
+bool builtin_transport_available();
+
+/* An mmrl_fetch_fn over the built-in transport. user_data is a TransportConfig. */
+mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sink);
+
+/* ---- Generic discovery (generic_lua.cpp, generated from src/generic.lua) ---- */
+
+extern const unsigned char kGenericLua[];
+extern const std::size_t kGenericLuaSize;
 
 /* Lives for one mmrl_discover call. */
 struct DiscoverContext {
@@ -96,6 +119,7 @@ struct MediaCandidate {
     int width = 0;
     int height = 0;
     double bitrate_kbps = 0.0;
+    std::string protocol; /* "http", "hls" or "dash". Filled in if the adapter left it out. */
 };
 
 struct Extraction {
@@ -107,8 +131,9 @@ struct Extraction {
 
 class Adapter {
 public:
-    /* Loads one adapter in its own sandboxed Lua state. Throws Error. */
-    Adapter(const SourceFile &file, const Limits &limits);
+    /* Loads one adapter in its own sandboxed Lua state. Throws Error.
+       builtin_generic: the built-in generic adapter, which lists no hosts. */
+    Adapter(const SourceFile &file, const Limits &limits, bool builtin_generic = false);
     ~Adapter();
     Adapter(const Adapter &) = delete;
     Adapter &operator=(const Adapter &) = delete;
@@ -151,8 +176,10 @@ private:
 /* The opaque C handles. */
 struct mmrl_instance {
     mmrl::Limits limits{};
+    mmrl::TransportConfig transport{};
     mmrl::Fetcher fetcher{};
     std::vector<std::unique_ptr<mmrl::Adapter>> adapters;
+    std::unique_ptr<mmrl::Adapter> generic;
     std::string last_error;
 };
 
@@ -165,11 +192,27 @@ struct mmrl_result {
 };
 
 struct mmrl_fetch_sink {
+    /* Request. */
+    std::string method = "GET";
+    std::vector<std::pair<std::string, std::string>> request_headers;
+    std::string request_body;
+    bool has_request_body = false;
+
+    /* Response. */
     std::string body;
     std::string final_url;
+    std::vector<std::pair<std::string, std::string>> headers;
+    std::string error;
     int status = 200;
     std::size_t max_bytes = 0;
     bool overflow = false;
 };
+
+namespace mmrl {
+/* Header checks shared by adapters and the sink. */
+bool valid_header_name(std::string_view name);
+bool valid_header_value(std::string_view value);
+constexpr std::size_t kMaxHeaders = 256;
+}  // namespace mmrl
 
 #endif

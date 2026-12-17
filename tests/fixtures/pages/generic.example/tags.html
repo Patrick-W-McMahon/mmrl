@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>
+  Tags &amp; Things
+</title>
+<script>
+  var html = "<video src='/should/not/count.mp4'></video>";
+</script>
+</head>
+<body>
+<!-- A player with two sources and a separate audio track. -->
+<VIDEO controls poster="/poster.jpg" width="640" height="360">
+  <Source src="/media/clip.mp4" type="video/mp4">
+  <source src='clip.webm' type='video/webm; codecs="vp9"'>
+</VIDEO>
+<audio src=sound.mp3></audio>
+<source src="/outside/any/player.mp4" type="video/mp4">
+<video src="/media/clip.mp4"></video>
+</body>
+</html>

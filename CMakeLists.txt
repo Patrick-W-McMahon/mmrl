@@ -1,5 +1,52 @@
 cmake_minimum_required(VERSION 3.16)
-project(MMRL VERSION 0.1.0 LANGUAGES C CXX)
+project(MMRL VERSION 0.2.0 LANGUAGES C CXX)
+
+# Built-in network transport: WinHTTP on Windows, libcurl elsewhere.
+# AUTO picks one and falls back to NONE when libcurl is missing; with NONE,
+# hosts must pass a fetch callback.
+set(MMRL_TRANSPORT "AUTO" CACHE STRING "Built-in transport: AUTO, WINHTTP, CURL or NONE")
+set_property(CACHE MMRL_TRANSPORT PROPERTY STRINGS AUTO WINHTTP CURL NONE)
+
+set(mmrl_transport "${MMRL_TRANSPORT}")
+if(mmrl_transport STREQUAL "AUTO")
+    if(WIN32)
+        set(mmrl_transport WINHTTP)
+    else()
+        find_package(CURL QUIET)
+        if(CURL_FOUND)
+            set(mmrl_transport CURL)
+        else()
+            message(WARNING "libcurl was not found, so MMRL is built without a transport. "
+                            "Install libcurl's development files, or pass a fetch callback.")
+            set(mmrl_transport NONE)
+        endif()
+    endif()
+endif()
+if(mmrl_transport STREQUAL "CURL")
+    find_package(CURL REQUIRED)
+    set(mmrl_transport_source src/transport_curl.cpp)
+elseif(mmrl_transport STREQUAL "WINHTTP")
+    if(NOT WIN32)
+        message(FATAL_ERROR "MMRL_TRANSPORT=WINHTTP needs Windows")
+    endif()
+    set(mmrl_transport_source src/transport_winhttp.cpp)
+elseif(mmrl_transport STREQUAL "NONE")
+    set(mmrl_transport_source src/transport_none.cpp)
+else()
+    message(FATAL_ERROR "MMRL_TRANSPORT must be AUTO, WINHTTP, CURL or NONE")
+endif()
+message(STATUS "MMRL transport: ${mmrl_transport}")
+
+# The generic adapter is compiled into the library.
+set(mmrl_generic_cpp "${CMAKE_CURRENT_BINARY_DIR}/generic_lua.cpp")
+add_custom_command(
+    OUTPUT "${mmrl_generic_cpp}"
+    COMMAND "${CMAKE_COMMAND}" -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/src/generic.lua
+            -DOUTPUT=${mmrl_generic_cpp} -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed.cmake"
+    DEPENDS src/generic.lua cmake/embed.cmake
+    COMMENT "Embedding the generic adapter"
+    VERBATIM)
+add_custom_target(mmrl_generic_lua DEPENDS "${mmrl_generic_cpp}")
 
 set(MMRL_SOURCES
     src/mmrl.cpp
@@ -7,21 +54,30 @@ set(MMRL_SOURCES
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp
+    ${mmrl_transport_source}
+    "${mmrl_generic_cpp}"
 )
 
 add_library(mmrl_static STATIC ${MMRL_SOURCES})
 add_library(mmrl_shared SHARED ${MMRL_SOURCES})
 foreach(target mmrl_static mmrl_shared)
+    add_dependencies(${target} mmrl_generic_lua)
     target_include_directories(${target}
         PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include"
-        PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/third_party/lua")
+        PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/lua")
     target_compile_features(${target} PRIVATE cxx_std_17)
+    target_compile_definitions(${target} PRIVATE MMRL_VERSION_STRING="${PROJECT_VERSION}")
     set_target_properties(${target} PROPERTIES
         CXX_EXTENSIONS OFF
         CXX_VISIBILITY_PRESET hidden
         VISIBILITY_INLINES_HIDDEN ON)
     if(MSVC)
         target_compile_options(${target} PRIVATE /EHsc /utf-8)
+    endif()
+    if(mmrl_transport STREQUAL "CURL")
+        target_link_libraries(${target} PRIVATE CURL::libcurl)
+    elseif(mmrl_transport STREQUAL "WINHTTP")
+        target_link_libraries(${target} PRIVATE winhttp)
     endif()
 endforeach()
 target_compile_definitions(mmrl_shared PRIVATE MMRL_BUILD_SHARED INTERFACE MMRL_USE_SHARED)
@@ -32,12 +88,23 @@ if(BUILD_TESTING)
         add_executable(mmrl_c_${flavor} tests/link_c.c)
         add_executable(mmrl_cpp_${flavor} tests/link_cpp.cpp)
         add_executable(mmrl_discover_${flavor} tests/discover_test.c)
-        target_compile_definitions(mmrl_discover_${flavor} PRIVATE
-            MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
-        foreach(test c cpp discover)
+        add_executable(mmrl_transport_${flavor} tests/transport_test.cpp)
+        target_compile_features(mmrl_transport_${flavor} PRIVATE cxx_std_17)
+        if(WIN32)
+            target_link_libraries(mmrl_transport_${flavor} PRIVATE ws2_32)
+        else()
+            find_package(Threads REQUIRED)
+            target_link_libraries(mmrl_transport_${flavor} PRIVATE Threads::Threads)
+        endif()
+        foreach(test discover transport)
+            target_compile_definitions(mmrl_${test}_${flavor} PRIVATE
+                MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+        endforeach()
+        foreach(test c cpp discover transport)
             set(name mmrl_${test}_${flavor})
             target_link_libraries(${name} PRIVATE mmrl_${flavor})
             add_test(NAME ${name} COMMAND ${name})
         endforeach()
+        set_tests_properties(mmrl_transport_${flavor} PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)
     endforeach()
 endif()

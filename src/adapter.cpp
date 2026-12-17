@@ -13,6 +13,8 @@
 #include "lua.h"
 #include "lualib.h"
 
+#include <algorithm>
+#include <cctype>
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
@@ -30,6 +32,8 @@ constexpr std::size_t kMaxTitleBytes = 4096;
 constexpr std::size_t kMaxMedia = 10000;
 constexpr int kMaxJsonDepth = 512;
 char kNullSentinel = 0;
+
+std::optional<std::string> opt_string_field(lua_State *L, int table, const char *field);
 
 Adapter::Runtime *runtime_of(lua_State *L) {
     return *static_cast<Adapter::Runtime **>(lua_getextraspace(L));
@@ -401,39 +405,205 @@ int host_resolve_url(lua_State *L) {
     return 1;
 }
 
+bool is_forbidden_request_header(std::string_view name) {
+    static const char *const kForbidden[] = {
+        "host", "content-length", "transfer-encoding", "connection", "keep-alive", "upgrade",
+        "te", "trailer", "expect", "proxy-authorization", "proxy-connection",
+    };
+    std::string lower(name);
+    for (char &c : lower) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    for (const char *f : kForbidden) {
+        if (lower == f) return true;
+    }
+    return false;
+}
+
+/* Percent-encodes bytes outside printable ASCII so every transport gets the same URL. */
+std::string wire_url(const std::string &url) {
+    static const char kHex[] = "0123456789ABCDEF";
+    std::string out;
+    out.reserve(url.size());
+    for (unsigned char c : url) {
+        if (c >= 0x80) {
+            out += '%';
+            out += kHex[c >> 4];
+            out += kHex[c & 15];
+        } else {
+            out += static_cast<char>(c);
+        }
+    }
+    return out;
+}
+
+bool opt_bool_field(lua_State *L, int table, const char *field) {
+    lua_getfield(L, table, field);
+    bool value = false;
+    if (lua_isboolean(L, -1)) {
+        value = lua_toboolean(L, -1) != 0;
+    } else if (!lua_isnil(L, -1)) {
+        luaL_error(L, "mmrl.fetch option '%s' must be a boolean", field);
+    }
+    lua_pop(L, 1);
+    return value;
+}
+
+std::string lower_ascii(std::string_view s) {
+    std::string out(s);
+    for (char &c : out) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return out;
+}
+
+/*
+ * mmrl.fetch(url [, options]) -> { status, url, body, headers, content_type, truncated }
+ *
+ * options: method ("GET", "POST", "HEAD"), headers (name -> value), body,
+ * max_bytes, truncate (keep the first max_bytes instead of failing) and
+ * require_ok (fail unless the status is 2xx).
+ */
 int host_fetch(lua_State *L) {
     Adapter::Runtime *rt = runtime_of(L);
     std::string_view url = check_sv(L, 1);
     DiscoverContext *ctx = rt->context;
     if (!ctx) return fail(L, MMRL_ERR_ADAPTER, "mmrl.fetch can only be called during extract");
-    if (!ctx->fetcher->fetch) return fail(L, MMRL_ERR_FETCH, "the host did not provide a fetch callback");
-    if (ctx->fetch_count >= ctx->limits->max_fetches) {
-        return fail(L, MMRL_ERR_LIMIT, "fetch limit reached for this discovery");
-    }
     try {
+        mmrl_fetch_sink sink;
+        sink.max_bytes = ctx->limits->max_response_bytes;
+        bool truncate = false;
+        bool require_ok = false;
+
+        if (!lua_isnoneornil(L, 2)) {
+            luaL_checktype(L, 2, LUA_TTABLE);
+            std::optional<std::string> method = opt_string_field(L, 2, "method");
+            std::optional<std::string> body = opt_string_field(L, 2, "body");
+            if (method) {
+                if (*method != "GET" && *method != "POST" && *method != "HEAD") {
+                    return luaL_error(L, "mmrl.fetch method must be \"GET\", \"POST\" or \"HEAD\"");
+                }
+                sink.method = *method;
+            } else if (body) {
+                sink.method = "POST";
+            }
+            if (body) {
+                if (sink.method != "POST") return luaL_error(L, "mmrl.fetch can only send a body with POST");
+                if (body->size() > ctx->limits->max_response_bytes) return luaL_error(L, "mmrl.fetch body is too large");
+                sink.request_body = std::move(*body);
+                sink.has_request_body = true;
+            }
+
+            lua_getfield(L, 2, "headers");
+            if (lua_istable(L, -1)) {
+                int headers = lua_gettop(L);
+                lua_pushnil(L);
+                while (lua_next(L, headers) != 0) {
+                    if (lua_type(L, -2) != LUA_TSTRING || lua_type(L, -1) != LUA_TSTRING) {
+                        return luaL_error(L, "mmrl.fetch headers must map strings to strings");
+                    }
+                    std::size_t nlen = 0, vlen = 0;
+                    const char *n = lua_tolstring(L, -2, &nlen);
+                    const char *v = lua_tolstring(L, -1, &vlen);
+                    std::string_view name(n, nlen), value(v, vlen);
+                    if (!valid_header_name(name) || !valid_header_value(value)) {
+                        return luaL_error(L, "mmrl.fetch header '%s' is not a valid header", n);
+                    }
+                    if (is_forbidden_request_header(name)) {
+                        return luaL_error(L, "mmrl.fetch cannot set the '%s' header", n);
+                    }
+                    if (sink.request_headers.size() >= kMaxHeaders) return luaL_error(L, "mmrl.fetch has too many headers");
+                    sink.request_headers.emplace_back(std::string(name), std::string(value));
+                    lua_pop(L, 1);
+                }
+                /* Same order on every run. */
+                std::sort(sink.request_headers.begin(), sink.request_headers.end());
+            } else if (!lua_isnil(L, -1)) {
+                return luaL_error(L, "mmrl.fetch option 'headers' must be a table");
+            }
+            lua_pop(L, 1);
+
+            lua_getfield(L, 2, "max_bytes");
+            if (!lua_isnil(L, -1)) {
+                lua_Integer max_bytes = 0;
+                if (!lua_isinteger(L, -1) || (max_bytes = lua_tointeger(L, -1)) < 1) {
+                    return luaL_error(L, "mmrl.fetch option 'max_bytes' must be a positive integer");
+                }
+                if (static_cast<unsigned long long>(max_bytes) < sink.max_bytes) {
+                    sink.max_bytes = static_cast<std::size_t>(max_bytes);
+                }
+            }
+            lua_pop(L, 1);
+            truncate = opt_bool_field(L, 2, "truncate");
+            require_ok = opt_bool_field(L, 2, "require_ok");
+        }
+
+        if (!ctx->fetcher->fetch) {
+            return fail(L, MMRL_ERR_FETCH, "no fetch callback was given and this build has no built-in transport");
+        }
+        if (ctx->fetch_count >= ctx->limits->max_fetches) {
+            return fail(L, MMRL_ERR_LIMIT, "fetch limit reached for this discovery");
+        }
         std::optional<Url> parsed = parse_http_url(url);
         if (!parsed) return fail(L, MMRL_ERR_ADAPTER, "mmrl.fetch needs an absolute http(s) URL");
         parsed->has_fragment = false; /* Fragments are never sent to servers. */
         parsed->fragment.clear();
-        std::string target = parsed->str();
-        mmrl_fetch_sink sink;
-        sink.max_bytes = ctx->limits->max_response_bytes;
+        std::string target = wire_url(parsed->str());
+
         ++ctx->fetch_count;
         mmrl_status status = ctx->fetcher->fetch(ctx->fetcher->user_data, target.c_str(), &sink);
-        if (sink.overflow) return fail(L, MMRL_ERR_LIMIT, "response is larger than max_response_bytes");
-        if (status != MMRL_OK) {
-            std::string message = "fetch failed: ";
-            message += mmrl_status_string(status);
+        bool truncated = false;
+        if (sink.overflow) {
+            if (!truncate) {
+                return fail(L, MMRL_ERR_LIMIT, ("response from " + target + " is larger than the size limit").c_str());
+            }
+            truncated = true;
+        } else if (status != MMRL_OK) {
+            std::string message = "fetching " + target + " failed";
+            message += sink.error.empty() ? std::string(": ") + mmrl_status_string(status) : ": " + sink.error;
             return fail(L, MMRL_ERR_FETCH, message.c_str());
         }
-        lua_createtable(L, 0, 3);
+        const std::string &final_url = sink.final_url.empty() ? target : sink.final_url;
+        if (require_ok && (sink.status < 200 || sink.status > 299)) {
+            std::string message = "HTTP " + std::to_string(sink.status) + " from " + final_url;
+            return fail(L, MMRL_ERR_FETCH, message.c_str());
+        }
+
+        lua_createtable(L, 0, 6);
         lua_pushinteger(L, sink.status);
         lua_setfield(L, -2, "status");
         lua_pushlstring(L, sink.body.data(), sink.body.size());
         lua_setfield(L, -2, "body");
-        const std::string &final_url = sink.final_url.empty() ? target : sink.final_url;
         lua_pushlstring(L, final_url.data(), final_url.size());
         lua_setfield(L, -2, "url");
+        lua_pushboolean(L, truncated);
+        lua_setfield(L, -2, "truncated");
+
+        lua_createtable(L, 0, static_cast<int>(sink.headers.size()));
+        std::string content_type;
+        for (const auto &header : sink.headers) {
+            std::string name = lower_ascii(header.first);
+            lua_getfield(L, -1, name.c_str());
+            if (lua_isstring(L, -1)) {
+                std::string joined = lua_tostring(L, -1);
+                joined += ", ";
+                joined += header.second;
+                lua_pop(L, 1);
+                lua_pushlstring(L, joined.data(), joined.size());
+            } else {
+                lua_pop(L, 1);
+                lua_pushlstring(L, header.second.data(), header.second.size());
+            }
+            lua_setfield(L, -2, name.c_str());
+            if (name == "content-type" && content_type.empty()) {
+                std::string_view v = header.second;
+                v = v.substr(0, v.find(';'));
+                while (!v.empty() && (v.front() == ' ' || v.front() == '\t')) v.remove_prefix(1);
+                while (!v.empty() && (v.back() == ' ' || v.back() == '\t')) v.remove_suffix(1);
+                content_type = lower_ascii(v);
+            }
+        }
+        lua_setfield(L, -2, "headers");
+        if (!content_type.empty()) {
+            lua_pushlstring(L, content_type.data(), content_type.size());
+            lua_setfield(L, -2, "content_type");
+        }
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
@@ -548,6 +718,14 @@ void read_extraction(lua_State *L, Extraction &out) {
         m.height = static_cast<int>(opt_number_field(L, item, "height", 1000000));
         m.bitrate_kbps = opt_number_field(L, item, "bitrate_kbps", 1e9);
 
+        std::optional<std::string> protocol = opt_string_field(L, item, "protocol");
+        if (protocol) {
+            if (*protocol != "http" && *protocol != "hls" && *protocol != "dash") {
+                luaL_error(L, "media[%d].protocol must be \"http\", \"hls\" or \"dash\"", static_cast<int>(i));
+            }
+            m.protocol = *protocol;
+        }
+
         out.media.push_back(std::move(m));
         lua_pop(L, 1);
     }
@@ -558,6 +736,7 @@ void read_extraction(lua_State *L, Extraction &out) {
 
 struct LoadArgs {
     const SourceFile *file;
+    bool builtin_generic = false;
     std::string name;
     std::vector<std::string> hosts;
     int extract_ref = LUA_NOREF;
@@ -634,6 +813,10 @@ int protected_load(lua_State *L) {
         args->name = *name;
 
         lua_getfield(L, t, "hosts");
+        if (args->builtin_generic && lua_isnil(L, -1)) {
+            lua_pop(L, 1); /* The generic adapter lists no hosts. */
+            lua_createtable(L, 0, 0);
+        }
         if (!lua_istable(L, -1)) return luaL_error(L, "'hosts' must be a list of host names");
         int hosts = lua_gettop(L);
         for (lua_Integer i = 1;; ++i) {
@@ -651,7 +834,7 @@ int protected_load(lua_State *L) {
             lua_pop(L, 1);
         }
         lua_pop(L, 1);
-        if (args->hosts.empty()) return luaL_error(L, "'hosts' must list at least one host");
+        if (args->hosts.empty() && !args->builtin_generic) return luaL_error(L, "'hosts' must list at least one host");
 
         lua_getfield(L, t, "extract");
         if (!lua_isfunction(L, -1)) return luaL_error(L, "'extract' must be a function");
@@ -688,7 +871,8 @@ int protected_extract(lua_State *L) {
 
 }  // namespace
 
-Adapter::Adapter(const SourceFile &file, const Limits &limits) : file_name_(file.name), limits_(limits) {
+Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_generic)
+    : file_name_(file.name), limits_(limits) {
     runtime_.memory_limit = limits.memory_bytes;
     L_ = lua_newstate(limited_alloc, &runtime_);
     if (!L_) throw Error(MMRL_ERR_OUT_OF_MEMORY, "cannot create a Lua state for " + file.name);
@@ -696,6 +880,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits) : file_name_(file
 
     LoadArgs args;
     args.file = &file;
+    args.builtin_generic = builtin_generic;
     try {
         call(protected_load, &args);
     } catch (...) {

@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 2u
+#define MMRL_ABI_VERSION 3u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -56,11 +56,22 @@ typedef enum mmrl_media_kind {
  * Fetching.
  *
  * Adapters never open network connections themselves. When an adapter asks
- * for a URL, MMRL checks it and calls the host's fetch callback, which writes
- * the response into the sink. A built-in HTTP transport is planned; until
- * then the host supplies one, or serves local fixtures in tests.
+ * for a URL, MMRL checks the request and hands it to a transport: the host's
+ * fetch callback if the config has one, otherwise the built-in transport
+ * (WinHTTP on Windows, libcurl elsewhere) when the library was built with it.
+ *
+ * The transport reads the request from the sink and writes the response
+ * into it.
  */
 typedef struct mmrl_fetch_sink mmrl_fetch_sink;
+
+/* The request. All strings stay valid for the whole callback. */
+MMRL_API const char *mmrl_fetch_sink_method(const mmrl_fetch_sink *sink); /* "GET", "POST" or "HEAD". */
+MMRL_API size_t mmrl_fetch_sink_request_header_count(const mmrl_fetch_sink *sink);
+MMRL_API const char *mmrl_fetch_sink_request_header_name(const mmrl_fetch_sink *sink, size_t index);
+MMRL_API const char *mmrl_fetch_sink_request_header_value(const mmrl_fetch_sink *sink, size_t index);
+/* The request body, or NULL with *size 0 when there is none. */
+MMRL_API const void *mmrl_fetch_sink_request_body(const mmrl_fetch_sink *sink, size_t *size);
 
 /* Sets the HTTP status code of the response. Defaults to 200. */
 MMRL_API void mmrl_fetch_sink_set_status(mmrl_fetch_sink *sink, int http_status);
@@ -68,8 +79,14 @@ MMRL_API void mmrl_fetch_sink_set_status(mmrl_fetch_sink *sink, int http_status)
 /* Records the final URL after redirects. Optional; must be an absolute http(s) URL. */
 MMRL_API mmrl_status mmrl_fetch_sink_set_final_url(mmrl_fetch_sink *sink, const char *url);
 
-/* Appends body bytes. Returns MMRL_ERR_LIMIT once max_response_bytes would be exceeded. */
+/* Adds a response header. Optional, but adapters and generic discovery read Content-Type. */
+MMRL_API mmrl_status mmrl_fetch_sink_add_header(mmrl_fetch_sink *sink, const char *name, const char *value);
+
+/* Appends body bytes. Past max_response_bytes it keeps the part that fits and returns MMRL_ERR_LIMIT; stop writing then. */
 MMRL_API mmrl_status mmrl_fetch_sink_write(mmrl_fetch_sink *sink, const void *data, size_t size);
+
+/* Describes why a request failed, for error messages. Optional. */
+MMRL_API void mmrl_fetch_sink_set_error(mmrl_fetch_sink *sink, const char *message);
 
 /*
  * Fetch callback. Return MMRL_OK after writing the response, or an error
@@ -78,15 +95,26 @@ MMRL_API mmrl_status mmrl_fetch_sink_write(mmrl_fetch_sink *sink, const void *da
  */
 typedef mmrl_status (*mmrl_fetch_fn)(void *user_data, const char *url, mmrl_fetch_sink *sink);
 
+/* Returns 1 if this build has a built-in transport, 0 if hosts must supply a fetch callback. */
+MMRL_API int mmrl_has_builtin_transport(void);
+
 typedef struct mmrl_config {
     size_t struct_size;          /* Set by mmrl_config_init. */
     const char *adapter_dir;     /* Required. Trusted directory of *.lua adapters. */
-    mmrl_fetch_fn fetch;         /* Needed by adapters that fetch pages. */
+    mmrl_fetch_fn fetch;         /* Optional. Your HTTP client; NULL uses the built-in transport. */
     void *fetch_user_data;
     size_t max_response_bytes;   /* Per fetch. 0 means the default (16 MiB). */
     size_t max_fetches;          /* Per discovery. 0 means the default (32). */
     size_t adapter_memory_limit; /* Per adapter. 0 means the default (64 MiB). */
     unsigned long adapter_instruction_limit; /* Per call, in thousands of VM instructions. 0 means the default (100000). */
+
+    /* Added in ABI 3. */
+    int disable_generic;           /* Nonzero: no generic discovery when no adapter matches. */
+    int disable_builtin_transport; /* Nonzero: never use the built-in transport. */
+    const char *user_agent;        /* Built-in transport. NULL means "mmrl/<version>". */
+    const char *proxy;             /* Built-in transport, e.g. "http://proxy:3128". NULL: system setting. "": no proxy. */
+    unsigned long timeout_ms;      /* Built-in transport, per request. 0 means the default (30000). */
+    unsigned int max_redirects;    /* Built-in transport. 0 means the default (10). */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */
@@ -96,7 +124,8 @@ typedef struct mmrl_instance mmrl_instance;
 
 /*
  * Creates an instance and loads every *.lua file in config->adapter_dir, in
- * file name order. On failure *out_instance is NULL and a message is
+ * file name order. When no adapter handles a URL, MMRL runs its built-in
+ * generic discovery unless config->disable_generic is set. On failure *out_instance is NULL and a message is
  * available from mmrl_last_create_error() on the same thread.
  */
 MMRL_API mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance);
@@ -124,6 +153,7 @@ typedef struct mmrl_media {
     int width;
     int height;
     double bitrate_kbps;
+    const char *protocol;   /* Added in ABI 3: "http", "hls" (an M3U8 playlist) or "dash" (an MPD manifest). */
 } mmrl_media;
 
 typedef struct mmrl_result mmrl_result;
@@ -135,7 +165,7 @@ typedef struct mmrl_result mmrl_result;
 MMRL_API mmrl_status mmrl_discover(mmrl_instance *instance, const char *url, mmrl_result **out_result);
 MMRL_API void mmrl_result_free(mmrl_result *result);
 
-MMRL_API const char *mmrl_result_adapter(const mmrl_result *result); /* Name of the adapter that matched. */
+MMRL_API const char *mmrl_result_adapter(const mmrl_result *result); /* Name of the adapter that matched, or "generic". */
 MMRL_API const char *mmrl_result_url(const mmrl_result *result);     /* The URL that was discovered. */
 MMRL_API const char *mmrl_result_title(const mmrl_result *result);   /* May be NULL. */
 MMRL_API size_t mmrl_result_media_count(const mmrl_result *result);
