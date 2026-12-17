@@ -510,6 +510,7 @@ PyRegex::PyRegex(const std::string &pattern) : pattern_(pattern) {
     multiline_ = t.multiline;
     try {
         re_ = std::make_shared<std::wregex>(widen(translated_).text, flags);
+        shifted_ = std::make_shared<std::wregex>(widen("[\\s\\S](?:" + translated_ + ")").text, flags);
     } catch (const std::regex_error &e) {
         bad(pattern, std::string("bad pattern (") + e.what() + ")");
     }
@@ -523,26 +524,50 @@ std::vector<std::pair<std::string, std::optional<std::string>>> PyRegex::Match::
 }
 
 bool PyRegex::search_at(const Wide &text, std::size_t pos, bool continuous, bool not_null, Match &out) const {
-    auto flags = std::regex_constants::match_default;
-    if (pos > 0) {
-        flags |= std::regex_constants::match_prev_avail;
-        /* libc++ lets ^ match where the search starts even with match_prev_avail, so say when it can't. */
-        const bool after_newline = text.text[pos - 1] == L'\n';
-        if (!(multiline_ && after_newline)) flags |= std::regex_constants::match_not_bol;
-    }
-    if (continuous) flags |= std::regex_constants::match_continuous;
-    if (not_null) flags |= std::regex_constants::match_not_null;
+    /*
+     * Searching from inside the text, ^, $ and \b have to see the character
+     * before. match_prev_avail says it is there, but libc++ still lets ^ match
+     * where the search starts and never tries an empty match at the very end.
+     * So search from one character earlier with a pattern that takes that
+     * character first: every library then sees the text as Python does.
+     */
     std::wsmatch m;
-    if (!std::regex_search(text.text.cbegin() + static_cast<std::ptrdiff_t>(pos), text.text.cend(), m, *re_, flags)) return false;
+    std::size_t base = pos, skip = 0;
+    bool found = false;
+    if (pos > 0) {
+        auto flags = std::regex_constants::match_default;
+        if (continuous) flags |= std::regex_constants::match_continuous;
+        found = std::regex_search(text.text.cbegin() + static_cast<std::ptrdiff_t>(pos - 1), text.text.cend(), m, *shifted_, flags);
+        if (found) {
+            base = pos - 1;
+            skip = 1;
+            /* An empty match where it may not be empty: let the engine look for a longer one. */
+            if (not_null && m.length(0) == 1) found = false;
+        }
+    }
+    if (!found) {
+        if (pos > 0 && skip == 0) return false; /* The shifted search already looked everywhere. */
+        base = pos;
+        skip = 0;
+        auto flags = std::regex_constants::match_default;
+        if (pos > 0) {
+            flags |= std::regex_constants::match_prev_avail;
+            if (!(multiline_ && text.text[pos - 1] == L'\n')) flags |= std::regex_constants::match_not_bol;
+        }
+        if (continuous) flags |= std::regex_constants::match_continuous;
+        if (not_null) flags |= std::regex_constants::match_not_null;
+        if (!std::regex_search(text.text.cbegin() + static_cast<std::ptrdiff_t>(pos), text.text.cend(), m, *re_, flags)) return false;
+    }
     out.re = this;
-    const std::size_t start = pos + static_cast<std::size_t>(m.position(0));
-    const std::size_t end = start + static_cast<std::size_t>(m.length(0));
+    const std::size_t start = base + static_cast<std::size_t>(m.position(0)) + skip;
+    const std::size_t end = base + static_cast<std::size_t>(m.position(0)) + static_cast<std::size_t>(m.length(0));
     out.start = start; /* In units until the caller turns them into bytes. */
     out.end = end;
     out.groups.assign(group_count_ + 1, std::nullopt);
     for (std::size_t g = 0; g <= group_count_ && g < m.size(); ++g) {
         if (!m[g].matched) continue;
-        const std::size_t from = static_cast<std::size_t>(m[g].first - text.text.cbegin());
+        /* Group 0 of a shifted search holds the character before; leave it out. */
+        const std::size_t from = g == 0 ? start : static_cast<std::size_t>(m[g].first - text.text.cbegin());
         const std::size_t to = static_cast<std::size_t>(m[g].second - text.text.cbegin());
         out.groups[g] = narrow(text.text, from, to);
     }

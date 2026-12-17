@@ -58,6 +58,8 @@ private:
     std::size_t group_count_ = 0;
     bool multiline_ = false;
     std::shared_ptr<std::wregex> re_;
+    /* The pattern after one character of any kind, to search from where the text goes on before. */
+    std::shared_ptr<std::wregex> shifted_;
 };
 
 }  // namespace mmrl
