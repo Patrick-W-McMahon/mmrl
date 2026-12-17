@@ -58,8 +58,6 @@ std::vector<std::string> stream_copy_opts(bool copy = true, const std::string &e
 std::optional<std::string> short2long(const std::string &lang); /* ISO 639-1 to 639-2/T, by the first two letters. */
 /* resolve_mapping: the target for source in "A>B/C>D/E", or nothing and a message. */
 std::pair<std::optional<std::string>, std::string> resolve_mapping(const std::string &source, const std::string &mapping);
-/* POSIX shlex.split, for --postprocessor-args. Throws Error on an unclosed quote. */
-std::vector<std::string> shlex_split(const std::string &s);
 /* Parses one --postprocessor-args value ("NAME:ARGS" or just "ARGS") into args. */
 void add_postprocessor_args(std::map<std::string, std::vector<std::string>> &args, const std::string &value);
 /* Call after the last add_postprocessor_args: moves unnamed arguments to "default", as yt-dlp does. */

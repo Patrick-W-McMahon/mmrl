@@ -48,7 +48,8 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 7. Done: merging and post-processing with an external ffmpeg: fixups, extract audio, remux, recode, metadata and chapters.
 8. Done: subtitles, thumbnails, the description and info JSON, written, converted and embedded.
 9. Done: split and removed chapters, SponsorBlock, metadata parsing, xattrs and comments.
-10. Next: the `mmrl` command, then authentication and cookies, and site coverage.
+10. Started: the `mmrl` command. Every yt-dlp option and configuration file is read and checked; running downloads comes next.
+11. Planned: authentication and cookies, then site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 

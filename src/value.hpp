@@ -61,6 +61,10 @@ public:
     bool is_string() const noexcept { return type_ == Type::String; }
     bool is_number() const noexcept { return type_ == Type::Int || type_ == Type::Double; }
     bool is_object() const noexcept { return type_ == Type::Object; }
+    bool is_bool() const noexcept { return type_ == Type::Bool; }
+    bool is_int() const noexcept { return type_ == Type::Int; }
+    bool is_double() const noexcept { return type_ == Type::Double; }
+    bool is_array() const noexcept { return type_ == Type::Array; }
 
     bool as_bool() const noexcept { return bool_; }
     std::int64_t as_int() const noexcept { return type_ == Type::Int ? int_ : static_cast<std::int64_t>(double_); }

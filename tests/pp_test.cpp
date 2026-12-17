@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "ffmpeg.hpp"
+#include "shlex.hpp"
 #include "fileutil.hpp"
 #include "internal.hpp"
 #include "process.hpp"
@@ -295,7 +296,7 @@ void check_units(const Value &u) {
         const std::string &in = row.items()[0].as_string();
         Value got;
         try {
-            got = strings(mmrl::pp::shlex_split(in));
+            got = strings(mmrl::shlex_split(in));
         } catch (const mmrl::Error &) {
             got = Value();
         }

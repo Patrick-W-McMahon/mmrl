@@ -1,4 +1,5 @@
 #include "ffmpeg.hpp"
+#include "shlex.hpp"
 
 #include "fileutil.hpp"
 #include "internal.hpp"
@@ -306,60 +307,6 @@ std::pair<std::optional<std::string>, std::string> resolve_mapping(const std::st
     return {std::nullopt, "could not find a mapping for " + source};
 }
 
-std::vector<std::string> shlex_split(const std::string &s) {
-    std::vector<std::string> out;
-    std::string cur;
-    bool in_word = false;
-    std::size_t i = 0;
-    auto space = [](char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; };
-    while (i < s.size()) {
-        char c = s[i];
-        if (space(c)) {
-            if (in_word) {
-                out.push_back(cur);
-                cur.clear();
-                in_word = false;
-            }
-            ++i;
-        } else if (c == '#' && !in_word) {
-            /* A comment runs to the end of the line. */
-            while (i < s.size() && s[i] != '\n') ++i;
-        } else if (c == '\'') {
-            in_word = true;
-            std::size_t end = s.find('\'', i + 1);
-            if (end == std::string::npos) throw Error(MMRL_ERR_INVALID_ARGUMENT, "No closing quotation");
-            cur += s.substr(i + 1, end - i - 1);
-            i = end + 1;
-        } else if (c == '"') {
-            in_word = true;
-            ++i;
-            for (;;) {
-                if (i >= s.size()) throw Error(MMRL_ERR_INVALID_ARGUMENT, "No closing quotation");
-                if (s[i] == '"') {
-                    ++i;
-                    break;
-                }
-                if (s[i] == '\\' && i + 1 < s.size() && (s[i + 1] == '"' || s[i + 1] == '\\' || s[i + 1] == '$' || s[i + 1] == '`' || s[i + 1] == '\n')) {
-                    cur += s[i + 1];
-                    i += 2;
-                } else {
-                    cur += s[i++];
-                }
-            }
-        } else if (c == '\\') {
-            in_word = true;
-            if (i + 1 >= s.size()) throw Error(MMRL_ERR_INVALID_ARGUMENT, "No escaped character");
-            cur += s[i + 1];
-            i += 2;
-        } else {
-            in_word = true;
-            cur += c;
-            ++i;
-        }
-    }
-    if (in_word) out.push_back(cur);
-    return out;
-}
 
 void add_postprocessor_args(std::map<std::string, std::vector<std::string>> &args, const std::string &value) {
     /* (?is)(?P<keys>\w+(?:\+\w+)?):(?P<val>.*)$, anchored at the start. */

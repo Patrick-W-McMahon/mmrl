@@ -72,6 +72,7 @@ set(MMRL_SOURCES
     src/download.cpp
     src/process.cpp
     src/ffmpeg.cpp
+    src/shlex.cpp
     src/postprocessors.cpp
     src/dfxp.cpp
     src/pyregex.cpp
@@ -110,6 +111,22 @@ foreach(target mmrl_static mmrl_shared)
     endif()
 endforeach()
 target_compile_definitions(mmrl_shared PRIVATE MMRL_BUILD_SHARED INTERFACE MMRL_USE_SHARED)
+
+# The mmrl command: its option parser and settings, and the program.
+add_library(mmrl_cli STATIC cli/optparse.cpp cli/options.cpp cli/config.cpp cli/args.cpp)
+target_link_libraries(mmrl_cli PUBLIC mmrl_static)
+target_include_directories(mmrl_cli
+    PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/cli" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_compile_features(mmrl_cli PUBLIC cxx_std_17)
+target_compile_definitions(mmrl_cli PRIVATE MMRL_VERSION_STRING="${PROJECT_VERSION}")
+set_target_properties(mmrl_cli PROPERTIES CXX_EXTENSIONS OFF)
+add_executable(mmrl cli/main.cpp)
+target_link_libraries(mmrl PRIVATE mmrl_cli)
+set_target_properties(mmrl PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+    target_compile_options(mmrl_cli PRIVATE /EHsc /utf-8)
+    target_compile_options(mmrl PRIVATE /EHsc /utf-8)
+endif()
 
 include(CTest)
 if(BUILD_TESTING)
@@ -171,7 +188,7 @@ if(BUILD_TESTING)
     add_test(NAME mmrl_manifest_test COMMAND mmrl_manifest_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
-    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/url.cpp src/ffmpeg.cpp src/process.cpp
+    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp
         src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
     target_include_directories(mmrl_extras_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_extras_test PRIVATE cxx_std_17)
@@ -186,7 +203,7 @@ if(BUILD_TESTING)
     add_test(NAME mmrl_extras_test COMMAND mmrl_extras_test)
 
     # ffmpeg postprocessors are checked against cases yt-dlp itself wrote, with a fake ffmpeg.
-    add_executable(mmrl_pp_test tests/pp_test.cpp src/ffmpeg.cpp src/postprocessors.cpp src/dfxp.cpp src/xml.cpp src/process.cpp
+    add_executable(mmrl_pp_test tests/pp_test.cpp src/ffmpeg.cpp src/shlex.cpp src/postprocessors.cpp src/dfxp.cpp src/xml.cpp src/process.cpp
         src/outtmpl.cpp src/json_write.cpp src/json_read.cpp src/chapters.cpp src/pyregex.cpp src/manifest.cpp src/url.cpp)
     target_include_directories(mmrl_pp_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_pp_test PRIVATE cxx_std_17)
@@ -222,4 +239,12 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_chapters_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_chapters_test COMMAND mmrl_chapters_test)
+
+    add_executable(mmrl_cli_options_test tests/cli_options_test.cpp)
+    target_link_libraries(mmrl_cli_options_test PRIVATE mmrl_cli)
+    target_compile_definitions(mmrl_cli_options_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_cli_options_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_cli_options_test COMMAND mmrl_cli_options_test)
 endif()

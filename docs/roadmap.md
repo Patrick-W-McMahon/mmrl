@@ -39,8 +39,8 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`. Listing comes with the CLI | 6b, 7 |
 | Files beside the video | Thumbnails, description, info JSON, internet shortcuts | Done in the API: `--write-thumbnail`, `--write-all-thumbnails`, `--convert-thumbnails`, `--embed-thumbnail`, `--write-description`, `--write-info-json`, `--write-link` and its kinds, `--skip-download` | 6b |
 | Comments and live chat | Download as JSON | Comments done, from an adapter's `comments` function. Live chat comes with the site adapters that need it | 6c, 9 |
-| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | Planned | 7 |
-| Config files | Global, user and portable config, `--config-locations`, aliases | Planned | 7 |
+| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | Started: every option, with yt-dlp's checks and settings. Running downloads comes next | 7 |
+| Config files | Global, user and portable config, `--config-locations`, aliases | Done: yt-dlp's search order under `mmrl.conf` names | 7 |
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Planned | 7 |
 | Progress | Progress output and templates, quiet and verbose modes | Planned | 7 |
 | Authentication | `--username`/`--password`, `.netrc`, two-factor prompts, video passwords | Planned | 8 |
@@ -168,11 +168,32 @@ Known differences from yt-dlp:
 - SponsorBlock categories are sent in the order given, and an HTTP error from the SponsorBlock API is reported without its reason phrase.
 - `--xattrs` does not fall back to the `setfattr` or `xattr` programs on systems without the system call.
 
-### 7. The `mmrl` command (next)
+### 7. The `mmrl` command (in progress)
 
-- A CLI built only on the public C API, with yt-dlp-compatible option names where they make sense.
-- Config files, aliases, filters, download archive, `--print` and progress templates.
-- A compatibility table listing every yt-dlp option and MMRL's status for it.
+Milestone 7 comes in three parts.
+
+#### 7a. Options and configuration files (done)
+
+- An `mmrl` program that takes every yt-dlp option, under the same names, with the same defaults, aliases (`--alias`), `--no-` forms and abbreviations.
+- Configuration files in yt-dlp's order (portable, home, user, system), named `mmrl.conf` (for example `~/.config/mmrl/mmrl.conf`, `%APPDATA%\mmrl\mmrl.conf`, `/etc/mmrl/mmrl.conf`), plus `--config-locations`, `--ignore-config` and `-a` batch files.
+- yt-dlp's checks on every option, with its error messages and warnings: retries, sleep intervals, sizes, dates, output and print templates, chapters and download ranges, cookies from a browser, playlist items, post-processor arguments and the conflicts between options.
+- The same settings yt-dlp hands to its downloader, and the same post-processor list, in the same order.
+- Checked against yt-dlp: 688 command lines run through yt-dlp's own parser, compared setting by setting (674 checked; the rest print help or the version, or prompt for a password).
+- The program reads and checks the options; downloading from the command line comes in 7b.
+
+Known differences from yt-dlp:
+
+- `--xff` takes only `default` and `never`, and `--geo-bypass-country` and `--geo-bypass-ip-block` are refused, because MMRL does not forge location headers. `--ap-mso` (TV provider sign-in) is refused for now. `--impersonate` is read and checked, but nothing impersonates a browser yet.
+- `-U` and `--update-to` are accepted, but MMRL does not update itself; update it the way you installed it.
+- The help text is MMRL's own, and error messages that come from Python itself (regular expressions, string formats) are worded by MMRL.
+
+#### 7b. Running downloads (next)
+
+- The run loop: discovery, `--playlist-items`, filters, the download archive, `--print`, simulation, JSON output, progress output and templates, and post-processing.
+
+#### 7c. The rest of the command
+
+- `--exec`, `--concat-playlist`, `-F` and the other listing options, and a compatibility table with every yt-dlp option and MMRL's status for it.
 
 ### 8. Authentication and cookies
 
