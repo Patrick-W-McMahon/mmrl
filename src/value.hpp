@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -113,6 +114,12 @@ private:
 
 /* Writes v as compact JSON. Strings must already be valid UTF-8. */
 void write_json(const Value &v, std::string &out);
+
+/* Reads strict JSON into out. Returns false, leaving out alone, on bad input. */
+bool read_json(std::string_view text, Value &out);
+
+/* A double as Python's repr writes it: "30.0", "1e-05", "inf", "nan". */
+std::string python_float(double d);
 
 }  // namespace mmrl
 

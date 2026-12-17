@@ -57,6 +57,8 @@ set(MMRL_SOURCES
     src/format_select.cpp
     src/selection.cpp
     src/json_write.cpp
+    src/json_read.cpp
+    src/outtmpl.cpp
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp
@@ -123,4 +125,14 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_format_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_format_test COMMAND mmrl_format_test)
+
+    # Output templates are checked against cases yt-dlp itself wrote.
+    add_executable(mmrl_outtmpl_test tests/outtmpl_test.cpp src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_outtmpl_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_outtmpl_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_outtmpl_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_outtmpl_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_outtmpl_test COMMAND mmrl_outtmpl_test)
 endif()

@@ -100,6 +100,18 @@ void write_double(double d, std::string &out) {
     }
 }
 
+}  // namespace
+
+std::string python_float(double d) {
+    std::string out;
+    if (std::isnan(d)) return "nan";
+    if (std::isinf(d)) return d < 0 ? "-inf" : "inf";
+    write_double(d, out);
+    return out;
+}
+
+namespace {
+
 void write_value(const Value &v, std::string &out) {
     switch (v.type()) {
         case Value::Type::Null: out += "null"; break;
