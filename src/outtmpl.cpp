@@ -8,6 +8,8 @@
 #include "internal.hpp"
 
 #include <algorithm>
+#include <cctype>
+#include <clocale>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
