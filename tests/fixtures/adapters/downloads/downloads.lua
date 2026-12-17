@@ -1,0 +1,52 @@
+-- Test adapter for downloading. Each path picks a case; the test's fetch
+-- callback serves the media from tests/fixtures/downloads.
+local ISM = [[<?xml version="1.0"?>
+<SmoothStreamingMedia MajorVersion="2" MinorVersion="0" TimeScale="10000000" Duration="40000000">
+ <StreamIndex Type="video" Name="video" Chunks="2" QualityLevels="1" Url="QualityLevels({bitrate})/Fragments(video={start time})">
+  <QualityLevel Index="0" Bitrate="1000000" FourCC="H264" MaxWidth="1280" MaxHeight="720" CodecPrivateData="000000016742E01E0000000168CE3880"/>
+  <c t="0" d="20000000"/>
+  <c d="20000000"/>
+ </StreamIndex>
+</SmoothStreamingMedia>]]
+
+local function one(url, extra)
+  local m = { kind = "video", url = url, ext = "mp4", vcodec = "avc1.64001f", acodec = "mp4a.40.2", height = 360 }
+  for k, v in pairs(extra or {}) do m[k] = v end
+  return { m }
+end
+
+return {
+  name = "downloads",
+  hosts = { "dl.example" },
+  extract = function(url)
+    local case = url:match("^https://dl%.example/watch/(.*)$")
+    if case == nil then return nil end
+    local base = { id = case, title = "Clip " .. case }
+    if case == "http" or case == "flaky" or case == "cut" or case == "norange" or case == "missing" or case == "empty" then
+      base.media = one("https://dl.example/files/" .. case .. ".bin")
+    elseif case == "merge" then
+      base.media = {
+        { kind = "video", url = "https://dl.example/files/video.bin", ext = "mp4", vcodec = "avc1.64001f", acodec = "none", height = 720 },
+        { kind = "audio", url = "https://dl.example/files/audio.bin", ext = "m4a", vcodec = "none", acodec = "mp4a.40.2", abr_kbps = 128 },
+      }
+    elseif case == "hls" or case == "sample-aes" then
+      local name = case == "hls" and "media.m3u8" or "sample-aes.m3u8"
+      base.media = one("https://dl.example/hls/" .. name, { protocol = "hls", ext = "mp4" })
+    elseif case == "dash" then
+      base.media = one("https://dl.example/dash/manifest.mpd", {
+        protocol = "dash", fragment_base_url = "https://dl.example/dash/",
+        fragments = { { path = "init.mp4" }, { path = "1.m4s", duration = 2 }, { path = "2.m4s", duration = 2 },
+                      { url = "https://dl.example/dash/3.m4s", duration = 2 } } })
+    elseif case == "dash-gap" then
+      base.media = one("https://dl.example/dash/manifest.mpd", {
+        protocol = "dash", fragment_base_url = "https://dl.example/dash/",
+        fragments = { { path = "init.mp4" }, { path = "gone.m4s" }, { path = "2.m4s" } } })
+    elseif case == "ism" then
+      local media = mmrl.ism_formats(ISM, "https://dl.example/ism/v.ism/Manifest", { id = "mss" })
+      base.media = media
+    else
+      return nil
+    end
+    return base
+  end,
+}

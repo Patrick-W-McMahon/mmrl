@@ -103,7 +103,7 @@ Each entry in `media`:
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels |
 | `bitrate_kbps` | number, optional | Kilobits per second |
-| `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
+| `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest, `"ism"` for Smooth Streaming. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
 | `vcodec`, `acodec` | string, optional | Codec names such as `"avc1.64001F"` or `"mp4a.40.2"`, or `"none"` when the stream has no video or no audio |
 | `fps` | number, optional | Frames per second |
 | `abr_kbps`, `vbr_kbps` | number, optional | Audio and video bitrates; `bitrate_kbps` is the total |
@@ -118,6 +118,10 @@ Each entry in `media`:
 | `source_preference` | number, optional | Higher for a better source, such as an original upload over a re-encode |
 | `dynamic_range` | string, optional | `"SDR"`, `"HDR10"`, `"HDR10+"`, `"HDR12"`, `"HLG"` or `"DV"`. Video formats without it count as SDR. |
 | `has_drm` | boolean, optional | `true` for DRM-protected streams. MMRL lists them but never selects them. |
+| `manifest_url` | string, optional | The manifest the format came from, when `url` points elsewhere |
+| `fragments` | list, optional | For `"dash"`, `"hls"` and `"ism"`: the pieces to download in order, each `{ url = ... }` or `{ path = ... }` with an optional `duration` in seconds. The manifest helpers fill this in for you. |
+| `fragment_base_url` | string, optional | What fragment `path`s are resolved against. Required when any fragment uses `path`. |
+| `container` | string, optional | yt-dlp's container hint, such as `"mp4_dash"` or `"webm_dash"` |
 
 These fields feed format sorting, which works like yt-dlp's `-S`. Leave out what the site does not say; MMRL ranks formats by resolution, codecs and bitrates without them.
 
@@ -161,7 +165,21 @@ MMRL adds a global `mmrl` table:
 | `mmrl.json_decode(text)` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. Raises an error on invalid JSON. |
 | `mmrl.html_unescape(text)` | Text with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric character references decoded. |
 | `mmrl.adapter_for(url)` | The name of the adapter that would handle `url`, or `nil` (generic discovery does not count). Useful to decide whether an embedded player is worth a `"url"` result. |
+| `mmrl.m3u8_formats(text, url [, options])` | Two tables, `media` and `subtitles`, from an HLS playlist, ready to return; or `nil` and a message. `url` is where the playlist came from. |
+| `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. |
+| `mmrl.ism_formats(text, url [, options])` | The same for a Smooth Streaming manifest. |
 | `mmrl.null` | A value that stands for JSON `null`. |
+
+The manifest helpers follow yt-dlp's `_extract_m3u8_formats`, `_extract_mpd_formats` and `_extract_ism_formats` and are checked against them. They take an `options` table with `id` (yt-dlp's `m3u8_id`, `mpd_id` or `ism_id`, used as the start of each format id), `ext` (HLS only), `preference`, `quality` and `live` (HLS only). They can only be called from `extract`. You fetch the manifest yourself, so you choose its headers:
+
+```lua
+local r = mmrl.fetch(manifest_url, { require_ok = true })
+local media, subtitles = mmrl.m3u8_formats(r.body, r.url, { id = "hls" })
+if media == nil then error(subtitles) end
+return { id = id, title = title, media = media, subtitles = subtitles }
+```
+
+DRM-protected formats come back with `has_drm = true`. They are listed but never selected or downloaded.
 
 Adapters never open network connections. `mmrl.fetch` checks the URL and the options, then asks the host's fetch callback, or the built-in transport, to make the request. URLs with credentials (`user:password@`) are refused, the fragment is never sent, and bytes outside printable ASCII are percent-encoded.
 

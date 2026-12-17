@@ -23,18 +23,18 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | --- | --- | --- | --- |
 | Extractor framework | Per-site extractors, URL matching, plugins | Done: Lua adapters, host-name matching, sandbox, limits | 1 |
 | Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Done: embedded players on sites an adapter handles are followed into that adapter | 2, 3 |
-| Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Done: built-in transport, redirects, timeouts, headers, POST, proxies. Retries, rate limits and IP version choice come with downloading | 2, 5 |
+| Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Done: built-in transport, redirects, timeouts, stall timeouts, headers, POST, proxies, download retries and rate limits. IP version choice comes with the CLI | 2, 5, 7 |
 | Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Done: yt-dlp's info fields, checked strictly, with derived fields such as `upload_date` and `duration_string` | 3 |
 | Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Done: playlist results, url entries, pages on demand. `--playlist-items`, reverse and random order come with the CLI | 3, 7 |
 | Search | `ytsearch:`-style prefixes | Done: `prefix:`, `prefixN:` and `prefixall:` routed to the adapter that offers the prefix | 3 |
 | JSON output | `-j`, `-J`, `--print`, `--simulate` | Done in the API: `mmrl_result_json` and, after selection, `mmrl_selection_json`, in the shape of `yt-dlp -J` with `requested_formats` and `requested_downloads`. The options come with the CLI | 3, 4, 7 |
 | Formats | Multiple formats per item, `-F` listing | Done in the API: codecs, frame rate, bitrates, sample rate, channels, sizes, protocol. `-F` comes with the CLI | 3, 7 |
 | Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Done in the API, same syntax and defaults: `mmrl_select_formats`. The options come with the CLI | 4, 7 |
-| HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Planned | 5 |
-| Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Planned | 5 |
-| HLS AES-128 | Segments whose key the playlist itself serves | Planned | 5 |
-| Output templates | `-o` with fields, paths, filename sanitizing, `--restrict-filenames` | Planned | 5 |
-| Merging | Video and audio into one file with ffmpeg | Planned | 6 |
+| HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Done in the API: `mmrl_download_selection` | 5 |
+| Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Done in the API: HLS, DASH and ISM manifests and fragment downloads with resume, live HLS. Live from start and concurrent fragments are planned | 5, 7 |
+| HLS AES-128 | Segments whose key the playlist itself serves | Done | 5 |
+| Output templates | `-o` with fields, paths, filename sanitizing, `--restrict-filenames` | Done in the API: yt-dlp's template syntax and filename rules, checked against yt-dlp | 5 |
+| Merging | Video and audio into one file with ffmpeg | Next: streams are downloaded to yt-dlp's `.fNNN` names, ready to merge | 6 |
 | Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Planned | 6 |
 | Subtitles | List, download, automatic captions, convert formats | Planned | 6 |
 | Comments and live chat | Download as JSON | Planned | 6 |
@@ -105,12 +105,25 @@ Moved to later milestones: `--playlist-items`, reverse and random order, and `-F
 
 Known differences: a selector nested more than 64 levels deep, or longer than 4096 characters, is rejected. A decimal filter value such as `[fps>29.97]` is compared as written, where yt-dlp drops the fraction.
 
-### 5. Downloading
+### 5. Downloading (done)
 
-- HTTP downloads with resume, retries, `.part` files and rate limits.
-- HLS and DASH (and ISM) with concurrent fragments, live streams and AES-128 HLS keys served by the playlist.
-- Output templates and filename sanitizing, with Windows path rules.
-- Progress callbacks in the C API.
+- Output templates: yt-dlp's `-o` syntax with conversions, date formats, math, alternatives, defaults, replacements and nested fields, plus its filename sanitizing, `--restrict-filenames` and `--windows-filenames`. Checked against yt-dlp with generated cases.
+- HLS, DASH and Smooth Streaming manifests read as yt-dlp reads them, and `mmrl.m3u8_formats`, `mmrl.mpd_formats` and `mmrl.ism_formats` for adapters. Checked against yt-dlp with about 8,000 generated cases.
+- HTTP downloads with `.part` files, resume, chunks, retries, rate limits and size limits, checking each answer's `Content-Range`.
+- Fragment downloads for HLS, DASH and ISM, resumable through a `.ytdl` file, with fragment retries and skipping. HLS segment lists, Smooth Streaming headers and AES-128 keys are checked against yt-dlp; AES is also checked against the FIPS-197 and SP 800-38A test vectors. Live HLS streams are followed until they end.
+- C API: `mmrl_download_selection` with a progress callback that can stop a download, `mmrl_prepare_filename`, new status `MMRL_ERR_CANCELLED`. ABI version 6, library version 0.5.0.
+- The transport streams bodies to disk and has a stall timeout, so a large file is not held in memory or cut off by the request timeout.
+- Tests against a fake server: resume, cancel, retries, dropped connections, servers that ignore ranges, chunks, merges, HLS with keys, DASH gaps and ISM headers.
+
+Known differences from yt-dlp:
+
+- Fragments download one at a time; `--concurrent-fragments` and `--live-from-start` come with the CLI. Each fragment is held in memory (up to 1 GiB) before it is written.
+- The `.ytdl` resume file has MMRL's own fields, so yt-dlp and MMRL cannot resume each other's fragment downloads.
+- When an HLS download resumes, yt-dlp numbers the remaining segments from the first, so a segment's default IV can come out wrong; MMRL keeps each segment's own media sequence and byte range.
+- A fragment URL that starts with `//` takes the playlist's scheme; yt-dlp fetches it over plain http.
+- DASH segment templates take integer and string formats such as `$Number%05d$`; float formats are rejected. Fragmented subtitles and storyboards are left out.
+- Output templates: no Unicode normalization for the `U` conversion, no `~` expansion, no writing to standard output (`-o -`). Windows device names such as `CON` are made safe on every system; `%x`, `%o` and `%q` work. Case conversions only change ASCII letters.
+- Smooth Streaming language codes must be ASCII. Where a manifest has a duration that yt-dlp fails on, MMRL leaves the duration out.
 
 ### 6. Post-processing
 

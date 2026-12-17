@@ -44,8 +44,9 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 3. Done: built-in HTTP transport (WinHTTP or libcurl) and generic discovery for direct media, HTML5 players, Open Graph and JSON-LD.
 4. Done: the full info model, playlists, search, embeds and yt-dlp-compatible JSON output.
 5. Done: format selection and sorting with yt-dlp's `-f` and `-S` syntax and defaults.
-6. Next: downloading over HTTP, HLS and DASH, with resume, retries and output templates.
-7. Then: post-processing with ffmpeg, the `mmrl` command, authentication and site coverage.
+6. Done: downloading over HTTP, HLS, DASH and Smooth Streaming, with resume, retries, progress, AES-128 HLS keys and yt-dlp's output templates.
+7. Next: merging and post-processing with an external ffmpeg.
+8. Then: the `mmrl` command, authentication and cookies, and site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 

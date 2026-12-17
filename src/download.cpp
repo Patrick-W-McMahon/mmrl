@@ -1,0 +1,953 @@
+/*
+ * Downloading (mmrl_download_selection): plain HTTP with resume, retries,
+ * chunks and a rate limit, and the fragmented protocols, HLS (with
+ * AES-128), DASH and Smooth Streaming, the way yt-dlp's HttpFD, HlsFD,
+ * DashSegmentsFD and IsmFD do it. Nothing here touches DRM: protected
+ * formats are refused before any request.
+ */
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+#include <ctime>
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <new>
+#include <optional>
+#include <string>
+#include <system_error>
+#include <thread>
+#include <vector>
+
+#include "aes.hpp"
+#include "internal.hpp"
+#include "manifest.hpp"
+#include "outtmpl.hpp"
+#include "piff.hpp"
+
+struct mmrl_download {
+    std::string filename;
+    std::vector<std::string> files;
+    bool needs_merge = false;
+};
+
+namespace mmrl {
+namespace {
+
+namespace fs = std::filesystem;
+using Clock = std::chrono::steady_clock;
+
+constexpr const char *kDefaultTemplate = "%(title)s [%(id)s].%(ext)s";
+constexpr std::size_t kMaxFragmentBytes = std::size_t(1) << 30;     /* One fragment is held in memory. */
+constexpr std::size_t kMaxPlaylistBytes = 16u * 1024 * 1024;
+constexpr std::size_t kMaxKeyBytes = 4096;
+constexpr int kLiveIdleReloads = 10; /* A live playlist that stops growing for this many reloads is done. */
+
+fs::path path_from_utf8(const std::string &utf8) {
+#if defined(__cpp_char8_t)
+    return fs::path(std::u8string(utf8.begin(), utf8.end()));
+#else
+    return fs::u8path(utf8);
+#endif
+}
+
+std::string lower(std::string s) {
+    for (char &c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+
+/* The last value of a response header (redirects can leave earlier ones). */
+std::optional<std::string> header(const mmrl_fetch_sink &sink, const char *name) {
+    std::optional<std::string> found;
+    for (const auto &h : sink.headers) {
+        if (lower(h.first) == name) found = h.second;
+    }
+    return found;
+}
+
+std::optional<unsigned long long> parse_ull(std::string_view s) {
+    while (!s.empty() && (s.front() == ' ' || s.front() == '\t')) s.remove_prefix(1);
+    while (!s.empty() && (s.back() == ' ' || s.back() == '\t')) s.remove_suffix(1);
+    if (s.empty() || s.size() > 19) return std::nullopt;
+    unsigned long long v = 0;
+    for (char c : s) {
+        if (c < '0' || c > '9') return std::nullopt;
+        v = v * 10 + static_cast<unsigned long long>(c - '0');
+    }
+    return v;
+}
+
+/* Content-Range: "bytes 100-199/1000", or a star in place of the range when it does not fit. */
+struct ContentRange {
+    std::optional<unsigned long long> start, end, total;
+};
+
+ContentRange parse_content_range(const std::string &value) {
+    ContentRange out;
+    std::string_view v = value;
+    if (lower(std::string(v.substr(0, 6))) != "bytes ") return out;
+    v.remove_prefix(6);
+    std::size_t slash = v.find('/');
+    if (slash == std::string_view::npos) return out;
+    std::string_view range = v.substr(0, slash), total = v.substr(slash + 1);
+    if (total != "*") out.total = parse_ull(total);
+    std::size_t dash = range.find('-');
+    if (range != "*" && dash != std::string_view::npos) {
+        out.start = parse_ull(range.substr(0, dash));
+        out.end = parse_ull(range.substr(dash + 1));
+    }
+    return out;
+}
+
+struct Options {
+    std::string output_template = kDefaultTemplate;
+    std::string output_dir;
+    std::string na_placeholder = "NA";
+    unsigned int flags = 0;
+    unsigned int retries = 10;
+    unsigned int fragment_retries = 10;
+    unsigned long long rate_limit = 0;
+    unsigned long long chunk_size = 0;
+    unsigned long long min_filesize = 0;
+    unsigned long long max_filesize = 0;
+    unsigned long stall_timeout_ms = 20000;
+    mmrl_progress_fn progress = nullptr;
+    void *progress_user_data = nullptr;
+};
+
+Options read_options(const mmrl_download_options *in) {
+    Options o;
+    if (!in) return o;
+    if (in->struct_size < sizeof(mmrl_download_options)) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "options.struct_size is too small: call mmrl_download_options_init");
+    }
+    if (in->output_template) {
+        if (!*in->output_template) throw Error(MMRL_ERR_INVALID_ARGUMENT, "output_template is empty");
+        o.output_template = in->output_template;
+    }
+    if (in->output_dir) o.output_dir = in->output_dir;
+    if (in->na_placeholder) o.na_placeholder = in->na_placeholder;
+    for (const std::string *s : {&o.output_template, &o.output_dir, &o.na_placeholder}) {
+        if (!is_valid_utf8(*s)) throw Error(MMRL_ERR_INVALID_ARGUMENT, "download options must be UTF-8");
+    }
+    o.flags = in->flags;
+    o.retries = in->retries;
+    o.fragment_retries = in->fragment_retries;
+    o.rate_limit = in->rate_limit;
+    o.chunk_size = in->http_chunk_size;
+    o.min_filesize = in->min_filesize;
+    o.max_filesize = in->max_filesize;
+    o.stall_timeout_ms = in->stall_timeout_ms;
+    o.progress = in->progress;
+    o.progress_user_data = in->progress_user_data;
+    return o;
+}
+
+TemplateOptions template_options(const Options &o) {
+    TemplateOptions t;
+    t.restrict_filenames = (o.flags & MMRL_DOWNLOAD_RESTRICT_FILENAMES) != 0;
+    t.windows_filenames = (o.flags & MMRL_DOWNLOAD_WINDOWS_FILENAMES) != 0;
+    t.no_windows_filenames = (o.flags & MMRL_DOWNLOAD_NO_WINDOWS_FILENAMES) != 0;
+    t.na_placeholder = o.na_placeholder;
+    return t;
+}
+
+bool windows_names(const Options &o) {
+#ifdef _WIN32
+    (void)o;
+    return true;
+#else
+    return (o.flags & MMRL_DOWNLOAD_WINDOWS_FILENAMES) != 0;
+#endif
+}
+
+/* yt-dlp's prepare_filename: the template, then the -P directory, then sanitize_path. */
+std::string prepare_filename(const mmrl_selection::Download &d, const Options &o) {
+    std::string name = evaluate_template(o.output_template, d.info, template_options(o));
+    if (name.empty()) throw Error(MMRL_ERR_INVALID_ARGUMENT, "the output template gave an empty file name");
+    if (name == "-") throw Error(MMRL_ERR_INVALID_ARGUMENT, "MMRL cannot download to standard output");
+    if (!o.output_dir.empty()) {
+        fs::path joined = path_from_utf8(o.output_dir) / path_from_utf8(name);
+        auto u8 = joined.u8string();
+        name.assign(u8.begin(), u8.end());
+    }
+    return sanitize_path(name, windows_names(o));
+}
+
+/* os.path.splitext on the last path part. */
+std::pair<std::string, std::string> split_ext(const std::string &path) {
+    std::size_t sep = path.find_last_of("/\\");
+    std::size_t base = sep == std::string::npos ? 0 : sep + 1;
+    std::size_t dot = path.rfind('.');
+    if (dot == std::string::npos || dot <= base) return {path, ""};
+    /* A leading dot (".bashrc") is not an extension, nor are dots before it. */
+    bool all_dots = true;
+    for (std::size_t i = base; i < dot; ++i) all_dots = all_dots && path[i] == '.';
+    if (all_dots) return {path, ""};
+    return {path.substr(0, dot), path.substr(dot)};
+}
+
+/* yt-dlp names each stream of a merge "<name>.f<format_id>.<ext>". */
+std::string stream_filename(const std::string &final_name, const std::string &merged_ext, const std::string &stream_ext,
+                            const std::string &format_id) {
+    /* correct_ext: swap the extension for the stream's when it is the merged one. */
+    auto [stem, ext] = split_ext(final_name);
+    std::string corrected = (ext.size() > 1 && ext.substr(1) == merged_ext ? stem : final_name) + "." + stream_ext;
+    /* prepend_extension(name, "f" + id, stream_ext). */
+    auto [stem2, ext2] = split_ext(corrected);
+    if (ext2.size() > 1 && ext2.substr(1) == stream_ext) return stem2 + ".f" + format_id + ext2;
+    return corrected + ".f" + format_id;
+}
+
+/* ---- One download job ---- */
+
+struct Cancelled {};
+
+class Job {
+public:
+    Job(mmrl_instance &instance, const Options &options) : inst_(instance), opt_(options) {
+        if (instance.fetcher.builtin) {
+            transport_ = instance.transport;
+            transport_.timeout_ms = 0;
+            transport_.stall_timeout_ms = options.stall_timeout_ms;
+        }
+    }
+
+    void download_stream(const MediaCandidate &media, const std::string &filename, std::size_t stream, std::size_t streams,
+                         bool live, std::vector<std::string> &files);
+
+private:
+    struct Response {
+        int status = 0;
+        std::string final_url;
+        std::vector<std::pair<std::string, std::string>> headers;
+        std::string body;
+    };
+
+    mmrl_status fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
+                      mmrl_fetch_sink &sink);
+    std::string fetch_body(const std::string &url, std::size_t max_bytes,
+                           std::optional<std::pair<long long, long long>> range = std::nullopt);
+
+    void http(const std::string &url, const std::string &filename);
+    void fragments(const MediaCandidate &media, const std::string &filename, bool live);
+
+    void begin(const std::string &filename, std::size_t stream, std::size_t streams);
+    void report(mmrl_progress_status status, bool force);
+
+    mmrl_instance &inst_;
+    const Options &opt_;
+    TransportConfig transport_;
+
+    /* Progress for the file being written. */
+    mmrl_progress progress_{};
+    std::string progress_name_;
+    Clock::time_point started_{};
+    Clock::time_point last_report_{};
+    unsigned long long session_bytes_ = 0; /* Fetched in this call, for speed and the rate limit. */
+};
+
+mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
+                       mmrl_fetch_sink &sink) {
+    if (!inst_.fetcher.fetch) {
+        throw Error(MMRL_ERR_FETCH, "no fetch callback was given and this build has no built-in transport");
+    }
+    std::optional<Url> parsed = parse_http_url(url);
+    if (!parsed) throw Error(MMRL_ERR_FETCH, "cannot download from " + url + ": not an http(s) URL");
+    parsed->has_fragment = false;
+    parsed->fragment.clear();
+    std::string target = wire_url(parsed->str());
+    sink.request_headers = request_headers;
+    sink.request_headers.emplace_back("Accept-Encoding", "identity");
+    std::sort(sink.request_headers.begin(), sink.request_headers.end());
+    void *user_data = inst_.fetcher.builtin ? static_cast<void *>(&transport_) : inst_.fetcher.user_data;
+    return inst_.fetcher.fetch(user_data, target.c_str(), &sink);
+}
+
+/* A small response held in memory: a playlist, a key or a fragment. Throws Error on failure. */
+std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::optional<std::pair<long long, long long>> range) {
+    mmrl_fetch_sink sink;
+    sink.max_bytes = max_bytes;
+    std::vector<std::pair<std::string, std::string>> headers;
+    if (range) headers.emplace_back("Range", "bytes=" + std::to_string(range->first) + "-" + std::to_string(range->second - 1));
+    mmrl_status status = fetch(url, headers, sink);
+    if (sink.overflow) throw Error(MMRL_ERR_LIMIT, "the response from " + url + " is too large");
+    if (status != MMRL_OK) {
+        throw Error(MMRL_ERR_FETCH, "fetching " + url + " failed" + (sink.error.empty() ? "" : ": " + sink.error));
+    }
+    if (sink.status < 200 || sink.status > 299) {
+        throw Error(MMRL_ERR_FETCH, "HTTP " + std::to_string(sink.status) + " from " + url);
+    }
+    if (range && sink.status == 200) {
+        /* The server sent the whole file: cut out the range, as a client must. */
+        if (static_cast<unsigned long long>(range->second) > sink.body.size()) {
+            throw Error(MMRL_ERR_FETCH, "the server ignored the byte range for " + url);
+        }
+        return sink.body.substr(static_cast<std::size_t>(range->first), static_cast<std::size_t>(range->second - range->first));
+    }
+    return std::move(sink.body);
+}
+
+void Job::begin(const std::string &filename, std::size_t stream, std::size_t streams) {
+    progress_ = mmrl_progress{};
+    progress_.struct_size = sizeof progress_;
+    progress_name_ = filename;
+    progress_.filename = progress_name_.c_str();
+    progress_.stream_index = stream;
+    progress_.stream_count = streams;
+    progress_.speed = -1;
+    progress_.eta = -1;
+    started_ = Clock::now();
+    last_report_ = Clock::time_point{};
+    session_bytes_ = 0;
+}
+
+void Job::report(mmrl_progress_status status, bool force) {
+    Clock::time_point now = Clock::now();
+    if (!force && now - last_report_ < std::chrono::milliseconds(100)) return;
+    last_report_ = now;
+    progress_.status = status;
+    progress_.elapsed = std::chrono::duration<double>(now - started_).count();
+    progress_.speed = progress_.elapsed > 0.05 ? static_cast<double>(session_bytes_) / progress_.elapsed : -1;
+    unsigned long long total = progress_.total_bytes ? progress_.total_bytes : progress_.total_bytes_estimate;
+    progress_.eta = (progress_.speed > 0 && total >= progress_.downloaded_bytes)
+                        ? static_cast<double>(total - progress_.downloaded_bytes) / progress_.speed
+                        : -1;
+    if (status != MMRL_PROGRESS_DOWNLOADING) progress_.eta = 0;
+    if (opt_.progress && opt_.progress(opt_.progress_user_data, &progress_) != 0) throw Cancelled{};
+}
+
+/* ---- Files ---- */
+
+void ensure_parent(const fs::path &path) {
+    fs::path parent = path.parent_path();
+    if (parent.empty()) return;
+    std::error_code ec;
+    fs::create_directories(parent, ec);
+    if (ec) throw Error(MMRL_ERR_IO, "cannot create the folder for the download: " + ec.message());
+}
+
+unsigned long long file_size_or_zero(const fs::path &p) {
+    std::error_code ec;
+    auto size = fs::file_size(p, ec);
+    return ec ? 0 : static_cast<unsigned long long>(size);
+}
+
+void remove_quietly(const fs::path &p) {
+    std::error_code ec;
+    fs::remove(p, ec);
+}
+
+void move_into_place(const fs::path &from, const fs::path &to) {
+    if (from == to) return;
+    std::error_code ec;
+    fs::rename(from, to, ec);
+    if (ec) {
+        /* Windows will not rename over an existing file. */
+        fs::remove(to, ec);
+        fs::rename(from, to, ec);
+        if (ec) throw Error(MMRL_ERR_IO, "cannot rename the finished download: " + ec.message());
+    }
+}
+
+/* ---- HTTP ---- */
+
+bool retryable_status(int status) { return status >= 500 || status == 408 || status == 429; }
+
+void Job::http(const std::string &url, const std::string &filename) {
+    const bool use_part = !(opt_.flags & MMRL_DOWNLOAD_NO_PART);
+    const fs::path final_path = path_from_utf8(filename);
+    const fs::path part_path = use_part ? path_from_utf8(filename + ".part") : final_path;
+    ensure_parent(final_path);
+    if (opt_.flags & MMRL_DOWNLOAD_NO_CONTINUE) remove_quietly(part_path);
+
+    unsigned long long resume = file_size_or_zero(part_path);
+    std::optional<unsigned long long> total;
+    unsigned int failures = 0;
+    bool chunking = opt_.chunk_size > 0;
+
+    for (;;) {
+        progress_.downloaded_bytes = resume;
+        if (total && resume >= *total) break;
+
+        /* What to ask for: everything from resume, or the next chunk. */
+        std::optional<unsigned long long> range_end;
+        if (chunking) range_end = resume + opt_.chunk_size - 1;
+        if (total && range_end && *range_end >= *total) range_end = *total - 1;
+        bool ranged = resume > 0 || range_end.has_value();
+
+        std::vector<std::pair<std::string, std::string>> headers;
+        if (ranged) {
+            headers.emplace_back("Range", "bytes=" + std::to_string(resume) + "-" + (range_end ? std::to_string(*range_end) : ""));
+        }
+
+        mmrl_fetch_sink sink;
+        std::ofstream out;
+        bool started = false;      /* The response was accepted and the file opened. */
+        bool restart = false;      /* The server sent the whole file: write it from the start. */
+        bool range_done = false;   /* 416 for a file that is already complete. */
+        bool mismatch = false;     /* 206 for another range than asked: the partial file can't be trusted. */
+        unsigned long long got = 0;
+        std::optional<unsigned long long> response_total;
+        std::string reject; /* Why the response was not used. */
+
+        sink.writer = [&](const void *data, std::size_t size) -> mmrl_status {
+            if (!started) {
+                started = true;
+                int status = sink.status;
+                if (status == 206 && ranged) {
+                    std::optional<std::string> cr = header(sink, "content-range");
+                    ContentRange range = cr ? parse_content_range(*cr) : ContentRange{};
+                    if (!range.start || *range.start != resume) {
+                        mismatch = true;
+                        reject = "the server sent a different byte range";
+                        return MMRL_ERR_FETCH;
+                    }
+                    if (range.total) response_total = range.total;
+                } else if (status >= 200 && status <= 299) {
+                    if (ranged && resume > 0) restart = true;
+                    if (ranged) chunking = false; /* The server ignores ranges: take it in one go. */
+                    if (std::optional<std::string> cl = header(sink, "content-length")) response_total = parse_ull(*cl);
+                } else {
+                    reject = "HTTP " + std::to_string(status);
+                    return MMRL_ERR_FETCH;
+                }
+                if (restart) resume = 0;
+                if (response_total) {
+                    if (opt_.min_filesize && *response_total < opt_.min_filesize) {
+                        reject = "the file is smaller than the minimum size";
+                        return MMRL_ERR_LIMIT;
+                    }
+                    if (opt_.max_filesize && *response_total > opt_.max_filesize) {
+                        reject = "the file is larger than the maximum size";
+                        return MMRL_ERR_LIMIT;
+                    }
+                    progress_.total_bytes = *response_total;
+                }
+                out.open(part_path, std::ios::binary | (restart || resume == 0 ? std::ios::trunc : std::ios::app));
+                if (!out) {
+                    reject = "cannot write " + filename;
+                    return MMRL_ERR_IO;
+                }
+                progress_.downloaded_bytes = resume;
+            }
+            out.write(static_cast<const char *>(data), static_cast<std::streamsize>(size));
+            if (!out) {
+                reject = "cannot write " + filename;
+                return MMRL_ERR_IO;
+            }
+            got += size;
+            session_bytes_ += size;
+            progress_.downloaded_bytes = resume + got;
+            if (opt_.max_filesize && progress_.downloaded_bytes > opt_.max_filesize) {
+                reject = "the file is larger than the maximum size";
+                return MMRL_ERR_LIMIT;
+            }
+            try {
+                report(MMRL_PROGRESS_DOWNLOADING, false);
+            } catch (const Cancelled &) {
+                return MMRL_ERR_CANCELLED;
+            }
+            if (opt_.rate_limit) {
+                double should = static_cast<double>(session_bytes_) / static_cast<double>(opt_.rate_limit);
+                double took = std::chrono::duration<double>(Clock::now() - started_).count();
+                if (should > took) std::this_thread::sleep_for(std::chrono::duration<double>(std::min(should - took, 5.0)));
+            }
+            return MMRL_OK;
+        };
+
+        mmrl_status status = fetch(url, headers, sink);
+        out.close();
+        if (status == MMRL_ERR_CANCELLED || sink.write_status == MMRL_ERR_CANCELLED) throw Cancelled{};
+        if (sink.write_status == MMRL_ERR_LIMIT) throw Error(MMRL_ERR_LIMIT, reject + ": " + url);
+        if (sink.write_status == MMRL_ERR_IO) throw Error(MMRL_ERR_IO, reject);
+        if (mismatch) {
+            if (failures >= opt_.retries) throw Error(MMRL_ERR_FETCH, "downloading " + url + " failed: " + reject);
+            ++failures;
+            remove_quietly(part_path);
+            resume = 0;
+            total.reset();
+            chunking = false;
+            continue;
+        }
+
+        if (status == MMRL_OK && !started) {
+            /* No body: an empty file, a 416 or an error status. */
+            if (sink.status == 416 && resume > 0) {
+                std::optional<std::string> cr = header(sink, "content-range");
+                ContentRange range = cr ? parse_content_range(*cr) : ContentRange{};
+                if (range.total && *range.total == resume) {
+                    range_done = true;
+                } else {
+                    /* The partial file doesn't fit the server's: start over. */
+                    remove_quietly(part_path);
+                    resume = 0;
+                    total.reset();
+                    continue;
+                }
+            } else if (sink.status >= 200 && sink.status <= 299) {
+                /* An empty body: an empty file, or nothing left to fetch. */
+                std::ofstream touch(part_path, std::ios::binary | std::ios::app);
+                if (!touch) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+                total = resume;
+                break;
+            } else {
+                reject = "HTTP " + std::to_string(sink.status);
+            }
+        }
+
+        if (range_done) break;
+        if (started && sink.write_status == MMRL_OK) {
+            resume += got;
+            if (response_total) total = *response_total;
+            if (status == MMRL_OK) {
+                failures = 0;
+                if (!total) break;                    /* No size given: whatever came is the file. */
+                if (resume >= *total) break;
+                if (chunking) continue;               /* Next chunk. */
+                /* Short body: fall through and retry from where it stopped. */
+                reject = "the connection closed early";
+            }
+        }
+        bool can_retry = reject.empty() || reject.rfind("HTTP ", 0) != 0 || retryable_status(sink.status);
+        if (!can_retry || failures >= opt_.retries) {
+            std::string why = !reject.empty() ? reject : !sink.error.empty() ? sink.error : mmrl_status_string(status);
+            throw Error(MMRL_ERR_FETCH, "downloading " + url + " failed: " + why);
+        }
+        ++failures;
+        resume = file_size_or_zero(part_path);
+    }
+
+    if (total && file_size_or_zero(part_path) != *total) {
+        throw Error(MMRL_ERR_FETCH, "the download of " + url + " has the wrong size");
+    }
+    progress_.downloaded_bytes = file_size_or_zero(part_path);
+    if (!progress_.total_bytes) progress_.total_bytes = progress_.downloaded_bytes;
+    move_into_place(part_path, final_path);
+    report(MMRL_PROGRESS_FINISHED, true);
+}
+
+/* ---- Fragments ---- */
+
+struct FragmentSpec {
+    std::string url;
+    std::optional<std::pair<long long, long long>> range;
+    std::string method = "NONE"; /* HLS: "AES-128" to decrypt. */
+    std::string key_uri;
+    std::optional<std::string> iv;
+    long long media_sequence = 0;
+    bool is_init = false;
+    std::optional<double> duration;
+};
+
+/* The .ytdl file beside a .part: how many fragments are in it and how long it is. */
+struct FragmentState {
+    long long index = 0;
+    unsigned long long part_size = 0;
+};
+
+std::optional<FragmentState> read_state(const fs::path &path) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in) return std::nullopt;
+    std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    Value root;
+    if (!read_json(text, root) || !root.is_object()) return std::nullopt;
+    const Value *dl = root.find("downloader");
+    if (!dl || !dl->is_object()) return std::nullopt;
+    const Value *current = dl->find("current_fragment");
+    const Value *index = current && current->is_object() ? current->find("index") : nullptr;
+    const Value *size = dl->find("mmrl_part_size");
+    if (!index || !index->is_number() || !size || !size->is_number()) return std::nullopt;
+    FragmentState s;
+    s.index = static_cast<long long>(index->as_double());
+    s.part_size = static_cast<unsigned long long>(size->as_double());
+    if (s.index < 0) return std::nullopt;
+    return s;
+}
+
+void write_state(const fs::path &path, const FragmentState &s) {
+    Value current = Value::object();
+    current.set("index", Value::number(static_cast<double>(s.index)));
+    Value dl = Value::object();
+    dl.set("current_fragment", std::move(current));
+    dl.set("mmrl_part_size", Value::number(static_cast<double>(s.part_size)));
+    Value root = Value::object();
+    root.set("downloader", std::move(dl));
+    std::string text;
+    write_json(root, text);
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    out << text;
+    if (!out) throw Error(MMRL_ERR_IO, "cannot write the download state file");
+}
+
+std::string iv_for(const FragmentSpec &f) {
+    if (f.iv) return *f.iv;
+    /* struct.pack('>8xq', media_sequence) */
+    std::string iv(16, '\0');
+    auto seq = static_cast<unsigned long long>(f.media_sequence);
+    for (int i = 0; i < 8; ++i) iv[static_cast<std::size_t>(15 - i)] = static_cast<char>((seq >> (8 * i)) & 0xFF);
+    return iv;
+}
+
+void Job::fragments(const MediaCandidate &media, const std::string &filename, bool live) {
+    const std::string &protocol = media.protocol;
+    std::vector<FragmentSpec> list;
+    std::optional<long long> last_sequence; /* HLS: the newest segment taken, to follow a live playlist. */
+    bool growing = false;
+    double target_duration = 0;
+
+    auto read_hls = [&](long long skip) {
+        std::string doc = utf8_ignore(fetch_body(media.url, kMaxPlaylistBytes));
+        if (doc.find("#EXT-X-STREAM-INF") != std::string::npos) {
+            throw Error(MMRL_ERR_UNSUPPORTED, "the HLS format points at a master playlist, not a media playlist");
+        }
+        HlsMediaPlaylist playlist;
+        try {
+            playlist = parse_hls_media_playlist(doc, media.url, std::nullopt, skip);
+        } catch (const std::exception &e) {
+            throw Error(MMRL_ERR_FETCH, std::string("cannot read the HLS playlist: ") + e.what());
+        }
+        if (!playlist.can_download) {
+            throw Error(MMRL_ERR_UNSUPPORTED, playlist.has_drm ? "this HLS stream is DRM-protected"
+                                                               : "this HLS stream uses encryption other than AES-128");
+        }
+        growing = live && !playlist.ended;
+        target_duration = playlist.target_duration;
+        std::vector<FragmentSpec> out;
+        for (HlsFragment &h : playlist.fragments) {
+            FragmentSpec f;
+            f.url = std::move(h.url);
+            f.range = h.byte_range;
+            f.method = h.method;
+            f.key_uri = std::move(h.key_uri);
+            f.iv = std::move(h.iv);
+            f.media_sequence = h.media_sequence;
+            f.is_init = h.is_init;
+            out.push_back(std::move(f));
+        }
+        return out;
+    };
+
+    if (protocol == "hls") {
+        list = read_hls(0);
+        if (list.empty()) throw Error(MMRL_ERR_NO_MEDIA, "the HLS playlist has no segments");
+    } else {
+        if (!media.fragments || media.fragments->empty()) {
+            throw Error(MMRL_ERR_UNSUPPORTED, "this " + protocol + " format has no fragment list");
+        }
+        for (const Fragment &frag : *media.fragments) {
+            FragmentSpec f;
+            if (frag.is_path) {
+                std::optional<std::string> joined =
+                    media.fragment_base_url ? resolve_url(*media.fragment_base_url, frag.location) : std::nullopt;
+                if (!joined) throw Error(MMRL_ERR_FETCH, "cannot build the URL of fragment " + frag.location);
+                f.url = *joined;
+            } else {
+                f.url = frag.location;
+            }
+            f.duration = frag.duration;
+            list.push_back(std::move(f));
+        }
+        if (protocol == "ism" && !media.ism) throw Error(MMRL_ERR_UNSUPPORTED, "this Smooth Streaming format has no stream details");
+    }
+
+    const bool use_part = !(opt_.flags & MMRL_DOWNLOAD_NO_PART);
+    const fs::path final_path = path_from_utf8(filename);
+    const fs::path part_path = use_part ? path_from_utf8(filename + ".part") : final_path;
+    const fs::path state_path = path_from_utf8(filename + ".ytdl");
+    ensure_parent(final_path);
+    if (opt_.flags & MMRL_DOWNLOAD_NO_CONTINUE) {
+        remove_quietly(part_path);
+        remove_quietly(state_path);
+    }
+
+    /* Resume: keep the fragments the state file vouches for, drop anything written after. */
+    FragmentState state;
+    if (std::optional<FragmentState> saved = read_state(state_path)) {
+        if (file_size_or_zero(part_path) >= saved->part_size && saved->index <= static_cast<long long>(list.size())) {
+            state = *saved;
+            std::error_code ec;
+            fs::resize_file(part_path, state.part_size, ec);
+            if (ec) state = FragmentState{};
+        }
+    }
+    if (state.index == 0) {
+        std::ofstream create(part_path, std::ios::binary | std::ios::trunc);
+        if (!create) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+    }
+    std::ofstream out(part_path, std::ios::binary | std::ios::app);
+    if (!out) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+
+    std::map<std::string, std::string> keys;
+    bool ism_header_written = state.part_size > 0;
+    const bool abort_on_missing = (opt_.flags & MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT) != 0;
+    double done_duration = 0;
+    int idle_reloads = 0;
+
+    std::size_t position = 0; /* Index into list. */
+    auto count = [&]() { return growing ? std::size_t(0) : list.size(); };
+    progress_.fragment_count = count();
+    progress_.fragment_index = static_cast<std::size_t>(state.index);
+    progress_.downloaded_bytes = state.part_size;
+
+    for (;;) {
+        for (; position < list.size(); ++position) {
+            const FragmentSpec &frag = list[position];
+            const long long frag_number = static_cast<long long>(position) + 1;
+            if (protocol == "hls" && !frag.is_init) last_sequence = frag.media_sequence;
+            if (frag_number <= state.index) continue;
+
+            std::string data;
+            bool got = false;
+            std::string error;
+            for (unsigned int attempt = 0; attempt <= opt_.fragment_retries; ++attempt) {
+                try {
+                    data = fetch_body(frag.url, kMaxFragmentBytes, frag.range);
+                    if (frag.method == "AES-128") {
+                        auto key = keys.find(frag.key_uri);
+                        if (key == keys.end()) {
+                            std::string k = fetch_body(frag.key_uri, kMaxKeyBytes);
+                            if (k.size() != 16 && k.size() != 24 && k.size() != 32) {
+                                throw Error(MMRL_ERR_FETCH, "the AES-128 key is " + std::to_string(k.size()) + " bytes");
+                            }
+                            key = keys.emplace(frag.key_uri, std::move(k)).first;
+                        }
+                        try {
+                            data = unpad_pkcs7(aes_cbc_decrypt(data, key->second, iv_for(frag)));
+                        } catch (const std::invalid_argument &e) {
+                            throw Error(MMRL_ERR_FETCH, std::string("cannot decrypt the segment: ") + e.what());
+                        }
+                    }
+                    got = true;
+                    break;
+                } catch (const Error &e) {
+                    if (e.status() == MMRL_ERR_LIMIT) throw;
+                    error = e.what();
+                }
+            }
+            /* yt-dlp never gives up on an HLS segment it can skip; DASH needs its first one, and so does Smooth Streaming for its header. */
+            bool fatal = abort_on_missing || frag.is_init || (protocol == "dash" && position == 0) ||
+                         (protocol == "ism" && !ism_header_written);
+            if (!got) {
+                if (fatal) throw Error(MMRL_ERR_FETCH, "fragment " + std::to_string(frag_number) + " is unavailable: " + error);
+            } else {
+                if (protocol == "ism" && !ism_header_written) {
+                    std::optional<std::uint32_t> track = ism_track_id(data);
+                    if (!track) throw Error(MMRL_ERR_FETCH, "the first Smooth Streaming fragment has no track header");
+                    std::string head;
+                    try {
+                        head = piff_header(*media.ism, *track, static_cast<std::uint64_t>(std::time(nullptr)));
+                    } catch (const std::runtime_error &e) {
+                        throw Error(MMRL_ERR_UNSUPPORTED, e.what());
+                    }
+                    out.write(head.data(), static_cast<std::streamsize>(head.size()));
+                    state.part_size += head.size();
+                    ism_header_written = true;
+                }
+                out.write(data.data(), static_cast<std::streamsize>(data.size()));
+                out.flush();
+                if (!out) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+                state.part_size += data.size();
+                session_bytes_ += data.size();
+            }
+            state.index = frag_number;
+            write_state(state_path, state);
+
+            if (frag.duration) done_duration += *frag.duration;
+            progress_.fragment_index = static_cast<std::size_t>(frag_number);
+            progress_.fragment_count = count();
+            progress_.downloaded_bytes = state.part_size;
+            if (!growing && frag_number > 0) {
+                progress_.total_bytes_estimate =
+                    state.part_size * static_cast<unsigned long long>(list.size()) / static_cast<unsigned long long>(frag_number);
+            }
+            report(MMRL_PROGRESS_DOWNLOADING, true); /* Once per fragment, as yt-dlp does. */
+            if (opt_.rate_limit) {
+                double should = static_cast<double>(session_bytes_) / static_cast<double>(opt_.rate_limit);
+                double took = std::chrono::duration<double>(Clock::now() - started_).count();
+                if (should > took) std::this_thread::sleep_for(std::chrono::duration<double>(std::min(should - took, 5.0)));
+            }
+        }
+
+        if (!growing) break;
+        /* A live HLS stream: wait for new segments and take those past the newest one. */
+        std::this_thread::sleep_for(std::chrono::duration<double>(std::clamp(target_duration, 1.0, 30.0)));
+        report(MMRL_PROGRESS_DOWNLOADING, true); /* Lets the caller stop a live download. */
+        std::vector<FragmentSpec> next = read_hls(0);
+        std::size_t before = list.size();
+        for (FragmentSpec &f : next) {
+            if (f.is_init) continue;
+            if (last_sequence && f.media_sequence <= *last_sequence) continue;
+            list.push_back(std::move(f));
+        }
+        idle_reloads = list.size() == before ? idle_reloads + 1 : 0;
+        if (idle_reloads >= kLiveIdleReloads) break;
+    }
+    (void)done_duration;
+    out.close();
+
+    progress_.fragment_count = list.size();
+    progress_.total_bytes = state.part_size;
+    progress_.downloaded_bytes = state.part_size;
+    move_into_place(part_path, final_path);
+    remove_quietly(state_path);
+    report(MMRL_PROGRESS_FINISHED, true);
+}
+
+void Job::download_stream(const MediaCandidate &media, const std::string &filename, std::size_t stream, std::size_t streams,
+                          bool live, std::vector<std::string> &files) {
+    if (media.has_drm) throw Error(MMRL_ERR_UNSUPPORTED, "this format is DRM-protected, and MMRL does not download DRM-protected media");
+    begin(filename, stream, streams);
+    const fs::path final_path = path_from_utf8(filename);
+    std::error_code ec;
+    if (fs::exists(final_path, ec)) {
+        if (opt_.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES) {
+            remove_quietly(final_path);
+            remove_quietly(path_from_utf8(filename + ".part"));
+            remove_quietly(path_from_utf8(filename + ".ytdl"));
+        } else {
+            progress_.downloaded_bytes = progress_.total_bytes = file_size_or_zero(final_path);
+            files.push_back(filename);
+            report(MMRL_PROGRESS_ALREADY_DOWNLOADED, true);
+            return;
+        }
+    }
+    const std::string &protocol = media.protocol;
+    if (protocol == "http" || protocol.empty()) {
+        http(media.url, filename);
+    } else if (protocol == "hls" || protocol == "dash" || protocol == "ism") {
+        fragments(media, filename, live);
+    } else {
+        throw Error(MMRL_ERR_UNSUPPORTED, "MMRL cannot download the " + protocol + " protocol yet");
+    }
+    files.push_back(filename);
+}
+
+const mmrl_selection::Download &download_at(const mmrl_selection *selection, std::size_t index) {
+    if (!selection || index >= selection->downloads.size()) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "index is past the selection's downloads");
+    }
+    return selection->downloads[index];
+}
+
+std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection &selection, std::size_t index,
+                                   const Options &options) {
+    const mmrl_selection::Download &d = download_at(&selection, index);
+    auto result = std::make_unique<mmrl_download>();
+    result->filename = prepare_filename(d, options);
+    Job job(instance, options);
+    const std::size_t n = d.streams.size();
+    result->needs_merge = n > 1;
+    try {
+        for (std::size_t i = 0; i < n; ++i) {
+            const MediaCandidate &media = selection.candidates[d.streams[i]];
+            std::string name = result->filename;
+            if (n > 1) {
+                /* The stream's own ext and id, as the requested format lists them. */
+                std::string ext = media.ext ? *media.ext : d.ext, id = media.format_id;
+                const Value *requested = d.info.find("requested_formats");
+                if (requested && requested->type() == Value::Type::Array && i < requested->items().size()) {
+                    const Value &f = requested->items()[i];
+                    if (const Value *e = f.find("ext"); e && e->is_string()) ext = e->as_string();
+                    if (const Value *fid = f.find("format_id"); fid && fid->is_string()) id = fid->as_string();
+                }
+                name = stream_filename(result->filename, d.ext, ext, id);
+            }
+            job.download_stream(media, name, i, n, selection.live, result->files);
+        }
+    } catch (const Cancelled &) {
+        throw Error(MMRL_ERR_CANCELLED, "the download was cancelled");
+    }
+    return result;
+}
+
+}  // namespace
+}  // namespace mmrl
+
+extern "C" {
+
+void mmrl_download_options_init(mmrl_download_options *options) {
+    if (!options) return;
+    std::memset(options, 0, sizeof *options);
+    options->struct_size = sizeof *options;
+    options->retries = 10;
+    options->fragment_retries = 10;
+    options->stall_timeout_ms = 20000;
+}
+
+mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
+                                    const mmrl_download_options *options, mmrl_download **out_download) {
+    if (out_download) *out_download = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::string &error = instance->last_error;
+    error.clear();
+    if (!selection || !out_download) {
+        error = "selection and out_download must not be NULL";
+        return MMRL_ERR_INVALID_ARGUMENT;
+    }
+    try {
+        mmrl::Options o = mmrl::read_options(options);
+        *out_download = mmrl::run(*instance, *selection, index, o).release();
+        return MMRL_OK;
+    } catch (const mmrl::Error &e) {
+        error = e.what();
+        return e.status();
+    } catch (const std::bad_alloc &) {
+        error = "out of memory";
+        return MMRL_ERR_OUT_OF_MEMORY;
+    } catch (const std::filesystem::filesystem_error &e) {
+        error = e.what();
+        return MMRL_ERR_IO;
+    } catch (const std::exception &e) {
+        error = e.what();
+        return MMRL_ERR_INTERNAL;
+    }
+}
+
+void mmrl_download_free(mmrl_download *download) { delete download; }
+
+const char *mmrl_download_filename(const mmrl_download *download) { return download ? download->filename.c_str() : nullptr; }
+
+size_t mmrl_download_file_count(const mmrl_download *download) { return download ? download->files.size() : 0; }
+
+const char *mmrl_download_file(const mmrl_download *download, size_t index) {
+    if (!download || index >= download->files.size()) return nullptr;
+    return download->files[index].c_str();
+}
+
+int mmrl_download_needs_merge(const mmrl_download *download) { return download && download->needs_merge ? 1 : 0; }
+
+mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
+                                  const mmrl_download_options *options, char **out_filename) {
+    if (out_filename) *out_filename = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::string &error = instance->last_error;
+    error.clear();
+    if (!selection || !out_filename) {
+        error = "selection and out_filename must not be NULL";
+        return MMRL_ERR_INVALID_ARGUMENT;
+    }
+    try {
+        mmrl::Options o = mmrl::read_options(options);
+        std::string name = mmrl::prepare_filename(mmrl::download_at(selection, index), o);
+        char *copy = static_cast<char *>(std::malloc(name.size() + 1));
+        if (!copy) throw std::bad_alloc();
+        std::memcpy(copy, name.c_str(), name.size() + 1);
+        *out_filename = copy;
+        return MMRL_OK;
+    } catch (const mmrl::Error &e) {
+        error = e.what();
+        return e.status();
+    } catch (const std::bad_alloc &) {
+        error = "out of memory";
+        return MMRL_ERR_OUT_OF_MEMORY;
+    } catch (const std::exception &e) {
+        error = e.what();
+        return MMRL_ERR_INTERNAL;
+    }
+}
+
+void mmrl_free_string(char *string) { std::free(string); }
+
+}  // extern "C"

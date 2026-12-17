@@ -291,6 +291,20 @@ struct mmrl_result {
     mutable std::optional<std::string> json; /* Filled in by the first mmrl_result_json call. */
 };
 
+struct mmrl_selection {
+    struct Download {
+        std::string format_id;
+        std::string ext;
+        std::vector<std::size_t> streams; /* Indexes into sorted_media. */
+        mmrl::Value info;                 /* For output templates. */
+    };
+    std::vector<mmrl::MediaCandidate> candidates; /* Copies, best first. */
+    std::vector<mmrl_media> sorted_media;         /* Points into candidates. */
+    std::vector<Download> downloads;
+    bool live = false;
+    std::string json;
+};
+
 namespace mmrl {
 
 /* Where a result came from, for the fields MMRL works out itself. */

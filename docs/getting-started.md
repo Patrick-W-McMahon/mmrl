@@ -132,6 +132,44 @@ if (mmrl_select_formats(mmrl, result, &options, &selection) == MMRL_OK) {
 
 Each download is one format, or several streams to merge into one file of the given extension (`137+140` becomes an mp4). `options.flags` takes `MMRL_SELECT_NO_MERGE` when the host cannot merge, plus yt-dlp's `--prefer-free-formats`, `--format-sort-force`, `--video-multistreams`, `--audio-multistreams` and `--live-from-start` as `MMRL_SELECT_*` flags. `options.merge_output_format` works like `--merge-output-format`. `mmrl_selection_sorted` lists every format best first, and `mmrl_selection_json` gives the JSON that `yt-dlp -J -f ...` prints. Formats an adapter marks as DRM-protected are never selected.
 
+### Downloading
+
+`mmrl_download_selection` downloads one of a selection's downloads to disk, over HTTP, HLS, DASH or Smooth Streaming, and names the file with an output template, as `yt-dlp -o` does:
+
+```c
+static int on_progress(void *user_data, const mmrl_progress *p) {
+    if (p->status == MMRL_PROGRESS_DOWNLOADING && p->total_bytes) {
+        printf("\r%s %5.1f%%", p->filename, 100.0 * (double)p->downloaded_bytes / (double)p->total_bytes);
+    }
+    return 0; /* Nonzero stops the download; the next call resumes it. */
+}
+
+mmrl_download_options options;
+mmrl_download *download = NULL;
+mmrl_download_options_init(&options);
+options.output_template = "%(title)s [%(id)s].%(ext)s"; /* NULL means the same default */
+options.output_dir = "Videos";                         /* yt-dlp's -P */
+options.progress = on_progress;
+if (mmrl_download_selection(mmrl, selection, 0, &options, &download) == MMRL_OK) {
+    printf("\nsaved %s\n", mmrl_download_filename(download));
+    mmrl_download_free(download);
+}
+```
+
+How it behaves, as in yt-dlp:
+
+- Data goes to `<name>.part` and is renamed when complete. An existing `.part` file is continued with a range request; `MMRL_DOWNLOAD_NO_CONTINUE` starts over and `MMRL_DOWNLOAD_NO_PART` writes to the final name directly.
+- A file that is already there is not downloaded again; the callback gets `MMRL_PROGRESS_ALREADY_DOWNLOADED`. `MMRL_DOWNLOAD_FORCE_OVERWRITES` replaces it.
+- `retries` (default 10) covers network errors, 5xx, 408 and 429 answers and connections that end early. `fragment_retries` (default 10) does the same per fragment. A fragment that still fails is left out, unless `MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT` is set. Fragment downloads keep their place in a `.ytdl` file and resume from it.
+- `rate_limit` (bytes per second), `http_chunk_size`, `min_filesize` and `max_filesize` work like `-r`, `--http-chunk-size`, `--min-filesize` and `--max-filesize`; a file outside the size limits gives `MMRL_ERR_LIMIT`. `stall_timeout_ms` (default 20 seconds) ends a connection that stops sending, with the built-in transport.
+- `MMRL_DOWNLOAD_RESTRICT_FILENAMES`, `MMRL_DOWNLOAD_WINDOWS_FILENAMES` and `MMRL_DOWNLOAD_NO_WINDOWS_FILENAMES` match yt-dlp's filename options. Templates take yt-dlp's fields and syntax, including `%(field>%Y-%m-%d)s`, `%(a,b)s`, `%(a|default)s` and `%(field.key)s`.
+- HLS segments encrypted with AES-128 are decrypted when the playlist itself serves the key. Formats marked DRM-protected, and HLS that uses SAMPLE-AES or another method, give `MMRL_ERR_UNSUPPORTED`; MMRL does not break DRM.
+- Live HLS streams are followed until they end or the callback stops them.
+
+A download of several streams (`137+140`) saves each stream as its own file, named as yt-dlp names them (`Title [id].f137.mp4`, `Title [id].f140.m4a`). `mmrl_download_needs_merge` is then 1, `mmrl_download_file` lists the stream files, and `mmrl_download_filename` is the name the merged file should take. Merging comes in the next milestone. `mmrl_prepare_filename` gives the file name a download would use without downloading anything; free it with `mmrl_free_string`.
+
+The callback gets `downloaded_bytes`, `total_bytes` (0 when unknown) or `total_bytes_estimate`, `fragment_index` and `fragment_count`, `elapsed`, `speed` and `eta` (both -1 when unknown), and which stream of how many. It runs at most every 100 ms, plus once per fragment and once when a file is finished. Returning nonzero stops the download with `MMRL_ERR_CANCELLED` and keeps the partial file for the next call.
+
 ### Playlists, pages and search
 
 A long playlist may come back with only its first page. `mmrl_result_has_more` says so, and `mmrl_discover_more(instance, result, &next)` fetches the next page as a new playlist result.
@@ -143,14 +181,15 @@ A target of the form `prefix:query` searches with the adapter whose `search_pref
 | Status | Meaning |
 | --- | --- |
 | `MMRL_OK` | The result holds a video with at least one media candidate, or a playlist. |
-| `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host, and generic discovery found no media there (or is turned off, or there is no way to fetch), or no adapter offers the search prefix. |
+| `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host, and generic discovery found no media there (or is turned off, or there is no way to fetch), or no adapter offers the search prefix. For a download: the format is DRM-protected or uses encryption MMRL does not handle. |
 | `MMRL_ERR_NO_MEDIA` | An adapter handled the URL but found no media. |
 | `MMRL_ERR_NO_FORMAT` | `mmrl_select_formats` found no format matching the selector. |
 | `MMRL_ERR_ADAPTER` | An adapter failed to load or raised an error. The message names it. |
 | `MMRL_ERR_INVALID_RESULT` | An adapter returned something MMRL rejected, such as a non-http URL, an unknown field, or a url result that points back to a page already visited. |
 | `MMRL_ERR_FETCH` | A request failed: no response, a timeout, a bad redirect, an adapter that required a 2xx status and got another, or no way to fetch at all. |
-| `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached, or url results led more than three pages deep. |
-| `MMRL_ERR_INVALID_ARGUMENT`, `MMRL_ERR_IO`, `MMRL_ERR_OUT_OF_MEMORY`, `MMRL_ERR_INTERNAL` | Bad input (including a bad format selector or sort item), an unreadable adapter directory, or an internal failure. |
+| `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached, url results led more than three pages deep, or a download was outside `min_filesize` or `max_filesize`. |
+| `MMRL_ERR_CANCELLED` | The progress callback stopped a download. |
+| `MMRL_ERR_INVALID_ARGUMENT`, `MMRL_ERR_IO`, `MMRL_ERR_OUT_OF_MEMORY`, `MMRL_ERR_INTERNAL` | Bad input (including a bad format selector or sort item), an unreadable adapter directory or a download file that cannot be written, or an internal failure. |
 
 `mmrl_last_error` gives a readable message for the instance's last failure, and `mmrl_last_create_error` does the same for `mmrl_create` on the calling thread.
 
@@ -174,7 +213,7 @@ Each field of `mmrl_config` left at 0 uses its default.
 | `disable_generic` | 0 | Nonzero: no generic discovery; unknown hosts give `MMRL_ERR_UNSUPPORTED`. |
 | `user_agent` | `mmrl/<version>` | The built-in transport's User-Agent. Adapters can override it per request. |
 | `proxy` | the system setting | `host:port` or `http://host:port`. An empty string means no proxy. |
-| `timeout_ms` | 30000 | Per request, built-in transport. |
+| `timeout_ms` | 30000 | Per request, built-in transport. Downloads use `stall_timeout_ms` from their options instead, so a long file is not cut off. |
 | `max_redirects` | 10 | Built-in transport. Redirects only go to http and https URLs. |
 
 `mmrl_has_builtin_transport()` tells you whether this build has a transport. The built-in transport fetches whatever URL an adapter asks for, including addresses on your local network; adapters are trusted code, so ship only adapters you have reviewed.

@@ -11,18 +11,6 @@
 #include "format_select.hpp"
 #include "internal.hpp"
 
-struct mmrl_selection {
-    struct Download {
-        std::string format_id;
-        std::string ext;
-        std::vector<std::size_t> streams; /* Indexes into sorted_media. */
-    };
-    std::vector<mmrl::MediaCandidate> candidates; /* Copies, best first. */
-    std::vector<mmrl_media> sorted_media;         /* Points into candidates. */
-    std::vector<Download> downloads;
-    std::string json;
-};
-
 namespace mmrl {
 namespace {
 
@@ -97,10 +85,14 @@ std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_sel
     for (const FormatEntry &e : sorted) formats.push(e.format);
     info.set("formats", std::move(formats));
     Value downloads = Value::array();
+    out->live = is_live(result);
     for (const Selected &pick : picks) {
         mmrl_selection::Download d;
         d.format_id = string_field(pick.format, "format_id");
         d.ext = string_field(pick.format, "ext");
+        /* What yt-dlp's process_info sees: the video's fields with the picked format's over them. */
+        d.info = info;
+        for (const auto &member : pick.format.members()) d.info.set(member.first, member.second);
         for (std::size_t s : pick.streams) d.streams.push_back(n - 1 - s);
         out->downloads.push_back(std::move(d));
         downloads.push(pick.format);

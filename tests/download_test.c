@@ -1,0 +1,685 @@
+/*
+ * Download tests. A fake server in the fetch callback serves the media for
+ * tests/fixtures/adapters/downloads, with ranges, failures and dropped
+ * connections on request, so no test touches the network.
+ */
+#include "mmrl/mmrl.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifndef MMRL_TEST_FIXTURES
+#error "MMRL_TEST_FIXTURES must point at tests/fixtures"
+#endif
+#ifndef MMRL_TEST_OUTPUT
+#error "MMRL_TEST_OUTPUT must name a folder the test may write to"
+#endif
+
+static int failures = 0;
+
+#define CHECK(cond)                                                                  \
+    do {                                                                             \
+        if (!(cond)) {                                                               \
+            fprintf(stderr, "%s:%d: check failed: %s\n", __FILE__, __LINE__, #cond); \
+            ++failures;                                                              \
+        }                                                                            \
+    } while (0)
+
+#define CHECK_STATUS(expr, expected)                                                         \
+    do {                                                                                     \
+        mmrl_status got_ = (expr);                                                           \
+        if (got_ != (expected)) {                                                            \
+            fprintf(stderr, "%s:%d: %s returned %s, expected %s (%s)\n", __FILE__, __LINE__, \
+                    #expr, mmrl_status_string(got_), mmrl_status_string(expected),          \
+                    instance ? mmrl_last_error(instance) : "");                              \
+            ++failures;                                                                      \
+        }                                                                                    \
+    } while (0)
+
+/* ---- Files ---- */
+
+typedef struct buffer {
+    unsigned char *data;
+    size_t size;
+} buffer;
+
+static buffer read_file(const char *path) {
+    buffer b = {NULL, 0};
+    FILE *f = fopen(path, "rb");
+    long n;
+    if (!f) return b;
+    fseek(f, 0, SEEK_END);
+    n = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    b.data = (unsigned char *)malloc(n > 0 ? (size_t)n : 1);
+    if (b.data) b.size = fread(b.data, 1, (size_t)n, f);
+    fclose(f);
+    return b;
+}
+
+static buffer read_fixture(const char *name) {
+    char path[1024];
+    snprintf(path, sizeof path, "%s/downloads/%s", MMRL_TEST_FIXTURES, name);
+    return read_file(path);
+}
+
+static int file_exists(const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    fclose(f);
+    return 1;
+}
+
+/* Compares two paths, taking / and \\ as the same, since Windows writes its own separator. */
+static int same_path(const char *a, const char *b) {
+    if (!a || !b) return 0;
+    for (; *a && *b; ++a, ++b) {
+        int sa = *a == '/' || *a == '\\', sb = *b == '/' || *b == '\\';
+        if (sa != sb || (!sa && *a != *b)) return 0;
+    }
+    return *a == *b;
+}
+
+static void out_path(char *out, size_t size, const char *name) { snprintf(out, size, "%s/%s", MMRL_TEST_OUTPUT, name); }
+
+static void remove_outputs(const char *name) {
+    char path[1024];
+    char extra[1100];
+    out_path(path, sizeof path, name);
+    remove(path);
+    snprintf(extra, sizeof extra, "%s.part", path);
+    remove(extra);
+    snprintf(extra, sizeof extra, "%s.ytdl", path);
+    remove(extra);
+}
+
+static void write_bytes(const char *path, const unsigned char *data, size_t size) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return;
+    fwrite(data, 1, size, f);
+    fclose(f);
+}
+
+/* ---- The fake server ---- */
+
+#define BIG_SIZE 200000u
+
+static unsigned char big[BIG_SIZE];
+
+typedef struct server {
+    int requests;
+    int fail_first;          /* flaky.bin: answer 503 this many times. */
+    int cut_done;            /* cut.bin: the first answer stops halfway. */
+    char last_range[128];    /* The Range header of the last request, or "". */
+    char ranges[16][64];     /* The first 16 Range headers, for chunk checks. */
+    int key_requests;
+    int fragment_requests[8]; /* DASH 0..3 and ISM 4..5. */
+} server;
+
+static server srv;
+
+static void reset_server(void) { memset(&srv, 0, sizeof srv); }
+
+static const char *request_header(const mmrl_fetch_sink *sink, const char *name) {
+    size_t i, n = mmrl_fetch_sink_request_header_count(sink);
+    for (i = 0; i < n; ++i) {
+        if (strcmp(mmrl_fetch_sink_request_header_name(sink, i), name) == 0) return mmrl_fetch_sink_request_header_value(sink, i);
+    }
+    return NULL;
+}
+
+/* Sends data[start..end) in pieces, so progress is reported along the way. */
+static mmrl_status send_body(mmrl_fetch_sink *sink, const unsigned char *data, size_t start, size_t end) {
+    while (start < end) {
+        size_t n = end - start < 8192 ? end - start : 8192;
+        mmrl_status s = mmrl_fetch_sink_write(sink, data + start, n);
+        if (s != MMRL_OK) return s;
+        start += n;
+    }
+    return MMRL_OK;
+}
+
+/* Answers with data, honouring "Range: bytes=a-b" unless ranges is 0. */
+static mmrl_status serve(mmrl_fetch_sink *sink, const unsigned char *data, size_t size, int ranges) {
+    const char *range = request_header(sink, "Range");
+    char value[128];
+    unsigned long a = 0, b = 0;
+    if (ranges && range) {
+        int fields = sscanf(range, "bytes=%lu-%lu", &a, &b);
+        if (fields < 1) return MMRL_ERR_FETCH;
+        if (fields == 1 || b >= size) b = size ? (unsigned long)size - 1 : 0;
+        if (a >= size) {
+            snprintf(value, sizeof value, "bytes */%lu", (unsigned long)size);
+            mmrl_fetch_sink_set_status(sink, 416);
+            mmrl_fetch_sink_add_header(sink, "Content-Range", value);
+            return MMRL_OK;
+        }
+        mmrl_fetch_sink_set_status(sink, 206);
+        snprintf(value, sizeof value, "bytes %lu-%lu/%lu", a, b, (unsigned long)size);
+        mmrl_fetch_sink_add_header(sink, "Content-Range", value);
+        snprintf(value, sizeof value, "%lu", b - a + 1);
+        mmrl_fetch_sink_add_header(sink, "Content-Length", value);
+        return send_body(sink, data, a, (size_t)b + 1);
+    }
+    mmrl_fetch_sink_set_status(sink, 200);
+    snprintf(value, sizeof value, "%lu", (unsigned long)size);
+    mmrl_fetch_sink_add_header(sink, "Content-Length", value);
+    return send_body(sink, data, 0, size);
+}
+
+static mmrl_status serve_fixture(mmrl_fetch_sink *sink, const char *name) {
+    buffer b = read_fixture(name);
+    mmrl_status s;
+    if (!b.data) {
+        mmrl_fetch_sink_set_status(sink, 404);
+        return MMRL_OK;
+    }
+    s = serve(sink, b.data, b.size, 1);
+    free(b.data);
+    return s;
+}
+
+static mmrl_status fake_fetch(void *user_data, const char *url, mmrl_fetch_sink *sink) {
+    const char *path;
+    const char *range = request_header(sink, "Range");
+    (void)user_data;
+    if (strncmp(url, "https://dl.example/", 19) != 0) return MMRL_ERR_FETCH;
+    path = url + 19;
+    if (srv.requests < 16) snprintf(srv.ranges[srv.requests], sizeof srv.ranges[0], "%s", range ? range : "");
+    ++srv.requests;
+    snprintf(srv.last_range, sizeof srv.last_range, "%s", range ? range : "");
+
+    if (strcmp(path, "files/http.bin") == 0) return serve(sink, big, BIG_SIZE, 1);
+    if (strcmp(path, "files/flaky.bin") == 0) {
+        if (srv.fail_first > 0) {
+            --srv.fail_first;
+            mmrl_fetch_sink_set_status(sink, 503);
+            return MMRL_OK;
+        }
+        return serve(sink, big, BIG_SIZE, 1);
+    }
+    if (strcmp(path, "files/cut.bin") == 0) {
+        if (!srv.cut_done) {
+            srv.cut_done = 1;
+            mmrl_fetch_sink_set_status(sink, 200);
+            mmrl_fetch_sink_add_header(sink, "Content-Length", "200000");
+            send_body(sink, big, 0, 50000);
+            mmrl_fetch_sink_set_error(sink, "connection reset");
+            return MMRL_ERR_FETCH;
+        }
+        return serve(sink, big, BIG_SIZE, 1);
+    }
+    if (strcmp(path, "files/norange.bin") == 0) return serve(sink, big, BIG_SIZE, 0);
+    if (strcmp(path, "files/empty.bin") == 0) return serve(sink, big, 0, 1);
+    if (strcmp(path, "files/video.bin") == 0) return serve(sink, big, 3000, 1);
+    if (strcmp(path, "files/audio.bin") == 0) return serve(sink, big + 3000, 2000, 1);
+
+    if (strcmp(path, "hls/media.m3u8") == 0) return serve_fixture(sink, "media.m3u8");
+    if (strcmp(path, "hls/sample-aes.m3u8") == 0) return serve_fixture(sink, "sample-aes.m3u8");
+    if (strcmp(path, "hls/key.bin") == 0) {
+        ++srv.key_requests;
+        return serve_fixture(sink, "key.bin");
+    }
+    if (strncmp(path, "hls/seg", 7) == 0) return serve_fixture(sink, path + 4);
+
+    if (strncmp(path, "dash/", 5) == 0) {
+        static const char *const names[] = {"init.mp4", "1.m4s", "2.m4s", "3.m4s"};
+        static const char *const bodies[] = {"[init]", "[fragment one]", "[fragment two]", "[fragment three]"};
+        int i;
+        for (i = 0; i < 4; ++i) {
+            if (strcmp(path + 5, names[i]) == 0) {
+                ++srv.fragment_requests[i];
+                return serve(sink, (const unsigned char *)bodies[i], strlen(bodies[i]), 1);
+            }
+        }
+        mmrl_fetch_sink_set_status(sink, 404);
+        return MMRL_OK;
+    }
+    if (strcmp(path, "ism/v.ism/QualityLevels(1000000)/Fragments(video=0)") == 0) {
+        ++srv.fragment_requests[4];
+        return serve_fixture(sink, "ism1.bin");
+    }
+    if (strcmp(path, "ism/v.ism/QualityLevels(1000000)/Fragments(video=20000000)") == 0) {
+        ++srv.fragment_requests[5];
+        return serve_fixture(sink, "ism2.bin");
+    }
+    mmrl_fetch_sink_set_status(sink, 404);
+    return MMRL_OK;
+}
+
+/* ---- Helpers ---- */
+
+static mmrl_instance *instance = NULL;
+
+static mmrl_selection *select_case(const char *name) {
+    char url[256];
+    mmrl_result *result = NULL;
+    mmrl_selection *selection = NULL;
+    snprintf(url, sizeof url, "https://dl.example/watch/%s", name);
+    CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_OK);
+    if (!result) return NULL;
+    CHECK_STATUS(mmrl_select_formats(instance, result, NULL, &selection), MMRL_OK);
+    mmrl_result_free(result);
+    return selection;
+}
+
+typedef struct progress_log {
+    int calls;
+    int finished;
+    int already;
+    int cancel_at;            /* Stop on this call (1-based); 0: never. */
+    int cancel_at_fragment;   /* Stop once this many fragments are done; 0: never. */
+    unsigned long long last_total;
+    unsigned long long last_downloaded;
+    size_t last_fragment_count;
+} progress_log;
+
+static int on_progress(void *user_data, const mmrl_progress *p) {
+    progress_log *log = (progress_log *)user_data;
+    ++log->calls;
+    CHECK(p->struct_size == sizeof *p);
+    CHECK(p->filename != NULL);
+    if (p->status == MMRL_PROGRESS_FINISHED) ++log->finished;
+    if (p->status == MMRL_PROGRESS_ALREADY_DOWNLOADED) ++log->already;
+    log->last_total = p->total_bytes;
+    log->last_downloaded = p->downloaded_bytes;
+    log->last_fragment_count = p->fragment_count;
+    if (log->cancel_at && log->calls == log->cancel_at) return 1;
+    if (log->cancel_at_fragment && p->status == MMRL_PROGRESS_DOWNLOADING &&
+        p->fragment_index >= (size_t)log->cancel_at_fragment) {
+        return 1;
+    }
+    return 0;
+}
+
+static void options_for(mmrl_download_options *o, progress_log *log) {
+    mmrl_download_options_init(o);
+    o->output_dir = MMRL_TEST_OUTPUT;
+    o->progress = on_progress;
+    o->progress_user_data = log;
+}
+
+static mmrl_status download(const char *name, mmrl_download_options *o, mmrl_download **out) {
+    mmrl_selection *selection = select_case(name);
+    mmrl_status s;
+    *out = NULL;
+    if (!selection) return MMRL_ERR_INTERNAL;
+    s = mmrl_download_selection(instance, selection, 0, o, out);
+    mmrl_selection_free(selection);
+    return s;
+}
+
+static int same_file(const char *name, const unsigned char *data, size_t size) {
+    char path[1024];
+    buffer b;
+    int same;
+    out_path(path, sizeof path, name);
+    b = read_file(path);
+    same = b.data && b.size == size && memcmp(b.data, data, size) == 0;
+    if (!same) fprintf(stderr, "%s: %lu bytes, expected %lu\n", name, (unsigned long)b.size, (unsigned long)size);
+    free(b.data);
+    return same;
+}
+
+/* ---- Tests ---- */
+
+static void test_filename(void) {
+    mmrl_selection *selection = select_case("http");
+    mmrl_download_options o;
+    char *name = NULL;
+    char expected[1024];
+    if (!selection) return;
+    mmrl_download_options_init(&o);
+    CHECK(o.retries == 10 && o.fragment_retries == 10 && o.stall_timeout_ms == 20000);
+    CHECK_STATUS(mmrl_prepare_filename(instance, selection, 0, NULL, &name), MMRL_OK);
+    CHECK(name && strcmp(name, "Clip http [http].mp4") == 0);
+    mmrl_free_string(name);
+    o.output_dir = MMRL_TEST_OUTPUT;
+    o.output_template = "%(id)s/%(title)s.%(ext)s";
+    CHECK_STATUS(mmrl_prepare_filename(instance, selection, 0, &o, &name), MMRL_OK);
+    out_path(expected, sizeof expected, "http/Clip http.mp4");
+    CHECK(same_path(name, expected));
+    mmrl_free_string(name);
+    o.output_template = "-";
+    CHECK_STATUS(mmrl_prepare_filename(instance, selection, 0, &o, &name), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_prepare_filename(instance, selection, 5, NULL, &name), MMRL_ERR_INVALID_ARGUMENT);
+    mmrl_selection_free(selection);
+}
+
+static void test_http(void) {
+    const char *file = "Clip http [http].mp4";
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char path[1024];
+
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(same_file(file, big, BIG_SIZE));
+    CHECK(log.finished == 1 && log.calls >= 2);
+    CHECK(log.last_total == BIG_SIZE && log.last_downloaded == BIG_SIZE);
+    CHECK(srv.requests == 1 && srv.last_range[0] == '\0');
+    out_path(path, sizeof path, file);
+    CHECK(d && same_path(mmrl_download_filename(d), path));
+    CHECK(mmrl_download_file_count(d) == 1 && same_path(mmrl_download_file(d, 0), path));
+    CHECK(mmrl_download_file(d, 1) == NULL && !mmrl_download_needs_merge(d));
+    mmrl_download_free(d);
+    strcat(path, ".part");
+    CHECK(!file_exists(path));
+
+    /* There already: nothing is fetched. */
+    reset_server();
+    memset(&log, 0, sizeof log);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 0 && log.already == 1);
+    mmrl_download_free(d);
+
+    /* --force-overwrites fetches it again. */
+    o.flags = MMRL_DOWNLOAD_FORCE_OVERWRITES;
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 1 && same_file(file, big, BIG_SIZE));
+    mmrl_download_free(d);
+
+    /* --no-part writes straight to the final name. */
+    remove_outputs(file);
+    o.flags = MMRL_DOWNLOAD_NO_PART;
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(same_file(file, big, BIG_SIZE));
+    mmrl_download_free(d);
+}
+
+static void test_resume_and_cancel(void) {
+    const char *file = "Clip http [http].mp4";
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char part[1024];
+
+    /* A partial file is continued with a range request. */
+    remove_outputs(file);
+    out_path(part, sizeof part, "Clip http [http].mp4.part");
+    write_bytes(part, big, 1000);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(strcmp(srv.last_range, "bytes=1000-") == 0);
+    CHECK(same_file(file, big, BIG_SIZE));
+    mmrl_download_free(d);
+
+    /* --no-continue starts it again. */
+    remove_outputs(file);
+    write_bytes(part, big, 1000);
+    reset_server();
+    o.flags = MMRL_DOWNLOAD_NO_CONTINUE;
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.last_range[0] == '\0' && same_file(file, big, BIG_SIZE));
+    mmrl_download_free(d);
+
+    /* Stopping from the callback leaves the part file; the next call finishes it. */
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    log.cancel_at = 1;
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_CANCELLED);
+    CHECK(d == NULL && file_exists(part));
+    log.cancel_at = 0;
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(strncmp(srv.last_range, "bytes=", 6) == 0);
+    CHECK(same_file(file, big, BIG_SIZE));
+    mmrl_download_free(d);
+}
+
+static void test_failures(void) {
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+
+    /* Server errors are retried. */
+    remove_outputs("Clip flaky [flaky].mp4");
+    reset_server();
+    srv.fail_first = 2;
+    CHECK_STATUS(download("flaky", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 3 && same_file("Clip flaky [flaky].mp4", big, BIG_SIZE));
+    mmrl_download_free(d);
+
+    remove_outputs("Clip flaky [flaky].mp4");
+    reset_server();
+    srv.fail_first = 2;
+    o.retries = 1;
+    CHECK_STATUS(download("flaky", &o, &d), MMRL_ERR_FETCH);
+    o.retries = 10;
+
+    /* A dropped connection is resumed where it stopped. */
+    remove_outputs("Clip cut [cut].mp4");
+    reset_server();
+    CHECK_STATUS(download("cut", &o, &d), MMRL_OK);
+    CHECK(strcmp(srv.last_range, "bytes=50000-") == 0);
+    CHECK(same_file("Clip cut [cut].mp4", big, BIG_SIZE));
+    mmrl_download_free(d);
+
+    /* A server that ignores ranges: the partial file is written again from the start. */
+    {
+        char part[1024];
+        remove_outputs("Clip norange [norange].mp4");
+        out_path(part, sizeof part, "Clip norange [norange].mp4.part");
+        write_bytes(part, (const unsigned char *)"junk", 4);
+        reset_server();
+        CHECK_STATUS(download("norange", &o, &d), MMRL_OK);
+        CHECK(same_file("Clip norange [norange].mp4", big, BIG_SIZE));
+        mmrl_download_free(d);
+    }
+
+    /* Chunks: one range request per piece; the last stops at the size the server gave. */
+    remove_outputs("Clip http [http].mp4");
+    reset_server();
+    o.http_chunk_size = 65536;
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 4);
+    CHECK(strcmp(srv.ranges[0], "bytes=0-65535") == 0 && strcmp(srv.ranges[3], "bytes=196608-199999") == 0);
+    CHECK(same_file("Clip http [http].mp4", big, BIG_SIZE));
+    mmrl_download_free(d);
+    o.http_chunk_size = 0;
+
+    /* Not found, empty, too large, too small. */
+    reset_server();
+    CHECK_STATUS(download("missing", &o, &d), MMRL_ERR_FETCH);
+    CHECK(srv.requests == 1);
+    remove_outputs("Clip empty [empty].mp4");
+    CHECK_STATUS(download("empty", &o, &d), MMRL_OK);
+    CHECK(same_file("Clip empty [empty].mp4", big, 0));
+    mmrl_download_free(d);
+    remove_outputs("Clip http [http].mp4");
+    o.max_filesize = 1000;
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_LIMIT);
+    o.max_filesize = 0;
+    o.min_filesize = BIG_SIZE + 1;
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_LIMIT);
+    o.min_filesize = 0;
+}
+
+static void test_merge(void) {
+    mmrl_selection *selection = select_case("merge");
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    const char *ids;
+    char video[256], audio[256], vname[512], aname[512], path[1024];
+    if (!selection) return;
+    ids = mmrl_selection_format_id(selection, 0);
+    CHECK(ids && strchr(ids, '+'));
+    if (!ids || !strchr(ids, '+')) {
+        mmrl_selection_free(selection);
+        return;
+    }
+    snprintf(video, sizeof video, "%.*s", (int)(strchr(ids, '+') - ids), ids);
+    snprintf(audio, sizeof audio, "%s", strchr(ids, '+') + 1);
+    snprintf(vname, sizeof vname, "Clip merge [merge].f%s.mp4", video);
+    snprintf(aname, sizeof aname, "Clip merge [merge].f%s.m4a", audio);
+    remove_outputs(vname);
+    remove_outputs(aname);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    CHECK_STATUS(mmrl_download_selection(instance, selection, 0, &o, &d), MMRL_OK);
+    CHECK(d && mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 2);
+    out_path(path, sizeof path, "Clip merge [merge].mp4");
+    CHECK(d && same_path(mmrl_download_filename(d), path));
+    out_path(path, sizeof path, vname);
+    CHECK(d && same_path(mmrl_download_file(d, 0), path));
+    CHECK(same_file(vname, big, 3000) && same_file(aname, big + 3000, 2000));
+    CHECK(log.finished == 2);
+    mmrl_download_free(d);
+    mmrl_selection_free(selection);
+}
+
+static void test_hls(void) {
+    const char *file = "Clip hls [hls].mp4";
+    buffer expected = read_fixture("hls-expected.bin");
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char path[1024];
+
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    CHECK_STATUS(download("hls", &o, &d), MMRL_OK);
+    CHECK(expected.data && same_file(file, expected.data, expected.size));
+    CHECK(srv.key_requests == 1); /* Both encrypted segments share one key. */
+    CHECK(log.finished == 1 && log.last_fragment_count == 3);
+    mmrl_download_free(d);
+    out_path(path, sizeof path, "Clip hls [hls].mp4.ytdl");
+    CHECK(!file_exists(path));
+    free(expected.data);
+
+    remove_outputs("Clip sample-aes [sample-aes].mp4");
+    CHECK_STATUS(download("sample-aes", &o, &d), MMRL_ERR_UNSUPPORTED);
+}
+
+static void test_dash(void) {
+    const char *file = "Clip dash [dash].mp4";
+    const char *all = "[init][fragment one][fragment two][fragment three]";
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char state[1024];
+
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    CHECK_STATUS(download("dash", &o, &d), MMRL_OK);
+    CHECK(same_file(file, (const unsigned char *)all, strlen(all)));
+    mmrl_download_free(d);
+
+    /* Stopped after two fragments, the next call fetches only the other two. */
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    log.cancel_at_fragment = 2;
+    CHECK_STATUS(download("dash", &o, &d), MMRL_ERR_CANCELLED);
+    out_path(state, sizeof state, "Clip dash [dash].mp4.ytdl");
+    CHECK(file_exists(state));
+    log.cancel_at_fragment = 0;
+    CHECK_STATUS(download("dash", &o, &d), MMRL_OK);
+    CHECK(srv.fragment_requests[0] == 1 && srv.fragment_requests[1] == 1);
+    CHECK(srv.fragment_requests[2] == 1 && srv.fragment_requests[3] == 1);
+    CHECK(same_file(file, (const unsigned char *)all, strlen(all)));
+    CHECK(!file_exists(state));
+    mmrl_download_free(d);
+
+    /* A missing fragment is skipped, unless asked to stop. */
+    remove_outputs("Clip dash-gap [dash-gap].mp4");
+    o.fragment_retries = 1;
+    CHECK_STATUS(download("dash-gap", &o, &d), MMRL_OK);
+    CHECK(same_file("Clip dash-gap [dash-gap].mp4", (const unsigned char *)"[init][fragment two]", 20));
+    mmrl_download_free(d);
+    remove_outputs("Clip dash-gap [dash-gap].mp4");
+    o.flags = MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT;
+    CHECK_STATUS(download("dash-gap", &o, &d), MMRL_ERR_FETCH);
+}
+
+static unsigned long be32(const unsigned char *p) {
+    return ((unsigned long)p[0] << 24) | ((unsigned long)p[1] << 16) | ((unsigned long)p[2] << 8) | (unsigned long)p[3];
+}
+
+static void test_ism(void) {
+    mmrl_selection *selection = select_case("ism");
+    buffer f1 = read_fixture("ism1.bin"), f2 = read_fixture("ism2.bin");
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char *name = NULL;
+    buffer out;
+    if (!selection || !f1.data || !f2.data) {
+        CHECK(0);
+        return;
+    }
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    CHECK_STATUS(mmrl_prepare_filename(instance, selection, 0, &o, &name), MMRL_OK);
+    if (name) {
+        remove(name);
+        reset_server();
+        CHECK_STATUS(mmrl_download_selection(instance, selection, 0, &o, &d), MMRL_OK);
+        out = read_file(name);
+        CHECK(out.data && out.size > f1.size + f2.size + 16);
+        if (out.data && out.size > f1.size + f2.size + 16) {
+            size_t header = out.size - f1.size - f2.size;
+            unsigned long ftyp = be32(out.data);
+            CHECK(memcmp(out.data + 4, "ftyp", 4) == 0 && memcmp(out.data + ftyp + 4, "moov", 4) == 0);
+            CHECK(ftyp + be32(out.data + ftyp) == header);
+            CHECK(memcmp(out.data + header, f1.data, f1.size) == 0);
+            CHECK(memcmp(out.data + header + f1.size, f2.data, f2.size) == 0);
+        }
+        free(out.data);
+        mmrl_download_free(d);
+        mmrl_free_string(name);
+    }
+    free(f1.data);
+    free(f2.data);
+    mmrl_selection_free(selection);
+}
+
+int main(void) {
+    char dir[1024];
+    mmrl_config config;
+    unsigned i;
+    for (i = 0; i < BIG_SIZE; ++i) big[i] = (unsigned char)((i * 7u + 3u) ^ (i >> 8));
+
+    mmrl_config_init(&config);
+    snprintf(dir, sizeof dir, "%s/adapters/downloads", MMRL_TEST_FIXTURES);
+    config.adapter_dir = dir;
+    config.disable_builtin_transport = 1;
+    config.disable_generic = 1;
+    config.fetch = fake_fetch;
+    if (mmrl_create(&config, &instance) != MMRL_OK) {
+        fprintf(stderr, "mmrl_create failed: %s\n", mmrl_last_create_error());
+        return 1;
+    }
+    test_filename();
+    test_http();
+    test_resume_and_cancel();
+    test_failures();
+    test_merge();
+    test_hls();
+    test_dash();
+    test_ism();
+    mmrl_destroy(instance);
+    if (failures) {
+        fprintf(stderr, "%d check(s) failed\n", failures);
+        return 1;
+    }
+    printf("download tests passed\n");
+    return 0;
+}

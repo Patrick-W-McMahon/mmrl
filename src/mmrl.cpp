@@ -172,6 +172,7 @@ const char *mmrl_status_string(mmrl_status status) {
         case MMRL_ERR_NO_MEDIA: return "no media found";
         case MMRL_ERR_INTERNAL: return "internal error";
         case MMRL_ERR_NO_FORMAT: return "requested format is not available";
+        case MMRL_ERR_CANCELLED: return "cancelled";
     }
     return "unknown status";
 }

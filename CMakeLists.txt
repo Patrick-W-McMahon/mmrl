@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(MMRL VERSION 0.4.0 LANGUAGES C CXX)
+project(MMRL VERSION 0.5.0 LANGUAGES C CXX)
 
 # Built-in network transport: WinHTTP on Windows, libcurl elsewhere.
 # AUTO picks one and falls back to NONE when libcurl is missing; with NONE,
@@ -64,6 +64,7 @@ set(MMRL_SOURCES
     src/manifest_lua.cpp
     src/piff.cpp
     src/aes.cpp
+    src/download.cpp
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp
@@ -102,6 +103,9 @@ if(BUILD_TESTING)
         add_executable(mmrl_c_${flavor} tests/link_c.c)
         add_executable(mmrl_cpp_${flavor} tests/link_cpp.cpp)
         add_executable(mmrl_discover_${flavor} tests/discover_test.c)
+        add_executable(mmrl_download_${flavor} tests/download_test.c)
+        target_compile_definitions(mmrl_download_${flavor} PRIVATE
+            MMRL_TEST_OUTPUT="${CMAKE_CURRENT_BINARY_DIR}/download_out_${flavor}")
         add_executable(mmrl_transport_${flavor} tests/transport_test.cpp)
         target_compile_features(mmrl_transport_${flavor} PRIVATE cxx_std_17)
         if(WIN32)
@@ -110,11 +114,11 @@ if(BUILD_TESTING)
             find_package(Threads REQUIRED)
             target_link_libraries(mmrl_transport_${flavor} PRIVATE Threads::Threads)
         endif()
-        foreach(test discover transport)
+        foreach(test discover download transport)
             target_compile_definitions(mmrl_${test}_${flavor} PRIVATE
                 MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
         endforeach()
-        foreach(test c cpp discover transport)
+        foreach(test c cpp discover download transport)
             set(name mmrl_${test}_${flavor})
             target_link_libraries(${name} PRIVATE mmrl_${flavor})
             add_test(NAME ${name} COMMAND ${name})

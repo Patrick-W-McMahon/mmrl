@@ -24,12 +24,12 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 5u
+#define MMRL_ABI_VERSION 6u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
 
-/* Returns the library version, e.g. "0.4.0". */
+/* Returns the library version, e.g. "0.5.0". */
 MMRL_API const char *mmrl_version(void);
 
 typedef enum mmrl_status {
@@ -44,7 +44,8 @@ typedef enum mmrl_status {
     MMRL_ERR_INVALID_RESULT = 8,   /* An adapter returned a result MMRL rejected. */
     MMRL_ERR_NO_MEDIA = 9,         /* An adapter matched but found no media. */
     MMRL_ERR_INTERNAL = 10,
-    MMRL_ERR_NO_FORMAT = 11        /* Added in ABI 5: no format matches the format selector. */
+    MMRL_ERR_NO_FORMAT = 11,       /* Added in ABI 5: no format matches the format selector. */
+    MMRL_ERR_CANCELLED = 12        /* Added in ABI 6: the progress callback asked to stop. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */
@@ -322,6 +323,93 @@ MMRL_API const mmrl_media *mmrl_selection_sorted(const mmrl_selection *selection
  * for a merge and requested_downloads. NULL only when out of memory.
  */
 MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
+
+/* ---- Downloading (added in ABI 6) ---- */
+
+#define MMRL_DOWNLOAD_NO_PART 0x01u              /* --no-part: write straight to the final name. */
+#define MMRL_DOWNLOAD_NO_CONTINUE 0x02u          /* --no-continue: start partial files again. */
+#define MMRL_DOWNLOAD_RESTRICT_FILENAMES 0x04u   /* --restrict-filenames */
+#define MMRL_DOWNLOAD_WINDOWS_FILENAMES 0x08u    /* --windows-filenames (always on in Windows builds). */
+#define MMRL_DOWNLOAD_NO_WINDOWS_FILENAMES 0x10u /* --no-windows-filenames */
+#define MMRL_DOWNLOAD_FORCE_OVERWRITES 0x20u     /* --force-overwrites: download again even if the file exists. */
+#define MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT 0x40u /* --abort-on-unavailable-fragments */
+
+typedef enum mmrl_progress_status {
+    MMRL_PROGRESS_DOWNLOADING = 0,
+    MMRL_PROGRESS_FINISHED = 1,          /* One file is complete. */
+    MMRL_PROGRESS_ALREADY_DOWNLOADED = 2 /* The file was there already, so nothing was fetched. */
+} mmrl_progress_status;
+
+typedef struct mmrl_progress {
+    size_t struct_size;
+    mmrl_progress_status status;
+    const char *filename;                    /* The file being written, under its final name. */
+    size_t stream_index;                     /* Which stream of the download, from 0. */
+    size_t stream_count;
+    unsigned long long downloaded_bytes;     /* In the file so far, resumed bytes included. */
+    unsigned long long total_bytes;          /* 0 when the server didn't say. */
+    unsigned long long total_bytes_estimate; /* A guess for fragmented streams; 0 when there is none. */
+    size_t fragment_index;                   /* Fragments done; both 0 for a plain HTTP download. */
+    size_t fragment_count;                   /* 0 for a live stream that is still growing. */
+    double elapsed;                          /* Seconds since this file started. */
+    double speed;                            /* Bytes per second, or -1 when not known yet. */
+    double eta;                              /* Seconds left, or -1 when not known. */
+} mmrl_progress;
+
+/* Called as a download goes, and once when each file finishes. Return nonzero to stop (MMRL_ERR_CANCELLED). */
+typedef int (*mmrl_progress_fn)(void *user_data, const mmrl_progress *progress);
+
+typedef struct mmrl_download_options {
+    size_t struct_size;                 /* Set by mmrl_download_options_init. */
+    const char *output_template;        /* -o. NULL: "%(title)s [%(id)s].%(ext)s". */
+    const char *output_dir;             /* -P. NULL: the current directory. */
+    const char *na_placeholder;         /* --output-na-placeholder. NULL: "NA". */
+    unsigned int flags;                 /* MMRL_DOWNLOAD_* */
+    unsigned int retries;               /* -R. Default 10. */
+    unsigned int fragment_retries;      /* --fragment-retries. Default 10. */
+    unsigned long long rate_limit;      /* -r, bytes per second. 0: no limit. */
+    unsigned long long http_chunk_size; /* --http-chunk-size, bytes. 0: one request. */
+    unsigned long long min_filesize;    /* --min-filesize. 0: none. */
+    unsigned long long max_filesize;    /* --max-filesize. 0: none. */
+    unsigned long stall_timeout_ms;     /* Built-in transport: give up when no data comes for this long. Default 20000. */
+    mmrl_progress_fn progress;          /* May be NULL. */
+    void *progress_user_data;
+} mmrl_download_options;
+
+MMRL_API void mmrl_download_options_init(mmrl_download_options *options);
+
+typedef struct mmrl_download mmrl_download;
+
+/*
+ * Downloads one entry of a selection (index < mmrl_selection_count) with
+ * the instance's transport or fetch callback. HTTP, HLS (with AES-128),
+ * DASH and Smooth Streaming formats are supported; DRM-protected formats
+ * are refused with MMRL_ERR_UNSUPPORTED. Partial files (".part", with a
+ * ".ytdl" state file for fragmented streams) are resumed on the next call.
+ *
+ * A download of several streams writes each one to its own file, named as
+ * yt-dlp names them before merging ("Title [id].f137.mp4"); merging comes
+ * with post-processing. options may be NULL for the defaults.
+ */
+MMRL_API mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
+                                             const mmrl_download_options *options, mmrl_download **out_download);
+MMRL_API void mmrl_download_free(mmrl_download *download);
+
+/* The file the download ends in. For several streams, the name the merged file will have. */
+MMRL_API const char *mmrl_download_filename(const mmrl_download *download);
+/* The files written (or found already there), one per stream. */
+MMRL_API size_t mmrl_download_file_count(const mmrl_download *download);
+MMRL_API const char *mmrl_download_file(const mmrl_download *download, size_t index); /* NULL if out of range. */
+/* 1 when the streams still need merging into mmrl_download_filename. */
+MMRL_API int mmrl_download_needs_merge(const mmrl_download *download);
+
+/*
+ * The file name a download would get (yt-dlp's --print filename), without
+ * downloading. Free the string with mmrl_free_string.
+ */
+MMRL_API mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
+                                           const mmrl_download_options *options, char **out_filename);
+MMRL_API void mmrl_free_string(char *string);
 
 #ifdef __cplusplus
 }
