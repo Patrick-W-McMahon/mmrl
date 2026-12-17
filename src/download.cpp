@@ -955,8 +955,16 @@ const mmrl_selection::Download &download_at(const mmrl_selection *selection, std
     return selection->downloads[index];
 }
 
-/* The postprocessors yt-dlp runs 'before_dl': --convert-subs, then --convert-thumbnails. */
+MetadataLogger metadata_log(const ExtrasLogger &log) {
+    if (!log) return {};
+    return [log](MetadataLog level, const std::string &msg) {
+        log(level == MetadataLog::Info ? ExtrasLevel::Info : level == MetadataLog::Warning ? ExtrasLevel::Warning : ExtrasLevel::Debug, msg);
+    };
+}
+
+/* The postprocessors yt-dlp runs 'before_dl': --parse-metadata before_dl:..., --convert-subs, then --convert-thumbnails. */
 void run_before_download(mmrl_download &d, const Options &o, const ExtrasLogger &log) {
+    if (d.metadata_actions) run_metadata_actions(*d.metadata_actions, "before_dl", d.info, metadata_log(log), d.na_placeholder);
     if (o.convert_subs.empty() && o.convert_thumbnails.empty()) return;
     pp::Context c;
     c.log = [&log](pp::Level level, const std::string &msg) {
@@ -987,6 +995,17 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     auto result = std::make_unique<mmrl_download>();
     result->info = d.info;
     result->live = selection.live;
+    result->metadata_actions = selection.metadata_actions;
+    result->na_placeholder = options.na_placeholder;
+    ExtrasLogger log = [&options](ExtrasLevel level, const std::string &msg) {
+        if (!options.log) return;
+        mmrl_log_level l = level == ExtrasLevel::Info ? MMRL_LOG_INFO : level == ExtrasLevel::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG;
+        options.log(options.log_user_data, l, msg.c_str());
+    };
+    /* yt-dlp's process_info starts with the 'video' preprocessors, before the file is named. */
+    if (result->metadata_actions) {
+        run_metadata_actions(*result->metadata_actions, "video", result->info, metadata_log(log), result->na_placeholder);
+    }
     const std::string full_filename = prepare_filename(result->info, options);
     const std::string temp_filename = prepare_filename(result->info, options, "temp");
     {
@@ -1002,11 +1021,6 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     const Overwrites overwrites = (options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES) ? Overwrites::Force
                                   : result->no_overwrites                          ? Overwrites::Never
                                                                                    : Overwrites::Default;
-    ExtrasLogger log = [&options](ExtrasLevel level, const std::string &msg) {
-        if (!options.log) return;
-        mmrl_log_level l = level == ExtrasLevel::Info ? MMRL_LOG_INFO : level == ExtrasLevel::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG;
-        options.log(options.log_user_data, l, msg.c_str());
-    };
     {
         ExtraFilesOptions x;
         const unsigned f = options.flags;
@@ -1181,7 +1195,9 @@ mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_selection 
     }
     try {
         mmrl::Options o = mmrl::read_options(options);
-        std::string name = mmrl::prepare_filename(mmrl::download_at(selection, index).info, o);
+        mmrl::Value info = mmrl::download_at(selection, index).info;
+        if (selection->metadata_actions) mmrl::run_metadata_actions(*selection->metadata_actions, "video", info, {}, o.na_placeholder);
+        std::string name = mmrl::prepare_filename(info, o);
         char *copy = static_cast<char *>(std::malloc(name.size() + 1));
         if (!copy) throw std::bad_alloc();
         std::memcpy(copy, name.c_str(), name.size() + 1);

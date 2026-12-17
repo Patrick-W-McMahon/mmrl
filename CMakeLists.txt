@@ -74,6 +74,8 @@ set(MMRL_SOURCES
     src/ffmpeg.cpp
     src/postprocessors.cpp
     src/dfxp.cpp
+    src/pyregex.cpp
+    src/metadata.cpp
     src/postprocess.cpp
     src/extras.cpp
     src/url.cpp
@@ -197,4 +199,15 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_pp_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_pp_test COMMAND mmrl_pp_test)
+
+    # --parse-metadata, --replace-in-metadata and their Python regexes are checked against cases yt-dlp itself wrote.
+    add_executable(mmrl_metadata_test tests/metadata_test.cpp src/metadata.cpp src/pyregex.cpp src/process.cpp
+        src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_metadata_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_metadata_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_metadata_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_metadata_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_metadata_test COMMAND mmrl_metadata_test)
 endif()

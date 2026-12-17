@@ -793,6 +793,90 @@ static void pp_options_for(mmrl_postprocess_options *o, pp_log *log) {
     o->hook_user_data = log;
 }
 
+/* --parse-metadata and --replace-in-metadata at each stage. Needs no ffmpeg. */
+static void test_metadata_actions(void) {
+    char url[256], video[1024];
+    mmrl_result *result = NULL;
+    mmrl_selection *selection = NULL;
+    mmrl_select_options so;
+    mmrl_download_options o;
+    mmrl_postprocess_options po;
+    progress_log plog;
+    pp_log log;
+    mmrl_download *d = NULL;
+    char *name = NULL;
+    const char *json;
+    mmrl_metadata_action actions[4];
+    mmrl_metadata_action bad[1];
+
+    memset(actions, 0, sizeof actions);
+    actions[0].parse = "title:Clip (?P<meta_word>\\w+)";
+    actions[1].fields = "video:title";
+    actions[1].regex = "^Clip";
+    actions[1].replace = "Video";
+    actions[2].parse = "post_process:%(title)s:%(final_title)s";
+    actions[3].fields = "after_move:title,view_count";
+    actions[3].regex = "(\\w+) (\\w+)";
+    actions[3].replace = "\\2 \\1";
+
+    out_path(video, sizeof video, "Video http [http].mp4");
+    remove(video);
+    snprintf(url, sizeof url, "https://dl.example/watch/%s", "http");
+    CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_OK);
+    if (!result) return;
+
+    mmrl_select_options_init(&so);
+    memset(bad, 0, sizeof bad);
+    bad[0].parse = "nocolon";
+    so.metadata_actions = bad;
+    so.metadata_action_count = 1;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strcmp(mmrl_last_error(instance), "--parse-metadata nocolon is invalid; it should be FROM:TO, not 'nocolon'") == 0);
+    bad[0].regex = "x";
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    bad[0].parse = NULL;
+    bad[0].fields = "title";
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    so.metadata_actions = NULL;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_ARGUMENT);
+
+    so.metadata_actions = actions;
+    so.metadata_action_count = 4;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+    mmrl_result_free(result);
+    if (!selection) return;
+    json = mmrl_selection_json(selection);
+    CHECK(strstr(json, "\"meta_word\": \"http\"") != NULL || strstr(json, "\"meta_word\":\"http\"") != NULL);
+    CHECK(strstr(json, "\"title\": \"Clip http\"") != NULL || strstr(json, "\"title\":\"Clip http\"") != NULL);
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&o, &plog);
+    CHECK_STATUS(mmrl_prepare_filename(instance, selection, 0, &o, &name), MMRL_OK);
+    CHECK(name && same_path(name, video));
+    mmrl_free_string(name);
+    CHECK_STATUS(mmrl_download_selection(instance, selection, 0, &o, &d), MMRL_OK);
+    mmrl_selection_free(selection);
+    if (!d) return;
+    CHECK(same_path(mmrl_download_filename(d), video));
+
+    pp_options_for(&po, &log);
+    po.fixup = MMRL_FIXUP_NEVER;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+    CHECK(strcmp(log.hooks, "MetadataParser:start MetadataParser:end MetadataParser:start MetadataParser:end ") == 0);
+    CHECK(strstr(log.seen, "[MetadataParser] Parsed final_title from '%(title)s': 'Video http'") != NULL);
+    CHECK(strstr(log.seen, "[MetadataParser] Changed title to: http Video") != NULL);
+    CHECK(strstr(log.seen, "Cannot replace in field view_count") == NULL);
+    CHECK(strstr(log.seen, "[MetadataParser] Video does not have a view_count") != NULL);
+    json = mmrl_download_info_json(d);
+    CHECK(json != NULL);
+    if (!json) return;
+    CHECK(strstr(json, "\"final_title\": \"Video http\"") != NULL || strstr(json, "\"final_title\":\"Video http\"") != NULL);
+    CHECK(strstr(json, "\"title\": \"http Video\"") != NULL || strstr(json, "\"title\":\"http Video\"") != NULL);
+    CHECK(file_exists(video));
+    mmrl_download_free(d);
+    remove(video);
+}
+
 /* Checks that need no ffmpeg. */
 static void test_postprocess_options(void) {
     mmrl_postprocess_options o;
@@ -1182,6 +1266,7 @@ int main(void) {
     test_dash();
     test_ism();
     test_postprocess_options();
+    test_metadata_actions();
     test_extra_files();
     make_real_media();
     if (have_ffmpeg) {

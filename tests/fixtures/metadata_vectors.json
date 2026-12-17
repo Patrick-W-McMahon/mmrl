@@ -1,0 +1,2106 @@
+{
+ "options": [
+  {
+   "args": [
+    "--parse-metadata",
+    "title:%(artist)s - %(title)s"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "title",
+     "%(artist)s - %(title)s"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "description:(?s)(?P<meta_comment>.+)"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "description",
+     "(?s)(?P<meta_comment>.+)"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "VIDEO:title:%(x)s"
+   ],
+   "actions": [
+    [
+     "video",
+     "interpret",
+     "title",
+     "%(x)s"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "post_process:%(title)s - %(id)s:%(meta_title)s"
+   ],
+   "actions": [
+    [
+     "post_process",
+     "interpret",
+     "%(title)s - %(id)s",
+     "%(meta_title)s"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "after_move:uploader:(?P<artist>.+)"
+   ],
+   "actions": [
+    [
+     "after_move",
+     "interpret",
+     "uploader",
+     "(?P<artist>.+)"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "bad:x:y"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "bad",
+     "x:y"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "a\\:b:c"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "a:b",
+     "c"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "a\\::b"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "a:",
+     "b"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "title:"
+   ],
+   "error": "--parse-metadata title: is invalid; it should be FROM:TO, not 'title:'"
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    ":title"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "",
+     "title"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "nocolon"
+   ],
+   "error": "--parse-metadata nocolon is invalid; it should be FROM:TO, not 'nocolon'"
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "title:(?P<x"
+   ],
+   "error": "--parse-metadata 'title:(?P<x' is invalid; missing >, unterminated name at position 4"
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "%(title:x"
+   ],
+   "error": "--parse-metadata '%(title:x' is invalid; incomplete format key"
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "%(title)s:%(a)s"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "%(title)s",
+     "%(a)s"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "title:%(a)s:%(b)s"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "title",
+     "%(a)s:%(b)s"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "pre_process:"
+   ],
+   "error": "--parse-metadata '' is invalid; it should be FROM:TO, not ''"
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "title:a(b"
+   ],
+   "error": "--parse-metadata 'title:a(b' is invalid; missing ), unterminated subpattern at position 1"
+  },
+  {
+   "args": [
+    "--replace-in-metadata",
+    "title,uploader",
+    "[ _]",
+    "-"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "replace",
+     "title",
+     "[ _]",
+     "-"
+    ],
+    [
+     "pre_process",
+     "replace",
+     "uploader",
+     "[ _]",
+     "-"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--replace-in-metadata",
+    "post_process:title",
+    "(\\w+) (\\w+)",
+    "\\2 \\1"
+   ],
+   "actions": [
+    [
+     "post_process",
+     "replace",
+     "title",
+     "(\\w+) (\\w+)",
+     "\\2 \\1"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--replace-in-metadata",
+    "Before_DL:title",
+    "^",
+    ">"
+   ],
+   "actions": [
+    [
+     "before_dl",
+     "replace",
+     "title",
+     "^",
+     ">"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--replace-in-metadata",
+    "title",
+    "(",
+    "x"
+   ],
+   "error": "--replace-in-metadata title '(' x is invalid; missing ), unterminated subpattern at position 0"
+  },
+  {
+   "args": [
+    "--replace-in-metadata",
+    "title",
+    "a",
+    "b"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "replace",
+     "title",
+     "a",
+     "b"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--replace-in-metadata",
+    "title,",
+    "a",
+    "b"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "replace",
+     "title",
+     "a",
+     "b"
+    ],
+    [
+     "pre_process",
+     "replace",
+     "",
+     "a",
+     "b"
+    ]
+   ]
+  },
+  {
+   "args": [
+    "--parse-metadata",
+    "title:x",
+    "--replace-in-metadata",
+    "video:title",
+    "a",
+    "b",
+    "--parse-metadata",
+    "video:id:y"
+   ],
+   "actions": [
+    [
+     "pre_process",
+     "interpret",
+     "title",
+     "x"
+    ],
+    [
+     "video",
+     "replace",
+     "title",
+     "a",
+     "b"
+    ],
+    [
+     "video",
+     "interpret",
+     "id",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "field_to_template": [
+  [
+   "title",
+   "%(title)s"
+  ],
+  [
+   "meta_artist",
+   "%(meta_artist)s"
+  ],
+  [
+   "title2",
+   "title2"
+  ],
+  [
+   "%(title)s",
+   "%(title)s"
+  ],
+  [
+   "%(title)s - %(id)s",
+   "%(title)s - %(id)s"
+  ],
+  [
+   "plain text",
+   "plain text"
+  ],
+  [
+   "%(title",
+   null
+  ],
+  [
+   "%(a)d",
+   "%(a)d"
+  ],
+  [
+   "%(title|)s",
+   "%(title|)s"
+  ],
+  [
+   "%(duration>%H:%M)s",
+   "%(duration>%H:%M)s"
+  ]
+ ],
+ "format_to_regex": [
+  [
+   "title",
+   "(?s)(?P<title>.+)"
+  ],
+  [
+   "meta2",
+   "(?s)(?P<meta2>.+)"
+  ],
+  [
+   "%(artist)s - %(title)s",
+   "(?P<artist>.+)\\ \\-\\ (?P<title>.+)"
+  ],
+  [
+   "%(a)s:%(b)s",
+   "(?P<a>.+):(?P<b>.+)"
+  ],
+  [
+   "no fields here",
+   "no fields here"
+  ],
+  [
+   "(?P<x>.+)",
+   "(?P<x>.+)"
+  ],
+  [
+   "%(a)s.(%(b)s) [%(c)s]",
+   "(?P<a>.+)\\.\\((?P<b>.+)\\)\\ \\[(?P<c>.+)\\]"
+  ],
+  [
+   "x %(a)s",
+   "x\\ (?P<a>.+)"
+  ],
+  [
+   "%(a)s y",
+   "(?P<a>.+)\\ y"
+  ],
+  [
+   "%(a-b)s %(c)s",
+   "%\\(a\\-b\\)s\\ (?P<c>.+)"
+  ],
+  [
+   "%(a)d %(b)s",
+   "%\\(a\\)d\\ (?P<b>.+)"
+  ],
+  [
+   "é %(a)s & ~#\t",
+   "é\\ (?P<a>.+)\\ \\&\\ \\~\\#\\\t"
+  ],
+  [
+   "%()s",
+   "%()s"
+  ]
+ ],
+ "search": [
+  {
+   "pattern": "(?P<artist>.+) - (?P<title>.+)",
+   "text": "Band - Song - Live",
+   "match": {
+    "span": [
+     0,
+     18
+    ],
+    "groups": [
+     "Band - Song - Live",
+     "Band - Song",
+     "Live"
+    ],
+    "named": [
+     [
+      "artist",
+      "Band - Song"
+     ],
+     [
+      "title",
+      "Live"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<artist>.+?) - (?P<title>.+)",
+   "text": "Band - Song - Live",
+   "match": {
+    "span": [
+     0,
+     18
+    ],
+    "groups": [
+     "Band - Song - Live",
+     "Band",
+     "Song - Live"
+    ],
+    "named": [
+     [
+      "artist",
+      "Band"
+     ],
+     [
+      "title",
+      "Song - Live"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?s)(?P<x>.+)",
+   "text": "line one\nline two",
+   "match": {
+    "span": [
+     0,
+     17
+    ],
+    "groups": [
+     "line one\nline two",
+     "line one\nline two"
+    ],
+    "named": [
+     [
+      "x",
+      "line one\nline two"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>.+)",
+   "text": "line one\nline two",
+   "match": {
+    "span": [
+     0,
+     8
+    ],
+    "groups": [
+     "line one",
+     "line one"
+    ],
+    "named": [
+     [
+      "x",
+      "line one"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "^(?P<x>\\w+)$",
+   "text": "word\n",
+   "match": {
+    "span": [
+     0,
+     4
+    ],
+    "groups": [
+     "word",
+     "word"
+    ],
+    "named": [
+     [
+      "x",
+      "word"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<a>a)|(?P<b>b)",
+   "text": "b",
+   "match": {
+    "span": [
+     0,
+     1
+    ],
+    "groups": [
+     "b",
+     null,
+     "b"
+    ],
+    "named": [
+     [
+      "a",
+      null
+     ],
+     [
+      "b",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<n>\\d+)(?P=n)",
+   "text": "12 1212",
+   "match": {
+    "span": [
+     3,
+     7
+    ],
+    "groups": [
+     "1212",
+     "12"
+    ],
+    "named": [
+     [
+      "n",
+      "12"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?i)(?P<x>ABC)",
+   "text": "xabcx",
+   "match": {
+    "span": [
+     1,
+     4
+    ],
+    "groups": [
+     "abc",
+     "abc"
+    ],
+    "named": [
+     [
+      "x",
+      "abc"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?m)^(?P<x>two)$",
+   "text": "one\ntwo\nthree",
+   "match": {
+    "span": [
+     4,
+     7
+    ],
+    "groups": [
+     "two",
+     "two"
+    ],
+    "named": [
+     [
+      "x",
+      "two"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?x) (?P<x> a b ) # comment",
+   "text": "zab",
+   "match": {
+    "span": [
+     1,
+     3
+    ],
+    "groups": [
+     "ab",
+     "ab"
+    ],
+    "named": [
+     [
+      "x",
+      "ab"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>a{2,3})",
+   "text": "aaaa",
+   "match": {
+    "span": [
+     0,
+     3
+    ],
+    "groups": [
+     "aaa",
+     "aaa"
+    ],
+    "named": [
+     [
+      "x",
+      "aaa"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>a{,2})b",
+   "text": "aaab",
+   "match": {
+    "span": [
+     1,
+     4
+    ],
+    "groups": [
+     "aab",
+     "aa"
+    ],
+    "named": [
+     [
+      "x",
+      "aa"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>x{})",
+   "text": "x{}",
+   "match": {
+    "span": [
+     0,
+     3
+    ],
+    "groups": [
+     "x{}",
+     "x{}"
+    ],
+    "named": [
+     [
+      "x",
+      "x{}"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>[]a])",
+   "text": "]",
+   "match": {
+    "span": [
+     0,
+     1
+    ],
+    "groups": [
+     "]",
+     "]"
+    ],
+    "named": [
+     [
+      "x",
+      "]"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>[^]a]+)",
+   "text": "a]bc",
+   "match": {
+    "span": [
+     2,
+     4
+    ],
+    "groups": [
+     "bc",
+     "bc"
+    ],
+    "named": [
+     [
+      "x",
+      "bc"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>[\\w.-]+)@",
+   "text": "me.you-x@host",
+   "match": {
+    "span": [
+     0,
+     9
+    ],
+    "groups": [
+     "me.you-x@",
+     "me.you-x"
+    ],
+    "named": [
+     [
+      "x",
+      "me.you-x"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "\\A(?P<x>a)\\Z",
+   "text": "a",
+   "match": {
+    "span": [
+     0,
+     1
+    ],
+    "groups": [
+     "a",
+     "a"
+    ],
+    "named": [
+     [
+      "x",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>.)",
+   "text": "é",
+   "match": {
+    "span": [
+     0,
+     2
+    ],
+    "groups": [
+     "é",
+     "é"
+    ],
+    "named": [
+     [
+      "x",
+      "é"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>é+)",
+   "text": "aéé",
+   "match": {
+    "span": [
+     1,
+     5
+    ],
+    "groups": [
+     "éé",
+     "éé"
+    ],
+    "named": [
+     [
+      "x",
+      "éé"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>a)(?#comment)b",
+   "text": "ab",
+   "match": {
+    "span": [
+     0,
+     2
+    ],
+    "groups": [
+     "ab",
+     "a"
+    ],
+    "named": [
+     [
+      "x",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>\\x41)",
+   "text": "A",
+   "match": {
+    "span": [
+     0,
+     1
+    ],
+    "groups": [
+     "A",
+     "A"
+    ],
+    "named": [
+     [
+      "x",
+      "A"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>a$)",
+   "text": "ba\n",
+   "match": {
+    "span": [
+     1,
+     2
+    ],
+    "groups": [
+     "a",
+     "a"
+    ],
+    "named": [
+     [
+      "x",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?P<x>[\\]])",
+   "text": "]",
+   "match": {
+    "span": [
+     0,
+     1
+    ],
+    "groups": [
+     "]",
+     "]"
+    ],
+    "named": [
+     [
+      "x",
+      "]"
+     ]
+    ]
+   }
+  },
+  {
+   "pattern": "(?<=a)b",
+   "text": "ab",
+   "match": {
+    "span": [
+     1,
+     2
+    ],
+    "groups": [
+     "b"
+    ],
+    "named": []
+   }
+  },
+  {
+   "pattern": "(?P<x",
+   "text": "x",
+   "error": true
+  },
+  {
+   "pattern": "a**",
+   "text": "aa",
+   "error": true
+  },
+  {
+   "pattern": "(?P<x>a)(?P<x>b)",
+   "text": "ab",
+   "error": true
+  },
+  {
+   "pattern": "\\q",
+   "text": "q",
+   "error": true
+  },
+  {
+   "pattern": "a++",
+   "text": "aa",
+   "match": {
+    "span": [
+     0,
+     2
+    ],
+    "groups": [
+     "aa"
+    ],
+    "named": []
+   }
+  }
+ ],
+ "subn": [
+  {
+   "pattern": "x*",
+   "repl": "-",
+   "text": "abxd",
+   "result": "-a-b--d-",
+   "count": 5
+  },
+  {
+   "pattern": "|a",
+   "repl": "-",
+   "text": "a",
+   "result": "---",
+   "count": 3
+  },
+  {
+   "pattern": "a{}",
+   "repl": "-",
+   "text": "a{}a",
+   "result": "-a",
+   "count": 1
+  },
+  {
+   "pattern": "a{,}",
+   "repl": "-",
+   "text": "aaa",
+   "result": "--",
+   "count": 2
+  },
+  {
+   "pattern": "[ _]",
+   "repl": "-",
+   "text": "a b_c",
+   "result": "a-b-c",
+   "count": 2
+  },
+  {
+   "pattern": "(\\w+) (\\w+)",
+   "repl": "\\2 \\1",
+   "text": "one two three four",
+   "result": "two one four three",
+   "count": 2
+  },
+  {
+   "pattern": "(?P<a>\\w+)",
+   "repl": "<\\g<a>>",
+   "text": "one two",
+   "result": "<one> <two>",
+   "count": 2
+  },
+  {
+   "pattern": "(\\w)",
+   "repl": "\\g<1>\\g<0>",
+   "text": "ab",
+   "result": "aabb",
+   "count": 2
+  },
+  {
+   "pattern": "(a)|(b)",
+   "repl": "[\\1\\2]",
+   "text": "ab",
+   "result": "[a][b]",
+   "count": 2
+  },
+  {
+   "pattern": "^",
+   "repl": ">",
+   "text": "line\nline",
+   "result": ">line\nline",
+   "count": 1
+  },
+  {
+   "pattern": "(?m)^",
+   "repl": ">",
+   "text": "line\nline",
+   "result": ">line\n>line",
+   "count": 2
+  },
+  {
+   "pattern": "$",
+   "repl": "<",
+   "text": "end\n",
+   "result": "end<\n<",
+   "count": 2
+  },
+  {
+   "pattern": "a",
+   "repl": "\\n\\t\\\\",
+   "text": "xax",
+   "result": "x\n\t\\x",
+   "count": 1
+  },
+  {
+   "pattern": "a",
+   "repl": "\\-\\&",
+   "text": "a",
+   "result": "\\-\\&",
+   "count": 1
+  },
+  {
+   "pattern": "a",
+   "repl": "\\101\\0",
+   "text": "a",
+   "result": "A\u0000",
+   "count": 1
+  },
+  {
+   "pattern": "b",
+   "repl": "\\x",
+   "text": "b",
+   "error": true
+  },
+  {
+   "pattern": "b",
+   "repl": "\\2",
+   "text": "b",
+   "error": true
+  },
+  {
+   "pattern": "b",
+   "repl": "x\\",
+   "text": "b",
+   "error": true
+  },
+  {
+   "pattern": "\\s+",
+   "repl": " ",
+   "text": "a  \t b\n\nc",
+   "result": "a b c",
+   "count": 2
+  },
+  {
+   "pattern": "(?i)official (music )?video",
+   "repl": "",
+   "text": "Song (Official Music Video)",
+   "result": "Song ()",
+   "count": 1
+  },
+  {
+   "pattern": " *\\([^)]*\\)",
+   "repl": "",
+   "text": "Song (Live) (2020)",
+   "result": "Song",
+   "count": 2
+  },
+  {
+   "pattern": "é",
+   "repl": "e",
+   "text": "café é",
+   "result": "cafe e",
+   "count": 2
+  },
+  {
+   "pattern": "",
+   "repl": "-",
+   "text": "aé",
+   "result": "-a-é-",
+   "count": 3
+  },
+  {
+   "pattern": "\\b",
+   "repl": "|",
+   "text": "ab cd",
+   "result": "|ab| |cd|",
+   "count": 4
+  },
+  {
+   "pattern": "\\d+",
+   "repl": "#",
+   "text": "a1b22c333",
+   "result": "a#b#c#",
+   "count": 3
+  },
+  {
+   "pattern": "(?P<x>a)",
+   "repl": "\\g<y>",
+   "text": "a",
+   "error": true
+  },
+  {
+   "pattern": "a",
+   "repl": "\\g<1>",
+   "text": "a",
+   "error": true
+  }
+ ],
+ "runs": [
+  {
+   "name": "artist and title",
+   "actions": [
+    [
+     "interpret",
+     "title",
+     "%(artist)s - %(title)s"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": "Band",
+    "ext": "mp4",
+    "epoch": 1797496069
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed artist from '%(title)s': 'Band'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed title from '%(title)s': 'Song (Official Video)'"
+    ]
+   ]
+  },
+  {
+   "name": "no match",
+   "actions": [
+    [
+     "interpret",
+     "title",
+     "%(artist)s :: %(title)s"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Could not interpret 'title' as '%(artist)s :: %(title)s'"
+    ]
+   ]
+  },
+  {
+   "name": "template input",
+   "actions": [
+    [
+     "interpret",
+     "%(uploader)s|%(id)s",
+     "%(who)s|%(vid)s"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "who": "Band Official",
+    "vid": "abc"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed who from '%(uploader)s|%(id)s': 'Band Official'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed vid from '%(uploader)s|%(id)s': 'abc'"
+    ]
+   ]
+  },
+  {
+   "name": "whole description",
+   "actions": [
+    [
+     "interpret",
+     "description",
+     "meta_comment"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "meta_comment": "First line\nSecond line"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed meta_comment from '%(description)s': 'First line\\nSecond line'"
+    ]
+   ]
+  },
+  {
+   "name": "regex with optional group",
+   "actions": [
+    [
+     "interpret",
+     "title",
+     "(?P<artist>.+?) - (?P<track>.+?)(?: \\((?P<note>[^)]+)\\))?$"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": "Band",
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "track": "Song",
+    "note": "Official Video"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed artist from '%(title)s': 'Band'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed track from '%(title)s': 'Song'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed note from '%(title)s': 'Official Video'"
+    ]
+   ]
+  },
+  {
+   "name": "optional group missing",
+   "actions": [
+    [
+     "interpret",
+     "id",
+     "(?P<x>a)(?P<y>z)?"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "x": "a"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed x from '%(id)s': 'a'"
+    ]
+   ]
+  },
+  {
+   "name": "missing field",
+   "actions": [
+    [
+     "interpret",
+     "album",
+     "(?P<x>.+)"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "x": "NA"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed x from '%(album)s': 'NA'"
+    ]
+   ]
+  },
+  {
+   "name": "field from a number",
+   "actions": [
+    [
+     "interpret",
+     "duration",
+     "(?P<d>\\d)"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "d": "2"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed d from '%(duration)s': '2'"
+    ]
+   ]
+  },
+  {
+   "name": "replace",
+   "actions": [
+    [
+     "replace",
+     "title",
+     " \\(Official Video\\)",
+     ""
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Changed title to: Band - Song"
+    ]
+   ]
+  },
+  {
+   "name": "replace not found",
+   "actions": [
+    [
+     "replace",
+     "title",
+     "xyz",
+     ""
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Did not find 'xyz' in title"
+    ]
+   ]
+  },
+  {
+   "name": "replace none field",
+   "actions": [
+    [
+     "replace",
+     "artist",
+     "a",
+     "b"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Video does not have a artist"
+    ]
+   ]
+  },
+  {
+   "name": "replace missing field",
+   "actions": [
+    [
+     "replace",
+     "album",
+     "a",
+     "b"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Video does not have a album"
+    ]
+   ]
+  },
+  {
+   "name": "replace number",
+   "actions": [
+    [
+     "replace",
+     "duration",
+     "2",
+     "3"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "warning",
+     "Cannot replace in field duration since it is a int"
+    ]
+   ]
+  },
+  {
+   "name": "replace list",
+   "actions": [
+    [
+     "replace",
+     "tags",
+     "a",
+     "b"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "warning",
+     "Cannot replace in field tags since it is a list"
+    ]
+   ]
+  },
+  {
+   "name": "replace groups",
+   "actions": [
+    [
+     "replace",
+     "uploader",
+     "(\\w+) (\\w+)",
+     "\\2: \\1"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Official: Band",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Changed uploader to: Official: Band"
+    ]
+   ]
+  },
+  {
+   "name": "chain",
+   "actions": [
+    [
+     "interpret",
+     "title",
+     "%(artist)s - %(title)s"
+    ],
+    [
+     "replace",
+     "title",
+     " \\(.*\\)",
+     ""
+    ],
+    [
+     "interpret",
+     "%(artist)s - %(title)s",
+     "%(meta_title)s"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Song",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": "Band",
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "meta_title": "Band - Song"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed artist from '%(title)s': 'Band'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed title from '%(title)s': 'Song (Official Video)'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Changed title to: Song"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed meta_title from '%(artist)s - %(title)s': 'Band - Song'"
+    ]
+   ]
+  },
+  {
+   "name": "new field kept order",
+   "actions": [
+    [
+     "interpret",
+     "id",
+     "(?P<zzz>.)(?P<aaa>.)"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "zzz": "a",
+    "aaa": "b"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed zzz from '%(id)s': 'a'"
+    ],
+    [
+     "info",
+     "[MetadataParser] Parsed aaa from '%(id)s': 'b'"
+    ]
+   ]
+  },
+  {
+   "name": "empty match value",
+   "actions": [
+    [
+     "interpret",
+     "id",
+     "(?P<x>z*)abc"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "x": ""
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed x from '%(id)s': ''"
+    ]
+   ]
+  },
+  {
+   "name": "replace empty pattern",
+   "actions": [
+    [
+     "replace",
+     "id",
+     "",
+     "-"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "-a-b-c-",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Changed id to: -a-b-c-"
+    ]
+   ]
+  },
+  {
+   "name": "interpret na placeholder",
+   "actions": [
+    [
+     "interpret",
+     "%(album)s",
+     "%(alb)s"
+    ]
+   ],
+   "info": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4"
+   },
+   "expected": {
+    "id": "abc",
+    "title": "Band - Song (Official Video)",
+    "uploader": "Band Official",
+    "description": "First line\nSecond line",
+    "duration": 213,
+    "view_count": 1000,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "artist": null,
+    "ext": "mp4",
+    "epoch": 1797496069,
+    "alb": "NA"
+   },
+   "logs": [
+    [
+     "info",
+     "[MetadataParser] Parsed alb from '%(album)s': 'NA'"
+    ]
+   ]
+  }
+ ]
+}

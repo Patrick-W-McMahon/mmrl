@@ -48,10 +48,42 @@ std::string string_field(const Value &format, const char *key) {
     return v && v->is_string() ? v->as_string() : std::string();
 }
 
+/* --parse-metadata and --replace-in-metadata, in the order given. */
+std::vector<MetadataAction> metadata_actions(const mmrl_select_options &options) {
+    std::vector<MetadataAction> out;
+    if (options.metadata_action_count && !options.metadata_actions) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "metadata_actions is NULL but metadata_action_count is not 0");
+    }
+    for (std::size_t i = 0; i < options.metadata_action_count; ++i) {
+        const mmrl_metadata_action &a = options.metadata_actions[i];
+        if (a.parse) {
+            if (a.fields || a.regex || a.replace) {
+                throw Error(MMRL_ERR_INVALID_ARGUMENT, "a metadata action is either parse or fields, regex and replace");
+            }
+            out.push_back(parse_metadata_option(a.parse));
+        } else {
+            if (!a.fields || !a.regex || !a.replace) {
+                throw Error(MMRL_ERR_INVALID_ARGUMENT, "a metadata action needs parse, or fields, regex and replace");
+            }
+            for (MetadataAction &r : replace_in_metadata_option(a.fields, a.regex, a.replace)) out.push_back(std::move(r));
+        }
+    }
+    return out;
+}
+
+MetadataLogger metadata_log(mmrl_log_fn log, void *user_data) {
+    if (!log) return {};
+    return [log, user_data](MetadataLog level, const std::string &msg) {
+        log(user_data, level == MetadataLog::Info ? MMRL_LOG_INFO : level == MetadataLog::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG,
+            msg.c_str());
+    };
+}
+
 std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_select_options &options) {
     if (result.kind != MMRL_RESULT_VIDEO) {
         throw Error(MMRL_ERR_INVALID_ARGUMENT, "formats can only be selected from a video result");
     }
+    auto actions = std::make_shared<const std::vector<MetadataAction>>(metadata_actions(options));
     SortOptions sort;
     if (options.format_sort && *options.format_sort) sort.fields = split_sort_string(options.format_sort);
     sort.prefer_free = (options.flags & MMRL_SELECT_PREFER_FREE) != 0;
@@ -83,6 +115,16 @@ std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_sel
     for (const MediaCandidate &c : out->candidates) out->sorted_media.push_back(make_media(c));
 
     Value info = result_info_json(result);
+    if (!actions->empty()) {
+        /* yt-dlp runs these on the video's info after sorting its formats and before choosing subtitles. */
+        Value formats = Value::array();
+        for (const FormatEntry &e : sorted) formats.push(e.format);
+        info.set("formats", std::move(formats));
+        const MetadataLogger log = metadata_log(options.log, options.log_user_data);
+        run_metadata_actions(*actions, "pre_process", info, log);
+        run_metadata_actions(*actions, "after_filter", info, log);
+    }
+    out->metadata_actions = actions;
     {
         SubtitleOptions so;
         so.write_subs = (options.flags & MMRL_SELECT_WRITE_SUBS) != 0;

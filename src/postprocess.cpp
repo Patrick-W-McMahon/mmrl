@@ -273,7 +273,26 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
         }
     }
 
-    /* The postprocessors yt-dlp's get_postprocessors sets up, in its order. */
+    /* The postprocessors yt-dlp's get_postprocessors sets up, in its order: MetadataParser first. */
+    pp::Logger pp_log = c.log;
+    auto metadata_log = [pp_log](MetadataLog level, const std::string &msg) {
+        if (pp_log) pp_log(level == MetadataLog::Info ? pp::Level::Info : level == MetadataLog::Warning ? pp::Level::Warning : pp::Level::Debug, msg);
+    };
+    const auto actions = d.metadata_actions;
+    const std::string na = d.na_placeholder;
+    auto has_stage = [&actions](const char *when) {
+        if (!actions) return false;
+        for (const MetadataAction &a : *actions) {
+            if (a.when == when) return true;
+        }
+        return false;
+    };
+    if (has_stage("post_process")) {
+        steps.push_back(wrap("MetadataParser", [actions, na, metadata_log](pp::Context &, Value &i) {
+            run_metadata_actions(*actions, "post_process", i, metadata_log, na);
+            return pp::Files{};
+        }));
+    }
     if (o.flags & MMRL_PP_EXTRACT_AUDIO) {
         std::string format = o.audio_format;
         auto quality = o.audio_quality;
@@ -324,6 +343,13 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
     info.set("filepath", Value::string(d.filename));
     d.files = {d.filename};
     d.needs_merge = false;
+    /* 'after_move', then 'after_video' once the video is done. */
+    for (const char *when : {"after_move", "after_video"}) {
+        if (!has_stage(when)) continue;
+        if (o.hook && o.hook(o.hook_user_data, "MetadataParser", MMRL_PP_STARTED)) throw pp::Cancelled{};
+        run_metadata_actions(*actions, when, info, metadata_log, na);
+        if (o.hook && o.hook(o.hook_user_data, "MetadataParser", MMRL_PP_FINISHED)) throw pp::Cancelled{};
+    }
     d.info = std::move(info);
 }
 

@@ -4,6 +4,7 @@
 #include "mmrl/mmrl.h"
 #include "format_select.hpp"
 #include "manifest.hpp"
+#include "metadata.hpp"
 #include "value.hpp"
 
 #include <cstddef>
@@ -307,6 +308,7 @@ struct mmrl_selection {
     bool live = false;
     bool subs_requested = false; /* --write-subs or --write-auto-subs. */
     std::string json;
+    std::shared_ptr<const std::vector<mmrl::MetadataAction>> metadata_actions; /* --parse-metadata and friends. */
 };
 
 /* A finished download, which post-processing updates in place. */
@@ -318,6 +320,8 @@ struct mmrl_download {
     bool live = false;
     bool skipped = false;            /* --skip-download: only the extra files were written. */
     mmrl::Value info;                /* The selection's info dict for this download. */
+    std::shared_ptr<const std::vector<mmrl::MetadataAction>> metadata_actions; /* From the selection. */
+    std::string na_placeholder = "NA";
     std::string final_dir;           /* Where the video belongs, when it is downloaded somewhere else ("temp:"). */
     std::vector<std::pair<std::string, std::string>> files_to_move; /* Extra files -> where they belong. */
     bool no_overwrites = false;      /* --no-overwrites, for moving files. */

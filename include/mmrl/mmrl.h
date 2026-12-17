@@ -302,6 +302,21 @@ typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *m
 #define MMRL_SELECT_WRITE_AUTO_SUBS 0x80u    /* --write-auto-subs (ABI 8) */
 #define MMRL_SELECT_ALL_SUBS 0x100u          /* --all-subs (ABI 8) */
 
+/*
+ * --parse-metadata and --replace-in-metadata (added in ABI 8). Each runs at
+ * the stage its "WHEN:" prefix names, as yt-dlp runs them: pre_process
+ * (the default) and after_filter while formats are selected, video and
+ * before_dl while downloading, post_process, after_move and after_video in
+ * mmrl_postprocess. Regexes are Python's, run with std::regex; lookbehind
+ * and possessive quantifiers are refused.
+ */
+typedef struct mmrl_metadata_action {
+    const char *parse;   /* --parse-metadata "[WHEN:]FROM:TO". NULL for a replacement. */
+    const char *fields;  /* --replace-in-metadata "[WHEN:]FIELDS", fields separated by commas. */
+    const char *regex;   /* --replace-in-metadata's REGEX. */
+    const char *replace; /* --replace-in-metadata's REPLACE, with \1 or \g<name> for groups. */
+} mmrl_metadata_action;
+
 typedef struct mmrl_select_options {
     size_t struct_size;              /* Set by mmrl_select_options_init. */
     const char *format;              /* -f. NULL or "" for the default. */
@@ -313,6 +328,9 @@ typedef struct mmrl_select_options {
     const char *sub_format;          /* --sub-format, e.g. "srt" or "ass/srt/best". NULL: "best". */
     mmrl_log_fn log;                 /* May be NULL. */
     void *log_user_data;
+    /* Kept with the selection, its downloads and their post-processing. A bad action: MMRL_ERR_INVALID_ARGUMENT. */
+    const mmrl_metadata_action *metadata_actions;
+    size_t metadata_action_count;
 } mmrl_select_options;
 
 MMRL_API void mmrl_select_options_init(mmrl_select_options *options);
