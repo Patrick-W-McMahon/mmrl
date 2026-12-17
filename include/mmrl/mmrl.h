@@ -331,6 +331,19 @@ typedef struct mmrl_select_options {
     /* Kept with the selection, its downloads and their post-processing. A bad action: MMRL_ERR_INVALID_ARGUMENT. */
     const mmrl_metadata_action *metadata_actions;
     size_t metadata_action_count;
+    /*
+     * --sponsorblock-mark and --sponsorblock-remove values, each categories
+     * separated by commas ("all", "default", "-filler", ...). Either one asks
+     * the SponsorBlock API for YouTube videos while selecting and sets
+     * "sponsorblock_chapters"; mmrl_postprocess marks or cuts them. The
+     * caller adds MMRL_PP_EMBED_CHAPTERS for --sponsorblock-mark, as yt-dlp
+     * does. A bad category: MMRL_ERR_INVALID_ARGUMENT.
+     */
+    const char *const *sponsorblock_mark;
+    size_t sponsorblock_mark_count;
+    const char *const *sponsorblock_remove;
+    size_t sponsorblock_remove_count;
+    const char *sponsorblock_api; /* --sponsorblock-api. NULL: "https://sponsor.ajay.app". */
 } mmrl_select_options;
 
 MMRL_API void mmrl_select_options_init(mmrl_select_options *options);
@@ -526,6 +539,8 @@ typedef enum mmrl_fixup_policy {
 #define MMRL_PP_KEEP_THUMBNAIL 0x100u    /* --write-thumbnail as well: keep the thumbnail files. */
 #define MMRL_PP_EMBED_INFO_JSON 0x200u   /* --embed-info-json: attach it to mkv/mka, writing it if needed. */
 #define MMRL_PP_NO_EMBED_INFO_JSON 0x400u /* --no-embed-info-json. Neither flag: attach a written one with --embed-metadata. */
+#define MMRL_PP_SPLIT_CHAPTERS 0x800u    /* --split-chapters: one file per chapter, named by the "chapter" output template. */
+#define MMRL_PP_FORCE_KEYFRAMES_AT_CUTS 0x1000u /* --force-keyframes-at-cuts: re-encode so cuts and splits are exact. */
 
 typedef enum mmrl_pp_status {
     MMRL_PP_STARTED = 0,
@@ -551,6 +566,10 @@ typedef struct mmrl_postprocess_options {
     void *log_user_data;
     mmrl_pp_hook_fn hook;                  /* May be NULL. */
     void *hook_user_data;
+    /* Added in ABI 8. --remove-chapters values: a regex for chapter titles, or "*start-end" times. */
+    const char *const *remove_chapters;
+    size_t remove_chapters_count;
+    const char *sponsorblock_chapter_title; /* --sponsorblock-chapter-title. NULL: "[SponsorBlock]: %(category_names)l". */
 } mmrl_postprocess_options;
 
 MMRL_API void mmrl_postprocess_options_init(mmrl_postprocess_options *options);

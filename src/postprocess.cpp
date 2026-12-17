@@ -1,5 +1,6 @@
 /* mmrl_postprocess: yt-dlp's process_info after the download, and post_process. */
 #include "extras.hpp"
+#include "chapters.hpp"
 #include "ffmpeg.hpp"
 #include "fileutil.hpp"
 #include "internal.hpp"
@@ -37,6 +38,8 @@ struct PpOptions {
     mmrl_pp_hook_fn hook = nullptr;
     void *hook_user_data = nullptr;
     pp::InfoJson add_infojson = pp::InfoJson::No;
+    RemoveChapters remove_chapters;
+    std::string sponsorblock_chapter_title = "[SponsorBlock]: %(category_names)l";
 };
 
 std::string opt_string(const char *s) { return s ? std::string(s) : std::string(); }
@@ -102,6 +105,27 @@ PpOptions read_options(const mmrl_postprocess_options *o) {
     out.log_user_data = o->log_user_data;
     out.hook = o->hook;
     out.hook_user_data = o->hook_user_data;
+    if (o->remove_chapters_count && !o->remove_chapters) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "remove_chapters is NULL but remove_chapters_count is not 0");
+    }
+    for (std::size_t i = 0; i < o->remove_chapters_count; ++i) {
+        if (!o->remove_chapters[i]) throw Error(MMRL_ERR_INVALID_ARGUMENT, "a remove_chapters entry is NULL");
+        add_remove_chapters(out.remove_chapters, o->remove_chapters[i]);
+    }
+    if (o->sponsorblock_chapter_title) {
+        out.sponsorblock_chapter_title = o->sponsorblock_chapter_title;
+        /* validate_outtmpl: the template is tried on an empty video. */
+        try {
+            TemplateOptions t;
+            t.sanitize = false;
+            evaluate_template(out.sponsorblock_chapter_title, Value::object(), t);
+        } catch (const Error &e) {
+            std::string why = e.what();
+            const std::string prefix = "invalid output template: ";
+            if (why.rfind(prefix, 0) == 0) why.erase(0, prefix.size());
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "invalid SponsorBlock chapter title \"" + out.sponsorblock_chapter_title + "\": " + why);
+        }
+    }
     return out;
 }
 
@@ -186,6 +210,7 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
             return name.empty() ? name : name + ".temp";
         };
     }
+    if (d.prepare_filename) c.prepare_filename = d.prepare_filename;
     const bool clean = d.clean_info_json;
     c.write_infojson = [clean](Value &i, const std::string &path) {
         write_info_json_file(i, path, clean, static_cast<long long>(std::time(nullptr)), mmrl_version(),
@@ -312,6 +337,19 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
         const bool keep = (o.flags & MMRL_PP_KEEP_SUBS) != 0;
         steps.push_back(wrap("EmbedSubtitle", [keep](pp::Context &ctx, Value &i) { return pp::embed_subtitle(ctx, i, keep); }));
     }
+    const bool force_keyframes = (o.flags & MMRL_PP_FORCE_KEYFRAMES_AT_CUTS) != 0;
+    if (!o.remove_chapters.patterns.empty() || !o.remove_chapters.ranges.empty() || d.sponsorblock_query) {
+        ChapterRemoval removal;
+        removal.patterns = o.remove_chapters.patterns;
+        removal.ranges = o.remove_chapters.ranges;
+        removal.sponsor_categories = d.sponsorblock_remove;
+        removal.chapter_title = o.sponsorblock_chapter_title;
+        removal.na_placeholder = d.na_placeholder;
+        const bool real = d.real_download;
+        steps.push_back(wrap("ModifyChapters", [removal, force_keyframes, real](pp::Context &ctx, Value &i) {
+            return pp::modify_chapters(ctx, i, removal, force_keyframes, real);
+        }));
+    }
     const bool add_metadata = (o.flags & MMRL_PP_EMBED_METADATA) != 0;
     const bool add_chapters = (o.flags & MMRL_PP_EMBED_CHAPTERS) != 0;
     const pp::InfoJson add_infojson = o.add_infojson;
@@ -323,6 +361,11 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
     if (o.flags & MMRL_PP_EMBED_THUMBNAIL) {
         const bool keep = (o.flags & MMRL_PP_KEEP_THUMBNAIL) != 0;
         steps.push_back(wrap("EmbedThumbnail", [keep](pp::Context &ctx, Value &i) { return pp::embed_thumbnail(ctx, i, keep); }));
+    }
+    if (o.flags & MMRL_PP_SPLIT_CHAPTERS) {
+        steps.push_back(wrap("SplitChapters", [force_keyframes](pp::Context &ctx, Value &i) {
+            return pp::split_chapters(ctx, i, force_keyframes);
+        }));
     }
 
     info.set("__files_to_move", pp::files_to_move_value(d.files_to_move));

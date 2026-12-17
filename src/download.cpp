@@ -39,6 +39,7 @@ namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 
 constexpr const char *kDefaultTemplate = "%(title)s [%(id)s].%(ext)s";
+constexpr const char *kChapterTemplate = "%(title)s - %(section_number)03d %(section_title)s [%(id)s].%(ext)s";
 constexpr std::size_t kMaxFragmentBytes = std::size_t(1) << 30;     /* One fragment is held in memory. */
 constexpr std::size_t kMaxPlaylistBytes = 16u * 1024 * 1024;
 constexpr std::size_t kMaxKeyBytes = 4096;
@@ -196,6 +197,18 @@ Options read_options(const mmrl_download_options *in) {
     if (auto it = o.templates.find("default"); it != o.templates.end()) {
         if (it->second.empty()) throw Error(MMRL_ERR_INVALID_ARGUMENT, "the default output template is empty");
         o.output_template = it->second;
+    }
+    {
+        /* _parse_outtmpl: yt-dlp's default templates fill the gaps, without spaces for --restrict-filenames. */
+        const bool restrict = (o.flags & MMRL_DOWNLOAD_RESTRICT_FILENAMES) != 0;
+        auto defaulted = [restrict](std::string t) {
+            if (!restrict) return t;
+            for (std::size_t p; (p = t.find(" - ")) != std::string::npos;) t.replace(p, 3, " ");
+            std::replace(t.begin(), t.end(), ' ', '-');
+            return t;
+        };
+        if (!in->output_template && o.templates.find("default") == o.templates.end()) o.output_template = defaulted(kDefaultTemplate);
+        if (o.templates.find("chapter") == o.templates.end()) o.templates["chapter"] = defaulted(kChapterTemplate);
     }
     for (const std::string &p : read_list(in->output_paths, in->output_path_count, "output_paths")) {
         auto [keys, value] = split_typed(p, true);
@@ -996,6 +1009,8 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     result->info = d.info;
     result->live = selection.live;
     result->metadata_actions = selection.metadata_actions;
+    result->sponsorblock_query = selection.sponsorblock_query;
+    result->sponsorblock_remove = selection.sponsorblock_remove;
     result->na_placeholder = options.na_placeholder;
     ExtrasLogger log = [&options](ExtrasLevel level, const std::string &msg) {
         if (!options.log) return;

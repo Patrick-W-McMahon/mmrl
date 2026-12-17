@@ -126,7 +126,7 @@ typedef struct real_file {
     buffer data;
 } real_file;
 
-#define REAL_MEDIA_COUNT 4
+#define REAL_MEDIA_COUNT 5
 static real_file real_media[REAL_MEDIA_COUNT] = {
     {"real-video.mp4", "-f lavfi -i testsrc=duration=1:size=160x120:rate=10 -c:v mpeg4 -an", {NULL, 0}},
     {"real-audio.m4a", "-f lavfi -i sine=frequency=440:duration=1 -c:a aac -vn", {NULL, 0}},
@@ -135,6 +135,10 @@ static real_file real_media[REAL_MEDIA_COUNT] = {
      "-shortest",
      {NULL, 0}},
     {"real-thumb.png", "-f lavfi -i testsrc=size=64x48 -frames:v 1", {NULL, 0}},
+    {"real-long.mp4",
+     "-f lavfi -i testsrc=duration=4:size=160x120:rate=10 -f lavfi -i sine=frequency=440:duration=4 -c:v mpeg4 -g 5 -c:a aac "
+     "-shortest",
+     {NULL, 0}},
 };
 
 static const char kSubtitle[] = "1\n00:00:00,000 --> 00:00:00,900\nHello from mmrl\n\n";
@@ -877,6 +881,127 @@ static void test_metadata_actions(void) {
     remove(video);
 }
 
+/* --sponsorblock-mark and --remove-chapters checks that need no ffmpeg or network. */
+static void test_chapter_options(void) {
+    char url[256];
+    mmrl_result *result = NULL;
+    mmrl_selection *selection = NULL;
+    mmrl_select_options so;
+    mmrl_download_options o;
+    mmrl_postprocess_options po;
+    progress_log plog;
+    pp_log slog, log;
+    mmrl_download *d = NULL;
+    const char *bad_cats[] = {"sponsor,nonsense"};
+    const char *mark[] = {"all,-filler"};
+    const char *remove_bad[] = {"*10-x"};
+    const char *titles_only[] = {"Intro", "*1:00-1:30"}; /* The range alone would make a chapter to cut. */
+
+    snprintf(url, sizeof url, "https://dl.example/watch/%s", "http");
+    CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_OK);
+    if (!result) return;
+    mmrl_select_options_init(&so);
+    so.sponsorblock_mark = bad_cats;
+    so.sponsorblock_mark_count = 1;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strcmp(mmrl_last_error(instance), "wrong CATS for --sponsorblock-mark: nonsense") == 0);
+    so.sponsorblock_mark = NULL;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    so.sponsorblock_mark = mark;
+    memset(&slog, 0, sizeof slog);
+    so.log = on_pp_log;
+    so.log_user_data = &slog;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+    mmrl_result_free(result);
+    if (!selection) return;
+    /* Only YouTube videos are looked up, as yt-dlp does. */
+    CHECK(strstr(slog.seen, "[SponsorBlock] SponsorBlock is not supported for ") != NULL);
+    CHECK(strstr(mmrl_selection_json(selection), "sponsorblock_chapters") == NULL);
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&o, &plog);
+    remove_outputs("Clip http [http].mp4");
+    CHECK_STATUS(mmrl_download_selection(instance, selection, 0, &o, &d), MMRL_OK);
+    mmrl_selection_free(selection);
+    if (!d) return;
+
+    pp_options_for(&po, &log);
+    po.fixup = MMRL_FIXUP_NEVER;
+    po.sponsorblock_chapter_title = "%(category_names";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strncmp(mmrl_last_error(instance), "invalid SponsorBlock chapter title \"%(category_names\": ", 55) == 0);
+    po.sponsorblock_chapter_title = NULL;
+    po.remove_chapters = remove_bad;
+    po.remove_chapters_count = 1;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strcmp(mmrl_last_error(instance), "invalid --remove-chapters time range \"*10-x\". Must be of the form \"*start-end\"") == 0);
+    /* The clip has no chapters, so nothing is cut and ffmpeg is not needed. */
+    po.remove_chapters = titles_only;
+    po.remove_chapters_count = 1;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+    CHECK(strcmp(log.hooks, "ModifyChapters:start ModifyChapters:end ") == 0);
+    mmrl_download_free(d);
+    remove_outputs("Clip http [http].mp4");
+}
+
+/* --remove-chapters and --split-chapters on a real file. */
+static void test_postprocess_chapters(void) {
+    mmrl_download_options o;
+    mmrl_postprocess_options po;
+    progress_log plog;
+    pp_log log;
+    mmrl_download *d = NULL;
+    const char *patterns[] = {"^Intro$"};
+    const char *json;
+    char video[1024], uncut[1024], part[1024], answer[256];
+    int i;
+    const char *titles[] = {"Intro", "Main", "Outro"};
+
+    out_path(video, sizeof video, "Clip realchapters [realchapters].mp4");
+    out_path(uncut, sizeof uncut, "Clip realchapters [realchapters].uncut.mp4");
+    remove(video);
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&o, &plog);
+    CHECK_STATUS(download_with("realchapters", 0, &o, &d), MMRL_OK);
+    if (!d) return;
+    pp_options_for(&po, &log);
+    po.remove_chapters = patterns;
+    po.remove_chapters_count = 1;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+    CHECK(strcmp(log.hooks, "ModifyChapters:start ModifyChapters:end ") == 0);
+    CHECK(strstr(log.seen, "[ModifyChapters] Removing chapters from ") != NULL);
+    if (!strstr(log.seen, "[ModifyChapters] Removing chapters from ")) fprintf(stderr, "log:\n%s", log.seen);
+    CHECK(file_exists(video) && !file_exists(uncut));
+    probe(video, "format=duration", answer, sizeof answer);
+    CHECK(atof(answer) > 2.5 && atof(answer) < 3.5);
+    json = mmrl_download_info_json(d);
+    CHECK(json && (strstr(json, "\"title\": \"Main\"") || strstr(json, "\"title\":\"Main\"")));
+    CHECK(json && !strstr(json, "\"Intro\""));
+    mmrl_download_free(d);
+    remove(video);
+
+    d = NULL;
+    CHECK_STATUS(download_with("realchapters", 0, &o, &d), MMRL_OK);
+    if (!d) return;
+    pp_options_for(&po, &log);
+    po.flags = MMRL_PP_SPLIT_CHAPTERS;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+    CHECK(strcmp(log.hooks, "SplitChapters:start SplitChapters:end ") == 0);
+    CHECK(strstr(log.seen, "[SplitChapters] Splitting video by chapters; 3 chapters found") != NULL);
+    CHECK(file_exists(video));
+    for (i = 0; i < 3; ++i) {
+        char name[256];
+        snprintf(name, sizeof name, "Clip realchapters - %03d %s [realchapters].mp4", i + 1, titles[i]);
+        out_path(part, sizeof part, name);
+        CHECK(file_exists(part));
+        if (!file_exists(part)) fprintf(stderr, "missing %s\nlog:\n%s", part, log.seen);
+        remove(part);
+    }
+    mmrl_download_free(d);
+    remove(video);
+}
+
 /* Checks that need no ffmpeg. */
 static void test_postprocess_options(void) {
     mmrl_postprocess_options o;
@@ -1267,12 +1392,14 @@ int main(void) {
     test_ism();
     test_postprocess_options();
     test_metadata_actions();
+    test_chapter_options();
     test_extra_files();
     make_real_media();
     if (have_ffmpeg) {
         test_postprocess_merge();
         test_postprocess_audio();
         test_postprocess_embed();
+        test_postprocess_chapters();
     }
     mmrl_destroy(instance);
     for (i = 0; i < REAL_MEDIA_COUNT; ++i) free(real_media[i].data.data);

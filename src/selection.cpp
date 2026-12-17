@@ -6,9 +6,11 @@
 #include <cstddef>
 #include <cstring>
 #include <new>
+#include <optional>
 #include <string>
 #include <vector>
 
+#include "chapters.hpp"
 #include "extras.hpp"
 #include "format_select.hpp"
 #include "internal.hpp"
@@ -79,11 +81,100 @@ MetadataLogger metadata_log(mmrl_log_fn log, void *user_data) {
     };
 }
 
-std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_select_options &options) {
+
+std::vector<std::string> string_list(const char *const *values, std::size_t count, const char *name) {
+    std::vector<std::string> out;
+    if (count && !values) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(name) + " is NULL but its count is not 0");
+    for (std::size_t i = 0; i < count; ++i) {
+        if (!values[i]) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(name) + " has a NULL entry");
+        out.emplace_back(values[i]);
+    }
+    return out;
+}
+
+void log_to(const mmrl_select_options &options, mmrl_log_level level, const std::string &msg) {
+    if (options.log) options.log(options.log_user_data, level, msg.c_str());
+}
+
+/* PostProcessor._download_json: three retries, then the error; a 404 is no answer. */
+std::optional<Value> sponsorblock_json(mmrl_instance &instance, const std::string &url, const mmrl_select_options &options) {
+    log_to(options, MMRL_LOG_DEBUG, "SponsorBlock query: " + url);
+    if (!instance.fetcher.fetch) throw Error(MMRL_ERR_FETCH, "no fetch callback was given and this build has no built-in transport");
+    const std::optional<Url> parsed = parse_http_url(url);
+    if (!parsed) throw Error(MMRL_ERR_INVALID_ARGUMENT, "the SponsorBlock API is not an http(s) URL: " + url);
+    const std::string target = wire_url(parsed->str());
+    constexpr int kRetries = 3;
+    std::string error;
+    for (int attempt = 0;; ++attempt) {
+        if (attempt > 0) {
+            log_to(options, MMRL_LOG_WARNING, error + ". Retrying (" + std::to_string(attempt) + "/" + std::to_string(kRetries) + ")...");
+        }
+        mmrl_fetch_sink sink;
+        sink.max_bytes = 16u * 1024u * 1024u;
+        const mmrl_status st = instance.fetcher.fetch(instance.fetcher.user_data, target.c_str(), &sink);
+        if (st == MMRL_OK && sink.status == 404) return std::nullopt;
+        if (st == MMRL_OK && sink.status >= 200 && sink.status < 300) {
+            Value answer;
+            if (!read_json(sink.body, answer)) throw Error(MMRL_ERR_FETCH, "the SponsorBlock API did not answer with JSON");
+            return answer;
+        }
+        if (st == MMRL_ERR_CANCELLED) throw Error(MMRL_ERR_CANCELLED, "cancelled");
+        const std::string why = st == MMRL_OK ? "HTTP Error " + std::to_string(sink.status)
+                                              : (sink.error.empty() ? std::string("the fetch failed") : sink.error);
+        error = "Unable to communicate with SponsorBlock API: " + why;
+        if (attempt == kRetries) throw Error(MMRL_ERR_FETCH, error);
+    }
+}
+
+/* SponsorBlockPP.run, in the after_filter stage. */
+void run_sponsorblock(mmrl_instance &instance, Value &info, const std::vector<std::string> &categories, const std::string &api,
+                      const mmrl_select_options &options) {
+    const Value *key = info.find("extractor_key");
+    const std::string extractor = key && key->is_string() ? key->as_string() : std::string("None");
+    if (extractor != "Youtube") {
+        log_to(options, MMRL_LOG_INFO, "[SponsorBlock] SponsorBlock is not supported for " + extractor);
+        return;
+    }
+    log_to(options, MMRL_LOG_INFO, "[SponsorBlock] Fetching SponsorBlock segments");
+    const Value *idv = info.find("id");
+    const std::string id = idv && idv->is_string() ? idv->as_string() : std::string();
+    Value segments = Value::array();
+    if (std::optional<Value> answer = sponsorblock_json(instance, sponsorblock_url(api, id, categories), options)) {
+        if (answer->type() == Value::Type::Array) {
+            for (const Value &d : answer->items()) {
+                const Value *vid = d.find("videoID");
+                if (vid && vid->is_string() && vid->as_string() == id) {
+                    if (const Value *segs = d.find("segments")) segments = *segs;
+                    break;
+                }
+            }
+        }
+    }
+    ChapterLogger log = [&options](ChapterLog level, const std::string &msg) {
+        log_to(options, level == ChapterLog::Info ? MMRL_LOG_INFO : level == ChapterLog::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG,
+               msg);
+    };
+    info.set("sponsorblock_chapters", sponsor_chapters(segments, info.find("duration"), log));
+}
+
+std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_result &result, const mmrl_select_options &options) {
     if (result.kind != MMRL_RESULT_VIDEO) {
         throw Error(MMRL_ERR_INVALID_ARGUMENT, "formats can only be selected from a video result");
     }
     auto actions = std::make_shared<const std::vector<MetadataAction>>(metadata_actions(options));
+    std::vector<std::string> sponsor_mark, sponsor_remove;
+    for (const std::string &v : string_list(options.sponsorblock_mark, options.sponsorblock_mark_count, "sponsorblock_mark")) {
+        add_sponsorblock_categories(sponsor_mark, v, false);
+    }
+    for (const std::string &v : string_list(options.sponsorblock_remove, options.sponsorblock_remove_count, "sponsorblock_remove")) {
+        add_sponsorblock_categories(sponsor_remove, v, true);
+    }
+    std::vector<std::string> sponsor_query = sponsor_mark;
+    for (const std::string &c : sponsor_remove) {
+        if (std::find(sponsor_query.begin(), sponsor_query.end(), c) == sponsor_query.end()) sponsor_query.push_back(c);
+    }
+    const std::string sponsor_api = options.sponsorblock_api && *options.sponsorblock_api ? options.sponsorblock_api
+                                                                                            : "https://sponsor.ajay.app";
     SortOptions sort;
     if (options.format_sort && *options.format_sort) sort.fields = split_sort_string(options.format_sort);
     sort.prefer_free = (options.flags & MMRL_SELECT_PREFER_FREE) != 0;
@@ -124,7 +215,10 @@ std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_sel
         run_metadata_actions(*actions, "pre_process", info, log);
         run_metadata_actions(*actions, "after_filter", info, log);
     }
+    if (!sponsor_query.empty()) run_sponsorblock(instance, info, sponsor_query, sponsor_api, options);
     out->metadata_actions = actions;
+    out->sponsorblock_query = !sponsor_query.empty();
+    out->sponsorblock_remove = sponsor_remove;
     {
         SubtitleOptions so;
         so.write_subs = (options.flags & MMRL_SELECT_WRITE_SUBS) != 0;
@@ -197,7 +291,7 @@ mmrl_status mmrl_select_formats(mmrl_instance *instance, const mmrl_result *resu
             std::memcpy(&o, options, std::min(options->struct_size, sizeof o));
             o.struct_size = sizeof o;
         }
-        *out_selection = mmrl::select(*result, o).release();
+        *out_selection = mmrl::select(*instance, *result, o).release();
         return MMRL_OK;
     } catch (const mmrl::Error &e) {
         error = e.what();

@@ -18,6 +18,7 @@
 #include <vector>
 
 namespace mmrl {
+struct ChapterRemoval;
 namespace pp {
 
 enum class Level { Info, Warning, Debug };
@@ -78,6 +79,8 @@ struct Context {
        (prepare_filename(info, "infojson") + ".temp"), or empty when there is none, and the writer. */
     std::function<std::string(const Value &)> infojson_temp_name;
     std::function<void(Value &, const std::string &)> write_infojson; /* Sets epoch, _type and _version on info, as sanitize_info does. */
+    /* yt-dlp's prepare_filename(info, type) with the download's -o and -P, for --split-chapters. */
+    std::function<std::string(const Value &, const std::string &)> prepare_filename;
 };
 
 /* Thrown when the caller stopped post-processing. */
@@ -153,6 +156,10 @@ Files subtitles_convertor(Context &c, Value &info, const std::string &format);
 Files embed_subtitle(Context &c, Value &info, bool already_have_subtitle);
 Files thumbnails_convertor(Context &c, Value &info, const std::string &mapping);
 Files embed_thumbnail(Context &c, Value &info, bool already_have_thumbnail);
+/* ModifyChaptersPP: --remove-chapters and --sponsorblock-remove cut the file; SponsorBlock chapters are added. */
+Files modify_chapters(Context &c, Value &info, const ChapterRemoval &removal, bool force_keyframes, bool real_download);
+/* FFmpegSplitChaptersPP: --split-chapters, one file per chapter named by the "chapter" output template. */
+Files split_chapters(Context &c, Value &info, bool force_keyframes);
 
 /* YoutubeDL._delete_downloaded_files: removes each file once, in order, and drops it from
    info["__files_to_move"]. With message, says "Deleting original file X (pass -k to keep)". */

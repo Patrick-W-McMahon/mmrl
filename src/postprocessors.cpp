@@ -4,6 +4,7 @@
 #include "fileutil.hpp"
 #include "internal.hpp"
 #include "outtmpl.hpp"
+#include "chapters.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -1102,6 +1103,191 @@ Files embed_thumbnail(Context &c, Value &info, bool already_have_thumbnail) {
     delete_downloaded_files(c, info, {converted || !already_have_thumbnail ? thumbnail_filename : std::string(),
                                       converted && !already_have_thumbnail ? original : std::string()},
                             false);
+    return {};
+}
+
+
+namespace {
+
+Value num_sub(const Value &a, const Value &b) {
+    if (a.type() == Value::Type::Int && b.type() == Value::Type::Int) return Value::integer(a.as_int() - b.as_int());
+    return Value::number((a.is_number() ? a.as_double() : 0.0) - (b.is_number() ? b.as_double() : 0.0));
+}
+
+Value time_of(const Value &chapter, const char *key) {
+    const Value *v = chapter.find(key);
+    return v && v->is_number() ? *v : Value::integer(0);
+}
+
+/* os.utime with the time a file had before. */
+void restore_mtime(const FFmpeg &f, const std::string &path, const fs::file_time_type &mtime) {
+    std::error_code ec;
+    fs::last_write_time(path_from_utf8(path), mtime, ec);
+    if (ec) f.warn("Cannot update utime of file");
+}
+
+}  // namespace
+
+Files modify_chapters(Context &c, Value &info, const ChapterRemoval &removal, bool force_keyframes, bool real_download) {
+    FFmpeg f(c, "ModifyChapters");
+    if (!restrict_to(f, info, true, true, false)) return {};
+    f.fixup_chapters(info);
+    ChapterLogger log = [&c](ChapterLog level, const std::string &msg) {
+        if (c.log) c.log(level == ChapterLog::Info ? Level::Info : level == ChapterLog::Warning ? Level::Warning : Level::Debug, msg);
+    };
+    const Value *chapters_in = info.find("chapters");
+    const Value *sponsors_in = info.find("sponsorblock_chapters");
+    MarkedChapters marked = mark_chapters_to_remove(removal, chapters_in ? *chapters_in : Value::array(),
+                                                    sponsors_in ? *sponsors_in : Value::array(), log);
+    if (marked.chapters.items().empty() && marked.sponsors.items().empty()) return {};
+
+    const std::string filepath = required_str(info, "filepath");
+    const double real_duration = f.real_video_duration(filepath);
+    if (marked.chapters.items().empty()) {
+        /* One chapter for the whole video, for the SponsorBlock chapters to cut into. */
+        Value whole = Value::object();
+        whole.set("start_time", Value::integer(0));
+        const Value *dur = info.find("duration");
+        whole.set("end_time", dur && dur->is_number() && dur->as_double() != 0.0 ? *dur : Value::number(real_duration));
+        const Value *title = info.find("title");
+        whole.set("title", title ? *title : Value());
+        marked.chapters.push(std::move(whole));
+    }
+    ArrangedChapters arranged = arrange_chapters(removal, marked.chapters, marked.sponsors);
+    info.set("chapters", arranged.chapters);
+    if (arranged.cuts.empty()) return {};
+    if (arranged.chapters.items().empty()) {
+        f.warn("You have requested to remove the entire video, which is not possible");
+        return {};
+    }
+
+    const Value *dur = info.find("duration");
+    const std::optional<double> original =
+        dur && dur->is_number() && dur->as_double() != 0.0 ? std::optional<double>(dur->as_double()) : std::nullopt;
+    const Value new_duration = time_of(arranged.chapters.items().back(), "end_time");
+    info.set("duration", new_duration);
+    auto mismatch = [](double a, std::optional<double> b, double tolerance) {
+        return a != 0.0 && b && *b != 0.0 && std::fabs(a - *b) > tolerance;
+    };
+    if (mismatch(real_duration, original, 1)) {
+        if (!mismatch(real_duration, new_duration.as_double(), 2)) {
+            f.to_screen("Skipping ModifyChapters since the video appears to be already cut");
+            return {};
+        }
+        if (!real_download) {
+            throw PostProcessingError{"Cannot cut video since the real and expected durations mismatch. "
+                                      "Different chapters may have already been removed"};
+        }
+        f.debug("Expected and actual durations mismatch");
+    }
+
+    std::vector<Value> concat_opts = make_concat_opts(arranged.cuts, real_duration);
+    std::string spec;
+    for (const Value &o : concat_opts) {
+        if (!spec.empty()) spec += ", ";
+        const Value *in = o.find("inpoint");
+        const Value *out = o.find("outpoint");
+        spec += (in ? in->as_string() : std::string("0.0")) + "-" + (out ? out->as_string() : std::string("inf"));
+    }
+    f.debug("Concat spec = " + spec);
+
+    auto cut = [&](const std::string &filename, bool keyframes) {
+        std::string in_file = filename;
+        const std::string out_file = prepend_extension(filename, "temp");
+        if (keyframes) {
+            std::vector<double> times;
+            for (const auto &range : arranged.cuts) {
+                times.push_back(range.first.as_double());
+                times.push_back(range.second.as_double());
+            }
+            in_file = f.force_keyframes(in_file, times);
+        }
+        f.to_screen("Removing chapters from " + filename);
+        f.concat_files(std::vector<std::string>(concat_opts.size(), in_file), out_file, concat_opts);
+        if (in_file != filename) {
+            Value none = Value::object();
+            delete_downloaded_files(c, none, {in_file}, false);
+        }
+        return out_file;
+    };
+
+    std::vector<std::pair<std::string, std::string>> in_out;
+    in_out.emplace_back(filepath, cut(filepath, force_keyframes));
+    if (const Value *subs = info.find("requested_subtitles"); subs && subs->is_object()) {
+        for (const auto &m : subs->members()) {
+            if (!m.second.is_object()) continue;
+            const Value *fp = m.second.find("filepath");
+            std::error_code ec;
+            /* The file may have gone with --embed-subs. */
+            if (!fp || !fp->is_string() || fp->as_string().empty() || !fs::exists(path_from_utf8(fp->as_string()), ec)) continue;
+            const std::string ext = str(m.second, "ext").value_or("");
+            if (!valid_subtitle_format(ext)) {
+                f.warn("Cannot remove chapters from external " + ext + " subtitles; \"" + fp->as_string() + "\" is now out of sync");
+                continue;
+            }
+            in_out.emplace_back(fp->as_string(), cut(fp->as_string(), false));
+        }
+    }
+    /* Rename only once every file is cut. */
+    Files uncut_files;
+    for (const auto &[in_file, out_file] : in_out) {
+        std::error_code ec;
+        const auto mtime = fs::last_write_time(path_from_utf8(in_file), ec);
+        const std::string uncut = prepend_extension(in_file, "uncut");
+        replace_file(in_file, uncut);
+        replace_file(out_file, in_file);
+        if (!ec) restore_mtime(f, in_file, mtime);
+        uncut_files.push_back(uncut);
+    }
+    return uncut_files;
+}
+
+Files split_chapters(Context &c, Value &info, bool force_keyframes) {
+    FFmpeg f(c, "SplitChapters");
+    if (!restrict_to(f, info, true, true, false)) return {};
+    f.fixup_chapters(info);
+    Value *chapters = info.find("chapters");
+    if (!chapters || chapters->type() != Value::Type::Array || chapters->items().empty()) {
+        f.to_screen("Chapter information is unavailable");
+        return {};
+    }
+    const std::string filepath = required_str(info, "filepath");
+    std::string in_file = filepath;
+    auto &list = chapters->items();
+    if (force_keyframes && list.size() > 1) {
+        std::vector<double> starts;
+        for (const Value &ch : list) starts.push_back(time_of(ch, "start_time").as_double());
+        in_file = f.force_keyframes(in_file, starts);
+    }
+    f.to_screen("Splitting video by chapters; " + std::to_string(list.size()) + " chapters found");
+    for (std::size_t idx = 0; idx < list.size(); ++idx) {
+        Value &chapter = list[idx];
+        Value named = info;
+        named.set("section_number", Value::integer(static_cast<std::int64_t>(idx + 1)));
+        const Value *title = chapter.find("title");
+        named.set("section_title", title ? *title : Value());
+        const Value *start = chapter.find("start_time");
+        named.set("section_start", start ? *start : Value());
+        const Value *end = chapter.find("end_time");
+        named.set("section_end", end ? *end : Value());
+        if (!c.prepare_filename) throw PostProcessingError{"Splitting chapters needs the download's output template"};
+        const std::string destination = c.prepare_filename(named, "chapter");
+        std::error_code ec;
+        fs::path parent = path_from_utf8(destination).parent_path();
+        if (!parent.empty()) fs::create_directories(parent, ec);
+        if (ec) throw PostProcessingError{"Unable to create directory " + path_to_utf8(parent) + ": " + ec.message()};
+        chapter.set("filepath", Value::string(destination));
+        char num[32];
+        std::snprintf(num, sizeof num, "%03zu", idx + 1);
+        f.to_screen(std::string("Chapter ") + num + "; Destination: " + destination);
+        const Value s = time_of(chapter, "start_time");
+        f.real_run_ffmpeg({{in_file, {"-ss", python_str(s), "-t", python_str(num_sub(time_of(chapter, "end_time"), s))}}},
+                          {{destination, stream_copy_opts()}});
+    }
+    if (in_file != filepath) {
+        Value none = Value::object();
+        delete_downloaded_files(c, none, {in_file}, false);
+    }
     return {};
 }
 
