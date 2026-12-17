@@ -24,12 +24,12 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 4u
+#define MMRL_ABI_VERSION 5u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
 
-/* Returns the library version, e.g. "0.3.0". */
+/* Returns the library version, e.g. "0.4.0". */
 MMRL_API const char *mmrl_version(void);
 
 typedef enum mmrl_status {
@@ -43,7 +43,8 @@ typedef enum mmrl_status {
     MMRL_ERR_LIMIT = 7,            /* A size, memory, fetch or instruction limit was hit. */
     MMRL_ERR_INVALID_RESULT = 8,   /* An adapter returned a result MMRL rejected. */
     MMRL_ERR_NO_MEDIA = 9,         /* An adapter matched but found no media. */
-    MMRL_ERR_INTERNAL = 10
+    MMRL_ERR_INTERNAL = 10,
+    MMRL_ERR_NO_FORMAT = 11        /* Added in ABI 5: no format matches the format selector. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */
@@ -172,6 +173,10 @@ typedef struct mmrl_media {
     unsigned long long filesize_approx; /* Estimated size in bytes. */
     const char *format_note; /* Free text, e.g. "720p" or "DASH audio". */
     const char *language;    /* Language tag, e.g. "en". */
+
+    /* Added in ABI 5. */
+    const char *dynamic_range; /* "SDR", "HDR10", "HDR10+", "HDR12", "HLG" or "DV", as the adapter gave it. */
+    int has_drm;               /* 1 if the stream is DRM-protected. MMRL never selects such formats. */
 } mmrl_media;
 
 typedef struct mmrl_result mmrl_result;
@@ -256,6 +261,67 @@ MMRL_API int mmrl_result_has_more(const mmrl_result *result); /* 1 if mmrl_disco
  * Added in ABI 4.
  */
 MMRL_API const char *mmrl_result_json(const mmrl_result *result);
+
+/*
+ * Format selection. Added in ABI 5.
+ *
+ * Picks what to download from a video result the way yt-dlp's -f and -S
+ * options do, with the same selector language and sort keys:
+ *
+ *   "bestvideo*+bestaudio/best"   (the default)
+ *   "bv[height<=720]+ba/b"        best video up to 720p with the best audio
+ *   "(mp4,webm)[height<480]"      two downloads: one mp4 and one webm
+ *   "137+140", "ba[ext=m4a]/ba", "b.2", "all", "mergeall"
+ *
+ * format_sort takes yt-dlp's -S items, such as "res:720,+size,codec:h264".
+ * Formats marked has_drm are never selected.
+ */
+#define MMRL_SELECT_NO_MERGE 0x01u          /* No merging: the default becomes "best/bestvideo+bestaudio". */
+#define MMRL_SELECT_PREFER_FREE 0x02u       /* --prefer-free-formats */
+#define MMRL_SELECT_SORT_FORCE 0x04u        /* --format-sort-force */
+#define MMRL_SELECT_VIDEO_MULTISTREAMS 0x08u /* --video-multistreams */
+#define MMRL_SELECT_AUDIO_MULTISTREAMS 0x10u /* --audio-multistreams */
+#define MMRL_SELECT_LIVE_FROM_START 0x20u    /* --live-from-start: live streams keep the merging default. */
+
+typedef struct mmrl_select_options {
+    size_t struct_size;              /* Set by mmrl_select_options_init. */
+    const char *format;              /* -f. NULL or "" for the default. */
+    const char *format_sort;         /* -S. NULL or "" for yt-dlp's default order. */
+    const char *merge_output_format; /* --merge-output-format, e.g. "mkv" or "mp4/mkv". NULL to choose. */
+    unsigned int flags;              /* MMRL_SELECT_* */
+} mmrl_select_options;
+
+MMRL_API void mmrl_select_options_init(mmrl_select_options *options);
+
+typedef struct mmrl_selection mmrl_selection;
+
+/*
+ * Selects formats from a video result. options may be NULL for the
+ * defaults. Fails with MMRL_ERR_INVALID_ARGUMENT for a playlist or URL
+ * result or a bad selector or sort item, and with MMRL_ERR_NO_FORMAT when
+ * nothing matches. The selection does not point into the result.
+ */
+MMRL_API mmrl_status mmrl_select_formats(mmrl_instance *instance, const mmrl_result *result,
+                                         const mmrl_select_options *options, mmrl_selection **out_selection);
+MMRL_API void mmrl_selection_free(mmrl_selection *selection);
+
+/* The downloads, in order. Each is one format or several to merge into one file. */
+MMRL_API size_t mmrl_selection_count(const mmrl_selection *selection);
+MMRL_API const char *mmrl_selection_format_id(const mmrl_selection *selection, size_t index); /* e.g. "137+140". */
+MMRL_API const char *mmrl_selection_ext(const mmrl_selection *selection, size_t index);       /* The output container. */
+MMRL_API size_t mmrl_selection_stream_count(const mmrl_selection *selection, size_t index);
+MMRL_API const mmrl_media *mmrl_selection_stream(const mmrl_selection *selection, size_t index, size_t stream);
+
+/* Every format, best first by the sort order in use (what "yt-dlp -F" lists, reversed). */
+MMRL_API size_t mmrl_selection_sorted_count(const mmrl_selection *selection);
+MMRL_API const mmrl_media *mmrl_selection_sorted(const mmrl_selection *selection, size_t index);
+
+/*
+ * The info dictionary as "yt-dlp -J -f ..." prints it: formats sorted worst
+ * first, the selected format's fields at the top level, requested_formats
+ * for a merge and requested_downloads. NULL only when out of memory.
+ */
+MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 
 #ifdef __cplusplus
 }

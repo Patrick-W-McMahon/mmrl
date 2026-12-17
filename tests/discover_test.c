@@ -559,6 +559,8 @@ static void test_info_model(void) {
             {"bad_codec", "media[1].vcodec must be a codec name"},
             {"empty_entry", "entries[1].media must list at least one"},
             {"bad_type", "type must be \"video\", \"playlist\" or \"url\""},
+            {"bad_range", "media[1].dynamic_range must be SDR"},
+            {"bad_drm", "media[1].has_drm must be a boolean"},
         };
         size_t i;
         char url[128];
@@ -732,6 +734,141 @@ static void test_generic_embeds(void) {
     mmrl_destroy(instance);
 }
 
+static const char *select_one(mmrl_instance *instance, const mmrl_result *result, const char *format,
+                              const char *sort, unsigned int flags, mmrl_selection **out) {
+    mmrl_select_options options;
+    mmrl_status status;
+    mmrl_select_options_init(&options);
+    options.format = format;
+    options.format_sort = sort;
+    options.flags = flags;
+    status = mmrl_select_formats(instance, result, &options, out);
+    if (status != MMRL_OK) return mmrl_status_string(status);
+    return mmrl_selection_count(*out) ? mmrl_selection_format_id(*out, 0) : "";
+}
+
+static int pick_is(mmrl_instance *instance, const mmrl_result *result, const char *format, const char *sort,
+                   unsigned int flags, const char *expected) {
+    mmrl_selection *selection = NULL;
+    const char *got = select_one(instance, result, format, sort, flags, &selection);
+    int ok = str_eq(got, expected);
+    if (!ok) fprintf(stderr, "  -f \"%s\" -S \"%s\" picked %s, expected %s (%s)\n", format ? format : "", sort ? sort : "",
+                     got ? got : "(null)", expected, mmrl_last_error(instance));
+    mmrl_selection_free(selection);
+    return ok;
+}
+
+static void test_format_selection(void) {
+    mmrl_instance *instance = create("adapters/catalog", NULL, NULL, NULL);
+    mmrl_result *result = NULL;
+    mmrl_result *live = NULL;
+    mmrl_result *playlist = NULL;
+    mmrl_selection *selection = NULL;
+    mmrl_select_options options;
+    const mmrl_media *m;
+    if (!instance) return;
+
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/formats", &result), MMRL_OK);
+    if (!result) {
+        mmrl_destroy(instance);
+        return;
+    }
+    m = mmrl_result_media(result, 5);
+    CHECK(m && str_eq(m->dynamic_range, "HDR10") && !m->has_drm);
+    m = mmrl_result_media(result, 6);
+    CHECK(m && m->has_drm == 1 && m->dynamic_range == NULL);
+    CHECK(json_has(result, "\"dynamic_range\": \"HDR10\""));
+    CHECK(json_has(result, "\"has_drm\": true"));
+    CHECK(json_has(result, "\"preference\": -2000.0"));
+    CHECK(json_has(result, "\"filesize_approx\": 51200000"));
+    CHECK(json_has(result, "\"formats\": [{\"format_id\": \"hdr\""));
+
+    /* The default: best video with the best audio, or the best single file. */
+    CHECK_STATUS(mmrl_select_formats(instance, result, NULL, &selection), MMRL_OK);
+    if (selection) {
+        CHECK(mmrl_selection_count(selection) == 1);
+        CHECK(str_eq(mmrl_selection_format_id(selection, 0), "248+251"));
+        CHECK(str_eq(mmrl_selection_ext(selection, 0), "webm"));
+        CHECK(mmrl_selection_stream_count(selection, 0) == 2);
+        m = mmrl_selection_stream(selection, 0, 0);
+        CHECK(m && str_eq(m->format_id, "248") && str_eq(m->url, "https://catalog.example/media/f/248.webm"));
+        m = mmrl_selection_stream(selection, 0, 1);
+        CHECK(m && str_eq(m->format_id, "251") && m->kind == MMRL_MEDIA_AUDIO);
+        CHECK(mmrl_selection_stream(selection, 0, 2) == NULL);
+        CHECK(mmrl_selection_stream(selection, 1, 0) == NULL);
+        CHECK(mmrl_selection_format_id(selection, 1) == NULL);
+        CHECK(mmrl_selection_sorted_count(selection) == 7);
+        m = mmrl_selection_sorted(selection, 0);
+        CHECK(m && str_eq(m->format_id, "drm")); /* Listed, never selected. */
+        m = mmrl_selection_sorted(selection, 6);
+        CHECK(m && str_eq(m->format_id, "hdr")); /* Hidden by its preference. */
+        CHECK(mmrl_selection_sorted(selection, 7) == NULL);
+        CHECK(strstr(mmrl_selection_json(selection), "\"format_id\": \"248+251\", \"ext\": \"webm\"") != NULL);
+        CHECK(strstr(mmrl_selection_json(selection), "\"requested_downloads\": [{\"requested_formats\": [{") != NULL);
+        CHECK(strstr(mmrl_selection_json(selection), "{\"id\": \"formats\", \"title\": \"Many formats\"") ==
+              mmrl_selection_json(selection));
+        mmrl_selection_free(selection);
+        selection = NULL;
+    }
+
+    CHECK(pick_is(instance, result, "b", NULL, 0, "18"));
+    CHECK(pick_is(instance, result, "137+140", NULL, 0, "137+140"));
+    CHECK(pick_is(instance, result, "bv[ext=mp4]+ba[ext=m4a]/b", NULL, 0, "137+140"));
+    CHECK(pick_is(instance, result, "hdr", NULL, 0, "hdr"));
+    CHECK(pick_is(instance, result, "bv[height>=2160]", NULL, 0, "hdr"));
+    CHECK(pick_is(instance, result, "drm", NULL, 0, "requested format is not available"));
+    CHECK(strstr(mmrl_last_error(instance), "Requested format is not available") != NULL ||
+          strstr(mmrl_last_error(instance), "requested format is not available") != NULL);
+    CHECK(pick_is(instance, result, "bv*", "+res", 0, "18"));
+    CHECK(pick_is(instance, result, "bv", "vcodec:h264", 0, "137"));
+    CHECK(pick_is(instance, result, NULL, NULL, MMRL_SELECT_NO_MERGE, "18"));
+    CHECK(pick_is(instance, result, "bv+", NULL, 0, "invalid argument"));
+    CHECK(pick_is(instance, result, NULL, "res;720", 0, "invalid argument"));
+
+    select_one(instance, result, "bv,ba", NULL, 0, &selection);
+    if (selection) {
+        CHECK(mmrl_selection_count(selection) == 2);
+        CHECK(str_eq(mmrl_selection_format_id(selection, 1), "251"));
+        CHECK(str_eq(mmrl_selection_ext(selection, 1), "webm"));
+        mmrl_selection_free(selection);
+        selection = NULL;
+    }
+
+    mmrl_select_options_init(&options);
+    options.format = "137+251";
+    options.merge_output_format = "mp4";
+    CHECK_STATUS(mmrl_select_formats(instance, result, &options, &selection), MMRL_OK);
+    CHECK(selection && str_eq(mmrl_selection_ext(selection, 0), "mp4"));
+    mmrl_selection_free(selection);
+    selection = NULL;
+    options.merge_output_format = "m p4";
+    CHECK_STATUS(mmrl_select_formats(instance, result, &options, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(selection == NULL);
+    options.struct_size = 0;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &options, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_select_formats(instance, NULL, NULL, &selection), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_select_formats(NULL, result, NULL, &selection), MMRL_ERR_INVALID_ARGUMENT);
+
+    /* Live streams prefer one file unless they are recorded from the start. */
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/live", &live), MMRL_OK);
+    if (live) {
+        CHECK(pick_is(instance, live, NULL, NULL, 0, "av"));
+        CHECK(pick_is(instance, live, NULL, NULL, MMRL_SELECT_LIVE_FROM_START, "v+a"));
+        mmrl_result_free(live);
+    }
+
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/playlist/1", &playlist), MMRL_OK);
+    if (playlist) {
+        CHECK_STATUS(mmrl_select_formats(instance, playlist, NULL, &selection), MMRL_ERR_INVALID_ARGUMENT);
+        mmrl_result_free(playlist);
+    }
+
+    CHECK(mmrl_selection_count(NULL) == 0 && mmrl_selection_json(NULL) == NULL && mmrl_selection_sorted(NULL, 0) == NULL);
+    mmrl_selection_free(NULL);
+    mmrl_result_free(result);
+    mmrl_destroy(instance);
+}
+
 static void test_version(void) {
     CHECK(mmrl_abi_version() == MMRL_ABI_VERSION);
     CHECK(mmrl_version() && strlen(mmrl_version()) >= 5);
@@ -751,6 +888,7 @@ int main(void) {
     test_playlists();
     test_search();
     test_generic_embeds();
+    test_format_selection();
     test_version();
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);

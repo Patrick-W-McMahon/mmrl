@@ -181,30 +181,7 @@ Value ordered_info(const Value &info) {
 
 void fill_media(mmrl_result &result) {
     result.media.reserve(result.candidates.size());
-    for (const MediaCandidate &c : result.candidates) {
-        mmrl_media m{};
-        m.kind = c.kind;
-        m.url = c.url.c_str();
-        m.format_id = c.format_id.c_str();
-        m.ext = c.ext ? c.ext->c_str() : nullptr;
-        m.mime_type = c.mime_type ? c.mime_type->c_str() : nullptr;
-        m.width = c.width;
-        m.height = c.height;
-        m.bitrate_kbps = c.bitrate_kbps;
-        m.protocol = c.protocol.c_str();
-        m.vcodec = c.vcodec ? c.vcodec->c_str() : nullptr;
-        m.acodec = c.acodec ? c.acodec->c_str() : nullptr;
-        m.fps = c.fps;
-        m.abr_kbps = c.abr_kbps;
-        m.vbr_kbps = c.vbr_kbps;
-        m.asr = c.asr;
-        m.audio_channels = c.audio_channels;
-        m.filesize = c.filesize;
-        m.filesize_approx = c.filesize_approx;
-        m.format_note = c.format_note ? c.format_note->c_str() : nullptr;
-        m.language = c.language ? c.language->c_str() : nullptr;
-        result.media.push_back(m);
-    }
+    for (const MediaCandidate &c : result.candidates) result.media.push_back(make_media(c));
 }
 
 /* Adds image candidates of a video or audio item to thumbnails, as yt-dlp keeps posters there. */
@@ -325,7 +302,7 @@ std::string format_ext(const MediaCandidate &m) {
     return m.kind == MMRL_MEDIA_AUDIO ? "unknown_audio" : "unknown_video";
 }
 
-Value format_json(const MediaCandidate &m) {
+Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) {
     Value f = Value::object();
     std::string ext = format_ext(m);
     std::string vcodec = m.vcodec ? *m.vcodec : (m.kind != MMRL_MEDIA_VIDEO ? "none" : "");
@@ -349,6 +326,16 @@ Value format_json(const MediaCandidate &m) {
     if (m.filesize_approx) f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(m.filesize_approx)));
     if (m.language) f.set("language", Value::string(*m.language));
     if (m.mime_type) f.set("mime_type", Value::string(*m.mime_type));
+    if (m.preference) f.set("preference", Value::number(*m.preference));
+    if (m.quality) f.set("quality", Value::number(*m.quality));
+    if (m.language_preference) f.set("language_preference", Value::number(*m.language_preference));
+    if (m.source_preference) f.set("source_preference", Value::number(*m.source_preference));
+    if (m.dynamic_range) f.set("dynamic_range", Value::string(*m.dynamic_range));
+    else if (vcodec != "none" && m.kind == MMRL_MEDIA_VIDEO) f.set("dynamic_range", Value::string("SDR"));
+    if (m.has_drm) f.set("has_drm", Value::boolean(true));
+    if (!m.filesize && !m.filesize_approx && duration && *duration > 0 && m.bitrate_kbps > 0) {
+        f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * m.bitrate_kbps * 128.0)));
+    }
 
     std::string resolution;
     if (m.width && m.height) resolution = std::to_string(m.width) + "x" + std::to_string(m.height);
@@ -357,12 +344,19 @@ Value format_json(const MediaCandidate &m) {
     if (m.kind == MMRL_MEDIA_IMAGE) resolution = m.width && m.height ? resolution : "image";
     if (!resolution.empty()) f.set("resolution", Value::string(resolution));
     if (m.width && m.height) f.set("aspect_ratio", Value::number(std::round(100.0 * m.width / m.height) / 100.0));
+    /* As yt-dlp's sorter sets them: a format with video has no separate audio extension. */
     f.set("video_ext", Value::string(vcodec == "none" ? "none" : ext));
-    f.set("audio_ext", Value::string(acodec == "none" ? "none" : ext));
+    f.set("audio_ext", Value::string(vcodec != "none" || acodec == "none" ? "none" : ext));
     std::string format = m.format_id + " - " + (resolution.empty() ? "unknown" : resolution);
     if (m.format_note) format += " (" + *m.format_note + ")";
     f.set("format", Value::string(format));
     return f;
+}
+
+std::optional<double> duration_of(const mmrl_result &r) {
+    const Value *d = r.info.find("duration");
+    if (d && d->is_number()) return d->as_double();
+    return std::nullopt;
 }
 
 Value to_json_value(const mmrl_result &r) {
@@ -377,13 +371,10 @@ Value to_json_value(const mmrl_result &r) {
     }
     Value out = ordered_info(r.info);
     if (r.kind == MMRL_RESULT_VIDEO) {
-        bool playable = std::any_of(r.candidates.begin(), r.candidates.end(),
-                                    [](const MediaCandidate &m) { return m.kind != MMRL_MEDIA_IMAGE; });
+        /* Worst first, as yt-dlp lists them, with its default sort order. */
+        std::vector<FormatEntry> entries = sorted_format_entries(r, SortOptions{});
         Value formats = Value::array();
-        for (const MediaCandidate &m : r.candidates) {
-            if (playable && m.kind == MMRL_MEDIA_IMAGE) continue; /* In thumbnails instead. */
-            formats.push(format_json(m));
-        }
+        for (FormatEntry &e : entries) formats.push(std::move(e.format));
         out.set("formats", std::move(formats));
         out.set("_type", Value::string("video"));
     } else {
@@ -399,6 +390,56 @@ Value to_json_value(const mmrl_result &r) {
 
 std::unique_ptr<mmrl_result> build_result(Extraction &&extraction, const ResultOrigin &origin, const mmrl_instance &instance) {
     return build(std::move(extraction), origin, instance, true);
+}
+
+Value format_json(const MediaCandidate &m, std::optional<double> duration) { return format_json_impl(m, duration); }
+
+std::vector<std::size_t> format_candidates(const mmrl_result &result) {
+    const auto &c = result.candidates;
+    bool playable = std::any_of(c.begin(), c.end(), [](const MediaCandidate &m) { return m.kind != MMRL_MEDIA_IMAGE; });
+    std::vector<std::size_t> out;
+    for (std::size_t i = 0; i < c.size(); ++i) {
+        if (playable && c[i].kind == MMRL_MEDIA_IMAGE) continue; /* In thumbnails instead. */
+        out.push_back(i);
+    }
+    return out;
+}
+
+std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const SortOptions &options) {
+    std::optional<double> duration = duration_of(result);
+    std::vector<FormatEntry> entries;
+    for (std::size_t i : format_candidates(result)) entries.push_back(FormatEntry{format_json(result.candidates[i], duration), i});
+    sort_formats(entries, options);
+    return entries;
+}
+
+Value result_info_json(const mmrl_result &result) { return ordered_info(result.info); }
+
+mmrl_media make_media(const MediaCandidate &c) {
+    mmrl_media m{};
+    m.kind = c.kind;
+    m.url = c.url.c_str();
+    m.format_id = c.format_id.c_str();
+    m.ext = c.ext ? c.ext->c_str() : nullptr;
+    m.mime_type = c.mime_type ? c.mime_type->c_str() : nullptr;
+    m.width = c.width;
+    m.height = c.height;
+    m.bitrate_kbps = c.bitrate_kbps;
+    m.protocol = c.protocol.c_str();
+    m.vcodec = c.vcodec ? c.vcodec->c_str() : nullptr;
+    m.acodec = c.acodec ? c.acodec->c_str() : nullptr;
+    m.fps = c.fps;
+    m.abr_kbps = c.abr_kbps;
+    m.vbr_kbps = c.vbr_kbps;
+    m.asr = c.asr;
+    m.audio_channels = c.audio_channels;
+    m.filesize = c.filesize;
+    m.filesize_approx = c.filesize_approx;
+    m.format_note = c.format_note ? c.format_note->c_str() : nullptr;
+    m.language = c.language ? c.language->c_str() : nullptr;
+    m.dynamic_range = c.dynamic_range ? c.dynamic_range->c_str() : nullptr;
+    m.has_drm = c.has_drm ? 1 : 0;
+    return m;
 }
 
 std::string result_json(const mmrl_result &result) {

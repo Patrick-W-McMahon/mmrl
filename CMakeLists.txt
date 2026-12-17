@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(MMRL VERSION 0.3.0 LANGUAGES C CXX)
+project(MMRL VERSION 0.4.0 LANGUAGES C CXX)
 
 # Built-in network transport: WinHTTP on Windows, libcurl elsewhere.
 # AUTO picks one and falls back to NONE when libcurl is missing; with NONE,
@@ -53,6 +53,9 @@ set(MMRL_SOURCES
     src/adapter.cpp
     src/result_reader.cpp
     src/result.cpp
+    src/format_sort.cpp
+    src/format_select.cpp
+    src/selection.cpp
     src/json_write.cpp
     src/url.cpp
     src/fs.cpp
@@ -111,4 +114,13 @@ if(BUILD_TESTING)
         endforeach()
         set_tests_properties(mmrl_transport_${flavor} PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)
     endforeach()
+
+    # Sorting and selection are tested directly, without going through Lua.
+    add_executable(mmrl_format_test tests/format_test.cpp src/format_sort.cpp src/format_select.cpp src/json_write.cpp)
+    target_include_directories(mmrl_format_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_format_test PRIVATE cxx_std_17)
+    if(MSVC)
+        target_compile_options(mmrl_format_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_format_test COMMAND mmrl_format_test)
 endif()

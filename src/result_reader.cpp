@@ -496,6 +496,21 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             std::string lang = expect_string(L, p);
             if (!valid_language(lang)) bad(L, p, "is not a language tag");
             m.language = std::move(lang);
+        } else if (key == "preference" || key == "quality" || key == "language_preference" || key == "source_preference") {
+            double v = expect_number(L, p, -1e6, 1e6);
+            if (key == "preference") m.preference = v;
+            else if (key == "quality") m.quality = v;
+            else if (key == "language_preference") m.language_preference = v;
+            else m.source_preference = v;
+        } else if (key == "dynamic_range") {
+            std::string range = expect_string(L, p);
+            if (!one_of(range, {"SDR", "HDR10", "HDR10+", "HDR12", "HLG", "DV"})) {
+                bad(L, p, "must be SDR, HDR10, HDR10+, HDR12, HLG or DV");
+            }
+            m.dynamic_range = std::move(range);
+        } else if (key == "has_drm") {
+            if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
+            m.has_drm = lua_toboolean(L, -1) != 0;
         } else if (key == "protocol") {
             std::string protocol = expect_string(L, p);
             if (protocol != "http" && protocol != "hls" && protocol != "dash") {

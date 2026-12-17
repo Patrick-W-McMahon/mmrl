@@ -2,6 +2,7 @@
 #define MMRL_INTERNAL_HPP
 
 #include "mmrl/mmrl.h"
+#include "format_select.hpp"
 #include "value.hpp"
 
 #include <cstddef>
@@ -138,6 +139,13 @@ struct MediaCandidate {
     unsigned long long filesize_approx = 0;
     std::optional<std::string> format_note;
     std::optional<std::string> language;
+    /* Added for format sorting (yt-dlp's names). */
+    std::optional<double> preference;
+    std::optional<double> quality;
+    std::optional<double> language_preference;
+    std::optional<double> source_preference;
+    std::optional<std::string> dynamic_range; /* SDR, HDR10, HDR10+, HDR12, HLG or DV. */
+    bool has_drm = false;
 };
 
 /* What an adapter function returned, checked (result_reader.cpp). */
@@ -251,6 +259,21 @@ std::unique_ptr<mmrl_result> build_result(Extraction &&extraction, const ResultO
 
 /* yt-dlp-compatible JSON for a result (result.cpp). */
 std::string result_json(const mmrl_result &result);
+
+/* A result's info dictionary without formats, in yt-dlp's key order (result.cpp). */
+Value result_info_json(const mmrl_result &result);
+
+/* A video result's formats, sorted worst first (result.cpp). Throws Error for a bad sort item. */
+std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const SortOptions &options);
+
+/* One yt-dlp format dictionary. duration fills in filesize_approx from tbr (result.cpp). */
+Value format_json(const MediaCandidate &m, std::optional<double> duration);
+
+/* The candidates that are formats in yt-dlp's sense, by index: images are left out when there is playable media. */
+std::vector<std::size_t> format_candidates(const mmrl_result &result);
+
+/* The C view of a candidate. Points into it. */
+mmrl_media make_media(const MediaCandidate &c);
 
 }  // namespace mmrl
 

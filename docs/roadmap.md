@@ -27,9 +27,9 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Done: yt-dlp's info fields, checked strictly, with derived fields such as `upload_date` and `duration_string` | 3 |
 | Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Done: playlist results, url entries, pages on demand. `--playlist-items`, reverse and random order come with the CLI | 3, 7 |
 | Search | `ytsearch:`-style prefixes | Done: `prefix:`, `prefixN:` and `prefixall:` routed to the adapter that offers the prefix | 3 |
-| JSON output | `-j`, `-J`, `--print`, `--simulate` | Done in the API: `mmrl_result_json` in the shape of `yt-dlp -J`. The fields that format selection fills in come with milestone 4, and the options with the CLI | 3, 4, 7 |
+| JSON output | `-j`, `-J`, `--print`, `--simulate` | Done in the API: `mmrl_result_json` and, after selection, `mmrl_selection_json`, in the shape of `yt-dlp -J` with `requested_formats` and `requested_downloads`. The options come with the CLI | 3, 4, 7 |
 | Formats | Multiple formats per item, `-F` listing | Done in the API: codecs, frame rate, bitrates, sample rate, channels, sizes, protocol. `-F` comes with the CLI | 3, 7 |
-| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Next, same syntax | 4 |
+| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Done in the API, same syntax and defaults: `mmrl_select_formats`. The options come with the CLI | 4, 7 |
 | HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Planned | 5 |
 | Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Planned | 5 |
 | HLS AES-128 | Segments whose key the playlist itself serves | Planned | 5 |
@@ -93,10 +93,17 @@ Moved to later milestones: retries and rate limits (5), cookies kept across a di
 
 Moved to later milestones: `--playlist-items`, reverse and random order, and `-F` (7); the format fields that selection fills in, such as `format_id` merges and `requested_formats` (4).
 
-### 4. Format selection and sorting
+### 4. Format selection and sorting (done)
 
-- Parse and evaluate yt-dlp's `-f` selector language and `-S` sort keys, with yt-dlp's defaults.
-- Table-driven tests built from yt-dlp's documented examples.
+- yt-dlp's `-f` selector language: `best`, `worst`, `bv`, `ba`, `bv*`, `ba*`, `b.N`, extensions, format ids, `all`, `mergeall`, `/` fallbacks, `+` merges, `,` lists, `( )` groups, and numeric and text filters such as `[height<=720]`, `[filesize<50M]`, `[fps>?30]`, `[format_id^=dash]` and `[vcodec~='^av01']`.
+- yt-dlp's `-S` sort keys with limits (`res:720`), nearest values (`res~800`), reversal (`+size`), aliases, `--prefer-free-formats` and `--format-sort-force`, and yt-dlp's default order.
+- yt-dlp's defaults: `bestvideo*+bestaudio/best`, or `best/bestvideo+bestaudio` for live streams and when merging is off. Merged downloads get yt-dlp's container choice, or `--merge-output-format`, and its rules for multiple video and audio streams.
+- New media fields for adapters: `preference`, `quality`, `language_preference`, `source_preference`, `dynamic_range` and `has_drm`. Formats marked `has_drm` are listed but never selected.
+- `mmrl_result_json` lists formats worst first, as yt-dlp does, and fills in `filesize_approx` from bitrate and duration.
+- C API: `mmrl_select_formats`, the selection's downloads and streams, the sorted list, and `mmrl_selection_json`. New status `MMRL_ERR_NO_FORMAT`. ABI version 5.
+- Tests built from the cases in yt-dlp's own test suite, plus an end-to-end test through an adapter.
+
+Known differences: a selector nested more than 64 levels deep, or longer than 4096 characters, is rejected. A decimal filter value such as `[fps>29.97]` is compared as written, where yt-dlp drops the fraction.
 
 ### 5. Downloading
 

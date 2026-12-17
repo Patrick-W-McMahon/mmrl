@@ -171,6 +171,7 @@ const char *mmrl_status_string(mmrl_status status) {
         case MMRL_ERR_INVALID_RESULT: return "adapter returned an invalid result";
         case MMRL_ERR_NO_MEDIA: return "no media found";
         case MMRL_ERR_INTERNAL: return "internal error";
+        case MMRL_ERR_NO_FORMAT: return "requested format is not available";
     }
     return "unknown status";
 }

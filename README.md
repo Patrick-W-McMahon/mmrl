@@ -8,7 +8,7 @@
 
 [MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-> **Project status: milestone 3 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, searches, pages through playlists, and returns yt-dlp-style results and JSON through its C API. Downloading, post-processing and the command-line tool are still planned. No release builds are available yet.
+> **Project status: milestone 4 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, searches, pages through playlists, picks formats with yt-dlp's `-f` and `-S` syntax, and returns yt-dlp-style results and JSON through its C API. Downloading, post-processing and the command-line tool are still planned. No release builds are available yet.
 
 MMRL aims to do everything [yt-dlp](https://github.com/yt-dlp/yt-dlp) does, as a native library for C and C++ applications with a command-line tool on top. Site rules live in Lua adapters, so a site can be added or fixed without rebuilding the library. A host can use discovery on its own and handle downloads itself, or, once those milestones land, let MMRL download and post-process too.
 
@@ -43,8 +43,9 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 2. Done: Lua adapter framework with a sandbox, limits, result checks and fixture tests.
 3. Done: built-in HTTP transport (WinHTTP or libcurl) and generic discovery for direct media, HTML5 players, Open Graph and JSON-LD.
 4. Done: the full info model, playlists, search, embeds and yt-dlp-compatible JSON output.
-5. Next: format selection and sorting with yt-dlp's `-f` and `-S` syntax.
-6. Then: downloading, post-processing with ffmpeg, the `mmrl` command, authentication and site coverage.
+5. Done: format selection and sorting with yt-dlp's `-f` and `-S` syntax and defaults.
+6. Next: downloading over HTTP, HLS and DASH, with resume, retries and output templates.
+7. Then: post-processing with ffmpeg, the `mmrl` command, authentication and site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 

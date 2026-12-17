@@ -83,6 +83,8 @@ local bad = {
   bad_codec = function() return { media = { { kind = "video", url = BASE .. "/a.mp4", vcodec = "avc1 64" } } } end,
   empty_entry = function() return { type = "playlist", entries = { { title = "no media" } } } end,
   bad_type = function() return { type = "album" } end,
+  bad_range = function() return { media = { { kind = "video", url = BASE .. "/a.mp4", dynamic_range = "HDR9" } } } end,
+  bad_drm = function() return { media = { { kind = "video", url = BASE .. "/a.mp4", has_drm = 1 } } } end,
 }
 
 return {
@@ -109,6 +111,40 @@ return {
     end
     if path == "/inline" then
       return { type = "playlist", title = "Inline", entries = { video("i1"), { type = "url", url = "https://elsewhere.example/v" } } }
+    end
+    if path == "/formats" then
+      local M = BASE .. "/media/f/"
+      return {
+        id = "formats", title = "Many formats", duration = 100,
+        media = {
+          { kind = "video", url = M .. "137.mp4", format_id = "137", ext = "mp4", vcodec = "avc1.640028", acodec = "none",
+            width = 1920, height = 1080, bitrate_kbps = 4000 },
+          { kind = "audio", url = M .. "140.m4a", format_id = "140", ext = "m4a", acodec = "mp4a.40.2", abr_kbps = 128,
+            bitrate_kbps = 128, language = "en" },
+          { kind = "video", url = M .. "18.mp4", format_id = "18", ext = "mp4", vcodec = "avc1.42001E", acodec = "mp4a.40.2",
+            width = 640, height = 360, bitrate_kbps = 600 },
+          { kind = "video", url = M .. "248.webm", format_id = "248", ext = "webm", vcodec = "vp9", acodec = "none",
+            width = 1920, height = 1080, bitrate_kbps = 3000 },
+          { kind = "audio", url = M .. "251.webm", format_id = "251", ext = "webm", acodec = "opus", abr_kbps = 160,
+            bitrate_kbps = 160, language = "en" },
+          { kind = "video", url = M .. "hdr.mp4", format_id = "hdr", ext = "mp4", vcodec = "av01.0.13M.10", acodec = "none",
+            width = 3840, height = 2160, bitrate_kbps = 12000, dynamic_range = "HDR10", preference = -2000 },
+          { kind = "video", url = M .. "drm.mp4", format_id = "drm", ext = "mp4", vcodec = "avc1.640033", acodec = "mp4a.40.2",
+            width = 3840, height = 2160, bitrate_kbps = 15000, has_drm = true },
+          { kind = "image", url = BASE .. "/poster/formats.jpg" },
+        },
+      }
+    end
+    if path == "/live" then
+      return {
+        id = "live", title = "Live", live_status = "is_live",
+        media = {
+          { kind = "video", url = BASE .. "/media/live/v.m3u8", format_id = "v", protocol = "hls", vcodec = "avc1.640028",
+            acodec = "none", height = 1080 },
+          { kind = "audio", url = BASE .. "/media/live/a.m3u8", format_id = "a", protocol = "hls", acodec = "mp4a.40.2" },
+          { kind = "video", url = BASE .. "/media/live/av.m3u8", format_id = "av", protocol = "hls", height = 480 },
+        },
+      }
     end
     local target = path:match("^/embed%-of/(%w+)$")
     if target then return { type = "url", url = BASE .. "/video/" .. target } end

@@ -112,6 +112,14 @@ Each entry in `media`:
 | `filesize`, `filesize_approx` | integer, optional | Bytes, exact or estimated |
 | `format_note` | string, optional | Free text such as `"720p"` or `"DASH audio"` |
 | `language` | string, optional | Language tag |
+| `preference` | number, optional | How the site ranks this format, higher is better. Below -1000 hides it from automatic picks, though `-f` can still name it. |
+| `quality` | number, optional | The site's own quality score, higher is better |
+| `language_preference` | number, optional | As in yt-dlp: 10 when the format is in the language the page is about, -10 when it is not, -1 when unknown |
+| `source_preference` | number, optional | Higher for a better source, such as an original upload over a re-encode |
+| `dynamic_range` | string, optional | `"SDR"`, `"HDR10"`, `"HDR10+"`, `"HDR12"`, `"HLG"` or `"DV"`. Video formats without it count as SDR. |
+| `has_drm` | boolean, optional | `true` for DRM-protected streams. MMRL lists them but never selects them. |
+
+These fields feed format sorting, which works like yt-dlp's `-S`. Leave out what the site does not say; MMRL ranks formats by resolution, codecs and bitrates without them.
 
 An `"image"` candidate on an item that also has video or audio is a poster: in JSON it is listed under `thumbnails`, not `formats`.
 
