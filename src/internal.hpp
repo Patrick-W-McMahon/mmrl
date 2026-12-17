@@ -6,6 +6,7 @@
 #include "value.hpp"
 
 #include <cstddef>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <stdexcept>
@@ -52,6 +53,12 @@ std::optional<Url> parse_http_url(std::string_view text);
 /* Resolves ref against an absolute http(s) base, as a browser would for an href. */
 std::optional<std::string> resolve_url(std::string_view base, std::string_view ref);
 
+/* True for request headers the transport sets itself, which adapters and media may not set. */
+bool is_forbidden_request_header(std::string_view name);
+
+/* Percent-encodes bytes outside printable ASCII so every transport gets the same URL. */
+std::string wire_url(const std::string &url);
+
 /* True if host matches pattern: an exact name, or "*.example.com" for its subdomains. */
 bool host_matches(std::string_view pattern, std::string_view host);
 
@@ -82,8 +89,10 @@ struct Limits {
 struct TransportConfig {
     std::string user_agent;
     std::optional<std::string> proxy; /* Nothing: system setting. Empty: no proxy. */
-    unsigned long timeout_ms = 30000;
+    unsigned long timeout_ms = 30000; /* The whole request. 0: no limit. */
     unsigned int max_redirects = 10;
+    /* Downloads: give up when no data arrives for this long (and when connecting takes this long). 0: off. */
+    unsigned long stall_timeout_ms = 0;
 };
 
 struct Fetcher {
@@ -292,6 +301,11 @@ struct mmrl_fetch_sink {
     int status = 200;
     std::size_t max_bytes = 0;
     bool overflow = false;
+
+    /* Downloads: when set, body bytes go to the writer instead of body, with no size cap.
+       The status and headers are set before the first write. */
+    std::function<mmrl_status(const void *, std::size_t)> writer;
+    mmrl_status write_status = MMRL_OK;
 };
 
 namespace mmrl {

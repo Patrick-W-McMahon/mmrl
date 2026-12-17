@@ -155,10 +155,18 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         }
         if (!session) return failed(sink, "WinHttpOpen");
 
-        int timeout = config->timeout_ms > 0x7fffffffUL ? 0x7fffffff : static_cast<int>(config->timeout_ms);
+        /* Downloads have no whole-request limit; each step gets the stall timeout instead. */
+        unsigned long step_ms = config->stall_timeout_ms ? config->stall_timeout_ms : config->timeout_ms;
+        int timeout = step_ms > 0x7fffffffUL ? 0x7fffffff : static_cast<int>(step_ms);
         WinHttpSetTimeouts(session.get(), timeout, timeout, timeout, timeout);
-        DWORD decompression = WINHTTP_DECOMPRESSION_FLAG_ALL;
-        WinHttpSetOption(session.get(), WINHTTP_OPTION_DECOMPRESSION, &decompression, sizeof decompression); /* Windows 8.1+. */
+        bool own_encoding = false;
+        for (const auto &header : sink->request_headers) {
+            if (_stricmp(header.first.c_str(), "accept-encoding") == 0) own_encoding = true;
+        }
+        if (!own_encoding) {
+            DWORD decompression = WINHTTP_DECOMPRESSION_FLAG_ALL;
+            WinHttpSetOption(session.get(), WINHTTP_OPTION_DECOMPRESSION, &decompression, sizeof decompression); /* Windows 8.1+. */
+        }
         DWORD redirects = config->max_redirects;
         WinHttpSetOption(session.get(), WINHTTP_OPTION_MAX_HTTP_AUTOMATIC_REDIRECTS, &redirects, sizeof redirects);
 
@@ -189,7 +197,7 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         DWORD response_timeout = static_cast<DWORD>(timeout);
         WinHttpSetOption(request.get(), WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &response_timeout, sizeof response_timeout);
         WinHttpSetTimeouts(request.get(), timeout, timeout, timeout, timeout);
-        Watchdog watchdog(request, config->timeout_ms);
+        Watchdog watchdog(request, config->stall_timeout_ms ? 0 : config->timeout_ms);
         auto fail = [&](const char *step) {
             if (watchdog.fired()) {
                 mmrl_fetch_sink_set_error(sink, "the request timed out");

@@ -477,6 +477,20 @@ mmrl_status mmrl_fetch_sink_set_final_url(mmrl_fetch_sink *sink, const char *url
 
 mmrl_status mmrl_fetch_sink_write(mmrl_fetch_sink *sink, const void *data, size_t size) {
     if (!sink || (!data && size)) return MMRL_ERR_INVALID_ARGUMENT;
+    if (sink->writer) {
+        if (sink->write_status != MMRL_OK) return sink->write_status;
+        if (size == 0) return MMRL_OK;
+        mmrl_status status;
+        try {
+            status = sink->writer(data, size);
+        } catch (const std::bad_alloc &) {
+            status = MMRL_ERR_OUT_OF_MEMORY;
+        } catch (...) {
+            status = MMRL_ERR_INTERNAL;
+        }
+        sink->write_status = status;
+        return status;
+    }
     if (sink->overflow) return MMRL_ERR_LIMIT;
     std::size_t room = sink->max_bytes - sink->body.size();
     if (size > room) {

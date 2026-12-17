@@ -9,6 +9,7 @@
 
 #include <curl/curl.h>
 
+#include <cctype>
 #include <cstring>
 #include <mutex>
 #include <new>
@@ -18,12 +19,22 @@ namespace {
 
 struct Transfer {
     mmrl_fetch_sink *sink;
+    CURL *easy;
     bool write_failed = false;
+    bool body_started = false;
 };
 
 std::size_t on_body(char *data, std::size_t size, std::size_t count, void *user) {
     auto *t = static_cast<Transfer *>(user);
     std::size_t bytes = size * count;
+    if (!t->body_started) {
+        /* Streaming writers read the final URL before the body. */
+        t->body_started = true;
+        char *effective = nullptr;
+        if (curl_easy_getinfo(t->easy, CURLINFO_EFFECTIVE_URL, &effective) == CURLE_OK && effective) {
+            mmrl_fetch_sink_set_final_url(t->sink, effective);
+        }
+    }
     if (mmrl_fetch_sink_write(t->sink, data, bytes) != MMRL_OK) {
         t->write_failed = true;
         return 0; /* Makes curl stop with CURLE_WRITE_ERROR. */
@@ -39,6 +50,18 @@ std::size_t on_header(char *data, std::size_t size, std::size_t count, void *use
     while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.remove_suffix(1);
     if (line.size() >= 5 && line.substr(0, 5) == "HTTP/") {
         t->sink->headers.clear(); /* A new response starts; keep only the last one's headers. */
+        /* "HTTP/1.1 206 Partial Content": the status is known before the body. */
+        std::size_t space = line.find(' ');
+        if (space != std::string_view::npos && line.size() >= space + 4) {
+            int code = 0;
+            bool digits = true;
+            for (std::size_t i = space + 1; i < space + 4; ++i) {
+                char c = line[i];
+                if (c < '0' || c > '9') digits = false;
+                else code = code * 10 + (c - '0');
+            }
+            if (digits) mmrl_fetch_sink_set_status(t->sink, code);
+        }
         return bytes;
     }
     std::size_t colon = line.find(':');
@@ -91,7 +114,7 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     };
 
     char error[CURL_ERROR_SIZE] = {0};
-    Transfer transfer{sink};
+    Transfer transfer{sink, h};
     try {
         for (const auto &header : sink->request_headers) add_header(header.first + ": " + header.second);
         add_header("Expect:"); /* No 100-continue round trip for POST bodies. */
@@ -110,8 +133,21 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     curl_easy_setopt(h, CURLOPT_FOLLOWLOCATION, 1L);
     curl_easy_setopt(h, CURLOPT_MAXREDIRS, static_cast<long>(config->max_redirects));
     curl_easy_setopt(h, CURLOPT_TIMEOUT_MS, static_cast<long>(config->timeout_ms));
+    if (config->stall_timeout_ms) {
+        long seconds = static_cast<long>((config->stall_timeout_ms + 999) / 1000);
+        curl_easy_setopt(h, CURLOPT_CONNECTTIMEOUT_MS, static_cast<long>(config->stall_timeout_ms));
+        curl_easy_setopt(h, CURLOPT_LOW_SPEED_LIMIT, 1L);
+        curl_easy_setopt(h, CURLOPT_LOW_SPEED_TIME, seconds);
+    }
     curl_easy_setopt(h, CURLOPT_NOSIGNAL, 1L);
-    curl_easy_setopt(h, CURLOPT_ACCEPT_ENCODING, ""); /* Every encoding this libcurl can decode. */
+    bool own_encoding = false;
+    for (const auto &header : sink->request_headers) {
+        std::string name = header.first;
+        for (char &c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        if (name == "accept-encoding") own_encoding = true;
+    }
+    /* Every encoding this libcurl can decode, unless the request chose (downloads ask for "identity"). */
+    if (!own_encoding) curl_easy_setopt(h, CURLOPT_ACCEPT_ENCODING, "");
     curl_easy_setopt(h, CURLOPT_USERAGENT, config->user_agent.c_str());
     if (config->proxy) curl_easy_setopt(h, CURLOPT_PROXY, config->proxy->c_str()); /* "" turns proxies off. */
     curl_easy_setopt(h, CURLOPT_HTTPHEADER, headers.get());
@@ -129,7 +165,10 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     }
 
     CURLcode rc = curl_easy_perform(h);
-    if (transfer.write_failed) return sink->overflow ? MMRL_ERR_LIMIT : MMRL_ERR_OUT_OF_MEMORY;
+    if (transfer.write_failed) {
+        if (sink->writer) return sink->write_status != MMRL_OK ? sink->write_status : MMRL_ERR_FETCH;
+        return sink->overflow ? MMRL_ERR_LIMIT : MMRL_ERR_OUT_OF_MEMORY;
+    }
     if (rc != CURLE_OK) {
         mmrl_fetch_sink_set_error(sink, error[0] ? error : curl_easy_strerror(rc));
         return MMRL_ERR_FETCH;

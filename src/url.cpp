@@ -254,4 +254,34 @@ bool host_matches(std::string_view pattern, std::string_view host) {
     return pattern == host;
 }
 
+bool is_forbidden_request_header(std::string_view name) {
+    static const char *const kForbidden[] = {
+        "host", "content-length", "transfer-encoding", "connection", "keep-alive", "upgrade",
+        "te", "trailer", "expect", "proxy-authorization", "proxy-connection",
+    };
+    std::string lower(name);
+    for (char &c : lower) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    for (const char *f : kForbidden) {
+        if (lower == f) return true;
+    }
+    return false;
+}
+
+/* Percent-encodes bytes outside printable ASCII so every transport gets the same URL. */
+std::string wire_url(const std::string &url) {
+    static const char kHex[] = "0123456789ABCDEF";
+    std::string out;
+    out.reserve(url.size());
+    for (unsigned char c : url) {
+        if (c >= 0x80) {
+            out += '%';
+            out += kHex[c >> 4];
+            out += kHex[c & 15];
+        } else {
+            out += static_cast<char>(c);
+        }
+    }
+    return out;
+}
+
 }  // namespace mmrl
