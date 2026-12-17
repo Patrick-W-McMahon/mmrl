@@ -21,6 +21,7 @@ struct Element {
     std::vector<std::pair<std::string, std::string>> attributes;
     std::string text; /* Character data before the first child, as ElementTree's .text. */
     bool has_text = false;
+    std::string tail; /* Character data after this element's end tag, as ElementTree's .tail. */
     std::vector<std::unique_ptr<Element>> children;
 
     const std::string *attribute(std::string_view key) const;

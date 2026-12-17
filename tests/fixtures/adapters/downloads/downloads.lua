@@ -36,6 +36,10 @@ return {
       }
     elseif case == "realav" then
       base.media = one("https://dl.example/files/real-av.mp4", { vcodec = "mp4v.20.8", height = 120 })
+    elseif case == "realembed" then
+      base.media = one("https://dl.example/files/real-av.mp4", { vcodec = "mp4v.20.8", height = 120 })
+      base.thumbnails = { { url = "https://dl.example/files/real-thumb.png" } }
+      base.subtitles = { en = { { url = "https://dl.example/files/sub.en.srt", ext = "srt" } } }
     elseif case == "hls" or case == "sample-aes" then
       local name = case == "hls" and "media.m3u8" or "sample-aes.m3u8"
       base.media = one("https://dl.example/hls/" .. name, { protocol = "hls", ext = "mp4" })

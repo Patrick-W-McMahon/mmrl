@@ -6665,6 +6665,5094 @@
    }
   },
   {
+   "name": "infojson attached when it exists",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "infojson_filename": "{DIR}/Clip [abc].info.json"
+   },
+   "files": [
+    "Clip [abc].mkv",
+    "Clip [abc].info.json"
+   ],
+   "args": {
+    "add_chapters": false,
+    "add_infojson": "if_exists"
+   },
+   "probe_json": "{\"streams\": [{\"index\": 0, \"codec_type\": \"video\"}, {\"index\": 1, \"codec_type\": \"audio\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "infojson_filename": "{DIR}/Clip [abc].info.json"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-attach",
+      "file:{DIR}/Clip [abc].info.json",
+      "-metadata:s:2",
+      "mimetype=application/json",
+      "-metadata:s:2",
+      "filename=info.json",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].info.json",
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "infojson replaces an attached one",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mka",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mka",
+    "infojson_filename": "{DIR}/Clip [abc].info.json"
+   },
+   "files": [
+    "Clip [abc].mka",
+    "Clip [abc].info.json"
+   ],
+   "args": {
+    "add_chapters": false,
+    "add_infojson": true
+   },
+   "probe_json": "{\"streams\": [{\"index\": 0, \"codec_type\": \"video\"}, {\"index\": 1, \"codec_type\": \"attachment\", \"tags\": {\"MIMETYPE\": \"application/json\", \"filename\": \"info.json\"}}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mka",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mka",
+     "infojson_filename": "{DIR}/Clip [abc].info.json"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mka"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mka",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-map",
+      "-0:1",
+      "-attach",
+      "file:{DIR}/Clip [abc].info.json",
+      "-metadata:s:1",
+      "mimetype=application/json",
+      "-metadata:s:1",
+      "filename=info.json",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mka"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mka\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].info.json",
+     "Clip [abc].mka"
+    ]
+   }
+  },
+  {
+   "name": "infojson if_exists without the file",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_chapters": false,
+    "add_infojson": "if_exists"
+   },
+   "probe_json": "{\"streams\": [{\"index\": 0, \"codec_type\": \"video\"}, {\"index\": 1, \"codec_type\": \"audio\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "infojson written for the embed",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "epoch": 1700000000,
+    "_type": "video",
+    "_version": {
+     "version": "x"
+    }
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_chapters": false,
+    "add_metadata": false,
+    "add_infojson": true
+   },
+   "probe_json": "{\"streams\": [{\"index\": 0, \"codec_type\": \"video\"}, {\"index\": 1, \"codec_type\": \"audio\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "epoch": 1700000000,
+     "_type": "video",
+     "_version": {
+      "version": "x"
+     },
+     "infojson_filename": "{DIR}/Clip [abc].info.json.temp"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-attach",
+      "file:{DIR}/Clip [abc].info.json.temp",
+      "-metadata:s:2",
+      "mimetype=application/json",
+      "-metadata:s:2",
+      "filename=info.json",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "infojson only for mkv",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_chapters": false,
+    "add_infojson": true
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] The info-json can only be attached to mkv/mka files"
+     ],
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "infojson if_exists on mp4 says nothing",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_chapters": false,
+    "add_metadata": false,
+    "add_infojson": "if_exists"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[Metadata] There isn't any metadata to add"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert srt to vtt",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.srt"
+   ],
+   "args": {
+    "format": "vtt"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "vtt",
+       "data": "x",
+       "filepath": "{DIR}/Clip [abc].en.vtt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+      "{DIR}/Clip [abc].en.vtt": "{DIR}/final/Clip [abc].en.vtt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-f",
+      "webvtt",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].en.vtt"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].en.vtt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert several to ass",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "ass",
+      "url": "https://subs.example/en.ass",
+      "filepath": "{DIR}/Clip [abc].en.ass"
+     },
+     "de": {
+      "ext": "srt",
+      "url": "https://subs.example/de.srt",
+      "filepath": "{DIR}/Clip [abc].de.srt"
+     },
+     "fr": {
+      "ext": "json",
+      "url": "https://subs.example/fr.json",
+      "filepath": "{DIR}/Clip [abc].fr.json"
+     },
+     "es": {
+      "ext": "vtt",
+      "url": "https://subs.example/es.vtt",
+      "filepath": "{DIR}/Clip [abc].es.vtt",
+      "name": "Spanish"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.ass": "{DIR}/final/Clip [abc].en.ass",
+     "{DIR}/Clip [abc].de.srt": "{DIR}/final/Clip [abc].de.srt",
+     "{DIR}/Clip [abc].fr.json": "{DIR}/final/Clip [abc].fr.json",
+     "{DIR}/Clip [abc].es.vtt": "{DIR}/final/Clip [abc].es.vtt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.ass",
+    "Clip [abc].fr.json",
+    "Clip [abc].es.vtt"
+   ],
+   "args": {
+    "format": "ass"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].es.vtt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "ass",
+       "url": "https://subs.example/en.ass",
+       "filepath": "{DIR}/Clip [abc].en.ass"
+      },
+      "de": {
+       "ext": "srt",
+       "url": "https://subs.example/de.srt",
+       "filepath": "{DIR}/Clip [abc].de.srt"
+      },
+      "fr": {
+       "ext": "json",
+       "url": "https://subs.example/fr.json",
+       "filepath": "{DIR}/Clip [abc].fr.json"
+      },
+      "es": {
+       "ext": "ass",
+       "data": "x",
+       "filepath": "{DIR}/Clip [abc].es.ass"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.ass": "{DIR}/final/Clip [abc].en.ass",
+      "{DIR}/Clip [abc].de.srt": "{DIR}/final/Clip [abc].de.srt",
+      "{DIR}/Clip [abc].fr.json": "{DIR}/final/Clip [abc].fr.json",
+      "{DIR}/Clip [abc].es.vtt": "{DIR}/final/Clip [abc].es.vtt",
+      "{DIR}/Clip [abc].es.ass": "{DIR}/final/Clip [abc].es.ass"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].es.vtt",
+      "-f",
+      "ass",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].es.ass"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ],
+     [
+      "info",
+      "[SubtitlesConvertor] Subtitle file for ass is already in the requested format"
+     ],
+     [
+      "warning",
+      "Skipping embedding de subtitle because the file is missing"
+     ],
+     [
+      "info",
+      "[SubtitlesConvertor] You have requested to convert json subtitles into another format, which is currently not possible"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.ass",
+     "Clip [abc].es.ass",
+     "Clip [abc].es.vtt",
+     "Clip [abc].fr.json",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert to lrc",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "filepath": "{DIR}/Clip [abc].en.vtt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.vtt": "{DIR}/final/Clip [abc].en.vtt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.vtt"
+   ],
+   "args": {
+    "format": "lrc"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.vtt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "lrc",
+       "data": "x",
+       "filepath": "{DIR}/Clip [abc].en.lrc"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.vtt": "{DIR}/final/Clip [abc].en.vtt",
+      "{DIR}/Clip [abc].en.lrc": "{DIR}/final/Clip [abc].en.lrc"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].en.vtt",
+      "-f",
+      "lrc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].en.lrc"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.lrc",
+     "Clip [abc].en.vtt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert without subtitles",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "format": "srt"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] There aren't any subtitles to convert"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert empty subtitles",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {},
+    "__files_to_move": {}
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "format": "srt"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {},
+     "__files_to_move": {}
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert ttml to srt",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "ttml",
+      "url": "https://subs.example/en.ttml",
+      "filepath": "{DIR}/Clip [abc].en.ttml"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.ttml": "{DIR}/final/Clip [abc].en.ttml"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.ttml"
+   ],
+   "contents": {
+    "Clip [abc].en.ttml": "<?xml version=\"1.0\" encoding='UTF-16'?>\n<tt xmlns=\"http://www.w3.org/2006/10/ttaf1\" xmlns:tts=\"http://www.w3.org/ns/ttml#style\">\n <head><styling>\n  <style xml:id=\"s1\" tts:fontWeight=\"bold\" tts:color=\"#ffffff\"/>\n  <style id=\"s2\" style=\"s1\" tts:fontStyle=\"italic\"/>\n </styling></head>\n <body><div>\n  <p begin=\"00:00:01.000\" end=\"00:00:02.500\">Hello <span tts:textDecoration=\"underline\">there</span><br/>second line</p>\n  <p begin=\"3s\" dur=\"1.25s\" style=\"s2\">Styled &amp; fine</p>\n  <p begin=\"10\" end=\"0\">no end</p>\n  <p end=\"4\">no begin</p>\n  <p begin=\"01:02:03:5\" end=\"01:02:04.25\">Frames as a fraction</p>\n </div></body>\n</tt>\n"
+   },
+   "args": {
+    "format": "srt"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.ttml"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "data": "1\n00:00:01,000 --> 00:00:02,500\nHello <u>there</u>\nsecond line\n\n2\n00:00:03,000 --> 00:00:04,250\n<i><b><font color=\"#ffffff\">Styled & fine</font></b></i>\n\n5\n01:02:03,500 --> 01:02:04,250\nFrames as a fraction\n\n",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.ttml": "{DIR}/final/Clip [abc].en.ttml"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ],
+     [
+      "warning",
+      "You have requested to convert dfxp (TTML) subtitles into another format, which results in style information loss"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].en.ttml",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert dfxp to vtt",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "dfxp",
+      "url": "https://subs.example/en.dfxp",
+      "filepath": "{DIR}/Clip [abc].en.dfxp"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.dfxp": "{DIR}/final/Clip [abc].en.dfxp"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.dfxp"
+   ],
+   "contents": {
+    "Clip [abc].en.dfxp": "<?xml version=\"1.0\" encoding='UTF-16'?>\n<tt xmlns=\"http://www.w3.org/2006/10/ttaf1\" xmlns:tts=\"http://www.w3.org/ns/ttml#style\">\n <head><styling>\n  <style xml:id=\"s1\" tts:fontWeight=\"bold\" tts:color=\"#ffffff\"/>\n  <style id=\"s2\" style=\"s1\" tts:fontStyle=\"italic\"/>\n </styling></head>\n <body><div>\n  <p begin=\"00:00:01.000\" end=\"00:00:02.500\">Hello <span tts:textDecoration=\"underline\">there</span><br/>second line</p>\n  <p begin=\"3s\" dur=\"1.25s\" style=\"s2\">Styled &amp; fine</p>\n  <p begin=\"10\" end=\"0\">no end</p>\n  <p end=\"4\">no begin</p>\n  <p begin=\"01:02:03:5\" end=\"01:02:04.25\">Frames as a fraction</p>\n </div></body>\n</tt>\n"
+   },
+   "args": {
+    "format": "vtt"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.dfxp",
+     "{DIR}/Clip [abc].en.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "vtt",
+       "data": "x",
+       "filepath": "{DIR}/Clip [abc].en.vtt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.dfxp": "{DIR}/final/Clip [abc].en.dfxp",
+      "{DIR}/Clip [abc].en.vtt": "{DIR}/final/Clip [abc].en.vtt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-f",
+      "webvtt",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].en.vtt"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ],
+     [
+      "warning",
+      "You have requested to convert dfxp (TTML) subtitles into another format, which results in style information loss"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.dfxp",
+     "Clip [abc].en.srt",
+     "Clip [abc].en.vtt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert fails",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.srt"
+   ],
+   "args": {
+    "format": "vtt"
+   },
+   "fail": {
+    "code": 1,
+    "err": "Invalid data found when processing input\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Invalid data found when processing input",
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-f",
+      "webvtt",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].en.vtt"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "convert with args",
+   "pp": "SubtitlesConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.srt"
+   ],
+   "args": {
+    "format": "ass"
+   },
+   "ppa": [
+    "SubtitlesConvertor:-loglevel error"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "ass",
+       "data": "x",
+       "filepath": "{DIR}/Clip [abc].en.ass"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+      "{DIR}/Clip [abc].en.ass": "{DIR}/final/Clip [abc].en.ass"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-f",
+      "ass",
+      "-movflags",
+      "+faststart",
+      "-loglevel",
+      "error",
+      "file:{DIR}/Clip [abc].en.ass"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[SubtitlesConvertor] Converting subtitles"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.ass",
+     "Clip [abc].en.srt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed subs in mp4",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     },
+     "de": {
+      "ext": "vtt",
+      "url": "https://subs.example/de.vtt",
+      "filepath": "{DIR}/Clip [abc].de.vtt",
+      "name": "Deutsch"
+     },
+     "iw": {
+      "ext": "srt",
+      "url": "https://subs.example/iw.srt",
+      "filepath": "{DIR}/Clip [abc].iw.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+     "{DIR}/Clip [abc].de.vtt": "{DIR}/final/Clip [abc].de.vtt",
+     "{DIR}/Clip [abc].iw.srt": "{DIR}/final/Clip [abc].iw.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.srt",
+    "Clip [abc].de.vtt",
+    "Clip [abc].iw.srt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.srt",
+     "{DIR}/Clip [abc].de.vtt",
+     "{DIR}/Clip [abc].iw.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      },
+      "de": {
+       "ext": "vtt",
+       "url": "https://subs.example/de.vtt",
+       "filepath": "{DIR}/Clip [abc].de.vtt",
+       "name": "Deutsch"
+      },
+      "iw": {
+       "ext": "srt",
+       "url": "https://subs.example/iw.srt",
+       "filepath": "{DIR}/Clip [abc].iw.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+      "{DIR}/Clip [abc].de.vtt": "{DIR}/final/Clip [abc].de.vtt",
+      "{DIR}/Clip [abc].iw.srt": "{DIR}/final/Clip [abc].iw.srt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-i",
+      "file:{DIR}/Clip [abc].de.vtt",
+      "-i",
+      "file:{DIR}/Clip [abc].iw.srt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=eng",
+      "-map",
+      "2:0",
+      "-metadata:s:s:1",
+      "language=deu",
+      "-metadata:s:s:1",
+      "handler_name=Deutsch",
+      "-metadata:s:s:1",
+      "title=Deutsch",
+      "-map",
+      "3:0",
+      "-metadata:s:s:2",
+      "language=heb",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].de.vtt",
+     "Clip [abc].en.srt",
+     "Clip [abc].iw.srt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed subs that are kept",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mkv",
+    "Clip [abc].en.srt"
+   ],
+   "args": {
+    "already_have": true
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=eng",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "embed subs in webm",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     },
+     "fr": {
+      "ext": "ass",
+      "url": "https://subs.example/fr.ass",
+      "filepath": "{DIR}/Clip [abc].fr.ass"
+     },
+     "de": {
+      "ext": "vtt",
+      "url": "https://subs.example/de.vtt",
+      "filepath": "{DIR}/Clip [abc].de.vtt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+     "{DIR}/Clip [abc].fr.ass": "{DIR}/final/Clip [abc].fr.ass",
+     "{DIR}/Clip [abc].de.vtt": "{DIR}/final/Clip [abc].de.vtt"
+    }
+   },
+   "files": [
+    "Clip [abc].webm",
+    "Clip [abc].en.srt",
+    "Clip [abc].fr.ass",
+    "Clip [abc].de.vtt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].de.vtt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "webm",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].webm",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      },
+      "fr": {
+       "ext": "ass",
+       "url": "https://subs.example/fr.ass",
+       "filepath": "{DIR}/Clip [abc].fr.ass"
+      },
+      "de": {
+       "ext": "vtt",
+       "url": "https://subs.example/de.vtt",
+       "filepath": "{DIR}/Clip [abc].de.vtt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+      "{DIR}/Clip [abc].fr.ass": "{DIR}/final/Clip [abc].fr.ass",
+      "{DIR}/Clip [abc].de.vtt": "{DIR}/final/Clip [abc].de.vtt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-i",
+      "file:{DIR}/Clip [abc].de.vtt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=deu",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.webm"
+     ]
+    ],
+    "logs": [
+     [
+      "warning",
+      "Only WebVTT subtitles can be embedded in webm files"
+     ],
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].webm\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].de.vtt",
+     "Clip [abc].en.srt",
+     "Clip [abc].fr.ass",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "embed ass and json in mp4",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "ass",
+      "url": "https://subs.example/en.ass",
+      "filepath": "{DIR}/Clip [abc].en.ass"
+     },
+     "x-live": {
+      "ext": "json",
+      "url": "https://subs.example/x-live.json",
+      "filepath": "{DIR}/Clip [abc].x-live.json"
+     },
+     "fr": {
+      "ext": "ass",
+      "url": "https://subs.example/fr.ass",
+      "filepath": "{DIR}/Clip [abc].fr.ass"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.ass": "{DIR}/final/Clip [abc].en.ass",
+     "{DIR}/Clip [abc].x-live.json": "{DIR}/final/Clip [abc].x-live.json",
+     "{DIR}/Clip [abc].fr.ass": "{DIR}/final/Clip [abc].fr.ass"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.ass",
+    "Clip [abc].x-live.json",
+    "Clip [abc].fr.ass"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.ass",
+     "{DIR}/Clip [abc].fr.ass"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "ass",
+       "url": "https://subs.example/en.ass",
+       "filepath": "{DIR}/Clip [abc].en.ass"
+      },
+      "x-live": {
+       "ext": "json",
+       "url": "https://subs.example/x-live.json",
+       "filepath": "{DIR}/Clip [abc].x-live.json"
+      },
+      "fr": {
+       "ext": "ass",
+       "url": "https://subs.example/fr.ass",
+       "filepath": "{DIR}/Clip [abc].fr.ass"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.ass": "{DIR}/final/Clip [abc].en.ass",
+      "{DIR}/Clip [abc].x-live.json": "{DIR}/final/Clip [abc].x-live.json",
+      "{DIR}/Clip [abc].fr.ass": "{DIR}/final/Clip [abc].fr.ass"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].en.ass",
+      "-i",
+      "file:{DIR}/Clip [abc].fr.ass",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=eng",
+      "-map",
+      "2:0",
+      "-metadata:s:s:1",
+      "language=fra",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "warning",
+      "ASS subtitles cannot be properly embedded in mp4 files; expect issues"
+     ],
+     [
+      "warning",
+      "JSON subtitles cannot be embedded"
+     ],
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.ass",
+     "Clip [abc].fr.ass",
+     "Clip [abc].mp4",
+     "Clip [abc].x-live.json"
+    ]
+   }
+  },
+  {
+   "name": "embed only webm srt",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].webm",
+    "Clip [abc].en.srt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "webm",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].webm",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "warning",
+      "Only WebVTT subtitles can be embedded in webm files"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "embed in avi",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "avi",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].avi",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].avi",
+    "Clip [abc].en.srt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "avi",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].avi",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Subtitles can only be embedded in mp4, mov, m4a, webm, mkv, mka files"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].avi",
+     "Clip [abc].en.srt"
+    ]
+   }
+  },
+  {
+   "name": "embed in audio",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].m4a",
+    "Clip [abc].en.srt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=eng",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "embed in images",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "none",
+    "acodec": "none",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].en.srt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "none",
+     "acodec": "none",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Skipping images"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed without subtitles",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] There aren't any subtitles to embed"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "embed with a missing file",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     },
+     "de": {
+      "ext": "srt",
+      "url": "https://subs.example/de.srt",
+      "filepath": "{DIR}/Clip [abc].de.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+     "{DIR}/Clip [abc].de.srt": "{DIR}/final/Clip [abc].de.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mkv",
+    "Clip [abc].de.srt"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].de.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      },
+      "de": {
+       "ext": "srt",
+       "url": "https://subs.example/de.srt",
+       "filepath": "{DIR}/Clip [abc].de.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt",
+      "{DIR}/Clip [abc].de.srt": "{DIR}/final/Clip [abc].de.srt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-i",
+      "file:{DIR}/Clip [abc].de.srt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=deu",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "warning",
+      "Skipping embedding en subtitle because the file is missing"
+     ],
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].de.srt",
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "embed fails",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mkv",
+    "Clip [abc].en.srt"
+   ],
+   "fail": {
+    "code": 1,
+    "err": "Error\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Error",
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=eng",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "embed with args",
+   "pp": "EmbedSubtitle",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mov",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mov",
+    "requested_subtitles": {
+     "en": {
+      "ext": "srt",
+      "url": "https://subs.example/en.srt",
+      "filepath": "{DIR}/Clip [abc].en.srt"
+     }
+    },
+    "__files_to_move": {
+     "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+    }
+   },
+   "files": [
+    "Clip [abc].mov",
+    "Clip [abc].en.srt"
+   ],
+   "ppa": [
+    "EmbedSubtitle+ffmpeg_o:-disposition:s:0 default"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].en.srt"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mov",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mov",
+     "requested_subtitles": {
+      "en": {
+       "ext": "srt",
+       "url": "https://subs.example/en.srt",
+       "filepath": "{DIR}/Clip [abc].en.srt"
+      }
+     },
+     "__files_to_move": {
+      "{DIR}/Clip [abc].en.srt": "{DIR}/final/Clip [abc].en.srt"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mov",
+      "-i",
+      "file:{DIR}/Clip [abc].en.srt",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-map",
+      "-0:s",
+      "-map",
+      "1:0",
+      "-metadata:s:s:0",
+      "language=eng",
+      "-movflags",
+      "+faststart",
+      "-disposition:s:0",
+      "default",
+      "file:{DIR}/Clip [abc].temp.mov"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedSubtitle] Embedding subtitles in \"{DIR}/Clip [abc].mov\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].en.srt",
+     "Clip [abc].mov"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail jpg to png",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "args": {
+    "mapping": "png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].jpg"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].png"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg",
+      "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].jpg",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].jpg\" to png"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].mp4",
+     "Clip [abc].png"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail webp named jpg",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "contents": {
+    "Clip [abc].jpg": "RIFF....WEBPVP8 data"
+   },
+   "args": {
+    "mapping": "jpg"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webp"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp",
+      "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].webp",
+      "-update",
+      "1",
+      "-bsf:v",
+      "mjpeg2jpeg",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].jpg"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Correcting thumbnail \"{DIR}/Clip [abc].jpg\" extension to webp"
+     ],
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].webp\" to jpg"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].mp4",
+     "Clip [abc].webp"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail mapping picks png",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "args": {
+    "mapping": "webp>jpg/png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].jpg"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].png"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg",
+      "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].jpg",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].jpg\" to png"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].mp4",
+     "Clip [abc].png"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail already png",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].png"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].png"
+   ],
+   "args": {
+    "mapping": "png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].png"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Not converting thumbnail \"{DIR}/Clip [abc].png\"; already is in target format png"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].png"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail jpeg counts as jpg",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpeg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpeg": "{DIR}/final/Clip [abc].jpeg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpeg"
+   ],
+   "args": {
+    "mapping": "jpg"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpeg"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].jpeg": "{DIR}/final/Clip [abc].jpeg"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Not converting thumbnail \"{DIR}/Clip [abc].jpeg\"; already is in target format jpg"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpeg",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail gif to webp",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].gif"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].gif": "{DIR}/final/Clip [abc].gif"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].gif"
+   ],
+   "args": {
+    "mapping": "webp"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].gif"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].webp"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].gif": "{DIR}/final/Clip [abc].gif",
+      "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].gif",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].webp"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].gif\" to webp"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].gif",
+     "Clip [abc].mp4",
+     "Clip [abc].webp"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail without a mapping for it",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "args": {
+    "mapping": "webp>png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Not converting thumbnail \"{DIR}/Clip [abc].jpg\"; could not find a mapping for jpg"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail uppercase ext",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].JPG"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].JPG": "{DIR}/final/Clip [abc].JPG"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].JPG"
+   ],
+   "args": {
+    "mapping": "png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].JPG"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].png"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].JPG": "{DIR}/final/Clip [abc].JPG",
+      "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].JPG",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].JPG\" to png"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].JPG",
+     "Clip [abc].mp4",
+     "Clip [abc].png"
+    ]
+   }
+  },
+  {
+   "name": "thumbnails, some on disk",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0"
+     },
+     {
+      "url": "https://img.example/1",
+      "id": "1",
+      "filepath": "{DIR}/Clip [abc].1.webp"
+     },
+     {
+      "url": "https://img.example/2",
+      "id": "2",
+      "filepath": "{DIR}/Clip [abc].2.png"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].1.webp": "{DIR}/final/Clip [abc].1.webp",
+     "{DIR}/Clip [abc].2.png": "{DIR}/final/Clip [abc].2.png"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].1.webp",
+    "Clip [abc].2.png"
+   ],
+   "contents": {
+    "Clip [abc].1.webp": "RIFF....WEBPVP8 data"
+   },
+   "args": {
+    "mapping": "jpg"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].1.webp",
+     "{DIR}/Clip [abc].2.png"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0"
+      },
+      {
+       "url": "https://img.example/1",
+       "id": "1",
+       "filepath": "{DIR}/Clip [abc].1.jpg"
+      },
+      {
+       "url": "https://img.example/2",
+       "id": "2",
+       "filepath": "{DIR}/Clip [abc].2.jpg"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].1.webp": "{DIR}/final/Clip [abc].1.webp",
+      "{DIR}/Clip [abc].2.png": "{DIR}/final/Clip [abc].2.png",
+      "{DIR}/Clip [abc].1.jpg": "{DIR}/final/Clip [abc].1.jpg",
+      "{DIR}/Clip [abc].2.jpg": "{DIR}/final/Clip [abc].2.jpg"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].1.webp",
+      "-update",
+      "1",
+      "-bsf:v",
+      "mjpeg2jpeg",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].1.jpg"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].2.png",
+      "-update",
+      "1",
+      "-bsf:v",
+      "mjpeg2jpeg",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].2.jpg"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].1.webp\" to jpg"
+     ],
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].2.png\" to jpg"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].1.jpg",
+     "Clip [abc].1.webp",
+     "Clip [abc].2.jpg",
+     "Clip [abc].2.png",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "no thumbnails to convert",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0"
+     }
+    ],
+    "__files_to_move": {}
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "mapping": "png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] There aren't any thumbnails to convert"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "no thumbnail list to convert",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "mapping": "png"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] There aren't any thumbnails to convert"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "thumbnail convert fails",
+   "pp": "ThumbnailsConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].webp"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].webp"
+   ],
+   "args": {
+    "mapping": "png"
+   },
+   "fail": {
+    "code": 1,
+    "err": "Error\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Error",
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].webp",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].webp\" to png"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].webp"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail in mp4",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].jpg",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail replaces a cover",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].png"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+    }
+   },
+   "files": [
+    "Clip [abc].m4a",
+    "Clip [abc].png"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"ATTACHED_PIC\": 1}}, {\"index\": 2}]}",
+   "args": {
+    "already_have": true
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].png"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+     }
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].m4a"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-i",
+      "file:{DIR}/Clip [abc].png",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-map",
+      "-0:1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].png"
+    ]
+   }
+  },
+  {
+   "name": "embed webp thumbnail in mp4",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].webp"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].webp"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "contents": {
+    "Clip [abc].webp": "RIFF....WEBPVP8 data"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].webp"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].webp",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].png",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].webp\" to png"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed converted thumbnail that is kept",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].webp"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].webp"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "args": {
+    "already_have": true
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].webp"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+     }
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].webp",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].png",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].webp\" to png"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].webp"
+    ]
+   }
+  },
+  {
+   "name": "embed webp named jpg",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mov",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mov",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mov",
+    "Clip [abc].jpg"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "contents": {
+    "Clip [abc].jpg": "RIFF....WEBPVP8 data"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mov",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mov",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].webp"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].webp",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].png"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mov"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mov",
+      "-i",
+      "file:{DIR}/Clip [abc].png",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mov"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Correcting thumbnail \"{DIR}/Clip [abc].jpg\" extension to webp"
+     ],
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].webp\" to png"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mov\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mov"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail in mkv",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mkv",
+    "Clip [abc].jpg"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"codec_type\": \"video\"}, {\"index\": 1, \"codec_type\": \"audio\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-attach",
+      "file:{DIR}/Clip [abc].jpg",
+      "-metadata:s:2",
+      "mimetype=image/jpeg",
+      "-metadata:s:2",
+      "filename=cover.jpg",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail replaces mkv cover",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mka",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mka",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].png"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].png": "{DIR}/final/Clip [abc].png"
+    }
+   },
+   "files": [
+    "Clip [abc].mka",
+    "Clip [abc].png"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0}, {\"index\": 1, \"tags\": {\"mimetype\": \"image/png\"}}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mka",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mka",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].png"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mka"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mka",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "-0:1",
+      "-attach",
+      "file:{DIR}/Clip [abc].png",
+      "-metadata:s:1",
+      "mimetype=image/png",
+      "-metadata:s:1",
+      "filename=cover.png",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mka"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mka\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mka"
+    ]
+   }
+  },
+  {
+   "name": "embed webp in mkv",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].webp"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+    }
+   },
+   "files": [
+    "Clip [abc].mkv",
+    "Clip [abc].webp"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"codec_type\": \"video\"}, {\"index\": 1, \"codec_type\": \"audio\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].webp"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-attach",
+      "file:{DIR}/Clip [abc].webp",
+      "-metadata:s:2",
+      "mimetype=image/webp",
+      "-metadata:s:2",
+      "filename=cover.webp",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail in mp3",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp3",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp3",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp3",
+    "Clip [abc].jpg"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp3",
+      "-i",
+      "file:{DIR}/Clip [abc].jpg",
+      "-c",
+      "copy",
+      "-map",
+      "0:0",
+      "-map",
+      "1:0",
+      "-write_id3v1",
+      "1",
+      "-id3v2_version",
+      "3",
+      "-metadata:s:v",
+      "title=Album cover",
+      "-metadata:s:v",
+      "comment=Cover (front)",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp3\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail in webm",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].webm",
+    "Clip [abc].jpg"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Supported filetypes for thumbnail embedding are: mp3, mkv/mka, ogg/opus/flac, m4a/mp4/m4v/mov",
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail in opus",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "opus",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].opus",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].opus",
+    "Clip [abc].jpg"
+   ],
+   "mmrl_error": "Embedding a thumbnail in ogg, opus and flac files is not supported yet",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "module mutagen was not found. Please install using `python3 -m pip install mutagen`",
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].opus"
+    ]
+   }
+  },
+  {
+   "name": "embed the last thumbnail on disk",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].0.jpg"
+     },
+     {
+      "url": "https://img.example/1",
+      "id": "1",
+      "filepath": "{DIR}/Clip [abc].1.png"
+     },
+     {
+      "url": "https://img.example/2",
+      "id": "2"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].0.jpg": "{DIR}/final/Clip [abc].0.jpg",
+     "{DIR}/Clip [abc].1.png": "{DIR}/final/Clip [abc].1.png"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].0.jpg",
+    "Clip [abc].1.png"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].0.jpg"
+      },
+      {
+       "url": "https://img.example/1",
+       "id": "1",
+       "filepath": "{DIR}/Clip [abc].1.png"
+      },
+      {
+       "url": "https://img.example/2",
+       "id": "2"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].0.jpg": "{DIR}/final/Clip [abc].0.jpg"
+     }
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].1.png",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].0.jpg",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed without thumbnails",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] There aren't any thumbnails to embed"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed without thumbnails on disk",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0"
+     }
+    ],
+    "__files_to_move": {}
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] There are no thumbnails on disk"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed a missing thumbnail",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "warning",
+      "Skipping embedding the thumbnail because the file is missing."
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail in images",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "none",
+    "acodec": "none",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "none",
+     "acodec": "none",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].jpg"
+      }
+     ],
+     "__files_to_move": {
+      "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+     }
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] Skipping images"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail fails",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].jpg"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].jpg": "{DIR}/final/Clip [abc].jpg"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].jpg"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "fail": {
+    "code": 1,
+    "err": "Error\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Unable to embed using ffprobe & ffmpeg; Error",
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].jpg",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "embed thumbnail with args",
+   "pp": "EmbedThumbnail",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/0",
+      "id": "0",
+      "filepath": "{DIR}/Clip [abc].webp"
+     }
+    ],
+    "__files_to_move": {
+     "{DIR}/Clip [abc].webp": "{DIR}/final/Clip [abc].webp"
+    }
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].webp"
+   ],
+   "probe_json": "{\"streams\": [{\"index\": 0, \"disposition\": {\"attached_pic\": 0}}, {\"index\": 1, \"disposition\": {\"attached_pic\": 0}}]}",
+   "ppa": [
+    "EmbedThumbnail:-loglevel error",
+    "ThumbnailsConvertor:-q:v 2"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "thumbnails": [
+      {
+       "url": "https://img.example/0",
+       "id": "0",
+       "filepath": "{DIR}/Clip [abc].webp"
+      }
+     ],
+     "__files_to_move": {}
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-f",
+      "image2",
+      "-pattern_type",
+      "none",
+      "-i",
+      "file:{DIR}/Clip [abc].webp",
+      "-update",
+      "1",
+      "-movflags",
+      "+faststart",
+      "-q:v",
+      "2",
+      "file:{DIR}/Clip [abc].png"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].png",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map",
+      "1",
+      "-disposition:2",
+      "attached_pic",
+      "-movflags",
+      "+faststart",
+      "-loglevel",
+      "error",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ThumbnailsConvertor] Converting thumbnail \"{DIR}/Clip [abc].webp\" to png"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg"
+     ],
+     [
+      "info",
+      "[EmbedThumbnail] ffmpeg: Adding thumbnail to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
    "name": "old ffmpeg warns",
    "pp": "FixupStretched",
    "info": {
@@ -7339,6 +12427,40 @@
     "exe",
     "mp4",
     null,
+    null
+   ]
+  ],
+  "dfxp2srt": [
+   [
+    "<?xml version=\"1.0\" encoding='UTF-16'?>\n<tt xmlns=\"http://www.w3.org/2006/10/ttaf1\" xmlns:tts=\"http://www.w3.org/ns/ttml#style\">\n <head><styling>\n  <style xml:id=\"s1\" tts:fontWeight=\"bold\" tts:color=\"#ffffff\"/>\n  <style id=\"s2\" style=\"s1\" tts:fontStyle=\"italic\"/>\n </styling></head>\n <body><div>\n  <p begin=\"00:00:01.000\" end=\"00:00:02.500\">Hello <span tts:textDecoration=\"underline\">there</span><br/>second line</p>\n  <p begin=\"3s\" dur=\"1.25s\" style=\"s2\">Styled &amp; fine</p>\n  <p begin=\"10\" end=\"0\">no end</p>\n  <p end=\"4\">no begin</p>\n  <p begin=\"01:02:03:5\" end=\"01:02:04.25\">Frames as a fraction</p>\n </div></body>\n</tt>\n",
+    "1\n00:00:01,000 --> 00:00:02,500\nHello <u>there</u>\nsecond line\n\n2\n00:00:03,000 --> 00:00:04,250\n<i><b><font color=\"#ffffff\">Styled & fine</font></b></i>\n\n5\n01:02:03,500 --> 01:02:04,250\nFrames as a fraction\n\n"
+   ],
+   [
+    "<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><p begin=\"0\" end=\"1\">a</p></div></body></tt>",
+    "1\n00:00:00,000 --> 00:00:01,000\na\n\n"
+   ],
+   [
+    "<tt><body><p begin=\"1.5\" end=\"2\">plain p</p><p begin=\"2\" end=\"3.001\">x</p></body></tt>",
+    "1\n00:00:01,500 --> 00:00:02,000\nplain p\n\n2\n00:00:02,000 --> 00:00:03,001\nx\n\n"
+   ],
+   [
+    "<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><span>no paragraphs</span></div></body></tt>",
+    null
+   ],
+   [
+    "<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\"><head><styling><style xml:id=\"b\" tts:fontWeight=\"bold\"/><style xml:id=\"n\" tts:fontWeight=\"normal\"/><style xml:id=\"c\" style=\"b\" tts:color=\"red\" tts:fontFamily=\"Arial\" tts:fontSize=\"20px\"/></styling></head><body style=\"b\"><div><p begin=\"0\" end=\"1\" style=\"n\">first</p><p begin=\"1\" end=\"2\">second <span style=\"c\">red</span> tail</p><p begin=\"2\" end=\"3\"><span tts:fontStyle=\"italic\">it</span> <span tts:color=\"blue\">blue</span></p></div></body></tt>",
+    "1\n00:00:00,000 --> 00:00:01,000\nfirst\n\n2\n00:00:01,000 --> 00:00:02,000\n<b>second <font color=\"red\" face=\"Arial\" size=\"20px\">red</font> tail</b>\n\n3\n00:00:02,000 --> 00:00:03,000\n<b><i>it</i> <font color=\"blue\">blue</font></b>\n\n"
+   ],
+   [
+    "<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\"><head><styling><style xml:id=\"late\" style=\"early\" tts:color=\"lime\"/><style xml:id=\"early\" tts:fontStyle=\"italic\"/></styling></head><body><div><p begin=\"00:00:00.5\" end=\"00:01:00\" style=\"late\">  spaced  </p></div></body></tt>",
+    "1\n00:00:00,500 --> 00:01:00,000\n<i><font color=\"lime\">  spaced  </font></i>\n\n"
+   ],
+   [
+    "<tt xmlns=\"http://www.w3.org/2004/11/ttaf1\"><body><div><p begin=\"3600s\" end=\"3601.999\">long</p><p begin=\"1:00:00\" end=\"1:00:01.1\">h</p><p begin=\"12:34:56.789\" dur=\"0\">zero dur</p><p begin=\" 1\" end=\"2\">space</p></div></body></tt>",
+    "1\n01:00:00,000 --> 01:00:01,999\nlong\n\n2\n01:00:00,000 --> 01:00:01,100\nh\n\n"
+   ],
+   [
+    "not xml at all",
     null
    ]
   ]

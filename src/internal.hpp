@@ -322,6 +322,9 @@ struct mmrl_download {
     std::vector<std::pair<std::string, std::string>> files_to_move; /* Extra files -> where they belong. */
     bool no_overwrites = false;      /* --no-overwrites, for moving files. */
     mutable std::string info_json;   /* Filled in by mmrl_download_info_json. */
+    /* yt-dlp's prepare_filename(info, type) with the download's -o and -P, for --embed-info-json. */
+    std::function<std::string(const mmrl::Value &, const std::string &)> prepare_filename;
+    bool clean_info_json = true;     /* Not --no-clean-info-json. */
 };
 
 namespace mmrl {

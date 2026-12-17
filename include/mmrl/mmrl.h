@@ -368,6 +368,7 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 #define MMRL_DOWNLOAD_WRITE_DESKTOP_LINK 0x8000u   /* --write-desktop-link (.desktop) */
 #define MMRL_DOWNLOAD_WRITE_LINK 0x10000u          /* --write-link: the kind this system uses. */
 #define MMRL_DOWNLOAD_NO_OVERWRITES 0x20000u       /* --no-overwrites: keep files that are there. */
+#define MMRL_DOWNLOAD_KEEP_VIDEO 0x40000u          /* -k: keep the subtitles and thumbnails that convert_* replaced. */
 
 typedef enum mmrl_progress_status {
     MMRL_PROGRESS_DOWNLOADING = 0,
@@ -416,6 +417,15 @@ typedef struct mmrl_download_options {
     size_t output_path_count;
     mmrl_log_fn log;                     /* Messages as yt-dlp prints them. May be NULL. */
     void *log_user_data;
+    /*
+     * Run with ffmpeg after the files above are written and before the
+     * media, as yt-dlp runs them (also with MMRL_DOWNLOAD_SKIP_DOWNLOAD).
+     */
+    const char *convert_subs;            /* --convert-subs: "srt", "vtt", "ass" or "lrc". NULL or "none": no. */
+    const char *convert_thumbnails;      /* --convert-thumbnails: "jpg", "png" or "webp", or a mapping like "webp>jpg/png". */
+    const char *ffmpeg_location;         /* --ffmpeg-location, for the two above. NULL: search PATH. */
+    const char *const *postprocessor_args; /* --postprocessor-args for the two above, each "NAME:ARGS" or "ARGS". */
+    size_t postprocessor_args_count;
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);
@@ -440,6 +450,10 @@ typedef struct mmrl_download mmrl_download;
  * type's path) are moved there by mmrl_postprocess, as yt-dlp moves them
  * after post-processing; with MMRL_DOWNLOAD_SKIP_DOWNLOAD they are moved
  * at once and nothing else is downloaded.
+ *
+ * convert_subs and convert_thumbnails then convert those files with ffmpeg.
+ * When one fails nothing more is downloaded: MMRL_ERR_POSTPROCESS, with
+ * the message "Preprocessing: ..." as yt-dlp reports it.
  */
 MMRL_API mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
                                              const mmrl_download_options *options, mmrl_download **out_download);
@@ -481,6 +495,19 @@ typedef enum mmrl_fixup_policy {
 #define MMRL_PP_NO_POST_OVERWRITES 0x04u /* --no-post-overwrites */
 #define MMRL_PP_EMBED_METADATA 0x08u     /* --embed-metadata */
 #define MMRL_PP_EMBED_CHAPTERS 0x10u     /* --embed-chapters */
+/*
+ * Added in ABI 8. Embedding needs the files: download with
+ * MMRL_SELECT_WRITE_SUBS (or MMRL_SELECT_WRITE_AUTO_SUBS) and
+ * MMRL_DOWNLOAD_WRITE_THUMBNAIL, as yt-dlp's --embed-subs and
+ * --embed-thumbnail turn them on. The files are deleted once embedded
+ * unless the KEEP flag says they were asked for too.
+ */
+#define MMRL_PP_EMBED_SUBS 0x20u         /* --embed-subs */
+#define MMRL_PP_KEEP_SUBS 0x40u          /* --write-subs as well: keep the subtitle files. */
+#define MMRL_PP_EMBED_THUMBNAIL 0x80u    /* --embed-thumbnail */
+#define MMRL_PP_KEEP_THUMBNAIL 0x100u    /* --write-thumbnail as well: keep the thumbnail files. */
+#define MMRL_PP_EMBED_INFO_JSON 0x200u   /* --embed-info-json: attach it to mkv/mka, writing it if needed. */
+#define MMRL_PP_NO_EMBED_INFO_JSON 0x400u /* --no-embed-info-json. Neither flag: attach a written one with --embed-metadata. */
 
 typedef enum mmrl_pp_status {
     MMRL_PP_STARTED = 0,
@@ -513,7 +540,8 @@ MMRL_API void mmrl_postprocess_options_init(mmrl_postprocess_options *options);
 /*
  * Runs yt-dlp's post-processing on a finished download, in yt-dlp's order:
  * merging several streams, the fixups the download needs, then audio
- * extraction, remuxing or recoding, and metadata. ffmpeg and ffprobe are run
+ * extraction, remuxing or recoding, embedded subtitles, metadata and the
+ * embedded thumbnail. ffmpeg and ffprobe are run
  * as programs; MMRL does not link them. Afterwards mmrl_download_filename is
  * the final file, and mmrl_download_file lists it alone.
  */

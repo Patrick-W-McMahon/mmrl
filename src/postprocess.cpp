@@ -9,6 +9,7 @@
 #include <cmath>
 #include <map>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <functional>
 #include <new>
@@ -35,6 +36,7 @@ struct PpOptions {
     void *log_user_data = nullptr;
     mmrl_pp_hook_fn hook = nullptr;
     void *hook_user_data = nullptr;
+    pp::InfoJson add_infojson = pp::InfoJson::No;
 };
 
 std::string opt_string(const char *s) { return s ? std::string(s) : std::string(); }
@@ -53,6 +55,12 @@ PpOptions read_options(const mmrl_postprocess_options *o) {
     }
     if (o->ffmpeg_location) out.ffmpeg_location = o->ffmpeg_location;
     out.flags = o->flags;
+    if ((out.flags & MMRL_PP_EMBED_INFO_JSON) && (out.flags & MMRL_PP_NO_EMBED_INFO_JSON)) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "MMRL_PP_EMBED_INFO_JSON and MMRL_PP_NO_EMBED_INFO_JSON can't be used together");
+    }
+    /* --embed-metadata attaches an info JSON that was written, unless told otherwise. */
+    if (out.flags & MMRL_PP_EMBED_INFO_JSON) out.add_infojson = pp::InfoJson::Yes;
+    else if (!(out.flags & MMRL_PP_NO_EMBED_INFO_JSON) && (out.flags & MMRL_PP_EMBED_METADATA)) out.add_infojson = pp::InfoJson::IfExists;
     if (o->fixup < MMRL_FIXUP_DETECT_OR_WARN || o->fixup > MMRL_FIXUP_FORCE) {
         throw Error(MMRL_ERR_INVALID_ARGUMENT, "fixup must be one of the MMRL_FIXUP_* values");
     }
@@ -132,28 +140,13 @@ public:
             hook(s.key, MMRL_PP_STARTED);
             pp::Files files = s.run(c_, info);
             hook(s.key, MMRL_PP_FINISHED);
-            delete_files(files);
+            pp::finish_files(c_, info, files); /* run_pp */
         }
     }
 
 private:
     void hook(const std::string &key, mmrl_pp_status status) {
         if (o_.hook && o_.hook(o_.hook_user_data, key.c_str(), status)) throw pp::Cancelled{};
-    }
-
-    void delete_files(const pp::Files &files) {
-        if (files.empty() || (o_.flags & MMRL_PP_KEEP_VIDEO)) return;
-        std::vector<std::string> unique;
-        for (const auto &f : files) {
-            if (!f.empty() && std::find(unique.begin(), unique.end(), f) == unique.end()) unique.push_back(f);
-        }
-        for (const auto &f : unique) {
-            if (c_.log) c_.log(pp::Level::Info, "Deleting original file " + f + " (pass -k to keep)");
-            std::error_code ec;
-            if (!fs::remove(path_from_utf8(f), ec) || ec) {
-                if (c_.log) c_.log(pp::Level::Warning, "Unable to delete file " + f);
-            }
-        }
     }
 
     const PpOptions &o_;
@@ -186,6 +179,18 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
     c.no_post_overwrites = (o.flags & MMRL_PP_NO_POST_OVERWRITES) != 0;
     running_key = "ffmpeg";
     c.tools = pp::find_tools(o.ffmpeg_location, c.run, c.log);
+    if (d.prepare_filename) {
+        c.infojson_temp_name = [&d](const Value &i) {
+            std::string name = d.prepare_filename(i, "infojson");
+            if (name.empty()) name = pp::replace_extension(d.prepare_filename(i, ""), "info.json", info_str(i, "ext").value_or(""));
+            return name.empty() ? name : name + ".temp";
+        };
+    }
+    const bool clean = d.clean_info_json;
+    c.write_infojson = [clean](Value &i, const std::string &path) {
+        write_info_json_file(i, path, clean, static_cast<long long>(std::time(nullptr)), mmrl_version(),
+                             "Cannot write the info-json to " + path);
+    };
 
     Value info = d.info;
     if (!info.is_object()) info = Value::object();
@@ -284,15 +289,27 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
         std::string m = o.recode_video;
         steps.push_back(wrap("VideoConvertor", [m](pp::Context &ctx, Value &i) { return pp::video_convertor(ctx, i, m); }));
     }
+    if (o.flags & MMRL_PP_EMBED_SUBS) {
+        const bool keep = (o.flags & MMRL_PP_KEEP_SUBS) != 0;
+        steps.push_back(wrap("EmbedSubtitle", [keep](pp::Context &ctx, Value &i) { return pp::embed_subtitle(ctx, i, keep); }));
+    }
     const bool add_metadata = (o.flags & MMRL_PP_EMBED_METADATA) != 0;
     const bool add_chapters = (o.flags & MMRL_PP_EMBED_CHAPTERS) != 0;
-    if (add_metadata || add_chapters) {
-        steps.push_back(wrap("Metadata", [add_metadata, add_chapters](pp::Context &ctx, Value &i) {
-            return pp::embed_metadata(ctx, i, add_metadata, add_chapters);
+    const pp::InfoJson add_infojson = o.add_infojson;
+    if (add_metadata || add_chapters || add_infojson != pp::InfoJson::No) {
+        steps.push_back(wrap("Metadata", [add_metadata, add_chapters, add_infojson](pp::Context &ctx, Value &i) {
+            return pp::embed_metadata(ctx, i, add_metadata, add_chapters, add_infojson);
         }));
     }
+    if (o.flags & MMRL_PP_EMBED_THUMBNAIL) {
+        const bool keep = (o.flags & MMRL_PP_KEEP_THUMBNAIL) != 0;
+        steps.push_back(wrap("EmbedThumbnail", [keep](pp::Context &ctx, Value &i) { return pp::embed_thumbnail(ctx, i, keep); }));
+    }
 
+    info.set("__files_to_move", pp::files_to_move_value(d.files_to_move));
     Chain(o, c).run(info, steps);
+    d.files_to_move = pp::files_to_move_list(info);
+    info.erase("__files_to_move");
 
     info.erase("__files_to_merge");
     const Value *fp = info.find("filepath");

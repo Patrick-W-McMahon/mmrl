@@ -26,6 +26,7 @@
 
 #include "aes.hpp"
 #include "extras.hpp"
+#include "ffmpeg.hpp"
 #include "internal.hpp"
 #include "manifest.hpp"
 #include "outtmpl.hpp"
@@ -117,6 +118,10 @@ struct Options {
     std::map<std::string, std::string> paths;     /* -P TYPE:PATH */
     mmrl_log_fn log = nullptr;
     void *log_user_data = nullptr;
+    std::string convert_subs;                         /* --convert-subs */
+    std::string convert_thumbnails;                   /* --convert-thumbnails */
+    std::optional<std::string> ffmpeg_location;       /* --ffmpeg-location */
+    std::map<std::string, std::vector<std::string>> pp_args; /* --postprocessor-args */
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -199,6 +204,23 @@ Options read_options(const mmrl_download_options *in) {
             else o.paths[k] = value;
         }
     }
+    if (in->convert_subs && std::strcmp(in->convert_subs, "none") != 0) {
+        o.convert_subs = in->convert_subs;
+        if (!pp::valid_subtitle_format(o.convert_subs)) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "invalid subtitle format \"" + o.convert_subs + "\" given");
+        }
+    }
+    if (in->convert_thumbnails && std::strcmp(in->convert_thumbnails, "none") != 0) {
+        o.convert_thumbnails = in->convert_thumbnails;
+        if (!pp::valid_thumbnail_format(o.convert_thumbnails)) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "invalid thumbnail format \"" + o.convert_thumbnails + "\" given");
+        }
+    }
+    if (in->ffmpeg_location) o.ffmpeg_location = in->ffmpeg_location;
+    for (const std::string &a : read_list(in->postprocessor_args, in->postprocessor_args_count, "postprocessor_args")) {
+        pp::add_postprocessor_args(o.pp_args, a);
+    }
+    pp::finish_postprocessor_args(o.pp_args);
     return o;
 }
 
@@ -933,6 +955,32 @@ const mmrl_selection::Download &download_at(const mmrl_selection *selection, std
     return selection->downloads[index];
 }
 
+/* The postprocessors yt-dlp runs 'before_dl': --convert-subs, then --convert-thumbnails. */
+void run_before_download(mmrl_download &d, const Options &o, const ExtrasLogger &log) {
+    if (o.convert_subs.empty() && o.convert_thumbnails.empty()) return;
+    pp::Context c;
+    c.log = [&log](pp::Level level, const std::string &msg) {
+        if (log) log(level == pp::Level::Info ? ExtrasLevel::Info : level == pp::Level::Warning ? ExtrasLevel::Warning : ExtrasLevel::Debug, msg);
+    };
+    c.run = [](const std::vector<std::string> &argv) { return run_process(argv); };
+    c.pp_args = o.pp_args;
+    c.keep_video = (o.flags & MMRL_DOWNLOAD_KEEP_VIDEO) != 0;
+    c.tools = pp::find_tools(o.ffmpeg_location, c.run, c.log);
+
+    Value &info = d.info;
+    info.set("__files_to_move", pp::files_to_move_value(d.files_to_move));
+    try {
+        if (!o.convert_subs.empty()) pp::finish_files(c, info, pp::subtitles_convertor(c, info, o.convert_subs));
+        if (!o.convert_thumbnails.empty()) pp::finish_files(c, info, pp::thumbnails_convertor(c, info, o.convert_thumbnails));
+    } catch (const pp::PostProcessingError &e) {
+        d.files_to_move = pp::files_to_move_list(info);
+        info.erase("__files_to_move");
+        throw Error(MMRL_ERR_POSTPROCESS, "Preprocessing: " + e.message);
+    }
+    d.files_to_move = pp::files_to_move_list(info);
+    info.erase("__files_to_move");
+}
+
 std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection &selection, std::size_t index,
                                    const Options &options) {
     const mmrl_selection::Download &d = download_at(&selection, index);
@@ -989,7 +1037,12 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
         ExtraFetcher fetch = [&job](const std::string &url, const Value *headers) { return job.fetch_extra(url, headers); };
         ExtraFiles extras = write_extra_files(result->info, full_filename, temp_filename, x, fetch, log);
         result->files_to_move = std::move(extras.files_to_move);
+        result->clean_info_json = x.clean_info_json;
+        result->prepare_filename = [naming](const Value &info, const std::string &type) {
+            return prepare_output_filename(info, type, naming);
+        };
     }
+    run_before_download(*result, options, log);
     if (options.flags & MMRL_DOWNLOAD_SKIP_DOWNLOAD) {
         result->filename = move_files_after_download(temp_filename, result->final_dir, result->files_to_move, false,
                                                      overwrites, log);

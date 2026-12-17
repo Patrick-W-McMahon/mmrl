@@ -483,6 +483,34 @@ void write_thumbnails(Value &info, const std::string &filename, const ExtraFiles
     }
 }
 
+}  // namespace
+
+void write_info_json_file(Value &info, const std::string &path, bool clean, long long epoch, const std::string &version,
+                          const std::string &error_message) {
+    /* sanitize_info's setdefaults change the info itself. */
+    Value stamped = sanitize_info(info, false, epoch, version);
+    for (const char *key : {"epoch", "_type", "_version"}) {
+        if (!info.find(key)) info.set(key, *stamped.find(key));
+    }
+    std::string json;
+    write_json(clean ? sanitize_info(info, true, epoch, version) : info, json);
+    /* Written to a temporary file first, then renamed, as yt-dlp does. */
+    std::string tmp = path + ".tmp";
+    write_file(tmp, json, false, error_message);
+    std::error_code ec;
+    fs::rename(path_from_utf8(tmp), path_from_utf8(path), ec);
+    if (ec) {
+        fs::remove(path_from_utf8(path), ec);
+        fs::rename(path_from_utf8(tmp), path_from_utf8(path), ec);
+    }
+    if (ec) {
+        fs::remove(path_from_utf8(tmp), ec);
+        throw Error(MMRL_ERR_IO, error_message);
+    }
+}
+
+namespace {
+
 void write_info_json(Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log) {
     if (!o.write_info_json) return;
     std::string infofn = o.output_path("infojson");
@@ -495,26 +523,8 @@ void write_info_json(Value &info, const ExtraFilesOptions &o, const ExtrasLogger
         log_line(log, ExtrasLevel::Info, "[info] Video metadata is already present");
     } else {
         log_line(log, ExtrasLevel::Info, "[info] Writing video metadata as JSON to: " + infofn);
-        /* sanitize_info's setdefaults change the info itself. */
-        Value stamped = sanitize_info(info, false, o.epoch, o.version);
-        for (const char *key : {"epoch", "_type", "_version"}) {
-            if (!info.find(key)) info.set(key, *stamped.find(key));
-        }
-        std::string json;
-        write_json(o.clean_info_json ? sanitize_info(info, true, o.epoch, o.version) : info, json);
-        /* Written to a temporary file first, then renamed, as yt-dlp does. */
-        std::string tmp = infofn + ".tmp";
-        write_file(tmp, json, false, "Cannot write video metadata to JSON file " + infofn);
-        std::error_code ec;
-        fs::rename(path_from_utf8(tmp), path_from_utf8(infofn), ec);
-        if (ec) {
-            fs::remove(path_from_utf8(infofn), ec);
-            fs::rename(path_from_utf8(tmp), path_from_utf8(infofn), ec);
-        }
-        if (ec) {
-            fs::remove(path_from_utf8(tmp), ec);
-            throw Error(MMRL_ERR_IO, "Cannot write video metadata to JSON file " + infofn);
-        }
+        write_info_json_file(info, infofn, o.clean_info_json, o.epoch, o.version,
+                             "Cannot write video metadata to JSON file " + infofn);
     }
     info.set("infojson_filename", Value::string(infofn));
     info.set("__infojson_filename", Value::string(infofn));

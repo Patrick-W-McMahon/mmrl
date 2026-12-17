@@ -74,6 +74,14 @@ std::optional<std::string> punycode_encode(const std::string &utf8);
  */
 Value sanitize_info(Value info, bool clean, long long epoch, const std::string &version);
 
+/*
+ * Writes info as the info JSON at path, as yt-dlp's write_json_file of
+ * sanitize_info: epoch, _type and _version are set on info itself when
+ * missing. Throws Error (MMRL_ERR_IO) with error_message.
+ */
+void write_info_json_file(Value &info, const std::string &path, bool clean, long long epoch, const std::string &version,
+                          const std::string &error_message);
+
 /* A fetched extra file: status 0 when the request failed before any answer. */
 struct ExtraResponse {
     int status = 0;

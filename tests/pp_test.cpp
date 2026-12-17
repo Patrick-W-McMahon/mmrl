@@ -72,7 +72,7 @@ Value map_strings(const Value &v, const std::string &from, const std::string &to
         }
         case Value::Type::Object: {
             Value out = Value::object();
-            for (const auto &m : v.members()) out.set(m.first, map_strings(m.second, from, to));
+            for (const auto &m : v.members()) out.set(replace_all(m.first, from, to), map_strings(m.second, from, to));
             return out;
         }
         default: return v;
@@ -178,9 +178,11 @@ void check_case(const Value &c, const fs::path &root, int index) {
     fs::path dir_path = root / ("case" + std::to_string(index));
     fs::create_directories(dir_path);
     const std::string dir = mmrl::path_to_utf8(dir_path);
+    const Value *contents = c.find("contents");
     for (const Value &f : c.find("files")->items()) {
         std::ofstream out(dir_path / mmrl::path_from_utf8(f.as_string()), std::ios::binary);
-        out << "media";
+        const Value *text = contents ? contents->find(f.as_string()) : nullptr;
+        out << (text ? text->as_string() : std::string("media"));
     }
 
     const Value &tools = *c.find("tools");
@@ -212,6 +214,11 @@ void check_case(const Value &c, const fs::path &root, int index) {
     mmrl::pp::finish_postprocessor_args(ctx.pp_args);
     ctx.keep_video = flag(c, "keep_video");
     ctx.no_post_overwrites = flag(c, "no_post_overwrites");
+    ctx.infojson_temp_name = [&dir](const Value &) { return dir + "/Clip [abc].info.json.temp"; };
+    ctx.write_infojson = [](const Value &, const std::string &path) {
+        std::ofstream out(mmrl::path_from_utf8(path), std::ios::binary);
+        out << "{}";
+    };
 
     Value info = map_strings(*c.find("info"), "{DIR}", dir);
     static const Value empty = Value::object();
@@ -238,8 +245,18 @@ void check_case(const Value &c, const fs::path &root, int index) {
         } else if (pp == "VideoRemuxer") files = mmrl::pp::video_remuxer(ctx, info, str(args, "mapping"));
         else if (pp == "VideoConvertor") files = mmrl::pp::video_convertor(ctx, info, str(args, "mapping"));
         else if (pp == "Metadata") {
-            files = mmrl::pp::embed_metadata(ctx, info, flag(args, "add_metadata", true), flag(args, "add_chapters", true));
-        } else {
+            mmrl::pp::InfoJson add_infojson = mmrl::pp::InfoJson::No;
+            if (const Value *j = args.find("add_infojson")) {
+                if (j->is_string()) add_infojson = mmrl::pp::InfoJson::IfExists;
+                else if (j->as_bool()) add_infojson = mmrl::pp::InfoJson::Yes;
+            }
+            files = mmrl::pp::embed_metadata(ctx, info, flag(args, "add_metadata", true), flag(args, "add_chapters", true),
+                                             add_infojson);
+        } else if (pp == "SubtitlesConvertor") files = mmrl::pp::subtitles_convertor(ctx, info, str(args, "format"));
+        else if (pp == "EmbedSubtitle") files = mmrl::pp::embed_subtitle(ctx, info, flag(args, "already_have"));
+        else if (pp == "ThumbnailsConvertor") files = mmrl::pp::thumbnails_convertor(ctx, info, str(args, "mapping"));
+        else if (pp == "EmbedThumbnail") files = mmrl::pp::embed_thumbnail(ctx, info, flag(args, "already_have"));
+        else {
             fail("postprocessor", name, "a known postprocessor", pp);
             return;
         }
@@ -259,7 +276,11 @@ void check_case(const Value &c, const fs::path &root, int index) {
     got.set("dir", strings(listing));
     got = map_strings(got, dir, "{DIR}");
 
-    const Value &expect = *c.find("expect");
+    Value expect = *c.find("expect");
+    if (const Value *own = c.find("mmrl_error")) {
+        /* yt-dlp needs mutagen here; mmrl says what it doesn't support yet. */
+        expect.set("error", *own);
+    }
     for (const char *key : {"error", "files_to_delete", "info", "commands", "logs", "meta", "dir"}) {
         const Value *e = expect.find(key);
         const Value *g = got.find(key);
@@ -306,6 +327,17 @@ void check_units(const Value &u) {
         Value got = r ? Value::string(*r) : Value();
         ++checked;
         if (!same(got, row.items()[1])) fail("short2long", row.items()[0].as_string(), json(row.items()[1]), json(got));
+    }
+    for (const Value &row : u.find("dfxp2srt")->items()) {
+        const std::string &in = row.items()[0].as_string();
+        Value got;
+        try {
+            got = Value::string(mmrl::pp::dfxp2srt(in));
+        } catch (const mmrl::pp::PostProcessingError &) {
+            got = Value();
+        }
+        ++checked;
+        if (!same(got, row.items()[1])) fail("dfxp2srt", in, json(row.items()[1]), json(got));
     }
     for (const Value &row : u.find("versions")->items()) {
         std::string got = mmrl::pp::version_from_output(row.items()[0].as_string());

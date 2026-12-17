@@ -213,6 +213,8 @@ std::optional<fs::file_time_type> mtime_of(const std::string &path) {
 
 }  // namespace
 
+std::string path_ext(const std::string &path) { return splitext(path).second; }
+
 /* ---- Small helpers ---- */
 
 /* yt-dlp's _change_extension, behind prepend_extension and replace_extension. */

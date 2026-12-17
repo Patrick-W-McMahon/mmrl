@@ -37,13 +37,39 @@ from yt_dlp.postprocessor.ffmpeg import (
     FFmpegFixupM4aPP,
     FFmpegFixupStretchedPP,
     FFmpegFixupTimestampPP,
+    FFmpegEmbedSubtitlePP,
     FFmpegMergerPP,
     FFmpegMetadataPP,
     FFmpegPostProcessor,
+    FFmpegSubtitlesConvertorPP,
+    FFmpegThumbnailsConvertorPP,
     FFmpegVideoConvertorPP,
     FFmpegVideoRemuxerPP,
 )
-from yt_dlp.utils import Popen
+from yt_dlp.postprocessor import embedthumbnail
+from yt_dlp.postprocessor.embedthumbnail import EmbedThumbnailPP
+from yt_dlp.utils import Popen, dfxp2srt
+
+# mmrl embeds thumbnails the way yt-dlp does without mutagen and AtomicParsley.
+assert embedthumbnail.mutagen is None
+embedthumbnail.check_executable = lambda exe, args=[]: False
+
+
+def ordered_delete(self, *files_to_delete, info={}, msg=None):
+    # YoutubeDL._delete_downloaded_files goes through a set(), in no fixed order. mmrl goes in the
+    # order given; this does the same, so the logs can be compared.
+    for filename in dict.fromkeys(filter(None, files_to_delete)):
+        if msg:
+            self.to_screen(msg % filename)
+        try:
+            os.remove(filename)
+        except OSError:
+            self.report_warning(f'Unable to delete file {filename}')
+        if filename in info.get('__files_to_move', []):
+            del info['__files_to_move'][filename]
+
+
+YoutubeDL._delete_downloaded_files = ordered_delete
 
 STATE = {}
 
@@ -114,7 +140,15 @@ def make_pp(case, ydl):
     if pp == 'VideoConvertor':
         return FFmpegVideoConvertorPP(ydl, a['mapping'])
     if pp == 'Metadata':
-        return FFmpegMetadataPP(ydl, a.get('add_metadata', True), a.get('add_chapters', True), False)
+        return FFmpegMetadataPP(ydl, a.get('add_metadata', True), a.get('add_chapters', True), a.get('add_infojson', False))
+    if pp == 'SubtitlesConvertor':
+        return FFmpegSubtitlesConvertorPP(ydl, a['format'])
+    if pp == 'EmbedSubtitle':
+        return FFmpegEmbedSubtitlePP(ydl, a.get('already_have', False))
+    if pp == 'ThumbnailsConvertor':
+        return FFmpegThumbnailsConvertorPP(ydl, a['mapping'])
+    if pp == 'EmbedThumbnail':
+        return EmbedThumbnailPP(ydl, a.get('already_have', False))
     raise ValueError(pp)
 
 
@@ -124,7 +158,7 @@ def put_dir(value, d):
     if isinstance(value, list):
         return [put_dir(v, d) for v in value]
     if isinstance(value, dict):
-        return {k: put_dir(v, d) for k, v in value.items()}
+        return {put_dir(k, d): put_dir(v, d) for k, v in value.items()}
     return value
 
 
@@ -134,7 +168,7 @@ def take_dir(value, d):
     if isinstance(value, (list, tuple)):
         return [take_dir(v, d) for v in value]
     if isinstance(value, dict):
-        return {k: take_dir(v, d) for k, v in value.items()}
+        return {take_dir(k, d): take_dir(v, d) for k, v in value.items()}
     return value
 
 
@@ -142,8 +176,8 @@ def run_case(case):
     d = tempfile.mkdtemp(prefix='mmrlpp')
     try:
         for name in case.get('files', []):
-            with open(os.path.join(d, name), 'w') as f:
-                f.write('media')
+            with open(os.path.join(d, name), 'w', newline='') as f:
+                f.write(case.get('contents', {}).get(name, 'media'))
         STATE.update(case=case, commands=[], logs=[], meta=[])
         tools = case.get('tools', {})
         FFmpegPostProcessor._version_cache.clear()
@@ -167,6 +201,7 @@ def run_case(case):
             'postprocessor_args': opts.postprocessor_args,
             'keepvideo': case.get('keep_video', False),
             'nopostoverwrites': case.get('no_post_overwrites', False),
+            'outtmpl': {'default': os.path.join(d, '%(title)s [%(id)s].%(ext)s')},
         }
         ydl = YoutubeDL(params)
         pp = make_pp(case, ydl)
@@ -425,6 +460,180 @@ case('metadata with args', 'Metadata', single('mkv', title='T'), ['Clip [abc].mk
 case('metadata fails', 'Metadata', single('mp4', title='T'), ['Clip [abc].mp4'],
      args={'add_chapters': False}, fail={'code': 254, 'err': 'Invalid argument\n'})
 
+
+# ---- Info JSON in mkv
+JSON_STREAMS = '{"streams": [{"index": 0, "codec_type": "video"}, {"index": 1, "codec_type": "attachment", "tags": {"MIMETYPE": "application/json", "filename": "info.json"}}]}'
+NO_JSON = '{"streams": [{"index": 0, "codec_type": "video"}, {"index": 1, "codec_type": "audio"}]}'
+case('infojson attached when it exists', 'Metadata',
+     single('mkv', title='T', infojson_filename='{DIR}/Clip [abc].info.json'), ['Clip [abc].mkv', 'Clip [abc].info.json'],
+     args={'add_chapters': False, 'add_infojson': 'if_exists'}, probe_json=NO_JSON)
+case('infojson replaces an attached one', 'Metadata',
+     single('mka', vcodec='none', title='T', infojson_filename='{DIR}/Clip [abc].info.json'),
+     ['Clip [abc].mka', 'Clip [abc].info.json'], args={'add_chapters': False, 'add_infojson': True}, probe_json=JSON_STREAMS)
+case('infojson if_exists without the file', 'Metadata', single('mkv', title='T'), ['Clip [abc].mkv'],
+     args={'add_chapters': False, 'add_infojson': 'if_exists'}, probe_json=NO_JSON)
+case('infojson written for the embed', 'Metadata',
+     single('mkv', title='Clip', epoch=1700000000, _type='video', _version={'version': 'x'}), ['Clip [abc].mkv'],
+     args={'add_chapters': False, 'add_metadata': False, 'add_infojson': True}, probe_json=NO_JSON)
+case('infojson only for mkv', 'Metadata', single('mp4', title='T'), ['Clip [abc].mp4'],
+     args={'add_chapters': False, 'add_infojson': True})
+case('infojson if_exists on mp4 says nothing', 'Metadata', single('mp4'), ['Clip [abc].mp4'],
+     args={'add_chapters': False, 'add_metadata': False, 'add_infojson': 'if_exists'})
+
+# ---- Converting subtitles
+def subs_info(subs, ext='mp4', move=True, **extra):
+    info = single(ext, **extra)
+    info['requested_subtitles'] = subs
+    info['__files_to_move'] = {}
+    if move:
+        for sub in (subs or {}).values():
+            if 'filepath' in sub:
+                info['__files_to_move'][sub['filepath']] = sub['filepath'].replace('{DIR}/', '{DIR}/final/')
+    return info
+
+
+def sub(lang, ext, **extra):
+    d = {'ext': ext, 'url': f'https://subs.example/{lang}.{ext}', 'filepath': f'{{DIR}}/Clip [abc].{lang}.{ext}'}
+    d.update(extra)
+    return d
+
+
+TTML = """<?xml version="1.0" encoding='UTF-16'?>
+<tt xmlns="http://www.w3.org/2006/10/ttaf1" xmlns:tts="http://www.w3.org/ns/ttml#style">
+ <head><styling>
+  <style xml:id="s1" tts:fontWeight="bold" tts:color="#ffffff"/>
+  <style id="s2" style="s1" tts:fontStyle="italic"/>
+ </styling></head>
+ <body><div>
+  <p begin="00:00:01.000" end="00:00:02.500">Hello <span tts:textDecoration="underline">there</span><br/>second line</p>
+  <p begin="3s" dur="1.25s" style="s2">Styled &amp; fine</p>
+  <p begin="10" end="0">no end</p>
+  <p end="4">no begin</p>
+  <p begin="01:02:03:5" end="01:02:04.25">Frames as a fraction</p>
+ </div></body>
+</tt>
+"""
+case('convert srt to vtt', 'SubtitlesConvertor', subs_info({'en': sub('en', 'srt')}), ['Clip [abc].mp4', 'Clip [abc].en.srt'],
+     args={'format': 'vtt'})
+case('convert several to ass', 'SubtitlesConvertor',
+     subs_info({'en': sub('en', 'ass'), 'de': sub('de', 'srt'), 'fr': sub('fr', 'json'), 'es': sub('es', 'vtt', name='Spanish')}),
+     ['Clip [abc].mp4', 'Clip [abc].en.ass', 'Clip [abc].fr.json', 'Clip [abc].es.vtt'], args={'format': 'ass'})
+case('convert to lrc', 'SubtitlesConvertor', subs_info({'en': sub('en', 'vtt')}), ['Clip [abc].mp4', 'Clip [abc].en.vtt'],
+     args={'format': 'lrc'})
+case('convert without subtitles', 'SubtitlesConvertor', single('mp4'), ['Clip [abc].mp4'], args={'format': 'srt'})
+case('convert empty subtitles', 'SubtitlesConvertor', subs_info({}), ['Clip [abc].mp4'], args={'format': 'srt'})
+case('convert ttml to srt', 'SubtitlesConvertor', subs_info({'en': sub('en', 'ttml')}), ['Clip [abc].mp4', 'Clip [abc].en.ttml'],
+     contents={'Clip [abc].en.ttml': TTML}, args={'format': 'srt'})
+case('convert dfxp to vtt', 'SubtitlesConvertor', subs_info({'en': sub('en', 'dfxp')}), ['Clip [abc].mp4', 'Clip [abc].en.dfxp'],
+     contents={'Clip [abc].en.dfxp': TTML}, args={'format': 'vtt'})
+case('convert fails', 'SubtitlesConvertor', subs_info({'en': sub('en', 'srt')}), ['Clip [abc].mp4', 'Clip [abc].en.srt'],
+     args={'format': 'vtt'}, fail={'code': 1, 'err': 'Invalid data found when processing input\n'})
+case('convert with args', 'SubtitlesConvertor', subs_info({'en': sub('en', 'srt')}), ['Clip [abc].mp4', 'Clip [abc].en.srt'],
+     args={'format': 'ass'}, ppa=['SubtitlesConvertor:-loglevel error'])
+
+# ---- Embedding subtitles
+case('embed subs in mp4', 'EmbedSubtitle',
+     subs_info({'en': sub('en', 'srt'), 'de': sub('de', 'vtt', name='Deutsch'), 'iw': sub('iw', 'srt')}),
+     ['Clip [abc].mp4', 'Clip [abc].en.srt', 'Clip [abc].de.vtt', 'Clip [abc].iw.srt'])
+case('embed subs that are kept', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'mkv'),
+     ['Clip [abc].mkv', 'Clip [abc].en.srt'], args={'already_have': True})
+case('embed subs in webm', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt'), 'fr': sub('fr', 'ass'), 'de': sub('de', 'vtt')}, 'webm'),
+     ['Clip [abc].webm', 'Clip [abc].en.srt', 'Clip [abc].fr.ass', 'Clip [abc].de.vtt'])
+case('embed ass and json in mp4', 'EmbedSubtitle', subs_info({'en': sub('en', 'ass'), 'x-live': sub('x-live', 'json'), 'fr': sub('fr', 'ass')}),
+     ['Clip [abc].mp4', 'Clip [abc].en.ass', 'Clip [abc].x-live.json', 'Clip [abc].fr.ass'])
+case('embed only webm srt', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'webm'), ['Clip [abc].webm', 'Clip [abc].en.srt'])
+case('embed in avi', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'avi'), ['Clip [abc].avi', 'Clip [abc].en.srt'])
+case('embed in audio', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'm4a', vcodec='none'),
+     ['Clip [abc].m4a', 'Clip [abc].en.srt'])
+case('embed in images', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'mp4', vcodec='none', acodec='none'),
+     ['Clip [abc].mp4', 'Clip [abc].en.srt'])
+case('embed without subtitles', 'EmbedSubtitle', single('mkv'), ['Clip [abc].mkv'])
+case('embed with a missing file', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt'), 'de': sub('de', 'srt')}, 'mkv'),
+     ['Clip [abc].mkv', 'Clip [abc].de.srt'])
+case('embed fails', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'mkv'), ['Clip [abc].mkv', 'Clip [abc].en.srt'],
+     fail={'code': 1, 'err': 'Error\n'})
+case('embed with args', 'EmbedSubtitle', subs_info({'en': sub('en', 'srt')}, 'mov'), ['Clip [abc].mov', 'Clip [abc].en.srt'],
+     ppa=['EmbedSubtitle+ffmpeg_o:-disposition:s:0 default'])
+
+# ---- Converting thumbnails
+WEBP = 'RIFF....WEBPVP8 data'
+
+
+def thumbs_info(names, ext='mp4', move=True, **extra):
+    info = single(ext, **extra)
+    info['thumbnails'] = []
+    info['__files_to_move'] = {}
+    for i, n in enumerate(names):
+        t = {'url': f'https://img.example/{i}', 'id': str(i)}
+        if n:
+            t['filepath'] = '{DIR}/' + n
+            if move:
+                info['__files_to_move'][t['filepath']] = '{DIR}/final/' + n
+        info['thumbnails'].append(t)
+    return info
+
+
+case('thumbnail jpg to png', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].jpg']), ['Clip [abc].mp4', 'Clip [abc].jpg'],
+     args={'mapping': 'png'})
+case('thumbnail webp named jpg', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].jpg']), ['Clip [abc].mp4', 'Clip [abc].jpg'],
+     contents={'Clip [abc].jpg': WEBP}, args={'mapping': 'jpg'})
+case('thumbnail mapping picks png', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].jpg']), ['Clip [abc].mp4', 'Clip [abc].jpg'],
+     args={'mapping': 'webp>jpg/png'})
+case('thumbnail already png', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].png']), ['Clip [abc].mp4', 'Clip [abc].png'],
+     args={'mapping': 'png'})
+case('thumbnail jpeg counts as jpg', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].jpeg']), ['Clip [abc].mp4', 'Clip [abc].jpeg'],
+     args={'mapping': 'jpg'})
+case('thumbnail gif to webp', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].gif']), ['Clip [abc].mp4', 'Clip [abc].gif'],
+     args={'mapping': 'webp'})
+case('thumbnail without a mapping for it', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].jpg']),
+     ['Clip [abc].mp4', 'Clip [abc].jpg'], args={'mapping': 'webp>png'})
+case('thumbnail uppercase ext', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].JPG']), ['Clip [abc].mp4', 'Clip [abc].JPG'],
+     args={'mapping': 'png'})
+case('thumbnails, some on disk', 'ThumbnailsConvertor', thumbs_info([None, 'Clip [abc].1.webp', 'Clip [abc].2.png']),
+     ['Clip [abc].mp4', 'Clip [abc].1.webp', 'Clip [abc].2.png'], contents={'Clip [abc].1.webp': WEBP}, args={'mapping': 'jpg'})
+case('no thumbnails to convert', 'ThumbnailsConvertor', thumbs_info([None]), ['Clip [abc].mp4'], args={'mapping': 'png'})
+case('no thumbnail list to convert', 'ThumbnailsConvertor', single('mp4'), ['Clip [abc].mp4'], args={'mapping': 'png'})
+case('thumbnail convert fails', 'ThumbnailsConvertor', thumbs_info(['Clip [abc].webp']), ['Clip [abc].mp4', 'Clip [abc].webp'],
+     args={'mapping': 'png'}, fail={'code': 1, 'err': 'Error\n'})
+
+# ---- Embedding thumbnails
+PIC0 = '{"streams": [{"index": 0, "disposition": {"attached_pic": 0}}, {"index": 1, "disposition": {"attached_pic": 0}}]}'
+PIC1 = '{"streams": [{"index": 0, "disposition": {"attached_pic": 0}}, {"index": 1, "disposition": {"ATTACHED_PIC": 1}}, {"index": 2}]}'
+COVER = '{"streams": [{"index": 0}, {"index": 1, "tags": {"mimetype": "image/png"}}]}'
+case('embed thumbnail in mp4', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg']), ['Clip [abc].mp4', 'Clip [abc].jpg'],
+     probe_json=PIC0)
+case('embed thumbnail replaces a cover', 'EmbedThumbnail', thumbs_info(['Clip [abc].png'], 'm4a', vcodec='none'),
+     ['Clip [abc].m4a', 'Clip [abc].png'], probe_json=PIC1, args={'already_have': True})
+case('embed webp thumbnail in mp4', 'EmbedThumbnail', thumbs_info(['Clip [abc].webp']), ['Clip [abc].mp4', 'Clip [abc].webp'],
+     probe_json=PIC0, contents={'Clip [abc].webp': WEBP})
+case('embed converted thumbnail that is kept', 'EmbedThumbnail', thumbs_info(['Clip [abc].webp']),
+     ['Clip [abc].mp4', 'Clip [abc].webp'], probe_json=PIC0, args={'already_have': True})
+case('embed webp named jpg', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg'], 'mov'), ['Clip [abc].mov', 'Clip [abc].jpg'],
+     probe_json=PIC0, contents={'Clip [abc].jpg': WEBP})
+case('embed thumbnail in mkv', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg'], 'mkv'), ['Clip [abc].mkv', 'Clip [abc].jpg'],
+     probe_json=NO_JSON)
+case('embed thumbnail replaces mkv cover', 'EmbedThumbnail', thumbs_info(['Clip [abc].png'], 'mka', vcodec='none'),
+     ['Clip [abc].mka', 'Clip [abc].png'], probe_json=COVER)
+case('embed webp in mkv', 'EmbedThumbnail', thumbs_info(['Clip [abc].webp'], 'mkv'), ['Clip [abc].mkv', 'Clip [abc].webp'],
+     probe_json=NO_JSON)
+case('embed thumbnail in mp3', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg'], 'mp3', vcodec='none'),
+     ['Clip [abc].mp3', 'Clip [abc].jpg'])
+case('embed thumbnail in webm', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg'], 'webm'), ['Clip [abc].webm', 'Clip [abc].jpg'])
+case('embed thumbnail in opus', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg'], 'opus', vcodec='none'),
+     ['Clip [abc].opus', 'Clip [abc].jpg'],
+     mmrl_error='Embedding a thumbnail in ogg, opus and flac files is not supported yet')
+case('embed the last thumbnail on disk', 'EmbedThumbnail', thumbs_info(['Clip [abc].0.jpg', 'Clip [abc].1.png', None]),
+     ['Clip [abc].mp4', 'Clip [abc].0.jpg', 'Clip [abc].1.png'], probe_json=PIC0)
+case('embed without thumbnails', 'EmbedThumbnail', single('mp4'), ['Clip [abc].mp4'])
+case('embed without thumbnails on disk', 'EmbedThumbnail', thumbs_info([None]), ['Clip [abc].mp4'])
+case('embed a missing thumbnail', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg']), ['Clip [abc].mp4'])
+case('embed thumbnail in images', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg'], vcodec='none', acodec='none'),
+     ['Clip [abc].mp4', 'Clip [abc].jpg'])
+case('embed thumbnail fails', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg']), ['Clip [abc].mp4', 'Clip [abc].jpg'],
+     probe_json=PIC0, fail={'code': 1, 'err': 'Error\n'})
+case('embed thumbnail with args', 'EmbedThumbnail', thumbs_info(['Clip [abc].webp']), ['Clip [abc].mp4', 'Clip [abc].webp'],
+     probe_json=PIC0, ppa=['EmbedThumbnail:-loglevel error', 'ThumbnailsConvertor:-q:v 2'])
+
 # ---- Versions
 case('old ffmpeg warns', 'FixupStretched', single('mp4', stretched_ratio=2), ['Clip [abc].mp4'],
      tools={'version': '0.9'})
@@ -485,7 +694,32 @@ def units():
             except Exception:
                 row.append(None)
         out['extensions'].append(row)
+    out['dfxp2srt'] = []
+    for doc in DFXP_DOCS:
+        try:
+            out['dfxp2srt'].append([doc, dfxp2srt(doc.encode('utf-8'))])
+        except Exception:
+            out['dfxp2srt'].append([doc, None])
     return out
+
+
+DFXP_DOCS = [
+    TTML,
+    '<tt xmlns="http://www.w3.org/ns/ttml"><body><div><p begin="0" end="1">a</p></div></body></tt>',
+    '<tt><body><p begin="1.5" end="2">plain p</p><p begin="2" end="3.001">x</p></body></tt>',
+    '<tt xmlns="http://www.w3.org/ns/ttml"><body><div><span>no paragraphs</span></div></body></tt>',
+    '<tt xmlns="http://www.w3.org/ns/ttml" xmlns:tts="http://www.w3.org/ns/ttml#styling">'
+    '<head><styling><style xml:id="b" tts:fontWeight="bold"/><style xml:id="n" tts:fontWeight="normal"/>'
+    '<style xml:id="c" style="b" tts:color="red" tts:fontFamily="Arial" tts:fontSize="20px"/></styling></head>'
+    '<body style="b"><div><p begin="0" end="1" style="n">first</p><p begin="1" end="2">second <span style="c">red</span> tail</p>'
+    '<p begin="2" end="3"><span tts:fontStyle="italic">it</span> <span tts:color="blue">blue</span></p></div></body></tt>',
+    '<tt xmlns="http://www.w3.org/ns/ttml" xmlns:tts="http://www.w3.org/ns/ttml#styling">'
+    '<head><styling><style xml:id="late" style="early" tts:color="lime"/><style xml:id="early" tts:fontStyle="italic"/></styling></head>'
+    '<body><div><p begin="00:00:00.5" end="00:01:00" style="late">  spaced\u00a0 </p></div></body></tt>',
+    '<tt xmlns="http://www.w3.org/2004/11/ttaf1"><body><div><p begin="3600s" end="3601.999">long</p>'
+    '<p begin="1:00:00" end="1:00:01.1">h</p><p begin="12:34:56.789" dur="0">zero dur</p><p begin=" 1" end="2">space</p></div></body></tt>',
+    'not xml at all',
+]
 
 
 def main():

@@ -168,11 +168,32 @@ How it behaves, as in yt-dlp:
 
 A download of several streams (`137+140`) saves each stream as its own file, named as yt-dlp names them (`Title [id].f137.mp4`, `Title [id].f140.m4a`). `mmrl_download_needs_merge` is then 1, `mmrl_download_file` lists the stream files, and `mmrl_download_filename` is the name the merged file should take. `mmrl_postprocess` merges them. `mmrl_prepare_filename` gives the file name a download would use without downloading anything; free it with `mmrl_free_string`.
 
+#### Files beside the video
+
+The flags that write yt-dlp's other files are set on the download, and the subtitle choice on the selection:
+
+```c
+mmrl_select_options so;
+mmrl_select_options_init(&so);
+so.flags = MMRL_SELECT_WRITE_SUBS;    /* --write-subs; MMRL_SELECT_WRITE_AUTO_SUBS for captions */
+so.sub_langs = "en.*,ja";             /* --sub-langs */
+/* ... mmrl_select_formats(mmrl, result, &so, &selection) ... */
+
+options.flags = MMRL_DOWNLOAD_WRITE_THUMBNAIL | MMRL_DOWNLOAD_WRITE_INFO_JSON | MMRL_DOWNLOAD_WRITE_DESCRIPTION;
+options.convert_subs = "srt";         /* --convert-subs */
+options.convert_thumbnails = "jpg";   /* --convert-thumbnails */
+```
+
+- They are written before the media, in yt-dlp's order, with yt-dlp's names (`Title [id].en.vtt`, `Title [id].info.json`). `output_templates` and `output_paths` take yt-dlp's typed `-o` and `-P` values, such as `"subtitle:subs/%(title)s.%(ext)s"` or `"temp:/tmp/dl"`; files that belong somewhere else are moved there by `mmrl_postprocess`.
+- `MMRL_DOWNLOAD_SKIP_DOWNLOAD` writes only these files. `MMRL_DOWNLOAD_NO_OVERWRITES` keeps files that are there, and `MMRL_DOWNLOAD_WRITE_LINK` (or the `.url`, `.webloc` and `.desktop` flags) writes an internet shortcut.
+- `convert_subs` and `convert_thumbnails` run ffmpeg (found as `ffmpeg_location` says) before the media; `MMRL_DOWNLOAD_KEEP_VIDEO` keeps the files they replace. When one fails, nothing more is downloaded and the status is `MMRL_ERR_POSTPROCESS`.
+- `mmrl_download_info_json` gives the info dictionary as yt-dlp's `--print-json` prints it.
+
 The callback gets `downloaded_bytes`, `total_bytes` (0 when unknown) or `total_bytes_estimate`, `fragment_index` and `fragment_count`, `elapsed`, `speed` and `eta` (both -1 when unknown), and which stream of how many. It runs at most every 100 ms, plus once per fragment and once when a file is finished. Returning nonzero stops the download with `MMRL_ERR_CANCELLED` and keeps the partial file for the next call.
 
 ### Post-processing
 
-`mmrl_postprocess` runs yt-dlp's post-processing on a finished download. It merges several streams into one file, applies the fixups the download needs, then extracts audio, remuxes or recodes, and embeds metadata, in yt-dlp's order. ffmpeg and ffprobe run as programs found on `PATH`, or where `ffmpeg_location` says (a directory or the program); MMRL does not link them.
+`mmrl_postprocess` runs yt-dlp's post-processing on a finished download. It merges several streams into one file, applies the fixups the download needs, then extracts audio, remuxes or recodes, embeds subtitles, metadata and the thumbnail, and moves every file to where it belongs, in yt-dlp's order. ffmpeg and ffprobe run as programs found on `PATH`, or where `ffmpeg_location` says (a directory or the program); MMRL does not link them.
 
 ```c
 static void on_log(void *user_data, mmrl_log_level level, const char *message) {
@@ -191,6 +212,8 @@ if (mmrl_postprocess(mmrl, download, &pp) == MMRL_OK) {
 
 - Options follow yt-dlp's: `audio_quality` (`--audio-quality`), `remux_video` and `recode_video` (which can't be used together), `fixup` (`--fixup`), and `postprocessor_args`, an array of `--postprocessor-args` values such as `"Merger+ffmpeg_o1:-metadata comment=x"`.
 - Flags: `MMRL_PP_EXTRACT_AUDIO`, `MMRL_PP_KEEP_VIDEO` (`-k`), `MMRL_PP_NO_POST_OVERWRITES`, `MMRL_PP_EMBED_METADATA` and `MMRL_PP_EMBED_CHAPTERS`.
+- `MMRL_PP_EMBED_SUBS` and `MMRL_PP_EMBED_THUMBNAIL` embed the files the download wrote, so download with `MMRL_SELECT_WRITE_SUBS` and `MMRL_DOWNLOAD_WRITE_THUMBNAIL`, as yt-dlp's `--embed-subs` and `--embed-thumbnail` turn those on. The files are deleted once embedded unless `MMRL_PP_KEEP_SUBS` or `MMRL_PP_KEEP_THUMBNAIL` says they were wanted too.
+- With `MMRL_PP_EMBED_METADATA`, an info JSON that was written is attached to mkv and mka files. `MMRL_PP_EMBED_INFO_JSON` attaches one even when none was written, and `MMRL_PP_NO_EMBED_INFO_JSON` never does.
 - The log callback gets the lines yt-dlp prints, its warnings, and at `MMRL_LOG_DEBUG` the command lines and program output that `--verbose` shows.
 - The hook gets each postprocessor's name (`"Merger"`, `"ExtractAudio"`) when it starts and finishes, and is polled while a program runs; returning nonzero stops the program and gives `MMRL_ERR_CANCELLED`.
 - Files a step replaces are deleted unless `MMRL_PP_KEEP_VIDEO` is set. Afterwards `mmrl_download_filename` is the final file, `mmrl_download_file` lists it alone, and `mmrl_download_needs_merge` is 0. When the merged file is already there, the next `mmrl_download_selection` finds it and downloads nothing.

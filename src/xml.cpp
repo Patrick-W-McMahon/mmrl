@@ -262,14 +262,11 @@ private:
 
         std::string text;
         bool before_child = true;
+        std::string *sink = &text; /* The text before the first child, then the last child's tail. */
         for (;;) {
             std::size_t lt = s_.find('<', pos_);
             if (lt == std::string_view::npos) fail("unterminated element");
-            if (before_child && lt > pos_) {
-                text += decode(s_.substr(pos_, lt - pos_), false);
-            } else if (lt > pos_) {
-                decode(s_.substr(pos_, lt - pos_), false); /* Checked, then dropped (a tail). */
-            }
+            if (lt > pos_) *sink += decode(s_.substr(pos_, lt - pos_), false);
             pos_ = lt;
             if (starts("</")) {
                 pos_ += 2;
@@ -284,7 +281,7 @@ private:
                 pos_ += 9;
                 std::size_t end = s_.find("]]>", pos_);
                 if (end == std::string_view::npos) fail("unterminated CDATA section");
-                if (before_child) text.append(s_.substr(pos_, end - pos_));
+                sink->append(s_.substr(pos_, end - pos_));
                 pos_ = end + 3;
             } else if (starts("<?")) {
                 skip_until("?>", "unterminated processing instruction");
@@ -298,6 +295,7 @@ private:
                     before_child = false;
                 }
                 e->children.push_back(element(depth + 1, scope));
+                sink = &e->children.back()->tail;
             }
         }
         if (before_child) {

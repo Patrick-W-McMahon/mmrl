@@ -126,14 +126,18 @@ typedef struct real_file {
     buffer data;
 } real_file;
 
-static real_file real_media[3] = {
+#define REAL_MEDIA_COUNT 4
+static real_file real_media[REAL_MEDIA_COUNT] = {
     {"real-video.mp4", "-f lavfi -i testsrc=duration=1:size=160x120:rate=10 -c:v mpeg4 -an", {NULL, 0}},
     {"real-audio.m4a", "-f lavfi -i sine=frequency=440:duration=1 -c:a aac -vn", {NULL, 0}},
     {"real-av.mp4",
      "-f lavfi -i testsrc=duration=1:size=160x120:rate=10 -f lavfi -i sine=frequency=440:duration=1 -c:v mpeg4 -c:a aac "
      "-shortest",
      {NULL, 0}},
+    {"real-thumb.png", "-f lavfi -i testsrc=size=64x48 -frames:v 1", {NULL, 0}},
 };
+
+static const char kSubtitle[] = "1\n00:00:00,000 --> 00:00:00,900\nHello from mmrl\n\n";
 
 static void reset_server(void) { memset(&srv, 0, sizeof srv); }
 
@@ -230,7 +234,7 @@ static mmrl_status fake_fetch(void *user_data, const char *url, mmrl_fetch_sink 
     if (strcmp(path, "files/empty.bin") == 0) return serve(sink, big, 0, 1);
     if (strncmp(path, "files/real-", 11) == 0) {
         int i;
-        for (i = 0; i < 3; ++i) {
+        for (i = 0; i < REAL_MEDIA_COUNT; ++i) {
             if (strcmp(path + 6, real_media[i].name) == 0 && real_media[i].data.data) {
                 return serve(sink, real_media[i].data.data, real_media[i].data.size, 1);
             }
@@ -238,6 +242,7 @@ static mmrl_status fake_fetch(void *user_data, const char *url, mmrl_fetch_sink 
         mmrl_fetch_sink_set_status(sink, 404);
         return MMRL_OK;
     }
+    if (strcmp(path, "files/sub.en.srt") == 0) return serve(sink, (const unsigned char *)kSubtitle, strlen(kSubtitle), 1);
     if (strcmp(path, "files/video.bin") == 0) return serve(sink, big, 3000, 1);
     if (strcmp(path, "files/audio.bin") == 0) return serve(sink, big + 3000, 2000, 1);
 
@@ -326,6 +331,26 @@ static void options_for(mmrl_download_options *o, progress_log *log) {
     o->progress_user_data = log;
 }
 
+static mmrl_status download_with(const char *name, unsigned select_flags, mmrl_download_options *o, mmrl_download **out) {
+    char url[256];
+    mmrl_result *result = NULL;
+    mmrl_selection *selection = NULL;
+    mmrl_select_options so;
+    mmrl_status s;
+    *out = NULL;
+    snprintf(url, sizeof url, "https://dl.example/watch/%s", name);
+    CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_OK);
+    if (!result) return MMRL_ERR_INTERNAL;
+    mmrl_select_options_init(&so);
+    so.flags = select_flags;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+    mmrl_result_free(result);
+    if (!selection) return MMRL_ERR_INTERNAL;
+    s = mmrl_download_selection(instance, selection, 0, o, out);
+    mmrl_selection_free(selection);
+    return s;
+}
+
 static mmrl_status download(const char *name, mmrl_download_options *o, mmrl_download **out) {
     mmrl_selection *selection = select_case(name);
     mmrl_status s;
@@ -366,7 +391,7 @@ static void make_real_media(void) {
         printf("ffmpeg or ffprobe is not installed: skipping the post-processing runs\n");
         return;
     }
-    for (i = 0; i < 3; ++i) {
+    for (i = 0; i < REAL_MEDIA_COUNT; ++i) {
         out_path(path, sizeof path, real_media[i].name);
         snprintf(cmd, sizeof cmd, "ffmpeg -y -loglevel error %s \"%s\"", real_media[i].ffmpeg_args, path);
         if (system(cmd) != 0) {
@@ -1024,6 +1049,112 @@ static void test_extra_files(void) {
     o.struct_size = 8;
     CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
     mmrl_download_free(d);
+
+    /* --convert-subs and --convert-thumbnails: bad values, "none", and no ffmpeg. */
+    options_for(&o, &plog);
+    o.flags = MMRL_DOWNLOAD_SKIP_DOWNLOAD;
+    o.convert_subs = "txt";
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strstr(mmrl_last_error(instance), "invalid subtitle format \"txt\" given") != NULL);
+    o.convert_subs = NULL;
+    o.convert_thumbnails = "gif";
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
+    o.convert_thumbnails = "none";
+    o.convert_subs = "none";
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    mmrl_download_free(d);
+    o.convert_thumbnails = NULL;
+    o.convert_subs = "vtt";
+    o.ffmpeg_location = MMRL_TEST_OUTPUT "/no-such-ffmpeg";
+    out_path(path, sizeof path, "Clip realembed [realembed].en.srt");
+    remove(path);
+    CHECK_STATUS(download_with("realembed", MMRL_SELECT_WRITE_SUBS, &o, &d), MMRL_ERR_POSTPROCESS);
+    CHECK(strncmp(mmrl_last_error(instance), "Preprocessing: ", 15) == 0);
+    CHECK(d == NULL && file_exists(path));
+    remove(path);
+}
+
+/* --embed-subs, --embed-thumbnail and --embed-info-json, with --convert-subs and --convert-thumbnails first. */
+static void test_postprocess_embed(void) {
+    mmrl_download_options o;
+    mmrl_postprocess_options po;
+    progress_log plog;
+    pp_log log;
+    mmrl_download *d = NULL;
+    char video[1024], srt[1024], vtt[1024], png[1024], jpg[1024], mkv[1024], temp[1024], answer[256];
+
+    out_path(video, sizeof video, "Clip realembed [realembed].mp4");
+    out_path(srt, sizeof srt, "Clip realembed [realembed].en.srt");
+    out_path(vtt, sizeof vtt, "Clip realembed [realembed].en.vtt");
+    out_path(png, sizeof png, "Clip realembed [realembed].png");
+    out_path(jpg, sizeof jpg, "Clip realembed [realembed].jpg");
+    out_path(mkv, sizeof mkv, "Clip realembed [realembed].mkv");
+    out_path(temp, sizeof temp, "Clip realembed [realembed].info.json.temp");
+    remove(video);
+    remove(mkv);
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&o, &plog);
+    o.flags = MMRL_DOWNLOAD_WRITE_THUMBNAIL;
+    o.convert_subs = "vtt";
+    o.convert_thumbnails = "jpg";
+    CHECK_STATUS(download_with("realembed", MMRL_SELECT_WRITE_SUBS, &o, &d), MMRL_OK);
+    if (!d) return;
+    CHECK(file_exists(vtt) && !file_exists(srt) && file_exists(jpg) && !file_exists(png));
+
+    pp_options_for(&po, &log);
+    po.flags = MMRL_PP_EMBED_SUBS | MMRL_PP_EMBED_THUMBNAIL | MMRL_PP_EMBED_METADATA;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+    CHECK(strcmp(log.hooks, "EmbedSubtitle:start EmbedSubtitle:end Metadata:start Metadata:end "
+                            "EmbedThumbnail:start EmbedThumbnail:end ") == 0);
+    if (strcmp(log.hooks, "EmbedSubtitle:start EmbedSubtitle:end Metadata:start Metadata:end "
+                          "EmbedThumbnail:start EmbedThumbnail:end ") != 0) {
+        fprintf(stderr, "hooks: %s\nlog:\n%s", log.hooks, log.seen);
+    }
+    CHECK(same_path(mmrl_download_filename(d), video));
+    CHECK(file_exists(video) && !file_exists(vtt) && !file_exists(jpg));
+    CHECK(strstr(log.seen, "[EmbedSubtitle] Embedding subtitles in") != NULL);
+    CHECK(strstr(log.seen, "[EmbedThumbnail] ffmpeg: Adding thumbnail to") != NULL);
+    probe(video, "stream=codec_type", answer, sizeof answer);
+    CHECK(strcmp(answer, "video\naudio\nsubtitle\nvideo\n") == 0);
+    if (strcmp(answer, "video\naudio\nsubtitle\nvideo\n") != 0) fprintf(stderr, "streams: [%s]\nlog:\n%s", answer, log.seen);
+    probe(video, "stream_disposition=attached_pic", answer, sizeof answer);
+    CHECK(strcmp(answer, "0\n0\n0\n1\n") == 0);
+    mmrl_download_free(d);
+    remove(video);
+
+    /* Into mkv, keeping the files, with the info JSON written just to attach it. */
+    d = NULL;
+    o.convert_subs = NULL;
+    o.convert_thumbnails = NULL;
+    CHECK_STATUS(download_with("realembed", MMRL_SELECT_WRITE_SUBS, &o, &d), MMRL_OK);
+    if (!d) return;
+    pp_options_for(&po, &log);
+    po.remux_video = "mkv";
+    po.flags = MMRL_PP_EMBED_SUBS | MMRL_PP_KEEP_SUBS | MMRL_PP_EMBED_THUMBNAIL | MMRL_PP_KEEP_THUMBNAIL |
+               MMRL_PP_EMBED_INFO_JSON;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+    CHECK(same_path(mmrl_download_filename(d), mkv));
+    CHECK(file_exists(mkv) && file_exists(srt) && file_exists(png) && !file_exists(temp));
+    probe(mkv, "stream_tags=mimetype", answer, sizeof answer);
+    CHECK(strstr(answer, "application/json") != NULL && strstr(answer, "image/png") != NULL);
+    if (!strstr(answer, "application/json") || !strstr(answer, "image/png")) fprintf(stderr, "tags: [%s]\nlog:\n%s", answer, log.seen);
+    probe(mkv, "stream=codec_type", answer, sizeof answer);
+    CHECK(strstr(answer, "subtitle") != NULL);
+    mmrl_download_free(d);
+
+    /* Both info JSON flags at once is a mistake. */
+    d = NULL;
+    CHECK_STATUS(download_with("realembed", 0, &o, &d), MMRL_OK);
+    if (d) {
+        pp_options_for(&po, &log);
+        po.flags = MMRL_PP_EMBED_INFO_JSON | MMRL_PP_NO_EMBED_INFO_JSON;
+        CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_ERR_INVALID_ARGUMENT);
+    }
+    mmrl_download_free(d);
+    remove(mkv);
+    remove(srt);
+    remove(png);
 }
 
 int main(void) {
@@ -1056,9 +1187,10 @@ int main(void) {
     if (have_ffmpeg) {
         test_postprocess_merge();
         test_postprocess_audio();
+        test_postprocess_embed();
     }
     mmrl_destroy(instance);
-    for (i = 0; i < 3; ++i) free(real_media[i].data.data);
+    for (i = 0; i < REAL_MEDIA_COUNT; ++i) free(real_media[i].data.data);
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

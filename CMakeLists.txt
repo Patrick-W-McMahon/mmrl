@@ -73,6 +73,7 @@ set(MMRL_SOURCES
     src/process.cpp
     src/ffmpeg.cpp
     src/postprocessors.cpp
+    src/dfxp.cpp
     src/postprocess.cpp
     src/extras.cpp
     src/url.cpp
@@ -182,7 +183,7 @@ if(BUILD_TESTING)
     add_test(NAME mmrl_extras_test COMMAND mmrl_extras_test)
 
     # ffmpeg postprocessors are checked against cases yt-dlp itself wrote, with a fake ffmpeg.
-    add_executable(mmrl_pp_test tests/pp_test.cpp src/ffmpeg.cpp src/postprocessors.cpp src/process.cpp
+    add_executable(mmrl_pp_test tests/pp_test.cpp src/ffmpeg.cpp src/postprocessors.cpp src/dfxp.cpp src/xml.cpp src/process.cpp
         src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
     target_include_directories(mmrl_pp_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_pp_test PRIVATE cxx_std_17)

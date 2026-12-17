@@ -12,6 +12,8 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
+#include <optional>
 #include <regex>
 #include <string>
 #include <tuple>
@@ -605,9 +607,38 @@ std::vector<std::string> chapter_opts(const Value &chapters, const std::string &
     return {"-map_metadata", "1"};
 }
 
+/* FFmpegMetadataPP._get_infojson_opts. */
+std::vector<std::string> infojson_opts(FFmpeg &f, Value &info, std::string infofn, bool add_infojson_true) {
+    Context &c = f.context();
+    if (infofn.empty() || !file_exists(infofn)) {
+        if (!add_infojson_true) return {};
+        if (infofn.empty()) infofn = c.infojson_temp_name ? c.infojson_temp_name(info) : std::string();
+        if (infofn.empty() || !c.write_infojson) return {};
+        std::error_code ec;
+        fs::path parent = path_from_utf8(infofn).parent_path();
+        if (!parent.empty()) fs::create_directories(parent, ec);
+        if (ec) {
+            f.warn("Unable to create directory " + ec.message());
+            return {};
+        }
+        f.debug("Writing info-json to: " + infofn);
+        c.write_infojson(info, infofn);
+        info.set("infojson_filename", Value::string(infofn));
+    }
+    auto [old_stream, new_stream] = f.get_stream_number(required_str(info, "filepath"), {"tags", "mimetype"},
+                                                       Value::string("application/json"));
+    std::vector<std::string> o;
+    if (old_stream) {
+        o = {"-map", "-0:" + std::to_string(*old_stream)};
+        new_stream -= 1;
+    }
+    const std::string s = "-metadata:s:" + std::to_string(new_stream);
+    return cat(o, {"-attach", ffmpeg_filename_argument(infofn), s, "mimetype=application/json", s, "filename=info.json"});
+}
+
 }  // namespace
 
-Files embed_metadata(Context &c, Value &info, bool add_metadata, bool add_chapters) {
+Files embed_metadata(Context &c, Value &info, bool add_metadata, bool add_chapters, InfoJson add_infojson) {
     FFmpeg f(c, "Metadata");
     if (!restrict_to(f, info, true, true, false)) return {};
     f.fixup_chapters(info);
@@ -622,6 +653,16 @@ Files embed_metadata(Context &c, Value &info, bool add_metadata, bool add_chapte
         files_to_delete.push_back(metadata_filename);
     }
     if (add_metadata) options = cat(options, metadata_opts(c, info));
+    if (add_infojson != InfoJson::No) {
+        const std::string ext = str(info, "ext").value_or("");
+        if (ext == "mkv" || ext == "mka") {
+            const std::string infojson_filename = str(info, "infojson_filename").value_or("");
+            options = cat(options, infojson_opts(f, info, infojson_filename, add_infojson == InfoJson::Yes));
+            if (infojson_filename.empty()) files_to_delete.push_back(str(info, "infojson_filename").value_or(""));
+        } else if (add_infojson == InfoJson::Yes) {
+            f.to_screen("The info-json can only be attached to mkv/mka files");
+        }
+    }
     if (options.empty()) {
         f.to_screen("There isn't any metadata to add");
         return {};
@@ -633,11 +674,434 @@ Files embed_metadata(Context &c, Value &info, bool add_metadata, bool add_chapte
     if (ext == "m4a") all = cat(all, {"-vn", "-acodec", "copy"});
     all = cat(all, options);
     f.real_run_ffmpeg({{filename, {}}, {metadata_filename, {}}}, {{temp, all}});
-    for (const auto &d : files_to_delete) {
-        std::error_code ec;
-        if (!fs::remove(path_from_utf8(d), ec) || ec) f.warn("Unable to delete file " + d);
-    }
+    /* _delete_downloaded_files without info: __files_to_move is left alone. */
+    Value no_info = Value::object();
+    delete_downloaded_files(c, no_info, files_to_delete, false);
     replace_file(temp, filename);
+    return {};
+}
+
+/* ---- Shared by the subtitle and thumbnail postprocessors ---- */
+
+void delete_downloaded_files(Context &c, Value &info, const Files &files, bool message) {
+    std::vector<std::string> unique;
+    for (const auto &f : files) {
+        if (!f.empty() && std::find(unique.begin(), unique.end(), f) == unique.end()) unique.push_back(f);
+    }
+    for (const auto &f : unique) {
+        if (message && c.log) c.log(Level::Info, "Deleting original file " + f + " (pass -k to keep)");
+        std::error_code ec;
+        if (!fs::remove(path_from_utf8(f), ec) || ec) {
+            if (c.log) c.log(Level::Warning, "Unable to delete file " + f);
+        }
+        if (Value *move = info.find("__files_to_move")) {
+            if (move->is_object()) move->erase(f);
+        }
+    }
+}
+
+void finish_files(Context &c, Value &info, const Files &files) {
+    if (!c.keep_video) {
+        delete_downloaded_files(c, info, files, true);
+        return;
+    }
+    Value *move = info.find("__files_to_move");
+    if (!move || !move->is_object()) {
+        info.set("__files_to_move", Value::object());
+        move = info.find("__files_to_move");
+    }
+    for (const auto &f : files) {
+        if (!f.empty() && !move->find(f)) move->set(f, Value::string(""));
+    }
+}
+
+Value files_to_move_value(const std::vector<std::pair<std::string, std::string>> &files) {
+    Value out = Value::object();
+    for (const auto &[from, to] : files) out.set(from, Value::string(to));
+    return out;
+}
+
+std::vector<std::pair<std::string, std::string>> files_to_move_list(const Value &info) {
+    std::vector<std::pair<std::string, std::string>> out;
+    const Value *move = info.find("__files_to_move");
+    if (!move || !move->is_object()) return out;
+    for (const auto &m : move->members()) out.emplace_back(m.first, m.second.is_string() ? m.second.as_string() : std::string());
+    return out;
+}
+
+namespace {
+
+Value &files_to_move(Value &info) {
+    Value *move = info.find("__files_to_move");
+    if (!move || !move->is_object()) {
+        info.set("__files_to_move", Value::object());
+        move = info.find("__files_to_move");
+    }
+    return *move;
+}
+
+/* info['__files_to_move'][to] = replace_extension(info['__files_to_move'][from], ext). yt-dlp
+   raises KeyError when from isn't there; that can't happen with mmrl's downloads, so it is skipped. */
+void move_alongside(Value &info, const std::string &from, const std::string &to, const std::string &ext, bool pop) {
+    Value &move = files_to_move(info);
+    const Value *target = move.find(from);
+    if (!target || !target->is_string()) return;
+    std::string new_target = replace_extension(target->as_string(), ext);
+    if (pop) move.erase(from);
+    move.set(to, Value::string(std::move(new_target)));
+}
+
+std::string read_bytes(const std::string &path) {
+    std::ifstream in(path_from_utf8(path), std::ios::binary);
+    if (!in) throw PostProcessingError{"Unable to open " + path};
+    return std::string(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+}
+
+/* open(path, encoding='utf-8').read(): universal newlines. */
+std::string read_text(const std::string &path) {
+    std::string raw = read_bytes(path);
+    std::string out;
+    out.reserve(raw.size());
+    for (std::size_t i = 0; i < raw.size(); ++i) {
+        if (raw[i] == '\r') {
+            out += '\n';
+            if (i + 1 < raw.size() && raw[i + 1] == '\n') ++i;
+        } else {
+            out += raw[i];
+        }
+    }
+    return out;
+}
+
+/* open(path, 'w', encoding='utf-8').write(text): CRLF on Windows, as Python's text mode. */
+void write_text(const std::string &path, const std::string &text) {
+    std::ofstream out(path_from_utf8(path), std::ios::out | std::ios::trunc);
+    out << text;
+    if (!out) throw PostProcessingError{"Unable to write " + path};
+}
+
+/* compat.imghdr.what(path) == 'webp'. */
+bool is_webp(const std::string &path) {
+    std::ifstream in(path_from_utf8(path), std::ios::binary);
+    char h[12] = {};
+    in.read(h, sizeof h);
+    return in.gcount() >= 12 && std::string(h, 4) == "RIFF" && std::string(h + 8, 4) == "WEBP";
+}
+
+std::string lower_ascii(std::string s) {
+    for (char &ch : s) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    return s;
+}
+
+std::string join_list(const std::vector<std::string> &items) {
+    std::string out;
+    for (const auto &i : items) out += (out.empty() ? "" : ", ") + i;
+    return out;
+}
+
+/* FFmpegThumbnailsConvertorPP.fixup_webp. */
+void fixup_webp(FFmpeg &f, Value &info, std::size_t idx) {
+    Value &thumb = info.find("thumbnails")->items()[idx];
+    const std::string filename = str(thumb, "filepath").value_or("");
+    const std::string ext = path_ext(filename);
+    if (ext.empty() || lower_ascii(ext) == ".webp" || !is_webp(filename)) return;
+    f.to_screen("Correcting thumbnail \"" + filename + "\" extension to webp");
+    const std::string webp = replace_extension(filename, "webp");
+    replace_file(filename, webp);
+    thumb.set("filepath", Value::string(webp));
+    move_alongside(info, filename, webp, "webp", true);
+}
+
+/* FFmpegThumbnailsConvertorPP.convert_thumbnail. */
+std::string convert_thumbnail(FFmpeg &f, const std::string &filename, const std::string &target_ext) {
+    const std::string converted = replace_extension(filename, target_ext);
+    f.to_screen("Converting thumbnail \"" + filename + "\" to " + target_ext);
+    std::vector<std::string> in_opts;
+    if (path_ext(filename) != ".gif") in_opts = {"-f", "image2", "-pattern_type", "none"};
+    std::vector<std::string> out_opts = {"-update", "1"};
+    if (target_ext == "jpg") out_opts = cat(out_opts, {"-bsf:v", "mjpeg2jpeg"});
+    f.real_run_ffmpeg({{filename, in_opts}}, {{converted, out_opts}});
+    return converted;
+}
+
+bool thumbnails_list(Value &info) {
+    const Value *t = info.find("thumbnails");
+    return t && t->type() == Value::Type::Array && !t->items().empty();
+}
+
+}  // namespace
+
+bool valid_subtitle_format(const std::string &format) {
+    return format == "srt" || format == "vtt" || format == "ass" || format == "lrc";
+}
+
+bool valid_thumbnail_format(const std::string &mapping) {
+    /* re.match: the mapping only has to start with a valid one. */
+    static const std::string item = R"((?:\s*\w+\s*>)?\s*(?:jpg|png|webp)\s*)";
+    return std::regex_search(mapping, std::regex("^" + item + "(?:/" + item + ")*"));
+}
+
+/* ---- FFmpegSubtitlesConvertorPP ---- */
+
+/* run_pp makes info['__files_to_move'] before a postprocessor runs, so pointers into info stay put
+   while it works. Called on its own, a postprocessor that moved nothing leaves info as it was. */
+struct FilesToMoveScope {
+    Value &info;
+    bool had;
+    explicit FilesToMoveScope(Value &i) : info(i), had(i.find("__files_to_move") != nullptr) { files_to_move(info); }
+    ~FilesToMoveScope() {
+        const Value *m = info.find("__files_to_move");
+        if (!had && m && m->is_object() && m->members().empty()) info.erase("__files_to_move");
+    }
+    FilesToMoveScope(const FilesToMoveScope &) = delete;
+    FilesToMoveScope &operator=(const FilesToMoveScope &) = delete;
+};
+
+Files subtitles_convertor(Context &c, Value &info, const std::string &format) {
+    FFmpeg f(c, "SubtitlesConvertor");
+    FilesToMoveScope scope(info);
+    Value *subs = info.find("requested_subtitles");
+    const std::string new_ext = format;
+    const std::string new_format = format == "vtt" ? "webvtt" : format;
+    if (!subs || subs->is_null()) {
+        f.to_screen("There aren't any subtitles to convert");
+        return {};
+    }
+    f.to_screen("Converting subtitles");
+    Files sub_filenames;
+    if (!subs->is_object()) return sub_filenames;
+    for (std::size_t i = 0; i < subs->members().size(); ++i) {
+        const std::string lang = subs->members()[i].first;
+        const Value sub = subs->members()[i].second; /* The dict as it was; subs[lang] may be replaced below. */
+        const std::string sub_path = str(sub, "filepath").value_or("");
+        if (!file_exists(sub_path)) {
+            f.warn("Skipping embedding " + lang + " subtitle because the file is missing");
+            continue;
+        }
+        const std::string ext = str(sub, "ext").value_or("");
+        if (ext == new_ext) {
+            f.to_screen("Subtitle file for " + new_ext + " is already in the requested format");
+            continue;
+        } else if (ext == "json") {
+            f.to_screen("You have requested to convert json subtitles into another format, which is currently not possible");
+            continue;
+        }
+        std::string old_file = sub_path;
+        sub_filenames.push_back(old_file);
+        const std::string new_file = replace_extension(old_file, new_ext);
+        if (ext == "dfxp" || ext == "ttml" || ext == "tt") {
+            f.warn("You have requested to convert dfxp (TTML) subtitles into another format, which results in style information loss");
+            const std::string srt_file = replace_extension(old_file, "srt");
+            const std::string srt_data = dfxp2srt(read_bytes(old_file));
+            write_text(srt_file, srt_data);
+            old_file = srt_file;
+            Value converted = Value::object();
+            converted.set("ext", Value::string("srt"));
+            converted.set("data", Value::string(srt_data));
+            converted.set("filepath", Value::string(srt_file));
+            subs->set(lang, std::move(converted));
+            if (new_ext == "srt") continue;
+            sub_filenames.push_back(srt_file);
+        }
+        f.run_ffmpeg(old_file, new_file, {"-f", new_format});
+        Value converted = Value::object();
+        converted.set("ext", Value::string(new_ext));
+        converted.set("data", Value::string(read_text(new_file)));
+        converted.set("filepath", Value::string(new_file));
+        subs->set(lang, std::move(converted));
+        move_alongside(info, sub_path, new_file, new_ext, false);
+    }
+    return sub_filenames;
+}
+
+/* ---- FFmpegEmbedSubtitlePP ---- */
+
+Files embed_subtitle(Context &c, Value &info, bool already_have_subtitle) {
+    static const std::vector<std::string> kExts = {"mp4", "mov", "m4a", "webm", "mkv", "mka"};
+    FFmpeg f(c, "EmbedSubtitle");
+    if (!restrict_to(f, info, true, true, false)) return {};
+    const std::string ext = required_str(info, "ext");
+    if (!contains(kExts, ext)) {
+        f.to_screen("Subtitles can only be embedded in " + join_list(kExts) + " files");
+        return {};
+    }
+    Value *subtitles = info.find("requested_subtitles");
+    if (!subtitles || !subtitles->is_object() || subtitles->members().empty()) {
+        f.to_screen("There aren't any subtitles to embed");
+        return {};
+    }
+    const std::string filename = required_str(info, "filepath");
+    std::vector<std::string> sub_langs, sub_names, sub_filenames;
+    bool webm_vtt_warn = false, mp4_ass_warn = false;
+    for (const auto &[lang, sub] : subtitles->members()) {
+        const std::string path = str(sub, "filepath").value_or("");
+        if (!file_exists(path)) {
+            f.warn("Skipping embedding " + lang + " subtitle because the file is missing");
+            continue;
+        }
+        const std::string sub_ext = str(sub, "ext").value_or("");
+        if (sub_ext == "json") {
+            f.warn("JSON subtitles cannot be embedded");
+        } else if (ext != "webm" || sub_ext == "vtt") {
+            sub_langs.push_back(lang);
+            const Value *name = sub.find("name");
+            sub_names.push_back(name && name->is_string() ? name->as_string() : "");
+            sub_filenames.push_back(path);
+        } else if (!webm_vtt_warn) {
+            webm_vtt_warn = true;
+            f.warn("Only WebVTT subtitles can be embedded in webm files");
+        }
+        if (!mp4_ass_warn && ext == "mp4" && sub_ext == "ass") {
+            mp4_ass_warn = true;
+            f.warn("ASS subtitles cannot be properly embedded in mp4 files; expect issues");
+        }
+    }
+    if (sub_langs.empty()) return {};
+    std::vector<std::string> inputs = {filename};
+    inputs.insert(inputs.end(), sub_filenames.begin(), sub_filenames.end());
+    std::vector<std::string> opts = cat(stream_copy_opts(true, ext), {"-map", "-0:s"});
+    for (std::size_t i = 0; i < sub_langs.size(); ++i) {
+        const std::string n = std::to_string(i);
+        opts = cat(opts, {"-map", std::to_string(i + 1) + ":0"});
+        opts = cat(opts, {"-metadata:s:s:" + n, "language=" + short2long(sub_langs[i]).value_or(sub_langs[i])});
+        if (!sub_names[i].empty()) {
+            opts = cat(opts, {"-metadata:s:s:" + n, "handler_name=" + sub_names[i], "-metadata:s:s:" + n, "title=" + sub_names[i]});
+        }
+    }
+    const std::string temp = prepend_extension(filename, "temp");
+    f.to_screen("Embedding subtitles in \"" + filename + "\"");
+    f.run_ffmpeg_multiple_files(inputs, temp, opts);
+    replace_file(temp, filename);
+    return already_have_subtitle ? Files{} : sub_filenames;
+}
+
+/* ---- FFmpegThumbnailsConvertorPP ---- */
+
+Files thumbnails_convertor(Context &c, Value &info, const std::string &mapping) {
+    FFmpeg f(c, "ThumbnailsConvertor");
+    FilesToMoveScope scope(info);
+    Files files_to_delete;
+    bool has_thumbnail = false;
+    if (thumbnails_list(info)) {
+        for (std::size_t idx = 0; idx < info.find("thumbnails")->items().size(); ++idx) {
+            const std::string original = str(info.find("thumbnails")->items()[idx], "filepath").value_or("");
+            if (original.empty()) continue;
+            has_thumbnail = true;
+            fixup_webp(f, info, idx);
+            Value &thumb = info.find("thumbnails")->items()[idx];
+            const std::string current = str(thumb, "filepath").value_or("");
+            std::string thumbnail_ext = lower_ascii(path_ext(current));
+            if (!thumbnail_ext.empty()) thumbnail_ext.erase(0, 1);
+            if (thumbnail_ext == "jpeg") thumbnail_ext = "jpg";
+            auto [target, skip] = resolve_mapping(thumbnail_ext, mapping);
+            if (!skip.empty()) {
+                f.to_screen("Not converting thumbnail \"" + current + "\"; " + skip);
+                continue;
+            }
+            const std::string converted = convert_thumbnail(f, current, *target);
+            info.find("thumbnails")->items()[idx].set("filepath", Value::string(converted));
+            files_to_delete.push_back(current);
+            move_alongside(info, current, converted, *target, false);
+        }
+    }
+    if (!has_thumbnail) f.to_screen("There aren't any thumbnails to convert");
+    return files_to_delete;
+}
+
+/* ---- EmbedThumbnailPP, as yt-dlp runs it without mutagen and AtomicParsley ---- */
+
+Files embed_thumbnail(Context &c, Value &info, bool already_have_thumbnail) {
+    FFmpeg f(c, "EmbedThumbnail");
+    FilesToMoveScope scope(info);
+    if (!restrict_to(f, info, true, true, false)) return {};
+    const std::string filename = required_str(info, "filepath");
+    std::string temp = prepend_extension(filename, "temp");
+    if (!thumbnails_list(info)) {
+        f.to_screen("There aren't any thumbnails to embed");
+        return {};
+    }
+    std::optional<std::size_t> idx;
+    const auto &thumbs = info.find("thumbnails")->items();
+    for (std::size_t i = thumbs.size(); i-- > 0;) {
+        if (!str(thumbs[i], "filepath").value_or("").empty()) {
+            idx = i;
+            break;
+        }
+    }
+    if (!idx) {
+        f.to_screen("There are no thumbnails on disk");
+        return {};
+    }
+    std::string thumbnail_filename = str(thumbs[*idx], "filepath").value_or("");
+    if (!file_exists(thumbnail_filename)) {
+        f.warn("Skipping embedding the thumbnail because the file is missing.");
+        return {};
+    }
+    FFmpeg convertor(c, "ThumbnailsConvertor");
+    fixup_webp(convertor, info, *idx);
+    const std::string original = thumbnail_filename = str(info.find("thumbnails")->items()[*idx], "filepath").value_or("");
+
+    std::string thumbnail_ext = path_ext(thumbnail_filename);
+    if (!thumbnail_ext.empty()) thumbnail_ext.erase(0, 1);
+    const std::string ext = required_str(info, "ext");
+    if (ext != "mkv" && ext != "mka" && thumbnail_ext != "jpg" && thumbnail_ext != "jpeg" && thumbnail_ext != "png") {
+        thumbnail_filename = convert_thumbnail(convertor, thumbnail_filename, "png");
+        thumbnail_ext = "png";
+    }
+
+    std::error_code mtime_ec;
+    const auto mtime = fs::last_write_time(path_from_utf8(filename), mtime_ec);
+
+    if (ext == "mp3") {
+        std::vector<std::string> options = {"-c", "copy", "-map", "0:0", "-map", "1:0", "-write_id3v1", "1", "-id3v2_version", "3",
+                                            "-metadata:s:v", "title=Album cover", "-metadata:s:v", "comment=Cover (front)"};
+        f.to_screen("ffmpeg: Adding thumbnail to \"" + filename + "\"");
+        f.run_ffmpeg_multiple_files({filename, thumbnail_filename}, temp, options);
+    } else if (ext == "mkv" || ext == "mka") {
+        std::vector<std::string> options = stream_copy_opts();
+        std::string mime_ext = thumbnail_ext;
+        for (std::size_t pos = 0; (pos = mime_ext.find("jpg", pos)) != std::string::npos; pos += 4) mime_ext.replace(pos, 3, "jpeg");
+        const std::string mimetype = "image/" + mime_ext;
+        auto [old_stream, new_stream] = f.get_stream_number(filename, {"tags", "mimetype"}, Value::string(mimetype));
+        if (old_stream) {
+            options = cat(options, {"-map", "-0:" + std::to_string(*old_stream)});
+            new_stream -= 1;
+        }
+        const std::string s = "-metadata:s:" + std::to_string(new_stream);
+        options = cat(options, {"-attach", ffmpeg_filename_argument(thumbnail_filename), s, "mimetype=" + mimetype, s,
+                                "filename=cover." + thumbnail_ext});
+        f.to_screen("ffmpeg: Adding thumbnail to \"" + filename + "\"");
+        f.run_ffmpeg(filename, temp, options);
+    } else if (ext == "m4a" || ext == "mp4" || ext == "m4v" || ext == "mov") {
+        f.to_screen("Neither mutagen nor AtomicParsley was found. Falling back to ffmpeg");
+        try {
+            std::vector<std::string> options = cat(stream_copy_opts(), {"-map", "1"});
+            auto [old_stream, new_stream] = f.get_stream_number(filename, {"disposition", "attached_pic"}, Value::number(1));
+            if (old_stream) {
+                options = cat(options, {"-map", "-0:" + std::to_string(*old_stream)});
+                new_stream -= 1;
+            }
+            options = cat(options, {"-disposition:" + std::to_string(new_stream), "attached_pic"});
+            f.to_screen("ffmpeg: Adding thumbnail to \"" + filename + "\"");
+            f.run_ffmpeg_multiple_files({filename, thumbnail_filename}, temp, options);
+        } catch (const PostProcessingError &err) {
+            throw PostProcessingError{"Unable to embed using ffprobe & ffmpeg; " + err.message};
+        }
+    } else if (ext == "ogg" || ext == "opus" || ext == "flac") {
+        /* yt-dlp needs mutagen here, which mmrl doesn't have. */
+        throw PostProcessingError{"Embedding a thumbnail in ogg, opus and flac files is not supported yet"};
+    } else {
+        throw PostProcessingError{"Supported filetypes for thumbnail embedding are: mp3, mkv/mka, ogg/opus/flac, m4a/mp4/m4v/mov"};
+    }
+
+    if (temp != filename) replace_file(temp, filename);
+    std::error_code utime_ec;
+    if (!mtime_ec) fs::last_write_time(path_from_utf8(filename), mtime, utime_ec);
+    if (mtime_ec || utime_ec) f.warn("Cannot update utime of file");
+    const bool converted = original != thumbnail_filename;
+    delete_downloaded_files(c, info, {converted || !already_have_thumbnail ? thumbnail_filename : std::string(),
+                                      converted && !already_have_thumbnail ? original : std::string()},
+                            false);
     return {};
 }
 
