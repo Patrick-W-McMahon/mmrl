@@ -4,13 +4,13 @@
 
 # Multimedia Relay Library
 
-**Native media discovery for C and C++ applications, with Lua adapters for site-specific rules.**
+**Native media discovery and downloading for C and C++ applications, with Lua adapters for site-specific rules.**
 
 [MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-> **Project status: C ABI bootstrap.** The public header and source builds expose only the ABI version. Media discovery and Lua adapters are still planned. No downloadable builds or install targets are available.
+> **Project status: milestone 1 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters and returns media candidates through its C API. The built-in network transport, downloading, post-processing and the command-line tool are still planned. No release builds are available yet.
 
-MMRL is intended to help a host application find video, audio, and image sources on pages its primary downloader cannot handle. It returns media candidates to the host rather than taking over the application's download or conversion workflow. MMRL is a standalone library and is not tied to Media Studio.
+MMRL aims to do everything [yt-dlp](https://github.com/yt-dlp/yt-dlp) does, as a native library for C and C++ applications with a command-line tool on top. Site rules live in Lua adapters, so a site can be added or fixed without rebuilding the library. A host can use discovery on its own and handle downloads itself, or, once those milestones land, let MMRL download and post-process too.
 
 ## How it fits together
 
@@ -26,25 +26,28 @@ flowchart LR
     G --> H["Host decides how to handle them"]
 ```
 
-The native core owns networking and validation. Lua supplies the site rules. The host passes an explicit adapter directory and receives results or a clear unsupported response. See the [architecture guide](docs/architecture.md) for layer responsibilities and trust boundaries.
+The native core owns networking and validation. Lua supplies the site rules, in a sandbox with no file or system access. The host passes an explicit adapter directory and receives results or a clear unsupported response. See the [architecture guide](docs/architecture.md) for layer responsibilities and trust boundaries.
 
 ## Documentation
 
 | Guide | What it covers |
 | --- | --- |
-| [Getting started](docs/getting-started.md) | Planned integration lifecycle, C/C++ interface, and Windows library choices |
+| [Getting started](docs/getting-started.md) | Building, linking, and the C API with a working example |
 | [Architecture](docs/architecture.md) | Discovery layers, routing, and trust boundaries |
-| [Lua adapter guide](docs/lua-adapters.md) | Directory layout, rule lifecycle, and fixture expectations |
+| [Lua adapter guide](docs/lua-adapters.md) | Writing an adapter, the `mmrl.*` helpers, limits, and fixture tests |
+| [Roadmap](docs/roadmap.md) | Every yt-dlp feature area, MMRL's status, and the milestones to parity |
 
-## First milestone
+## Roadmap
 
-1. Bootstrap complete: one C-compatible header and static and shared targets.
-2. Bootstrap complete: C and C++ smoke tests link both forms.
-3. Load one trusted Lua adapter from a caller-supplied directory and test it with a local fixture.
-4. Add generic discovery for direct media sources and report when no supported source is found.
+1. Done: C header, static and shared libraries, C and C++ link tests.
+2. Done: Lua adapter framework with a sandbox, limits, result checks and fixture tests.
+3. Next: built-in HTTP transport and generic discovery for direct media and standard streams.
+4. Then: the full info model and playlists, format selection, downloading, post-processing with ffmpeg, the `mmrl` command, authentication and site coverage.
+
+The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 
 ## Project resources
 
 [Contribute](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
 
-MMRL is licensed under the [MIT License](LICENSE).
+MMRL is licensed under the [MIT License](LICENSE). It includes [Lua](https://www.lua.org/) 5.4, also under the MIT License; see [third-party code](third_party/README.md).

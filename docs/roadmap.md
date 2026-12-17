@@ -1,0 +1,123 @@
+# Roadmap: replacing yt-dlp
+
+MMRL's goal is to do everything [yt-dlp](https://github.com/yt-dlp/yt-dlp) does, as a native C/C++ library with a command-line tool on top. Site support lives in Lua adapters instead of Python extractors, so sites can be added or fixed without rebuilding the library.
+
+This page lists what yt-dlp offers, where MMRL stands on each area, and the milestones that get there. MMRL's code is its own: yt-dlp is a reference for behavior and option names, not code to translate line by line.
+
+## What changes from the original plan
+
+The first README roadmap stopped at discovery: MMRL would find media and the host would download it. Replacing yt-dlp means MMRL also downloads, merges, post-processes and ships a CLI. Discovery stays usable on its own, so a host can still stop after `mmrl_discover` and handle downloads itself.
+
+| Original README milestone | Where it lives now |
+| --- | --- |
+| 1. One C header, static and shared targets | Milestone 0, done |
+| 2. C and C++ smoke tests for both forms | Milestone 0, done |
+| 3. Load a trusted Lua adapter from a caller-supplied directory, test it with a local fixture | Milestone 1, done |
+| 4. Generic discovery for direct media, report when nothing is supported | Milestone 2 |
+
+## Feature map
+
+Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned**.
+
+| yt-dlp area | What it covers | MMRL | Milestone |
+| --- | --- | --- | --- |
+| Extractor framework | Per-site extractors, URL matching, plugins | Done: Lua adapters, host-name matching, sandbox, limits | 1 |
+| Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Next | 2 |
+| Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Next: built-in transport | 2 |
+| Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Planned | 3 |
+| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Planned | 3 |
+| Search | `ytsearch:`-style prefixes | Planned | 3 |
+| JSON output | `-j`, `-J`, `--print`, `--simulate` | Planned | 3 |
+| Formats | Multiple formats per item, `-F` listing | Started: candidates carry kind, size and bitrate | 3 |
+| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Planned, same syntax | 4 |
+| HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Planned | 5 |
+| Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Planned | 5 |
+| HLS AES-128 | Segments whose key the playlist itself serves | Planned | 5 |
+| Output templates | `-o` with fields, paths, filename sanitizing, `--restrict-filenames` | Planned | 5 |
+| Merging | Video and audio into one file with ffmpeg | Planned | 6 |
+| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Planned | 6 |
+| Subtitles | List, download, automatic captions, convert formats | Planned | 6 |
+| Comments and live chat | Download as JSON | Planned | 6 |
+| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | Planned | 7 |
+| Config files | Global, user and portable config, `--config-locations`, aliases | Planned | 7 |
+| Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Planned | 7 |
+| Progress | Progress output and templates, quiet and verbose modes | Planned | 7 |
+| Authentication | `--username`/`--password`, `.netrc`, two-factor prompts, video passwords | Planned | 8 |
+| Cookies | Netscape cookie files, cookies from a browser profile | Planned | 8 |
+| Site coverage | yt-dlp ships over a thousand extractors | Planned, adapter by adapter | 9 |
+| Updates | `-U` self-update, update channels | Planned: library releases plus signed adapter bundles | 9 |
+| Embedding API | yt-dlp's Python `YoutubeDL` class | Started: C API | 1 onward |
+| DRM-protected media | Widevine, PlayReady, FairPlay | Not planned: yt-dlp does not do this either, and MMRL will not | |
+| Getting around blocks | Forged geo headers (`--geo-bypass`), browser TLS impersonation | Not planned for now: these get around a site's access controls, which MMRL's architecture rules out. Needs a decision before anything is built. | |
+
+## Milestones
+
+### 0. Bootstrap (done)
+
+One C header, static and shared libraries, C and C++ link tests.
+
+### 1. Lua adapter framework (done)
+
+- Public C API: instances, configuration, `mmrl_discover`, results with typed media candidates, status codes and error messages.
+- Adapters are `*.lua` files in a directory the host names. Each declares a name, the hosts it handles (exact names or `*.example.com`) and an `extract` function.
+- Each adapter runs in its own Lua 5.4 state with no file, OS, module or debug access, with memory and instruction limits that `pcall` cannot get around.
+- Host functions: `mmrl.fetch`, `mmrl.resolve_url`, `mmrl.json_decode`, `mmrl.html_unescape`.
+- Adapters never open connections. MMRL checks each URL and passes it to the host's fetch callback, with per-response size and per-discovery fetch-count limits.
+- MMRL checks every result: URL schemes, unique format IDs, field types and ranges.
+- Tests run against local fixtures only.
+
+### 2. Transport and generic discovery
+
+- Built-in HTTP(S) client used when the host gives no fetch callback: WinHTTP on Windows and libcurl elsewhere, or libcurl everywhere. To be decided at the start of the milestone.
+- Redirect limits, timeouts, retries, custom headers, proxy support, cookies within a discovery.
+- Request options for adapters: method, headers, POST bodies, `Range`.
+- Generic discovery when no adapter matches: direct media URLs by content type, HTML5 media tags, Open Graph and JSON-LD video objects, HLS and DASH manifest links.
+- A clear "no supported source" result, with fixture tests for each case.
+
+### 3. Info model, playlists and JSON output
+
+- Extend results to yt-dlp's info fields: uploader, channel, dates, duration, description, tags, counts, thumbnails, chapters, subtitles, and per-format codecs, frame rate, sizes and protocol.
+- Playlist results with lazy, paged entries.
+- Search prefixes routed to adapters.
+- Serialize results to yt-dlp-compatible JSON, so existing tools that read `yt-dlp -J` can read MMRL.
+
+### 4. Format selection and sorting
+
+- Parse and evaluate yt-dlp's `-f` selector language and `-S` sort keys, with yt-dlp's defaults.
+- Table-driven tests built from yt-dlp's documented examples.
+
+### 5. Downloading
+
+- HTTP downloads with resume, retries, `.part` files and rate limits.
+- HLS and DASH (and ISM) with concurrent fragments, live streams and AES-128 HLS keys served by the playlist.
+- Output templates and filename sanitizing, with Windows path rules.
+- Progress callbacks in the C API.
+
+### 6. Post-processing
+
+- Run an external ffmpeg found on the system or named by the host; MMRL will not link ffmpeg.
+- Merge, remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split by chapters, SponsorBlock segments, `--exec` hooks.
+- Subtitle download and conversion, comments and live chat to JSON.
+
+### 7. The `mmrl` command
+
+- A CLI built only on the public C API, with yt-dlp-compatible option names where they make sense.
+- Config files, aliases, filters, download archive, `--print` and progress templates.
+- A compatibility table listing every yt-dlp option and MMRL's status for it.
+
+### 8. Authentication and cookies
+
+- Credentials, `.netrc`, two-factor prompts through a host callback.
+- Netscape cookie files, and cookies read from the user's own browser profile on request.
+
+### 9. Site coverage and updates
+
+- Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
+- Release builds of the library and CLI, and a signed adapter bundle that can update without a new library release.
+- A live-site check job, kept separate from the fixture tests.
+
+## Ground rules
+
+- No DRM circumvention, now or later.
+- Fixture tests use synthetic pages or content that may be redistributed. No captured site pages, cookies or credentials in the repository.
+- The C API stays usable from C and C++. Anything the CLI can do, a host can do through the library.
