@@ -137,6 +137,10 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         Handle request(WinHttpOpenRequest(connection.get(), method.c_str(), path.c_str(), nullptr, WINHTTP_NO_REFERER,
                                           WINHTTP_DEFAULT_ACCEPT_TYPES, flags));
         if (!request) return failed(sink, "WinHttpOpenRequest");
+        /* WinHttpSetTimeouts does not cover waiting for the response headers. */
+        DWORD response_timeout = static_cast<DWORD>(timeout);
+        WinHttpSetOption(request.get(), WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &response_timeout, sizeof response_timeout);
+        WinHttpSetTimeouts(request.get(), timeout, timeout, timeout, timeout);
 
         if (!sink->request_headers.empty()) {
             std::string block;
