@@ -10,6 +10,8 @@
 #include <cstdio>
 #include <new>
 #include <set>
+#include <string>
+#include <tuple>
 
 namespace mmrl {
 namespace {
@@ -135,6 +137,46 @@ void set_if_absent(Value &info, const std::string &key, Value value) {
     if (!info.find(key)) info.set(key, std::move(value));
 }
 
+/* yt-dlp's _sanitize_thumbnails: sorted worst first, ids and resolutions filled in, then thumbnail from the best. */
+void sanitize_thumbnails(Value &info) {
+    Value *thumbs = info.find("thumbnails");
+    if (!thumbs) {
+        const Value *thumbnail = info.find("thumbnail");
+        if (thumbnail && thumbnail->is_string() && !thumbnail->as_string().empty()) {
+            Value list = Value::array();
+            Value t = Value::object();
+            t.set("url", *thumbnail);
+            list.push(std::move(t));
+            info.set("thumbnails", std::move(list));
+            thumbs = info.find("thumbnails");
+        }
+    }
+    if (!thumbs || thumbs->items().empty()) return;
+    auto num = [](const Value &t, const char *key) -> std::int64_t {
+        const Value *v = t.find(key);
+        return v && v->is_number() ? v->as_int() : -1;
+    };
+    auto str = [](const Value &t, const char *key) -> std::string {
+        const Value *v = t.find(key);
+        return v && v->is_string() ? v->as_string() : std::string();
+    };
+    std::stable_sort(thumbs->items().begin(), thumbs->items().end(), [&](const Value &a, const Value &b) {
+        auto ka = std::make_tuple(num(a, "preference"), num(a, "width"), num(a, "height"), str(a, "id"), str(a, "url"));
+        auto kb = std::make_tuple(num(b, "preference"), num(b, "width"), num(b, "height"), str(b, "id"), str(b, "url"));
+        return ka < kb;
+    });
+    std::size_t i = 0;
+    for (Value &t : thumbs->items()) {
+        if (!t.find("id")) t.set("id", Value::string(std::to_string(i)));
+        const Value *w = t.find("width"), *h = t.find("height");
+        if (w && h && w->as_int() && h->as_int()) {
+            t.set("resolution", Value::string(std::to_string(w->as_int()) + "x" + std::to_string(h->as_int())));
+        }
+        ++i;
+    }
+    set_if_absent(info, "thumbnail", *thumbs->items().back().find("url"));
+}
+
 /* Fields yt-dlp derives from others: dates from timestamps, duration_string, is_live, thumbnail. */
 void derive_common(Value &info) {
     static const char *const pairs[][2] = {
@@ -151,20 +193,7 @@ void derive_common(Value &info) {
         set_if_absent(info, "is_live", Value::boolean(status == "is_live"));
         set_if_absent(info, "was_live", Value::boolean(status == "was_live" || status == "post_live"));
     }
-    if (const Value *thumbs = info.find("thumbnails")) {
-        /* The last thumbnail with the highest preference, as yt-dlp picks it. */
-        const Value *best = nullptr;
-        std::int64_t best_pref = 0;
-        for (const Value &t : thumbs->items()) {
-            const Value *pref = t.find("preference");
-            std::int64_t p = pref ? pref->as_int() : 0;
-            if (!best || p >= best_pref) {
-                best = &t;
-                best_pref = p;
-            }
-        }
-        if (best) set_if_absent(info, "thumbnail", *best->find("url"));
-    }
+    sanitize_thumbnails(info);
 }
 
 /* Puts id and title first, as most yt-dlp extractors do. */

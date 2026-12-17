@@ -27,6 +27,7 @@ constexpr std::size_t kMaxThumbnails = 256;
 constexpr std::size_t kMaxChapters = 4096;
 constexpr std::size_t kMaxLanguages = 512;
 constexpr std::size_t kMaxTracks = 32;
+constexpr std::size_t kMaxSubtitleData = std::size_t(4) << 20;
 constexpr std::size_t kMaxListFragments = 100000;
 constexpr double kMaxCount = 9007199254740991.0; /* 2^53 - 1. */
 constexpr double kMinTimestamp = -62135596800.0; /* 0001-01-01. */
@@ -269,6 +270,18 @@ Value read_text_list(lua_State *L, const std::string &path) {
     return list;
 }
 
+/* A file extension: 1 to 16 letters or digits, kept in lower case. */
+std::string expect_ext(lua_State *L, const std::string &path) {
+    std::string ext = expect_string(L, path);
+    if (ext.empty() || ext.size() > 16 || !std::all_of(ext.begin(), ext.end(), [](char c) {
+            return std::isalnum(static_cast<unsigned char>(c)) != 0;
+        })) {
+        bad(L, path, "must be 1 to 16 letters or digits");
+    }
+    for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return ext;
+}
+
 Value read_thumbnails(lua_State *L, const std::string &path) {
     Value list = Value::array();
     int t = lua_gettop(L);
@@ -290,6 +303,8 @@ Value read_thumbnails(lua_State *L, const std::string &path) {
                 thumb.set(key, Value::integer(expect_integer(L, p, 0, 1000000)));
             } else if (key == "preference") {
                 thumb.set(key, Value::integer(expect_integer(L, p, -1000, 1000)));
+            } else if (key == "ext") {
+                thumb.set("ext", Value::string(expect_ext(L, p)));
             } else {
                 bad(L, p, "is not a thumbnail field");
             }
@@ -349,21 +364,19 @@ Value read_subtitles(lua_State *L, const std::string &path) {
             std::string item_path = index_path(lang_path, i);
             int item = lua_gettop(L);
             Value track = Value::object();
-            bool has_url = false;
+            bool has_url = false, has_data = false;
             for_each_field(L, item, item_path, [&](const std::string &key) {
                 std::string p = join(item_path, key);
                 if (key == "url") {
                     track.set("url", Value::string(expect_url(L, p)));
                     has_url = true;
                 } else if (key == "ext") {
-                    std::string ext = expect_string(L, p);
-                    if (ext.empty() || ext.size() > 16 || !std::all_of(ext.begin(), ext.end(), [](char c) {
-                            return std::isalnum(static_cast<unsigned char>(c)) != 0;
-                        })) {
-                        bad(L, p, "must be 1 to 16 letters or digits");
-                    }
-                    for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-                    track.set("ext", Value::string(std::move(ext)));
+                    track.set("ext", Value::string(expect_ext(L, p)));
+                } else if (key == "data") {
+                    std::string data = expect_string(L, p);
+                    if (data.size() > kMaxSubtitleData || !is_valid_utf8(data)) bad(L, p, "must be UTF-8 text of at most 4 MiB");
+                    track.set("data", Value::string(std::move(data)));
+                    has_data = true;
                 } else if (key == "protocol") {
                     std::string protocol = expect_string(L, p);
                     if (protocol == "hls") track.set("protocol", Value::string("m3u8_native"));
@@ -376,7 +389,14 @@ Value read_subtitles(lua_State *L, const std::string &path) {
                     bad(L, p, "is not a subtitle field");
                 }
             });
-            if (!has_url) bad(L, join(item_path, "url"), "is required");
+            if (!has_url && !has_data) bad(L, join(item_path, "url"), "is required unless data is given");
+            if (!has_url && !track.find("ext")) bad(L, join(item_path, "ext"), "is required with data");
+            if (!track.find("ext")) {
+                /* yt-dlp's determine_ext(url).lower(). */
+                std::string ext = url_determine_ext(track.find("url")->as_string());
+                for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+                track.set("ext", Value::string(std::move(ext)));
+            }
             tracks.push(std::move(track));
         });
         languages.set(lang, std::move(tracks));

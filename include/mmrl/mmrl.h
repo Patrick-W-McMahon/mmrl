@@ -24,12 +24,12 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 7u
+#define MMRL_ABI_VERSION 8u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
 
-/* Returns the library version, e.g. "0.6.0". */
+/* Returns the library version, e.g. "0.7.0". */
 MMRL_API const char *mmrl_version(void);
 
 typedef enum mmrl_status {
@@ -277,13 +277,30 @@ MMRL_API const char *mmrl_result_json(const mmrl_result *result);
  *
  * format_sort takes yt-dlp's -S items, such as "res:720,+size,codec:h264".
  * Formats marked has_drm are never selected.
+ *
+ * With MMRL_SELECT_WRITE_SUBS or MMRL_SELECT_WRITE_AUTO_SUBS the subtitles
+ * are chosen too, as yt-dlp's process_subtitles chooses them, and listed as
+ * requested_subtitles in the selection's JSON; mmrl_download_selection
+ * writes them.
  */
+/* Messages as yt-dlp prints them (added in ABI 7, used by selection since ABI 8). */
+typedef enum mmrl_log_level {
+    MMRL_LOG_INFO = 0,    /* What yt-dlp prints, such as "[Merger] Merging formats into ...". */
+    MMRL_LOG_WARNING = 1, /* What yt-dlp prints after "WARNING:". */
+    MMRL_LOG_DEBUG = 2    /* Command lines and program output, as yt-dlp's --verbose shows them. */
+} mmrl_log_level;
+
+typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *message);
+
 #define MMRL_SELECT_NO_MERGE 0x01u          /* No merging: the default becomes "best/bestvideo+bestaudio". */
 #define MMRL_SELECT_PREFER_FREE 0x02u       /* --prefer-free-formats */
 #define MMRL_SELECT_SORT_FORCE 0x04u        /* --format-sort-force */
 #define MMRL_SELECT_VIDEO_MULTISTREAMS 0x08u /* --video-multistreams */
 #define MMRL_SELECT_AUDIO_MULTISTREAMS 0x10u /* --audio-multistreams */
 #define MMRL_SELECT_LIVE_FROM_START 0x20u    /* --live-from-start: live streams keep the merging default. */
+#define MMRL_SELECT_WRITE_SUBS 0x40u         /* --write-subs (ABI 8) */
+#define MMRL_SELECT_WRITE_AUTO_SUBS 0x80u    /* --write-auto-subs (ABI 8) */
+#define MMRL_SELECT_ALL_SUBS 0x100u          /* --all-subs (ABI 8) */
 
 typedef struct mmrl_select_options {
     size_t struct_size;              /* Set by mmrl_select_options_init. */
@@ -291,6 +308,11 @@ typedef struct mmrl_select_options {
     const char *format_sort;         /* -S. NULL or "" for yt-dlp's default order. */
     const char *merge_output_format; /* --merge-output-format, e.g. "mkv" or "mp4/mkv". NULL to choose. */
     unsigned int flags;              /* MMRL_SELECT_* */
+    /* Added in ABI 8; options set up for ABI 5 to 7 leave them at their defaults. */
+    const char *sub_langs;           /* --sub-langs: languages or regexes, "all", "-lang", separated by commas. NULL: English or the first. */
+    const char *sub_format;          /* --sub-format, e.g. "srt" or "ass/srt/best". NULL: "best". */
+    mmrl_log_fn log;                 /* May be NULL. */
+    void *log_user_data;
 } mmrl_select_options;
 
 MMRL_API void mmrl_select_options_init(mmrl_select_options *options);
@@ -413,14 +435,6 @@ MMRL_API mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_s
 MMRL_API void mmrl_free_string(char *string);
 
 /* ---- Post-processing (added in ABI 7) ---- */
-
-typedef enum mmrl_log_level {
-    MMRL_LOG_INFO = 0,    /* What yt-dlp prints, such as "[Merger] Merging formats into ...". */
-    MMRL_LOG_WARNING = 1, /* What yt-dlp prints after "WARNING:". */
-    MMRL_LOG_DEBUG = 2    /* Command lines and program output, as yt-dlp's --verbose shows them. */
-} mmrl_log_level;
-
-typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *message);
 
 /* --fixup */
 typedef enum mmrl_fixup_policy {

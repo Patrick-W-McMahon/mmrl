@@ -1,0 +1,2398 @@
+{
+ "subtitles": [
+  {
+   "name": "nothing asked",
+   "params": {},
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": null,
+   "logs": []
+  },
+  {
+   "name": "write subs default",
+   "params": {
+    "writesubtitles": true
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: en-US"
+    ]
+   ]
+  },
+  {
+   "name": "write subs default en",
+   "params": {
+    "writesubtitles": true
+   },
+   "subtitles": {
+    "ja": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/ja.vtt"
+     }
+    ],
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/en.srt"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "en": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/en.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: en"
+    ]
+   ]
+  },
+  {
+   "name": "auto only default",
+   "params": {
+    "writeautomaticsub": true
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "en": {
+     "ext": "json3",
+     "url": "https://subs.example/json3/en-auto.json3"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: en"
+    ]
+   ]
+  },
+  {
+   "name": "both default",
+   "params": {
+    "writesubtitles": true,
+    "writeautomaticsub": true
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: en-US"
+    ]
+   ]
+  },
+  {
+   "name": "no subtitles",
+   "params": {
+    "writesubtitles": true
+   },
+   "subtitles": {},
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": null,
+   "logs": []
+  },
+  {
+   "name": "no subtitles none",
+   "params": {
+    "writesubtitles": true
+   },
+   "subtitles": null,
+   "automatic_captions": null,
+   "result": null,
+   "logs": []
+  },
+  {
+   "name": "auto none",
+   "params": {
+    "writeautomaticsub": true
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": null,
+   "result": null,
+   "logs": []
+  },
+  {
+   "name": "all subs",
+   "params": {
+    "writesubtitles": true,
+    "allsubtitles": true
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    },
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    },
+    "live_chat": {
+     "ext": "json",
+     "url": "https://subs.example/json/live_chat.json"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, en-US, fr, live_chat"
+    ]
+   ]
+  },
+  {
+   "name": "all subs and auto",
+   "params": {
+    "writesubtitles": true,
+    "writeautomaticsub": true,
+    "allsubtitles": true
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    },
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    },
+    "live_chat": {
+     "ext": "json",
+     "url": "https://subs.example/json/live_chat.json"
+    },
+    "en": {
+     "ext": "json3",
+     "url": "https://subs.example/json3/en-auto.json3"
+    },
+    "es": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/es.vtt"
+    },
+    "en-orig": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/en-orig.vtt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, en-US, fr, live_chat, en, es, en-orig"
+    ]
+   ]
+  },
+  {
+   "name": "langs list",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "fr,de"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    },
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: fr, de"
+    ]
+   ]
+  },
+  {
+   "name": "langs regex",
+   "params": {
+    "writesubtitles": true,
+    "writeautomaticsub": true,
+    "subtitleslangs": "en.*"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    },
+    "en": {
+     "ext": "json3",
+     "url": "https://subs.example/json3/en-auto.json3"
+    },
+    "en-orig": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/en-orig.vtt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: en-US, en, en-orig"
+    ]
+   ]
+  },
+  {
+   "name": "langs regex case",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "EN-us"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: en-US"
+    ]
+   ]
+  },
+  {
+   "name": "langs all minus",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "all,-live_chat"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    },
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, en-US, fr"
+    ]
+   ]
+  },
+  {
+   "name": "langs minus all",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "-all,de"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de"
+    ]
+   ]
+  },
+  {
+   "name": "langs minus regex",
+   "params": {
+    "writesubtitles": true,
+    "writeautomaticsub": true,
+    "subtitleslangs": "all,-en.*,-d."
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    },
+    "live_chat": {
+     "ext": "json",
+     "url": "https://subs.example/json/live_chat.json"
+    },
+    "es": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/es.vtt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: fr, live_chat, es"
+    ]
+   ]
+  },
+  {
+   "name": "langs missing",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "it"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {},
+   "logs": []
+  },
+  {
+   "name": "langs spaces",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": " de , , fr "
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, fr"
+    ]
+   ]
+  },
+  {
+   "name": "langs dup",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "de,de,d."
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de"
+    ]
+   ]
+  },
+  {
+   "name": "langs bad regex",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "en(,de"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "error": "Wrong regex for subtitlelangs: en(",
+   "logs": []
+  },
+  {
+   "name": "format srt",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "all",
+    "subtitlesformat": "srt"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    },
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    },
+    "live_chat": {
+     "ext": "json",
+     "url": "https://subs.example/json/live_chat.json"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, en-US, fr, live_chat"
+    ],
+    [
+     "warning",
+     "No subtitle format found matching \"srt\" for language en-US, using ttml. Use --list-subs for a list of available subtitles"
+    ],
+    [
+     "warning",
+     "No subtitle format found matching \"srt\" for language fr, using vtt. Use --list-subs for a list of available subtitles"
+    ],
+    [
+     "warning",
+     "No subtitle format found matching \"srt\" for language live_chat, using json. Use --list-subs for a list of available subtitles"
+    ]
+   ]
+  },
+  {
+   "name": "format pref",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "all",
+    "subtitlesformat": "ttml/vtt/best"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/de.vtt"
+    },
+    "en-US": {
+     "ext": "ttml",
+     "url": "https://subs.example/ttml/en-US.ttml"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    },
+    "live_chat": {
+     "ext": "json",
+     "url": "https://subs.example/json/live_chat.json"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, en-US, fr, live_chat"
+    ]
+   ]
+  },
+  {
+   "name": "format none match",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "de,fr",
+    "subtitlesformat": "ass"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    },
+    "fr": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/fr.vtt",
+     "name": "Français"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de, fr"
+    ],
+    [
+     "warning",
+     "No subtitle format found matching \"ass\" for language de, using srt. Use --list-subs for a list of available subtitles"
+    ],
+    [
+     "warning",
+     "No subtitle format found matching \"ass\" for language fr, using vtt. Use --list-subs for a list of available subtitles"
+    ]
+   ]
+  },
+  {
+   "name": "format empty",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "de",
+    "subtitlesformat": ""
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de"
+    ],
+    [
+     "warning",
+     "No subtitle format found matching \"\" for language de, using srt. Use --list-subs for a list of available subtitles"
+    ]
+   ]
+  },
+  {
+   "name": "format best then srt",
+   "params": {
+    "writesubtitles": true,
+    "subtitleslangs": "de",
+    "subtitlesformat": "best/srt"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de"
+    ]
+   ]
+  },
+  {
+   "name": "auto langs",
+   "params": {
+    "writeautomaticsub": true,
+    "subtitleslangs": "es,en-orig"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "es": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/es.vtt"
+    },
+    "en-orig": {
+     "ext": "vtt",
+     "url": "https://subs.example/vtt/en-orig.vtt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: es, en-orig"
+    ]
+   ]
+  },
+  {
+   "name": "normal wins over auto",
+   "params": {
+    "writesubtitles": true,
+    "writeautomaticsub": true,
+    "subtitleslangs": "de"
+   },
+   "subtitles": {
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de.vtt"
+     },
+     {
+      "ext": "srt",
+      "url": "https://subs.example/srt/de.srt"
+     }
+    ],
+    "en-US": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-US.vtt"
+     },
+     {
+      "ext": "ttml",
+      "url": "https://subs.example/ttml/en-US.ttml"
+     }
+    ],
+    "fr": [
+     {
+      "ext": "srv3",
+      "url": "https://subs.example/srv3/fr.srv3"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/fr.vtt",
+      "name": "Français"
+     }
+    ],
+    "live_chat": [
+     {
+      "ext": "json",
+      "url": "https://subs.example/json/live_chat.json"
+     }
+    ]
+   },
+   "automatic_captions": {
+    "en": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-auto.vtt"
+     },
+     {
+      "ext": "json3",
+      "url": "https://subs.example/json3/en-auto.json3"
+     }
+    ],
+    "de": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/de-auto.vtt"
+     }
+    ],
+    "es": [
+     {
+      "ext": "srv1",
+      "url": "https://subs.example/srv1/es.srv1"
+     },
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/es.vtt"
+     }
+    ],
+    "en-orig": [
+     {
+      "ext": "vtt",
+      "url": "https://subs.example/vtt/en-orig.vtt"
+     }
+    ]
+   },
+   "result": {
+    "de": {
+     "ext": "srt",
+     "url": "https://subs.example/srt/de.srt"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] vid1: Downloading subtitles: de"
+    ]
+   ]
+  }
+ ]
+}

@@ -159,6 +159,9 @@ void push_manifest_media(lua_State *L, const ManifestResult &result, DiscoverCon
 /* True if s is well-formed UTF-8 (no overlongs, surrogates or values past U+10FFFF). */
 bool is_valid_utf8(std::string_view s);
 
+/* yt-dlp's determine_ext for a URL, with its default "unknown_video". */
+std::string url_determine_ext(std::string_view url);
+
 struct MediaCandidate {
     mmrl_media_kind kind = MMRL_MEDIA_VIDEO;
     std::string url;

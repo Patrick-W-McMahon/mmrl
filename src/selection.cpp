@@ -3,11 +3,13 @@
  */
 #include <algorithm>
 #include <cctype>
+#include <cstddef>
 #include <cstring>
 #include <new>
 #include <string>
 #include <vector>
 
+#include "extras.hpp"
 #include "format_select.hpp"
 #include "internal.hpp"
 
@@ -81,6 +83,24 @@ std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_sel
     for (const MediaCandidate &c : out->candidates) out->sorted_media.push_back(make_media(c));
 
     Value info = result_info_json(result);
+    {
+        SubtitleOptions so;
+        so.write_subs = (options.flags & MMRL_SELECT_WRITE_SUBS) != 0;
+        so.write_auto_subs = (options.flags & MMRL_SELECT_WRITE_AUTO_SUBS) != 0;
+        so.all_subs = (options.flags & MMRL_SELECT_ALL_SUBS) != 0;
+        if (options.sub_langs) so.langs = split_sub_langs(options.sub_langs);
+        if (options.sub_format) so.format = options.sub_format;
+        auto log = [&options](ExtrasLevel level, const std::string &msg) {
+            if (!options.log) return;
+            mmrl_log_level l = level == ExtrasLevel::Info ? MMRL_LOG_INFO : level == ExtrasLevel::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG;
+            options.log(options.log_user_data, l, msg.c_str());
+        };
+        const Value *id = info.find("id");
+        Value subs = select_subtitles(id && id->is_string() ? id->as_string() : std::string(), info.find("subtitles"),
+                                      info.find("automatic_captions"), so, log);
+        /* yt-dlp sets requested_subtitles even when it is None, and -J prints it. */
+        info.set("requested_subtitles", std::move(subs));
+    }
     Value formats = Value::array();
     for (const FormatEntry &e : sorted) formats.push(e.format);
     info.set("formats", std::move(formats));
@@ -123,13 +143,18 @@ mmrl_status mmrl_select_formats(mmrl_instance *instance, const mmrl_result *resu
     error.clear();
     try {
         if (!result || !out_selection) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "result and out_selection are required");
-        mmrl_select_options defaults;
-        mmrl_select_options_init(&defaults);
-        if (!options) options = &defaults;
-        if (options->struct_size < sizeof(mmrl_select_options)) {
-            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "options were not set up with mmrl_select_options_init");
+        mmrl_select_options o;
+        mmrl_select_options_init(&o);
+        if (options) {
+            /* ABI 5 to 7 options end at flags; the fields after it keep their defaults. */
+            const std::size_t old_size = offsetof(mmrl_select_options, sub_langs);
+            if (options->struct_size < old_size) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "options were not set up with mmrl_select_options_init");
+            }
+            std::memcpy(&o, options, std::min(options->struct_size, sizeof o));
+            o.struct_size = sizeof o;
         }
-        *out_selection = mmrl::select(*result, *options).release();
+        *out_selection = mmrl::select(*result, o).release();
         return MMRL_OK;
     } catch (const mmrl::Error &e) {
         error = e.what();

@@ -558,7 +558,7 @@ static void test_info_model(void) {
         CHECK(str_eq(mmrl_result_string(result, "webpage_url_domain"), "catalog.example"));
         CHECK(str_eq(mmrl_result_string(result, "extractor"), "catalog"));
         CHECK(str_eq(mmrl_result_string(result, "extractor_key"), "Catalog"));
-        CHECK(str_eq(mmrl_result_string(result, "thumbnail"), "https://catalog.example/poster/42.jpg"));
+        CHECK(str_eq(mmrl_result_string(result, "thumbnail"), "https://catalog.example/thumb/42/large.jpg")); /* The last after sorting. */
         CHECK(mmrl_result_string(result, "view_count") == NULL); /* A number, not text. */
         CHECK(number_is(result, "duration", 3725.5));
         CHECK(number_is(result, "timestamp", 1700000000));
@@ -580,7 +580,7 @@ static void test_info_model(void) {
         CHECK(json_has(result, "\"tags\": [\"cats\", \"tests\"]"));
         CHECK(json_has(result, "\"chapters\": [{\"start_time\": 0.0, \"end_time\": 60.0, \"title\": \"Intro\"}, "
                                "{\"start_time\": 60.0, \"title\": \"Main\"}]"));
-        CHECK(json_has(result, "\"subtitles\": {\"de\": [{\"url\": \"https://catalog.example/subs/42.de.vtt\"}], \"en\": "));
+        CHECK(json_has(result, "\"subtitles\": {\"de\": [{\"url\": \"https://catalog.example/subs/42.de.vtt\", \"ext\": \"vtt\"}], \"en\": "));
         CHECK(json_has(result, "\"format_id\": \"720p\", \"format_note\": \"720p\", \"url\": \"https://catalog.example/media/42/720.mp4\", "
                                "\"ext\": \"mp4\", \"protocol\": \"https\", \"width\": 1280, \"height\": 720, \"fps\": 30.0"));
         CHECK(json_has(result, "\"format\": \"720p - 1280x720 (720p)\""));
