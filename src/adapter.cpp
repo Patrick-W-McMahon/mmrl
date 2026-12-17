@@ -702,6 +702,7 @@ struct LoadArgs {
     int extract_ref = LUA_NOREF;
     int search_ref = LUA_NOREF;
     int page_ref = LUA_NOREF;
+    int comments_ref = LUA_NOREF;
 };
 
 void open_sandbox(lua_State *L) {
@@ -837,6 +838,14 @@ int protected_load(lua_State *L) {
         } else {
             lua_pop(L, 1);
         }
+
+        lua_getfield(L, t, "comments");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_isfunction(L, -1)) return luaL_error(L, "'comments' must be a function");
+            args->comments_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+        } else {
+            lua_pop(L, 1);
+        }
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
@@ -878,6 +887,31 @@ int protected_run(lua_State *L) {
     return 0;
 }
 
+/* Calls the adapter's comments function with the video's URL and id. */
+struct CommentsArgs {
+    int function_ref;
+    std::string url;
+    std::string id;
+    std::optional<Value> comments;
+};
+
+int protected_comments(lua_State *L) {
+    auto *args = static_cast<CommentsArgs *>(lua_touserdata(L, 1));
+    try {
+        lua_rawgeti(L, LUA_REGISTRYINDEX, args->function_ref);
+        lua_pushlstring(L, args->url.data(), args->url.size());
+        lua_pushlstring(L, args->id.data(), args->id.size());
+        lua_call(L, 2, 1);
+        if (lua_isnil(L, -1)) return 0;
+        runtime_of(L)->failure = MMRL_ERR_INVALID_RESULT;
+        args->comments = read_comment_list(L);
+        runtime_of(L)->failure = MMRL_OK;
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
 }  // namespace
 
 Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_generic)
@@ -904,6 +938,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     search_ref_ = args.search_ref;
     page_ref_ = args.page_ref;
     has_page_ = page_ref_ != LUA_NOREF;
+    comments_ref_ = args.comments_ref;
 }
 
 Adapter::~Adapter() {
@@ -981,6 +1016,21 @@ std::optional<Extraction> Adapter::search(const std::string &query, std::optiona
 std::optional<Extraction> Adapter::page(const std::string &token, DiscoverContext &context) {
     if (page_ref_ == LUA_NOREF) throw Error(MMRL_ERR_INTERNAL, "adapter " + name_ + " has no page function");
     return run(page_ref_, {token}, std::nullopt, context);
+}
+
+std::optional<Value> Adapter::comments(const std::string &url, const std::string &id, DiscoverContext &context) {
+    if (comments_ref_ == LUA_NOREF) throw Error(MMRL_ERR_INTERNAL, "adapter " + name_ + " has no comments function");
+    struct ContextGuard {
+        Runtime &rt;
+        ~ContextGuard() { rt.context = nullptr; }
+    } guard{runtime_};
+    runtime_.context = &context;
+    CommentsArgs args;
+    args.function_ref = comments_ref_;
+    args.url = url;
+    args.id = id;
+    call(protected_comments, &args);
+    return std::move(args.comments);
 }
 
 const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view host) {

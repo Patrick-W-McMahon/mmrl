@@ -150,6 +150,20 @@ bool valid_header_value(std::string_view value) {
     return true;
 }
 
+CommentsAnswer get_comments(mmrl_instance &instance, const mmrl_result &result, const Value &info) {
+    CommentsAnswer answer;
+    mmrl::Adapter *adapter = result.adapter.empty() ? nullptr : adapter_by_name(instance, result.adapter);
+    if (!adapter || !adapter->has_comments()) return answer;
+    answer.supported = true;
+    answer.adapter = adapter->name();
+    const Value *page = info.find("webpage_url");
+    std::string url = page && page->is_string() ? page->as_string() : result.url.value_or(std::string());
+    const Value *id = info.find("id");
+    mmrl::DiscoverContext context = make_context(instance);
+    answer.comments = adapter->comments(url, id && id->is_string() ? id->as_string() : std::string(), context);
+    return answer;
+}
+
 }  // namespace mmrl
 
 extern "C" {

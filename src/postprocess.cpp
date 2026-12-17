@@ -367,6 +367,7 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
             return pp::split_chapters(ctx, i, force_keyframes);
         }));
     }
+    if (o.flags & MMRL_PP_XATTRS) steps.push_back(wrap("XAttrMetadata", pp::xattr_metadata));
 
     info.set("__files_to_move", pp::files_to_move_value(d.files_to_move));
     Chain(o, c).run(info, steps);

@@ -160,6 +160,8 @@ Files embed_thumbnail(Context &c, Value &info, bool already_have_thumbnail);
 Files modify_chapters(Context &c, Value &info, const ChapterRemoval &removal, bool force_keyframes, bool real_download);
 /* FFmpegSplitChaptersPP: --split-chapters, one file per chapter named by the "chapter" output template. */
 Files split_chapters(Context &c, Value &info, bool force_keyframes);
+/* XAttrMetadataPP: --xattrs, the Dublin Core and XDG extended attributes. */
+Files xattr_metadata(Context &c, Value &info);
 
 /* YoutubeDL._delete_downloaded_files: removes each file once, in order, and drops it from
    info["__files_to_move"]. With message, says "Deleting original file X (pass -k to keep)". */

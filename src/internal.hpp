@@ -212,6 +212,8 @@ struct Extraction {
 
 /* Reads the table at the top of the Lua stack. Raises a Lua error if it is not a valid result. */
 void read_extraction(lua_State *L, Extraction &out);
+/* Reads the list of comments at the top of the Lua stack. Raises a Lua error if it is not valid. */
+Value read_comment_list(lua_State *L);
 
 /* ---- Lua adapters (adapter.cpp) ---- */
 
@@ -236,6 +238,9 @@ public:
     std::optional<Extraction> extract(const std::string &url, DiscoverContext &context);
     std::optional<Extraction> search(const std::string &query, std::optional<long long> limit, DiscoverContext &context);
     std::optional<Extraction> page(const std::string &token, DiscoverContext &context);
+    /* The adapter's comments function (getcomments). Nothing when it returned nil (comments are off). */
+    bool has_comments() const noexcept { return comments_ref_ != -2; }
+    std::optional<Value> comments(const std::string &url, const std::string &id, DiscoverContext &context);
 
     /* Used by the Lua allocator, hook and host functions. */
     struct Runtime {
@@ -266,6 +271,7 @@ private:
     int search_ref_ = -2; /* LUA_NOREF. */
     int page_ref_ = -2;
     bool has_page_ = false;
+    int comments_ref_ = -2; /* LUA_NOREF. */
 };
 
 /* The first adapter that lists host, or nullptr. */
@@ -294,6 +300,16 @@ struct mmrl_result {
     std::optional<std::string> next_page;
     mutable std::optional<std::string> json; /* Filled in by the first mmrl_result_json call. */
 };
+
+namespace mmrl {
+/* An adapter's comments for a video result (getcomments). */
+struct CommentsAnswer {
+    bool supported = false;        /* The adapter has a comments function. */
+    std::string adapter;
+    std::optional<Value> comments; /* Nothing: comments are turned off for this video. */
+};
+CommentsAnswer get_comments(mmrl_instance &instance, const mmrl_result &result, const Value &info);
+}  // namespace mmrl
 
 struct mmrl_selection {
     struct Download {

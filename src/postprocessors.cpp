@@ -21,6 +21,12 @@
 #include <utility>
 #include <vector>
 
+#if defined(__linux__) || defined(__APPLE__)
+#include <cerrno>
+#include <cstring>
+#include <sys/xattr.h>
+#endif
+
 namespace fs = std::filesystem;
 
 namespace mmrl {
@@ -1288,6 +1294,110 @@ Files split_chapters(Context &c, Value &info, bool force_keyframes) {
         Value none = Value::object();
         delete_downloaded_files(c, none, {in_file}, false);
     }
+    return {};
+}
+
+
+namespace {
+
+/* write_xattr's XAttrMetadataError reasons. */
+enum class XattrResult { Ok, NoSpace, ValueTooLong, NotSupported, Unavailable };
+
+XattrResult write_xattr(const std::string &path, const std::string &key, const std::string &value) {
+#if defined(_WIN32)
+    /* NTFS alternate data streams, as yt-dlp writes them on Windows. */
+    fs::path stream = path_from_utf8(path);
+    stream += path_from_utf8(":" + key);
+    std::ofstream out(stream, std::ios::binary | std::ios::trunc);
+    if (!out) return XattrResult::NotSupported;
+    out.write(value.data(), static_cast<std::streamsize>(value.size()));
+    out.close();
+    return out ? XattrResult::Ok : XattrResult::NoSpace;
+#elif defined(__linux__) || defined(__APPLE__)
+#if defined(__APPLE__)
+    const int rc = setxattr(path.c_str(), key.c_str(), value.data(), value.size(), 0, 0);
+#else
+    const int rc = setxattr(path.c_str(), key.c_str(), value.data(), value.size(), 0);
+#endif
+    if (rc == 0) return XattrResult::Ok;
+    const int err = errno;
+#ifdef EDQUOT
+    if (err == EDQUOT) return XattrResult::NoSpace;
+#endif
+    if (err == ENOSPC) return XattrResult::NoSpace;
+    if (err == E2BIG || err == ERANGE) return XattrResult::ValueTooLong;
+    return XattrResult::NotSupported;
+#else
+    (void)path;
+    (void)key;
+    (void)value;
+    return XattrResult::Unavailable;
+#endif
+}
+
+/* hyphenate_date: "20240131" becomes "2024-01-31". */
+std::string hyphenate_date(const std::string &date) {
+    if (date.size() == 8 && std::all_of(date.begin(), date.end(), [](char ch) { return ch >= '0' && ch <= '9'; })) {
+        return date.substr(0, 4) + "-" + date.substr(4, 2) + "-" + date.substr(6, 2);
+    }
+    return date;
+}
+
+}  // namespace
+
+Files xattr_metadata(Context &c, Value &info) {
+    FFmpeg f(c, "XAttrMetadata");
+    const std::string filepath = required_str(info, "filepath");
+    std::error_code ec;
+    const auto mtime = fs::last_write_time(path_from_utf8(filepath), ec);
+    if (ec) throw PostProcessingError{"Unable to read " + filepath + ": " + ec.message()};
+    f.to_screen("Writing metadata to file's xattrs");
+    static const char *const kMapping[][2] = {
+        {"user.xdg.referrer.url", "webpage_url"},  {"user.dublincore.title", "title"},
+        {"user.dublincore.date", "upload_date"},   {"user.dublincore.contributor", "uploader"},
+        {"user.dublincore.format", "format"},      {"user.dublincore.description", "description"},
+        {"com.apple.metadata:kMDItemWhereFroms", "webpage_url"},
+    };
+    for (const auto &entry : kMapping) {
+        const std::string xattrname = entry[0];
+        const Value *v = info.find(entry[1]);
+        if (!v || v->is_null() || (v->is_string() && v->as_string().empty()) || (v->is_number() && v->as_double() == 0.0) ||
+            (v->type() == Value::Type::Bool && !v->as_bool())) {
+            continue;
+        }
+        std::string value = v->is_string() ? v->as_string() : python_str(*v);
+        if (std::string(entry[1]) == "upload_date") {
+            value = hyphenate_date(value);
+        } else if (xattrname == "com.apple.metadata:kMDItemWhereFroms") {
+#if !defined(__APPLE__)
+            continue; /* A colon in the name fails on NTFS and Linux. */
+#else
+            value = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                    "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
+                    "<plist version=\"1.0\">\n<array>\n\t<string>" + value + "</string>\n</array>\n</plist>";
+#endif
+        }
+        switch (write_xattr(filepath, xattrname, value)) {
+            case XattrResult::Ok: break;
+            case XattrResult::NoSpace:
+                f.warn("There's no disk space left, disk quota exceeded or filesystem xattr limit exceeded. Extended attribute \"" +
+                       xattrname + "\" was not written.");
+                break;
+            case XattrResult::ValueTooLong:
+                f.warn("Unable to write extended attribute \"" + xattrname + "\" due to too long values.");
+                break;
+            case XattrResult::NotSupported:
+#if defined(_WIN32)
+                throw PostProcessingError{"This filesystem doesn't support extended attributes. You need to use NTFS"};
+#else
+                throw PostProcessingError{
+                    "This filesystem doesn't support extended attributes. You may have to enable them in your \"/etc/fstab\""};
+#endif
+            case XattrResult::Unavailable:
+                throw PostProcessingError{"Couldn't find a way to set the xattrs on this system"};
+        }
+    }
+    restore_mtime(f, filepath, mtime);
     return {};
 }
 

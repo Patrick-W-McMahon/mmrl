@@ -22,7 +22,7 @@ return {
     local case = url:match("^https://dl%.example/watch/(.*)$")
     if case == nil then return nil end
     local base = { id = case, title = "Clip " .. case }
-    if case == "http" or case == "flaky" or case == "cut" or case == "norange" or case == "missing" or case == "empty" then
+    if case == "http" or case == "flaky" or case == "cut" or case == "norange" or case == "missing" or case == "empty" or case == "off" or case == "badcomment" then
       base.media = one("https://dl.example/files/" .. case .. ".bin")
     elseif case == "merge" then
       base.media = {
@@ -64,5 +64,14 @@ return {
       return nil
     end
     return base
+  end,
+  -- Asked only for --write-comments. nil turns comments off for that video.
+  comments = function(url, id)
+    if id == "off" then return nil end
+    if id == "badcomment" then return { { author = "No text" } } end
+    return {
+      { id = "c1", parent = "root", text = "First!", author = "Ann", timestamp = 1700000000, like_count = 3, is_pinned = true },
+      { id = "c2", parent = "c1", html = "<b>Reply</b> to " .. url, author_is_uploader = false },
+    }
   end,
 }

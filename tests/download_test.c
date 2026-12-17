@@ -1002,6 +1002,82 @@ static void test_postprocess_chapters(void) {
     remove(video);
 }
 
+/* --xattrs. The file system may not take them: then the message must say so. */
+static void test_xattrs(void) {
+    mmrl_download_options o;
+    mmrl_postprocess_options po;
+    progress_log plog;
+    pp_log log;
+    mmrl_download *d = NULL;
+    mmrl_status st;
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&o, &plog);
+    remove_outputs("Clip http [http].mp4");
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    if (!d) return;
+    pp_options_for(&po, &log);
+    po.fixup = MMRL_FIXUP_NEVER;
+    po.flags = MMRL_PP_XATTRS;
+    st = mmrl_postprocess(instance, d, &po);
+    CHECK(strstr(log.seen, "[XAttrMetadata] Writing metadata to file's xattrs") != NULL);
+    if (st == MMRL_OK) {
+        CHECK(strcmp(log.hooks, "XAttrMetadata:start XAttrMetadata:end ") == 0);
+    } else {
+        CHECK(st == MMRL_ERR_POSTPROCESS && strstr(mmrl_last_error(instance), "xattrs") == NULL &&
+              strstr(mmrl_last_error(instance), "extended attributes") != NULL);
+    }
+    mmrl_download_free(d);
+    remove_outputs("Clip http [http].mp4");
+}
+
+/* --write-comments through the adapter's comments function. */
+static void test_comments(void) {
+    const char *cases[] = {"http", "off", "badcomment"};
+    int i;
+    for (i = 0; i < 3; ++i) {
+        char url[256];
+        mmrl_result *result = NULL;
+        mmrl_selection *selection = NULL;
+        mmrl_select_options so;
+        pp_log slog;
+        const char *json;
+        snprintf(url, sizeof url, "https://dl.example/watch/%s", cases[i]);
+        CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_OK);
+        if (!result) continue;
+        mmrl_select_options_init(&so);
+        /* Without the flag the comments function is not called. */
+        CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+        if (selection) CHECK(strstr(mmrl_selection_json(selection), "\"comments\"") == NULL);
+        mmrl_selection_free(selection);
+        selection = NULL;
+        memset(&slog, 0, sizeof slog);
+        so.flags = MMRL_SELECT_GET_COMMENTS;
+        so.log = on_pp_log;
+        so.log_user_data = &slog;
+        if (i == 2) {
+            CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_ERR_INVALID_RESULT);
+            CHECK(strstr(mmrl_last_error(instance), "comments[1] needs text or html") != NULL);
+            mmrl_result_free(result);
+            continue;
+        }
+        CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+        mmrl_result_free(result);
+        if (!selection) continue;
+        json = mmrl_selection_json(selection);
+        if (i == 0) {
+            CHECK(strstr(slog.seen, "[downloads] Extracted 2 comments") != NULL);
+            CHECK(strstr(json, "\"comment_count\": 2") != NULL || strstr(json, "\"comment_count\":2") != NULL);
+            CHECK(strstr(json, "\"First!\"") != NULL && strstr(json, "\"is_pinned\": true") != NULL);
+            CHECK(strstr(json, "to https://dl.example/watch/http") != NULL);
+        } else {
+            CHECK(strstr(slog.seen, "Extracted") == NULL);
+            CHECK(strstr(json, "\"comments\": null") != NULL || strstr(json, "\"comments\":null") != NULL);
+        }
+        mmrl_selection_free(selection);
+    }
+}
+
 /* Checks that need no ffmpeg. */
 static void test_postprocess_options(void) {
     mmrl_postprocess_options o;
@@ -1393,6 +1469,8 @@ int main(void) {
     test_postprocess_options();
     test_metadata_actions();
     test_chapter_options();
+    test_xattrs();
+    test_comments();
     test_extra_files();
     make_real_media();
     if (have_ffmpeg) {

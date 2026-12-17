@@ -25,6 +25,7 @@ constexpr std::size_t kMaxEntries = 10000;
 constexpr std::size_t kMaxListItems = 1024;
 constexpr std::size_t kMaxThumbnails = 256;
 constexpr std::size_t kMaxChapters = 4096;
+constexpr std::size_t kMaxComments = 100000;
 constexpr std::size_t kMaxLanguages = 512;
 constexpr std::size_t kMaxTracks = 32;
 constexpr std::size_t kMaxSubtitleData = std::size_t(4) << 20;
@@ -53,6 +54,7 @@ enum class Kind {
     Thumbnails,
     Chapters,
     Subtitles,
+    Comments,
 };
 
 struct FieldSpec {
@@ -103,6 +105,7 @@ const FieldSpec kMetadata[] = {
     {"categories", Kind::TextList},
     {"cast", Kind::TextList},
     {"chapters", Kind::Chapters},
+    {"comments", Kind::Comments},
     {"subtitles", Kind::Subtitles},
     {"automatic_captions", Kind::Subtitles},
     {"series", Kind::Text},
@@ -404,6 +407,47 @@ Value read_subtitles(lua_State *L, const std::string &path) {
     return languages;
 }
 
+/* comments: yt-dlp's comment fields. Each needs text or html. */
+Value read_comments(lua_State *L, const std::string &path) {
+    static const FieldSpec kFields[] = {
+        {"id", Kind::Id},          {"parent", Kind::Id},          {"text", Kind::LongText},
+        {"html", Kind::LongText},  {"author", Kind::Text},        {"author_id", Kind::Text},
+        {"author_thumbnail", Kind::Url}, {"author_url", Kind::Url}, {"timestamp", Kind::Timestamp},
+        {"like_count", Kind::Count}, {"dislike_count", Kind::Count}, {"start_time", Kind::Seconds},
+        {"end_time", Kind::Seconds},
+    };
+    static const char *const kFlags[] = {"author_is_verified", "author_is_uploader", "is_favorited", "is_pinned"};
+    Value list = Value::array();
+    int t = lua_gettop(L);
+    if (!lua_istable(L, t)) bad(L, path, "must be a list of comments");
+    for_each_item(L, t, path, kMaxComments, [&](std::size_t i) {
+        std::string item_path = index_path(path, i);
+        int item = lua_gettop(L);
+        if (!lua_istable(L, item)) bad(L, item_path, "must be a table");
+        Value comment = Value::object();
+        for_each_field(L, item, item_path, [&](const std::string &key) {
+            std::string p = join(item_path, key);
+            for (const FieldSpec &f : kFields) {
+                if (key == f.name) {
+                    comment.set(key, read_metadata_value(L, f, p));
+                    return;
+                }
+            }
+            for (const char *flag : kFlags) {
+                if (key == flag) {
+                    if (!lua_isboolean(L, -1)) bad(L, p, "must be true or false");
+                    comment.set(key, Value::boolean(lua_toboolean(L, -1) != 0));
+                    return;
+                }
+            }
+            bad(L, p, "is not a comment field");
+        });
+        if (!comment.find("text") && !comment.find("html")) bad(L, item_path, "needs text or html");
+        list.push(std::move(comment));
+    });
+    return list;
+}
+
 Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string &path) {
     switch (spec.kind) {
         case Kind::Text:
@@ -455,6 +499,7 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
         case Kind::Thumbnails: return read_thumbnails(L, path);
         case Kind::Chapters: return read_chapters(L, path);
         case Kind::Subtitles: return read_subtitles(L, path);
+        case Kind::Comments: return read_comments(L, path);
     }
     bad(L, path, "has an unknown kind");
 }
@@ -689,6 +734,8 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
 }
 
 }  // namespace
+
+Value read_comment_list(lua_State *L) { return read_comments(L, "comments"); }
 
 void read_extraction(lua_State *L, Extraction &out) {
     int t = lua_gettop(L);

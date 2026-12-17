@@ -301,6 +301,9 @@ typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *m
 #define MMRL_SELECT_WRITE_SUBS 0x40u         /* --write-subs (ABI 8) */
 #define MMRL_SELECT_WRITE_AUTO_SUBS 0x80u    /* --write-auto-subs (ABI 8) */
 #define MMRL_SELECT_ALL_SUBS 0x100u          /* --all-subs (ABI 8) */
+/* --write-comments (ABI 8): ask the adapter's comments function, and keep the
+   comments in the info JSON with comment_count, as yt-dlp's getcomments does. */
+#define MMRL_SELECT_GET_COMMENTS 0x200u
 
 /*
  * --parse-metadata and --replace-in-metadata (added in ABI 8). Each runs at
@@ -541,6 +544,7 @@ typedef enum mmrl_fixup_policy {
 #define MMRL_PP_NO_EMBED_INFO_JSON 0x400u /* --no-embed-info-json. Neither flag: attach a written one with --embed-metadata. */
 #define MMRL_PP_SPLIT_CHAPTERS 0x800u    /* --split-chapters: one file per chapter, named by the "chapter" output template. */
 #define MMRL_PP_FORCE_KEYFRAMES_AT_CUTS 0x1000u /* --force-keyframes-at-cuts: re-encode so cuts and splits are exact. */
+#define MMRL_PP_XATTRS 0x2000u           /* --xattrs: extended attributes on Linux and macOS, alternate streams on NTFS. */
 
 typedef enum mmrl_pp_status {
     MMRL_PP_STARTED = 0,

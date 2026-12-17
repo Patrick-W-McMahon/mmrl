@@ -213,8 +213,23 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
         info.set("formats", std::move(formats));
         const MetadataLogger log = metadata_log(options.log, options.log_user_data);
         run_metadata_actions(*actions, "pre_process", info, log);
-        run_metadata_actions(*actions, "after_filter", info, log);
     }
+    if (options.flags & MMRL_SELECT_GET_COMMENTS) {
+        /* post_extract: yt-dlp fetches comments after the match filter and before the after_filter stage. */
+        CommentsAnswer answer = get_comments(instance, result, info);
+        if (answer.supported) {
+            if (answer.comments) {
+                const std::size_t n = answer.comments->items().size();
+                log_to(options, MMRL_LOG_INFO, "[" + answer.adapter + "] Extracted " + std::to_string(n) + " comments");
+                info.set("comments", std::move(*answer.comments));
+                info.set("comment_count", Value::integer(static_cast<std::int64_t>(n)));
+            } else {
+                info.set("comments", Value());
+                info.set("comment_count", Value());
+            }
+        }
+    }
+    if (!actions->empty()) run_metadata_actions(*actions, "after_filter", info, metadata_log(options.log, options.log_user_data));
     if (!sponsor_query.empty()) run_sponsorblock(instance, info, sponsor_query, sponsor_api, options);
     out->metadata_actions = actions;
     out->sponsorblock_query = !sponsor_query.empty();
