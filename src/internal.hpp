@@ -2,6 +2,7 @@
 #define MMRL_INTERNAL_HPP
 
 #include "mmrl/mmrl.h"
+#include "value.hpp"
 
 #include <cstddef>
 #include <memory>
@@ -103,12 +104,18 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
 extern const unsigned char kGenericLua[];
 extern const std::size_t kGenericLuaSize;
 
+class Adapter;
+
 /* Lives for one mmrl_discover call. */
 struct DiscoverContext {
     const Fetcher *fetcher = nullptr;
     const Limits *limits = nullptr;
+    const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
     std::size_t fetch_count = 0;
 };
+
+/* True if s is well-formed UTF-8 (no overlongs, surrogates or values past U+10FFFF). */
+bool is_valid_utf8(std::string_view s);
 
 struct MediaCandidate {
     mmrl_media_kind kind = MMRL_MEDIA_VIDEO;
@@ -120,12 +127,32 @@ struct MediaCandidate {
     int height = 0;
     double bitrate_kbps = 0.0;
     std::string protocol; /* "http", "hls" or "dash". Filled in if the adapter left it out. */
+    std::optional<std::string> vcodec;
+    std::optional<std::string> acodec;
+    double fps = 0.0;
+    double abr_kbps = 0.0;
+    double vbr_kbps = 0.0;
+    int asr = 0;
+    int audio_channels = 0;
+    unsigned long long filesize = 0;
+    unsigned long long filesize_approx = 0;
+    std::optional<std::string> format_note;
+    std::optional<std::string> language;
 };
 
+/* What an adapter function returned, checked (result_reader.cpp). */
 struct Extraction {
-    std::optional<std::string> title;
-    std::vector<MediaCandidate> media;
+    enum class Type { Video, Playlist, Url };
+    Type type = Type::Video;
+    Value info = Value::object();         /* Metadata fields, as yt-dlp names them. */
+    std::vector<MediaCandidate> media;    /* Video only. */
+    std::vector<Extraction> entries;      /* Playlist only: videos and "url" entries. */
+    std::optional<std::string> url;       /* Url only: where the media is. */
+    std::optional<std::string> next_page; /* Playlist only: token for the adapter's page function. */
 };
+
+/* Reads the table at the top of the Lua stack. Raises a Lua error if it is not a valid result. */
+void read_extraction(lua_State *L, Extraction &out);
 
 /* ---- Lua adapters (adapter.cpp) ---- */
 
@@ -143,8 +170,13 @@ public:
     const std::vector<std::string> &hosts() const noexcept { return hosts_; }
     bool handles(std::string_view host) const;
 
-    /* Runs the adapter's extract function. Returns nothing if it found no media. Throws Error. */
+    const std::string &search_prefix() const noexcept { return search_prefix_; } /* Empty: no search. */
+    bool has_page() const noexcept { return has_page_; }
+
+    /* Run the adapter's functions. Return nothing if it returned nil. Throw Error. */
     std::optional<Extraction> extract(const std::string &url, DiscoverContext &context);
+    std::optional<Extraction> search(const std::string &query, std::optional<long long> limit, DiscoverContext &context);
+    std::optional<Extraction> page(const std::string &token, DiscoverContext &context);
 
     /* Used by the Lua allocator, hook and host functions. */
     struct Runtime {
@@ -161,6 +193,8 @@ public:
 private:
     /* Runs fn(args) under lua_pcall with fresh limits. Throws Error on failure. */
     void call(int (*fn)(lua_State *), void *args);
+    std::optional<Extraction> run(int function_ref, std::vector<std::optional<std::string>> strings,
+                                  std::optional<long long> integer, DiscoverContext &context);
 
     std::string file_name_;
     std::string name_;
@@ -168,8 +202,15 @@ private:
     Limits limits_;
     Runtime runtime_;
     lua_State *L_ = nullptr;
+    std::string search_prefix_;
     int extract_ref_ = -1;
+    int search_ref_ = -2; /* LUA_NOREF. */
+    int page_ref_ = -2;
+    bool has_page_ = false;
 };
+
+/* The first adapter that lists host, or nullptr. */
+const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view host);
 
 }  // namespace mmrl
 
@@ -184,12 +225,34 @@ struct mmrl_instance {
 };
 
 struct mmrl_result {
-    std::string adapter;
-    std::string url;
-    std::optional<std::string> title;
+    mmrl_result_kind kind = MMRL_RESULT_VIDEO;
+    std::string adapter;                 /* Empty when unknown (a "url" entry no adapter handles). */
+    std::optional<std::string> url;      /* See mmrl_result_url. */
+    mmrl::Value info = mmrl::Value::object(); /* Every metadata field, derived ones included. */
     std::vector<mmrl::MediaCandidate> candidates;
-    std::vector<mmrl_media> media; /* Points into candidates. */
+    std::vector<mmrl_media> media;       /* Points into candidates. */
+    std::vector<std::unique_ptr<mmrl_result>> entries;
+    std::optional<std::string> next_page;
+    mutable std::optional<std::string> json; /* Filled in by the first mmrl_result_json call. */
 };
+
+namespace mmrl {
+
+/* Where a result came from, for the fields MMRL works out itself. */
+struct ResultOrigin {
+    std::string adapter;                    /* Adapter that returned it. */
+    std::string url;                        /* What mmrl_result_url returns at the top level. */
+    std::optional<std::string> webpage_url; /* The page the media is on, when it is a page. */
+    std::string original_url;               /* What the caller passed to mmrl_discover. */
+};
+
+/* Assigns format ids and protocols, then builds the C result (result.cpp). Throws Error. */
+std::unique_ptr<mmrl_result> build_result(Extraction &&extraction, const ResultOrigin &origin, const mmrl_instance &instance);
+
+/* yt-dlp-compatible JSON for a result (result.cpp). */
+std::string result_json(const mmrl_result &result);
+
+}  // namespace mmrl
 
 struct mmrl_fetch_sink {
     /* Request. */

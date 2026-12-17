@@ -1,6 +1,7 @@
 /* The public C API. No C++ exception crosses this boundary. */
 #include "internal.hpp"
 
+#include <algorithm>
 #include <cctype>
 #include <cstring>
 #include <new>
@@ -31,65 +32,6 @@ std::optional<std::string> config_string(const char *value, const char *what) {
     return s;
 }
 
-const char *kind_name(mmrl_media_kind kind) {
-    switch (kind) {
-        case MMRL_MEDIA_VIDEO: return "video";
-        case MMRL_MEDIA_AUDIO: return "audio";
-        case MMRL_MEDIA_IMAGE: return "image";
-    }
-    return "media";
-}
-
-/* Assigns missing format ids and rejects duplicates. */
-void finish_format_ids(std::vector<mmrl::MediaCandidate> &media) {
-    std::set<std::string> used;
-    for (const auto &m : media) {
-        if (m.format_id.empty()) continue;
-        if (!used.insert(m.format_id).second) {
-            throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "format_id '" + m.format_id + "' is used more than once");
-        }
-    }
-    std::size_t next[4] = {1, 1, 1, 1}; /* Numbered per kind: video-1, video-2, audio-1. */
-    for (auto &m : media) {
-        if (!m.format_id.empty()) continue;
-        std::size_t &counter = next[static_cast<int>(m.kind) & 3];
-        std::string id;
-        do {
-            id = std::string(kind_name(m.kind)) + "-" + std::to_string(counter++);
-        } while (used.count(id));
-        used.insert(id);
-        m.format_id = id;
-    }
-}
-
-/* Fills in protocol from the extension or media type when the adapter left it out. */
-void finish_protocols(std::vector<mmrl::MediaCandidate> &media) {
-    for (auto &m : media) {
-        if (!m.protocol.empty()) continue;
-        std::string mime = m.mime_type ? *m.mime_type : std::string();
-        for (char &c : mime) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        std::string ext = m.ext ? *m.ext : std::string();
-        if (ext.empty()) {
-            std::optional<mmrl::Url> url = mmrl::parse_http_url(m.url);
-            if (url) {
-                std::string_view path = url->path;
-                std::size_t slash = path.rfind('/');
-                std::string_view last = slash == std::string_view::npos ? path : path.substr(slash + 1);
-                std::size_t dot = last.rfind('.');
-                if (dot != std::string_view::npos) ext = std::string(last.substr(dot + 1));
-                for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-            }
-        }
-        if (ext == "m3u8" || mime.find("mpegurl") != std::string::npos) {
-            m.protocol = "hls";
-        } else if (ext == "mpd" || mime == "application/dash+xml") {
-            m.protocol = "dash";
-        } else {
-            m.protocol = "http";
-        }
-    }
-}
-
 template <typename Fn>
 mmrl_status guarded(std::string &error_out, Fn &&fn) {
     try {
@@ -109,6 +51,81 @@ mmrl_status guarded(std::string &error_out, Fn &&fn) {
         error_out = "unexpected internal error";
         return MMRL_ERR_INTERNAL;
     }
+}
+
+
+constexpr int kMaxUrlHops = 3;
+constexpr long long kMaxSearchResults = 10000;
+constexpr int kMaxAutoPages = 1000;
+
+/* A parsed search target such as "exsearch10:cats". */
+struct SearchTarget {
+    const mmrl::Adapter *adapter = nullptr;
+    std::string query;
+    std::optional<long long> limit; /* Nothing: "all", page by page. */
+};
+
+/* Returns a search if target names an adapter's search prefix. Throws for a malformed one. */
+std::optional<SearchTarget> parse_search(const mmrl_instance &instance, const std::string &target) {
+    std::size_t colon = target.find(':');
+    if (colon == std::string::npos || colon == 0) return std::nullopt;
+    std::string head = target.substr(0, colon);
+    for (char c : head) {
+        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')) return std::nullopt;
+    }
+    if (head == "http" || head == "https") return std::nullopt;
+    if (target.compare(colon + 1, 2, "//") == 0) return std::nullopt; /* A URL with another scheme. */
+
+    for (const auto &adapter : instance.adapters) {
+        const std::string &prefix = adapter->search_prefix();
+        if (prefix.empty() || head.compare(0, prefix.size(), prefix) != 0) continue;
+        std::string count = head.substr(prefix.size());
+        SearchTarget search;
+        search.adapter = adapter.get();
+        if (count.empty()) {
+            search.limit = 1;
+        } else if (count == "all") {
+            search.limit = std::nullopt;
+        } else if (count.size() <= 6 && std::all_of(count.begin(), count.end(), [](char c) { return c >= '0' && c <= '9'; })) {
+            long long n = std::stoll(count);
+            if (n < 1 || n > kMaxSearchResults) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "a search asks for 1 to " + std::to_string(kMaxSearchResults) + " results");
+            }
+            search.limit = n;
+        } else {
+            continue;
+        }
+        search.query = target.substr(colon + 1);
+        if (search.query.empty() || search.query.size() > 1024 || !mmrl::is_valid_utf8(search.query) ||
+            std::any_of(search.query.begin(), search.query.end(), [](char c) { return static_cast<unsigned char>(c) < 0x20; })) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "a search query must be 1 to 1024 bytes of text on one line");
+        }
+        return search;
+    }
+    throw mmrl::Error(MMRL_ERR_UNSUPPORTED, "no adapter offers the search prefix in '" + head + ":'");
+}
+
+mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
+    mmrl::DiscoverContext context;
+    context.fetcher = &instance.fetcher;
+    context.limits = &instance.limits;
+    context.adapters = &instance.adapters;
+    return context;
+}
+
+/* Checks what only the caller of an adapter function can check. */
+void check_paging(const mmrl::Adapter &adapter, const mmrl::Extraction &ext) {
+    if (ext.next_page && !adapter.has_page()) {
+        throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + adapter.name() + " returned next_page but has no page function");
+    }
+}
+
+mmrl::Adapter *adapter_by_name(const mmrl_instance &instance, const std::string &name) {
+    for (const auto &adapter : instance.adapters) {
+        if (adapter->name() == name) return adapter.get();
+    }
+    if (instance.generic && instance.generic->name() == name) return instance.generic.get();
+    return nullptr;
 }
 
 }  // namespace
@@ -138,6 +155,8 @@ bool valid_header_value(std::string_view value) {
 extern "C" {
 
 unsigned int mmrl_abi_version(void) { return MMRL_ABI_VERSION; }
+
+const char *mmrl_version(void) { return MMRL_VERSION_STRING; }
 
 const char *mmrl_status_string(mmrl_status status) {
     switch (status) {
@@ -211,6 +230,11 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
                     throw mmrl::Error(MMRL_ERR_ADAPTER, "adapters " + other->file_name() + " and " + file.name +
                                                             " are both named '" + adapter->name() + "'");
                 }
+                const std::string &a = other->search_prefix(), &b = adapter->search_prefix();
+                if (!a.empty() && !b.empty() && (a.compare(0, b.size(), b) == 0 || b.compare(0, a.size(), a) == 0)) {
+                    throw mmrl::Error(MMRL_ERR_ADAPTER, "adapters " + other->file_name() + " and " + file.name +
+                                                            " have overlapping search prefixes '" + a + "' and '" + b + "'");
+                }
             }
             instance->adapters.push_back(std::move(adapter));
         }
@@ -233,86 +257,153 @@ const char *mmrl_adapter_name(const mmrl_instance *instance, size_t index) {
     return instance->adapters[index]->name().c_str();
 }
 
-mmrl_status mmrl_discover(mmrl_instance *instance, const char *url, mmrl_result **out_result) {
+const char *mmrl_adapter_search_prefix(const mmrl_instance *instance, size_t index) {
+    if (!instance || index >= instance->adapters.size()) return nullptr;
+    const std::string &prefix = instance->adapters[index]->search_prefix();
+    return prefix.empty() ? nullptr : prefix.c_str();
+}
+
+mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_result **out_result) {
     if (out_result) *out_result = nullptr;
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    mmrl_result *created = nullptr;
+    std::unique_ptr<mmrl_result> created;
     mmrl_status status = guarded(instance->last_error, [&] {
-        if (!url || !out_result) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "url and out_result are required");
-        std::optional<mmrl::Url> parsed = mmrl::parse_http_url(url);
-        if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s) URL");
+        if (!target || !out_result) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "target and out_result are required");
+        std::string input(target);
+        mmrl::DiscoverContext context = make_context(*instance);
+
+        if (std::optional<SearchTarget> search = parse_search(*instance, input)) {
+            const mmrl::Adapter &adapter = *search->adapter;
+            std::optional<mmrl::Extraction> ext = const_cast<mmrl::Adapter &>(adapter).search(search->query, search->limit, context);
+            if (!ext) {
+                ext.emplace();
+                ext->type = mmrl::Extraction::Type::Playlist;
+            }
+            if (ext->type != mmrl::Extraction::Type::Playlist) {
+                throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + adapter.name() + ": search must return a playlist");
+            }
+            check_paging(adapter, *ext);
+            if (search->limit) {
+                /* Page until there are enough entries, then stop: the result is complete. */
+                std::size_t want = static_cast<std::size_t>(*search->limit);
+                for (int pages = 0; ext->entries.size() < want && ext->next_page && pages < kMaxAutoPages; ++pages) {
+                    std::optional<mmrl::Extraction> more = const_cast<mmrl::Adapter &>(adapter).page(*ext->next_page, context);
+                    if (!more || more->type != mmrl::Extraction::Type::Playlist) {
+                        if (more) throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + adapter.name() + ": page must return a playlist");
+                        break;
+                    }
+                    if (more->entries.empty()) break;
+                    for (auto &entry : more->entries) ext->entries.push_back(std::move(entry));
+                    ext->next_page = std::move(more->next_page);
+                }
+                if (ext->entries.size() > want) ext->entries.resize(want);
+                ext->next_page.reset();
+            }
+            if (!ext->info.find("id")) ext->info.set("id", mmrl::Value::string(search->query));
+            if (!ext->info.find("title")) ext->info.set("title", mmrl::Value::string(search->query));
+            mmrl::ResultOrigin origin;
+            origin.adapter = adapter.name();
+            origin.url = input;
+            origin.original_url = input;
+            created = mmrl::build_result(std::move(*ext), origin, *instance);
+            return;
+        }
+
+        std::optional<mmrl::Url> parsed = mmrl::parse_http_url(input);
+        if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s) URL or a search");
         std::string page = parsed->str();
+        std::set<std::string> visited;
 
-        mmrl::Adapter *match = nullptr;
-        for (const auto &adapter : instance->adapters) {
-            if (adapter->handles(parsed->host)) {
-                match = adapter.get();
-                break;
+        for (int hop = 0;; ++hop) {
+            visited.insert(page);
+            std::optional<mmrl::Url> here = mmrl::parse_http_url(page);
+            mmrl::Adapter *match = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, here->host));
+            bool generic = false;
+            if (!match) {
+                if (!instance->generic || !instance->fetcher.fetch) {
+                    throw mmrl::Error(MMRL_ERR_UNSUPPORTED, "no adapter handles " + here->host);
+                }
+                match = instance->generic.get();
+                generic = true;
             }
-        }
-        bool generic = false;
-        if (!match) {
-            if (!instance->generic || !instance->fetcher.fetch) {
-                throw mmrl::Error(MMRL_ERR_UNSUPPORTED, "no adapter handles " + parsed->host);
-            }
-            match = instance->generic.get();
-            generic = true;
-        }
 
-        mmrl::DiscoverContext context;
-        context.fetcher = &instance->fetcher;
-        context.limits = &instance->limits;
-        std::optional<mmrl::Extraction> extraction = match->extract(page, context);
-        if (!extraction || extraction->media.empty()) {
-            if (generic) {
-                throw mmrl::Error(MMRL_ERR_UNSUPPORTED,
-                                  "no adapter handles " + parsed->host + ", and generic discovery found no media at " + page);
+            std::optional<mmrl::Extraction> ext = match->extract(page, context);
+            bool empty = !ext || (ext->type == mmrl::Extraction::Type::Video && ext->media.empty()) ||
+                         (ext->type == mmrl::Extraction::Type::Playlist && ext->entries.empty() && !ext->next_page);
+            if (empty) {
+                if (generic) {
+                    throw mmrl::Error(MMRL_ERR_UNSUPPORTED,
+                                      "no adapter handles " + here->host + ", and generic discovery found no media at " + page);
+                }
+                throw mmrl::Error(MMRL_ERR_NO_MEDIA, "adapter " + match->name() + " found no media at " + page);
             }
-            throw mmrl::Error(MMRL_ERR_NO_MEDIA, "adapter " + match->name() + " found no media at " + page);
-        }
-        finish_format_ids(extraction->media);
-        finish_protocols(extraction->media);
+            check_paging(*match, *ext);
 
-        auto result = std::make_unique<mmrl_result>();
-        result->adapter = match->name();
-        result->url = page;
-        result->title = std::move(extraction->title);
-        result->candidates = std::move(extraction->media);
-        result->media.reserve(result->candidates.size());
-        for (const mmrl::MediaCandidate &c : result->candidates) {
-            mmrl_media m{};
-            m.kind = c.kind;
-            m.url = c.url.c_str();
-            m.format_id = c.format_id.c_str();
-            m.ext = c.ext ? c.ext->c_str() : nullptr;
-            m.mime_type = c.mime_type ? c.mime_type->c_str() : nullptr;
-            m.width = c.width;
-            m.height = c.height;
-            m.bitrate_kbps = c.bitrate_kbps;
-            m.protocol = c.protocol.c_str();
-            result->media.push_back(m);
+            if (ext->type == mmrl::Extraction::Type::Url) {
+                /* An embed or a redirect to another page: discover that page instead. */
+                const std::string &next = *ext->url;
+                if (visited.count(next)) {
+                    throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + match->name() + " points back to " + next);
+                }
+                if (hop + 1 >= kMaxUrlHops) {
+                    throw mmrl::Error(MMRL_ERR_LIMIT, "followed " + std::to_string(kMaxUrlHops) + " pages from " + input +
+                                                          " without reaching media");
+                }
+                page = next;
+                continue;
+            }
+
+            mmrl::ResultOrigin origin;
+            origin.adapter = match->name();
+            origin.url = parsed->str();
+            origin.webpage_url = page;
+            origin.original_url = parsed->str();
+            created = mmrl::build_result(std::move(*ext), origin, *instance);
+            return;
         }
-        created = result.release();
     });
-    if (status == MMRL_OK) *out_result = created;
+    if (status == MMRL_OK) *out_result = created.release();
     return status;
 }
 
-void mmrl_result_free(mmrl_result *result) { delete result; }
-
-const char *mmrl_result_adapter(const mmrl_result *result) { return result ? result->adapter.c_str() : nullptr; }
-
-const char *mmrl_result_url(const mmrl_result *result) { return result ? result->url.c_str() : nullptr; }
-
-const char *mmrl_result_title(const mmrl_result *result) {
-    return result && result->title ? result->title->c_str() : nullptr;
-}
-
-size_t mmrl_result_media_count(const mmrl_result *result) { return result ? result->media.size() : 0; }
-
-const mmrl_media *mmrl_result_media(const mmrl_result *result, size_t index) {
-    if (!result || index >= result->media.size()) return nullptr;
-    return &result->media[index];
+mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playlist, mmrl_result **out_next) {
+    if (out_next) *out_next = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::unique_ptr<mmrl_result> created;
+    mmrl_status status = guarded(instance->last_error, [&] {
+        if (!playlist || !out_next) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "playlist and out_next are required");
+        if (playlist->kind != MMRL_RESULT_PLAYLIST || !playlist->next_page) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "the result is not a playlist with more pages");
+        }
+        mmrl::Adapter *adapter = adapter_by_name(*instance, playlist->adapter);
+        if (!adapter || !adapter->has_page()) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "this instance has no adapter '" + playlist->adapter + "' that pages");
+        }
+        mmrl::DiscoverContext context = make_context(*instance);
+        std::optional<mmrl::Extraction> ext = adapter->page(*playlist->next_page, context);
+        if (!ext) {
+            ext.emplace();
+            ext->type = mmrl::Extraction::Type::Playlist;
+        }
+        if (ext->type != mmrl::Extraction::Type::Playlist) {
+            throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + adapter->name() + ": page must return a playlist");
+        }
+        check_paging(*adapter, *ext);
+        /* A page inherits what it does not restate from the playlist. */
+        for (const char *key : {"id", "title"}) {
+            const mmrl::Value *v = playlist->info.find(key);
+            if (v && !ext->info.find(key)) ext->info.set(key, *v);
+        }
+        mmrl::ResultOrigin origin;
+        origin.adapter = adapter->name();
+        origin.url = playlist->url ? *playlist->url : std::string();
+        if (const mmrl::Value *page = playlist->info.find("webpage_url")) origin.webpage_url = page->as_string();
+        const mmrl::Value *original = playlist->info.find("original_url");
+        origin.original_url = original ? original->as_string() : origin.url;
+        created = mmrl::build_result(std::move(*ext), origin, *instance);
+    });
+    if (status == MMRL_OK) *out_next = created.release();
+    return status;
 }
 
 int mmrl_has_builtin_transport(void) { return mmrl::builtin_transport_available() ? 1 : 0; }

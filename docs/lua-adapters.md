@@ -13,7 +13,7 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with three fields:
+The file returns a table with `name`, `hosts` and `extract`, and optionally `search_prefix`, `search` and `page`:
 
 ```lua
 return {
@@ -46,16 +46,53 @@ return {
 }
 ```
 
-When several adapters list the same host, the first file in name order wins. A URL whose host no adapter lists gets `MMRL_ERR_UNSUPPORTED` for now; generic discovery comes in [milestone 2](roadmap.md).
+When several adapters list the same host, the first file in name order wins. A URL whose host no adapter lists goes to [generic discovery](#generic-discovery).
 
-## Result fields
+## Results
 
-| Field | Type | Notes |
+An adapter function returns `nil` for "nothing here", or a table whose `type` says what it found. The fields follow yt-dlp's info dictionary, so MMRL's JSON reads like yt-dlp's.
+
+| `type` | Meaning | Required fields |
 | --- | --- | --- |
-| `title` | string, optional | Valid UTF-8, at most 4096 bytes |
-| `media` | list | One table per candidate. An empty or missing list means no media. |
+| `"video"` (the default) | One item with media candidates. Audio-only items are videos too, as in yt-dlp. | `media`, a non-empty list |
+| `"playlist"` | A list of entries: a playlist, a channel, search results. | `entries`, a list of videos and `"url"` entries |
+| `"url"` | "The media is over there": an embedded player, a short link, a playlist item. | `url` |
 
-Each media entry:
+At the top level, MMRL follows a `"url"` result: it discovers that page with the adapter that handles it (or generic discovery), up to three pages deep, and refuses a URL that points back to a page already visited. Inside a playlist, `"url"` entries stay as they are and the host discovers the ones it wants.
+
+MMRL rejects a field it does not know, and any value that breaks the rules below, with `MMRL_ERR_INVALID_RESULT` and a message naming the field, such as `media[2].vcodec must be a codec name`.
+
+### Metadata
+
+Any result or entry may carry these fields. Text is valid UTF-8 on one line unless the table says otherwise.
+
+| Field | Type |
+| --- | --- |
+| `id`, `display_id` | Text, at most 256 bytes. When `id` is missing, MMRL uses the last part of the page URL without its extension, as yt-dlp does. |
+| `title`, `alt_title` | Text, at most 4096 bytes |
+| `description` | Text with line breaks, at most 64 KiB |
+| `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `season`, `episode`, `track`, `artist`, `album`, `album_artist`, `composer`, `genre` | Text, at most 1024 bytes |
+| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL. `webpage_url` is for playlist entries; MMRL sets it on the top-level result. |
+| `language` | Language tag such as `"en"` or `"pt-BR"` |
+| `timestamp`, `release_timestamp`, `modified_timestamp` | Whole seconds since 1970-01-01 UTC. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
+| `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
+| `duration` | Seconds, a number. MMRL adds `duration_string`. |
+| `view_count`, `concurrent_view_count`, `like_count`, `dislike_count`, `repost_count`, `comment_count`, `channel_follower_count`, `episode_number` | Whole number |
+| `release_year`, `season_number`, `track_number`, `disc_number` | Whole number up to 10000 |
+| `age_limit` | Whole number, 0 to 120 |
+| `average_rating` | Number, 0 to 100 |
+| `live_status` | `"not_live"`, `"is_live"`, `"is_upcoming"`, `"was_live"` or `"post_live"`. MMRL adds `is_live` and `was_live`. |
+| `availability` | `"private"`, `"premium_only"`, `"subscriber_only"`, `"needs_auth"`, `"unlisted"` or `"public"` |
+| `tags`, `categories`, `cast` | List of text |
+| `thumbnails` | List of `{ url, id, width, height, preference }`; only `url` is required. MMRL sets `thumbnail` to the best one when it is missing. |
+| `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
+| `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required |
+
+A playlist may also set `playlist_count` (the total number of entries, when the site says) and `next_page` (below). MMRL adds `webpage_url`, `original_url`, `webpage_url_basename`, `webpage_url_domain`, `extractor` (the adapter name) and `extractor_key` to every top-level result.
+
+### Media
+
+Each entry in `media`:
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -67,8 +104,41 @@ Each media entry:
 | `width`, `height` | number, optional | Pixels |
 | `bitrate_kbps` | number, optional | Kilobits per second |
 | `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
+| `vcodec`, `acodec` | string, optional | Codec names such as `"avc1.64001F"` or `"mp4a.40.2"`, or `"none"` when the stream has no video or no audio |
+| `fps` | number, optional | Frames per second |
+| `abr_kbps`, `vbr_kbps` | number, optional | Audio and video bitrates; `bitrate_kbps` is the total |
+| `asr` | integer, optional | Audio sample rate in Hz |
+| `audio_channels` | integer, optional | |
+| `filesize`, `filesize_approx` | integer, optional | Bytes, exact or estimated |
+| `format_note` | string, optional | Free text such as `"720p"` or `"DASH audio"` |
+| `language` | string, optional | Language tag |
 
-MMRL rejects a result that breaks these rules with `MMRL_ERR_INVALID_RESULT` and a message naming the field. Unknown fields are ignored, so adapters can carry fields that later versions will read.
+An `"image"` candidate on an item that also has video or audio is a poster: in JSON it is listed under `thumbnails`, not `formats`.
+
+### Pages
+
+A long playlist can come in pages. Return the first page with a `next_page` token, a string of your choosing, and give the adapter a `page` function. MMRL calls `page(token)` when the host asks for more, and expects another playlist, with a `next_page` of its own if there are still more:
+
+```lua
+extract = function(url)
+  local list = url:match("/playlist/(%w+)")
+  if not list then return nil end
+  return { type = "playlist", id = list, title = "My list", entries = fetch_entries(list, 1), next_page = list .. ":2" }
+end,
+
+page = function(token)
+  local list, n = token:match("^(%w+):(%d+)$")
+  n = tonumber(n)
+  local entries = fetch_entries(list, n)
+  return { type = "playlist", entries = entries, next_page = #entries > 0 and (list .. ":" .. (n + 1)) or nil }
+end,
+```
+
+Pages that leave out `id` and `title` take them from the playlist.
+
+### Search
+
+An adapter that can search sets `search_prefix` (2 to 32 lowercase letters or `_`, unique across the directory, and not a prefix of another adapter's) and a `search` function. A host asks for `"<prefix>:<query>"` (one result), `"<prefix>10:<query>"` (ten) or `"<prefix>all:<query>"`, as with yt-dlp's `ytsearch`. MMRL calls `search(query, limit)`, where `limit` is the count asked for or `nil` for "all", and expects a playlist. For a count, MMRL keeps calling `page` until it has enough entries, then trims the list; for "all", the host pages with `mmrl_discover_more`. Searches return `"url"` entries in most adapters, so that each result is discovered only if the host wants it.
 
 ## What adapters can use
 
@@ -82,6 +152,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.resolve_url(base, ref)` | `ref` resolved against `base` as a browser would, or `nil` if the result is not an http(s) URL. Removes `.` and `..` segments. |
 | `mmrl.json_decode(text)` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. Raises an error on invalid JSON. |
 | `mmrl.html_unescape(text)` | Text with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric character references decoded. |
+| `mmrl.adapter_for(url)` | The name of the adapter that would handle `url`, or `nil` (generic discovery does not count). Useful to decide whether an embedded player is worth a `"url"` result. |
 | `mmrl.null` | A value that stands for JSON `null`. |
 
 Adapters never open network connections. `mmrl.fetch` checks the URL and the options, then asks the host's fetch callback, or the built-in transport, to make the request. URLs with credentials (`user:password@`) are refused, the fragment is never sent, and bytes outside printable ASCII are percent-encoded.
@@ -110,7 +181,7 @@ Adapters never open network connections. `mmrl.fetch` checks the URL and the opt
 
 ## Generic discovery
 
-When no adapter lists a URL's host, MMRL runs its built-in generic adapter (`src/generic.lua`, compiled into the library). It recognizes a direct link to a media file, playlist or picture by its content type or extension, and on an HTML page it reads `<video>`, `<audio>` and `<source>` tags, Open Graph and Twitter card tags, and JSON-LD `VideoObject` and `AudioObject` data. A site that builds its player in script needs an adapter of its own. The name `generic` is reserved, and hosts can turn generic discovery off with `disable_generic`.
+When no adapter lists a URL's host, MMRL runs its built-in generic adapter (`src/generic.lua`, compiled into the library). It recognizes a direct link to a media file, playlist or picture by its content type or extension, and on an HTML page it reads `<video>`, `<audio>` and `<source>` tags, Open Graph and Twitter card tags, and JSON-LD `VideoObject` and `AudioObject` data. When a page has no media of its own, it looks for embedded players (`<iframe>`, `<embed>`, `og:video` and `twitter:player` pages) on sites an adapter handles: one becomes a `"url"` result that MMRL follows, several become a playlist of `"url"` entries. Players from sites no adapter knows, such as adverts, are ignored. A site that builds its player in script needs an adapter of its own. The name `generic` is reserved, and hosts can turn generic discovery off with `disable_generic`.
 
 ## Limits
 
@@ -128,6 +199,8 @@ Each new adapter needs:
 
 - A small synthetic or redistributable page fixture under `tests/fixtures/pages/<host>/`.
 - An expected positive result and a no-match case in `tests/discover_test.c`.
+
+`tests/fixtures/adapters/catalog/catalog.lua` shows metadata, playlists with pages, search and `"url"` results without fetching anything.
 
 The test fetch callback serves `https://<host>/<path>` from `tests/fixtures/pages/<host>/<path>`, adding `.html` when the last path segment has no extension, sets `Content-Type` from the extension, and answers 404 for anything missing. See `tests/fixtures/adapters/good/example-video.lua` for a complete example.
 

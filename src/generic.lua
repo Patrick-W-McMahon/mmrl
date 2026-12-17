@@ -127,7 +127,22 @@ local function collector(base)
   return self
 end
 
-local function from_tags(html, lower, add)
+-- Collects embedded player pages that another adapter handles, in page order.
+local function embed_collector(base, page_url)
+  local list, seen = {}, { [page_url] = true }
+  local self = {}
+  function self.add(raw_url)
+    if type(raw_url) ~= "string" then return end
+    local url = mmrl.resolve_url(base, trim(raw_url))
+    if not url or seen[url] then return end
+    seen[url] = true
+    if mmrl.adapter_for(url) then list[#list + 1] = url end
+  end
+  function self.list() return list end
+  return self
+end
+
+local function from_tags(html, lower, add, embed)
   local current -- the open <video> or <audio> tag, for its <source> children
   local current_attrs
   local pos = 1
@@ -148,6 +163,9 @@ local function from_tags(html, lower, add)
       current_attrs = parse_attrs(attrs_text)
       local a = current_attrs
       if a.src then add(a.src, { kind = name, mime_type = a.type, width = a.width, height = a.height }) end
+    elseif name == "iframe" or name == "embed" then
+      local a = parse_attrs(attrs_text)
+      if a.src then embed(a.src) end
     elseif name == "source" and current then
       local a = parse_attrs(attrs_text)
       if a.src then
@@ -189,7 +207,7 @@ local function first(meta, ...)
   return nil
 end
 
-local function from_open_graph(meta, add)
+local function from_open_graph(meta, add, embed)
   local info = {
     mime_type = first(meta, "og:video:type"),
     width = first(meta, "og:video:width"),
@@ -212,8 +230,11 @@ local function from_open_graph(meta, add)
       add(url, info)
     elseif #urls == 1 and classify_type(info.mime_type) then
       add(url, info)
+    else
+      embed(url) -- A player page, which an adapter may know.
     end
   end
+  for _, url in ipairs(meta["twitter:player"] or {}) do embed(url) end
   local audio_type = first(meta, "og:audio:type")
   for _, key in ipairs({ "og:audio:secure_url", "og:audio:url", "og:audio" }) do
     for _, url in ipairs(meta[key] or {}) do
@@ -333,15 +354,27 @@ return {
 
     local html = r.body
     local lower = html:lower()
-    local found = collector(base_url(html, lower, r.url))
+    local base = base_url(html, lower, r.url)
+    local found = collector(base)
+    local embeds = embed_collector(base, r.url)
     local meta = read_meta(html, lower)
 
-    from_tags(html, lower, found.add)
-    from_open_graph(meta, found.add)
+    from_tags(html, lower, found.add, embeds.add)
+    from_open_graph(meta, found.add, embeds.add)
     local ld_name = from_json_ld(html, lower, found.add)
+    local title = page_title(html, lower, meta) or clean_text(ld_name)
 
     local media = found.list()
-    if #media == 0 then return nil end
-    return { title = page_title(html, lower, meta) or clean_text(ld_name), media = media }
+    if #media > 0 then return { title = title, media = media } end
+
+    -- No media of its own: follow players embedded from sites an adapter knows.
+    local players = embeds.list()
+    if #players == 1 then return { type = "url", url = players[1] } end
+    if #players > 1 then
+      local entries = {}
+      for i, url in ipairs(players) do entries[i] = { type = "url", url = url } end
+      return { type = "playlist", title = title, entries = entries }
+    end
+    return nil
   end,
 }

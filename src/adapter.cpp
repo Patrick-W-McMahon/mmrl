@@ -28,8 +28,7 @@ namespace {
 constexpr int kHookInterval = 1000;
 constexpr std::size_t kMaxNameLength = 64;
 constexpr std::size_t kMaxHosts = 256;
-constexpr std::size_t kMaxTitleBytes = 4096;
-constexpr std::size_t kMaxMedia = 10000;
+constexpr std::size_t kMaxSearchPrefix = 32;
 constexpr int kMaxJsonDepth = 512;
 char kNullSentinel = 0;
 
@@ -74,6 +73,8 @@ int fail(lua_State *L, mmrl_status status, const char *message) {
     return luaL_error(L, "%s", message);
 }
 
+}  // namespace
+
 bool is_valid_utf8(std::string_view s) {
     std::size_t i = 0;
     while (i < s.size()) {
@@ -109,6 +110,8 @@ bool is_valid_utf8(std::string_view s) {
     }
     return true;
 }
+
+namespace {
 
 void append_utf8(std::string &out, char32_t cp) {
     if (cp < 0x80) {
@@ -610,6 +613,32 @@ int host_fetch(lua_State *L) {
     return 1;
 }
 
+/*
+ * mmrl.adapter_for(url) -> name or nil
+ *
+ * The name of the adapter that would handle url, not counting generic
+ * discovery. Lets generic discovery follow embeds only into sites an
+ * adapter knows.
+ */
+int host_adapter_for(lua_State *L) {
+    Adapter::Runtime *rt = runtime_of(L);
+    std::string_view url = check_sv(L, 1);
+    DiscoverContext *ctx = rt->context;
+    if (!ctx) return fail(L, MMRL_ERR_ADAPTER, "mmrl.adapter_for can only be called while the adapter runs");
+    try {
+        std::optional<Url> parsed = parse_http_url(url);
+        const Adapter *adapter = parsed && ctx->adapters ? find_adapter(*ctx->adapters, parsed->host) : nullptr;
+        if (!adapter) {
+            lua_pushnil(L);
+        } else {
+            lua_pushlstring(L, adapter->name().data(), adapter->name().size());
+        }
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 1;
+}
+
 /* ---- Result checks ---- */
 
 std::optional<std::string> opt_string_field(lua_State *L, int table, const char *field) {
@@ -627,111 +656,6 @@ std::optional<std::string> opt_string_field(lua_State *L, int table, const char 
     return out;
 }
 
-double opt_number_field(lua_State *L, int table, const char *field, double max) {
-    lua_getfield(L, table, field);
-    double v = 0;
-    if (lua_type(L, -1) == LUA_TNUMBER) {
-        v = static_cast<double>(lua_tonumber(L, -1));
-        if (!std::isfinite(v) || v < 0 || v > max) luaL_error(L, "field '%s' is out of range", field);
-    } else if (!lua_isnil(L, -1)) {
-        luaL_error(L, "field '%s' must be a number", field);
-    }
-    lua_pop(L, 1);
-    return v;
-}
-
-bool all_chars(std::string_view s, bool (*ok)(char)) {
-    for (char c : s) {
-        if (!ok(c)) return false;
-    }
-    return true;
-}
-
-bool format_id_char(char c) {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
-           c == '-' || c == '_' || c == '.' || c == '+';
-}
-bool ext_char(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); }
-bool mime_char(char c) { return c > 0x20 && c < 0x7f; }
-
-/* Reads the adapter's return value at the top of the stack into an Extraction. */
-void read_extraction(lua_State *L, Extraction &out) {
-    int t = lua_gettop(L);
-    if (!lua_istable(L, t)) luaL_error(L, "extract must return a table or nil");
-
-    out.title = opt_string_field(L, t, "title");
-    if (out.title && (out.title->size() > kMaxTitleBytes || !is_valid_utf8(*out.title))) {
-        luaL_error(L, "title must be valid UTF-8 of at most %d bytes", static_cast<int>(kMaxTitleBytes));
-    }
-
-    lua_getfield(L, t, "media");
-    if (lua_isnil(L, -1)) {
-        lua_pop(L, 1);
-        return;
-    }
-    if (!lua_istable(L, -1)) luaL_error(L, "field 'media' must be a list");
-    int list = lua_gettop(L);
-    for (lua_Integer i = 1;; ++i) {
-        if (lua_rawgeti(L, list, i) == LUA_TNIL) {
-            lua_pop(L, 1);
-            break;
-        }
-        if (static_cast<std::size_t>(i) > kMaxMedia) luaL_error(L, "more than %d media entries", static_cast<int>(kMaxMedia));
-        int item = lua_gettop(L);
-        if (!lua_istable(L, item)) luaL_error(L, "media[%d] must be a table", static_cast<int>(i));
-
-        MediaCandidate m;
-        std::optional<std::string> kind = opt_string_field(L, item, "kind");
-        if (kind == std::string("video")) m.kind = MMRL_MEDIA_VIDEO;
-        else if (kind == std::string("audio")) m.kind = MMRL_MEDIA_AUDIO;
-        else if (kind == std::string("image")) m.kind = MMRL_MEDIA_IMAGE;
-        else luaL_error(L, "media[%d].kind must be \"video\", \"audio\" or \"image\"", static_cast<int>(i));
-
-        std::optional<std::string> url = opt_string_field(L, item, "url");
-        std::optional<Url> parsed = url ? parse_http_url(*url) : std::nullopt;
-        if (!parsed) luaL_error(L, "media[%d].url must be an absolute http(s) URL", static_cast<int>(i));
-        m.url = parsed->str();
-
-        std::optional<std::string> format_id = opt_string_field(L, item, "format_id");
-        if (format_id) {
-            if (format_id->empty() || format_id->size() > 128 || !all_chars(*format_id, format_id_char)) {
-                luaL_error(L, "media[%d].format_id may use only letters, digits and - _ . +", static_cast<int>(i));
-            }
-            m.format_id = *format_id;
-        }
-
-        m.ext = opt_string_field(L, item, "ext");
-        if (m.ext) {
-            if (m.ext->empty() || m.ext->size() > 16 || !all_chars(*m.ext, ext_char)) {
-                luaL_error(L, "media[%d].ext must be 1 to 16 letters or digits", static_cast<int>(i));
-            }
-            for (char &c : *m.ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        }
-
-        m.mime_type = opt_string_field(L, item, "mime_type");
-        if (m.mime_type && (m.mime_type->size() > 127 || m.mime_type->find('/') == std::string::npos ||
-                            !all_chars(*m.mime_type, mime_char))) {
-            luaL_error(L, "media[%d].mime_type is not a media type", static_cast<int>(i));
-        }
-
-        m.width = static_cast<int>(opt_number_field(L, item, "width", 1000000));
-        m.height = static_cast<int>(opt_number_field(L, item, "height", 1000000));
-        m.bitrate_kbps = opt_number_field(L, item, "bitrate_kbps", 1e9);
-
-        std::optional<std::string> protocol = opt_string_field(L, item, "protocol");
-        if (protocol) {
-            if (*protocol != "http" && *protocol != "hls" && *protocol != "dash") {
-                luaL_error(L, "media[%d].protocol must be \"http\", \"hls\" or \"dash\"", static_cast<int>(i));
-            }
-            m.protocol = *protocol;
-        }
-
-        out.media.push_back(std::move(m));
-        lua_pop(L, 1);
-    }
-    lua_pop(L, 1);
-}
-
 /* ---- Protected entry points ---- */
 
 struct LoadArgs {
@@ -739,7 +663,10 @@ struct LoadArgs {
     bool builtin_generic = false;
     std::string name;
     std::vector<std::string> hosts;
+    std::string search_prefix;
     int extract_ref = LUA_NOREF;
+    int search_ref = LUA_NOREF;
+    int page_ref = LUA_NOREF;
 };
 
 void open_sandbox(lua_State *L) {
@@ -769,6 +696,7 @@ void open_sandbox(lua_State *L) {
         {"resolve_url", host_resolve_url},
         {"json_decode", host_json_decode},
         {"html_unescape", host_html_unescape},
+        {"adapter_for", host_adapter_for},
         {nullptr, nullptr},
     };
     luaL_newlib(L, host);
@@ -790,6 +718,15 @@ bool valid_host_pattern(std::string_view pattern) {
     if (host.size() > 2 && host[0] == '*' && host[1] == '.') host.remove_prefix(2);
     std::optional<Url> url = parse_http_url("https://" + std::string(host) + "/");
     return url && url->host == host && url->port.empty();
+}
+
+bool valid_search_prefix(std::string_view prefix) {
+    if (prefix.size() < 2 || prefix.size() > kMaxSearchPrefix) return false;
+    if (prefix == "http" || prefix == "https") return false;
+    for (char c : prefix) {
+        if (!((c >= 'a' && c <= 'z') || c == '_')) return false;
+    }
+    return true;
 }
 
 int protected_load(lua_State *L) {
@@ -839,25 +776,59 @@ int protected_load(lua_State *L) {
         lua_getfield(L, t, "extract");
         if (!lua_isfunction(L, -1)) return luaL_error(L, "'extract' must be a function");
         args->extract_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+
+        std::optional<std::string> prefix = opt_string_field(L, t, "search_prefix");
+        lua_getfield(L, t, "search");
+        bool has_search = !lua_isnil(L, -1);
+        if (has_search && !lua_isfunction(L, -1)) return luaL_error(L, "'search' must be a function");
+        if (has_search != prefix.has_value()) return luaL_error(L, "'search_prefix' and 'search' go together");
+        if (prefix) {
+            if (!valid_search_prefix(*prefix)) {
+                return luaL_error(L, "'search_prefix' must be 2 to %d lowercase letters or '_'", static_cast<int>(kMaxSearchPrefix));
+            }
+            args->search_prefix = *prefix;
+            args->search_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+        } else {
+            lua_pop(L, 1);
+        }
+
+        lua_getfield(L, t, "page");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_isfunction(L, -1)) return luaL_error(L, "'page' must be a function");
+            args->page_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+        } else {
+            lua_pop(L, 1);
+        }
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
     return 0;
 }
 
-struct ExtractArgs {
-    int extract_ref;
-    const std::string *url;
+/* Calls a registered function with string arguments (or nil for an empty optional) and reads its result. */
+struct RunArgs {
+    int function_ref;
+    std::vector<std::optional<std::string>> strings;
+    std::optional<lua_Integer> integer; /* Pushed after the strings when set. */
     Extraction extraction;
     bool found = false;
 };
 
-int protected_extract(lua_State *L) {
-    auto *args = static_cast<ExtractArgs *>(lua_touserdata(L, 1));
+int protected_run(lua_State *L) {
+    auto *args = static_cast<RunArgs *>(lua_touserdata(L, 1));
     try {
-        lua_rawgeti(L, LUA_REGISTRYINDEX, args->extract_ref);
-        lua_pushlstring(L, args->url->data(), args->url->size());
-        lua_call(L, 1, 1);
+        lua_rawgeti(L, LUA_REGISTRYINDEX, args->function_ref);
+        int nargs = 0;
+        for (const auto &s : args->strings) {
+            if (s) lua_pushlstring(L, s->data(), s->size());
+            else lua_pushnil(L);
+            ++nargs;
+        }
+        if (args->integer) {
+            lua_pushinteger(L, *args->integer);
+            ++nargs;
+        }
+        lua_call(L, nargs, 1);
         if (lua_isnil(L, -1)) return 0;
         runtime_of(L)->failure = MMRL_ERR_INVALID_RESULT;
         read_extraction(L, args->extraction);
@@ -890,7 +861,11 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     }
     name_ = std::move(args.name);
     hosts_ = std::move(args.hosts);
+    search_prefix_ = std::move(args.search_prefix);
     extract_ref_ = args.extract_ref;
+    search_ref_ = args.search_ref;
+    page_ref_ = args.page_ref;
+    has_page_ = page_ref_ != LUA_NOREF;
 }
 
 Adapter::~Adapter() {
@@ -939,19 +914,42 @@ void Adapter::call(int (*fn)(lua_State *), void *args) {
     throw Error(code, "adapter " + who + ": " + message);
 }
 
-std::optional<Extraction> Adapter::extract(const std::string &url, DiscoverContext &context) {
+std::optional<Extraction> Adapter::run(int function_ref, std::vector<std::optional<std::string>> strings,
+                                        std::optional<long long> integer, DiscoverContext &context) {
     struct ContextGuard {
         Runtime &rt;
         ~ContextGuard() { rt.context = nullptr; }
     } guard{runtime_};
     runtime_.context = &context;
 
-    ExtractArgs args;
-    args.extract_ref = extract_ref_;
-    args.url = &url;
-    call(protected_extract, &args);
+    RunArgs args;
+    args.function_ref = function_ref;
+    args.strings = std::move(strings);
+    if (integer) args.integer = static_cast<lua_Integer>(*integer);
+    call(protected_run, &args);
     if (!args.found) return std::nullopt;
     return std::move(args.extraction);
+}
+
+std::optional<Extraction> Adapter::extract(const std::string &url, DiscoverContext &context) {
+    return run(extract_ref_, {url}, std::nullopt, context);
+}
+
+std::optional<Extraction> Adapter::search(const std::string &query, std::optional<long long> limit, DiscoverContext &context) {
+    if (search_ref_ == LUA_NOREF) throw Error(MMRL_ERR_INTERNAL, "adapter " + name_ + " has no search function");
+    return run(search_ref_, {query}, limit, context);
+}
+
+std::optional<Extraction> Adapter::page(const std::string &token, DiscoverContext &context) {
+    if (page_ref_ == LUA_NOREF) throw Error(MMRL_ERR_INTERNAL, "adapter " + name_ + " has no page function");
+    return run(page_ref_, {token}, std::nullopt, context);
+}
+
+const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view host) {
+    for (const auto &adapter : adapters) {
+        if (adapter->handles(host)) return adapter.get();
+    }
+    return nullptr;
 }
 
 }  // namespace mmrl

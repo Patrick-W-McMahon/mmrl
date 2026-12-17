@@ -1,0 +1,583 @@
+/*
+ * Reads and checks what an adapter's extract, search or page function
+ * returned. Runs inside a protected Lua call: problems raise Lua errors,
+ * which the adapter turns into MMRL_ERR_INVALID_RESULT.
+ *
+ * The fields follow yt-dlp's info dictionaries, so results serialize to
+ * JSON that tools written for yt-dlp can read.
+ */
+#include "internal.hpp"
+
+#include "lauxlib.h"
+#include "lua.h"
+
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <cstring>
+#include <set>
+
+namespace mmrl {
+namespace {
+
+constexpr std::size_t kMaxMedia = 10000;
+constexpr std::size_t kMaxEntries = 10000;
+constexpr std::size_t kMaxListItems = 1024;
+constexpr std::size_t kMaxThumbnails = 256;
+constexpr std::size_t kMaxChapters = 4096;
+constexpr std::size_t kMaxLanguages = 512;
+constexpr std::size_t kMaxTracks = 32;
+constexpr double kMaxCount = 9007199254740991.0; /* 2^53 - 1. */
+constexpr double kMinTimestamp = -62135596800.0; /* 0001-01-01. */
+constexpr double kMaxTimestamp = 253402300799.0; /* 9999-12-31. */
+
+enum class Kind {
+    Text,      /* One line, at most 1024 bytes. */
+    Title,     /* One line, at most 4096 bytes. */
+    LongText,  /* Newlines allowed, at most 64 KiB. */
+    Id,        /* One line, at most 256 bytes. */
+    Url,       /* Absolute http(s) URL. */
+    Date,      /* YYYYMMDD. */
+    Language,  /* Language tag such as "en" or "pt-BR". */
+    LiveStatus,
+    Availability,
+    Timestamp, /* Integer seconds since the Unix epoch. */
+    Count,     /* Integer, 0 to 2^53-1. */
+    SmallInt,  /* Integer, 0 to 10000. */
+    AgeLimit,  /* Integer, 0 to 120. */
+    Seconds,   /* Number, 0 to 1e9. */
+    Rating,    /* Number, 0 to 100. */
+    TextList,
+    Thumbnails,
+    Chapters,
+    Subtitles,
+};
+
+struct FieldSpec {
+    const char *name;
+    Kind kind;
+};
+
+/* Metadata an adapter may set on a video, a playlist or a playlist entry. */
+const FieldSpec kMetadata[] = {
+    {"id", Kind::Id},
+    {"display_id", Kind::Id},
+    {"title", Kind::Title},
+    {"alt_title", Kind::Title},
+    {"description", Kind::LongText},
+    {"uploader", Kind::Text},
+    {"uploader_id", Kind::Text},
+    {"uploader_url", Kind::Url},
+    {"channel", Kind::Text},
+    {"channel_id", Kind::Text},
+    {"channel_url", Kind::Url},
+    {"channel_follower_count", Kind::Count},
+    {"creator", Kind::Text},
+    {"location", Kind::Text},
+    {"license", Kind::Text},
+    {"language", Kind::Language},
+    {"webpage_url", Kind::Url},
+    {"thumbnail", Kind::Url},
+    {"thumbnails", Kind::Thumbnails},
+    {"timestamp", Kind::Timestamp},
+    {"release_timestamp", Kind::Timestamp},
+    {"modified_timestamp", Kind::Timestamp},
+    {"upload_date", Kind::Date},
+    {"release_date", Kind::Date},
+    {"modified_date", Kind::Date},
+    {"release_year", Kind::SmallInt},
+    {"duration", Kind::Seconds},
+    {"view_count", Kind::Count},
+    {"concurrent_view_count", Kind::Count},
+    {"like_count", Kind::Count},
+    {"dislike_count", Kind::Count},
+    {"repost_count", Kind::Count},
+    {"comment_count", Kind::Count},
+    {"average_rating", Kind::Rating},
+    {"age_limit", Kind::AgeLimit},
+    {"live_status", Kind::LiveStatus},
+    {"availability", Kind::Availability},
+    {"tags", Kind::TextList},
+    {"categories", Kind::TextList},
+    {"cast", Kind::TextList},
+    {"chapters", Kind::Chapters},
+    {"subtitles", Kind::Subtitles},
+    {"automatic_captions", Kind::Subtitles},
+    {"series", Kind::Text},
+    {"season", Kind::Text},
+    {"season_number", Kind::SmallInt},
+    {"episode", Kind::Text},
+    {"episode_number", Kind::Count},
+    {"track", Kind::Text},
+    {"track_number", Kind::SmallInt},
+    {"disc_number", Kind::SmallInt},
+    {"artist", Kind::Text},
+    {"album", Kind::Text},
+    {"album_artist", Kind::Text},
+    {"composer", Kind::Text},
+    {"genre", Kind::Text},
+};
+
+const FieldSpec *metadata_spec(const std::string &name) {
+    for (const FieldSpec &f : kMetadata) {
+        if (name == f.name) return &f;
+    }
+    return nullptr;
+}
+
+/* "media[3].url" style paths for error messages. */
+std::string join(const std::string &path, const std::string &field) { return path.empty() ? field : path + "." + field; }
+std::string index_path(const std::string &path, std::size_t i) { return path + "[" + std::to_string(i) + "]"; }
+
+[[noreturn]] void bad(lua_State *L, const std::string &path, const char *what) {
+    luaL_error(L, "%s %s", path.c_str(), what);
+    throw Error(MMRL_ERR_INVALID_RESULT, path); /* Not reached: luaL_error does not return. */
+}
+
+std::string read_lua_string(lua_State *L, int index) {
+    std::size_t len = 0;
+    const char *s = lua_tolstring(L, index, &len);
+    return std::string(s, len);
+}
+
+/* Checks text: UTF-8, no NUL, no control characters except (when multiline) tab and newlines. */
+bool valid_text(const std::string &s, std::size_t max, bool multiline) {
+    if (s.size() > max || !is_valid_utf8(s)) return false;
+    for (unsigned char c : s) {
+        if (c >= 0x20 && c != 0x7f) continue;
+        if (multiline && (c == '\n' || c == '\r' || c == '\t')) continue;
+        return false;
+    }
+    return true;
+}
+
+bool valid_date(const std::string &s) {
+    if (s.size() != 8 || !std::all_of(s.begin(), s.end(), [](char c) { return c >= '0' && c <= '9'; })) return false;
+    int month = (s[4] - '0') * 10 + (s[5] - '0');
+    int day = (s[6] - '0') * 10 + (s[7] - '0');
+    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
+}
+
+bool valid_language(const std::string &s) {
+    if (s.empty() || s.size() > 35) return false;
+    for (char c : s) {
+        if (!(std::isalnum(static_cast<unsigned char>(c)) || c == '-' || c == '_')) return false;
+    }
+    return true;
+}
+
+bool one_of(const std::string &s, std::initializer_list<const char *> values) {
+    for (const char *v : values) {
+        if (s == v) return true;
+    }
+    return false;
+}
+
+bool id_char(char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' ||
+           c == '.' || c == '+';
+}
+
+bool valid_format_id(const std::string &s) {
+    return !s.empty() && s.size() <= 128 && std::all_of(s.begin(), s.end(), id_char);
+}
+
+bool codec_char(char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.';
+}
+
+/* Reads the string at the top of the stack. */
+std::string expect_string(lua_State *L, const std::string &path) {
+    if (lua_type(L, -1) != LUA_TSTRING) bad(L, path, "must be a string");
+    return read_lua_string(L, -1);
+}
+
+double expect_number(lua_State *L, const std::string &path, double min, double max) {
+    if (lua_type(L, -1) != LUA_TNUMBER) bad(L, path, "must be a number");
+    double v = static_cast<double>(lua_tonumber(L, -1));
+    if (!std::isfinite(v) || v < min || v > max) bad(L, path, "is out of range");
+    return v;
+}
+
+std::int64_t expect_integer(lua_State *L, const std::string &path, double min, double max) {
+    double v = expect_number(L, path, min, max);
+    if (std::floor(v) != v) bad(L, path, "must be a whole number");
+    return static_cast<std::int64_t>(v);
+}
+
+std::string expect_url(lua_State *L, const std::string &path) {
+    std::string s = expect_string(L, path);
+    std::optional<Url> url = parse_http_url(s);
+    if (!url) bad(L, path, "must be an absolute http(s) URL");
+    return url->str();
+}
+
+/* Visits a list's items 1..n, with each item at the top of the stack. */
+template <typename Fn>
+void for_each_item(lua_State *L, int list, const std::string &path, std::size_t max, Fn &&fn) {
+    if (!lua_istable(L, list)) bad(L, path, "must be a list");
+    for (lua_Integer i = 1;; ++i) {
+        if (lua_rawgeti(L, list, i) == LUA_TNIL) {
+            lua_pop(L, 1);
+            break;
+        }
+        if (static_cast<std::size_t>(i) > max) bad(L, path, ("has more than " + std::to_string(max) + " items").c_str());
+        fn(static_cast<std::size_t>(i));
+        lua_settop(L, list);
+    }
+}
+
+/* Visits a table's string keys in sorted order, with the value at the top of the stack. */
+template <typename Fn>
+void for_each_field(lua_State *L, int table, const std::string &path, Fn &&fn) {
+    if (!lua_istable(L, table)) bad(L, path, "must be a table");
+    std::vector<std::string> keys;
+    lua_pushnil(L);
+    while (lua_next(L, table) != 0) {
+        lua_pop(L, 1);
+        if (lua_type(L, -1) != LUA_TSTRING) bad(L, path, "has a key that is not a string");
+        keys.push_back(read_lua_string(L, -1));
+        if (keys.size() > 4096) bad(L, path, "has too many fields");
+    }
+    std::sort(keys.begin(), keys.end());
+    int top = lua_gettop(L);
+    for (const std::string &key : keys) {
+        lua_pushlstring(L, key.data(), key.size());
+        lua_rawget(L, table);
+        fn(key);
+        lua_settop(L, top);
+    }
+}
+
+Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string &path);
+
+Value read_text_list(lua_State *L, const std::string &path) {
+    Value list = Value::array();
+    int t = lua_gettop(L);
+    for_each_item(L, t, path, kMaxListItems, [&](std::size_t i) {
+        std::string s = expect_string(L, index_path(path, i));
+        if (!valid_text(s, 1024, false)) bad(L, index_path(path, i), "must be one line of UTF-8 text");
+        list.push(Value::string(std::move(s)));
+    });
+    return list;
+}
+
+Value read_thumbnails(lua_State *L, const std::string &path) {
+    Value list = Value::array();
+    int t = lua_gettop(L);
+    for_each_item(L, t, path, kMaxThumbnails, [&](std::size_t i) {
+        std::string item_path = index_path(path, i);
+        int item = lua_gettop(L);
+        Value thumb = Value::object();
+        bool has_url = false;
+        for_each_field(L, item, item_path, [&](const std::string &key) {
+            std::string p = join(item_path, key);
+            if (key == "url") {
+                thumb.set("url", Value::string(expect_url(L, p)));
+                has_url = true;
+            } else if (key == "id") {
+                std::string id = expect_string(L, p);
+                if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . +");
+                thumb.set("id", Value::string(std::move(id)));
+            } else if (key == "width" || key == "height") {
+                thumb.set(key, Value::integer(expect_integer(L, p, 0, 1000000)));
+            } else if (key == "preference") {
+                thumb.set(key, Value::integer(expect_integer(L, p, -1000, 1000)));
+            } else {
+                bad(L, p, "is not a thumbnail field");
+            }
+        });
+        if (!has_url) bad(L, join(item_path, "url"), "is required");
+        list.push(std::move(thumb));
+    });
+    return list;
+}
+
+Value read_chapters(lua_State *L, const std::string &path) {
+    Value list = Value::array();
+    int t = lua_gettop(L);
+    double last_start = -1;
+    for_each_item(L, t, path, kMaxChapters, [&](std::size_t i) {
+        std::string item_path = index_path(path, i);
+        int item = lua_gettop(L);
+        Value chapter = Value::object();
+        std::optional<double> start, end;
+        for_each_field(L, item, item_path, [&](const std::string &key) {
+            std::string p = join(item_path, key);
+            if (key == "start_time") start = expect_number(L, p, 0, 1e9);
+            else if (key == "end_time") end = expect_number(L, p, 0, 1e9);
+            else if (key == "title") {
+                std::string title = expect_string(L, p);
+                if (!valid_text(title, 4096, false)) bad(L, p, "must be one line of UTF-8 text");
+                chapter.set("title", Value::string(std::move(title)));
+            } else {
+                bad(L, p, "is not a chapter field");
+            }
+        });
+        if (!start) bad(L, join(item_path, "start_time"), "is required");
+        if (*start < last_start) bad(L, item_path, "starts before the chapter ahead of it");
+        if (end && *end < *start) bad(L, join(item_path, "end_time"), "is before start_time");
+        last_start = *start;
+        /* start_time first, as yt-dlp writes it. */
+        Value ordered = Value::object();
+        ordered.set("start_time", Value::number(*start));
+        if (end) ordered.set("end_time", Value::number(*end));
+        if (const Value *title = chapter.find("title")) ordered.set("title", *title);
+        list.push(std::move(ordered));
+    });
+    return list;
+}
+
+Value read_subtitles(lua_State *L, const std::string &path) {
+    Value languages = Value::object();
+    int t = lua_gettop(L);
+    std::size_t count = 0;
+    for_each_field(L, t, path, [&](const std::string &lang) {
+        std::string lang_path = join(path, lang);
+        if (!valid_language(lang)) bad(L, lang_path, "is not a language tag");
+        if (++count > kMaxLanguages) bad(L, path, "has too many languages");
+        Value tracks = Value::array();
+        int list = lua_gettop(L);
+        for_each_item(L, list, lang_path, kMaxTracks, [&](std::size_t i) {
+            std::string item_path = index_path(lang_path, i);
+            int item = lua_gettop(L);
+            Value track = Value::object();
+            bool has_url = false;
+            for_each_field(L, item, item_path, [&](const std::string &key) {
+                std::string p = join(item_path, key);
+                if (key == "url") {
+                    track.set("url", Value::string(expect_url(L, p)));
+                    has_url = true;
+                } else if (key == "ext") {
+                    std::string ext = expect_string(L, p);
+                    if (ext.empty() || ext.size() > 16 || !std::all_of(ext.begin(), ext.end(), [](char c) {
+                            return std::isalnum(static_cast<unsigned char>(c)) != 0;
+                        })) {
+                        bad(L, p, "must be 1 to 16 letters or digits");
+                    }
+                    for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+                    track.set("ext", Value::string(std::move(ext)));
+                } else if (key == "name") {
+                    std::string name = expect_string(L, p);
+                    if (!valid_text(name, 256, false)) bad(L, p, "must be one line of UTF-8 text");
+                    track.set("name", Value::string(std::move(name)));
+                } else {
+                    bad(L, p, "is not a subtitle field");
+                }
+            });
+            if (!has_url) bad(L, join(item_path, "url"), "is required");
+            tracks.push(std::move(track));
+        });
+        languages.set(lang, std::move(tracks));
+    });
+    return languages;
+}
+
+Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string &path) {
+    switch (spec.kind) {
+        case Kind::Text:
+        case Kind::Title:
+        case Kind::LongText:
+        case Kind::Id: {
+            std::string s = expect_string(L, path);
+            std::size_t max = spec.kind == Kind::Text ? 1024 : spec.kind == Kind::Title ? 4096
+                            : spec.kind == Kind::Id   ? 256  : 65536;
+            if (s.empty() && spec.kind == Kind::Id) bad(L, path, "must not be empty");
+            if (!valid_text(s, max, spec.kind == Kind::LongText)) {
+                bad(L, path, ("must be UTF-8 text of at most " + std::to_string(max) + " bytes" +
+                              (spec.kind == Kind::LongText ? "" : " on one line")).c_str());
+            }
+            return Value::string(std::move(s));
+        }
+        case Kind::Url: return Value::string(expect_url(L, path));
+        case Kind::Date: {
+            std::string s = expect_string(L, path);
+            if (!valid_date(s)) bad(L, path, "must be a date written YYYYMMDD");
+            return Value::string(std::move(s));
+        }
+        case Kind::Language: {
+            std::string s = expect_string(L, path);
+            if (!valid_language(s)) bad(L, path, "is not a language tag");
+            return Value::string(std::move(s));
+        }
+        case Kind::LiveStatus: {
+            std::string s = expect_string(L, path);
+            if (!one_of(s, {"not_live", "is_live", "is_upcoming", "was_live", "post_live"})) {
+                bad(L, path, "must be not_live, is_live, is_upcoming, was_live or post_live");
+            }
+            return Value::string(std::move(s));
+        }
+        case Kind::Availability: {
+            std::string s = expect_string(L, path);
+            if (!one_of(s, {"private", "premium_only", "subscriber_only", "needs_auth", "unlisted", "public"})) {
+                bad(L, path, "must be private, premium_only, subscriber_only, needs_auth, unlisted or public");
+            }
+            return Value::string(std::move(s));
+        }
+        case Kind::Timestamp: return Value::integer(expect_integer(L, path, kMinTimestamp, kMaxTimestamp));
+        case Kind::Count: return Value::integer(expect_integer(L, path, 0, kMaxCount));
+        case Kind::SmallInt: return Value::integer(expect_integer(L, path, 0, 10000));
+        case Kind::AgeLimit: return Value::integer(expect_integer(L, path, 0, 120));
+        case Kind::Seconds: return Value::number(expect_number(L, path, 0, 1e9));
+        case Kind::Rating: return Value::number(expect_number(L, path, 0, 100));
+        case Kind::TextList: return read_text_list(L, path);
+        case Kind::Thumbnails: return read_thumbnails(L, path);
+        case Kind::Chapters: return read_chapters(L, path);
+        case Kind::Subtitles: return read_subtitles(L, path);
+    }
+    bad(L, path, "has an unknown kind");
+}
+
+MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
+    MediaCandidate m;
+    bool has_kind = false, has_url = false;
+    for_each_field(L, item, path, [&](const std::string &key) {
+        std::string p = join(path, key);
+        if (key == "kind") {
+            std::string kind = expect_string(L, p);
+            if (kind == "video") m.kind = MMRL_MEDIA_VIDEO;
+            else if (kind == "audio") m.kind = MMRL_MEDIA_AUDIO;
+            else if (kind == "image") m.kind = MMRL_MEDIA_IMAGE;
+            else bad(L, p, "must be \"video\", \"audio\" or \"image\"");
+            has_kind = true;
+        } else if (key == "url") {
+            m.url = expect_url(L, p);
+            has_url = true;
+        } else if (key == "format_id") {
+            std::string id = expect_string(L, p);
+            if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . +");
+            m.format_id = std::move(id);
+        } else if (key == "ext") {
+            std::string ext = expect_string(L, p);
+            if (ext.empty() || ext.size() > 16 ||
+                !std::all_of(ext.begin(), ext.end(), [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; })) {
+                bad(L, p, "must be 1 to 16 letters or digits");
+            }
+            for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+            m.ext = std::move(ext);
+        } else if (key == "mime_type") {
+            std::string mime = expect_string(L, p);
+            if (mime.size() > 127 || mime.find('/') == std::string::npos ||
+                !std::all_of(mime.begin(), mime.end(), [](char c) { return c > 0x20 && c < 0x7f; })) {
+                bad(L, p, "is not a media type");
+            }
+            m.mime_type = std::move(mime);
+        } else if (key == "width") {
+            m.width = static_cast<int>(expect_integer(L, p, 0, 1000000));
+        } else if (key == "height") {
+            m.height = static_cast<int>(expect_integer(L, p, 0, 1000000));
+        } else if (key == "bitrate_kbps") {
+            m.bitrate_kbps = expect_number(L, p, 0, 1e9);
+        } else if (key == "abr_kbps") {
+            m.abr_kbps = expect_number(L, p, 0, 1e9);
+        } else if (key == "vbr_kbps") {
+            m.vbr_kbps = expect_number(L, p, 0, 1e9);
+        } else if (key == "fps") {
+            m.fps = expect_number(L, p, 0, 10000);
+        } else if (key == "asr") {
+            m.asr = static_cast<int>(expect_integer(L, p, 0, 10000000));
+        } else if (key == "audio_channels") {
+            m.audio_channels = static_cast<int>(expect_integer(L, p, 0, 256));
+        } else if (key == "filesize") {
+            m.filesize = static_cast<unsigned long long>(expect_integer(L, p, 0, kMaxCount));
+        } else if (key == "filesize_approx") {
+            m.filesize_approx = static_cast<unsigned long long>(expect_integer(L, p, 0, kMaxCount));
+        } else if (key == "vcodec" || key == "acodec") {
+            std::string codec = expect_string(L, p);
+            if (codec.empty() || codec.size() > 64 || !std::all_of(codec.begin(), codec.end(), codec_char)) {
+                bad(L, p, "must be a codec name such as \"avc1.64001F\", or \"none\"");
+            }
+            (key == "vcodec" ? m.vcodec : m.acodec) = std::move(codec);
+        } else if (key == "format_note") {
+            std::string note = expect_string(L, p);
+            if (!valid_text(note, 256, false)) bad(L, p, "must be one line of UTF-8 text");
+            m.format_note = std::move(note);
+        } else if (key == "language") {
+            std::string lang = expect_string(L, p);
+            if (!valid_language(lang)) bad(L, p, "is not a language tag");
+            m.language = std::move(lang);
+        } else if (key == "protocol") {
+            std::string protocol = expect_string(L, p);
+            if (protocol != "http" && protocol != "hls" && protocol != "dash") {
+                bad(L, p, "must be \"http\", \"hls\" or \"dash\"");
+            }
+            m.protocol = std::move(protocol);
+        } else {
+            bad(L, p, "is not a media field");
+        }
+    });
+    if (!has_kind) bad(L, join(path, "kind"), "must be \"video\", \"audio\" or \"image\"");
+    if (!has_url) bad(L, join(path, "url"), "must be an absolute http(s) URL");
+    return m;
+}
+
+enum class Level { Top, Entry };
+
+void read_table(lua_State *L, int t, const std::string &path, Level level, Extraction &out) {
+    /* The type comes first: it decides which other fields are allowed. */
+    lua_getfield(L, t, "type");
+    if (!lua_isnil(L, -1)) {
+        std::string type = expect_string(L, join(path, "type"));
+        if (type == "video") out.type = Extraction::Type::Video;
+        else if (type == "playlist") out.type = Extraction::Type::Playlist;
+        else if (type == "url") out.type = Extraction::Type::Url;
+        else bad(L, join(path, "type"), "must be \"video\", \"playlist\" or \"url\"");
+    }
+    lua_pop(L, 1);
+    if (level == Level::Entry && out.type == Extraction::Type::Playlist) {
+        bad(L, join(path, "type"), "cannot be \"playlist\" inside a playlist; use a \"url\" entry");
+    }
+
+    for_each_field(L, t, path, [&](const std::string &key) {
+        std::string p = join(path, key);
+        int value = lua_gettop(L);
+        if (key == "type") return;
+        if (key == "media") {
+            if (out.type != Extraction::Type::Video) bad(L, p, "is only allowed on a video");
+            for_each_item(L, value, p, kMaxMedia, [&](std::size_t i) {
+                int item = lua_gettop(L);
+                if (!lua_istable(L, item)) bad(L, index_path(p, i), "must be a table");
+                out.media.push_back(read_media(L, item, index_path(p, i)));
+            });
+        } else if (key == "entries") {
+            if (out.type != Extraction::Type::Playlist) bad(L, p, "is only allowed on a playlist");
+            for_each_item(L, value, p, kMaxEntries, [&](std::size_t i) {
+                int item = lua_gettop(L);
+                if (!lua_istable(L, item)) bad(L, index_path(p, i), "must be a table");
+                Extraction entry;
+                read_table(L, item, index_path(p, i), Level::Entry, entry);
+                out.entries.push_back(std::move(entry));
+            });
+        } else if (key == "url") {
+            if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
+            out.url = expect_url(L, p);
+        } else if (key == "next_page") {
+            if (out.type != Extraction::Type::Playlist || level != Level::Top) bad(L, p, "is only allowed on a playlist");
+            std::string token = expect_string(L, p);
+            if (token.empty() || !valid_text(token, 4096, false)) bad(L, p, "must be one line of text, 1 to 4096 bytes");
+            out.next_page = std::move(token);
+        } else if (key == "playlist_count") {
+            if (out.type != Extraction::Type::Playlist || level != Level::Top) bad(L, p, "is only allowed on a playlist");
+            out.info.set("playlist_count", Value::integer(expect_integer(L, p, 0, kMaxCount)));
+        } else if (const FieldSpec *spec = metadata_spec(key)) {
+            out.info.set(key, read_metadata_value(L, *spec, p));
+        } else {
+            bad(L, p, "is not a result field");
+        }
+    });
+
+    if (out.type == Extraction::Type::Url && !out.url) bad(L, join(path, "url"), "is required on a \"url\" result");
+    if (level == Level::Entry && out.type == Extraction::Type::Video && out.media.empty()) {
+        bad(L, join(path, "media"), "must list at least one media candidate");
+    }
+}
+
+}  // namespace
+
+void read_extraction(lua_State *L, Extraction &out) {
+    int t = lua_gettop(L);
+    if (!lua_istable(L, t)) luaL_error(L, "the adapter must return a table or nil");
+    read_table(L, t, "", Level::Top, out);
+}
+
+}  // namespace mmrl

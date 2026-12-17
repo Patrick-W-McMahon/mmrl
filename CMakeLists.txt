@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(MMRL VERSION 0.2.0 LANGUAGES C CXX)
+project(MMRL VERSION 0.3.0 LANGUAGES C CXX)
 
 # Built-in network transport: WinHTTP on Windows, libcurl elsewhere.
 # AUTO picks one and falls back to NONE when libcurl is missing; with NONE,
@@ -51,6 +51,9 @@ add_custom_target(mmrl_generic_lua DEPENDS "${mmrl_generic_cpp}")
 set(MMRL_SOURCES
     src/mmrl.cpp
     src/adapter.cpp
+    src/result_reader.cpp
+    src/result.cpp
+    src/json_write.cpp
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp

@@ -1,0 +1,474 @@
+/*
+ * Results: turning a checked Extraction into the C result, the fields MMRL
+ * works out itself, yt-dlp-compatible JSON, and the result accessors.
+ */
+#include "internal.hpp"
+
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <new>
+#include <set>
+
+namespace mmrl {
+namespace {
+
+const char *kind_name(mmrl_media_kind kind) {
+    switch (kind) {
+        case MMRL_MEDIA_VIDEO: return "video";
+        case MMRL_MEDIA_AUDIO: return "audio";
+        case MMRL_MEDIA_IMAGE: return "image";
+    }
+    return "media";
+}
+
+std::string lower(std::string s) {
+    for (char &c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+
+/* The extension in a URL's last path segment, lowercased, or "". */
+std::string url_ext(const std::string &url) {
+    std::optional<Url> parsed = parse_http_url(url);
+    if (!parsed) return std::string();
+    std::string_view path = parsed->path;
+    std::size_t slash = path.rfind('/');
+    std::string_view last = slash == std::string_view::npos ? path : path.substr(slash + 1);
+    std::size_t dot = last.rfind('.');
+    if (dot == std::string_view::npos || dot + 1 == last.size() || last.size() - dot > 17) return std::string();
+    std::string ext = lower(std::string(last.substr(dot + 1)));
+    for (char c : ext) {
+        if (!std::isalnum(static_cast<unsigned char>(c))) return std::string();
+    }
+    return ext;
+}
+
+/* Assigns missing format ids and rejects duplicates. */
+void finish_format_ids(std::vector<MediaCandidate> &media) {
+    std::set<std::string> used;
+    for (const auto &m : media) {
+        if (m.format_id.empty()) continue;
+        if (!used.insert(m.format_id).second) {
+            throw Error(MMRL_ERR_INVALID_RESULT, "format_id '" + m.format_id + "' is used more than once");
+        }
+    }
+    std::size_t next[4] = {1, 1, 1, 1}; /* Numbered per kind: video-1, video-2, audio-1. */
+    for (auto &m : media) {
+        if (!m.format_id.empty()) continue;
+        std::size_t &counter = next[static_cast<int>(m.kind) & 3];
+        std::string id;
+        do {
+            id = std::string(kind_name(m.kind)) + "-" + std::to_string(counter++);
+        } while (used.count(id));
+        used.insert(id);
+        m.format_id = id;
+    }
+}
+
+/* Fills in protocol from the extension or media type when the adapter left it out. */
+void finish_protocols(std::vector<MediaCandidate> &media) {
+    for (auto &m : media) {
+        if (!m.protocol.empty()) continue;
+        std::string mime = m.mime_type ? lower(*m.mime_type) : std::string();
+        std::string ext = m.ext ? *m.ext : url_ext(m.url);
+        if (ext == "m3u8" || mime.find("mpegurl") != std::string::npos) {
+            m.protocol = "hls";
+        } else if (ext == "mpd" || mime == "application/dash+xml") {
+            m.protocol = "dash";
+        } else {
+            m.protocol = "http";
+        }
+    }
+}
+
+/* yt-dlp's id fallback: the last path segment without its extension, else the host. */
+std::string id_from_url(const std::string &url) {
+    std::optional<Url> parsed = parse_http_url(url);
+    if (!parsed) return url;
+    std::string path = parsed->path;
+    while (!path.empty() && path.back() == '/') path.pop_back();
+    std::size_t slash = path.rfind('/');
+    std::string last = slash == std::string::npos ? path : path.substr(slash + 1);
+    std::size_t dot = last.rfind('.');
+    if (dot != std::string::npos && dot > 0) last = last.substr(0, dot);
+    return last.empty() ? parsed->host : last;
+}
+
+/* Days since 1970-01-01 to a civil date (Howard Hinnant's algorithm). */
+std::string date_from_timestamp(std::int64_t timestamp) {
+    std::int64_t days = timestamp / 86400;
+    if (timestamp % 86400 < 0) --days;
+    days += 719468;
+    std::int64_t era = (days >= 0 ? days : days - 146096) / 146097;
+    std::int64_t doe = days - era * 146097;
+    std::int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    std::int64_t y = yoe + era * 400;
+    std::int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    std::int64_t mp = (5 * doy + 2) / 153;
+    std::int64_t d = doy - (153 * mp + 2) / 5 + 1;
+    std::int64_t m = mp < 10 ? mp + 3 : mp - 9;
+    if (m <= 2) ++y;
+    char buf[16];
+    std::snprintf(buf, sizeof buf, "%04d%02d%02d", static_cast<int>(y), static_cast<int>(m), static_cast<int>(d));
+    return buf;
+}
+
+/* "1:02:03" or "2:03", as yt-dlp writes duration_string. */
+std::string duration_string(double seconds) {
+    long long total = static_cast<long long>(seconds);
+    long long h = total / 3600, m = (total / 60) % 60, s = total % 60;
+    char buf[48];
+    if (h > 0) std::snprintf(buf, sizeof buf, "%lld:%02lld:%02lld", h, m, s);
+    else std::snprintf(buf, sizeof buf, "%lld:%02lld", m, s);
+    return buf;
+}
+
+/* yt-dlp's extractor_key: the adapter name with its first letter capitalized. */
+std::string extractor_key(const std::string &adapter) {
+    std::string key = adapter;
+    if (!key.empty()) key[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(key[0])));
+    return key;
+}
+
+void set_if_absent(Value &info, const std::string &key, Value value) {
+    if (!info.find(key)) info.set(key, std::move(value));
+}
+
+/* Fields yt-dlp derives from others: dates from timestamps, duration_string, is_live, thumbnail. */
+void derive_common(Value &info) {
+    static const char *const pairs[][2] = {
+        {"timestamp", "upload_date"}, {"release_timestamp", "release_date"}, {"modified_timestamp", "modified_date"}};
+    for (const auto &pair : pairs) {
+        const Value *ts = info.find(pair[0]);
+        if (ts && !info.find(pair[1])) info.set(pair[1], Value::string(date_from_timestamp(ts->as_int())));
+    }
+    if (const Value *duration = info.find("duration")) {
+        set_if_absent(info, "duration_string", Value::string(duration_string(duration->as_double())));
+    }
+    if (const Value *live = info.find("live_status")) {
+        const std::string &status = live->as_string();
+        set_if_absent(info, "is_live", Value::boolean(status == "is_live"));
+        set_if_absent(info, "was_live", Value::boolean(status == "was_live" || status == "post_live"));
+    }
+    if (const Value *thumbs = info.find("thumbnails")) {
+        /* The last thumbnail with the highest preference, as yt-dlp picks it. */
+        const Value *best = nullptr;
+        std::int64_t best_pref = 0;
+        for (const Value &t : thumbs->items()) {
+            const Value *pref = t.find("preference");
+            std::int64_t p = pref ? pref->as_int() : 0;
+            if (!best || p >= best_pref) {
+                best = &t;
+                best_pref = p;
+            }
+        }
+        if (best) set_if_absent(info, "thumbnail", *best->find("url"));
+    }
+}
+
+/* Puts id and title first, as most yt-dlp extractors do. */
+Value ordered_info(const Value &info) {
+    Value out = Value::object();
+    for (const char *key : {"id", "title"}) {
+        if (const Value *v = info.find(key)) out.set(key, *v);
+    }
+    for (const auto &member : info.members()) {
+        if (member.first != "id" && member.first != "title") out.set(member.first, member.second);
+    }
+    return out;
+}
+
+void fill_media(mmrl_result &result) {
+    result.media.reserve(result.candidates.size());
+    for (const MediaCandidate &c : result.candidates) {
+        mmrl_media m{};
+        m.kind = c.kind;
+        m.url = c.url.c_str();
+        m.format_id = c.format_id.c_str();
+        m.ext = c.ext ? c.ext->c_str() : nullptr;
+        m.mime_type = c.mime_type ? c.mime_type->c_str() : nullptr;
+        m.width = c.width;
+        m.height = c.height;
+        m.bitrate_kbps = c.bitrate_kbps;
+        m.protocol = c.protocol.c_str();
+        m.vcodec = c.vcodec ? c.vcodec->c_str() : nullptr;
+        m.acodec = c.acodec ? c.acodec->c_str() : nullptr;
+        m.fps = c.fps;
+        m.abr_kbps = c.abr_kbps;
+        m.vbr_kbps = c.vbr_kbps;
+        m.asr = c.asr;
+        m.audio_channels = c.audio_channels;
+        m.filesize = c.filesize;
+        m.filesize_approx = c.filesize_approx;
+        m.format_note = c.format_note ? c.format_note->c_str() : nullptr;
+        m.language = c.language ? c.language->c_str() : nullptr;
+        result.media.push_back(m);
+    }
+}
+
+/* Adds image candidates of a video or audio item to thumbnails, as yt-dlp keeps posters there. */
+void images_to_thumbnails(const std::vector<MediaCandidate> &media, Value &info) {
+    bool playable = std::any_of(media.begin(), media.end(), [](const MediaCandidate &m) { return m.kind != MMRL_MEDIA_IMAGE; });
+    if (!playable) return;
+    Value *thumbs = info.find("thumbnails");
+    if (!thumbs) {
+        bool any_image = std::any_of(media.begin(), media.end(), [](const MediaCandidate &m) { return m.kind == MMRL_MEDIA_IMAGE; });
+        if (!any_image) return;
+        info.set("thumbnails", Value::array());
+        thumbs = info.find("thumbnails");
+    }
+    for (const MediaCandidate &m : media) {
+        if (m.kind != MMRL_MEDIA_IMAGE) continue;
+        Value t = Value::object();
+        t.set("url", Value::string(m.url));
+        t.set("id", Value::string(m.format_id));
+        if (m.width) t.set("width", Value::integer(m.width));
+        if (m.height) t.set("height", Value::integer(m.height));
+        thumbs->push(std::move(t));
+    }
+}
+
+void add_page_fields(Value &info, const std::string &webpage_url) {
+    std::optional<Url> parsed = parse_http_url(webpage_url);
+    if (!parsed) return;
+    std::string path = parsed->path;
+    std::size_t slash = path.rfind('/');
+    set_if_absent(info, "webpage_url_basename", Value::string(slash == std::string::npos ? path : path.substr(slash + 1)));
+    std::string host = parsed->host;
+    if (host.compare(0, 4, "www.") == 0) host = host.substr(4);
+    set_if_absent(info, "webpage_url_domain", Value::string(host));
+}
+
+std::string entry_adapter(const std::string &url, const mmrl_instance &instance) {
+    std::optional<Url> parsed = parse_http_url(url);
+    if (!parsed) return std::string();
+    if (const Adapter *a = find_adapter(instance.adapters, parsed->host)) return a->name();
+    if (instance.generic && instance.fetcher.fetch) return "generic";
+    return std::string();
+}
+
+std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin, const mmrl_instance &instance, bool top) {
+    auto result = std::make_unique<mmrl_result>();
+    result->info = std::move(ext.info);
+    Value &info = result->info;
+
+    if (ext.type == Extraction::Type::Url) {
+        result->kind = MMRL_RESULT_URL;
+        result->url = *ext.url;
+        result->adapter = entry_adapter(*ext.url, instance);
+        derive_common(info);
+        return result;
+    }
+
+    result->kind = ext.type == Extraction::Type::Playlist ? MMRL_RESULT_PLAYLIST : MMRL_RESULT_VIDEO;
+    result->adapter = origin.adapter;
+
+    std::optional<std::string> page;
+    if (top) {
+        result->url = origin.url;
+        page = origin.webpage_url;
+        if (page) info.set("webpage_url", Value::string(*page));
+        info.set("original_url", Value::string(origin.original_url));
+    } else if (const Value *own = info.find("webpage_url")) {
+        result->url = own->as_string();
+        page = own->as_string();
+    }
+    if (!info.find("id")) {
+        if (!page) {
+            if (top) info.set("id", Value::string(origin.url));
+        } else {
+            info.set("id", Value::string(id_from_url(*page)));
+        }
+    }
+    if (page) add_page_fields(info, *page);
+    info.set("extractor", Value::string(origin.adapter));
+    info.set("extractor_key", Value::string(extractor_key(origin.adapter)));
+
+    if (ext.type == Extraction::Type::Video) {
+        finish_format_ids(ext.media);
+        finish_protocols(ext.media);
+        images_to_thumbnails(ext.media, info);
+        result->candidates = std::move(ext.media);
+        fill_media(*result);
+    } else {
+        result->next_page = std::move(ext.next_page);
+        for (Extraction &entry : ext.entries) result->entries.push_back(build(std::move(entry), origin, instance, false));
+        if (!result->next_page) set_if_absent(info, "playlist_count", Value::integer(static_cast<std::int64_t>(result->entries.size())));
+    }
+    derive_common(info);
+    return result;
+}
+
+/* yt-dlp's protocol names. */
+std::string ytdlp_protocol(const MediaCandidate &m) {
+    if (m.protocol == "hls") return "m3u8_native";
+    if (m.protocol == "dash") return "http_dash_segments";
+    return m.url.compare(0, 6, "https:") == 0 ? "https" : "http";
+}
+
+std::string format_ext(const MediaCandidate &m) {
+    if (m.ext && *m.ext != "m3u8" && *m.ext != "mpd") return *m.ext;
+    if (m.protocol == "hls" || m.protocol == "dash") return m.kind == MMRL_MEDIA_AUDIO ? "m4a" : "mp4";
+    std::string ext = url_ext(m.url);
+    if (!ext.empty()) return ext;
+    std::string mime = m.mime_type ? lower(*m.mime_type) : std::string();
+    static const char *const by_mime[][2] = {
+        {"video/mp4", "mp4"},  {"video/webm", "webm"}, {"video/ogg", "ogv"},  {"video/quicktime", "mov"},
+        {"audio/mpeg", "mp3"}, {"audio/mp4", "m4a"},   {"audio/ogg", "ogg"},  {"audio/webm", "webm"},
+        {"audio/aac", "aac"},  {"audio/flac", "flac"}, {"audio/wav", "wav"},  {"image/jpeg", "jpg"},
+        {"image/png", "png"},  {"image/webp", "webp"}, {"image/gif", "gif"},
+    };
+    for (const auto &pair : by_mime) {
+        if (mime == pair[0]) return pair[1];
+    }
+    return m.kind == MMRL_MEDIA_AUDIO ? "unknown_audio" : "unknown_video";
+}
+
+Value format_json(const MediaCandidate &m) {
+    Value f = Value::object();
+    std::string ext = format_ext(m);
+    std::string vcodec = m.vcodec ? *m.vcodec : (m.kind != MMRL_MEDIA_VIDEO ? "none" : "");
+    std::string acodec = m.acodec ? *m.acodec : (m.kind == MMRL_MEDIA_IMAGE ? "none" : "");
+    f.set("format_id", Value::string(m.format_id));
+    if (m.format_note) f.set("format_note", Value::string(*m.format_note));
+    f.set("url", Value::string(m.url));
+    f.set("ext", Value::string(ext));
+    f.set("protocol", Value::string(ytdlp_protocol(m)));
+    if (m.width) f.set("width", Value::integer(m.width));
+    if (m.height) f.set("height", Value::integer(m.height));
+    if (m.fps > 0) f.set("fps", Value::number(m.fps));
+    if (!vcodec.empty()) f.set("vcodec", Value::string(vcodec));
+    if (!acodec.empty()) f.set("acodec", Value::string(acodec));
+    if (m.bitrate_kbps > 0) f.set("tbr", Value::number(m.bitrate_kbps));
+    if (m.vbr_kbps > 0) f.set("vbr", Value::number(m.vbr_kbps));
+    if (m.abr_kbps > 0) f.set("abr", Value::number(m.abr_kbps));
+    if (m.asr) f.set("asr", Value::integer(m.asr));
+    if (m.audio_channels) f.set("audio_channels", Value::integer(m.audio_channels));
+    if (m.filesize) f.set("filesize", Value::integer(static_cast<std::int64_t>(m.filesize)));
+    if (m.filesize_approx) f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(m.filesize_approx)));
+    if (m.language) f.set("language", Value::string(*m.language));
+    if (m.mime_type) f.set("mime_type", Value::string(*m.mime_type));
+
+    std::string resolution;
+    if (m.width && m.height) resolution = std::to_string(m.width) + "x" + std::to_string(m.height);
+    else if (m.height) resolution = std::to_string(m.height) + "p";
+    else if (m.kind == MMRL_MEDIA_AUDIO || vcodec == "none") resolution = "audio only";
+    if (m.kind == MMRL_MEDIA_IMAGE) resolution = m.width && m.height ? resolution : "image";
+    if (!resolution.empty()) f.set("resolution", Value::string(resolution));
+    if (m.width && m.height) f.set("aspect_ratio", Value::number(std::round(100.0 * m.width / m.height) / 100.0));
+    f.set("video_ext", Value::string(vcodec == "none" ? "none" : ext));
+    f.set("audio_ext", Value::string(acodec == "none" ? "none" : ext));
+    std::string format = m.format_id + " - " + (resolution.empty() ? "unknown" : resolution);
+    if (m.format_note) format += " (" + *m.format_note + ")";
+    f.set("format", Value::string(format));
+    return f;
+}
+
+Value to_json_value(const mmrl_result &r) {
+    if (r.kind == MMRL_RESULT_URL) {
+        Value out = Value::object();
+        out.set("_type", Value::string("url"));
+        out.set("url", Value::string(*r.url));
+        if (!r.adapter.empty()) out.set("ie_key", Value::string(extractor_key(r.adapter)));
+        Value info = ordered_info(r.info);
+        for (const auto &member : info.members()) out.set(member.first, member.second);
+        return out;
+    }
+    Value out = ordered_info(r.info);
+    if (r.kind == MMRL_RESULT_VIDEO) {
+        bool playable = std::any_of(r.candidates.begin(), r.candidates.end(),
+                                    [](const MediaCandidate &m) { return m.kind != MMRL_MEDIA_IMAGE; });
+        Value formats = Value::array();
+        for (const MediaCandidate &m : r.candidates) {
+            if (playable && m.kind == MMRL_MEDIA_IMAGE) continue; /* In thumbnails instead. */
+            formats.push(format_json(m));
+        }
+        out.set("formats", std::move(formats));
+        out.set("_type", Value::string("video"));
+    } else {
+        Value entries = Value::array();
+        for (const auto &entry : r.entries) entries.push(to_json_value(*entry));
+        out.set("entries", std::move(entries));
+        out.set("_type", Value::string("playlist"));
+    }
+    return out;
+}
+
+}  // namespace
+
+std::unique_ptr<mmrl_result> build_result(Extraction &&extraction, const ResultOrigin &origin, const mmrl_instance &instance) {
+    return build(std::move(extraction), origin, instance, true);
+}
+
+std::string result_json(const mmrl_result &result) {
+    std::string out;
+    write_json(to_json_value(result), out);
+    return out;
+}
+
+}  // namespace mmrl
+
+extern "C" {
+
+void mmrl_result_free(mmrl_result *result) { delete result; }
+
+mmrl_result_kind mmrl_result_get_kind(const mmrl_result *result) { return result ? result->kind : MMRL_RESULT_VIDEO; }
+
+const char *mmrl_result_adapter(const mmrl_result *result) {
+    return result && !result->adapter.empty() ? result->adapter.c_str() : nullptr;
+}
+
+const char *mmrl_result_url(const mmrl_result *result) { return result && result->url ? result->url->c_str() : nullptr; }
+
+const char *mmrl_result_title(const mmrl_result *result) { return mmrl_result_string(result, "title"); }
+
+size_t mmrl_result_media_count(const mmrl_result *result) { return result ? result->media.size() : 0; }
+
+const mmrl_media *mmrl_result_media(const mmrl_result *result, size_t index) {
+    if (!result || index >= result->media.size()) return nullptr;
+    return &result->media[index];
+}
+
+const char *mmrl_result_string(const mmrl_result *result, const char *field) {
+    if (!result || !field) return nullptr;
+    try {
+        const mmrl::Value *v = result->info.find(field);
+        return v && v->is_string() ? v->as_string().c_str() : nullptr;
+    } catch (const std::bad_alloc &) {
+        return nullptr;
+    }
+}
+
+int mmrl_result_number(const mmrl_result *result, const char *field, double *out_value) {
+    if (!result || !field) return 0;
+    try {
+        const mmrl::Value *v = result->info.find(field);
+        if (!v || !v->is_number()) return 0;
+        if (out_value) *out_value = v->as_double();
+        return 1;
+    } catch (const std::bad_alloc &) {
+        return 0;
+    }
+}
+
+size_t mmrl_result_entry_count(const mmrl_result *result) { return result ? result->entries.size() : 0; }
+
+const mmrl_result *mmrl_result_entry(const mmrl_result *result, size_t index) {
+    if (!result || index >= result->entries.size()) return nullptr;
+    return result->entries[index].get();
+}
+
+int mmrl_result_has_more(const mmrl_result *result) { return result && result->next_page ? 1 : 0; }
+
+const char *mmrl_result_json(const mmrl_result *result) {
+    if (!result) return nullptr;
+    try {
+        if (!result->json) result->json = mmrl::result_json(*result);
+        return result->json->c_str();
+    } catch (const std::bad_alloc &) {
+        return nullptr;
+    }
+}
+
+}  // extern "C"

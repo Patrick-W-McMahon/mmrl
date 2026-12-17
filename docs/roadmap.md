@@ -22,14 +22,14 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | yt-dlp area | What it covers | MMRL | Milestone |
 | --- | --- | --- | --- |
 | Extractor framework | Per-site extractors, URL matching, plugins | Done: Lua adapters, host-name matching, sandbox, limits | 1 |
-| Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Done except embeds: following an `<iframe>` into another site's adapter comes with milestone 3 | 2, 3 |
+| Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Done: embedded players on sites an adapter handles are followed into that adapter | 2, 3 |
 | Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Done: built-in transport, redirects, timeouts, headers, POST, proxies. Retries, rate limits and IP version choice come with downloading | 2, 5 |
-| Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Next | 3 |
-| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Next | 3 |
-| Search | `ytsearch:`-style prefixes | Next | 3 |
-| JSON output | `-j`, `-J`, `--print`, `--simulate` | Next | 3 |
-| Formats | Multiple formats per item, `-F` listing | Started: candidates carry kind, size, bitrate and protocol | 3 |
-| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Planned, same syntax | 4 |
+| Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Done: yt-dlp's info fields, checked strictly, with derived fields such as `upload_date` and `duration_string` | 3 |
+| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Done: playlist results, url entries, pages on demand. `--playlist-items`, reverse and random order come with the CLI | 3, 7 |
+| Search | `ytsearch:`-style prefixes | Done: `prefix:`, `prefixN:` and `prefixall:` routed to the adapter that offers the prefix | 3 |
+| JSON output | `-j`, `-J`, `--print`, `--simulate` | Done in the API: `mmrl_result_json` in the shape of `yt-dlp -J`. The fields that format selection fills in come with milestone 4, and the options with the CLI | 3, 4, 7 |
+| Formats | Multiple formats per item, `-F` listing | Done in the API: codecs, frame rate, bitrates, sample rate, channels, sizes, protocol. `-F` comes with the CLI | 3, 7 |
+| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Next, same syntax | 4 |
 | HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Planned | 5 |
 | Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Planned | 5 |
 | HLS AES-128 | Segments whose key the playlist itself serves | Planned | 5 |
@@ -79,13 +79,19 @@ One C header, static and shared libraries, C and C++ link tests.
 
 Moved to later milestones: retries and rate limits (5), cookies kept across a discovery (8), following embeds into other adapters (3).
 
-### 3. Info model, playlists and JSON output
+### 3. Info model, playlists and JSON output (done)
 
-- Extend results to yt-dlp's info fields: uploader, channel, dates, duration, description, tags, counts, thumbnails, chapters, subtitles, and per-format codecs, frame rate, sizes and protocol.
-- Playlist results with lazy, paged entries.
-- Search prefixes routed to adapters.
-- Generic discovery follows `<iframe>` embeds into the adapter for the embedded site.
-- Serialize results to yt-dlp-compatible JSON, so existing tools that read `yt-dlp -J` can read MMRL.
+- Results have a type, as in yt-dlp: video, playlist or url. MMRL follows url results at the top level, up to three pages deep, and refuses loops.
+- yt-dlp's info fields: ids, title, description, uploader and channel, dates and timestamps, duration, counts, rating, age limit, live status, availability, tags, categories, cast, thumbnails, chapters, subtitles and automatic captions, series and music fields. Per-format codecs, frame rate, bitrates, sample rate, channels, sizes, note and language.
+- Results are checked strictly: unknown fields and bad values are rejected with a message naming the field.
+- MMRL fills in what yt-dlp derives: dates from timestamps, `duration_string`, `is_live` and `was_live`, the best thumbnail, `webpage_url`, `original_url`, `extractor`, a fallback `id`.
+- Playlists with url and video entries, paged on demand through an adapter's `page` function and `mmrl_discover_more`.
+- Search with `prefix:`, `prefixN:` and `prefixall:` targets, routed to the adapter that declares the prefix.
+- Generic discovery follows `<iframe>`, `<embed>`, `og:video` and `twitter:player` players on sites an adapter handles.
+- `mmrl_result_json` writes yt-dlp `-J` JSON, with yt-dlp's format fields, protocol names, `resolution`, `ext` fallbacks and `_type` entries.
+- C API: result kinds, metadata by field name, entries, paging, `mmrl_version`. ABI version 4.
+
+Moved to later milestones: `--playlist-items`, reverse and random order, and `-F` (7); the format fields that selection fills in, such as `format_id` merges and `requested_formats` (4).
 
 ### 4. Format selection and sorting
 

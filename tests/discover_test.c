@@ -458,6 +458,285 @@ static void test_create_failures(void) {
     CHECK_STATUS(mmrl_create(&config, &instance), MMRL_ERR_INVALID_ARGUMENT);
 }
 
+static int number_is(const mmrl_result *result, const char *field, double expected) {
+    double v = -1;
+    return mmrl_result_number(result, field, &v) == 1 && v == expected;
+}
+
+static int json_has(const mmrl_result *result, const char *needle) {
+    const char *json = mmrl_result_json(result);
+    if (json && strstr(json, needle)) return 1;
+    fprintf(stderr, "  JSON lacks %s\n  in %s\n", needle, json ? json : "(null)");
+    return 0;
+}
+
+static void test_info_model(void) {
+    mmrl_instance *instance = create("adapters/catalog", NULL, NULL, NULL);
+    mmrl_result *result = NULL;
+    const mmrl_media *m;
+    if (!instance) return;
+    CHECK(str_eq(mmrl_adapter_search_prefix(instance, 0), "catsearch"));
+    CHECK(mmrl_adapter_search_prefix(instance, 1) == NULL);
+
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/video/42", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_get_kind(result) == MMRL_RESULT_VIDEO);
+        CHECK(str_eq(mmrl_result_string(result, "id"), "42"));
+        CHECK(str_eq(mmrl_result_title(result), "Catalog video 42"));
+        CHECK(str_eq(mmrl_result_string(result, "uploader"), "Catalog Channel"));
+        CHECK(str_eq(mmrl_result_string(result, "upload_date"), "20231114"));
+        CHECK(str_eq(mmrl_result_string(result, "duration_string"), "1:02:05"));
+        CHECK(str_eq(mmrl_result_string(result, "webpage_url"), "https://catalog.example/video/42"));
+        CHECK(str_eq(mmrl_result_string(result, "webpage_url_domain"), "catalog.example"));
+        CHECK(str_eq(mmrl_result_string(result, "extractor"), "catalog"));
+        CHECK(str_eq(mmrl_result_string(result, "extractor_key"), "Catalog"));
+        CHECK(str_eq(mmrl_result_string(result, "thumbnail"), "https://catalog.example/poster/42.jpg"));
+        CHECK(mmrl_result_string(result, "view_count") == NULL); /* A number, not text. */
+        CHECK(number_is(result, "duration", 3725.5));
+        CHECK(number_is(result, "timestamp", 1700000000));
+        CHECK(number_is(result, "view_count", 12345));
+        CHECK(mmrl_result_number(result, "title", NULL) == 0);
+        CHECK(mmrl_result_number(result, "nothing", NULL) == 0);
+        CHECK(mmrl_result_entry_count(result) == 0 && !mmrl_result_has_more(result));
+
+        CHECK(mmrl_result_media_count(result) == 4);
+        m = mmrl_result_media(result, 0);
+        CHECK(m && str_eq(m->vcodec, "avc1.64001F") && str_eq(m->acodec, "mp4a.40.2") && m->fps == 30 &&
+              m->filesize == 1048576 && str_eq(m->format_note, "720p"));
+        m = mmrl_result_media(result, 2);
+        CHECK(m && m->asr == 44100 && m->audio_channels == 2 && m->abr_kbps == 128 && str_eq(m->language, "en") &&
+              m->vcodec == NULL);
+
+        CHECK(json_has(result, "{\"id\": \"42\", \"title\": \"Catalog video 42\""));
+        CHECK(json_has(result, "\"description\": \"Line one.\\nLine two.\""));
+        CHECK(json_has(result, "\"tags\": [\"cats\", \"tests\"]"));
+        CHECK(json_has(result, "\"chapters\": [{\"start_time\": 0.0, \"end_time\": 60.0, \"title\": \"Intro\"}, "
+                               "{\"start_time\": 60.0, \"title\": \"Main\"}]"));
+        CHECK(json_has(result, "\"subtitles\": {\"de\": [{\"url\": \"https://catalog.example/subs/42.de.vtt\"}], \"en\": "));
+        CHECK(json_has(result, "\"format_id\": \"720p\", \"format_note\": \"720p\", \"url\": \"https://catalog.example/media/42/720.mp4\", "
+                               "\"ext\": \"mp4\", \"protocol\": \"https\", \"width\": 1280, \"height\": 720, \"fps\": 30.0"));
+        CHECK(json_has(result, "\"format\": \"720p - 1280x720 (720p)\""));
+        CHECK(json_has(result, "\"format_id\": \"hls\", \"url\": \"https://catalog.example/media/42/master.m3u8\", "
+                               "\"ext\": \"mp4\", \"protocol\": \"m3u8_native\""));
+        CHECK(json_has(result, "\"vcodec\": \"none\", \"acodec\": \"mp4a.40.2\", \"abr\": 128.0, \"asr\": 44100"));
+        CHECK(json_has(result, "\"resolution\": \"audio only\""));
+        CHECK(json_has(result, "{\"url\": \"https://catalog.example/poster/42.jpg\", \"id\": \"poster\"}"));
+        CHECK(json_has(result, "\"is_live\": false"));
+        CHECK(json_has(result, "\"original_url\": \"https://catalog.example/video/42\""));
+        CHECK(json_has(result, "\"_type\": \"video\"}"));
+        /* The poster is a thumbnail in JSON, not a format. */
+        CHECK(strstr(mmrl_result_json(result), "\"format_id\": \"poster\"") == NULL);
+        CHECK(mmrl_result_json(result) == mmrl_result_json(result)); /* Built once. */
+        mmrl_result_free(result);
+        result = NULL;
+    }
+
+    /* An adapter can point to another page; MMRL follows it. */
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/embed-of/5", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_url(result), "https://catalog.example/embed-of/5"));
+        CHECK(str_eq(mmrl_result_string(result, "webpage_url"), "https://catalog.example/video/5"));
+        CHECK(str_eq(mmrl_result_string(result, "original_url"), "https://catalog.example/embed-of/5"));
+        CHECK(str_eq(mmrl_result_string(result, "id"), "5"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/loop", &result), MMRL_ERR_INVALID_RESULT);
+    CHECK(strstr(mmrl_last_error(instance), "points back") != NULL);
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/hop1", &result), MMRL_ERR_LIMIT);
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/hop2", &result), MMRL_OK);
+    mmrl_result_free(result);
+    result = NULL;
+
+    {
+        static const char *const bad[][2] = {
+            {"unknown_field", "colour is not a result field"},
+            {"bad_date", "upload_date must be a date written YYYYMMDD"},
+            {"chapters_order", "chapters[2] starts before"},
+            {"media_on_playlist", "media is only allowed on a video"},
+            {"nested_playlist", "entries[1].type cannot be \"playlist\""},
+            {"url_without_url", "url is required"},
+            {"bad_codec", "media[1].vcodec must be a codec name"},
+            {"empty_entry", "entries[1].media must list at least one"},
+            {"bad_type", "type must be \"video\", \"playlist\" or \"url\""},
+        };
+        size_t i;
+        char url[128];
+        for (i = 0; i < sizeof bad / sizeof bad[0]; ++i) {
+            snprintf(url, sizeof url, "https://catalog.example/bad/%s", bad[i][0]);
+            CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_ERR_INVALID_RESULT);
+            if (!strstr(mmrl_last_error(instance), bad[i][1])) {
+                fprintf(stderr, "  %s: unexpected message: %s\n", bad[i][0], mmrl_last_error(instance));
+                ++failures;
+            }
+        }
+    }
+    mmrl_destroy(instance);
+}
+
+static void test_playlists(void) {
+    mmrl_instance *instance = create("adapters/catalog", NULL, NULL, NULL);
+    mmrl_result *page1 = NULL, *page2 = NULL, *page3 = NULL, *page4 = NULL;
+    const mmrl_result *entry;
+    if (!instance) return;
+
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/playlist/1", &page1), MMRL_OK);
+    if (!page1) {
+        mmrl_destroy(instance);
+        return;
+    }
+    CHECK(mmrl_result_get_kind(page1) == MMRL_RESULT_PLAYLIST);
+    CHECK(str_eq(mmrl_result_string(page1, "id"), "PL1"));
+    CHECK(number_is(page1, "playlist_count", 9));
+    CHECK(mmrl_result_media_count(page1) == 0);
+    CHECK(mmrl_result_entry_count(page1) == 3);
+    CHECK(mmrl_result_has_more(page1));
+    entry = mmrl_result_entry(page1, 0);
+    CHECK(entry && mmrl_result_get_kind(entry) == MMRL_RESULT_URL);
+    CHECK(str_eq(mmrl_result_url(entry), "https://catalog.example/video/1"));
+    CHECK(str_eq(mmrl_result_adapter(entry), "catalog"));
+    CHECK(str_eq(mmrl_result_title(entry), "Catalog video 1"));
+    CHECK(number_is(entry, "duration", 60));
+    CHECK(mmrl_result_entry(page1, 3) == NULL);
+    CHECK(json_has(page1, "\"entries\": [{\"_type\": \"url\", \"url\": \"https://catalog.example/video/1\", \"ie_key\": \"Catalog\", "
+                          "\"id\": \"1\", \"title\": \"Catalog video 1\", \"duration\": 60.0"));
+    CHECK(json_has(page1, "\"_type\": \"playlist\"}"));
+    CHECK(json_has(mmrl_result_entry(page1, 1), "{\"_type\": \"url\""));
+
+    CHECK_STATUS(mmrl_discover_more(instance, page1, &page2), MMRL_OK);
+    if (page2) {
+        CHECK(mmrl_result_get_kind(page2) == MMRL_RESULT_PLAYLIST);
+        CHECK(str_eq(mmrl_result_string(page2, "id"), "PL1")); /* Inherited. */
+        CHECK(str_eq(mmrl_result_url(page2), "https://catalog.example/playlist/1"));
+        CHECK(mmrl_result_entry_count(page2) == 3);
+        CHECK(str_eq(mmrl_result_url(mmrl_result_entry(page2, 0)), "https://catalog.example/video/4"));
+        CHECK(mmrl_result_has_more(page2));
+        CHECK_STATUS(mmrl_discover_more(instance, page2, &page3), MMRL_OK);
+        if (page3) {
+            CHECK(!mmrl_result_has_more(page3));
+            CHECK_STATUS(mmrl_discover_more(instance, page3, &page4), MMRL_ERR_INVALID_ARGUMENT);
+            CHECK(page4 == NULL);
+            mmrl_result_free(page3);
+        }
+        mmrl_result_free(page2);
+    }
+    CHECK_STATUS(mmrl_discover_more(instance, NULL, &page2), MMRL_ERR_INVALID_ARGUMENT);
+    mmrl_result_free(page1);
+
+    /* Entries can be whole videos too. */
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/inline", &page1), MMRL_OK);
+    if (page1) {
+        entry = mmrl_result_entry(page1, 0);
+        CHECK(entry && mmrl_result_get_kind(entry) == MMRL_RESULT_VIDEO && mmrl_result_media_count(entry) == 4);
+        CHECK(entry && mmrl_result_url(entry) == NULL);
+        CHECK(str_eq(mmrl_result_string(entry, "id"), "i1"));
+        entry = mmrl_result_entry(page1, 1);
+        CHECK(entry && mmrl_result_adapter(entry) == NULL); /* Nothing handles elsewhere.example without generic. */
+        CHECK(json_has(page1, "\"formats\": ["));
+        CHECK(number_is(page1, "playlist_count", 2));
+        mmrl_result_free(page1);
+    }
+    mmrl_destroy(instance);
+}
+
+static void test_search(void) {
+    mmrl_instance *instance = create("adapters/catalog", NULL, NULL, NULL);
+    mmrl_result *result = NULL, *more = NULL;
+    if (!instance) return;
+
+    CHECK_STATUS(mmrl_discover(instance, "catsearch:tabby cats", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_get_kind(result) == MMRL_RESULT_PLAYLIST);
+        CHECK(mmrl_result_entry_count(result) == 1);
+        CHECK(!mmrl_result_has_more(result));
+        CHECK(str_eq(mmrl_result_url(result), "catsearch:tabby cats"));
+        CHECK(str_eq(mmrl_result_title(result), "tabby cats"));
+        CHECK(str_eq(mmrl_result_title(mmrl_result_entry(result, 0)), "tabby cats 1"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* Seven results take two pages of four; MMRL pages for you and stops at seven. */
+    CHECK_STATUS(mmrl_discover(instance, "catsearch7:tabby", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_entry_count(result) == 7);
+        CHECK(str_eq(mmrl_result_title(mmrl_result_entry(result, 6)), "tabby 7"));
+        CHECK(!mmrl_result_has_more(result));
+        CHECK(number_is(result, "playlist_count", 7));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    CHECK_STATUS(mmrl_discover(instance, "catsearch50:tabby", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_entry_count(result) == 10); /* Only ten exist. */
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* "all" gives the first page and lets the caller page. */
+    CHECK_STATUS(mmrl_discover(instance, "catsearchall:tabby", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_entry_count(result) == 4);
+        CHECK(mmrl_result_has_more(result));
+        CHECK_STATUS(mmrl_discover_more(instance, result, &more), MMRL_OK);
+        if (more) {
+            CHECK(mmrl_result_entry_count(more) == 4);
+            CHECK(str_eq(mmrl_result_title(mmrl_result_entry(more, 0)), "tabby 5"));
+            mmrl_result_free(more);
+        }
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    CHECK_STATUS(mmrl_discover(instance, "catsearch0:tabby", &result), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_discover(instance, "catsearch:", &result), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_discover(instance, "dogsearch:rex", &result), MMRL_ERR_UNSUPPORTED);
+    CHECK_STATUS(mmrl_discover(instance, "catsearchx:tabby", &result), MMRL_ERR_UNSUPPORTED);
+    CHECK_STATUS(mmrl_discover(instance, "ftp://catalog.example/video/1", &result), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(result == NULL);
+    mmrl_destroy(instance);
+}
+
+static void test_generic_embeds(void) {
+    mmrl_instance *instance = create("adapters/catalog", serve_fixture, NULL, NULL);
+    mmrl_result *result = NULL;
+    if (!instance) return;
+
+    /* One known player among unknown iframes: MMRL follows it into the catalog adapter. */
+    CHECK_STATUS(mmrl_discover(instance, "https://generic.example/embed.html", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_adapter(result), "catalog"));
+        CHECK(str_eq(mmrl_result_string(result, "id"), "7"));
+        CHECK(str_eq(mmrl_result_string(result, "original_url"), "https://generic.example/embed.html"));
+        CHECK(str_eq(mmrl_result_string(result, "webpage_url"), "https://catalog.example/video/7"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* Several players: a playlist of URL entries. */
+    CHECK_STATUS(mmrl_discover(instance, "https://generic.example/embeds.html", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_adapter(result), "generic"));
+        CHECK(mmrl_result_get_kind(result) == MMRL_RESULT_PLAYLIST);
+        CHECK(str_eq(mmrl_result_title(result), "Two players"));
+        CHECK(mmrl_result_entry_count(result) == 2);
+        CHECK(str_eq(mmrl_result_url(mmrl_result_entry(result, 1)), "https://catalog.example/video/2"));
+        CHECK(str_eq(mmrl_result_adapter(mmrl_result_entry(result, 1)), "catalog"));
+        CHECK(str_eq(mmrl_result_string(result, "id"), "embeds"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* og:video pointing to a player page, which itself points on. */
+    CHECK_STATUS(mmrl_discover(instance, "https://generic.example/og-player.html", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_string(result, "id"), "9"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    mmrl_destroy(instance);
+}
+
+static void test_version(void) {
+    CHECK(mmrl_abi_version() == MMRL_ABI_VERSION);
+    CHECK(mmrl_version() && strlen(mmrl_version()) >= 5);
+}
+
 int main(void) {
     CHECK(mmrl_abi_version() == MMRL_ABI_VERSION);
     test_example_adapter();
@@ -468,6 +747,11 @@ int main(void) {
     test_limits_and_bad_results();
     test_response_size_limit();
     test_create_failures();
+    test_info_model();
+    test_playlists();
+    test_search();
+    test_generic_embeds();
+    test_version();
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

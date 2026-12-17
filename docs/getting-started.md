@@ -41,8 +41,8 @@ Both forms share one C header, `mmrl/mmrl.h`. MMRL is written in C++, so when yo
 
 1. Ship a directory of trusted adapters with your application, and pass its absolute path in the config. MMRL never guesses it from the DLL location or the working directory.
 2. Let MMRL fetch with its built-in transport, or give it a fetch callback that uses your own HTTP client. A callback is called with an absolute http(s) URL, can read the request's method, headers and body from the sink, and writes the response into the sink.
-3. Call `mmrl_discover` with a URL you have permission to process. If no adapter lists the URL's host, MMRL runs generic discovery on the page.
-4. Read the media candidates, or handle the status code. MMRL finding a candidate does not mean a download is authorized.
+3. Call `mmrl_discover` with a URL you have permission to process, or a search such as `"catsearch5:cats"`. If no adapter lists the URL's host, MMRL runs generic discovery on the page.
+4. Read the result, or handle the status code. MMRL finding a candidate does not mean a download is authorized.
 
 ```c
 #include <mmrl/mmrl.h>
@@ -96,17 +96,35 @@ static mmrl_status fetch(void *user_data, const char *url, mmrl_fetch_sink *sink
 
 A non-2xx response is still `MMRL_OK` from the callback; return an error status only when no response arrived, and say why with `mmrl_fetch_sink_set_error`.
 
+### Results
+
+`mmrl_result_get_kind` says what came back:
+
+- `MMRL_RESULT_VIDEO`: one item. `mmrl_result_media` lists its candidates. Audio-only items count as videos, as in yt-dlp.
+- `MMRL_RESULT_PLAYLIST`: a playlist, channel or search. `mmrl_result_entry(result, i)` gives each entry, which is itself a result of kind video or url, owned by the playlist.
+- `MMRL_RESULT_URL`: a playlist entry that points at another page. `mmrl_result_url` gives the page; call `mmrl_discover` on it when you want it. MMRL follows url results at the top level itself, so `mmrl_discover` never returns one.
+
+Read metadata with `mmrl_result_string(result, "uploader")` and `mmrl_result_number(result, "duration", &value)`; both take the field names in [Lua adapters](lua-adapters.md#metadata), plus the ones MMRL adds, such as `upload_date`, `webpage_url` and `extractor`.
+
+`mmrl_result_json` gives the whole result as JSON in the shape of `yt-dlp -J`: `formats` with yt-dlp's field names and protocols, `thumbnails`, `entries` with `_type`, and the derived fields. The string belongs to the result.
+
+### Playlists, pages and search
+
+A long playlist may come back with only its first page. `mmrl_result_has_more` says so, and `mmrl_discover_more(instance, result, &next)` fetches the next page as a new playlist result.
+
+A target of the form `prefix:query` searches with the adapter whose `search_prefix` is `prefix`, as yt-dlp's `ytsearch:` does. `prefix:query` returns one result, `prefixN:query` up to N (at most 10000, fetching as many pages as that takes), and `prefixall:query` the first page, to continue with `mmrl_discover_more`. `mmrl_adapter_search_prefix` lists an adapter's prefix.
+
 ### Status codes
 
 | Status | Meaning |
 | --- | --- |
-| `MMRL_OK` | The result holds at least one media candidate. |
-| `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host, and generic discovery found no media there (or is turned off, or there is no way to fetch). |
+| `MMRL_OK` | The result holds a video with at least one media candidate, or a playlist. |
+| `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host, and generic discovery found no media there (or is turned off, or there is no way to fetch), or no adapter offers the search prefix. |
 | `MMRL_ERR_NO_MEDIA` | An adapter handled the URL but found no media. |
 | `MMRL_ERR_ADAPTER` | An adapter failed to load or raised an error. The message names it. |
-| `MMRL_ERR_INVALID_RESULT` | An adapter returned something MMRL rejected, such as a non-http URL. |
+| `MMRL_ERR_INVALID_RESULT` | An adapter returned something MMRL rejected, such as a non-http URL, an unknown field, or a url result that points back to a page already visited. |
 | `MMRL_ERR_FETCH` | A request failed: no response, a timeout, a bad redirect, an adapter that required a 2xx status and got another, or no way to fetch at all. |
-| `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached. |
+| `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached, or url results led more than three pages deep. |
 | `MMRL_ERR_INVALID_ARGUMENT`, `MMRL_ERR_IO`, `MMRL_ERR_OUT_OF_MEMORY`, `MMRL_ERR_INTERNAL` | Bad input, an unreadable adapter directory, or an internal failure. |
 
 `mmrl_last_error` gives a readable message for the instance's last failure, and `mmrl_last_create_error` does the same for `mmrl_create` on the calling thread.
@@ -118,7 +136,7 @@ Each field of `mmrl_config` left at 0 uses its default.
 | Field | Default | Applies to |
 | --- | --- | --- |
 | `max_response_bytes` | 16 MiB | Each fetched response |
-| `max_fetches` | 32 | Each `mmrl_discover` call |
+| `max_fetches` | 32 | Each `mmrl_discover` or `mmrl_discover_more` call |
 | `adapter_memory_limit` | 64 MiB | Each adapter's Lua state |
 | `adapter_instruction_limit` | 100,000 (thousands of Lua VM instructions) | Each call into an adapter |
 

@@ -24,10 +24,13 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 3u
+#define MMRL_ABI_VERSION 4u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
+
+/* Returns the library version, e.g. "0.3.0". */
+MMRL_API const char *mmrl_version(void);
 
 typedef enum mmrl_status {
     MMRL_OK = 0,
@@ -35,7 +38,7 @@ typedef enum mmrl_status {
     MMRL_ERR_OUT_OF_MEMORY = 2,
     MMRL_ERR_IO = 3,               /* The adapter directory or a file could not be read. */
     MMRL_ERR_ADAPTER = 4,          /* An adapter failed to load or raised an error. */
-    MMRL_ERR_UNSUPPORTED = 5,      /* No adapter handles the URL. */
+    MMRL_ERR_UNSUPPORTED = 5,      /* No adapter handles the URL or search prefix. */
     MMRL_ERR_FETCH = 6,            /* The fetch callback failed or is missing. */
     MMRL_ERR_LIMIT = 7,            /* A size, memory, fetch or instruction limit was hit. */
     MMRL_ERR_INVALID_RESULT = 8,   /* An adapter returned a result MMRL rejected. */
@@ -139,6 +142,8 @@ MMRL_API const char *mmrl_last_error(const mmrl_instance *instance);
 
 MMRL_API size_t mmrl_adapter_count(const mmrl_instance *instance);
 MMRL_API const char *mmrl_adapter_name(const mmrl_instance *instance, size_t index); /* NULL if out of range. */
+/* The adapter's search prefix, e.g. "exsearch", or NULL if it offers no search. Added in ABI 4. */
+MMRL_API const char *mmrl_adapter_search_prefix(const mmrl_instance *instance, size_t index);
 
 /*
  * One media candidate. Fields may be added at the end in later ABI revisions.
@@ -154,22 +159,103 @@ typedef struct mmrl_media {
     int height;
     double bitrate_kbps;
     const char *protocol;   /* Added in ABI 3: "http", "hls" (an M3U8 playlist) or "dash" (an MPD manifest). */
+
+    /* Added in ABI 4. */
+    const char *vcodec;     /* E.g. "avc1.64001F", or "none" for no video stream. */
+    const char *acodec;     /* E.g. "mp4a.40.2", or "none" for no audio stream. */
+    double fps;
+    double abr_kbps;        /* Audio bitrate. bitrate_kbps is the total. */
+    double vbr_kbps;        /* Video bitrate. */
+    int asr;                /* Audio sample rate in Hz. */
+    int audio_channels;
+    unsigned long long filesize;        /* Exact size in bytes. */
+    unsigned long long filesize_approx; /* Estimated size in bytes. */
+    const char *format_note; /* Free text, e.g. "720p" or "DASH audio". */
+    const char *language;    /* Language tag, e.g. "en". */
 } mmrl_media;
 
 typedef struct mmrl_result mmrl_result;
 
+/* What a result is. Added in ABI 4. */
+typedef enum mmrl_result_kind {
+    MMRL_RESULT_VIDEO = 1,    /* One item with media candidates (audio-only items are "video" too, as in yt-dlp). */
+    MMRL_RESULT_PLAYLIST = 2, /* A list of entries, possibly one page of many. */
+    MMRL_RESULT_URL = 3       /* A playlist entry that points to a page to discover. */
+} mmrl_result_kind;
+
 /*
- * Finds media on the page at url. An instance is not thread-safe: use one
- * instance per thread, or serialize calls.
+ * Finds media at target, which is either an absolute http(s) URL or a
+ * search: an adapter's search prefix, an optional count and a query, as
+ * yt-dlp writes them: "exsearch:cats" (first result), "exsearch10:cats"
+ * (first 10) or "exsearchall:cats" (the first page, with more to come
+ * through mmrl_discover_more).
+ *
+ * When an adapter answers with a pointer to another page (for example an
+ * embedded player), MMRL follows it, up to three times.
+ *
+ * An instance is not thread-safe: use one instance per thread, or serialize
+ * calls.
  */
-MMRL_API mmrl_status mmrl_discover(mmrl_instance *instance, const char *url, mmrl_result **out_result);
+MMRL_API mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_result **out_result);
+
+/*
+ * Fetches the next page of a playlist whose mmrl_result_has_more is 1.
+ * The new page is a separate playlist result with its own entries; free it
+ * with mmrl_result_free. Added in ABI 4.
+ */
+MMRL_API mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playlist, mmrl_result **out_next);
+
+/* Frees a result from mmrl_discover or mmrl_discover_more. Never pass a playlist entry. */
 MMRL_API void mmrl_result_free(mmrl_result *result);
 
-MMRL_API const char *mmrl_result_adapter(const mmrl_result *result); /* Name of the adapter that matched, or "generic". */
-MMRL_API const char *mmrl_result_url(const mmrl_result *result);     /* The URL that was discovered. */
+/* Added in ABI 4. */
+MMRL_API mmrl_result_kind mmrl_result_get_kind(const mmrl_result *result);
+
+/*
+ * The adapter that produced the result, or "generic". For a URL entry, the
+ * adapter that would handle its URL ("generic" when none lists the host
+ * and generic discovery is on), or NULL.
+ */
+MMRL_API const char *mmrl_result_adapter(const mmrl_result *result);
+
+/*
+ * The target passed to mmrl_discover, for a top-level result (also when an
+ * embed was followed: mmrl_result_string(r, "webpage_url") gives the page
+ * the media came from). For a URL entry, the URL to discover. For a video
+ * entry, its own page if the adapter gave one, else NULL.
+ */
+MMRL_API const char *mmrl_result_url(const mmrl_result *result);
 MMRL_API const char *mmrl_result_title(const mmrl_result *result);   /* May be NULL. */
 MMRL_API size_t mmrl_result_media_count(const mmrl_result *result);
 MMRL_API const mmrl_media *mmrl_result_media(const mmrl_result *result, size_t index); /* NULL if out of range. */
+
+/*
+ * Metadata, by yt-dlp field name. Added in ABI 4.
+ *
+ * mmrl_result_string returns a text field such as "id", "description",
+ * "uploader", "channel_url", "upload_date" (YYYYMMDD), "live_status",
+ * "webpage_url" or "extractor", or NULL when it is unknown or not text.
+ * mmrl_result_number returns 1 and sets *out_value for a numeric field such
+ * as "duration", "timestamp", "view_count" or "playlist_count", or returns
+ * 0. Lists (tags, thumbnails, chapters, subtitles) are in mmrl_result_json.
+ * The strings live as long as the result.
+ */
+MMRL_API const char *mmrl_result_string(const mmrl_result *result, const char *field);
+MMRL_API int mmrl_result_number(const mmrl_result *result, const char *field, double *out_value);
+
+/* Playlist entries. Each entry is a VIDEO or URL result owned by the playlist. Added in ABI 4. */
+MMRL_API size_t mmrl_result_entry_count(const mmrl_result *result);
+MMRL_API const mmrl_result *mmrl_result_entry(const mmrl_result *result, size_t index); /* NULL if out of range. */
+MMRL_API int mmrl_result_has_more(const mmrl_result *result); /* 1 if mmrl_discover_more can fetch another page. */
+
+/*
+ * The result as JSON in the shape of yt-dlp's info dictionary, as
+ * "yt-dlp -J" prints it, so tools that read yt-dlp's JSON can read MMRL's.
+ * Valid as long as the result; NULL only when out of memory. Built on the
+ * first call, so do not make that first call from two threads at once.
+ * Added in ABI 4.
+ */
+MMRL_API const char *mmrl_result_json(const mmrl_result *result);
 
 #ifdef __cplusplus
 }
