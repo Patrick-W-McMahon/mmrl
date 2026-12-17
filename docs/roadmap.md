@@ -35,10 +35,10 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | HLS AES-128 | Segments whose key the playlist itself serves | Done | 5 |
 | Output templates | `-o` with fields, paths, filename sanitizing, `--restrict-filenames` | Done in the API: yt-dlp's template syntax and filename rules, checked against yt-dlp | 5 |
 | Merging | Video and audio into one file with ffmpeg | Done in the API: `mmrl_postprocess` runs an external ffmpeg | 6 |
-| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Done in the API: fixups, extract audio, remux, recode, metadata and chapters, embedded subtitles, thumbnails and info JSON, converted subtitles and thumbnails, `-P temp:` and the final move, `--postprocessor-args`. Next: split chapters, SponsorBlock, `--parse-metadata`, `--xattrs`, `--concat-playlist`. `--exec` comes with the CLI | 6, 6b, 6c, 7 |
+| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Done in the API: fixups, extract audio, remux, recode, metadata and chapters, embedded subtitles, thumbnails and info JSON, converted subtitles and thumbnails, `-P temp:` and the final move, `--postprocessor-args`, `--split-chapters`, `--remove-chapters`, SponsorBlock, `--parse-metadata`, `--replace-in-metadata` and `--xattrs`. `--exec` and `--concat-playlist` come with the CLI | 6, 6b, 6c, 7 |
 | Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`. Listing comes with the CLI | 6b, 7 |
 | Files beside the video | Thumbnails, description, info JSON, internet shortcuts | Done in the API: `--write-thumbnail`, `--write-all-thumbnails`, `--convert-thumbnails`, `--embed-thumbnail`, `--write-description`, `--write-info-json`, `--write-link` and its kinds, `--skip-download` | 6b |
-| Comments and live chat | Download as JSON | Next | 6c |
+| Comments and live chat | Download as JSON | Comments done, from an adapter's `comments` function. Live chat comes with the site adapters that need it | 6c, 9 |
 | CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | Planned | 7 |
 | Config files | Global, user and portable config, `--config-locations`, aliases | Planned | 7 |
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Planned | 7 |
@@ -153,13 +153,22 @@ Known differences from yt-dlp:
 - Subtitles delivered as HLS playlists are not downloaded. When a subtitle or thumbnail can't be fetched, the warning has MMRL's own wording.
 - Non-ASCII host names in internet shortcuts are case-folded only for ASCII letters.
 
-### 6c. More post-processing (next)
+### 6c. More post-processing (done)
 
-- `--split-chapters`, `--remove-chapters` and SponsorBlock, `--parse-metadata` and `--replace-in-metadata`, `--xattrs`, `--concat-playlist`.
-- Comments and live chat to JSON.
-- `--exec` comes with the CLI, which owns running commands.
+- `--parse-metadata` and `--replace-in-metadata` run at yt-dlp's stages (pre-process, after filter, before and after download, post-process, after move, after video), with MMRL's own reader for Python's regular expression syntax.
+- `--remove-chapters` (by title regex or time range), SponsorBlock (`--sponsorblock-mark`, `--sponsorblock-remove`, `--sponsorblock-chapter-title`, `--sponsorblock-api`), `--force-keyframes-at-cuts` and `--split-chapters` with the `chapter:` output template. Cut files keep their `.uncut` original only when the video is kept.
+- `--xattrs` writes yt-dlp's attributes (extended attributes on Linux and macOS, alternate data streams on Windows).
+- `--write-comments`: an adapter returns comments from a new `comments` function; MMRL checks every field and adds `comments` and `comment_count`.
+- Checked against yt-dlp: 123 generated metadata cases, 1,603 chapter and SponsorBlock checks of yt-dlp's own cutting and naming code, and end-to-end tests that cut and split a real video with ffmpeg.
+- `--concat-playlist` moves to milestone 7, because it needs the CLI's playlist handling, and live chat to milestone 9, because it is downloaded by site-specific code. `--exec` comes with the CLI, which owns running commands.
 
-### 7. The `mmrl` command
+Known differences from yt-dlp:
+
+- The regular expression reader has no lookbehind or possessive quantifiers, `\w` and `\d` match ASCII only, and errors are worded by MMRL. Fields a pre-process rule changes on formats do not change format selection, and the `playlist` stage runs with the CLI.
+- SponsorBlock categories are sent in the order given, and an HTTP error from the SponsorBlock API is reported without its reason phrase.
+- `--xattrs` does not fall back to the `setfattr` or `xattr` programs on systems without the system call.
+
+### 7. The `mmrl` command (next)
 
 - A CLI built only on the public C API, with yt-dlp-compatible option names where they make sense.
 - Config files, aliases, filters, download archive, `--print` and progress templates.

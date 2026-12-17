@@ -13,7 +13,7 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with `name`, `hosts` and `extract`, and optionally `search_prefix`, `search` and `page`:
+The file returns a table with `name`, `hosts` and `extract`, and optionally `search_prefix`, `search`, `page` and `comments`:
 
 ```lua
 return {
@@ -87,6 +87,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `thumbnails` | List of `{ url, id, width, height, preference }`; only `url` is required. MMRL sets `thumbnail` to the best one when it is missing. |
 | `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
 | `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required |
+| `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
 
 A playlist may also set `playlist_count` (the total number of entries, when the site says) and `next_page` (below). MMRL adds `webpage_url`, `original_url`, `webpage_url_basename`, `webpage_url_domain`, `extractor` (the adapter name) and `extractor_key` to every top-level result.
 
@@ -147,6 +148,24 @@ end,
 ```
 
 Pages that leave out `id` and `title` take them from the playlist.
+
+### Comments
+
+Comments can take many requests, so, as in yt-dlp, they are fetched only when the host asks (`MMRL_SELECT_GET_COMMENTS`, yt-dlp's `--write-comments`). Give the adapter a `comments` function. MMRL calls `comments(url, id)` with the video's `webpage_url` and `id`, and expects a list of comments, or `nil` when the site has comments turned off for that video. MMRL logs `[name] Extracted N comments` and sets `comments` and `comment_count`.
+
+Each comment is a table with yt-dlp's fields, all optional except that it needs `text` or `html`: `id`, `parent` (`"root"` for a comment on the video, otherwise the id it replies to), `text`, `html`, `author`, `author_id`, `author_thumbnail`, `author_url`, `timestamp`, `like_count`, `dislike_count`, `start_time`, `end_time`, and the booleans `author_is_verified`, `author_is_uploader`, `is_favorited` and `is_pinned`. A list can hold up to 100,000 comments.
+
+```lua
+comments = function(url, id)
+  local data = mmrl.json_decode(mmrl.fetch("https://media.example/api/comments/" .. id).body)
+  if data.disabled then return nil end
+  local out = {}
+  for _, c in ipairs(data.items) do
+    out[#out + 1] = { id = c.id, parent = c.reply_to or "root", text = c.body, author = c.user, timestamp = c.time }
+  end
+  return out
+end,
+```
 
 ### Search
 

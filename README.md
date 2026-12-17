@@ -47,8 +47,8 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 6. Done: downloading over HTTP, HLS, DASH and Smooth Streaming, with resume, retries, progress, AES-128 HLS keys and yt-dlp's output templates.
 7. Done: merging and post-processing with an external ffmpeg: fixups, extract audio, remux, recode, metadata and chapters.
 8. Done: subtitles, thumbnails, the description and info JSON, written, converted and embedded.
-9. Next: split chapters, SponsorBlock, metadata parsing, comments and live chat.
-10. Then: the `mmrl` command, authentication and cookies, and site coverage.
+9. Done: split and removed chapters, SponsorBlock, metadata parsing, xattrs and comments.
+10. Next: the `mmrl` command, then authentication and cookies, and site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 

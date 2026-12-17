@@ -219,6 +219,14 @@ if (mmrl_postprocess(mmrl, download, &pp) == MMRL_OK) {
 - Files a step replaces are deleted unless `MMRL_PP_KEEP_VIDEO` is set. Afterwards `mmrl_download_filename` is the final file, `mmrl_download_file` lists it alone, and `mmrl_download_needs_merge` is 0. When the merged file is already there, the next `mmrl_download_selection` finds it and downloads nothing.
 - A merge with no ffmpeg fails with `MMRL_ERR_POSTPROCESS`, as yt-dlp does; a fixup with no ffmpeg only warns.
 
+#### Chapters, SponsorBlock, metadata and comments
+
+- `remove_chapters` takes `--remove-chapters` values: a regex on chapter titles, or a time range starting with `*` such as `"*1:00-1:30"`. `MMRL_PP_FORCE_KEYFRAMES_AT_CUTS` re-encodes so cuts land exactly, and `MMRL_PP_SPLIT_CHAPTERS` writes one file per chapter, named by the `"chapter"` output template.
+- SponsorBlock is chosen on the selection: `sponsorblock_mark` and `sponsorblock_remove` take category names such as `"sponsor"`, `"intro"` or `"all"`, and `sponsorblock_api` replaces `https://sponsor.ajay.app`. Marked segments become chapters titled by `sponsorblock_chapter_title` on the post-processing options; removed ones are cut out. As in yt-dlp, only YouTube videos are looked up.
+- `metadata_actions` on the selection takes `--parse-metadata` (`parse`) and `--replace-in-metadata` (`fields`, `regex`, `replace`) rules, each run at the stage its `WHEN:` prefix names.
+- `MMRL_PP_XATTRS` writes yt-dlp's `--xattrs` attributes.
+- `MMRL_SELECT_GET_COMMENTS` asks the adapter's `comments` function for comments, as `--write-comments` does; they go into `comments` and `comment_count` and so into the info JSON.
+
 ### Playlists, pages and search
 
 A long playlist may come back with only its first page. `mmrl_result_has_more` says so, and `mmrl_discover_more(instance, result, &next)` fetches the next page as a new playlist result.
