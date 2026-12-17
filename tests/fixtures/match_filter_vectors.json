@@ -1,0 +1,4809 @@
+{
+"version": "2026.12.12",
+"infos": [
+{
+"id": "abc123",
+"title": "Big Buck Bunny & Friends",
+"duration": 596,
+"like_count": 190,
+"view_count": null,
+"is_live": false,
+"was_live": true,
+"tags": [
+"animation",
+"blender",
+"Short"
+],
+"average_rating": 4.5,
+"upload_date": "20240115",
+"description": "Grüße \"quoted\" text",
+"filesize": 1572864,
+"uploader": "Blender",
+"age_limit": 0,
+"channel_id": null,
+"categories": [],
+"comment_count": 0
+},
+{
+"id": "x",
+"title": "Live: 24/7",
+"is_live": true,
+"duration": null,
+"like_count": 5,
+"view_count": 1200000,
+"tags": null,
+"average_rating": 3.0,
+"upload_date": null,
+"release_timestamp": 1700000000,
+"format": "b"
+},
+{
+"id": "y",
+"_type": "url",
+"url": "https://example.com/y"
+}
+],
+"cases": [
+{
+"filter": "duration",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!duration",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "!duration",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "!duration",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!duration",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!duration",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!duration",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "is_live",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!is_live",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!is_live",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!is_live",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "!is_live",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "!is_live",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!is_live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "was_live",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "was_live",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "was_live",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "was_live",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "was_live",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "was_live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!was_live",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "!was_live",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "!was_live",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!was_live",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!was_live",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!was_live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "view_count",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "view_count",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!view_count",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!view_count",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!view_count",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "!view_count",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "!view_count",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!view_count",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "tags",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!tags",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "!tags",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "!tags",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!tags",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!tags",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!tags",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "missing",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "missing",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "missing",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "missing",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "missing",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "missing",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!missing",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!missing",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!missing",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!missing",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "!missing",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "!missing",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": " duration ",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": " duration ",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": " duration ",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": " duration ",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": " duration ",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": " duration ",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "! is_live",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "! is_live",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "! is_live",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "! is_live",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "! is_live",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "! is_live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "categories",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "categories",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "categories",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "categories",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "categories",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "categories",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "comment_count",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "comment_count",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "comment_count",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "comment_count",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "comment_count",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "comment_count",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>100",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count>100",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>100",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>100",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count>100",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>100",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>=190",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count>=190",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>=190",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>=190",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count>=190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>=190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count<190",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count<190",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count<190",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count<190",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count<190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count<190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count<=190",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count<=190",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count<=190",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count<=190",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count<=190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count<=190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=190",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count=190",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=190",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=190",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count!=190",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count!=190",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count!=190",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count!=190",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count!=190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count!=190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count != 190",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count != 190",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count != 190",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count != 190",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count != 190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count != 190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count ! = 190",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count ! = 190",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count ! = 190",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count ! = 190",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count ! = 190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count ! = 190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count!<100",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count!<100",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count!<100",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count!<100",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count!<100",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count!<100",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>?100",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count>?100",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>?100",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>?100",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count>?100",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count>?100",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count>?100",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count>?100",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count>?100",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count>?100",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count>?100",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count>?100",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count>100",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "view_count>100",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count>100",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count>100",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count>100",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "view_count>100",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count<?100",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count<?100",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count<?100",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "view_count<?100",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "view_count<?100",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count<?100",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count!=?5",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count!=?5",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count!=?5",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count!=?5",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "view_count!=?5",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "view_count!=?5",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<10m",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration<10m",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<10m",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<10m",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<10m",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<10m",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>9:00",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration>9:00",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>9:00",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>9:00",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>9:00",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>9:00",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<1h",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration<1h",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<1h",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<1h",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<1h",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<1h",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>=596",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration>=596",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>=596",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>=596",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>=596",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>=596",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<5:00.5",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<5:00.5",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "duration<5:00.5",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<5:00.5",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<5:00.5",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<5:00.5",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>1:02:03",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>1:02:03",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "duration>1:02:03",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>1:02:03",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>1:02:03",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>1:02:03",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<PT10M",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration<PT10M",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<PT10M",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<PT10M",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<PT10M",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<PT10M",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<10 min",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration<10 min",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<10 min",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<10 min",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<10 min",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<10 min",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>2 hours",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>2 hours",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "duration>2 hours",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>2 hours",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration>2 hours",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration>2 hours",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<1.5hours",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration<1.5hours",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<1.5hours",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<1.5hours",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration<1.5hours",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration<1.5hours",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1MiB",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize>1MiB",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1MiB",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>1MiB",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1MiB",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>1MiB",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2M",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize<2M",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2M",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<2M",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2M",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<2M",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1.5M",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize>1.5M",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1.5M",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>1.5M",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1.5M",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>1.5M",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1.5MiB",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1.5MiB",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "filesize<1.5MiB",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1.5MiB",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1.5MiB",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1.5MiB",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1k",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize>1k",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1k",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>1k",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>1k",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>1k",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2000kB",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize<2000kB",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2000kB",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<2000kB",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2000kB",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<2000kB",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize=1572864",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize=1572864",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize=1572864",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize=1572864",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize=1572864",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize=1572864",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1,6MB",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize<1,6MB",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1,6MB",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1,6MB",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1,6MB",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1,6MB",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>10bytes",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize>10bytes",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>10bytes",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>10bytes",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize>10bytes",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize>10bytes",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2 GiB",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "filesize<2 GiB",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2 GiB",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<2 GiB",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<2 GiB",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<2 GiB",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1mb",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1mb",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "filesize<1mb",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1mb",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "filesize<1mb",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "filesize<1mb",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating>4",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "average_rating>4",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating>4",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating>4",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "average_rating>4",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating>4",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating>=4.5",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "average_rating>=4.5",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating>=4.5",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating>=4.5",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "average_rating>=4.5",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating>=4.5",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating=4.5",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating=4.5",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "average_rating=4.5",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating=4.5",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "average_rating=4.5",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating=4.5",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating<4.6",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "average_rating<4.6",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating<4.6",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "average_rating<4.6",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating<4.6",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating<4.6",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=+190",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count=+190",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=+190",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=+190",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=+190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=+190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=1_90",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count=1_90",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=1_90",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=1_90",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=1_90",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=1_90",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count= 190",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count= 190",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count= 190",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count= 190",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count= 190",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count= 190",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>abc",
+"info": 0,
+"incomplete": false,
+"type_error": true
+},
+{
+"filter": "like_count>abc",
+"info": 0,
+"incomplete": true,
+"type_error": true
+},
+{
+"filter": "like_count>abc",
+"info": 1,
+"incomplete": false,
+"type_error": true
+},
+{
+"filter": "like_count>abc",
+"info": 1,
+"incomplete": true,
+"type_error": true
+},
+{
+"filter": "like_count>abc",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>abc",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=abc",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=abc",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=abc",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=abc",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=abc",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=abc",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title=Big Buck Bunny \\& Friends",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title=Big Buck Bunny \\& Friends",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title=Big Buck Bunny \\& Friends",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=Big Buck Bunny \\& Friends",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title=Big Buck Bunny \\& Friends",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=Big Buck Bunny \\& Friends",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title*=Bunny",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title*=Bunny",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title*=Bunny",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title*=Bunny",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title*=Bunny",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title*=Bunny",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title^=Big",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title^=Big",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title^=Big",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title^=Big",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title^=Big",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title^=Big",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title$=Friends",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title$=Friends",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title$=Friends",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title$=Friends",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title$=Friends",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title$=Friends",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title~=B.g",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title~=B.g",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title~=B.g",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=B.g",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title~=B.g",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=B.g",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title~=^bunny",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=^bunny",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title~=^bunny",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=^bunny",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title~=^bunny",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=^bunny",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title~=(?i)^big",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title~=(?i)^big",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title~=(?i)^big",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=(?i)^big",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title~=(?i)^big",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title~=(?i)^big",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title!*=Bunny",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title!*=Bunny",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title!*=Bunny",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title!*=Bunny",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title!*=Bunny",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title!*=Bunny",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title!^=Live",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title!^=Live",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title!^=Live",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title!^=Live",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title!^=Live",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title!^=Live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title*=?Bunny",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title*=?Bunny",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title*=?Bunny",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title*=?Bunny",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title*=?Bunny",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title*=?Bunny",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title=\"Big Buck Bunny & Friends\"",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=\"Big Buck Bunny & Friends\"",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title=\"Big Buck Bunny & Friends\"",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=\"Big Buck Bunny & Friends\"",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title=\"Big Buck Bunny & Friends\"",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=\"Big Buck Bunny & Friends\"",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part ' Friends\"'"
+},
+{
+"filter": "title='Live: 24/7'",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title='Live: 24/7'",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title='Live: 24/7'",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title='Live: 24/7'",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title='Live: 24/7'",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title='Live: 24/7'",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title=\"Live: 24/7\"",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=\"Live: 24/7\"",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title=\"Live: 24/7\"",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title=\"Live: 24/7\"",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title=\"Live: 24/7\"",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title=\"Live: 24/7\"",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\"quoted\"",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "description*=\"quoted\"",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\"quoted\"",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\"quoted\"",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\"quoted\"",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\"quoted\"",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\\\"quoted\\\"",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\\\"quoted\\\"",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "description*=\\\"quoted\\\"",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\\\"quoted\\\"",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\\\"quoted\\\"",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\\\"quoted\\\"",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\"\\\"quoted\\\"\"",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "description*=\"\\\"quoted\\\"\"",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\"\\\"quoted\\\"\"",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\"\\\"quoted\\\"\"",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=\"\\\"quoted\\\"\"",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=\"\\\"quoted\\\"\"",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title<C",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title<C",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title<C",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<C",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title<C",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<C",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title>A",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title>A",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title>A",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title>A",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title>A",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title>A",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title<=Big",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<=Big",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title<=Big",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<=Big",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title<=Big",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<=Big",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title>=Live",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title>=Live",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title>=Live",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title>=Live",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title>=Live",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title>=Live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "uploader=Blender",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "uploader=Blender",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "uploader=Blender",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "uploader=Blender",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "uploader=Blender",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "uploader=Blender",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "uploader!=Blender",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "uploader!=Blender",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "uploader!=Blender",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "uploader!=Blender",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "uploader!=Blender",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "uploader!=Blender",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date>20231231",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "upload_date>20231231",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date>20231231",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date>20231231",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date>20231231",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date>20231231",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date<20240101",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date<20240101",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "upload_date<20240101",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date<20240101",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date<20240101",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date<20240101",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date=20240115",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "upload_date=20240115",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date=20240115",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date=20240115",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date=20240115",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "upload_date=20240115",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date>=?20240101",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "upload_date>=?20240101",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date>=?20240101",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "upload_date>=?20240101",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "upload_date>=?20240101",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "upload_date>=?20240101",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=blender",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "tags*=blender",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=blender",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags*=blender",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=blender",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags*=blender",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=Blender",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags*=Blender",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "tags*=Blender",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags*=Blender",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=Blender",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags*=Blender",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=?blend",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags*=?blend",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "tags*=?blend",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "tags*=?blend",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags*=?blend",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "tags*=?blend",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "id=abc123",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "id=abc123",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "id=abc123",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "id=abc123",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "id=abc123",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "id=abc123",
+"info": 2,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "id=x",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "id=x",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "id=x",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "id=x",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "id=x",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "id=x",
+"info": 2,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "id*=c1",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "id*=c1",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "id*=c1",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "id*=c1",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "id*=c1",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "id*=c1",
+"info": 2,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count>100 & duration<10m",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count>100 & duration<10m",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>100 & duration<10m",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>100 & duration<10m",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count>100 & duration<10m",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>100 & duration<10m",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>100&!is_live",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count>100&!is_live",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>100&!is_live",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>100&!is_live",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count>100&!is_live",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count>100&!is_live",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live & like_count>1",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live & like_count>1",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live & like_count>1",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "is_live & like_count>1",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live & like_count>1",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live & like_count>1",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title*=&",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part 'title*='"
+},
+{
+"filter": "title*=&",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part 'title*='"
+},
+{
+"filter": "title*=&",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part 'title*='"
+},
+{
+"filter": "title*=&",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part 'title*='"
+},
+{
+"filter": "title*=&",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part 'title*='"
+},
+{
+"filter": "title*=&",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part 'title*='"
+},
+{
+"filter": "title*=\\&",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "title*=\\&",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title*=\\&",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title*=\\&",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title*=\\&",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title*=\\&",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=Grüße",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "description*=Grüße",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=Grüße",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=Grüße",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description*=Grüße",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description*=Grüße",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description^=Gr",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "description^=Gr",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description^=Gr",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description^=Gr",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "description^=Gr",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "description^=Gr",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count*=19",
+"info": 0,
+"incomplete": false,
+"error": "Operator *= only supports string values!"
+},
+{
+"filter": "like_count*=19",
+"info": 0,
+"incomplete": true,
+"error": "Operator *= only supports string values!"
+},
+{
+"filter": "like_count*=19",
+"info": 1,
+"incomplete": false,
+"error": "Operator *= only supports string values!"
+},
+{
+"filter": "like_count*=19",
+"info": 1,
+"incomplete": true,
+"error": "Operator *= only supports string values!"
+},
+{
+"filter": "like_count*=19",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count*=19",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count~=1",
+"info": 0,
+"incomplete": false,
+"error": "Operator ~= only supports string values!"
+},
+{
+"filter": "like_count~=1",
+"info": 0,
+"incomplete": true,
+"error": "Operator ~= only supports string values!"
+},
+{
+"filter": "like_count~=1",
+"info": 1,
+"incomplete": false,
+"error": "Operator ~= only supports string values!"
+},
+{
+"filter": "like_count~=1",
+"info": 1,
+"incomplete": true,
+"error": "Operator ~= only supports string values!"
+},
+{
+"filter": "like_count~=1",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count~=1",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration^=5",
+"info": 0,
+"incomplete": false,
+"error": "Operator ^= only supports string values!"
+},
+{
+"filter": "duration^=5",
+"info": 0,
+"incomplete": true,
+"error": "Operator ^= only supports string values!"
+},
+{
+"filter": "duration^=5",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration^=5",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration^=5",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration^=5",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "release_timestamp>1600000000",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "release_timestamp>1600000000",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "release_timestamp>1600000000",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "release_timestamp>1600000000",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "release_timestamp>1600000000",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "release_timestamp>1600000000",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title=",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part 'title='"
+},
+{
+"filter": "title=",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part 'title='"
+},
+{
+"filter": "title=",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part 'title='"
+},
+{
+"filter": "title=",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part 'title='"
+},
+{
+"filter": "title=",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part 'title='"
+},
+{
+"filter": "title=",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part 'title='"
+},
+{
+"filter": "",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part ''"
+},
+{
+"filter": "",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part ''"
+},
+{
+"filter": "",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part ''"
+},
+{
+"filter": "",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part ''"
+},
+{
+"filter": "",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part ''"
+},
+{
+"filter": "",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part ''"
+},
+{
+"filter": "=5",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part '=5'"
+},
+{
+"filter": "=5",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part '=5'"
+},
+{
+"filter": "=5",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part '=5'"
+},
+{
+"filter": "=5",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part '=5'"
+},
+{
+"filter": "=5",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part '=5'"
+},
+{
+"filter": "=5",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part '=5'"
+},
+{
+"filter": "like count>5",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part 'like count>5'"
+},
+{
+"filter": "like count>5",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part 'like count>5'"
+},
+{
+"filter": "like count>5",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part 'like count>5'"
+},
+{
+"filter": "like count>5",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part 'like count>5'"
+},
+{
+"filter": "like count>5",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part 'like count>5'"
+},
+{
+"filter": "like count>5",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part 'like count>5'"
+},
+{
+"filter": "Title=x",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part 'Title=x'"
+},
+{
+"filter": "Title=x",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part 'Title=x'"
+},
+{
+"filter": "Title=x",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part 'Title=x'"
+},
+{
+"filter": "Title=x",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part 'Title=x'"
+},
+{
+"filter": "Title=x",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part 'Title=x'"
+},
+{
+"filter": "Title=x",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part 'Title=x'"
+},
+{
+"filter": "title==x",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title==x",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title==x",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title==x",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title==x",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title==x",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count>",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part 'like_count>'"
+},
+{
+"filter": "like_count>",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part 'like_count>'"
+},
+{
+"filter": "like_count>",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part 'like_count>'"
+},
+{
+"filter": "like_count>",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part 'like_count>'"
+},
+{
+"filter": "like_count>",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part 'like_count>'"
+},
+{
+"filter": "like_count>",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part 'like_count>'"
+},
+{
+"filter": "title*",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part 'title*'"
+},
+{
+"filter": "title*",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part 'title*'"
+},
+{
+"filter": "title*",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part 'title*'"
+},
+{
+"filter": "title*",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part 'title*'"
+},
+{
+"filter": "title*",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part 'title*'"
+},
+{
+"filter": "title*",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part 'title*'"
+},
+{
+"filter": "!!is_live",
+"info": 0,
+"incomplete": false,
+"error": "Invalid filter part '!!is_live'"
+},
+{
+"filter": "!!is_live",
+"info": 0,
+"incomplete": true,
+"error": "Invalid filter part '!!is_live'"
+},
+{
+"filter": "!!is_live",
+"info": 1,
+"incomplete": false,
+"error": "Invalid filter part '!!is_live'"
+},
+{
+"filter": "!!is_live",
+"info": 1,
+"incomplete": true,
+"error": "Invalid filter part '!!is_live'"
+},
+{
+"filter": "!!is_live",
+"info": 2,
+"incomplete": false,
+"error": "Invalid filter part '!!is_live'"
+},
+{
+"filter": "!!is_live",
+"info": 2,
+"incomplete": true,
+"error": "Invalid filter part '!!is_live'"
+},
+{
+"filter": "like_count<?10 & view_count>?10",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count<?10 & view_count>?10",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count<?10 & view_count>?10",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count<?10 & view_count>?10",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count<?10 & view_count>?10",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count<?10 & view_count>?10",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "format=b",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "format=b",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "format=b",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "format=b",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "format=b",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "format=b",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "format",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "format",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "format",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "format",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "format",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "format",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live=true",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=true",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live=true",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=true",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live=true",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=true",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live=1",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=1",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live=1",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "is_live=1",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live=1",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=1",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live=0",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "is_live=0",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live=0",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=0",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live=0",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live=0",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live>0",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live>0",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live>0",
+"info": 1,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "is_live>0",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live>0",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live>0",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live<1",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "is_live<1",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "is_live<1",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live<1",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "is_live<1",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "is_live<1",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "was_live=True",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "was_live=True",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "was_live=True",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "was_live=True",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "was_live=True",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "was_live=True",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags=animation",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags=animation",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "tags=animation",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags=animation",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags=animation",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags=animation",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags^=anim",
+"info": 0,
+"incomplete": false,
+"type_error": true
+},
+{
+"filter": "tags^=anim",
+"info": 0,
+"incomplete": true,
+"type_error": true
+},
+{
+"filter": "tags^=anim",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags^=anim",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "tags^=anim",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "tags^=anim",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "average_rating<abc",
+"info": 0,
+"incomplete": false,
+"type_error": true
+},
+{
+"filter": "average_rating<abc",
+"info": 0,
+"incomplete": true,
+"type_error": true
+},
+{
+"filter": "average_rating<abc",
+"info": 1,
+"incomplete": false,
+"type_error": true
+},
+{
+"filter": "average_rating<abc",
+"info": 1,
+"incomplete": true,
+"type_error": true
+},
+{
+"filter": "average_rating<abc",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "average_rating<abc",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "title<5",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<5",
+"info": 0,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title<5",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<5",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "title<5",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "title<5",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=190B",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count=190B",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=190B",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=190B",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=190B",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=190B",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=0.19KB",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "like_count=0.19KB",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "like_count=0.19KB",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=0.19KB",
+"info": 1,
+"incomplete": true,
+"result": false
+},
+{
+"filter": "like_count=0.19KB",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "like_count=0.19KB",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration=9:56",
+"info": 0,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "duration=9:56",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration=9:56",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration=9:56",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration=9:56",
+"info": 2,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "duration=9:56",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "url*=example",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "url*=example",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "url*=example",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "url*=example",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "url*=example",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "url*=example",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "_type=url",
+"info": 0,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "_type=url",
+"info": 0,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "_type=url",
+"info": 1,
+"incomplete": false,
+"result": false
+},
+{
+"filter": "_type=url",
+"info": 1,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "_type=url",
+"info": 2,
+"incomplete": false,
+"result": true
+},
+{
+"filter": "_type=url",
+"info": 2,
+"incomplete": true,
+"result": true
+},
+{
+"filter": "duration",
+"info": 0,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+},
+{
+"filter": "duration",
+"info": 1,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+},
+{
+"filter": "duration",
+"info": 2,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+},
+{
+"filter": "like_count>?100",
+"info": 0,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+},
+{
+"filter": "like_count>?100",
+"info": 1,
+"incomplete": [
+"duration",
+"title"
+],
+"result": false
+},
+{
+"filter": "like_count>?100",
+"info": 2,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+},
+{
+"filter": "title*=Bunny & duration",
+"info": 0,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+},
+{
+"filter": "title*=Bunny & duration",
+"info": 1,
+"incomplete": [
+"duration",
+"title"
+],
+"result": false
+},
+{
+"filter": "title*=Bunny & duration",
+"info": 2,
+"incomplete": [
+"duration",
+"title"
+],
+"result": true
+}
+]
+}

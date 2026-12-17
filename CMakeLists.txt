@@ -73,6 +73,7 @@ set(MMRL_SOURCES
     src/process.cpp
     src/ffmpeg.cpp
     src/shlex.cpp
+    src/match_filter.cpp
     src/postprocessors.cpp
     src/dfxp.cpp
     src/pyregex.cpp
@@ -247,4 +248,12 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_cli_options_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_cli_options_test COMMAND mmrl_cli_options_test)
+
+    add_executable(mmrl_match_filter_test tests/match_filter_test.cpp)
+    target_link_libraries(mmrl_match_filter_test PRIVATE mmrl_cli)
+    target_compile_definitions(mmrl_match_filter_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_match_filter_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_match_filter_test COMMAND mmrl_match_filter_test)
 endif()
