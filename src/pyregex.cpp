@@ -507,6 +507,7 @@ PyRegex::PyRegex(const std::string &pattern) : pattern_(pattern) {
     auto flags = std::wregex::ECMAScript;
     if (t.icase) flags |= std::wregex::icase;
     if (t.multiline) flags |= std::wregex::multiline;
+    multiline_ = t.multiline;
     try {
         re_ = std::make_shared<std::wregex>(widen(translated_).text, flags);
     } catch (const std::regex_error &e) {
@@ -523,7 +524,12 @@ std::vector<std::pair<std::string, std::optional<std::string>>> PyRegex::Match::
 
 bool PyRegex::search_at(const Wide &text, std::size_t pos, bool continuous, bool not_null, Match &out) const {
     auto flags = std::regex_constants::match_default;
-    if (pos > 0) flags |= std::regex_constants::match_prev_avail;
+    if (pos > 0) {
+        flags |= std::regex_constants::match_prev_avail;
+        /* libc++ lets ^ match where the search starts even with match_prev_avail, so say when it can't. */
+        const bool after_newline = text.text[pos - 1] == L'\n';
+        if (!(multiline_ && after_newline)) flags |= std::regex_constants::match_not_bol;
+    }
     if (continuous) flags |= std::regex_constants::match_continuous;
     if (not_null) flags |= std::regex_constants::match_not_null;
     std::wsmatch m;

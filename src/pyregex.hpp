@@ -56,6 +56,7 @@ private:
     std::string translated_;
     std::vector<std::pair<std::string, std::size_t>> names_; /* name -> group number */
     std::size_t group_count_ = 0;
+    bool multiline_ = false;
     std::shared_ptr<std::wregex> re_;
 };
 
