@@ -3,6 +3,7 @@
  * tests/fixtures/manifest_vectors.json were written by yt-dlp itself
  * (tests/tools/gen_manifest_vectors.py), so MMRL must give the same formats.
  */
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <fstream>
