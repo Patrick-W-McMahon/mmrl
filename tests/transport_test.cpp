@@ -135,7 +135,7 @@ void handle(socket_t s) {
         out = response(200, "OK", "Content-Type: text/plain\r\n",
                        req.method + "," + header_value(req, "x-test") + "," + header_value(req, "user-agent") + "," + req.body);
     } else if (p == "/slow") {
-        std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+        std::this_thread::sleep_for(std::chrono::milliseconds(4000));
         out = response(200, "OK", "", "late");
     } else if (p == "/page.html") {
         out = response(200, "OK", "Content-Type: text/html\r\n",
@@ -250,9 +250,13 @@ int main() {
         mmrl_destroy(instance);
     }
 
-    instance = create("adapters/transport", 300, 0);
+    instance = create("adapters/transport", 1000, 0);
     if (instance) {
+        auto start = std::chrono::steady_clock::now();
         discover(instance, "/t/slow", MMRL_ERR_FETCH);
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
+        std::printf("timed-out request took %lld ms\n", static_cast<long long>(ms));
+        CHECK(ms < 3500);
         mmrl_destroy(instance);
     }
 

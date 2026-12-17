@@ -16,9 +16,14 @@
 #include <windows.h>
 #include <winhttp.h>
 
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <memory>
+#include <mutex>
 #include <new>
 #include <string>
+#include <thread>
 #include <vector>
 
 #ifndef WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
@@ -70,6 +75,49 @@ mmrl_status failed(mmrl_fetch_sink *sink, const char *step) {
     mmrl_fetch_sink_set_error(sink, message.c_str());
     return MMRL_ERR_FETCH;
 }
+
+/*
+ * Enforces the whole-request timeout. WinHTTP's own timeouts apply to each
+ * step and are not always honoured while waiting for response headers, so
+ * once the deadline passes this closes the request handle, which makes any
+ * WinHTTP call blocked on it return. Declare it after the Handle it guards:
+ * its destructor runs first, joins the timer thread and, if the timer fired,
+ * releases the Handle so it is not closed twice.
+ */
+class Watchdog {
+public:
+    Watchdog(Handle &request, unsigned long timeout_ms) : request_(request) {
+        if (timeout_ms == 0) return;
+        HINTERNET target = static_cast<HINTERNET>(request.get());
+        thread_ = std::thread([this, target, timeout_ms] {
+            std::unique_lock<std::mutex> lock(mutex_);
+            if (!cv_.wait_for(lock, std::chrono::milliseconds(timeout_ms), [this] { return done_; })) {
+                fired_ = true;
+                WinHttpCloseHandle(target);
+            }
+        });
+    }
+    ~Watchdog() {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            done_ = true;
+        }
+        cv_.notify_all();
+        if (thread_.joinable()) thread_.join();
+        if (fired_) request_.release();
+    }
+    Watchdog(const Watchdog &) = delete;
+    Watchdog &operator=(const Watchdog &) = delete;
+    bool fired() const { return fired_; }
+
+private:
+    Handle &request_;
+    std::mutex mutex_;
+    std::condition_variable cv_;
+    bool done_ = false;
+    std::atomic<bool> fired_{false};
+    std::thread thread_;
+};
 
 /* Strips "http://" from a proxy URL; WinHTTP wants "host:port". */
 std::wstring proxy_name(const std::string &proxy) {
@@ -141,6 +189,14 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         DWORD response_timeout = static_cast<DWORD>(timeout);
         WinHttpSetOption(request.get(), WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &response_timeout, sizeof response_timeout);
         WinHttpSetTimeouts(request.get(), timeout, timeout, timeout, timeout);
+        Watchdog watchdog(request, config->timeout_ms);
+        auto fail = [&](const char *step) {
+            if (watchdog.fired()) {
+                mmrl_fetch_sink_set_error(sink, "the request timed out");
+                return MMRL_ERR_FETCH;
+            }
+            return failed(sink, step);
+        };
 
         if (!sink->request_headers.empty()) {
             std::string block;
@@ -148,22 +204,22 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
             std::wstring wide = widen(block);
             if (!WinHttpAddRequestHeaders(request.get(), wide.c_str(), static_cast<DWORD>(-1L),
                                           WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE)) {
-                return failed(sink, "WinHttpAddRequestHeaders");
+                return fail("WinHttpAddRequestHeaders");
             }
         }
 
         LPVOID body = sink->request_body.empty() ? WINHTTP_NO_REQUEST_DATA : const_cast<char *>(sink->request_body.data());
         DWORD body_size = static_cast<DWORD>(sink->request_body.size());
         if (!WinHttpSendRequest(request.get(), WINHTTP_NO_ADDITIONAL_HEADERS, 0, body, body_size, body_size, 0)) {
-            return failed(sink, "WinHttpSendRequest");
+            return fail("WinHttpSendRequest");
         }
-        if (!WinHttpReceiveResponse(request.get(), nullptr)) return failed(sink, "WinHttpReceiveResponse");
+        if (!WinHttpReceiveResponse(request.get(), nullptr)) return fail("WinHttpReceiveResponse");
 
         DWORD code = 0;
         DWORD size = sizeof code;
         if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                                  WINHTTP_HEADER_NAME_BY_INDEX, &code, &size, WINHTTP_NO_HEADER_INDEX)) {
-            return failed(sink, "WinHttpQueryHeaders");
+            return fail("WinHttpQueryHeaders");
         }
         mmrl_fetch_sink_set_status(sink, static_cast<int>(code));
 
@@ -202,18 +258,18 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
             }
         }
 
-        if (sink->method == "HEAD") return MMRL_OK;
+        if (sink->method == "HEAD") return watchdog.fired() ? fail("WinHttpReceiveResponse") : MMRL_OK;
         std::vector<char> buffer(64 * 1024);
         for (;;) {
             DWORD read = 0;
             if (!WinHttpReadData(request.get(), buffer.data(), static_cast<DWORD>(buffer.size()), &read)) {
-                return failed(sink, "WinHttpReadData");
+                return fail("WinHttpReadData");
             }
             if (read == 0) break;
             mmrl_status status = mmrl_fetch_sink_write(sink, buffer.data(), read);
             if (status != MMRL_OK) return status;
         }
-        return MMRL_OK;
+        return watchdog.fired() ? fail("WinHttpReadData") : MMRL_OK;
     } catch (const std::bad_alloc &) {
         return MMRL_ERR_OUT_OF_MEMORY;
     }
