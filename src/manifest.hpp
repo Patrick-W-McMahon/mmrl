@@ -88,6 +88,42 @@ std::optional<double> parse_duration(std::string_view s);
 /* Python's str.splitlines. */
 std::vector<std::string_view> split_lines(std::string_view s);
 
+/* One piece of an HLS media playlist, as yt-dlp's HlsFD lists it. */
+struct HlsFragment {
+    long long frag_index = 0; /* 1-based; the EXT-X-MAP init segment counts. */
+    std::string url;
+    std::optional<std::pair<long long, long long>> byte_range; /* Start and end (exclusive). */
+    std::string method = "NONE";        /* EXT-X-KEY METHOD in force. */
+    std::string key_uri;                /* AES-128: absolute key URL. */
+    std::optional<std::string> iv;      /* AES-128: IV bytes, when the playlist gives one. */
+    long long media_sequence = 0;
+    bool is_init = false;
+};
+
+struct HlsMediaPlaylist {
+    std::vector<HlsFragment> fragments;
+    long long media_frags = 0; /* Media segments outside ad breaks. */
+    long long ad_frags = 0;
+    bool can_download = true;  /* False for SAMPLE-AES and other key methods, and DRM. */
+    bool has_drm = false;
+    bool ended = false;        /* #EXT-X-ENDLIST: no more segments will be added. */
+    double target_duration = 0;
+};
+
+/*
+ * Port of the fragment list yt-dlp's HlsFD.real_download builds from a media
+ * playlist. url is where it was fetched from. format_index keeps only the
+ * segments after that many discontinuities. Media segments with frag_index up
+ * to skip are left out (resuming); unlike yt-dlp, the ones left keep the media
+ * sequence and byte offsets they would have had. Throws std::runtime_error
+ * where yt-dlp fails.
+ */
+HlsMediaPlaylist parse_hls_media_playlist(std::string_view doc, const std::string &url, std::optional<long long> format_index,
+                                          long long skip = 0);
+
+/* bytes.decode("utf-8", "ignore"). */
+std::string utf8_ignore(std::string_view bytes);
+
 }  // namespace mmrl
 
 #endif

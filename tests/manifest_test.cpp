@@ -11,7 +11,9 @@
 #include <vector>
 
 #include "internal.hpp"
+#include "aes.hpp"
 #include "manifest.hpp"
+#include "piff.hpp"
 
 using mmrl::Value;
 
@@ -232,6 +234,200 @@ void check_small(const Value &root) {
     }
 }
 
+std::string hex(const std::string &bytes) {
+    static const char digits[] = "0123456789abcdef";
+    std::string out;
+    for (unsigned char c : bytes) {
+        out += digits[c >> 4];
+        out += digits[c & 15];
+    }
+    return out;
+}
+
+std::string unhex(const std::string &h) {
+    std::string out;
+    for (std::size_t i = 0; i + 1 < h.size(); i += 2) out += static_cast<char>(std::stoi(h.substr(i, 2), nullptr, 16));
+    return out;
+}
+
+/* The fragment list yt-dlp's HlsFD built, field by field. */
+void check_hls_media(const Value &root) {
+    for (const Value &c : root.find("hls_media")->items()) {
+        const std::string &doc = str(c, "doc");
+        std::optional<long long> format_index;
+        if (const Value *fi = c.find("format_index"); fi && fi->is_number()) format_index = static_cast<long long>(fi->as_double());
+        long long skip = static_cast<long long>(c.find("skip")->as_double());
+        ++checked;
+        mmrl::HlsMediaPlaylist got;
+        bool threw = false;
+        std::string error;
+        try {
+            got = mmrl::parse_hls_media_playlist(doc, str(c, "url"), format_index, skip);
+        } catch (const std::exception &e) {
+            threw = true;
+            error = e.what();
+        }
+        bool can = c.find("can_download")->as_bool();
+        if (!threw && got.has_drm != c.find("has_drm")->as_bool()) fail("hls has_drm", doc, "", "");
+        if (!threw && got.can_download != can) fail("hls can_download", doc, can ? "true" : "false", "");
+        if (!can) continue; /* yt-dlp stops before reading the segments. */
+        if (c.find("raises")) {
+            if (!threw) fail("hls media", doc, "an error", "no error");
+            continue;
+        }
+        if (threw) {
+            fail("hls media", doc, "fragments", error);
+            continue;
+        }
+        if (got.media_frags != static_cast<long long>(c.find("media_frags")->as_double()) ||
+            got.ad_frags != static_cast<long long>(c.find("ad_frags")->as_double()))
+            fail("hls counts", doc, json(*c.find("media_frags")), std::to_string(got.media_frags));
+        Value list = Value::array();
+        for (const mmrl::HlsFragment &f : got.fragments) {
+            Value item = Value::object();
+            item.set("frag_index", Value::number(static_cast<double>(f.frag_index)));
+            item.set("url", Value::string(f.url));
+            /* yt-dlp stops counting the media sequence and byte offsets at skipped segments; MMRL doesn't, so a resume decrypts right. */
+            if (skip == 0) {
+                item.set("media_sequence", Value::number(static_cast<double>(f.media_sequence)));
+                item.set("method", Value::string(f.method));
+                if (f.byte_range) {
+                    Value r = Value::array();
+                    r.push(Value::number(static_cast<double>(f.byte_range->first)));
+                    r.push(Value::number(static_cast<double>(f.byte_range->second)));
+                    item.set("byte_range", std::move(r));
+                }
+                if (f.method == "AES-128") {
+                    item.set("key_uri", Value::string(f.key_uri));
+                    if (f.iv) item.set("iv", Value::string(hex(*f.iv)));
+                }
+            }
+            list.push(std::move(item));
+        }
+        Value expected = Value::array();
+        for (const Value &f : c.find("fragments")->items()) {
+            Value item = skip == 0 ? f : Value::object();
+            if (skip != 0) item.set("frag_index", *f.find("frag_index"));
+            /* yt-dlp leaves a //host/path segment as it is and later fetches it over http; MMRL uses the playlist's scheme. */
+            std::string url = str(f, "url");
+            if (url.rfind("//", 0) == 0) url = "https:" + url;
+            item.set("url", Value::string(url));
+            expected.push(std::move(item));
+        }
+        if (!same(list, expected)) fail("hls fragments", doc, json(expected), json(list));
+    }
+}
+
+void check_piff(const Value &root) {
+    for (const Value &c : root.find("piff")->items()) {
+        const Value &p = *c.find("params");
+        mmrl::IsmParams params;
+        auto num = [&](const char *key, long long &out) {
+            if (const Value *v = p.find(key); v && v->is_number()) out = static_cast<long long>(v->as_double());
+        };
+        params.stream_type = str(p, "stream_type");
+        params.fourcc = str(p, "fourcc");
+        if (p.find("language")) params.language = str(p, "language");
+        params.codec_private_data = str(p, "codec_private_data");
+        num("duration", params.duration);
+        num("timescale", params.timescale);
+        num("width", params.width);
+        num("height", params.height);
+        num("sampling_rate", params.sampling_rate);
+        num("channels", params.channels);
+        num("bits_per_sample", params.bits_per_sample);
+        num("nal_unit_length_field", params.nal_unit_length_field);
+        long long track = 0;
+        num("track_id", track);
+        auto when = static_cast<std::uint64_t>(c.find("time")->as_double());
+        ++checked;
+        std::string got;
+        bool threw = false;
+        try {
+            got = mmrl::piff_header(params, static_cast<std::uint32_t>(track), when);
+        } catch (const std::exception &e) {
+            threw = true;
+            got = e.what();
+        }
+        if (c.find("raises")) {
+            if (!threw) fail("piff", json(p), "an error", hex(got));
+            continue;
+        }
+        if (threw || hex(got) != str(c, "hex")) fail("piff", json(p), str(c, "hex"), threw ? got : hex(got));
+        /* The track id comes back out of a fragment built around it. */
+        if (!threw) {
+            std::string tfhd = std::string("\0\0\0\x10tfhd\0\0\0\0", 12) + got.substr(0, 0);
+            tfhd += static_cast<char>((track >> 24) & 255);
+            tfhd += static_cast<char>((track >> 16) & 255);
+            tfhd += static_cast<char>((track >> 8) & 255);
+            tfhd += static_cast<char>(track & 255);
+            std::string traf = std::string("\0\0\0\x18traf", 8) + tfhd;
+            std::string moof = std::string("\0\0\0\x08mfhd", 8) + std::string("\0\0\0\x20moof", 8) + traf;
+            std::optional<std::uint32_t> id = mmrl::ism_track_id(moof);
+            ++checked;
+            if (!id || *id != static_cast<std::uint32_t>(track)) fail("ism track id", json(p), std::to_string(track), id ? std::to_string(*id) : "none");
+        }
+    }
+    ++checked;
+    if (mmrl::ism_track_id(std::string("\0\0\0\x04moof", 8))) fail("ism track id", "a broken box", "none", "an id");
+}
+
+/* FIPS-197 appendix C and NIST SP 800-38A F.2 (CBC). */
+void check_aes() {
+    struct Block {
+        const char *key, *plain, *cipher;
+    } blocks[] = {
+        {"000102030405060708090a0b0c0d0e0f", "00112233445566778899aabbccddeeff", "69c4e0d86a7b0430d8cdb78070b4c55a"},
+        {"000102030405060708090a0b0c0d0e0f1011121314151617", "00112233445566778899aabbccddeeff", "dda97ca4864cdfe06eaf70a0ec0d7191"},
+        {"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f", "00112233445566778899aabbccddeeff",
+         "8ea2b7ca516745bfeafc49904b496089"},
+    };
+    for (const Block &b : blocks) {
+        ++checked;
+        std::string in = unhex(b.plain);
+        std::uint8_t out[16];
+        mmrl::aes_encrypt_block(reinterpret_cast<const std::uint8_t *>(in.data()), out, unhex(b.key));
+        std::string got = hex(std::string(reinterpret_cast<const char *>(out), 16));
+        if (got != b.cipher) fail("aes block", b.key, b.cipher, got);
+        ++checked;
+        std::string back = hex(mmrl::aes_cbc_decrypt(unhex(b.cipher), unhex(b.key), std::string(16, '\0')));
+        if (back != b.plain) fail("aes block decrypt", b.key, b.plain, back);
+    }
+    const std::string plain =
+        "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710";
+    struct Cbc {
+        const char *key, *cipher;
+    } cbcs[] = {
+        {"2b7e151628aed2a6abf7158809cf4f3c",
+         "7649abac8119b246cee98e9b12e9197d5086cb9b507219ee95db113a917678b273bed6b8e3c1743b7116e69e222295163ff1caa1681fac09120eca307586e1a7"},
+        {"8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+         "4f021db243bc633d7178183a9fa071e8b4d9ada9ad7dedf4e5e738763f69145a571b242012fb7ae07fa9baac3df102e008b0e27988598881d920a9e64f5615cd"},
+        {"603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+         "f58c4c04d6e5f1ba779eabfb5f7bfbd69cfc4e967edb808d679f777bc6702c7d39f23369a9d9bacfa530e26304231461b2eb05e2c39be9fcda6c19078c6a9d1b"},
+    };
+    for (const Cbc &c : cbcs) {
+        ++checked;
+        std::string got = hex(mmrl::aes_cbc_decrypt(unhex(c.cipher), unhex(c.key), unhex("000102030405060708090a0b0c0d0e0f")));
+        if (got != plain) fail("aes cbc", c.key, plain, got);
+    }
+    struct Pad {
+        std::string in, out;
+    } pads[] = {{std::string("abc\x03\x03\x03", 6), "abc"}, {std::string("abcd\x01", 5), "abcd"}, {std::string("ab\x00", 3), ""},
+                {std::string("ab\x05", 3), ""}};
+    for (const Pad &p : pads) {
+        ++checked;
+        if (mmrl::unpad_pkcs7(p.in) != p.out) fail("unpad", hex(p.in), hex(p.out), hex(mmrl::unpad_pkcs7(p.in)));
+    }
+    ++checked;
+    bool threw = false;
+    try {
+        mmrl::aes_cbc_decrypt(std::string(15, 'x'), std::string(16, 'k'), std::string(16, '\0'));
+    } catch (const std::invalid_argument &) {
+        threw = true;
+    }
+    if (!threw) fail("aes", "15 bytes", "an error", "no error");
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -246,6 +442,9 @@ int main(int argc, char **argv) {
     check_manifests(root, "mpd");
     check_manifests(root, "ism");
     check_small(root);
+    check_hls_media(root);
+    check_piff(root);
+    check_aes();
     std::printf("%d checks, %d failures\n", checked, failures);
     return failures ? 1 : 0;
 }

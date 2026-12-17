@@ -16,6 +16,7 @@ from xml.sax.saxutils import quoteattr, escape
 from yt_dlp import YoutubeDL
 from yt_dlp.compat import compat_etree_fromstring
 from yt_dlp.downloader.hls import HlsFD
+from yt_dlp.downloader import ism as ism_module
 from yt_dlp.extractor import common as common_module
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import base_url, parse_codecs, parse_duration, parse_m3u8_attributes
@@ -564,9 +565,155 @@ CODEC_TOKENS = ['avc1', 'AVC1', 'mp4a', 'vp9', 'vp09', 'av01', 'av1', 'dvh1', 'h
 ATTR_TOKENS = ['A', 'B-C', 'URI', '=', '=', '"', '"', ',', ',', 'x', 'y z', '1', ' ', 'a']
 
 
+# ---- HLS media playlists (the fragment list HlsFD builds) ----
+
+MEDIA_URL = 'https://cdn.example.com/vod/a/index.m3u8?x=1'
+
+HLS_MEDIA_HANDWRITTEN = [
+    '#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6,\nseg0.ts\n#EXTINF:6,\nseg1.ts\n#EXT-X-ENDLIST\n',
+    '#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:7\n#EXT-X-KEY:METHOD=AES-128,URI="key.bin"\n#EXTINF:4,\na.ts\n#EXT-X-KEY:METHOD=AES-128,URI="https://k.example.com/k2",IV=0x0123456789abcdef0123456789abcdef\nb.ts\n#EXT-X-KEY:METHOD=NONE\nc.ts\n',
+    '#EXTM3U\n#EXT-X-MAP:URI="init.mp4",BYTERANGE="720@0"\n#EXT-X-BYTERANGE:1000@720\nmain.mp4\n#EXT-X-BYTERANGE:500\nmain.mp4\n#EXT-X-BYTERANGE:300@4000\nmain.mp4\n',
+    '#EXTM3U\n#EXTINF:5,\nx.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:5,\ny.ts\n#EXT-X-DISCONTINUITY\nz.ts\n',
+    '#EXTM3U\n#ANVATO-SEGMENT-INFO: type=ad\nad1.ts\nad2.ts\n#ANVATO-SEGMENT-INFO: type=master\nmain1.ts\n#UPLYNK-SEGMENT:abc,0,ad\nad3.ts\n#UPLYNK-SEGMENT:abc,1,segment\nmain2.ts\n',
+    '#EXTM3U\n#EXT-X-KEY:METHOD=SAMPLE-AES,URI="skd://x",KEYFORMAT="com.apple.streamingkeydelivery"\na.ts\n',
+    '#EXTM3U\n#EXT-X-KEY:METHOD=SAMPLE-AES,URI="k"\na.ts\n',
+    '#EXTM3U\nhttps://other.example.com/abs.ts\n//proto.example.com/rel.ts\n/root.ts\n../up.ts\n',
+    '#EXTM3U\r\n#EXT-X-KEY:METHOD=AES-128,URI="k",IV=0x1\r\n  spaced.ts  \r\n\r\n',
+    '#EXTM3U\nfirst.ts\n#EXT-X-MAP:URI="late.mp4"\n',
+    '#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:abc\nx.ts\n',
+    '#EXTM3U\n#EXT-X-KEY:URI="k"\nx.ts\n',
+]
+
+
+def hls_media(doc, format_index=None, skip=0):
+    fd = HlsFD(YoutubeDL({'quiet': True, 'no_warnings': True}), {})
+    captured = {}
+
+    def prepare(ctx, info_dict):
+        ctx['fragment_index'] = skip
+        captured['ctx'] = dict(ctx)
+
+    def collect(ctx, fragments, info_dict):
+        captured['fragments'] = fragments
+        return True
+
+    fd._prepare_and_start_frag_download = prepare
+    fd.download_and_append_fragments = collect
+    fd.report_error = lambda *a, **k: captured.setdefault('error', a[0] if a else 'error')
+    fd.report_warning = lambda *a, **k: None
+    fd.to_screen = lambda *a, **k: None
+    info = {'url': MEDIA_URL, 'hls_media_playlist_data': doc, 'ext': 'mp4', 'id': 'x', 'extractor_key': 'Test'}
+    if format_index is not None:
+        info['format_index'] = format_index
+    case = {'doc': doc, 'url': MEDIA_URL, 'format_index': format_index, 'skip': skip,
+            'has_drm': bool(HlsFD._has_drm(doc)), 'can_download': bool(HlsFD.can_download(doc, {}))}
+    if not case['can_download']:
+        return case
+    try:
+        fd.real_download('out.mp4', info)
+    except Exception as e:
+        case['raises'] = type(e).__name__
+        return case
+    if 'error' in captured:
+        case['raises'] = 'error'
+        return case
+    case['media_frags'] = captured['ctx']['total_frags']
+    case['ad_frags'] = captured['ctx']['ad_frags']
+    frags = []
+    for f in captured['fragments']:
+        d = f['decrypt_info']
+        item = {'frag_index': f['frag_index'], 'url': f['url'], 'media_sequence': f['media_sequence'],
+                'method': d.get('METHOD')}
+        if f['byte_range']:
+            item['byte_range'] = [f['byte_range']['start'], f['byte_range']['end']]
+        if d.get('METHOD') == 'AES-128':
+            item['key_uri'] = d.get('URI')
+            if d.get('IV') is not None:
+                item['iv'] = d['IV'].hex()
+        frags.append(item)
+    case['fragments'] = frags
+    return case
+
+
+def random_media_playlist(rng):
+    lines = ['#EXTM3U']
+    if rng.random() < 0.4:
+        lines.append('#EXT-X-MEDIA-SEQUENCE:%d' % rng.randint(0, 50))
+    if rng.random() < 0.3:
+        lines.append('#EXT-X-MAP:URI="init%d.mp4"%s' % (rng.randint(0, 9), rng.choice(['', ',BYTERANGE="100@0"', ',BYTERANGE="50"'])))
+    offset_ok = False
+    for _ in range(rng.randint(0, 12)):
+        r = rng.random()
+        if r < 0.12:
+            if rng.random() < 0.5:
+                lines.append('#EXT-X-KEY:METHOD=NONE')
+            else:
+                iv = rng.choice(['', ',IV=0x%x' % rng.getrandbits(rng.choice([8, 64, 128]))])
+                lines.append('#EXT-X-KEY:METHOD=AES-128,URI="%s"%s' % (rng.choice(['k1', 'k2', 'https://k.example.com/k']), iv))
+        elif r < 0.2:
+            lines.append('#EXT-X-DISCONTINUITY')
+        elif r < 0.3:
+            if offset_ok or rng.random() < 0.5:
+                lines.append('#EXT-X-BYTERANGE:%d' % rng.randint(1, 999))
+            else:
+                lines.append('#EXT-X-BYTERANGE:%d@%d' % (rng.randint(1, 999), rng.randint(0, 9999)))
+            offset_ok = True
+        elif r < 0.35:
+            lines.append(rng.choice(['#ANVATO-SEGMENT-INFO: type=ad', '#ANVATO-SEGMENT-INFO: type=master',
+                                     '#UPLYNK-SEGMENT:a,1,ad', '#UPLYNK-SEGMENT:a,1,segment']))
+        elif r < 0.4:
+            lines.append('')
+        lines.append('#EXTINF:%s,' % rng.choice(['4', '6.006', '2.5']))
+        lines.append(rng.choice(['s%d.ts' % rng.randint(0, 99), 'dir/s%d.m4s' % rng.randint(0, 99),
+                                 'https://edge.example.com/p/s%d.ts' % rng.randint(0, 9), '../s.ts?q=%d' % rng.randint(0, 9)]))
+    if rng.random() < 0.7:
+        lines.append('#EXT-X-ENDLIST')
+    return rng.choice(['\n', '\r\n']).join(lines) + '\n'
+
+
+# ---- Smooth Streaming headers (write_piff_header) ----
+
+def piff_case(params, creation_time):
+    import io
+    real_time = ism_module.time.time
+    ism_module.time.time = lambda: creation_time
+    try:
+        stream = io.BytesIO()
+        try:
+            ism_module.write_piff_header(stream, dict(params))
+        except Exception as e:
+            return {'params': params, 'time': creation_time, 'raises': type(e).__name__}
+        return {'params': params, 'time': creation_time, 'hex': stream.getvalue().hex()}
+    finally:
+        ism_module.time.time = real_time
+
+
+PIFF_PARAMS = [
+    {'stream_type': 'video', 'duration': 600000000, 'timescale': 10000000, 'width': 1280, 'height': 720, 'fourcc': 'H264',
+     'language': 'und', 'codec_private_data': '000000016742E01E96540280B7FE0220000003002000000651E3060C28000000000168CE3880',
+     'nal_unit_length_field': 4, 'track_id': 1},
+    {'stream_type': 'audio', 'duration': 600000000, 'timescale': 10000000, 'fourcc': 'AACL', 'language': 'eng',
+     'sampling_rate': 48000, 'channels': 2, 'bits_per_sample': 16, 'codec_private_data': '1190', 'track_id': 2},
+    {'stream_type': 'audio', 'duration': 5, 'fourcc': 'EC-3', 'language': 'fra', 'sampling_rate': 44100,
+     'channels': 6, 'bits_per_sample': 16, 'codec_private_data': '', 'track_id': 7},
+    {'stream_type': 'text', 'duration': 100, 'timescale': 1000, 'fourcc': 'TTML', 'language': 'deu', 'track_id': 3,
+     'codec_private_data': ''},
+    {'stream_type': 'video', 'duration': 1, 'width': 640, 'height': 360, 'fourcc': 'AVC1', 'language': 'und',
+     'codec_private_data': '00000001674D401FAB400000000168EE3C80', 'nal_unit_length_field': 2, 'track_id': 9},
+    {'stream_type': 'video', 'duration': 1, 'width': 1, 'height': 1, 'fourcc': 'WVC1', 'language': 'und',
+     'codec_private_data': '00', 'track_id': 1},
+    {'stream_type': 'audio', 'duration': 1, 'fourcc': 'WMAP', 'language': 'und', 'sampling_rate': 44100, 'track_id': 1},
+    {'stream_type': 'audio', 'duration': 1, 'fourcc': 'AACL', 'language': 'en', 'sampling_rate': 44100, 'track_id': 1},
+    {'stream_type': 'video', 'duration': 1, 'fourcc': 'H264', 'language': 'und', 'codec_private_data': '0000000167', 'track_id': 1},
+    {'stream_type': 'audio', 'duration': 2 ** 40, 'timescale': 90000, 'fourcc': 'AACL', 'language': 'spa',
+     'sampling_rate': 22050, 'channels': 1, 'bits_per_sample': 8, 'codec_private_data': '1388', 'track_id': 4294967295},
+]
+
+
 def main():
     rng = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 20261217)
-    out = {'m3u8': [], 'mpd': [], 'ism': [], 'codecs': [], 'durations': [], 'attributes': [], 'drm': []}
+    out = {'m3u8': [], 'mpd': [], 'ism': [], 'codecs': [], 'durations': [], 'attributes': [], 'drm': [],
+           'hls_media': [], 'piff': []}
 
     for doc in HLS_HANDWRITTEN:
         for options in HLS_OPTIONS:
@@ -622,6 +769,16 @@ def main():
                 '#EXT-X-SESSION-KEY:KEYFORMAT="com.microsoft.playready"', 'x#EXT-X-FAXS-CM:y',
                 '#EXT-X-KEY:\nURI="skd://a"', '#EXT-X-KEY:KEYFORMAT="com.apple.streamingkeydelivery"',
                 '#EXT-X-KEY:KEYFORMAT="com.widevine"']
+    for doc in HLS_MEDIA_HANDWRITTEN:
+        for format_index in (None, 0, 1):
+            out['hls_media'].append(hls_media(doc, format_index))
+        out['hls_media'].append(hls_media(doc, None, 1))
+    for _ in range(400):
+        out['hls_media'].append(hls_media(random_media_playlist(rng), rng.choice([None, None, 0, 1]), rng.choice([0, 0, 2])))
+
+    for params in PIFF_PARAMS:
+        out['piff'].append(piff_case(params, 1765000000))
+
     for doc in drm_docs:
         out['drm'].append([doc, bool(HlsFD._has_drm(doc))])
 

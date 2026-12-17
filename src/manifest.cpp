@@ -1689,4 +1689,228 @@ ManifestResult parse_ism(std::string_view doc, const std::string &ism_url, const
     return result;
 }
 
+std::string utf8_ignore(std::string_view b) {
+    std::string out;
+    out.reserve(b.size());
+    std::size_t i = 0;
+    while (i < b.size()) {
+        unsigned char c = static_cast<unsigned char>(b[i]);
+        std::size_t len = c < 0x80 ? 1 : (c >= 0xC2 && c <= 0xDF) ? 2 : (c >= 0xE0 && c <= 0xEF) ? 3 : (c >= 0xF0 && c <= 0xF4) ? 4 : 0;
+        bool ok = len != 0 && i + len <= b.size();
+        for (std::size_t k = 1; ok && k < len; ++k) {
+            unsigned char d = static_cast<unsigned char>(b[i + k]);
+            unsigned char lo = 0x80, hi = 0xBF;
+            if (k == 1 && c == 0xE0) lo = 0xA0;
+            if (k == 1 && c == 0xED) hi = 0x9F;
+            if (k == 1 && c == 0xF0) lo = 0x90;
+            if (k == 1 && c == 0xF4) hi = 0x8F;
+            ok = d >= lo && d <= hi;
+        }
+        if (!ok) {
+            /* Python drops the longest invalid prefix: here, one byte at a time, then any stray continuation bytes. */
+            ++i;
+            continue;
+        }
+        out.append(b.substr(i, len));
+        i += len;
+    }
+    return out;
+}
+
+namespace {
+
+bool is_ad_fragment_start(std::string_view s) {
+    return (starts_with(s, "#ANVATO-SEGMENT-INFO") && s.find("type=ad") != std::string_view::npos) ||
+           (starts_with(s, "#UPLYNK-SEGMENT") && s.size() >= 3 && s.substr(s.size() - 3) == ",ad");
+}
+
+bool is_ad_fragment_end(std::string_view s) {
+    return (starts_with(s, "#ANVATO-SEGMENT-INFO") && s.find("type=master") != std::string_view::npos) ||
+           (starts_with(s, "#UPLYNK-SEGMENT") && s.size() >= 8 && s.substr(s.size() - 8) == ",segment");
+}
+
+long long python_int(std::string_view s) {
+    std::optional<long long> v = parse_python_int(std::string(s));
+    if (!v) throw std::runtime_error("invalid literal for int(): '" + std::string(s) + "'");
+    return *v;
+}
+
+std::string unhexlify(std::string_view hex) {
+    if (hex.size() % 2) throw std::runtime_error("Odd-length string");
+    std::string out;
+    for (std::size_t i = 0; i < hex.size(); i += 2) {
+        int v = 0;
+        for (int k = 0; k < 2; ++k) {
+            char c = hex[i + k];
+            int d = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
+            if (d < 0) throw std::runtime_error("Non-hexadecimal digit found");
+            v = v * 16 + d;
+        }
+        out += static_cast<char>(v);
+    }
+    return out;
+}
+
+/* #EXT-X-KEY:METHOD=(?!NONE|AES-128) */
+bool has_unsupported_key(std::string_view doc) {
+    std::string_view tag = "#EXT-X-KEY:METHOD=";
+    std::size_t p = 0;
+    while ((p = doc.find(tag, p)) != std::string_view::npos) {
+        std::string_view rest = doc.substr(p + tag.size());
+        if (!starts_with(rest, "NONE") && !starts_with(rest, "AES-128")) return true;
+        p += tag.size();
+    }
+    return false;
+}
+
+std::pair<long long, long long> byte_range_of(std::string_view spec, long long default_start) {
+    /* splitted = spec.split('@'); start = int(splitted[1]) if len == 2 else default */
+    std::vector<std::string_view> parts;
+    std::size_t start = 0;
+    for (;;) {
+        std::size_t at = spec.find('@', start);
+        parts.push_back(spec.substr(start, at == std::string_view::npos ? std::string_view::npos : at - start));
+        if (at == std::string_view::npos) break;
+        start = at + 1;
+    }
+    long long sub_start = parts.size() == 2 ? python_int(parts[1]) : default_start;
+    return {sub_start, sub_start + python_int(parts[0])};
+}
+
+}  // namespace
+
+HlsMediaPlaylist parse_hls_media_playlist(std::string_view doc, const std::string &man_url, std::optional<long long> format_index,
+                                          long long skip) {
+    HlsMediaPlaylist out;
+    out.has_drm = hls_has_drm(doc);
+    out.can_download = !has_unsupported_key(doc) && !out.has_drm;
+    std::vector<std::string_view> lines = split_lines(doc);
+
+    bool ad_next = false;
+    for (std::string_view raw : lines) {
+        std::string_view line = strip(raw);
+        if (line.empty()) continue;
+        if (line[0] == '#') {
+            if (is_ad_fragment_start(line)) ad_next = true;
+            else if (is_ad_fragment_end(line)) ad_next = false;
+            if (starts_with(line, "#EXT-X-ENDLIST")) out.ended = true;
+            if (starts_with(line, "#EXT-X-TARGETDURATION:")) {
+                if (std::optional<double> d = parse_python_float(std::string(line.substr(22)))) out.target_duration = *d;
+            }
+            continue;
+        }
+        if (ad_next) ++out.ad_frags;
+        else ++out.media_frags;
+    }
+
+    long long media_sequence = 0;
+    struct Key {
+        std::string method = "NONE";
+        std::string uri;
+        bool has_uri = false;
+        std::optional<std::string> iv;
+    } key;
+    std::optional<std::pair<long long, long long>> byte_range;
+    long long byte_range_offset = 0;
+    long long discontinuity_count = 0;
+    long long frag_index = 0;
+    ad_next = false;
+    auto add = [&](std::string url, std::optional<std::pair<long long, long long>> range, bool init) {
+        HlsFragment f;
+        f.frag_index = frag_index;
+        f.url = std::move(url);
+        f.byte_range = range;
+        f.method = key.method;
+        f.key_uri = key.uri;
+        f.iv = key.iv;
+        f.media_sequence = media_sequence;
+        f.is_init = init;
+        out.fragments.push_back(std::move(f));
+    };
+    for (std::string_view raw : lines) {
+        std::string_view line = strip(raw);
+        if (line.empty()) continue;
+        if (line[0] != '#') {
+            if (format_index && discontinuity_count != *format_index) continue;
+            if (ad_next) continue;
+            ++frag_index;
+            if (out.fragments.size() >= kMaxFragments) throw std::runtime_error("the playlist has too many segments");
+            add(url_join(man_url, line), byte_range, false);
+            ++media_sequence;
+            if (byte_range) {
+                byte_range_offset = byte_range->second;
+                byte_range.reset();
+            }
+        } else if (starts_with(line, "#EXT-X-MAP")) {
+            if (format_index && discontinuity_count != *format_index) continue;
+            if (frag_index > 0) throw std::runtime_error("Initialization fragment found after media fragments, unable to download");
+            ++frag_index;
+            std::optional<std::string> uri, range;
+            for (const auto &attr : parse_m3u8_attributes(line.size() > 11 ? line.substr(11) : std::string_view())) {
+                if (attr.first == "URI") uri = attr.second;
+                else if (attr.first == "BYTERANGE") range = attr.second;
+            }
+            if (!uri || uri->empty()) throw std::runtime_error("the initialization fragment has no URI");
+            std::optional<std::pair<long long, long long>> map_range;
+            if (range && !range->empty()) map_range = byte_range_of(*range, 0);
+            add(url_join(man_url, *uri), map_range, true);
+            ++media_sequence;
+        } else if (starts_with(line, "#EXT-X-KEY")) {
+            std::string previous_uri = key.uri;
+            Key next;
+            bool has_method = false;
+            std::optional<std::string> iv_hex;
+            for (const auto &attr : parse_m3u8_attributes(line.size() > 11 ? line.substr(11) : std::string_view())) {
+                if (attr.first == "METHOD") {
+                    next.method = attr.second;
+                    has_method = true;
+                } else if (attr.first == "URI") {
+                    next.uri = attr.second;
+                    next.has_uri = true;
+                } else if (attr.first == "IV") {
+                    iv_hex = attr.second;
+                }
+            }
+            if (!has_method) throw std::runtime_error("KeyError: 'METHOD'");
+            if (next.method == "AES-128") {
+                if (iv_hex) {
+                    std::string hex = iv_hex->size() > 2 ? iv_hex->substr(2) : std::string();
+                    if (hex.size() < 32) hex.insert(0, 32 - hex.size(), '0');
+                    next.iv = unhexlify(hex);
+                }
+                if (!next.has_uri) throw std::runtime_error("KeyError: 'URI'");
+                next.uri = url_join(man_url, next.uri);
+            } else {
+                /* Other methods keep their attributes; only AES-128 is decrypted. */
+                next.uri.clear();
+            }
+            (void)previous_uri;
+            key = std::move(next);
+        } else if (starts_with(line, "#EXT-X-MEDIA-SEQUENCE")) {
+            media_sequence = python_int(line.size() > 22 ? line.substr(22) : std::string_view());
+        } else if (starts_with(line, "#EXT-X-BYTERANGE")) {
+            byte_range = byte_range_of(line.size() > 17 ? line.substr(17) : std::string_view(), byte_range_offset);
+        } else if (is_ad_fragment_start(line)) {
+            ad_next = true;
+        } else if (is_ad_fragment_end(line)) {
+            ad_next = false;
+        } else if (starts_with(line, "#EXT-X-DISCONTINUITY")) {
+            ++discontinuity_count;
+        }
+    }
+    /*
+     * Resuming drops the segments already written. yt-dlp skips them inside
+     * the loop, so its media sequence and byte offsets stop counting there;
+     * mmrl filters afterwards so both stay right. The init segment is always
+     * kept, as in yt-dlp.
+     */
+    if (skip > 0) {
+        std::vector<HlsFragment> kept;
+        for (HlsFragment &f : out.fragments)
+            if (f.is_init || f.frag_index > skip) kept.push_back(std::move(f));
+        out.fragments = std::move(kept);
+    }
+    return out;
+}
+
 }  // namespace mmrl
