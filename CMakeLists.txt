@@ -76,6 +76,7 @@ set(MMRL_SOURCES
     src/dfxp.cpp
     src/pyregex.cpp
     src/metadata.cpp
+    src/chapters.cpp
     src/postprocess.cpp
     src/extras.cpp
     src/url.cpp
@@ -210,4 +211,15 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_metadata_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_metadata_test COMMAND mmrl_metadata_test)
+
+    # --remove-chapters, SponsorBlock and the chapters ModifyChapters makes, against cases yt-dlp itself wrote.
+    add_executable(mmrl_chapters_test tests/chapters_test.cpp src/chapters.cpp src/pyregex.cpp src/process.cpp
+        src/outtmpl.cpp src/manifest.cpp src/xml.cpp src/url.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_chapters_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_chapters_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_chapters_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_chapters_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_chapters_test COMMAND mmrl_chapters_test)
 endif()
