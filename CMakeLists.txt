@@ -59,6 +59,8 @@ set(MMRL_SOURCES
     src/json_write.cpp
     src/json_read.cpp
     src/outtmpl.cpp
+    src/xml.cpp
+    src/manifest.cpp
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp
@@ -135,4 +137,15 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_outtmpl_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_outtmpl_test COMMAND mmrl_outtmpl_test)
+
+    # HLS, DASH and Smooth Streaming manifests are checked against cases yt-dlp itself wrote.
+    add_executable(mmrl_manifest_test tests/manifest_test.cpp src/manifest.cpp src/xml.cpp src/url.cpp
+        src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_manifest_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_manifest_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_manifest_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_manifest_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_manifest_test COMMAND mmrl_manifest_test)
 endif()

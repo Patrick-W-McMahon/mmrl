@@ -574,6 +574,8 @@ bool truthy(const Value &v) {
     return false;
 }
 
+}  // namespace
+
 /* Python's float() on a string: spaces around, "_" between digits, inf and nan. */
 std::optional<double> parse_python_float(const std::string &s) {
     std::size_t a = 0, b = s.size();
@@ -625,6 +627,8 @@ std::optional<double> parse_python_float(const std::string &s) {
     return std::strtod(c_text.c_str(), nullptr);
 }
 
+namespace {
+
 /* yt-dlp's float_or_none. */
 std::optional<double> float_or_none(const Value &v) {
     switch (v.type()) {
@@ -635,6 +639,8 @@ std::optional<double> float_or_none(const Value &v) {
         default: return std::nullopt;
     }
 }
+
+}  // namespace
 
 /* Python's int() on a string, for int_or_none on a path component. */
 std::optional<long long> parse_python_int(const std::string &s) {
@@ -662,6 +668,8 @@ std::optional<long long> parse_python_int(const std::string &s) {
     }
     return negative ? -value : value;
 }
+
+namespace {
 
 /* ---- Field traversal, as traverse_obj(info, fields, traverse_string=True) ---- */
 

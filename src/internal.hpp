@@ -62,6 +62,13 @@ std::string wire_url(const std::string &url);
 /* True if host matches pattern: an exact name, or "*.example.com" for its subdomains. */
 bool host_matches(std::string_view pattern, std::string_view host);
 
+/* ---- Python conversions (outtmpl.cpp) ---- */
+
+/* Python's float() and int() on a string: spaces around, "_" between digits; float takes inf and nan.
+   int gives nothing past the range of long long. */
+std::optional<double> parse_python_float(const std::string &s);
+std::optional<long long> parse_python_int(const std::string &s);
+
 /* ---- Files (fs.cpp) ---- */
 
 struct SourceFile {
