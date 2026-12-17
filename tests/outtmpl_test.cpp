@@ -49,6 +49,10 @@ void check_templates(const Value &root) {
         if (!c.find("output")) continue; /* yt-dlp raised; MMRL may do better, as for %x. */
         const std::string &tmpl = str(c, "template");
         if (known_difference(tmpl)) continue;
+#ifdef _WIN32
+        /* %q quotes for the system's shell, as yt-dlp does; these cases were made with POSIX quoting. */
+        if (tmpl.find(")q") != std::string::npos) continue;
+#endif
         mmrl::TemplateOptions options;
         options.sanitize = flag(c, "sanitize");
         const Value &params = *c.find("params");
@@ -102,6 +106,12 @@ void check_extra() {
     } paths[] = {{"CON", "CON_"}, {"a/nul.txt", "a/nul_.txt"}, {"com1.mp4", "com1_.mp4"}, {"console", "console"}};
     for (const auto &p : paths) {
         std::string got = mmrl::sanitize_path(p.in, true);
+#ifdef _WIN32
+        /* Windows joins the parts with its own separator, as yt-dlp's sanitize_path does. */
+        for (char &ch : got) {
+            if (ch == '\\') ch = '/';
+        }
+#endif
         ++checked;
         if (got != p.out) fail("device path", p.in, p.out, got);
     }
