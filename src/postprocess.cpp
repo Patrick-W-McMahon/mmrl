@@ -1,4 +1,5 @@
 /* mmrl_postprocess: yt-dlp's process_info after the download, and post_process. */
+#include "extras.hpp"
 #include "ffmpeg.hpp"
 #include "fileutil.hpp"
 #include "internal.hpp"
@@ -160,6 +161,7 @@ private:
 };
 
 void postprocess(mmrl_download &d, const PpOptions &o) {
+    if (d.skipped) return; /* yt-dlp runs no postprocessors with --skip-download. */
     pp::Context c;
     if (o.log) {
         c.log = [&o](pp::Level level, const std::string &msg) {
@@ -295,6 +297,14 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
     info.erase("__files_to_merge");
     const Value *fp = info.find("filepath");
     d.filename = fp && fp->is_string() ? fp->as_string() : d.filename;
+    /* MoveFilesAfterDownloadPP: out of the temporary folder, and the extra files to their own paths. */
+    ExtrasLogger move_log = [&c](ExtrasLevel level, const std::string &msg) {
+        if (c.log) c.log(level == ExtrasLevel::Info ? pp::Level::Info : level == ExtrasLevel::Warning ? pp::Level::Warning : pp::Level::Debug, msg);
+    };
+    d.filename = move_files_after_download(d.filename, d.final_dir, d.files_to_move, true,
+                                           d.no_overwrites ? Overwrites::Never : Overwrites::Default, move_log);
+    d.files_to_move.clear();
+    info.set("filepath", Value::string(d.filename));
     d.files = {d.filename};
     d.needs_merge = false;
     d.info = std::move(info);

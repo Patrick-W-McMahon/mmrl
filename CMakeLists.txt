@@ -167,12 +167,17 @@ if(BUILD_TESTING)
     add_test(NAME mmrl_manifest_test COMMAND mmrl_manifest_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
-    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/json_write.cpp src/json_read.cpp)
+    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/url.cpp src/ffmpeg.cpp src/process.cpp
+        src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
     target_include_directories(mmrl_extras_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_extras_test PRIVATE cxx_std_17)
     target_compile_definitions(mmrl_extras_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
     if(MSVC)
         target_compile_options(mmrl_extras_test PRIVATE /EHsc /utf-8)
+    endif()
+    if(NOT WIN32)
+        find_package(Threads REQUIRED)
+        target_link_libraries(mmrl_extras_test PRIVATE Threads::Threads)
     endif()
     add_test(NAME mmrl_extras_test COMMAND mmrl_extras_test)
 

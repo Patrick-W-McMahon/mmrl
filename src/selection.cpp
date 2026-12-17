@@ -88,6 +88,7 @@ std::unique_ptr<mmrl_selection> select(const mmrl_result &result, const mmrl_sel
         so.write_subs = (options.flags & MMRL_SELECT_WRITE_SUBS) != 0;
         so.write_auto_subs = (options.flags & MMRL_SELECT_WRITE_AUTO_SUBS) != 0;
         so.all_subs = (options.flags & MMRL_SELECT_ALL_SUBS) != 0;
+        out->subs_requested = so.write_subs || so.write_auto_subs;
         if (options.sub_langs) so.langs = split_sub_langs(options.sub_langs);
         if (options.sub_format) so.format = options.sub_format;
         auto log = [&options](ExtrasLevel level, const std::string &msg) {

@@ -925,6 +925,107 @@ static void test_postprocess_audio(void) {
     remove(video);
 }
 
+/* ---- Files beside the video ---- */
+
+typedef struct text_log {
+    char seen[4096];
+} text_log;
+
+static void on_text_log(void *user_data, mmrl_log_level level, const char *message) {
+    text_log *log = (text_log *)user_data;
+    size_t used = strlen(log->seen);
+    if (level == MMRL_LOG_DEBUG) return;
+    snprintf(log->seen + used, sizeof log->seen - used, "%s\n", message);
+}
+
+static void test_extra_files(void) {
+    mmrl_download_options o;
+    mmrl_postprocess_options po;
+    progress_log plog;
+    pp_log pplog;
+    text_log log;
+    mmrl_download *d = NULL;
+    char path[1024], temp[1024];
+    const char *paths[] = {"infojson:meta"};
+    const char *temp_paths[] = {"temp:tmpdir"};
+    const char *templates[] = {"infojson:%(id)s"};
+    const char *json;
+    buffer b;
+
+    /* --skip-download --write-info-json --write-description -P infojson:meta */
+    memset(&plog, 0, sizeof plog);
+    memset(&log, 0, sizeof log);
+    options_for(&o, &plog);
+    o.flags = MMRL_DOWNLOAD_SKIP_DOWNLOAD | MMRL_DOWNLOAD_WRITE_INFO_JSON | MMRL_DOWNLOAD_WRITE_DESCRIPTION;
+    o.output_paths = paths;
+    o.output_path_count = 1;
+    o.log = on_text_log;
+    o.log_user_data = &log;
+    out_path(path, sizeof path, "meta/Clip http [http].info.json");
+    remove(path);
+    reset_server();
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 0);
+    CHECK(strstr(log.seen, "There's no video description to write") != NULL);
+    CHECK(strstr(log.seen, "Writing video metadata as JSON to:") != NULL);
+    b = read_file(path);
+    CHECK(b.data && strstr((const char *)b.data, "\"id\": \"http\"") != NULL);
+    free(b.data);
+    out_path(path, sizeof path, "Clip http [http].mp4");
+    CHECK(d && same_path(mmrl_download_filename(d), path));
+    json = d ? mmrl_download_info_json(d) : NULL;
+    CHECK(json && strstr(json, "\"_type\": \"video\"") != NULL && strstr(json, "\"_version\"") != NULL);
+    CHECK(mmrl_download_info_json(NULL) == NULL);
+    if (d) {
+        /* yt-dlp runs no postprocessors with --skip-download. */
+        pp_options_for(&po, &pplog);
+        CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+        CHECK(pplog.hooks[0] == '\0' && pplog.lines == 0);
+    }
+    mmrl_download_free(d);
+
+    /* A typed template, and a temp path the file moves out of. */
+    out_path(path, sizeof path, "meta/http.info.json");
+    remove(path);
+    out_path(path, sizeof path, "Clip http [http].mp4");
+    remove_outputs("Clip http [http].mp4");
+    out_path(temp, sizeof temp, "tmpdir/Clip http [http].mp4");
+    remove(temp);
+    memset(&log, 0, sizeof log);
+    o.flags = MMRL_DOWNLOAD_WRITE_INFO_JSON;
+    o.output_templates = templates;
+    o.output_template_count = 1;
+    o.output_paths = temp_paths;
+    reset_server();
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 1);
+    CHECK(d && same_path(mmrl_download_filename(d), temp));
+    CHECK(file_exists(temp) && !file_exists(path));
+    /* As in yt-dlp, the info JSON goes to its own path, not the temp one. */
+    out_path(temp, sizeof temp, "http.info.json");
+    CHECK(file_exists(temp));
+    remove(temp);
+    if (d) {
+        pp_options_for(&po, &pplog);
+        po.fixup = MMRL_FIXUP_NEVER;
+        CHECK_STATUS(mmrl_postprocess(instance, d, &po), MMRL_OK);
+        CHECK(same_file("Clip http [http].mp4", big, BIG_SIZE));
+        CHECK(same_path(mmrl_download_filename(d), path));
+        CHECK(strstr(pplog.seen, "[MoveFiles] Moving file") != NULL);
+    }
+    mmrl_download_free(d);
+
+    /* An unknown type is not an error: the entry is the default template. */
+    o.flags = MMRL_DOWNLOAD_SKIP_DOWNLOAD;
+    o.output_templates = NULL;
+    o.output_template_count = 0;
+    o.output_paths = NULL;
+    o.output_path_count = 0;
+    o.struct_size = 8;
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
+    mmrl_download_free(d);
+}
+
 int main(void) {
     char dir[1024];
     mmrl_config config;
@@ -950,6 +1051,7 @@ int main(void) {
     test_dash();
     test_ism();
     test_postprocess_options();
+    test_extra_files();
     make_real_media();
     if (have_ffmpeg) {
         test_postprocess_merge();

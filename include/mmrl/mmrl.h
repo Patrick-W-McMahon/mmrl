@@ -356,6 +356,18 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 #define MMRL_DOWNLOAD_NO_WINDOWS_FILENAMES 0x10u /* --no-windows-filenames */
 #define MMRL_DOWNLOAD_FORCE_OVERWRITES 0x20u     /* --force-overwrites: download again even if the file exists. */
 #define MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT 0x40u /* --abort-on-unavailable-fragments */
+/* The files written beside a video (ABI 8). */
+#define MMRL_DOWNLOAD_SKIP_DOWNLOAD 0x80u          /* --skip-download: write only the files below. */
+#define MMRL_DOWNLOAD_WRITE_DESCRIPTION 0x100u     /* --write-description */
+#define MMRL_DOWNLOAD_WRITE_INFO_JSON 0x200u       /* --write-info-json */
+#define MMRL_DOWNLOAD_NO_CLEAN_INFO_JSON 0x400u    /* --no-clean-info-json: keep private and null fields. */
+#define MMRL_DOWNLOAD_WRITE_THUMBNAIL 0x800u       /* --write-thumbnail */
+#define MMRL_DOWNLOAD_WRITE_ALL_THUMBNAILS 0x1000u /* --write-all-thumbnails */
+#define MMRL_DOWNLOAD_WRITE_URL_LINK 0x2000u       /* --write-url-link (.url) */
+#define MMRL_DOWNLOAD_WRITE_WEBLOC_LINK 0x4000u    /* --write-webloc-link (.webloc) */
+#define MMRL_DOWNLOAD_WRITE_DESKTOP_LINK 0x8000u   /* --write-desktop-link (.desktop) */
+#define MMRL_DOWNLOAD_WRITE_LINK 0x10000u          /* --write-link: the kind this system uses. */
+#define MMRL_DOWNLOAD_NO_OVERWRITES 0x20000u       /* --no-overwrites: keep files that are there. */
 
 typedef enum mmrl_progress_status {
     MMRL_PROGRESS_DOWNLOADING = 0,
@@ -397,6 +409,13 @@ typedef struct mmrl_download_options {
     unsigned long stall_timeout_ms;     /* Built-in transport: give up when no data comes for this long. Default 20000. */
     mmrl_progress_fn progress;          /* May be NULL. */
     void *progress_user_data;
+    /* Added in ABI 8. */
+    const char *const *output_templates; /* -o TYPE:TEMPLATE, such as "subtitle:subs/%(title)s.%(ext)s". */
+    size_t output_template_count;
+    const char *const *output_paths;     /* -P TYPE:PATH, such as "temp:/tmp/dl" or "thumbnail:art". Untyped: home. */
+    size_t output_path_count;
+    mmrl_log_fn log;                     /* Messages as yt-dlp prints them. May be NULL. */
+    void *log_user_data;
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);
@@ -413,6 +432,14 @@ typedef struct mmrl_download mmrl_download;
  * A download of several streams writes each one to its own file, named as
  * yt-dlp names them before merging ("Title [id].f137.mp4"); merging comes
  * with post-processing. options may be NULL for the defaults.
+ *
+ * Before the media, the files asked for with the MMRL_DOWNLOAD_WRITE_*
+ * flags are written, in yt-dlp's order: the description, the subtitles
+ * chosen with the MMRL_SELECT_*_SUBS flags, thumbnails, the info JSON and
+ * internet shortcuts. Files that belong in another place ("temp:" or a
+ * type's path) are moved there by mmrl_postprocess, as yt-dlp moves them
+ * after post-processing; with MMRL_DOWNLOAD_SKIP_DOWNLOAD they are moved
+ * at once and nothing else is downloaded.
  */
 MMRL_API mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
                                              const mmrl_download_options *options, mmrl_download **out_download);
@@ -425,6 +452,11 @@ MMRL_API size_t mmrl_download_file_count(const mmrl_download *download);
 MMRL_API const char *mmrl_download_file(const mmrl_download *download, size_t index); /* NULL if out of range. */
 /* 1 when the streams still need merging into mmrl_download_filename. */
 MMRL_API int mmrl_download_needs_merge(const mmrl_download *download);
+/*
+ * The download's info dictionary as JSON, as yt-dlp's --print-json prints
+ * it after the download (added in ABI 8). NULL only for a NULL download.
+ */
+MMRL_API const char *mmrl_download_info_json(const mmrl_download *download);
 
 /*
  * The file name a download would get (yt-dlp's --print filename), without

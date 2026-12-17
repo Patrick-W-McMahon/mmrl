@@ -289,13 +289,13 @@ std::string wire_url(const std::string &url) {
 
 
 /* yt-dlp's determine_ext with its default. */
-std::string url_determine_ext(std::string_view url) {
+std::string url_determine_ext(std::string_view url, std::string_view default_ext) {
     static const char *const kKnown[] = {
         "3g2", "3gp", "f4v", "mk3d", "divx", "mpg", "ogv", "m4v", "wmv", "avi", "flv", "mkv", "mov", "mp4", "webm",
         "aac", "ape", "asf", "f4a", "f4b", "m4b", "m4r", "oga", "ogx", "spx", "vorbis", "wma", "weba", "aiff", "alac",
         "flac", "m4a", "mka", "mp3", "ogg", "opus", "wav", "f4f", "f4m", "m3u8", "smil", "mpd",
     };
-    if (url.find('.') == std::string_view::npos) return "unknown_video";
+    if (url.find('.') == std::string_view::npos) return std::string(default_ext);
     std::string_view before_query = url.substr(0, url.find('?'));
     std::string_view guess = before_query.substr(before_query.rfind('.') == std::string_view::npos ? before_query.size()
                                                                                                   : before_query.rfind('.') + 1);
@@ -309,7 +309,7 @@ std::string url_determine_ext(std::string_view url) {
     for (const char *k : kKnown) {
         if (trimmed == k) return std::string(trimmed);
     }
-    return "unknown_video";
+    return std::string(default_ext);
 }
 
 }  // namespace mmrl

@@ -2394,5 +2394,5475 @@
     ]
    ]
   }
+ ],
+ "writes": [
+  {
+   "name": "description",
+   "params": {
+    "writedescription": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].description": "Line one\nLine two\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video description to: {DIR}/Clip One： “Café” [vid1].description"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "description missing",
+   "params": {
+    "writedescription": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [
+    [
+     "info",
+     "[info] There's no video description to write"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "description present",
+   "params": {
+    "writedescription": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].description": "old"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].description": "Line one\nLine two\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video description to: {DIR}/Clip One： “Café” [vid1].description"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "description force",
+   "params": {
+    "writedescription": true,
+    "overwrites": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].description": "old"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].description": "Line one\nLine two\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video description to: {DIR}/Clip One： “Café” [vid1].description"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "description no overwrites",
+   "params": {
+    "writedescription": true,
+    "overwrites": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].description": "old"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].description": "old"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Video description is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "description no template",
+   "params": {
+    "writedescription": true,
+    "outtmpl": {
+     "description": ""
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "info json",
+   "params": {
+    "writeinfojson": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "ext": "mp4",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       }
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      },
+      {
+       "url": "https://img.example/t/large.webp?size=big",
+       "id": "2",
+       "preference": 2
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "format": "mp4",
+     "_type": "video"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/Clip One： “Café” [vid1].info.json"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "info json raw",
+   "params": {
+    "writeinfojson": true,
+    "clean_infojson": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "ext": "mp4",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "uploader": null,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       },
+       "filesize": null
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "__private": "hidden",
+     "original_url": "https://pages.example/watch/clip one",
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      },
+      {
+       "url": "https://img.example/t/large.webp?size=big",
+       "id": "2",
+       "preference": 2
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "requested_subtitles": null,
+     "format": "mp4",
+     "_filename": "{DIR}/Clip One： “Café” [vid1].mp4",
+     "filename": "{DIR}/Clip One： “Café” [vid1].mp4",
+     "_type": "video"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/Clip One： “Café” [vid1].info.json"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "info json present",
+   "params": {
+    "writeinfojson": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].info.json": "{}"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "ext": "mp4",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       }
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      },
+      {
+       "url": "https://img.example/t/large.webp?size=big",
+       "id": "2",
+       "preference": 2
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "format": "mp4",
+     "_type": "video"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/Clip One： “Café” [vid1].info.json"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "info json force",
+   "params": {
+    "writeinfojson": true,
+    "overwrites": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].info.json": "{}"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "ext": "mp4",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       }
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      },
+      {
+       "url": "https://img.example/t/large.webp?size=big",
+       "id": "2",
+       "preference": 2
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "format": "mp4",
+     "_type": "video"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/Clip One： “Café” [vid1].info.json"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "info json no overwrites",
+   "params": {
+    "writeinfojson": true,
+    "overwrites": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].info.json": "{}"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].info.json": "{}"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Video metadata is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "info json no ext",
+   "params": {
+    "writeinfojson": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       }
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      },
+      {
+       "url": "https://img.example/t/large.webp?size=big",
+       "id": "2",
+       "preference": 2
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "_type": "video"
+    }
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/Clip One： “Café” [vid1].info.json"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].NA",
+    "infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/Clip One： “Café” [vid1].info.json",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "thumbnail falls back",
+   "params": {
+    "writethumbnail": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].jpg": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "thumbnail first try",
+   "params": {
+    "writethumbnail": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "ext": "png"
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].png": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].png"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "ext": "png",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].png"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "thumbnail error warns",
+   "params": {
+    "writethumbnail": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0"
+     },
+     {
+      "url": "https://img.example/t/broken.png",
+      "id": "1"
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].jpg": "SMALL"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "warning",
+     "Unable to download video thumbnail 1: HTTP Error 500: Internal Server Error"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 0 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 0 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "all thumbnails",
+   "params": {
+    "write_all_thumbnails": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].0.jpg": "SMALL",
+    "Clip One： “Café” [vid1].1.jpg": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].1.jpg"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 0 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 0 to: {DIR}/Clip One： “Café” [vid1].0.jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].0.jpg"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].1.jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "all thumbnails one",
+   "params": {
+    "write_all_thumbnails": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0"
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].jpg": "SMALL"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 0 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 0 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "no thumbnails",
+   "params": {
+    "writethumbnail": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [
+    [
+     "info",
+     "[info] There are no video thumbnails to download"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "thumbnail present",
+   "params": {
+    "writethumbnail": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].webp": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].jpg": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "Deleting existing file {DIR}/Clip One： “Café” [vid1].webp"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "thumbnail present force",
+   "params": {
+    "writethumbnail": true,
+    "overwrites": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0"
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].jpg": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].jpg": "SMALL"
+   },
+   "logs": [
+    [
+     "info",
+     "Deleting existing file {DIR}/Clip One： “Café” [vid1].jpg"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 0 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 0 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "thumbnail no overwrites",
+   "params": {
+    "writethumbnail": true,
+    "overwrites": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].jpg": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].jpg": "OLD"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Video thumbnail is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "all thumbnails no overwrites",
+   "params": {
+    "write_all_thumbnails": true,
+    "overwrites": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].1.jpg": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].0.jpg": "SMALL",
+    "Clip One： “Café” [vid1].1.jpg": "OLD"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Video thumbnail 1 is already present"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 0 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 0 to: {DIR}/Clip One： “Café” [vid1].0.jpg"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].0.jpg"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].1.jpg"
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "subtitles",
+   "params": {
+    "writesubtitles": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+    "Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "subtitles none",
+   "params": {
+    "writesubtitles": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [
+    [
+     "info",
+     "[info] There are no subtitles for the requested languages"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "subtitles not asked",
+   "params": {},
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   }
+  },
+  {
+   "name": "subtitle present",
+   "params": {
+    "writeautomaticsub": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].de.srt": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+    "Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "Deleting existing file {DIR}/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "subtitle present force",
+   "params": {
+    "writesubtitles": true,
+    "overwrites": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].de.srt": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+    "Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "Deleting existing file {DIR}/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "subtitle no overwrites",
+   "params": {
+    "writesubtitles": true,
+    "overwrites": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].de.srt": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].de.srt": "OLD",
+    "Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "[info] Video subtitle de.srt is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "links",
+   "params": {
+    "writeurllink": true,
+    "writewebloclink": true,
+    "writedesktoplink": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].desktop": "[Desktop Entry]\nEncoding=UTF-8\nName={DIR}/Clip\\sOne：\\s“Café”\\s[vid1]\nType=Link\nURL=https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2\nIcon=text-html\n",
+    "Clip One： “Café” [vid1].url": "[InternetShortcut]\r\nURL=https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2\r\n",
+    "Clip One： “Café” [vid1].webloc": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>URL</key>\n\t<string>https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2</string>\n</dict>\n</plist>\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing internet shortcut (.url) to: {DIR}/Clip One： “Café” [vid1].url"
+    ],
+    [
+     "info",
+     "[info] Writing internet shortcut (.webloc) to: {DIR}/Clip One： “Café” [vid1].webloc"
+    ],
+    [
+     "info",
+     "[info] Writing internet shortcut (.desktop) to: {DIR}/Clip One： “Café” [vid1].desktop"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link bad scheme",
+   "params": {
+    "writeurllink": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "ftp://files.example/x",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [
+    [
+     "warning",
+     "Cannot write internet shortcut file because the actual URL of \"ftp://files.example/x\" is unknown or disallowed"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link ipv6",
+   "params": {
+    "writedesktoplink": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "http://[::1]/x",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {},
+   "logs": [
+    [
+     "warning",
+     "Cannot write internet shortcut file because the actual URL of \"http://[::1]/x\" is unknown or disallowed"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link port and user",
+   "params": {
+    "writeurllink": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://us er:p@ss@Bücher.Example:8443/a b/c;p=1?q=a b&r=ä#f g",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].url": "[InternetShortcut]\r\nURL=https://us%20er:p%40ss@xn--bcher-kva.example:8443/a+b/c;p=1?q=a+b&r=%C3%A4#f+g\r\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing internet shortcut (.url) to: {DIR}/Clip One： “Café” [vid1].url"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link port 80",
+   "params": {
+    "writewebloclink": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "http://example.com:80/%41%zz",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].webloc": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>URL</key>\n\t<string>http://example.com/%41%zz</string>\n</dict>\n</plist>\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing internet shortcut (.webloc) to: {DIR}/Clip One： “Café” [vid1].webloc"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link present",
+   "params": {
+    "writeurllink": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].url": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].url": "OLD"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Internet shortcut (.url) is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link present force",
+   "params": {
+    "writeurllink": true,
+    "overwrites": true
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].url": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].url": "OLD"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Internet shortcut (.url) is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "link present no overwrites",
+   "params": {
+    "writeurllink": true,
+    "overwrites": false
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].url": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].url": "[InternetShortcut]\r\nURL=https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2\r\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing internet shortcut (.url) to: {DIR}/Clip One： “Café” [vid1].url"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "desktop name escapes",
+   "params": {
+    "writedesktoplink": true,
+    "outtmpl": {
+     "default": "a b\\c\td.%(ext)s"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": null
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "a b\\c\td.desktop": "[Desktop Entry]\nEncoding=UTF-8\nName={DIR}/a\\sb\\\\c\\td\nType=Link\nURL=https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2\nIcon=text-html\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing internet shortcut (.desktop) to: {DIR}/a b\\c\td.desktop"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/a b\\c\td.mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": null
+   }
+  },
+  {
+   "name": "type paths",
+   "params": {
+    "writesubtitles": true,
+    "writethumbnail": true,
+    "writedescription": true,
+    "writeinfojson": true,
+    "writeurllink": true,
+    "paths": {
+     "subtitle": "subs",
+     "thumbnail": "thumbs",
+     "description": "desc",
+     "infojson": "meta",
+     "link": "links"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "desc/Clip One： “Café” [vid1].description": "Line one\nLine two\n",
+    "links/Clip One： “Café” [vid1].url": "[InternetShortcut]\r\nURL=https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2\r\n",
+    "meta/Clip One： “Café” [vid1].info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "ext": "mp4",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       }
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "format": "mp4",
+     "_type": "video"
+    },
+    "subs/Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+    "subs/Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "thumbs/Clip One： “Café” [vid1].jpg": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video description to: {DIR}/desc/Clip One： “Café” [vid1].description"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ],
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/meta/Clip One： “Café” [vid1].info.json"
+    ],
+    [
+     "info",
+     "[info] Writing internet shortcut (.url) to: {DIR}/links/Clip One： “Café” [vid1].url"
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].en.vtt\" to \"{DIR}/subs/Clip One： “Café” [vid1].en.vtt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].de.srt\" to \"{DIR}/subs/Clip One： “Café” [vid1].de.srt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].jpg\" to \"{DIR}/thumbs/Clip One： “Café” [vid1].jpg\""
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "infojson_filename": "{DIR}/meta/Clip One： “Café” [vid1].info.json",
+    "__infojson_filename": "{DIR}/meta/Clip One： “Café” [vid1].info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "type paths present",
+   "params": {
+    "writesubtitles": true,
+    "writethumbnail": true,
+    "paths": {
+     "subtitle": "subs",
+     "thumbnail": "thumbs"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {
+    "subs/Clip One： “Café” [vid1].de.srt": "OLD",
+    "Clip One： “Café” [vid1].webp": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "subs/Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+    "subs/Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "thumbs/Clip One： “Café” [vid1].jpg": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "Deleting existing file {DIR}/subs/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "Deleting existing file {DIR}/Clip One： “Café” [vid1].webp"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].en.vtt\" to \"{DIR}/subs/Clip One： “Café” [vid1].en.vtt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].de.srt\" to \"{DIR}/subs/Clip One： “Café” [vid1].de.srt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].jpg\" to \"{DIR}/thumbs/Clip One： “Café” [vid1].jpg\""
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "type templates",
+   "params": {
+    "writesubtitles": true,
+    "writethumbnail": true,
+    "writedescription": true,
+    "writeinfojson": true,
+    "writedesktoplink": true,
+    "outtmpl": {
+     "default": "%(id)s/%(title)s.%(ext)s",
+     "subtitle": "subs/%(id)s.%(ext)s",
+     "thumbnail": "art/%(id)s",
+     "description": "%(id)s.txt",
+     "infojson": "json/%(id)s",
+     "link": "links/%(webpage_url_basename)s.%(ext)s"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     }
+    }
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "art/vid1.jpg": "MEDIUM",
+    "json/vid1.info.json": {
+     "id": "vid1",
+     "title": "Clip One: “Café”",
+     "ext": "mp4",
+     "format_id": "0",
+     "url": "https://media.example/v/clip.mp4",
+     "protocol": "https",
+     "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+     "webpage_url_basename": "clip one",
+     "extractor": "generic",
+     "extractor_key": "Generic",
+     "description": "Line one\nLine two\n",
+     "duration": 12.5,
+     "tags": [
+      "a",
+      "b"
+     ],
+     "formats": [
+      {
+       "format_id": "0",
+       "url": "https://media.example/v/clip.mp4",
+       "ext": "mp4",
+       "protocol": "https",
+       "http_headers": {
+        "User-Agent": "UA"
+       }
+      }
+     ],
+     "http_headers": {
+      "User-Agent": "UA"
+     },
+     "thumbnails": [
+      {
+       "url": "https://img.example/t/small.jpg",
+       "id": "0",
+       "width": 120,
+       "height": 90,
+       "resolution": "120x90"
+      },
+      {
+       "url": "https://img.example/t/medium",
+       "id": "1",
+       "preference": 1
+      }
+     ],
+     "thumbnail": "https://img.example/t/large.webp?size=big",
+     "format": "mp4",
+     "_type": "video"
+    },
+    "links/clip one.desktop": "[Desktop Entry]\nEncoding=UTF-8\nName={DIR}/links/clip\\sone\nType=Link\nURL=https://pages.example/watch/clip+one?x=%C3%BC&y=1#t=2\nIcon=text-html\n",
+    "subs/vid1.en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "vid1.txt.description": "Line one\nLine two\n"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video description to: {DIR}/vid1.txt.description"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/vid1/Clip One： “Café”.en.vtt"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/vid1/Clip One： “Café”.jpg"
+    ],
+    [
+     "info",
+     "[info] Writing video metadata as JSON to: {DIR}/json/vid1.info.json"
+    ],
+    [
+     "info",
+     "[info] Writing internet shortcut (.desktop) to: {DIR}/links/clip one.desktop"
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/vid1/Clip One： “Café”.en.vtt\" to \"{DIR}/subs/vid1.en.vtt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/vid1/Clip One： “Café”.jpg\" to \"{DIR}/art/vid1.jpg\""
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/vid1/Clip One： “Café”.mp4",
+    "infojson_filename": "{DIR}/json/vid1.info.json",
+    "__infojson_filename": "{DIR}/json/vid1.info.json",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/vid1/Clip One： “Café”.jpg"
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/vid1/Clip One： “Café”.en.vtt"
+     }
+    }
+   }
+  },
+  {
+   "name": "download then move",
+   "params": {
+    "writesubtitles": true,
+    "writethumbnail": true,
+    "skip_download": false,
+    "paths": {
+     "subtitle": "subs",
+     "thumbnail": "thumbs"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {},
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].mp4": "VIDEO",
+    "subs/Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+    "subs/Clip One： “Café” [vid1].en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "thumbs/Clip One： “Café” [vid1].jpg": "MEDIUM"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].en.vtt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 2 ..."
+    ],
+    [
+     "info",
+     "[info] Video Thumbnail 2 does not exist"
+    ],
+    [
+     "info",
+     "[info] Downloading video thumbnail 1 ..."
+    ],
+    [
+     "info",
+     "[info] Writing video thumbnail 1 to: {DIR}/Clip One： “Café” [vid1].jpg"
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].en.vtt\" to \"{DIR}/subs/Clip One： “Café” [vid1].en.vtt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].de.srt\" to \"{DIR}/subs/Clip One： “Café” [vid1].de.srt\""
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].jpg\" to \"{DIR}/thumbs/Clip One： “Café” [vid1].jpg\""
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1,
+      "filepath": "{DIR}/Clip One： “Café” [vid1].jpg"
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].en.vtt"
+     },
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "download move replaces",
+   "params": {
+    "writesubtitles": true,
+    "skip_download": false,
+    "overwrites": true,
+    "paths": {
+     "subtitle": "subs"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {
+    "subs/Clip One： “Café” [vid1].de.srt": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].mp4": "VIDEO",
+    "subs/Clip One： “Café” [vid1].de.srt": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+   },
+   "logs": [
+    [
+     "info",
+     "Deleting existing file {DIR}/subs/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[info] Writing video subtitles to: {DIR}/Clip One： “Café” [vid1].de.srt"
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].de.srt\" to \"{DIR}/subs/Clip One： “Café” [vid1].de.srt\""
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "download move kept",
+   "params": {
+    "writesubtitles": true,
+    "skip_download": false,
+    "overwrites": false,
+    "paths": {
+     "subtitle": "subs"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n"
+     }
+    }
+   },
+   "existing": {
+    "Clip One： “Café” [vid1].de.srt": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "Clip One： “Café” [vid1].mp4": "VIDEO",
+    "subs/Clip One： “Café” [vid1].de.srt": "OLD"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Video subtitle de.srt is already present"
+    ],
+    [
+     "info",
+     "[MoveFiles] Moving file \"{DIR}/Clip One： “Café” [vid1].de.srt\" to \"{DIR}/subs/Clip One： “Café” [vid1].de.srt\""
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "de": {
+      "ext": "srt",
+      "data": "1\r\n00:00:00,000 --> 00:00:01,000\r\nHallo\r\n",
+      "filepath": "{DIR}/Clip One： “Café” [vid1].de.srt"
+     }
+    }
+   }
+  },
+  {
+   "name": "skip move kept",
+   "params": {
+    "writesubtitles": true,
+    "overwrites": false,
+    "paths": {
+     "subtitle": "subs"
+    }
+   },
+   "info": {
+    "id": "vid1",
+    "title": "Clip One: “Café”",
+    "ext": "mp4",
+    "format_id": "0",
+    "url": "https://media.example/v/clip.mp4",
+    "protocol": "https",
+    "webpage_url": "https://pages.example/watch/clip one?x=ü&y=1#t=2",
+    "webpage_url_basename": "clip one",
+    "extractor": "generic",
+    "extractor_key": "Generic",
+    "description": "Line one\nLine two\n",
+    "duration": 12.5,
+    "uploader": null,
+    "tags": [
+     "a",
+     "b"
+    ],
+    "formats": [
+     {
+      "format_id": "0",
+      "url": "https://media.example/v/clip.mp4",
+      "ext": "mp4",
+      "protocol": "https",
+      "http_headers": {
+       "User-Agent": "UA"
+      },
+      "filesize": null
+     }
+    ],
+    "http_headers": {
+     "User-Agent": "UA"
+    },
+    "__private": "hidden",
+    "original_url": "https://pages.example/watch/clip one",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "thumbnail": "https://img.example/t/large.webp?size=big",
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English"
+     }
+    }
+   },
+   "existing": {
+    "subs/Clip One： “Café” [vid1].en.vtt": "OLD"
+   },
+   "bodies": {
+    "https://img.example/t/small.jpg": "SMALL",
+    "https://img.example/t/medium": "MEDIUM",
+    "https://img.example/t/large.webp?size=big": 404,
+    "https://img.example/t/broken.png": 500,
+    "https://subs.example/en.vtt": "WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+    "https://media.example/v/clip.mp4": "VIDEO"
+   },
+   "files": {
+    "subs/Clip One： “Café” [vid1].en.vtt": "OLD"
+   },
+   "logs": [
+    [
+     "info",
+     "[info] Video subtitle en.vtt is already present"
+    ]
+   ],
+   "after": {
+    "filepath": "{DIR}/Clip One： “Café” [vid1].mp4",
+    "format": "mp4",
+    "thumbnails": [
+     {
+      "url": "https://img.example/t/small.jpg",
+      "id": "0",
+      "width": 120,
+      "height": 90,
+      "resolution": "120x90"
+     },
+     {
+      "url": "https://img.example/t/medium",
+      "id": "1",
+      "preference": 1
+     },
+     {
+      "url": "https://img.example/t/large.webp?size=big",
+      "id": "2",
+      "preference": 2
+     }
+    ],
+    "requested_subtitles": {
+     "en": {
+      "ext": "vtt",
+      "url": "https://subs.example/en.vtt",
+      "name": "English",
+      "filepath": "{DIR}/subs/Clip One： “Café” [vid1].en.vtt"
+     }
+    }
+   }
+  }
  ]
 }

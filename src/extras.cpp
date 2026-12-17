@@ -5,10 +5,17 @@
  */
 #include "extras.hpp"
 
+#include "ffmpeg.hpp"
+#include "fileutil.hpp"
 #include "internal.hpp"
+#include "outtmpl.hpp"
 
 #include <algorithm>
 #include <cctype>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <functional>
 #include <optional>
 #include <regex>
 #include <string>
@@ -175,6 +182,783 @@ Value select_subtitles(const std::string &video_id, const Value *subtitles, cons
         subs.set(lang, *chosen);
     }
     return subs;
+}
+
+
+/* ---- Files written beside a video ---- */
+
+namespace {
+
+namespace fs = std::filesystem;
+
+bool ascii_alpha(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+char ascii_lower(char c) { return c >= 'A' && c <= 'Z' ? static_cast<char>(c - 'A' + 'a') : c; }
+char ascii_upper(char c) { return c >= 'a' && c <= 'z' ? static_cast<char>(c - 'a' + 'A') : c; }
+
+/* str.capitalize and str.title for the ASCII letters in yt-dlp's messages. */
+std::string py_capitalize(const std::string &s) {
+    std::string out = s;
+    for (std::size_t i = 0; i < out.size(); ++i) out[i] = i == 0 ? ascii_upper(out[i]) : ascii_lower(out[i]);
+    return out;
+}
+
+std::string py_title(const std::string &s) {
+    std::string out = s;
+    bool prev_cased = false;
+    for (char &c : out) {
+        bool cased = ascii_alpha(c);
+        if (cased) c = prev_cased ? ascii_lower(c) : ascii_upper(c);
+        prev_cased = cased;
+    }
+    return out;
+}
+
+const char *reason_phrase(int status) {
+    switch (status) {
+        case 400: return "Bad Request";
+        case 401: return "Unauthorized";
+        case 402: return "Payment Required";
+        case 403: return "Forbidden";
+        case 404: return "Not Found";
+        case 405: return "Method Not Allowed";
+        case 406: return "Not Acceptable";
+        case 408: return "Request Timeout";
+        case 409: return "Conflict";
+        case 410: return "Gone";
+        case 416: return "Requested Range Not Satisfiable";
+        case 429: return "Too Many Requests";
+        case 451: return "Unavailable For Legal Reasons";
+        case 500: return "Internal Server Error";
+        case 501: return "Not Implemented";
+        case 502: return "Bad Gateway";
+        case 503: return "Service Unavailable";
+        case 504: return "Gateway Timeout";
+        default: return "None";
+    }
+}
+
+/* The text of the exception yt-dlp would report for a failed request. */
+std::string response_error(const ExtraResponse &r) {
+    if (r.status == 0) return r.error.empty() ? "the request failed" : r.error;
+    return "HTTP Error " + std::to_string(r.status) + ": " + reason_phrase(r.status);
+}
+
+bool ok_status(int status) { return status >= 200 && status <= 299; }
+
+void log_line(const ExtrasLogger &log, ExtrasLevel level, const std::string &msg) {
+    if (log) log(level, msg);
+}
+
+std::string string_of(const Value *v) {
+    if (!v || v->type() == Value::Type::Null) return "";
+    return v->is_string() ? v->as_string() : python_str(*v);
+}
+
+std::string info_ext(const Value &info) {
+    const Value *ext = info.find("ext");
+    return ext && ext->is_string() ? ext->as_string() : "";
+}
+
+void ensure_dir_exists(const std::string &path) {
+    fs::path parent = path_from_utf8(path).parent_path();
+    if (parent.empty()) return;
+    std::error_code ec;
+    fs::create_directories(parent, ec);
+    if (ec) throw Error(MMRL_ERR_IO, "unable to create directory " + ec.message());
+}
+
+bool exists(const std::string &path) { return file_exists(path); }
+
+void write_file(const std::string &path, const std::string &data, bool text, const std::string &error) {
+    std::ofstream f(path_from_utf8(path), text ? std::ios::out | std::ios::trunc : std::ios::out | std::ios::binary | std::ios::trunc);
+    if (f) f.write(data.data(), static_cast<std::streamsize>(data.size()));
+    if (f) f.close();
+    if (!f) throw Error(MMRL_ERR_IO, error);
+}
+
+std::string with_crlf(const std::string &s) {
+    std::string out;
+    for (char c : s) {
+        if (c == '\n') out += '\r';
+        out += c;
+    }
+    return out;
+}
+
+/* yt-dlp's existing_file: the first file already there when files are kept, else deletes them. */
+std::optional<std::string> existing_file(std::vector<std::string> paths, Overwrites overwrites, const ExtrasLogger &log) {
+    std::vector<std::string> found;
+    for (const std::string &p : paths) {
+        if (std::find(found.begin(), found.end(), p) == found.end() && exists(p)) found.push_back(p);
+    }
+    if (!found.empty() && overwrites == Overwrites::Never) return found.front();
+    for (const std::string &p : found) {
+        log_line(log, ExtrasLevel::Info, "Deleting existing file " + p);
+        std::error_code ec;
+        fs::remove(path_from_utf8(p), ec);
+        if (ec) throw Error(MMRL_ERR_IO, "cannot delete " + p + ": " + ec.message());
+    }
+    return std::nullopt;
+}
+
+void set_move(std::vector<std::pair<std::string, std::string>> &moves, const std::string &from, const std::string &to) {
+    for (auto &m : moves) {
+        if (m.first == from) {
+            m.second = to;
+            return;
+        }
+    }
+    moves.emplace_back(from, to);
+}
+
+std::string replace_ext(const std::string &filename, const std::string &ext, const std::string &expected) {
+    try {
+        return pp::replace_extension(filename, ext, expected);
+    } catch (const pp::PostProcessingError &e) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, e.message);
+    }
+}
+
+/* replace_extension with _allowed_exts set to the link types, which are always allowed. */
+std::string replace_link_ext(const std::string &filename, const std::string &ext, const std::string &expected) {
+    std::size_t sep = filename.find_last_of("/\\");
+    std::size_t base = sep == std::string::npos ? 0 : sep + 1;
+    std::size_t dot = filename.rfind('.');
+    std::string name = filename, real_ext;
+    if (dot != std::string::npos && dot > base) {
+        bool leading = true;
+        for (std::size_t i = base; i < dot; ++i) leading = leading && filename[i] == '.';
+        if (!leading) {
+            name = filename.substr(0, dot);
+            real_ext = filename.substr(dot);
+        }
+    }
+    if (expected.empty() || (!real_ext.empty() && real_ext.substr(1) == expected)) return name + "." + ext;
+    return filename + "." + ext;
+}
+
+std::string desktop_localestring(const std::string &s) {
+    std::string out;
+    for (char c : s) {
+        switch (c) {
+            case ' ': out += "\\s"; break;
+            case '\n': out += "\\n"; break;
+            case '\t': out += "\\t"; break;
+            case '\r': out += "\\r"; break;
+            case '\\': out += "\\\\"; break;
+            default: out += c;
+        }
+    }
+    return out;
+}
+
+const Value *http_headers_of(const Value &obj) {
+    const Value *h = obj.find("http_headers");
+    return h && h->type() == Value::Type::Object ? h : nullptr;
+}
+
+bool write_description(const Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log) {
+    if (!o.write_description) return false;
+    std::string descfn = o.output_path("description");
+    if (descfn.empty()) {
+        log_line(log, ExtrasLevel::Debug, "Skipping writing video description");
+        return false;
+    }
+    ensure_dir_exists(descfn);
+    const Value *desc = info.find("description");
+    if (o.overwrites == Overwrites::Never && exists(descfn)) {
+        log_line(log, ExtrasLevel::Info, "[info] Video description is already present");
+    } else if (!desc || desc->type() == Value::Type::Null) {
+        log_line(log, ExtrasLevel::Info, "[info] There's no video description to write");
+        return false;
+    } else {
+        log_line(log, ExtrasLevel::Info, "[info] Writing video description to: " + descfn);
+        /* Text mode, as yt-dlp opens it: CRLF on Windows. */
+        write_file(descfn, string_of(desc), true, "Cannot write video description file " + descfn);
+    }
+    return true;
+}
+
+void write_subtitles(Value &info, const std::string &filename, const ExtraFilesOptions &o, const ExtraFetcher &fetch,
+                     const ExtrasLogger &log, ExtraFiles &out) {
+    if (!o.write_subs) return;
+    Value *subs = info.find("requested_subtitles");
+    if (!subs || subs->type() != Value::Type::Object || subs->members().empty()) {
+        log_line(log, ExtrasLevel::Info, "[info] There are no subtitles for the requested languages");
+        return;
+    }
+    std::string base = o.output_path("subtitle");
+    if (base.empty()) {
+        log_line(log, ExtrasLevel::Info, "[info] Skipping writing video subtitles");
+        return;
+    }
+    const std::string ext = info_ext(info);
+    for (auto &member : subs->members()) {
+        const std::string &lang = member.first;
+        Value &sub = member.second;
+        if (sub.type() != Value::Type::Object) continue;
+        std::string fmt = string_of(sub.find("ext"));
+        std::string sub_filename = replace_ext(filename, lang + "." + fmt, ext);
+        std::string sub_final = replace_ext(base, lang + "." + fmt, ext);
+        if (std::optional<std::string> existing = existing_file({sub_final, sub_filename}, o.overwrites, log)) {
+            log_line(log, ExtrasLevel::Info, "[info] Video subtitle " + lang + "." + fmt + " is already present");
+            sub.set("filepath", Value::string(*existing));
+            set_move(out.files_to_move, *existing, sub_final);
+            continue;
+        }
+        log_line(log, ExtrasLevel::Info, "[info] Writing video subtitles to: " + sub_filename);
+        const Value *data = sub.find("data");
+        if (data && data->type() != Value::Type::Null) {
+            write_file(sub_filename, string_of(data), false, "Cannot write video subtitles file " + sub_filename);
+        } else {
+            std::string url = string_of(sub.find("url"));
+            const Value *headers = http_headers_of(sub);
+            if (!headers) headers = http_headers_of(info);
+            ExtraResponse r = fetch(url, headers);
+            if (!ok_status(r.status)) {
+                throw Error(MMRL_ERR_FETCH, "Unable to download video subtitles for " + python_repr(Value::string(lang)) +
+                                                ": " + response_error(r));
+            }
+            write_file(sub_filename, r.body, false, "Cannot write video subtitles file " + sub_filename);
+        }
+        sub.set("filepath", Value::string(sub_filename));
+        set_move(out.files_to_move, sub_filename, sub_final);
+    }
+}
+
+void write_thumbnails(Value &info, const std::string &filename, const ExtraFilesOptions &o, const ExtraFetcher &fetch,
+                      const ExtrasLogger &log, ExtraFiles &out) {
+    const bool write_all = o.write_all_thumbnails;
+    if (!write_all && !o.write_thumbnail) return;
+    Value *thumbs = info.find("thumbnails");
+    if (!thumbs || thumbs->type() != Value::Type::Array || thumbs->items().empty()) {
+        log_line(log, ExtrasLevel::Info, "[info] There are no video thumbnails to download");
+        return;
+    }
+    const bool multiple = write_all && thumbs->items().size() > 1;
+    std::string base = o.output_path("thumbnail");
+    if (base.empty()) {
+        log_line(log, ExtrasLevel::Debug, "Skipping writing video thumbnail");
+        return;
+    }
+    ensure_dir_exists(filename);
+    const std::string ext = info_ext(info);
+    bool wrote = false;
+    for (std::size_t idx = thumbs->items().size(); idx-- > 0;) {
+        Value &t = thumbs->items()[idx];
+        std::string url = string_of(t.find("url"));
+        std::string thumb_ext = string_of(t.find("ext"));
+        if (thumb_ext.empty()) thumb_ext = url_determine_ext(url, "jpg");
+        std::string id = string_of(t.find("id"));
+        if (const Value *idv = t.find("id"); idv && idv->type() == Value::Type::Null) id = "None";
+        if (multiple) thumb_ext = id + "." + thumb_ext;
+        std::string display = "video thumbnail " + id;
+        std::string thumb_filename = replace_ext(filename, thumb_ext, ext);
+        std::string thumb_final = replace_ext(base, thumb_ext, ext);
+        if (std::optional<std::string> existing = existing_file({thumb_final, thumb_filename}, o.overwrites, log)) {
+            log_line(log, ExtrasLevel::Info,
+                     "[info] " + py_capitalize(multiple ? display : std::string("video thumbnail")) + " is already present");
+            t.set("filepath", Value::string(*existing));
+            set_move(out.files_to_move, *existing, thumb_final);
+            wrote = true;
+        } else {
+            log_line(log, ExtrasLevel::Info, "[info] Downloading " + display + " ...");
+            ExtraResponse r = fetch(url, http_headers_of(t));
+            if (ok_status(r.status)) {
+                log_line(log, ExtrasLevel::Info, "[info] Writing " + display + " to: " + thumb_filename);
+                write_file(thumb_filename, r.body, false, "Cannot write " + display + " to " + thumb_filename);
+                set_move(out.files_to_move, thumb_filename, thumb_final);
+                t.set("filepath", Value::string(thumb_filename));
+                wrote = true;
+            } else {
+                if (r.status == 404) {
+                    log_line(log, ExtrasLevel::Info, "[info] " + py_title(display) + " does not exist");
+                } else {
+                    log_line(log, ExtrasLevel::Warning, "Unable to download " + display + ": " + response_error(r));
+                }
+                thumbs->items().erase(thumbs->items().begin() + static_cast<std::ptrdiff_t>(idx));
+            }
+        }
+        if (wrote && !write_all) break;
+    }
+}
+
+void write_info_json(Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log) {
+    if (!o.write_info_json) return;
+    std::string infofn = o.output_path("infojson");
+    if (infofn.empty()) {
+        log_line(log, ExtrasLevel::Debug, "Skipping writing video infojson");
+        return;
+    }
+    ensure_dir_exists(infofn);
+    if (o.overwrites == Overwrites::Never && exists(infofn)) {
+        log_line(log, ExtrasLevel::Info, "[info] Video metadata is already present");
+    } else {
+        log_line(log, ExtrasLevel::Info, "[info] Writing video metadata as JSON to: " + infofn);
+        /* sanitize_info's setdefaults change the info itself. */
+        Value stamped = sanitize_info(info, false, o.epoch, o.version);
+        for (const char *key : {"epoch", "_type", "_version"}) {
+            if (!info.find(key)) info.set(key, *stamped.find(key));
+        }
+        std::string json;
+        write_json(o.clean_info_json ? sanitize_info(info, true, o.epoch, o.version) : info, json);
+        /* Written to a temporary file first, then renamed, as yt-dlp does. */
+        std::string tmp = infofn + ".tmp";
+        write_file(tmp, json, false, "Cannot write video metadata to JSON file " + infofn);
+        std::error_code ec;
+        fs::rename(path_from_utf8(tmp), path_from_utf8(infofn), ec);
+        if (ec) {
+            fs::remove(path_from_utf8(infofn), ec);
+            fs::rename(path_from_utf8(tmp), path_from_utf8(infofn), ec);
+        }
+        if (ec) {
+            fs::remove(path_from_utf8(tmp), ec);
+            throw Error(MMRL_ERR_IO, "Cannot write video metadata to JSON file " + infofn);
+        }
+    }
+    info.set("infojson_filename", Value::string(infofn));
+    info.set("__infojson_filename", Value::string(infofn));
+}
+
+const char kUrlLink[] = "[InternetShortcut]\nURL=%URL%\n";
+const char kWeblocLink[] =
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+    "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
+    "<plist version=\"1.0\">\n"
+    "<dict>\n"
+    "\t<key>URL</key>\n"
+    "\t<string>%URL%</string>\n"
+    "</dict>\n"
+    "</plist>\n";
+const char kDesktopLink[] = "[Desktop Entry]\nEncoding=UTF-8\nName=%NAME%\nType=Link\nURL=%URL%\nIcon=text-html\n";
+
+std::string fill_template(std::string tmpl, const std::string &key, const std::string &value) {
+    std::size_t at = tmpl.find(key);
+    if (at != std::string::npos) tmpl.replace(at, key.size(), value);
+    return tmpl;
+}
+
+void write_link(const Value &info, const std::string &type, const ExtraFilesOptions &o, const ExtrasLogger &log) {
+    std::string webpage_url = string_of(info.find("webpage_url"));
+    std::optional<std::string> url = info.find("webpage_url") ? iri_to_uri(webpage_url) : std::nullopt;
+    if (!url) {
+        log_line(log, ExtrasLevel::Warning, "Cannot write internet shortcut file because the actual URL of \"" +
+                                                (info.find("webpage_url") ? webpage_url : std::string("None")) +
+                                                "\" is unknown or disallowed");
+        return;
+    }
+    std::string linkfn = replace_link_ext(o.output_path("link"), type, info_ext(info));
+    ensure_dir_exists(linkfn);
+    /* yt-dlp keeps a shortcut that is there unless --no-overwrites is given (sic). */
+    if (o.overwrites != Overwrites::Never && exists(linkfn)) {
+        log_line(log, ExtrasLevel::Info, "[info] Internet shortcut (." + type + ") is already present");
+        return;
+    }
+    log_line(log, ExtrasLevel::Info, "[info] Writing internet shortcut (." + type + ") to: " + linkfn);
+    std::string body;
+    if (type == "url") {
+        body = with_crlf(fill_template(kUrlLink, "%URL%", *url));
+    } else if (type == "webloc") {
+        body = fill_template(kWeblocLink, "%URL%", *url);
+    } else {
+        body = fill_template(fill_template(kDesktopLink, "%NAME%", desktop_localestring(linkfn.substr(0, linkfn.size() - type.size() - 1))),
+                    "%URL%", *url);
+    }
+    write_file(linkfn, body, false, "Cannot write internet shortcut " + linkfn);
+}
+
+std::string absolute(const std::string &path) {
+    std::error_code ec;
+    fs::path p = fs::absolute(path_from_utf8(path), ec);
+    if (ec) p = path_from_utf8(path);
+    return path_to_utf8(p.lexically_normal());
+}
+
+}  // namespace
+
+namespace {
+
+/* Python's urllib.parse.quote; plus writes spaces as "+" (quote_plus). */
+std::string quote_impl(const std::string &s, const std::string &safe, bool plus) {
+    static const char hex[] = "0123456789ABCDEF";
+    std::string out;
+    for (unsigned char c : s) {
+        bool keep = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '.' ||
+                    c == '-' || c == '~' || (c < 0x80 && safe.find(static_cast<char>(c)) != std::string::npos);
+        if (c == ' ' && plus) {
+            out += '+';
+        } else if (keep) {
+            out += static_cast<char>(c);
+        } else {
+            out += '%';
+            out += hex[c >> 4];
+            out += hex[c & 15];
+        }
+    }
+    return out;
+}
+
+}  // namespace
+
+std::string quote_plus(const std::string &s, const std::string &safe) { return quote_impl(s, safe, true); }
+
+std::optional<std::string> punycode_encode(const std::string &utf8) {
+    /* Decode UTF-8 to code points. */
+    std::vector<std::uint32_t> cps;
+    for (std::size_t i = 0; i < utf8.size();) {
+        unsigned char c = static_cast<unsigned char>(utf8[i]);
+        int len = c < 0x80 ? 1 : (c >> 5) == 6 ? 2 : (c >> 4) == 14 ? 3 : (c >> 3) == 30 ? 4 : 0;
+        if (!len || i + len > utf8.size()) return std::nullopt;
+        std::uint32_t cp = len == 1 ? c : len == 2 ? (c & 0x1f) : len == 3 ? (c & 0x0f) : (c & 0x07);
+        for (int k = 1; k < len; ++k) {
+            unsigned char cc = static_cast<unsigned char>(utf8[i + k]);
+            if ((cc >> 6) != 2) return std::nullopt;
+            cp = (cp << 6) | (cc & 0x3f);
+        }
+        cps.push_back(cp);
+        i += static_cast<std::size_t>(len);
+    }
+    const std::uint32_t base = 36, tmin = 1, tmax = 26, skew = 38, damp = 700;
+    std::string out;
+    for (std::uint32_t cp : cps) {
+        if (cp < 0x80) out += static_cast<char>(cp);
+    }
+    std::size_t b = out.size(), h = b;
+    if (b > 0) out += '-';
+    auto digit = [](std::uint32_t d) { return static_cast<char>(d < 26 ? 'a' + d : '0' + (d - 26)); };
+    auto adapt = [&](std::uint64_t delta, std::uint64_t numpoints, bool first) {
+        delta = first ? delta / damp : delta / 2;
+        delta += delta / numpoints;
+        std::uint64_t k = 0;
+        while (delta > ((base - tmin) * tmax) / 2) {
+            delta /= base - tmin;
+            k += base;
+        }
+        return k + (base - tmin + 1) * delta / (delta + skew);
+    };
+    std::uint64_t n = 128, delta = 0, bias = 72;
+    while (h < cps.size()) {
+        std::uint64_t m = UINT32_MAX;
+        for (std::uint32_t cp : cps) {
+            if (cp >= n && cp < m) m = cp;
+        }
+        delta += (m - n) * (h + 1);
+        n = m;
+        for (std::uint32_t cp : cps) {
+            if (cp < n) ++delta;
+            if (cp == n) {
+                std::uint64_t q = delta;
+                for (std::uint64_t k = base;; k += base) {
+                    std::uint64_t t = k <= bias ? tmin : k >= bias + tmax ? tmax : k - bias;
+                    if (q < t) break;
+                    out += digit(static_cast<std::uint32_t>(t + (q - t) % (base - t)));
+                    q = (q - t) / (base - t);
+                }
+                out += digit(static_cast<std::uint32_t>(q));
+                bias = adapt(delta, h + 1, h == b);
+                delta = 0;
+                ++h;
+            }
+        }
+        ++delta;
+        ++n;
+    }
+    return out;
+}
+
+namespace {
+
+/* Python's "idna" codec for a host name (IDNA 2003); case folding is ASCII only. */
+std::optional<std::string> idna_encode(const std::string &host) {
+    bool ascii = std::all_of(host.begin(), host.end(), [](char c) { return static_cast<unsigned char>(c) < 0x80; });
+    std::vector<std::string> labels;
+    std::string cur;
+    for (std::size_t i = 0; i < host.size();) {
+        std::size_t dot_len = 0;
+        if (host[i] == '.') dot_len = 1;
+        else if (host.compare(i, 3, "\xE3\x80\x82") == 0 || host.compare(i, 3, "\xEF\xBC\x8E") == 0 ||
+                 host.compare(i, 3, "\xEF\xBD\xA1") == 0)
+            dot_len = 3;
+        if (dot_len) {
+            labels.push_back(cur);
+            cur.clear();
+            i += dot_len;
+        } else {
+            cur += host[i++];
+        }
+    }
+    labels.push_back(cur);
+    if (ascii) {
+        for (std::size_t i = 0; i + 1 < labels.size(); ++i) {
+            if (labels[i].empty() || labels[i].size() >= 64) return std::nullopt;
+        }
+        if (labels.back().size() >= 64) return std::nullopt;
+        return host;
+    }
+    std::string trailing;
+    if (!labels.empty() && labels.back().empty()) {
+        trailing = ".";
+        labels.pop_back();
+    }
+    std::string out;
+    for (std::string label : labels) {
+        for (char &c : label) c = ascii_lower(c);
+        bool label_ascii = std::all_of(label.begin(), label.end(), [](char c) { return static_cast<unsigned char>(c) < 0x80; });
+        if (!label_ascii) {
+            if (label.rfind("xn--", 0) == 0) return std::nullopt;
+            std::optional<std::string> encoded = punycode_encode(label);
+            if (!encoded) return std::nullopt;
+            label = "xn--" + *encoded;
+        }
+        if (label.empty() || label.size() >= 64) return std::nullopt;
+        if (!out.empty()) out += '.';
+        out += label;
+    }
+    return out + trailing;
+}
+
+}  // namespace
+
+std::optional<std::string> iri_to_uri(const std::string &iri) {
+    /* urllib.parse.urlsplit, as Python 3.13 has it. */
+    std::size_t start = 0;
+    while (start < iri.size() && static_cast<unsigned char>(iri[start]) <= ' ') ++start;
+    std::string url;
+    for (std::size_t i = start; i < iri.size(); ++i) {
+        if (iri[i] != '\t' && iri[i] != '\r' && iri[i] != '\n') url += iri[i];
+    }
+    std::string scheme, netloc, query, fragment, params;
+    std::size_t colon = url.find(':');
+    if (colon != std::string::npos && colon > 0 && ascii_alpha(url[0])) {
+        bool ok = true;
+        for (std::size_t i = 0; i < colon; ++i) {
+            char c = url[i];
+            ok = ok && (ascii_alpha(c) || (c >= '0' && c <= '9') || c == '+' || c == '-' || c == '.');
+        }
+        if (ok) {
+            for (std::size_t i = 0; i < colon; ++i) scheme += ascii_lower(url[i]);
+            url = url.substr(colon + 1);
+        }
+    }
+    if (url.compare(0, 2, "//") == 0) {
+        std::size_t end = url.find_first_of("/?#", 2);
+        netloc = url.substr(2, end == std::string::npos ? std::string::npos : end - 2);
+        url = end == std::string::npos ? "" : url.substr(end);
+    }
+    if (std::size_t hash = url.find('#'); hash != std::string::npos) {
+        fragment = url.substr(hash + 1);
+        url = url.substr(0, hash);
+    }
+    if (std::size_t q = url.find('?'); q != std::string::npos) {
+        query = url.substr(q + 1);
+        url = url.substr(0, q);
+    }
+    if (url.find(';') != std::string::npos) {
+        /* _splitparams: the ";" in the last path segment. */
+        std::size_t slash = url.rfind('/');
+        std::size_t semi = slash == std::string::npos ? url.find(';') : url.find(';', slash);
+        if (semi != std::string::npos) {
+            params = url.substr(semi + 1);
+            url = url.substr(0, semi);
+        }
+    }
+    if (scheme != "http" && scheme != "https") return std::nullopt;
+    if (netloc.find('[') != std::string::npos || netloc.find(']') != std::string::npos) return std::nullopt;
+
+    std::string userinfo, hostinfo = netloc;
+    bool has_userinfo = false;
+    if (std::size_t at = netloc.rfind('@'); at != std::string::npos) {
+        userinfo = netloc.substr(0, at);
+        hostinfo = netloc.substr(at + 1);
+        has_userinfo = true;
+    }
+    std::string net_location;
+    if (has_userinfo) {
+        std::size_t c = userinfo.find(':');
+        std::string username = userinfo.substr(0, c);
+        if (!username.empty()) {
+            const std::string safe = "!$%&'()*+,~";
+            net_location += quote_impl(username, safe, false);
+            if (c != std::string::npos) net_location += ':' + quote_impl(userinfo.substr(c + 1), safe, false);
+            net_location += '@';
+        }
+    }
+    std::size_t pc = hostinfo.find(':');
+    std::string hostname = hostinfo.substr(0, pc);
+    if (hostname.empty()) return std::nullopt;
+    std::string lowered;
+    for (char c : hostname) lowered += ascii_lower(c);
+    std::optional<std::string> host = idna_encode(lowered);
+    if (!host) return std::nullopt;
+    net_location += *host;
+    if (pc != std::string::npos) {
+        std::string port = hostinfo.substr(pc + 1);
+        if (port.empty() || port.size() > 9 ||
+            !std::all_of(port.begin(), port.end(), [](char c) { return c >= '0' && c <= '9'; })) {
+            return std::nullopt;
+        }
+        long value = std::stol(port);
+        if (value > 65535) return std::nullopt;
+        if (value != 80) net_location += ':' + std::to_string(value);
+    }
+    std::string path = quote_plus(url, "!$%&'()*+,/:;=@|~");
+    std::string p = quote_plus(params, "!$%&'()*+,/:;=@|~");
+    std::string q = quote_plus(query, "!$%&'()*+,/:;=?@{|}~");
+    std::string f = quote_plus(fragment, "!#$%&'()*+,/:;=?@{|}~");
+    /* urlunparse */
+    if (!p.empty()) path += ";" + p;
+    std::string out = scheme + ":";
+    if (!net_location.empty()) {
+        if (!path.empty() && path[0] != '/') path = "/" + path;
+        out += "//" + net_location + path;
+    } else if (path.compare(0, 2, "//") == 0) {
+        out += "//" + path;
+    } else if (path.empty() || path[0] == '/') {
+        out += "//" + path;
+    } else {
+        out += path;
+    }
+    if (!q.empty()) out += "?" + q;
+    if (!f.empty()) out += "#" + f;
+    return out;
+}
+
+bool is_output_type(const std::string &name) {
+    static const char *const kTypes[] = {"default", "temp", "chapter", "subtitle", "thumbnail", "description",
+                                         "annotation", "infojson", "link", "pl_video", "pl_thumbnail",
+                                         "pl_description", "pl_infojson", "home"};
+    for (const char *t : kTypes) {
+        if (name == t) return true;
+    }
+    return false;
+}
+
+std::string prepare_output_filename(const Value &info, const std::string &type, const OutputNaming &naming) {
+    auto pick = [&](const std::string &key) -> const std::string * {
+        auto it = naming.templates.find(key);
+        return it == naming.templates.end() ? nullptr : &it->second;
+    };
+    const std::string *tmpl = type.empty() ? nullptr : pick(type);
+    if (!tmpl) tmpl = pick("default");
+    static const std::string kDefault = "%(title)s [%(id)s].%(ext)s";
+    if (!tmpl) tmpl = &kDefault;
+    std::string filename = evaluate_template(*tmpl, info, naming.template_options);
+    if (filename.empty()) return "";
+    const char *force = type == "description" || type == "pl_description" ? "description"
+                        : type == "infojson" || type == "pl_infojson"     ? "info.json"
+                        : type == "annotation"                            ? "annotations.xml"
+                                                                          : nullptr;
+    if (force) filename = replace_ext(filename, force, info_ext(info));
+    if (filename == "-") return filename;
+    /* get_output_path: os.path.join(home, paths[type], filename). */
+    fs::path joined = path_from_utf8(naming.home);
+    if (!type.empty()) {
+        auto it = naming.paths.find(type);
+        if (it != naming.paths.end()) joined /= path_from_utf8(it->second);
+    }
+    joined /= path_from_utf8(filename);
+    std::string out = path_to_utf8(joined);
+    if (naming.home.empty() && (type.empty() || naming.paths.find(type) == naming.paths.end())) out = filename;
+    return sanitize_path(out, naming.windows);
+}
+
+Value sanitize_info(Value info, bool clean, long long epoch, const std::string &version) {
+    if (info.type() != Value::Type::Object) return info;
+    if (!info.find("epoch")) info.set("epoch", Value::integer(epoch));
+    if (!info.find("_type")) info.set("_type", Value::string("video"));
+    if (!info.find("_version")) {
+        Value v = Value::object();
+        v.set("version", Value::string(version));
+        v.set("current_git_head", Value());
+        v.set("release_git_head", Value());
+        v.set("repository", Value::string("Patrick-W-McMahon/mmrl"));
+        info.set("_version", std::move(v));
+    }
+    if (!clean) return info;
+    static const char *const kPrivate[] = {
+        "requested_downloads", "requested_formats", "requested_subtitles", "requested_entries", "entries", "filepath",
+        "_filename", "filename", "infojson_filename", "original_url", "playlist_autonumber",
+    };
+    std::function<Value(const Value &)> filter = [&](const Value &v) -> Value {
+        if (v.type() == Value::Type::Object) {
+            Value out = Value::object();
+            for (const auto &m : v.members()) {
+                if (m.second.type() == Value::Type::Null || m.first.rfind("__", 0) == 0) continue;
+                bool hidden = false;
+                for (const char *k : kPrivate) hidden = hidden || m.first == k;
+                if (!hidden) out.set(m.first, filter(m.second));
+            }
+            return out;
+        }
+        if (v.type() == Value::Type::Array) {
+            Value out = Value::array();
+            for (const Value &item : v.items()) out.push(filter(item));
+            return out;
+        }
+        return v;
+    };
+    return filter(info);
+}
+
+ExtraFiles write_extra_files(Value &info, const std::string &full_filename, const std::string &temp_filename,
+                             const ExtraFilesOptions &options, const ExtraFetcher &fetch, const ExtrasLogger &log) {
+    ExtraFiles out;
+    if (!info.find("format") && info.find("ext")) info.set("format", *info.find("ext"));
+    info.set("_filename", Value::string(full_filename));
+    info.set("filename", Value::string(full_filename));
+    ensure_dir_exists(full_filename);
+    ensure_dir_exists(temp_filename);
+    write_description(info, options, log);
+    write_subtitles(info, temp_filename, options, fetch, log, out);
+    write_thumbnails(info, temp_filename, options, fetch, log, out);
+    write_info_json(info, options, log);
+    if (options.write_url_link) write_link(info, "url", options, log);
+    if (options.write_webloc_link) write_link(info, "webloc", options, log);
+    if (options.write_desktop_link) write_link(info, "desktop", options, log);
+    return out;
+}
+
+std::string move_files_after_download(const std::string &filepath, const std::string &final_dir,
+                                      std::vector<std::pair<std::string, std::string>> files_to_move, bool downloaded,
+                                      Overwrites overwrites, const ExtrasLogger &log) {
+    fs::path video = path_from_utf8(filepath);
+    fs::path dir = final_dir.empty() ? video.parent_path() : path_from_utf8(final_dir);
+    std::string finalpath = path_to_utf8(dir / video.filename());
+    if (downloaded) set_move(files_to_move, filepath, finalpath);
+    for (auto &[oldfile, target] : files_to_move) {
+        std::string newfile = target.empty() ? path_to_utf8(dir / path_from_utf8(oldfile).filename()) : target;
+        if (absolute(oldfile) == absolute(newfile)) continue;
+        if (!exists(oldfile)) {
+            log_line(log, ExtrasLevel::Warning, "File \"" + oldfile + "\" cannot be found");
+            continue;
+        }
+        if (exists(newfile)) {
+            if (overwrites != Overwrites::Never) {
+                log_line(log, ExtrasLevel::Warning, "Replacing existing file \"" + newfile + "\"");
+                std::error_code ec;
+                fs::remove(path_from_utf8(newfile), ec);
+            } else {
+                log_line(log, ExtrasLevel::Warning, "Cannot move file \"" + oldfile +
+                                                        "\" out of temporary directory since \"" + newfile +
+                                                        "\" already exists. ");
+                continue;
+            }
+        }
+        std::error_code ec;
+        fs::path parent = path_from_utf8(newfile).parent_path();
+        if (!parent.empty()) fs::create_directories(parent, ec);
+        if (ec) throw Error(MMRL_ERR_POSTPROCESS, "Unable to create directory: " + ec.message());
+        log_line(log, ExtrasLevel::Info, "[MoveFiles] Moving file \"" + oldfile + "\" to \"" + newfile + "\"");
+        fs::rename(path_from_utf8(oldfile), path_from_utf8(newfile), ec);
+        if (ec) {
+            /* Across volumes: copy, then remove, as shutil.move does. */
+            ec.clear();
+            fs::copy_file(path_from_utf8(oldfile), path_from_utf8(newfile), fs::copy_options::overwrite_existing, ec);
+            if (ec) throw Error(MMRL_ERR_IO, "cannot move " + oldfile + " to " + newfile + ": " + ec.message());
+            fs::remove(path_from_utf8(oldfile), ec);
+        }
+    }
+    return finalpath;
 }
 
 }  // namespace mmrl

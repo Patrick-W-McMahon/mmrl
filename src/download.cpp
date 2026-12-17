@@ -7,6 +7,7 @@
  */
 #include <algorithm>
 #include <cctype>
+#include <cstddef>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -24,6 +25,7 @@
 #include <vector>
 
 #include "aes.hpp"
+#include "extras.hpp"
 #include "internal.hpp"
 #include "manifest.hpp"
 #include "outtmpl.hpp"
@@ -111,14 +113,45 @@ struct Options {
     unsigned long stall_timeout_ms = 20000;
     mmrl_progress_fn progress = nullptr;
     void *progress_user_data = nullptr;
+    std::map<std::string, std::string> templates; /* -o TYPE:TEMPLATE */
+    std::map<std::string, std::string> paths;     /* -P TYPE:PATH */
+    mmrl_log_fn log = nullptr;
+    void *log_user_data = nullptr;
 };
+
+/* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
+std::pair<std::vector<std::string>, std::string> split_typed(const std::string &entry, bool paths) {
+    std::size_t colon = entry.find(':');
+    if (colon != std::string::npos) {
+        std::vector<std::string> keys;
+        bool ok = true;
+        std::size_t pos = 0;
+        while (ok && pos <= colon) {
+            std::size_t comma = entry.find(',', pos);
+            if (comma == std::string::npos || comma > colon) comma = colon;
+            std::string key = entry.substr(pos, comma - pos);
+            while (!key.empty() && key.back() == ' ') key.pop_back();
+            while (!key.empty() && key.front() == ' ') key.erase(key.begin());
+            bool known = is_output_type(key) && (paths ? key != "default" : key != "home" && key != "temp");
+            ok = known;
+            keys.push_back(key);
+            pos = comma + 1;
+        }
+        if (ok) return {keys, entry.substr(colon + 1)};
+    }
+    return {{paths ? "home" : "default"}, entry};
+}
 
 Options read_options(const mmrl_download_options *in) {
     Options o;
     if (!in) return o;
-    if (in->struct_size < sizeof(mmrl_download_options)) {
+    if (in->struct_size < offsetof(mmrl_download_options, output_templates)) {
         throw Error(MMRL_ERR_INVALID_ARGUMENT, "options.struct_size is too small: call mmrl_download_options_init");
     }
+    mmrl_download_options full;
+    mmrl_download_options_init(&full);
+    std::memcpy(&full, in, std::min(in->struct_size, sizeof full));
+    in = &full;
     if (in->output_template) {
         if (!*in->output_template) throw Error(MMRL_ERR_INVALID_ARGUMENT, "output_template is empty");
         o.output_template = in->output_template;
@@ -138,6 +171,34 @@ Options read_options(const mmrl_download_options *in) {
     o.stall_timeout_ms = in->stall_timeout_ms;
     o.progress = in->progress;
     o.progress_user_data = in->progress_user_data;
+    o.log = in->log;
+    o.log_user_data = in->log_user_data;
+    auto read_list = [](const char *const *items, std::size_t count, const char *what) {
+        std::vector<std::string> out;
+        if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
+        for (std::size_t i = 0; i < count; ++i) {
+            if (!items[i] || !is_valid_utf8(items[i])) {
+                throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " entries must be UTF-8 strings");
+            }
+            out.emplace_back(items[i]);
+        }
+        return out;
+    };
+    for (const std::string &t : read_list(in->output_templates, in->output_template_count, "output_templates")) {
+        auto [keys, value] = split_typed(t, false);
+        for (const std::string &k : keys) o.templates[k] = value;
+    }
+    if (auto it = o.templates.find("default"); it != o.templates.end()) {
+        if (it->second.empty()) throw Error(MMRL_ERR_INVALID_ARGUMENT, "the default output template is empty");
+        o.output_template = it->second;
+    }
+    for (const std::string &p : read_list(in->output_paths, in->output_path_count, "output_paths")) {
+        auto [keys, value] = split_typed(p, true);
+        for (const std::string &k : keys) {
+            if (k == "home") o.output_dir = value;
+            else o.paths[k] = value;
+        }
+    }
     return o;
 }
 
@@ -159,17 +220,23 @@ bool windows_names(const Options &o) {
 #endif
 }
 
-/* yt-dlp's prepare_filename: the template, then the -P directory, then sanitize_path. */
-std::string prepare_filename(const mmrl_selection::Download &d, const Options &o) {
-    std::string name = evaluate_template(o.output_template, d.info, template_options(o));
+OutputNaming naming_of(const Options &o) {
+    OutputNaming n;
+    n.templates = o.templates;
+    n.templates["default"] = o.output_template;
+    n.home = o.output_dir;
+    n.paths = o.paths;
+    n.template_options = template_options(o);
+    n.windows = windows_names(o);
+    return n;
+}
+
+/* yt-dlp's prepare_filename for the video ("") or its temporary file ("temp"). */
+std::string prepare_filename(const Value &info, const Options &o, const std::string &type = "") {
+    std::string name = prepare_output_filename(info, type, naming_of(o));
     if (name.empty()) throw Error(MMRL_ERR_INVALID_ARGUMENT, "the output template gave an empty file name");
     if (name == "-") throw Error(MMRL_ERR_INVALID_ARGUMENT, "MMRL cannot download to standard output");
-    if (!o.output_dir.empty()) {
-        fs::path joined = path_from_utf8(o.output_dir) / path_from_utf8(name);
-        auto u8 = joined.u8string();
-        name.assign(u8.begin(), u8.end());
-    }
-    return sanitize_path(name, windows_names(o));
+    return name;
 }
 
 /* os.path.splitext on the last path part. */
@@ -218,6 +285,8 @@ public:
     /* Reports a file that is already there. */
     void found(const std::string &filename);
     bool real_download() const { return real_download_; }
+    /* A subtitle or thumbnail, held in memory. */
+    ExtraResponse fetch_extra(const std::string &url, const Value *http_headers);
 
 private:
     struct Response {
@@ -289,6 +358,32 @@ std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::
         return sink.body.substr(static_cast<std::size_t>(range->first), static_cast<std::size_t>(range->second - range->first));
     }
     return std::move(sink.body);
+}
+
+ExtraResponse Job::fetch_extra(const std::string &url, const Value *http_headers) {
+    ExtraResponse r;
+    std::vector<std::pair<std::string, std::string>> headers;
+    if (http_headers && http_headers->type() == Value::Type::Object) {
+        for (const auto &h : http_headers->members()) {
+            if (h.second.is_string()) headers.emplace_back(h.first, h.second.as_string());
+        }
+    }
+    mmrl_fetch_sink sink;
+    sink.max_bytes = 256u * 1024u * 1024u;
+    try {
+        mmrl_status status = fetch(url, headers, sink);
+        if (sink.overflow) {
+            r.error = "the response from " + url + " is too large";
+        } else if (status != MMRL_OK) {
+            r.error = sink.error.empty() ? "the request failed" : sink.error;
+        } else {
+            r.status = sink.status;
+            r.body = std::move(sink.body);
+        }
+    } catch (const Error &e) {
+        r.error = e.what();
+    }
+    return r;
 }
 
 void Job::begin(const std::string &filename, std::size_t stream, std::size_t streams) {
@@ -842,10 +937,79 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
                                    const Options &options) {
     const mmrl_selection::Download &d = download_at(&selection, index);
     auto result = std::make_unique<mmrl_download>();
-    result->filename = prepare_filename(d, options);
     result->info = d.info;
     result->live = selection.live;
+    const std::string full_filename = prepare_filename(result->info, options);
+    const std::string temp_filename = prepare_filename(result->info, options, "temp");
+    {
+        std::error_code ec;
+        fs::path abs = fs::absolute(path_from_utf8(full_filename), ec);
+        auto u8 = (ec ? path_from_utf8(full_filename) : abs).lexically_normal().parent_path().u8string();
+        result->final_dir.assign(u8.begin(), u8.end());
+    }
+    result->no_overwrites = (options.flags & MMRL_DOWNLOAD_NO_OVERWRITES) != 0;
     Job job(instance, options);
+
+    /* The files process_info writes before the download. */
+    const Overwrites overwrites = (options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES) ? Overwrites::Force
+                                  : result->no_overwrites                          ? Overwrites::Never
+                                                                                   : Overwrites::Default;
+    ExtrasLogger log = [&options](ExtrasLevel level, const std::string &msg) {
+        if (!options.log) return;
+        mmrl_log_level l = level == ExtrasLevel::Info ? MMRL_LOG_INFO : level == ExtrasLevel::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG;
+        options.log(options.log_user_data, l, msg.c_str());
+    };
+    {
+        ExtraFilesOptions x;
+        const unsigned f = options.flags;
+        x.write_description = (f & MMRL_DOWNLOAD_WRITE_DESCRIPTION) != 0;
+        x.write_info_json = (f & MMRL_DOWNLOAD_WRITE_INFO_JSON) != 0;
+        x.clean_info_json = !(f & MMRL_DOWNLOAD_NO_CLEAN_INFO_JSON);
+        x.write_thumbnail = (f & MMRL_DOWNLOAD_WRITE_THUMBNAIL) != 0;
+        x.write_all_thumbnails = (f & MMRL_DOWNLOAD_WRITE_ALL_THUMBNAILS) != 0;
+        x.write_subs = selection.subs_requested;
+        x.write_url_link = (f & MMRL_DOWNLOAD_WRITE_URL_LINK) != 0;
+        x.write_webloc_link = (f & MMRL_DOWNLOAD_WRITE_WEBLOC_LINK) != 0;
+        x.write_desktop_link = (f & MMRL_DOWNLOAD_WRITE_DESKTOP_LINK) != 0;
+        if (f & MMRL_DOWNLOAD_WRITE_LINK) {
+#if defined(__APPLE__)
+            x.write_webloc_link = true;
+#elif defined(__linux__)
+            x.write_desktop_link = true;
+#else
+            x.write_url_link = true;
+#endif
+        }
+        x.overwrites = overwrites;
+        x.epoch = static_cast<long long>(std::time(nullptr));
+        x.version = mmrl_version();
+        const OutputNaming naming = naming_of(options);
+        Value &info = result->info;
+        x.output_path = [&info, &naming](const std::string &type) { return prepare_output_filename(info, type, naming); };
+        ExtraFetcher fetch = [&job](const std::string &url, const Value *headers) { return job.fetch_extra(url, headers); };
+        ExtraFiles extras = write_extra_files(result->info, full_filename, temp_filename, x, fetch, log);
+        result->files_to_move = std::move(extras.files_to_move);
+    }
+    if (options.flags & MMRL_DOWNLOAD_SKIP_DOWNLOAD) {
+        result->filename = move_files_after_download(temp_filename, result->final_dir, result->files_to_move, false,
+                                                     overwrites, log);
+        result->files_to_move.clear();
+        result->info.set("filepath", Value::string(result->filename));
+        result->skipped = true;
+        return result;
+    }
+    result->filename = temp_filename;
+    if (full_filename != temp_filename && !(options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES)) {
+        /* existing_video_file: the finished file is already where it belongs. */
+        std::error_code ec;
+        if (fs::exists(path_from_utf8(full_filename), ec)) {
+            job.begin(full_filename, 0, 1);
+            job.found(full_filename);
+            result->filename = full_filename;
+            result->files.push_back(full_filename);
+            return result;
+        }
+    }
     const std::size_t n = d.streams.size();
     result->needs_merge = n > 1;
     if (n > 1 && !(options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES)) {
@@ -939,6 +1103,19 @@ const char *mmrl_download_file(const mmrl_download *download, size_t index) {
 
 int mmrl_download_needs_merge(const mmrl_download *download) { return download && download->needs_merge ? 1 : 0; }
 
+const char *mmrl_download_info_json(const mmrl_download *download) {
+    if (!download) return nullptr;
+    try {
+        download->info_json.clear();
+        mmrl::write_json(mmrl::sanitize_info(download->info, true, static_cast<long long>(std::time(nullptr)),
+                                             mmrl_version()),
+                         download->info_json);
+    } catch (...) {
+        download->info_json = "{}";
+    }
+    return download->info_json.c_str();
+}
+
 mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
                                   const mmrl_download_options *options, char **out_filename) {
     if (out_filename) *out_filename = nullptr;
@@ -951,7 +1128,7 @@ mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_selection 
     }
     try {
         mmrl::Options o = mmrl::read_options(options);
-        std::string name = mmrl::prepare_filename(mmrl::download_at(selection, index), o);
+        std::string name = mmrl::prepare_filename(mmrl::download_at(selection, index).info, o);
         char *copy = static_cast<char *>(std::malloc(name.size() + 1));
         if (!copy) throw std::bad_alloc();
         std::memcpy(copy, name.c_str(), name.size() + 1);

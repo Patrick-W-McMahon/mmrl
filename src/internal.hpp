@@ -160,7 +160,7 @@ void push_manifest_media(lua_State *L, const ManifestResult &result, DiscoverCon
 bool is_valid_utf8(std::string_view s);
 
 /* yt-dlp's determine_ext for a URL, with its default "unknown_video". */
-std::string url_determine_ext(std::string_view url);
+std::string url_determine_ext(std::string_view url, std::string_view default_ext = "unknown_video");
 
 struct MediaCandidate {
     mmrl_media_kind kind = MMRL_MEDIA_VIDEO;
@@ -305,6 +305,7 @@ struct mmrl_selection {
     std::vector<mmrl_media> sorted_media;         /* Points into candidates. */
     std::vector<Download> downloads;
     bool live = false;
+    bool subs_requested = false; /* --write-subs or --write-auto-subs. */
     std::string json;
 };
 
@@ -315,7 +316,12 @@ struct mmrl_download {
     bool needs_merge = false;
     bool real_download = false;      /* Something was fetched, not only found on disk. */
     bool live = false;
+    bool skipped = false;            /* --skip-download: only the extra files were written. */
     mmrl::Value info;                /* The selection's info dict for this download. */
+    std::string final_dir;           /* Where the video belongs, when it is downloaded somewhere else ("temp:"). */
+    std::vector<std::pair<std::string, std::string>> files_to_move; /* Extra files -> where they belong. */
+    bool no_overwrites = false;      /* --no-overwrites, for moving files. */
+    mutable std::string info_json;   /* Filled in by mmrl_download_info_json. */
 };
 
 namespace mmrl {
