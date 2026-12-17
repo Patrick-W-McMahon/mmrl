@@ -1,0 +1,772 @@
+/*
+ * Lua site adapters.
+ *
+ * Each adapter runs in its own Lua state with only the base, coroutine,
+ * math, string, table and utf8 libraries, plus an "mmrl" table of host
+ * functions. Memory and VM instructions are budgeted per call. Every Lua API
+ * call that can fail runs inside lua_pcall, so a Lua error never reaches
+ * Lua's panic handler.
+ */
+#include "internal.hpp"
+
+#include "lauxlib.h"
+#include "lua.h"
+#include "lualib.h"
+
+#include <charconv>
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+
+namespace mmrl {
+
+namespace {
+
+constexpr int kHookInterval = 1000;
+constexpr std::size_t kMaxNameLength = 64;
+constexpr std::size_t kMaxHosts = 256;
+constexpr std::size_t kMaxTitleBytes = 4096;
+constexpr std::size_t kMaxMedia = 10000;
+constexpr int kMaxJsonDepth = 512;
+char kNullSentinel = 0;
+
+Adapter::Runtime *runtime_of(lua_State *L) {
+    return *static_cast<Adapter::Runtime **>(lua_getextraspace(L));
+}
+
+void *limited_alloc(void *ud, void *ptr, std::size_t osize, std::size_t nsize) {
+    auto *rt = static_cast<Adapter::Runtime *>(ud);
+    std::size_t old_size = ptr ? osize : 0;
+    if (nsize == 0) {
+        std::free(ptr);
+        rt->memory_used -= old_size;
+        return nullptr;
+    }
+    if (nsize > old_size && nsize - old_size > rt->memory_limit - rt->memory_used) {
+        rt->memory_exceeded = true;
+        return nullptr;
+    }
+    void *block = std::realloc(ptr, nsize);
+    if (!block) return nullptr;
+    rt->memory_used = rt->memory_used - old_size + nsize;
+    return block;
+}
+
+void count_hook(lua_State *L, lua_Debug *) {
+    Adapter::Runtime *rt = runtime_of(L);
+    rt->instructions_used += kHookInterval;
+    if (rt->instructions_exceeded || rt->instructions_used > rt->instruction_budget) {
+        rt->instructions_exceeded = true;
+        /* Fire on every instruction from now on, so pcall cannot swallow the limit. */
+        lua_sethook(L, count_hook, LUA_MASKCOUNT, 1);
+        luaL_error(L, "instruction limit reached");
+    }
+}
+
+/* Raises a Lua error after recording the MMRL status it should map to. */
+int fail(lua_State *L, mmrl_status status, const char *message) {
+    runtime_of(L)->failure = status;
+    return luaL_error(L, "%s", message);
+}
+
+bool is_valid_utf8(std::string_view s) {
+    std::size_t i = 0;
+    while (i < s.size()) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        std::size_t len;
+        char32_t cp;
+        if (c < 0x80) {
+            ++i;
+            continue;
+        } else if ((c & 0xE0) == 0xC0) {
+            len = 2;
+            cp = c & 0x1F;
+        } else if ((c & 0xF0) == 0xE0) {
+            len = 3;
+            cp = c & 0x0F;
+        } else if ((c & 0xF8) == 0xF0) {
+            len = 4;
+            cp = c & 0x07;
+        } else {
+            return false;
+        }
+        if (i + len > s.size()) return false;
+        for (std::size_t k = 1; k < len; ++k) {
+            unsigned char cc = static_cast<unsigned char>(s[i + k]);
+            if ((cc & 0xC0) != 0x80) return false;
+            cp = (cp << 6) | (cc & 0x3F);
+        }
+        if ((len == 2 && cp < 0x80) || (len == 3 && cp < 0x800) || (len == 4 && cp < 0x10000) ||
+            cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) {
+            return false;
+        }
+        i += len;
+    }
+    return true;
+}
+
+void append_utf8(std::string &out, char32_t cp) {
+    if (cp < 0x80) {
+        out += static_cast<char>(cp);
+    } else if (cp < 0x800) {
+        out += static_cast<char>(0xC0 | (cp >> 6));
+        out += static_cast<char>(0x80 | (cp & 0x3F));
+    } else if (cp < 0x10000) {
+        out += static_cast<char>(0xE0 | (cp >> 12));
+        out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
+        out += static_cast<char>(0x80 | (cp & 0x3F));
+    } else {
+        out += static_cast<char>(0xF0 | (cp >> 18));
+        out += static_cast<char>(0x80 | ((cp >> 12) & 0x3F));
+        out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
+        out += static_cast<char>(0x80 | (cp & 0x3F));
+    }
+}
+
+std::string_view check_sv(lua_State *L, int index) {
+    std::size_t len = 0;
+    const char *s = luaL_checklstring(L, index, &len);
+    return std::string_view(s, len);
+}
+
+/* ---- mmrl.json_decode ---- */
+
+class JsonDecoder {
+public:
+    JsonDecoder(lua_State *L, std::string_view text) : L_(L), begin_(text.data()), p_(text.data()), end_(text.data() + text.size()) {}
+
+    void decode() {
+        skip_ws();
+        value(0);
+        skip_ws();
+        if (p_ != end_) error("unexpected trailing data");
+    }
+
+private:
+    void error(const char *what) {
+        luaL_error(L_, "invalid JSON at byte %d: %s", static_cast<int>(p_ - begin_) + 1, what);
+    }
+
+    void skip_ws() {
+        while (p_ != end_ && (*p_ == ' ' || *p_ == '\t' || *p_ == '\n' || *p_ == '\r')) ++p_;
+    }
+
+    bool consume(const char *word) {
+        std::size_t n = std::strlen(word);
+        if (static_cast<std::size_t>(end_ - p_) >= n && std::memcmp(p_, word, n) == 0) {
+            p_ += n;
+            return true;
+        }
+        return false;
+    }
+
+    void value(int depth) {
+        if (depth > kMaxJsonDepth) error("nesting is too deep");
+        luaL_checkstack(L_, 3, "JSON nesting is too deep");
+        if (p_ == end_) error("unexpected end of input");
+        switch (*p_) {
+            case '{': object(depth); return;
+            case '[': array(depth); return;
+            case '"': {
+                std::string s = string();
+                lua_pushlstring(L_, s.data(), s.size());
+                return;
+            }
+            case 't': if (consume("true")) { lua_pushboolean(L_, 1); return; } break;
+            case 'f': if (consume("false")) { lua_pushboolean(L_, 0); return; } break;
+            case 'n': if (consume("null")) { lua_pushlightuserdata(L_, &kNullSentinel); return; } break;
+            default:
+                if (*p_ == '-' || (*p_ >= '0' && *p_ <= '9')) { number(); return; }
+        }
+        error("unexpected character");
+    }
+
+    void object(int depth) {
+        ++p_;
+        lua_newtable(L_);
+        skip_ws();
+        if (p_ != end_ && *p_ == '}') { ++p_; return; }
+        for (;;) {
+            skip_ws();
+            if (p_ == end_ || *p_ != '"') error("expected a string key");
+            std::string key = string();
+            lua_pushlstring(L_, key.data(), key.size());
+            skip_ws();
+            if (p_ == end_ || *p_ != ':') error("expected ':'");
+            ++p_;
+            skip_ws();
+            value(depth + 1);
+            lua_rawset(L_, -3);
+            skip_ws();
+            if (p_ != end_ && *p_ == ',') { ++p_; continue; }
+            if (p_ != end_ && *p_ == '}') { ++p_; return; }
+            error("expected ',' or '}'");
+        }
+    }
+
+    void array(int depth) {
+        ++p_;
+        lua_newtable(L_);
+        skip_ws();
+        if (p_ != end_ && *p_ == ']') { ++p_; return; }
+        lua_Integer index = 1;
+        for (;;) {
+            skip_ws();
+            value(depth + 1);
+            lua_rawseti(L_, -2, index++);
+            skip_ws();
+            if (p_ != end_ && *p_ == ',') { ++p_; continue; }
+            if (p_ != end_ && *p_ == ']') { ++p_; return; }
+            error("expected ',' or ']'");
+        }
+    }
+
+    int hex4() {
+        if (end_ - p_ < 4) error("truncated \\u escape");
+        int v = 0;
+        for (int i = 0; i < 4; ++i) {
+            char c = *p_++;
+            v <<= 4;
+            if (c >= '0' && c <= '9') v |= c - '0';
+            else if (c >= 'a' && c <= 'f') v |= c - 'a' + 10;
+            else if (c >= 'A' && c <= 'F') v |= c - 'A' + 10;
+            else error("bad \\u escape");
+        }
+        return v;
+    }
+
+    std::string string() {
+        ++p_;
+        std::string out;
+        while (p_ != end_ && *p_ != '"') {
+            unsigned char c = static_cast<unsigned char>(*p_);
+            if (c < 0x20) error("control character in string");
+            if (c != '\\') { out += static_cast<char>(c); ++p_; continue; }
+            if (++p_ == end_) break;
+            char e = *p_++;
+            switch (e) {
+                case '"': out += '"'; break;
+                case '\\': out += '\\'; break;
+                case '/': out += '/'; break;
+                case 'b': out += '\b'; break;
+                case 'f': out += '\f'; break;
+                case 'n': out += '\n'; break;
+                case 'r': out += '\r'; break;
+                case 't': out += '\t'; break;
+                case 'u': {
+                    char32_t cp = static_cast<char32_t>(hex4());
+                    if (cp >= 0xD800 && cp <= 0xDBFF) {
+                        if (end_ - p_ >= 6 && p_[0] == '\\' && p_[1] == 'u') {
+                            const char *save = p_;
+                            p_ += 2;
+                            char32_t lo = static_cast<char32_t>(hex4());
+                            if (lo >= 0xDC00 && lo <= 0xDFFF) {
+                                cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00);
+                            } else {
+                                p_ = save;
+                                cp = 0xFFFD;
+                            }
+                        } else {
+                            cp = 0xFFFD;
+                        }
+                    } else if (cp >= 0xDC00 && cp <= 0xDFFF) {
+                        cp = 0xFFFD;
+                    }
+                    append_utf8(out, cp);
+                    break;
+                }
+                default: error("bad escape");
+            }
+        }
+        if (p_ == end_) error("unterminated string");
+        ++p_;
+        return out;
+    }
+
+    void number() {
+        const char *start = p_;
+        bool integral = true;
+        if (*p_ == '-') ++p_;
+        if (p_ == end_) error("bad number");
+        if (*p_ == '0') {
+            ++p_;
+        } else if (*p_ >= '1' && *p_ <= '9') {
+            while (p_ != end_ && *p_ >= '0' && *p_ <= '9') ++p_;
+        } else {
+            error("bad number");
+        }
+        if (p_ != end_ && *p_ == '.') {
+            integral = false;
+            ++p_;
+            if (p_ == end_ || !(*p_ >= '0' && *p_ <= '9')) error("bad number");
+            while (p_ != end_ && *p_ >= '0' && *p_ <= '9') ++p_;
+        }
+        if (p_ != end_ && (*p_ == 'e' || *p_ == 'E')) {
+            integral = false;
+            ++p_;
+            if (p_ != end_ && (*p_ == '+' || *p_ == '-')) ++p_;
+            if (p_ == end_ || !(*p_ >= '0' && *p_ <= '9')) error("bad number");
+            while (p_ != end_ && *p_ >= '0' && *p_ <= '9') ++p_;
+        }
+        if (integral) {
+            long long v = 0;
+            auto r = std::from_chars(start, p_, v);
+            if (r.ec == std::errc() && r.ptr == p_) {
+                lua_pushinteger(L_, static_cast<lua_Integer>(v));
+                return;
+            }
+        }
+        double d = 0;
+        auto r = std::from_chars(start, p_, d);
+        if (r.ptr != p_ || (r.ec != std::errc() && r.ec != std::errc::result_out_of_range)) error("bad number");
+        lua_pushnumber(L_, static_cast<lua_Number>(d));
+    }
+
+    lua_State *L_;
+    const char *begin_;
+    const char *p_;
+    const char *end_;
+};
+
+/* ---- Host functions ---- */
+
+int host_json_decode(lua_State *L) {
+    std::string_view text = check_sv(L, 1);
+    try {
+        JsonDecoder(L, text).decode();
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
+    return 1;
+}
+
+int host_html_unescape(lua_State *L) {
+    std::string_view s = check_sv(L, 1);
+    try {
+        std::string out;
+        out.reserve(s.size());
+        std::size_t i = 0;
+        while (i < s.size()) {
+            std::size_t semi;
+            if (s[i] != '&' || (semi = s.find(';', i + 1)) == std::string_view::npos || semi - i > 12) {
+                out += s[i++];
+                continue;
+            }
+            std::string_view name = s.substr(i + 1, semi - i - 1);
+            char32_t cp = 0;
+            if (name == "amp") cp = '&';
+            else if (name == "lt") cp = '<';
+            else if (name == "gt") cp = '>';
+            else if (name == "quot") cp = '"';
+            else if (name == "apos") cp = '\'';
+            else if (name == "nbsp") cp = 0xA0;
+            else if (name.size() > 1 && name[0] == '#') {
+                bool hex = name[1] == 'x' || name[1] == 'X';
+                std::string_view digits = name.substr(hex ? 2 : 1);
+                unsigned long v = 0;
+                auto r = std::from_chars(digits.data(), digits.data() + digits.size(), v, hex ? 16 : 10);
+                if (!digits.empty() && r.ec == std::errc() && r.ptr == digits.data() + digits.size() &&
+                    v > 0 && v <= 0x10FFFF && !(v >= 0xD800 && v <= 0xDFFF)) {
+                    cp = static_cast<char32_t>(v);
+                }
+            }
+            if (cp == 0) {
+                out += s[i++];
+                continue;
+            }
+            append_utf8(out, cp);
+            i = semi + 1;
+        }
+        lua_pushlstring(L, out.data(), out.size());
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
+    return 1;
+}
+
+int host_resolve_url(lua_State *L) {
+    std::string_view base = check_sv(L, 1);
+    std::string_view ref = check_sv(L, 2);
+    try {
+        std::optional<std::string> out = resolve_url(base, ref);
+        if (out) {
+            lua_pushlstring(L, out->data(), out->size());
+        } else {
+            lua_pushnil(L);
+        }
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
+    return 1;
+}
+
+int host_fetch(lua_State *L) {
+    Adapter::Runtime *rt = runtime_of(L);
+    std::string_view url = check_sv(L, 1);
+    DiscoverContext *ctx = rt->context;
+    if (!ctx) return fail(L, MMRL_ERR_ADAPTER, "mmrl.fetch can only be called during extract");
+    if (!ctx->fetcher->fetch) return fail(L, MMRL_ERR_FETCH, "the host did not provide a fetch callback");
+    if (ctx->fetch_count >= ctx->limits->max_fetches) {
+        return fail(L, MMRL_ERR_LIMIT, "fetch limit reached for this discovery");
+    }
+    try {
+        std::optional<Url> parsed = parse_http_url(url);
+        if (!parsed) return fail(L, MMRL_ERR_ADAPTER, "mmrl.fetch needs an absolute http(s) URL");
+        parsed->has_fragment = false; /* Fragments are never sent to servers. */
+        parsed->fragment.clear();
+        std::string target = parsed->str();
+        mmrl_fetch_sink sink;
+        sink.max_bytes = ctx->limits->max_response_bytes;
+        ++ctx->fetch_count;
+        mmrl_status status = ctx->fetcher->fetch(ctx->fetcher->user_data, target.c_str(), &sink);
+        if (sink.overflow) return fail(L, MMRL_ERR_LIMIT, "response is larger than max_response_bytes");
+        if (status != MMRL_OK) {
+            std::string message = "fetch failed: ";
+            message += mmrl_status_string(status);
+            return fail(L, MMRL_ERR_FETCH, message.c_str());
+        }
+        lua_createtable(L, 0, 3);
+        lua_pushinteger(L, sink.status);
+        lua_setfield(L, -2, "status");
+        lua_pushlstring(L, sink.body.data(), sink.body.size());
+        lua_setfield(L, -2, "body");
+        const std::string &final_url = sink.final_url.empty() ? target : sink.final_url;
+        lua_pushlstring(L, final_url.data(), final_url.size());
+        lua_setfield(L, -2, "url");
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 1;
+}
+
+/* ---- Result checks ---- */
+
+std::optional<std::string> opt_string_field(lua_State *L, int table, const char *field) {
+    lua_getfield(L, table, field);
+    std::optional<std::string> out;
+    if (lua_type(L, -1) == LUA_TSTRING) {
+        std::size_t len = 0;
+        const char *s = lua_tolstring(L, -1, &len);
+        out = std::string(s, len);
+    } else if (!lua_isnil(L, -1)) {
+        lua_pop(L, 1);
+        luaL_error(L, "field '%s' must be a string", field);
+    }
+    lua_pop(L, 1);
+    return out;
+}
+
+double opt_number_field(lua_State *L, int table, const char *field, double max) {
+    lua_getfield(L, table, field);
+    double v = 0;
+    if (lua_type(L, -1) == LUA_TNUMBER) {
+        v = static_cast<double>(lua_tonumber(L, -1));
+        if (!std::isfinite(v) || v < 0 || v > max) luaL_error(L, "field '%s' is out of range", field);
+    } else if (!lua_isnil(L, -1)) {
+        luaL_error(L, "field '%s' must be a number", field);
+    }
+    lua_pop(L, 1);
+    return v;
+}
+
+bool all_chars(std::string_view s, bool (*ok)(char)) {
+    for (char c : s) {
+        if (!ok(c)) return false;
+    }
+    return true;
+}
+
+bool format_id_char(char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+           c == '-' || c == '_' || c == '.' || c == '+';
+}
+bool ext_char(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); }
+bool mime_char(char c) { return c > 0x20 && c < 0x7f; }
+
+/* Reads the adapter's return value at the top of the stack into an Extraction. */
+void read_extraction(lua_State *L, Extraction &out) {
+    int t = lua_gettop(L);
+    if (!lua_istable(L, t)) luaL_error(L, "extract must return a table or nil");
+
+    out.title = opt_string_field(L, t, "title");
+    if (out.title && (out.title->size() > kMaxTitleBytes || !is_valid_utf8(*out.title))) {
+        luaL_error(L, "title must be valid UTF-8 of at most %d bytes", static_cast<int>(kMaxTitleBytes));
+    }
+
+    lua_getfield(L, t, "media");
+    if (lua_isnil(L, -1)) {
+        lua_pop(L, 1);
+        return;
+    }
+    if (!lua_istable(L, -1)) luaL_error(L, "field 'media' must be a list");
+    int list = lua_gettop(L);
+    for (lua_Integer i = 1;; ++i) {
+        if (lua_rawgeti(L, list, i) == LUA_TNIL) {
+            lua_pop(L, 1);
+            break;
+        }
+        if (static_cast<std::size_t>(i) > kMaxMedia) luaL_error(L, "more than %d media entries", static_cast<int>(kMaxMedia));
+        int item = lua_gettop(L);
+        if (!lua_istable(L, item)) luaL_error(L, "media[%d] must be a table", static_cast<int>(i));
+
+        MediaCandidate m;
+        std::optional<std::string> kind = opt_string_field(L, item, "kind");
+        if (kind == std::string("video")) m.kind = MMRL_MEDIA_VIDEO;
+        else if (kind == std::string("audio")) m.kind = MMRL_MEDIA_AUDIO;
+        else if (kind == std::string("image")) m.kind = MMRL_MEDIA_IMAGE;
+        else luaL_error(L, "media[%d].kind must be \"video\", \"audio\" or \"image\"", static_cast<int>(i));
+
+        std::optional<std::string> url = opt_string_field(L, item, "url");
+        std::optional<Url> parsed = url ? parse_http_url(*url) : std::nullopt;
+        if (!parsed) luaL_error(L, "media[%d].url must be an absolute http(s) URL", static_cast<int>(i));
+        m.url = parsed->str();
+
+        std::optional<std::string> format_id = opt_string_field(L, item, "format_id");
+        if (format_id) {
+            if (format_id->empty() || format_id->size() > 128 || !all_chars(*format_id, format_id_char)) {
+                luaL_error(L, "media[%d].format_id may use only letters, digits and - _ . +", static_cast<int>(i));
+            }
+            m.format_id = *format_id;
+        }
+
+        m.ext = opt_string_field(L, item, "ext");
+        if (m.ext) {
+            if (m.ext->empty() || m.ext->size() > 16 || !all_chars(*m.ext, ext_char)) {
+                luaL_error(L, "media[%d].ext must be 1 to 16 letters or digits", static_cast<int>(i));
+            }
+            for (char &c : *m.ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        }
+
+        m.mime_type = opt_string_field(L, item, "mime_type");
+        if (m.mime_type && (m.mime_type->size() > 127 || m.mime_type->find('/') == std::string::npos ||
+                            !all_chars(*m.mime_type, mime_char))) {
+            luaL_error(L, "media[%d].mime_type is not a media type", static_cast<int>(i));
+        }
+
+        m.width = static_cast<int>(opt_number_field(L, item, "width", 1000000));
+        m.height = static_cast<int>(opt_number_field(L, item, "height", 1000000));
+        m.bitrate_kbps = opt_number_field(L, item, "bitrate_kbps", 1e9);
+
+        out.media.push_back(std::move(m));
+        lua_pop(L, 1);
+    }
+    lua_pop(L, 1);
+}
+
+/* ---- Protected entry points ---- */
+
+struct LoadArgs {
+    const SourceFile *file;
+    std::string name;
+    std::vector<std::string> hosts;
+    int extract_ref = LUA_NOREF;
+};
+
+void open_sandbox(lua_State *L) {
+    static const luaL_Reg libs[] = {
+        {LUA_GNAME, luaopen_base},          {LUA_COLIBNAME, luaopen_coroutine},
+        {LUA_MATHLIBNAME, luaopen_math},    {LUA_STRLIBNAME, luaopen_string},
+        {LUA_TABLIBNAME, luaopen_table},    {LUA_UTF8LIBNAME, luaopen_utf8},
+    };
+    for (const luaL_Reg &lib : libs) {
+        luaL_requiref(L, lib.name, lib.func, 1);
+        lua_pop(L, 1);
+    }
+
+    /* Nothing that loads code from files or strings, and no bytecode. */
+    static const char *const removed[] = {"dofile", "loadfile", "load", "collectgarbage", "print"};
+    for (const char *name : removed) {
+        lua_pushnil(L);
+        lua_setglobal(L, name);
+    }
+    lua_getglobal(L, LUA_STRLIBNAME);
+    lua_pushnil(L);
+    lua_setfield(L, -2, "dump");
+    lua_pop(L, 1);
+
+    static const luaL_Reg host[] = {
+        {"fetch", host_fetch},
+        {"resolve_url", host_resolve_url},
+        {"json_decode", host_json_decode},
+        {"html_unescape", host_html_unescape},
+        {nullptr, nullptr},
+    };
+    luaL_newlib(L, host);
+    lua_pushlightuserdata(L, &kNullSentinel);
+    lua_setfield(L, -2, "null");
+    lua_setglobal(L, "mmrl");
+}
+
+bool valid_adapter_name(std::string_view name) {
+    if (name.empty() || name.size() > kMaxNameLength) return false;
+    for (char c : name) {
+        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.')) return false;
+    }
+    return true;
+}
+
+bool valid_host_pattern(std::string_view pattern) {
+    std::string_view host = pattern;
+    if (host.size() > 2 && host[0] == '*' && host[1] == '.') host.remove_prefix(2);
+    std::optional<Url> url = parse_http_url("https://" + std::string(host) + "/");
+    return url && url->host == host && url->port.empty();
+}
+
+int protected_load(lua_State *L) {
+    auto *args = static_cast<LoadArgs *>(lua_touserdata(L, 1));
+    try {
+        open_sandbox(L);
+
+        const SourceFile &file = *args->file;
+        std::string chunk_name = "@" + file.name;
+        if (luaL_loadbufferx(L, file.contents.data(), file.contents.size(), chunk_name.c_str(), "t") != LUA_OK) {
+            return lua_error(L);
+        }
+        lua_call(L, 0, 1);
+        int t = lua_gettop(L);
+        if (!lua_istable(L, t)) return luaL_error(L, "the file must return an adapter table");
+
+        std::optional<std::string> name = opt_string_field(L, t, "name");
+        if (!name || !valid_adapter_name(*name)) {
+            return luaL_error(L, "'name' must be 1 to 64 characters of a-z, 0-9, '-', '_' or '.'");
+        }
+        args->name = *name;
+
+        lua_getfield(L, t, "hosts");
+        if (!lua_istable(L, -1)) return luaL_error(L, "'hosts' must be a list of host names");
+        int hosts = lua_gettop(L);
+        for (lua_Integer i = 1;; ++i) {
+            if (lua_rawgeti(L, hosts, i) == LUA_TNIL) {
+                lua_pop(L, 1);
+                break;
+            }
+            if (lua_type(L, -1) != LUA_TSTRING) return luaL_error(L, "hosts[%d] must be a string", static_cast<int>(i));
+            std::string host = lua_tostring(L, -1);
+            if (!valid_host_pattern(host)) {
+                return luaL_error(L, "hosts[%d] is not a lowercase host name or *.host pattern", static_cast<int>(i));
+            }
+            args->hosts.push_back(host);
+            if (args->hosts.size() > kMaxHosts) return luaL_error(L, "more than %d hosts", static_cast<int>(kMaxHosts));
+            lua_pop(L, 1);
+        }
+        lua_pop(L, 1);
+        if (args->hosts.empty()) return luaL_error(L, "'hosts' must list at least one host");
+
+        lua_getfield(L, t, "extract");
+        if (!lua_isfunction(L, -1)) return luaL_error(L, "'extract' must be a function");
+        args->extract_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
+struct ExtractArgs {
+    int extract_ref;
+    const std::string *url;
+    Extraction extraction;
+    bool found = false;
+};
+
+int protected_extract(lua_State *L) {
+    auto *args = static_cast<ExtractArgs *>(lua_touserdata(L, 1));
+    try {
+        lua_rawgeti(L, LUA_REGISTRYINDEX, args->extract_ref);
+        lua_pushlstring(L, args->url->data(), args->url->size());
+        lua_call(L, 1, 1);
+        if (lua_isnil(L, -1)) return 0;
+        runtime_of(L)->failure = MMRL_ERR_INVALID_RESULT;
+        read_extraction(L, args->extraction);
+        runtime_of(L)->failure = MMRL_OK;
+        args->found = true;
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
+}  // namespace
+
+Adapter::Adapter(const SourceFile &file, const Limits &limits) : file_name_(file.name), limits_(limits) {
+    runtime_.memory_limit = limits.memory_bytes;
+    L_ = lua_newstate(limited_alloc, &runtime_);
+    if (!L_) throw Error(MMRL_ERR_OUT_OF_MEMORY, "cannot create a Lua state for " + file.name);
+    *static_cast<Runtime **>(lua_getextraspace(L_)) = &runtime_;
+
+    LoadArgs args;
+    args.file = &file;
+    try {
+        call(protected_load, &args);
+    } catch (...) {
+        lua_close(L_);
+        L_ = nullptr;
+        throw;
+    }
+    name_ = std::move(args.name);
+    hosts_ = std::move(args.hosts);
+    extract_ref_ = args.extract_ref;
+}
+
+Adapter::~Adapter() {
+    if (L_) lua_close(L_);
+}
+
+bool Adapter::handles(std::string_view host) const {
+    for (const std::string &pattern : hosts_) {
+        if (host_matches(pattern, host)) return true;
+    }
+    return false;
+}
+
+void Adapter::call(int (*fn)(lua_State *), void *args) {
+    runtime_.memory_exceeded = false;
+    runtime_.instructions_exceeded = false;
+    runtime_.instructions_used = 0;
+    runtime_.instruction_budget = limits_.instructions;
+    runtime_.failure = MMRL_OK;
+    lua_settop(L_, 0);
+    lua_sethook(L_, count_hook, LUA_MASKCOUNT, kHookInterval);
+
+    lua_pushcfunction(L_, fn);
+    lua_pushlightuserdata(L_, args);
+    int status = lua_pcall(L_, 1, 0, 0);
+
+    lua_sethook(L_, nullptr, 0, 0);
+    std::string message;
+    if (status != LUA_OK) {
+        const char *s = lua_tostring(L_, -1);
+        message = s ? s : "error object is not a string";
+    }
+    lua_settop(L_, 0);
+
+    const std::string &who = name_.empty() ? file_name_ : name_;
+    if (runtime_.memory_exceeded || runtime_.instructions_exceeded) {
+        bool memory = runtime_.memory_exceeded;
+        lua_gc(L_, LUA_GCCOLLECT);
+        runtime_.memory_exceeded = false;
+        throw Error(MMRL_ERR_LIMIT, "adapter " + who + (memory ? " exceeded its memory limit" : " exceeded its instruction limit"));
+    }
+    if (status == LUA_OK) return;
+
+    mmrl_status code = runtime_.failure;
+    if (code == MMRL_OK) code = status == LUA_ERRMEM ? MMRL_ERR_OUT_OF_MEMORY : MMRL_ERR_ADAPTER;
+    throw Error(code, "adapter " + who + ": " + message);
+}
+
+std::optional<Extraction> Adapter::extract(const std::string &url, DiscoverContext &context) {
+    struct ContextGuard {
+        Runtime &rt;
+        ~ContextGuard() { rt.context = nullptr; }
+    } guard{runtime_};
+    runtime_.context = &context;
+
+    ExtractArgs args;
+    args.extract_ref = extract_ref_;
+    args.url = &url;
+    call(protected_extract, &args);
+    if (!args.found) return std::nullopt;
+    return std::move(args.extraction);
+}
+
+}  // namespace mmrl
