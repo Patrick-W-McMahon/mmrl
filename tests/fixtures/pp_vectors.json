@@ -1,0 +1,7346 @@
+{
+ "cases": [
+  {
+   "name": "merge mp4 + m4a",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/Clip [abc].f137.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/Clip [abc].f140.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/Clip [abc].f137.mp4",
+     "{DIR}/Clip [abc].f140.m4a"
+    ]
+   },
+   "files": [
+    "Clip [abc].f137.mp4",
+    "Clip [abc].f140.m4a"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].f137.mp4",
+     "{DIR}/Clip [abc].f140.m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/Clip [abc].f137.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/Clip [abc].f140.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/Clip [abc].f137.mp4",
+      "{DIR}/Clip [abc].f140.m4a"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].f137.mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].f140.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].f137.mp4",
+     "Clip [abc].f140.m4a",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "merge webm + webm",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "vp9",
+    "acodec": "opus",
+    "filepath": "{DIR}/Clip [abc].webm",
+    "requested_formats": [
+     {
+      "format_id": "248",
+      "ext": "webm",
+      "vcodec": "vp9",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/Clip [abc].f248.webm"
+     },
+     {
+      "format_id": "251",
+      "ext": "webm",
+      "vcodec": "none",
+      "acodec": "opus",
+      "protocol": "https",
+      "filepath": "{DIR}/Clip [abc].f251.webm"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/Clip [abc].f248.webm",
+     "{DIR}/Clip [abc].f251.webm"
+    ]
+   },
+   "files": [
+    "Clip [abc].f248.webm",
+    "Clip [abc].f251.webm"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].f248.webm",
+     "{DIR}/Clip [abc].f251.webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "webm",
+     "vcodec": "vp9",
+     "acodec": "opus",
+     "filepath": "{DIR}/Clip [abc].webm",
+     "requested_formats": [
+      {
+       "format_id": "248",
+       "ext": "webm",
+       "vcodec": "vp9",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/Clip [abc].f248.webm"
+      },
+      {
+       "format_id": "251",
+       "ext": "webm",
+       "vcodec": "none",
+       "acodec": "opus",
+       "protocol": "https",
+       "filepath": "{DIR}/Clip [abc].f251.webm"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/Clip [abc].f248.webm",
+      "{DIR}/Clip [abc].f251.webm"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].f248.webm",
+      "-i",
+      "file:{DIR}/Clip [abc].f251.webm",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.webm"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].webm\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].f248.webm",
+     "Clip [abc].f251.webm",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "merge hls aac gets adtstoasc",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "m3u8_native",
+      "filepath": "{DIR}/Clip [abc].fv.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "m3u8_native",
+      "filepath": "{DIR}/Clip [abc].fa.mp4"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/Clip [abc].fv.mp4",
+     "{DIR}/Clip [abc].fa.mp4"
+    ]
+   },
+   "files": [
+    "Clip [abc].fv.mp4",
+    "Clip [abc].fa.mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].fv.mp4",
+     "{DIR}/Clip [abc].fa.mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "m3u8_native",
+       "filepath": "{DIR}/Clip [abc].fv.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "m3u8_native",
+       "filepath": "{DIR}/Clip [abc].fa.mp4"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/Clip [abc].fv.mp4",
+      "{DIR}/Clip [abc].fa.mp4"
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].fa.mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].fv.mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].fa.mp4",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-bsf:a:0",
+      "aac_adtstoasc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].fa.mp4",
+     "Clip [abc].fv.mp4",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "merge hls opus has no bsf",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "vp9",
+    "acodec": "opus",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "requested_formats": [
+     {
+      "format_id": "248",
+      "ext": "webm",
+      "vcodec": "vp9",
+      "acodec": "none",
+      "protocol": "m3u8",
+      "filepath": "{DIR}/Clip [abc].fv.webm"
+     },
+     {
+      "format_id": "251",
+      "ext": "webm",
+      "vcodec": "none",
+      "acodec": "opus",
+      "protocol": "m3u8_native",
+      "filepath": "{DIR}/Clip [abc].fa.webm"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/Clip [abc].fv.webm",
+     "{DIR}/Clip [abc].fa.webm"
+    ]
+   },
+   "files": [
+    "Clip [abc].fv.webm",
+    "Clip [abc].fa.webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].fv.webm",
+     "{DIR}/Clip [abc].fa.webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "vp9",
+     "acodec": "opus",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "requested_formats": [
+      {
+       "format_id": "248",
+       "ext": "webm",
+       "vcodec": "vp9",
+       "acodec": "none",
+       "protocol": "m3u8",
+       "filepath": "{DIR}/Clip [abc].fv.webm"
+      },
+      {
+       "format_id": "251",
+       "ext": "webm",
+       "vcodec": "none",
+       "acodec": "opus",
+       "protocol": "m3u8_native",
+       "filepath": "{DIR}/Clip [abc].fa.webm"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/Clip [abc].fv.webm",
+      "{DIR}/Clip [abc].fa.webm"
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].fa.webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].fv.webm",
+      "-i",
+      "file:{DIR}/Clip [abc].fa.webm",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].fa.webm",
+     "Clip [abc].fv.webm",
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "merge two audio streams",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1.640028",
+    "acodec": "opus",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/C.f137.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/C.f140.m4a"
+     },
+     {
+      "format_id": "251-drc",
+      "ext": "webm",
+      "vcodec": "none",
+      "acodec": "opus",
+      "protocol": "https",
+      "filepath": "{DIR}/C.f251-drc.webm"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/C.f137.mp4",
+     "{DIR}/C.f140.m4a",
+     "{DIR}/C.f251-drc.webm"
+    ]
+   },
+   "files": [
+    "C.f137.mp4",
+    "C.f140.m4a",
+    "C.f251-drc.webm"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/C.f137.mp4",
+     "{DIR}/C.f140.m4a",
+     "{DIR}/C.f251-drc.webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1.640028",
+     "acodec": "opus",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/C.f137.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/C.f140.m4a"
+      },
+      {
+       "format_id": "251-drc",
+       "ext": "webm",
+       "vcodec": "none",
+       "acodec": "opus",
+       "protocol": "https",
+       "filepath": "{DIR}/C.f251-drc.webm"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/C.f137.mp4",
+      "{DIR}/C.f140.m4a",
+      "{DIR}/C.f251-drc.webm"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/C.f137.mp4",
+      "-i",
+      "file:{DIR}/C.f140.m4a",
+      "-i",
+      "file:{DIR}/C.f251-drc.webm",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-map",
+      "2:a:0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "C.f137.mp4",
+     "C.f140.m4a",
+     "C.f251-drc.webm",
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "merge with postprocessor args",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/v.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ]
+   },
+   "files": [
+    "v.mp4",
+    "a.m4a"
+   ],
+   "ppa": [
+    "Merger+ffmpeg_o:-threads 2",
+    "ffmpeg_i1:-ss 5",
+    "default:-nostats"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/v.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/a.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/v.mp4",
+      "{DIR}/a.m4a"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/v.mp4",
+      "-i",
+      "file:{DIR}/a.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "-threads",
+      "2",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "a.m4a",
+     "v.mp4"
+    ]
+   }
+  },
+  {
+   "name": "merge with merger args",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/v.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ]
+   },
+   "files": [
+    "v.mp4",
+    "a.m4a"
+   ],
+   "ppa": [
+    "merger:-metadata comment=\"hi there\"",
+    "ffmpeg:-hide_banner"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/v.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/a.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/v.mp4",
+      "{DIR}/a.m4a"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/v.mp4",
+      "-i",
+      "file:{DIR}/a.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "-metadata",
+      "comment=hi there",
+      "-hide_banner",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "a.m4a",
+     "v.mp4"
+    ]
+   }
+  },
+  {
+   "name": "merge with default args only",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/v.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ]
+   },
+   "files": [
+    "v.mp4",
+    "a.m4a"
+   ],
+   "ppa": [
+    "-v 'quiet'"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/v.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/a.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/v.mp4",
+      "{DIR}/a.m4a"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/v.mp4",
+      "-i",
+      "file:{DIR}/a.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "-v",
+      "quiet",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "a.m4a",
+     "v.mp4"
+    ]
+   }
+  },
+  {
+   "name": "unnamed args lose to named default",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/v.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ]
+   },
+   "files": [
+    "v.mp4",
+    "a.m4a"
+   ],
+   "ppa": [
+    "-v quiet",
+    "default:-nostats",
+    "DEFAULT:-stats"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "filepath": "{DIR}/v.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/a.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/v.mp4",
+      "{DIR}/a.m4a"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/v.mp4",
+      "-i",
+      "file:{DIR}/a.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "-stats",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "a.m4a",
+     "v.mp4"
+    ]
+   }
+  },
+  {
+   "name": "merge fails",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "filepath": "{DIR}/v.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ]
+   },
+   "files": [
+    "v.mp4",
+    "a.m4a"
+   ],
+   "fail": {
+    "code": 1,
+    "err": "ffmpeg version 6\n[mp4 @ 0x1] Could not find tag for codec\nConversion failed!\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Conversion failed!",
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/v.mp4",
+      "-i",
+      "file:{DIR}/a.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "a.m4a",
+     "v.mp4"
+    ]
+   }
+  },
+  {
+   "name": "merge on audio-only info is skipped",
+   "pp": "Merger",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].m4a",
+    "requested_formats": [
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/a.m4a"
+    ]
+   },
+   "files": [
+    "a.m4a"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "requested_formats": [
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "filepath": "{DIR}/a.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/a.m4a"
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/a.m4a",
+      "-c",
+      "copy",
+      "-map",
+      "0:a:0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Merger] Merging formats into \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "a.m4a"
+    ]
+   }
+  },
+  {
+   "name": "stretched ratio",
+   "pp": "FixupStretched",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "stretched_ratio": 1.3333333
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "stretched_ratio": 1.3333333
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-aspect",
+      "1.333333",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupStretched] Fixing aspect ratio of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "stretched ratio 1 is skipped",
+   "pp": "FixupStretched",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "stretched_ratio": 1
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "stretched_ratio": 1
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "stretched on mkv",
+   "pp": "FixupStretched",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "stretched_ratio": 0.75
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "stretched_ratio": 0.75
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-aspect",
+      "0.750000",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupStretched] Fixing aspect ratio of \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "m4a dash container",
+   "pp": "FixupM4a",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a",
+    "container": "m4a_dash"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "container": "m4a_dash"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-f",
+      "mp4",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupM4a] Correcting container of \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "m4a without dash container",
+   "pp": "FixupM4a",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 aac in mp4",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8_native",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "probe_json": "{\"format\": {\"format_name\": \"mpegts\", \"duration\": \"10.0\"}, \"streams\": []}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8_native",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-f",
+      "mp4",
+      "-bsf:a",
+      "aac_adtstoasc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupM3u8] Fixing MPEG-TS in MP4 container of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 opus in mp4",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8_native",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "probe_json": "{\"format\": {\"format_name\": \"mpegts\", \"duration\": \"10.0\"}, \"streams\": []}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8_native",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-f",
+      "mp4",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupM3u8] Fixing MPEG-TS in MP4 container of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 mp4 that is not mpegts",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8_native",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "probe_json": "{\"format\": {\"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\"}}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8_native",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 format name is compared exactly",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "probe_json": "{\"FORMAT\": {\"Format_Name\": \"MPEGTS\"}}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 format name key case",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "probe_json": "{\"Format\": {\"FORMAT_NAME\": \"mpegts\"}}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-f",
+      "mp4",
+      "-bsf:a",
+      "aac_adtstoasc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupM3u8] Fixing MPEG-TS in MP4 container of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 on https is skipped",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "probe_json": "{\"format\": {\"format_name\": \"mpegts\", \"duration\": \"10.0\"}, \"streams\": []}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 in ts is skipped",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "ts",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8_native",
+    "filepath": "{DIR}/Clip [abc].ts"
+   },
+   "files": [
+    "Clip [abc].ts"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "ts",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8_native",
+     "filepath": "{DIR}/Clip [abc].ts"
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].ts"
+    ]
+   }
+  },
+  {
+   "name": "m3u8 aac without ffprobe",
+   "pp": "FixupM3u8",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "m3u8",
+    "filepath": "{DIR}/Clip [abc].m4a"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "ffmpeg_i": "Input #0, hls\n  Stream #0:0[0x101](und): Audio: aac (LC) ([15][0][0][0] / 0x000F), 48000 Hz\n",
+   "tools": {
+    "version": "6.1.1",
+    "probe": false,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "m3u8",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-f",
+      "mp4",
+      "-bsf:a",
+      "aac_adtstoasc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "warning",
+      "Unable to extract metadata: ffprobe not found. Please install or provide the path using --ffmpeg-location"
+     ],
+     [
+      "info",
+      "[FixupM3u8] Fixing MPEG-TS in MP4 container of \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "duplicate moov",
+   "pp": "FixupDuplicateMoov",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "http_dash_segments",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "is_live": true
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "http_dash_segments",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "is_live": true
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupDuplicateMoov] Fixing duplicate MOOV atoms of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "timestamp with setts",
+   "pp": "FixupTimestamp",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-c",
+      "copy",
+      "-bsf",
+      "setts=ts=TS-STARTPTS",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-ss",
+      "0.001",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupTimestamp] Fixing frame timestamp of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "timestamp without setts",
+   "pp": "FixupTimestamp",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": false,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vf",
+      "setpts=PTS-STARTPTS",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-ss",
+      "0.001",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "warning",
+      "A re-encode is needed to fix timestamps in older versions of ffmpeg. Please install ffmpeg 4.4 or later to fixup without re-encoding"
+     ],
+     [
+      "info",
+      "[FixupTimestamp] Fixing frame timestamp of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "timestamp trim",
+   "pp": "FixupTimestamp",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "trim": 2.5
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-c",
+      "copy",
+      "-bsf",
+      "setts=ts=TS-STARTPTS",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-ss",
+      "2.5",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupTimestamp] Fixing frame timestamp of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "duration",
+   "pp": "FixupDuration",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupDuration] Fixing video duration of \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "fixup with args",
+   "pp": "FixupM4a",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a",
+    "container": "m4a_dash"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "ppa": [
+    "FixupM4a:-strict -2"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "container": "m4a_dash"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-f",
+      "mp4",
+      "-movflags",
+      "+faststart",
+      "-strict",
+      "-2",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupM4a] Correcting container of \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "extract best from m4a copies",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Not converting audio {DIR}/Clip [abc].m4a; the file is already in a common audio format"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "extract best from mp4",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "copy",
+      "-bsf:a",
+      "aac_adtstoasc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract best from webm opus",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "vp9",
+    "acodec": "opus",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "opus",
+     "vcodec": "vp9",
+     "acodec": "opus",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].opus"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].opus"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].opus"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].opus",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract best vorbis",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "vp8",
+    "acodec": "vorbis",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vorbis\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "ogg",
+     "vcodec": "vp8",
+     "acodec": "vorbis",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].ogg"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].ogg"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].ogg"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].ogg",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract best mp3 source",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp3",
+    "vcodec": "none",
+    "acodec": "mp3",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp3"
+   },
+   "files": [
+    "Clip [abc].mp3"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=mp3\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "none",
+     "acodec": "mp3",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Not converting audio {DIR}/Clip [abc].mp3; the file is already in a common audio format"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3"
+    ]
+   }
+  },
+  {
+   "name": "extract best unknown codec",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=pcm_s16le\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mkv"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv",
+     "Clip [abc].mp3"
+    ]
+   }
+  },
+  {
+   "name": "extract mp3 quality 5",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "vp9",
+    "acodec": "opus",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3",
+    "quality": 5
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "vp9",
+     "acodec": "opus",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-q:a",
+      "5.0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract mp3 quality 0",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3",
+    "quality": 0
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-q:a",
+      "0.0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract mp3 bitrate 128",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3",
+    "quality": 128
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-b:a",
+      "128.0k",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract mp3 quality 7.5",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3",
+    "quality": 7.5
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-q:a",
+      "7.5",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract vorbis quality 3",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "vorbis",
+    "quality": 3
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "ogg",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].ogg"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libvorbis",
+      "-q:a",
+      "7.0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].ogg"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].ogg"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].ogg"
+    ]
+   }
+  },
+  {
+   "name": "extract aac quality 2",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "aac",
+    "quality": 2
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "aac",
+      "-q:a",
+      "3.2199999999999998",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract aac with fdk",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "aac",
+    "quality": 2
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": true,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "libfdk_aac",
+      "-vbr",
+      "4",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract m4a from aac copies",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "m4a",
+    "quality": 5
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "copy",
+      "-bsf:a",
+      "aac_adtstoasc",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract opus from opus copies",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "opus"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "opus",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].opus"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].opus"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].opus"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].opus",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract opus from aac",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "opus",
+    "quality": 64
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "opus",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].opus"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libopus",
+      "-b:a",
+      "64.0k",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].opus"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].opus"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].opus"
+    ]
+   }
+  },
+  {
+   "name": "extract wav",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "wav"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "wav",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].wav"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].wav"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].wav"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].wav"
+    ]
+   }
+  },
+  {
+   "name": "extract flac",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "flac"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "flac",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].flac"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "flac",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].flac"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].flac"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].flac",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract alac",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "alac"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract mapping vorbis to ogg",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vorbis\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "vorbis>ogg/mp3"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract mapping falls to mp3",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=vp9\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=opus\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "vorbis>ogg/mp3",
+    "quality": 2
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-q:a",
+      "2.0",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "extract same extension",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "m4a"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Not converting audio {DIR}/Clip [abc].m4a; file is already in target format m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "extract keeps video",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3"
+   },
+   "keep_video": true,
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract no post overwrites",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4",
+    "Clip [abc].mp3"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3"
+   },
+   "no_post_overwrites": true,
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Post-process file {DIR}/Clip [abc].mp3 exists, skipping"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract with filetime",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "filetime": 1700000000
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3",
+     "filetime": 1700000000
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract without audio",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "WARNING: unable to obtain file audio codec with ffprobe",
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract fails",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3"
+   },
+   "fail": {
+    "code": 1,
+    "err": "Error while decoding\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "audio conversion failed: Error while decoding",
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "extract skips images",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "jpg",
+    "vcodec": "none",
+    "acodec": "none",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].jpg"
+   },
+   "files": [
+    "Clip [abc].jpg"
+   ],
+   "args": {
+    "codec": "mp3"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "jpg",
+     "vcodec": "none",
+     "acodec": "none",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].jpg"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Skipping images"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].jpg"
+    ]
+   }
+  },
+  {
+   "name": "extract with args",
+   "pp": "ExtractAudio",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "probe": {
+    "*": "[STREAM]\nindex=0\ncodec_name=h264\ncodec_type=video\n[/STREAM]\n[STREAM]\nindex=1\ncodec_name=aac\ncodec_type=audio\n[/STREAM]\n"
+   },
+   "args": {
+    "codec": "mp3"
+   },
+   "ppa": [
+    "ExtractAudio:-ar 44100",
+    "ExtractAudio+ffmpeg_i:-vn"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3"
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-show_streams",
+      "file:{DIR}/Clip [abc].mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-vn",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-vn",
+      "-acodec",
+      "libmp3lame",
+      "-movflags",
+      "+faststart",
+      "-ar",
+      "44100",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[ExtractAudio] Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "remux webm to mkv",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "args": {
+    "mapping": "mkv"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "format": "mkv"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Remuxing video from webm to mkv; Destination: {DIR}/Clip [abc].mkv"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "remux mapping keeps mp4",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "mapping": "webm>mkv/mp4"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Not remuxing media file \"{DIR}/Clip [abc].mp4\"; already is in target format mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "remux mapping no match",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "flv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].flv"
+   },
+   "files": [
+    "Clip [abc].flv"
+   ],
+   "args": {
+    "mapping": "webm>mkv"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "flv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].flv"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Not remuxing media file \"{DIR}/Clip [abc].flv\"; could not find a mapping for flv"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].flv"
+    ]
+   }
+  },
+  {
+   "name": "remux mapping webm",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "args": {
+    "mapping": "webm>mkv/mp4"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "format": "mkv"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Remuxing video from webm to mkv; Destination: {DIR}/Clip [abc].mkv"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "remux to mov",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "mapping": "mov"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mkv"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mov",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mov",
+     "format": "mov"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mov"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Remuxing video from mkv to mov; Destination: {DIR}/Clip [abc].mov"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv",
+     "Clip [abc].mov"
+    ]
+   }
+  },
+  {
+   "name": "remux audio-only to m4a",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "mapping": "m4a"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "format": "m4a"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Remuxing video from mp4 to m4a; Destination: {DIR}/Clip [abc].m4a"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "recode to avi",
+   "pp": "VideoConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "mapping": "avi"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mp4"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "avi",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].avi",
+     "format": "avi"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c:v",
+      "libxvid",
+      "-vtag",
+      "XVID",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].avi"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoConvertor] Converting video from mp4 to avi; Destination: {DIR}/Clip [abc].avi"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].avi",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "recode webm to mp4",
+   "pp": "VideoConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "args": {
+    "mapping": "mp4"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "format": "mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoConvertor] Converting video from webm to mp4; Destination: {DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "recode same format",
+   "pp": "VideoConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "mapping": "mp4"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[VideoConvertor] Not converting media file \"{DIR}/Clip [abc].mp4\"; already is in target format mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "recode to mp3",
+   "pp": "VideoConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "args": {
+    "mapping": "mp3"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].m4a"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp3",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3",
+     "format": "mp3"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoConvertor] Converting video from m4a to mp3; Destination: {DIR}/Clip [abc].mp3"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a",
+     "Clip [abc].mp3"
+    ]
+   }
+  },
+  {
+   "name": "recode with args",
+   "pp": "VideoConvertor",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "mapping": "mp4"
+   },
+   "ppa": [
+    "VideoConvertor:-c:v libx264 -crf 23"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].mkv"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "format": "mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-movflags",
+      "+faststart",
+      "-c:v",
+      "libx264",
+      "-crf",
+      "23",
+      "file:{DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoConvertor] Converting video from mkv to mp4; Destination: {DIR}/Clip [abc].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv",
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "remux keeps video",
+   "pp": "VideoRemuxer",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "webm",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].webm"
+   },
+   "files": [
+    "Clip [abc].webm"
+   ],
+   "args": {
+    "mapping": "mkv"
+   },
+   "keep_video": true,
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/Clip [abc].webm"
+    ],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "format": "mkv"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].webm",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[VideoRemuxer] Remuxing video from webm to mkv; Destination: {DIR}/Clip [abc].mkv"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv",
+     "Clip [abc].webm"
+    ]
+   }
+  },
+  {
+   "name": "metadata mp4",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "A \"quoted\" title",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "description": "Line one\nLine two",
+    "uploader": "Someone",
+    "upload_date": "20240131",
+    "webpage_url": "https://example.com/watch?v=abc",
+    "track": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "album_artist": "Band",
+    "track_number": 3,
+    "genre": "Rock",
+    "season_number": 2,
+    "episode_id": "E5",
+    "show": "Series",
+    "uploader_id": "someone1"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "A \"quoted\" title",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "description": "Line one\nLine two",
+     "uploader": "Someone",
+     "upload_date": "20240131",
+     "webpage_url": "https://example.com/watch?v=abc",
+     "track": "Song",
+     "artist": "Band",
+     "album": "Record",
+     "album_artist": "Band",
+     "track_number": 3,
+     "genre": "Rock",
+     "season_number": 2,
+     "episode_id": "E5",
+     "show": "Series",
+     "uploader_id": "someone1"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=Song",
+      "-metadata",
+      "date=20240131",
+      "-metadata",
+      "description=Line one\nLine two",
+      "-metadata",
+      "synopsis=Line one\nLine two",
+      "-metadata",
+      "purl=https://example.com/watch?v=abc",
+      "-metadata",
+      "comment=https://example.com/watch?v=abc",
+      "-metadata",
+      "track=3",
+      "-metadata",
+      "artist=Band",
+      "-metadata",
+      "genre=Rock",
+      "-metadata",
+      "album=Record",
+      "-metadata",
+      "album_artist=Band",
+      "-metadata",
+      "season_number=2",
+      "-metadata",
+      "episode_id=E5",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "metadata m4a",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "A \"quoted\" title",
+    "ext": "m4a",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].m4a",
+    "description": "Line one\nLine two",
+    "uploader": "Someone",
+    "upload_date": "20240131",
+    "webpage_url": "https://example.com/watch?v=abc",
+    "track": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "album_artist": "Band",
+    "track_number": 3,
+    "genre": "Rock",
+    "season_number": 2,
+    "episode_id": "E5",
+    "show": "Series",
+    "uploader_id": "someone1"
+   },
+   "files": [
+    "Clip [abc].m4a"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "A \"quoted\" title",
+     "ext": "m4a",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].m4a",
+     "description": "Line one\nLine two",
+     "uploader": "Someone",
+     "upload_date": "20240131",
+     "webpage_url": "https://example.com/watch?v=abc",
+     "track": "Song",
+     "artist": "Band",
+     "album": "Record",
+     "album_artist": "Band",
+     "track_number": 3,
+     "genre": "Rock",
+     "season_number": 2,
+     "episode_id": "E5",
+     "show": "Series",
+     "uploader_id": "someone1"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].m4a",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-vn",
+      "-acodec",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=Song",
+      "-metadata",
+      "date=20240131",
+      "-metadata",
+      "description=Line one\nLine two",
+      "-metadata",
+      "synopsis=Line one\nLine two",
+      "-metadata",
+      "purl=https://example.com/watch?v=abc",
+      "-metadata",
+      "comment=https://example.com/watch?v=abc",
+      "-metadata",
+      "track=3",
+      "-metadata",
+      "artist=Band",
+      "-metadata",
+      "genre=Rock",
+      "-metadata",
+      "album=Record",
+      "-metadata",
+      "album_artist=Band",
+      "-metadata",
+      "season_number=2",
+      "-metadata",
+      "episode_id=E5",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.m4a"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].m4a\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].m4a"
+    ]
+   }
+  },
+  {
+   "name": "metadata mkv with languages",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "Lang",
+    "ext": "mkv",
+    "vcodec": "avc1.640028",
+    "acodec": "mp4a.40.2",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "requested_formats": [
+     {
+      "format_id": "137",
+      "ext": "mp4",
+      "vcodec": "avc1.640028",
+      "acodec": "none",
+      "protocol": "https",
+      "language": "en",
+      "filepath": "{DIR}/v.mp4"
+     },
+     {
+      "format_id": "140",
+      "ext": "m4a",
+      "vcodec": "none",
+      "acodec": "mp4a.40.2",
+      "protocol": "https",
+      "language": "de",
+      "filepath": "{DIR}/a.m4a"
+     }
+    ],
+    "__files_to_merge": [
+     "{DIR}/v.mp4",
+     "{DIR}/a.m4a"
+    ],
+    "release_year": 2020
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Lang",
+     "ext": "mkv",
+     "vcodec": "avc1.640028",
+     "acodec": "mp4a.40.2",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "requested_formats": [
+      {
+       "format_id": "137",
+       "ext": "mp4",
+       "vcodec": "avc1.640028",
+       "acodec": "none",
+       "protocol": "https",
+       "language": "en",
+       "filepath": "{DIR}/v.mp4"
+      },
+      {
+       "format_id": "140",
+       "ext": "m4a",
+       "vcodec": "none",
+       "acodec": "mp4a.40.2",
+       "protocol": "https",
+       "language": "de",
+       "filepath": "{DIR}/a.m4a"
+      }
+     ],
+     "__files_to_merge": [
+      "{DIR}/v.mp4",
+      "{DIR}/a.m4a"
+     ],
+     "release_year": 2020
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=Lang",
+      "-metadata:s:0",
+      "language=eng",
+      "-metadata:s:1",
+      "language=deu",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "metadata one language",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "language": "fr"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "language": "fr"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-metadata:s:0",
+      "language=fra",
+      "-metadata:s:1",
+      "language=fra",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "metadata meta fields",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "meta_comment": "hello",
+    "meta1_title": "Stream title",
+    "meta_x": "y"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "meta_comment": "hello",
+     "meta1_title": "Stream title",
+     "meta_x": "y"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-metadata",
+      "comment=hello",
+      "-metadata",
+      "x=y",
+      "-metadata:s:1",
+      "title=Stream title",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "metadata artists and dates",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mp3",
+    "vcodec": "none",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp3",
+    "artists": [
+     "A",
+     "B"
+    ],
+    "creators": [
+     "C"
+    ],
+    "composers": [
+     "X",
+     "Y"
+    ],
+    "release_date": "20200102",
+    "synopsis": "syn",
+    "description": "desc",
+    "episode_number": 4,
+    "playlist_index": 7
+   },
+   "files": [
+    "Clip [abc].mp3"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mp3",
+     "vcodec": "none",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp3",
+     "artists": [
+      "A",
+      "B"
+     ],
+     "creators": [
+      "C"
+     ],
+     "composers": [
+      "X",
+      "Y"
+     ],
+     "release_date": "20200102",
+     "synopsis": "syn",
+     "description": "desc",
+     "episode_number": 4,
+     "playlist_index": 7
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp3",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-metadata",
+      "description=desc",
+      "-metadata",
+      "synopsis=desc",
+      "-metadata",
+      "artist=A, B",
+      "-metadata",
+      "composer=X, Y",
+      "-metadata",
+      "episode_sort=4",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp3"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp3\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp3"
+    ]
+   }
+  },
+  {
+   "name": "chapters mkv",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "chapters": [
+     {
+      "start_time": 0,
+      "end_time": 10.5,
+      "title": "Intro"
+     },
+     {
+      "start_time": 10.5,
+      "end_time": 70,
+      "title": "Part = one; two # three \\ four"
+     },
+     {
+      "start_time": 70,
+      "end_time": 95.25,
+      "title": "Line\nbreak"
+     }
+    ]
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_metadata": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "chapters": [
+      {
+       "start_time": 0,
+       "end_time": 10.5,
+       "title": "Intro"
+      },
+      {
+       "start_time": 10.5,
+       "end_time": 70,
+       "title": "Part = one; two # three \\ four"
+      },
+      {
+       "start_time": 70,
+       "end_time": 95.25,
+       "title": "Line\nbreak"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-i",
+      "file:{DIR}/Clip [abc].meta",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map_metadata",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [
+     ";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=10500\ntitle=Intro\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=10500\nEND=70000\ntitle=Part \\= one\\; two \\# three \\\\ four\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=70000\nEND=95250\ntitle=Line\\\nbreak\n"
+    ],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "chapters and metadata mp4",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "chapters": [
+     {
+      "start_time": 0,
+      "end_time": 10.5,
+      "title": "Intro"
+     },
+     {
+      "start_time": 10.5,
+      "end_time": 70,
+      "title": "Part = one; two # three \\ four"
+     },
+     {
+      "start_time": 70,
+      "end_time": 95.25,
+      "title": "Line\nbreak"
+     }
+    ]
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "chapters": [
+      {
+       "start_time": 0,
+       "end_time": 10.5,
+       "title": "Intro"
+      },
+      {
+       "start_time": 10.5,
+       "end_time": 70,
+       "title": "Part = one; two # three \\ four"
+      },
+      {
+       "start_time": 70,
+       "end_time": 95.25,
+       "title": "Line\nbreak"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-i",
+      "file:{DIR}/Clip [abc].meta",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map_metadata",
+      "1",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [
+     ";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=10500\ntitle=Intro\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=10500\nEND=70000\ntitle=Part \\= one\\; two \\# three \\\\ four\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=70000\nEND=95250\ntitle=Line\\\nbreak\n"
+    ],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "chapters end time from ffprobe",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "chapters": [
+     {
+      "start_time": 0,
+      "end_time": 5,
+      "title": "A"
+     },
+     {
+      "start_time": 5,
+      "title": "B"
+     }
+    ]
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_metadata": false
+   },
+   "probe_json": "{\"streams\": [], \"format\": {\"duration\": \"123.456000\"}}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "chapters": [
+      {
+       "start_time": 0,
+       "end_time": 5,
+       "title": "A"
+      },
+      {
+       "start_time": 5,
+       "title": "B",
+       "end_time": 123.456
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/Clip [abc].mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-i",
+      "file:{DIR}/Clip [abc].meta",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map_metadata",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [
+     ";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=5000\ntitle=A\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=5000\nEND=123456\ntitle=B\n"
+    ],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "chapters untitled",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv",
+    "chapters": [
+     {
+      "start_time": 0,
+      "end_time": 5
+     },
+     {
+      "start_time": 5,
+      "end_time": 9,
+      "title": ""
+     }
+    ]
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_metadata": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv",
+     "chapters": [
+      {
+       "start_time": 0,
+       "end_time": 5
+      },
+      {
+       "start_time": 5,
+       "end_time": 9,
+       "title": ""
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-i",
+      "file:{DIR}/Clip [abc].meta",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-map_metadata",
+      "1",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [
+     ";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=5000\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=5000\nEND=9000\n"
+    ],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "nothing to add",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_metadata": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[Metadata] There isn't any metadata to add"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "metadata empty info",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=Clip",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "metadata with args",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mkv",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mkv"
+   },
+   "files": [
+    "Clip [abc].mkv"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "ppa": [
+    "Metadata:-metadata:s:v:0 rotate=90"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "T",
+     "ext": "mkv",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mkv"
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mkv",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-movflags",
+      "+faststart",
+      "-metadata:s:v:0",
+      "rotate=90",
+      "file:{DIR}/Clip [abc].temp.mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mkv\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mkv"
+    ]
+   }
+  },
+  {
+   "name": "metadata fails",
+   "pp": "Metadata",
+   "info": {
+    "id": "abc",
+    "title": "T",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4"
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "args": {
+    "add_chapters": false
+   },
+   "fail": {
+    "code": 254,
+    "err": "Invalid argument\n"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Invalid argument",
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-write_id3v1",
+      "1",
+      "-metadata",
+      "title=T",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Metadata] Adding metadata to \"{DIR}/Clip [abc].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  },
+  {
+   "name": "old ffmpeg warns",
+   "pp": "FixupStretched",
+   "info": {
+    "id": "abc",
+    "title": "Clip",
+    "ext": "mp4",
+    "vcodec": "avc1",
+    "acodec": "mp4a.40.2",
+    "protocol": "https",
+    "filepath": "{DIR}/Clip [abc].mp4",
+    "stretched_ratio": 2
+   },
+   "files": [
+    "Clip [abc].mp4"
+   ],
+   "tools": {
+    "version": "0.9",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "id": "abc",
+     "title": "Clip",
+     "ext": "mp4",
+     "vcodec": "avc1",
+     "acodec": "mp4a.40.2",
+     "protocol": "https",
+     "filepath": "{DIR}/Clip [abc].mp4",
+     "stretched_ratio": 2
+    },
+    "commands": [
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-i",
+      "file:{DIR}/Clip [abc].mp4",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-aspect",
+      "2.000000",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/Clip [abc].temp.mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[FixupStretched] Fixing aspect ratio of \"{DIR}/Clip [abc].mp4\""
+     ],
+     [
+      "warning",
+      "Your copy of ffmpeg is outdated, update ffmpeg to version 1.0 or newer if you encounter any errors"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "Clip [abc].mp4"
+    ]
+   }
+  }
+ ],
+ "units": {
+  "shlex_split": [
+   [
+    "",
+    []
+   ],
+   [
+    "a",
+    [
+     "a"
+    ]
+   ],
+   [
+    "a b",
+    [
+     "a",
+     "b"
+    ]
+   ],
+   [
+    "a 'b c' d",
+    [
+     "a",
+     "b c",
+     "d"
+    ]
+   ],
+   [
+    "a \"b \\\" c\" d",
+    [
+     "a",
+     "b \" c",
+     "d"
+    ]
+   ],
+   [
+    "a\\ b",
+    [
+     "a b"
+    ]
+   ],
+   [
+    "it's",
+    null
+   ],
+   [
+    "\"unclosed",
+    null
+   ],
+   [
+    "'unclosed",
+    null
+   ],
+   [
+    "x\\",
+    null
+   ],
+   [
+    "  lots   of\tspace\n",
+    [
+     "lots",
+     "of",
+     "space"
+    ]
+   ],
+   [
+    "-c:v libx264 -crf \"23\"",
+    [
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23"
+    ]
+   ],
+   [
+    "a'b'c\"d\"e",
+    [
+     "abcde"
+    ]
+   ],
+   [
+    "\\\"",
+    [
+     "\""
+    ]
+   ],
+   [
+    "''",
+    [
+     ""
+    ]
+   ],
+   [
+    "\"\"",
+    [
+     ""
+    ]
+   ],
+   [
+    "a#b c",
+    [
+     "a#b",
+     "c"
+    ]
+   ],
+   [
+    "é ü",
+    [
+     "é",
+     "ü"
+    ]
+   ],
+   [
+    "$HOME `x`",
+    [
+     "$HOME",
+     "`x`"
+    ]
+   ],
+   [
+    "trail\\",
+    null
+   ]
+  ],
+  "shell_quote": [
+   [
+    [
+     "ffmpeg",
+     "-i",
+     "file:a b.mp4"
+    ],
+    "ffmpeg -i 'file:a b.mp4'"
+   ],
+   [
+    [
+     "x",
+     ""
+    ],
+    "x ''"
+   ],
+   [
+    [
+     "a\"b",
+     "c'd",
+     "e\\f",
+     "g\\"
+    ],
+    "'a\"b' 'c'\"'\"'d' 'e\\f' 'g\\'"
+   ],
+   [
+    [
+     "tab\there",
+     "é"
+    ],
+    "'tab\there' 'é'"
+   ],
+   [
+    [
+     "-metadata",
+     "title=It's \"here\""
+    ],
+    "-metadata 'title=It'\"'\"'s \"here\"'"
+   ],
+   [
+    [
+     "back\\\\\"slash",
+     "end\\\\"
+    ],
+    "'back\\\\\"slash' 'end\\\\'"
+   ],
+   [
+    [
+     "plain_word-1.2/x:y@z"
+    ],
+    "plain_word-1.2/x:y@z"
+   ],
+   [
+    [
+     "a&b|c",
+     "%PATH%",
+     "^x",
+     "(y)"
+    ],
+    "'a&b|c' %PATH% '^x' '(y)'"
+   ]
+  ],
+  "windows_command_line": [
+   [
+    [
+     "ffmpeg",
+     "-i",
+     "file:a b.mp4"
+    ],
+    "ffmpeg -i \"file:a b.mp4\""
+   ],
+   [
+    [
+     "x",
+     ""
+    ],
+    "x \"\""
+   ],
+   [
+    [
+     "a\"b",
+     "c'd",
+     "e\\f",
+     "g\\"
+    ],
+    "a\\\"b c'd e\\f g\\"
+   ],
+   [
+    [
+     "tab\there",
+     "é"
+    ],
+    "\"tab\there\" é"
+   ],
+   [
+    [
+     "-metadata",
+     "title=It's \"here\""
+    ],
+    "-metadata \"title=It's \\\"here\\\"\""
+   ],
+   [
+    [
+     "back\\\\\"slash",
+     "end\\\\"
+    ],
+    "back\\\\\\\\\\\"slash end\\\\"
+   ],
+   [
+    [
+     "plain_word-1.2/x:y@z"
+    ],
+    "plain_word-1.2/x:y@z"
+   ],
+   [
+    [
+     "a&b|c",
+     "%PATH%",
+     "^x",
+     "(y)"
+    ],
+    "a&b|c %PATH% ^x (y)"
+   ]
+  ],
+  "resolve_mapping": [
+   [
+    "webm",
+    "mkv",
+    [
+     "mkv",
+     null
+    ]
+   ],
+   [
+    "mp4",
+    "webm>mkv/mp4",
+    [
+     "mp4",
+     "already is in target format mp4"
+    ]
+   ],
+   [
+    "flv",
+    "webm>mkv",
+    [
+     null,
+     "could not find a mapping for flv"
+    ]
+   ],
+   [
+    "webm",
+    "webm>mkv/mp4",
+    [
+     "mkv",
+     null
+    ]
+   ],
+   [
+    "mp4",
+    "aac>m4a/mp3",
+    [
+     "mp3",
+     null
+    ]
+   ],
+   [
+    "MP4",
+    "mp4>mkv",
+    [
+     null,
+     "could not find a mapping for MP4"
+    ]
+   ],
+   [
+    "mkv",
+    "mp4/mkv",
+    [
+     "mp4",
+     null
+    ]
+   ],
+   [
+    "aac",
+    "aac>m4a/mp3",
+    [
+     "m4a",
+     null
+    ]
+   ],
+   [
+    "m4a",
+    "mp4>mkv/webm>mp4",
+    [
+     null,
+     "could not find a mapping for m4a"
+    ]
+   ],
+   [
+    "webm",
+    "mp4>mkv/webm>mp4",
+    [
+     "mp4",
+     null
+    ]
+   ]
+  ],
+  "short2long": [
+   [
+    "en",
+    "eng"
+   ],
+   [
+    "de",
+    "deu"
+   ],
+   [
+    "fr",
+    "fra"
+   ],
+   [
+    "zh",
+    "zho"
+   ],
+   [
+    "xx",
+    null
+   ],
+   [
+    "en-US",
+    "eng"
+   ],
+   [
+    "pt-BR",
+    "por"
+   ],
+   [
+    "iw",
+    "heb"
+   ],
+   [
+    "he",
+    "heb"
+   ],
+   [
+    "e",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "EN",
+    null
+   ],
+   [
+    "ja",
+    "jpn"
+   ],
+   [
+    "sr-Latn",
+    "srp"
+   ]
+  ],
+  "versions": [
+   [
+    "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023",
+    "6.1.1"
+   ],
+   [
+    "ffmpeg version n7.0.2 Copyright",
+    "7.0.2"
+   ],
+   [
+    "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright",
+    "4.4.2"
+   ],
+   [
+    "ffmpeg version N-112345-gabcdef Copyright",
+    "N-112345-gabcdef"
+   ],
+   [
+    "ffmpeg version 2:4.3.6-0+deb11u1 Copyright",
+    "2"
+   ],
+   [
+    "nothing here",
+    "present"
+   ],
+   [
+    "ffprobe version 5.1 Copyright",
+    "5.1"
+   ],
+   [
+    "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright",
+    "7.1-essentials_build-www.gyan.dev"
+   ]
+  ],
+  "outdated": [
+   [
+    "6.1.1",
+    "1.0",
+    true,
+    false
+   ],
+   [
+    "0.9",
+    "1.0",
+    true,
+    true
+   ],
+   [
+    "N-112345",
+    "1.0",
+    true,
+    false
+   ],
+   [
+    "present",
+    "1.0",
+    true,
+    false
+   ],
+   [
+    "57.28.100",
+    "57.56.100",
+    false,
+    true
+   ],
+   [
+    "58.76.100",
+    "57.56.100",
+    false,
+    false
+   ],
+   [
+    "",
+    "57.56.100",
+    false,
+    true
+   ],
+   [
+    "1.0",
+    "1.0",
+    true,
+    false
+   ],
+   [
+    "1.0.1",
+    "1.0",
+    true,
+    false
+   ],
+   [
+    "1",
+    "1.0",
+    true,
+    true
+   ]
+  ],
+  "extensions": [
+   [
+    "a.mp4",
+    "temp",
+    "",
+    "a.temp.mp4",
+    "a.temp"
+   ],
+   [
+    "a",
+    "temp",
+    "",
+    "a.temp",
+    "a.temp"
+   ],
+   [
+    "a.b.mp4",
+    "temp",
+    "mp4",
+    "a.b.temp.mp4",
+    "a.b.temp"
+   ],
+   [
+    "a.b.mp4",
+    "temp",
+    "mkv",
+    "a.b.mp4.temp",
+    "a.b.mp4.temp"
+   ],
+   [
+    "dir.x/file",
+    "temp",
+    "",
+    "dir.x/file.temp",
+    "dir.x/file.temp"
+   ],
+   [
+    "a.mp4",
+    "mkv",
+    "",
+    "a.mkv.mp4",
+    "a.mkv"
+   ],
+   [
+    "a.mp4",
+    "mkv",
+    "webm",
+    "a.mp4.mkv",
+    "a.mp4.mkv"
+   ],
+   [
+    ".hidden",
+    "temp",
+    "",
+    ".hidden.temp",
+    ".hidden.temp"
+   ],
+   [
+    "a.tar.gz",
+    "mkv",
+    "gz",
+    "a.tar.mkv.gz",
+    "a.tar.mkv"
+   ],
+   [
+    "a.mp4",
+    "exe",
+    "",
+    "a.exe.mp4",
+    null
+   ],
+   [
+    "a.mp4",
+    "part",
+    "",
+    "a.part.mp4",
+    "a.part"
+   ],
+   [
+    "a.mp4",
+    "bin",
+    "",
+    "a.bin.mp4",
+    "a.unknown_video"
+   ],
+   [
+    "a.mp4",
+    "x.bin",
+    "",
+    "a.x.bin.mp4",
+    "a.unknown_video"
+   ],
+   [
+    "a.mp4",
+    "a/b",
+    "",
+    null,
+    null
+   ],
+   [
+    "a.mp4",
+    "MP4",
+    "",
+    "a.MP4.mp4",
+    "a.MP4"
+   ],
+   [
+    "a",
+    "exe",
+    "",
+    null,
+    null
+   ],
+   [
+    "a.mkv",
+    "exe",
+    "mp4",
+    null,
+    null
+   ]
+  ]
+ }
+}

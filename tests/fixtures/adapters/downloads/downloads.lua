@@ -29,6 +29,13 @@ return {
         { kind = "video", url = "https://dl.example/files/video.bin", ext = "mp4", vcodec = "avc1.64001f", acodec = "none", height = 720 },
         { kind = "audio", url = "https://dl.example/files/audio.bin", ext = "m4a", vcodec = "none", acodec = "mp4a.40.2", abr_kbps = 128 },
       }
+    elseif case == "realmerge" then
+      base.media = {
+        { kind = "video", url = "https://dl.example/files/real-video.mp4", ext = "mp4", vcodec = "mp4v.20.8", acodec = "none", height = 120 },
+        { kind = "audio", url = "https://dl.example/files/real-audio.m4a", ext = "m4a", vcodec = "none", acodec = "mp4a.40.2", abr_kbps = 64 },
+      }
+    elseif case == "realav" then
+      base.media = one("https://dl.example/files/real-av.mp4", { vcodec = "mp4v.20.8", height = 120 })
     elseif case == "hls" or case == "sample-aes" then
       local name = case == "hls" and "media.m3u8" or "sample-aes.m3u8"
       base.media = one("https://dl.example/hls/" .. name, { protocol = "hls", ext = "mp4" })

@@ -24,12 +24,12 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 6u
+#define MMRL_ABI_VERSION 7u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
 
-/* Returns the library version, e.g. "0.5.0". */
+/* Returns the library version, e.g. "0.6.0". */
 MMRL_API const char *mmrl_version(void);
 
 typedef enum mmrl_status {
@@ -45,7 +45,8 @@ typedef enum mmrl_status {
     MMRL_ERR_NO_MEDIA = 9,         /* An adapter matched but found no media. */
     MMRL_ERR_INTERNAL = 10,
     MMRL_ERR_NO_FORMAT = 11,       /* Added in ABI 5: no format matches the format selector. */
-    MMRL_ERR_CANCELLED = 12        /* Added in ABI 6: the progress callback asked to stop. */
+    MMRL_ERR_CANCELLED = 12,       /* Added in ABI 6: the progress callback asked to stop. */
+    MMRL_ERR_POSTPROCESS = 13      /* Added in ABI 7: ffmpeg is missing, or a postprocessor failed. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */
@@ -410,6 +411,68 @@ MMRL_API int mmrl_download_needs_merge(const mmrl_download *download);
 MMRL_API mmrl_status mmrl_prepare_filename(mmrl_instance *instance, const mmrl_selection *selection, size_t index,
                                            const mmrl_download_options *options, char **out_filename);
 MMRL_API void mmrl_free_string(char *string);
+
+/* ---- Post-processing (added in ABI 7) ---- */
+
+typedef enum mmrl_log_level {
+    MMRL_LOG_INFO = 0,    /* What yt-dlp prints, such as "[Merger] Merging formats into ...". */
+    MMRL_LOG_WARNING = 1, /* What yt-dlp prints after "WARNING:". */
+    MMRL_LOG_DEBUG = 2    /* Command lines and program output, as yt-dlp's --verbose shows them. */
+} mmrl_log_level;
+
+typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *message);
+
+/* --fixup */
+typedef enum mmrl_fixup_policy {
+    MMRL_FIXUP_DETECT_OR_WARN = 0, /* The default: fix files that were just downloaded. */
+    MMRL_FIXUP_NEVER = 1,
+    MMRL_FIXUP_WARN = 2,           /* Only warn. */
+    MMRL_FIXUP_FORCE = 3           /* Fix files that were already there too. */
+} mmrl_fixup_policy;
+
+#define MMRL_PP_EXTRACT_AUDIO 0x01u      /* -x, --extract-audio */
+#define MMRL_PP_KEEP_VIDEO 0x02u         /* -k, --keep-video: keep the files a postprocessor replaced. */
+#define MMRL_PP_NO_POST_OVERWRITES 0x04u /* --no-post-overwrites */
+#define MMRL_PP_EMBED_METADATA 0x08u     /* --embed-metadata */
+#define MMRL_PP_EMBED_CHAPTERS 0x10u     /* --embed-chapters */
+
+typedef enum mmrl_pp_status {
+    MMRL_PP_STARTED = 0,
+    MMRL_PP_RUNNING = 1, /* Polled about ten times a second while ffmpeg or ffprobe runs. */
+    MMRL_PP_FINISHED = 2
+} mmrl_pp_status;
+
+/* postprocessor is yt-dlp's name for it, such as "Merger" or "ExtractAudio". Return nonzero to stop (MMRL_ERR_CANCELLED). */
+typedef int (*mmrl_pp_hook_fn)(void *user_data, const char *postprocessor, mmrl_pp_status status);
+
+typedef struct mmrl_postprocess_options {
+    size_t struct_size;                    /* Set by mmrl_postprocess_options_init. */
+    const char *ffmpeg_location;           /* --ffmpeg-location: a directory or the program. NULL: search PATH. */
+    unsigned int flags;                    /* MMRL_PP_* */
+    mmrl_fixup_policy fixup;               /* --fixup */
+    const char *audio_format;              /* --audio-format, with MMRL_PP_EXTRACT_AUDIO. NULL: "best". */
+    const char *audio_quality;             /* --audio-quality: 0 (best) to 10 (worst), or a bitrate like "128K". NULL: "5". */
+    const char *remux_video;               /* --remux-video, e.g. "mkv" or "webm>mkv/mp4". */
+    const char *recode_video;              /* --recode-video */
+    const char *const *postprocessor_args; /* --postprocessor-args values, each "NAME:ARGS" or "ARGS". */
+    size_t postprocessor_args_count;
+    mmrl_log_fn log;                       /* May be NULL. */
+    void *log_user_data;
+    mmrl_pp_hook_fn hook;                  /* May be NULL. */
+    void *hook_user_data;
+} mmrl_postprocess_options;
+
+MMRL_API void mmrl_postprocess_options_init(mmrl_postprocess_options *options);
+
+/*
+ * Runs yt-dlp's post-processing on a finished download, in yt-dlp's order:
+ * merging several streams, the fixups the download needs, then audio
+ * extraction, remuxing or recoding, and metadata. ffmpeg and ffprobe are run
+ * as programs; MMRL does not link them. Afterwards mmrl_download_filename is
+ * the final file, and mmrl_download_file lists it alone.
+ */
+MMRL_API mmrl_status mmrl_postprocess(mmrl_instance *instance, mmrl_download *download, const mmrl_postprocess_options *options);
+
 
 #ifdef __cplusplus
 }

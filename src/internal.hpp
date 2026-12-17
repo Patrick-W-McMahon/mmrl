@@ -305,6 +305,16 @@ struct mmrl_selection {
     std::string json;
 };
 
+/* A finished download, which post-processing updates in place. */
+struct mmrl_download {
+    std::string filename;            /* The final file, or the merged file to be. */
+    std::vector<std::string> files;  /* One per stream. */
+    bool needs_merge = false;
+    bool real_download = false;      /* Something was fetched, not only found on disk. */
+    bool live = false;
+    mmrl::Value info;                /* The selection's info dict for this download. */
+};
+
 namespace mmrl {
 
 /* Where a result came from, for the fields MMRL works out itself. */

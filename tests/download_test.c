@@ -119,6 +119,22 @@ typedef struct server {
 
 static server srv;
 
+/* Real media that ffmpeg makes at the start, when it is installed, for the post-processing tests. */
+typedef struct real_file {
+    const char *name;
+    const char *ffmpeg_args;
+    buffer data;
+} real_file;
+
+static real_file real_media[3] = {
+    {"real-video.mp4", "-f lavfi -i testsrc=duration=1:size=160x120:rate=10 -c:v mpeg4 -an", {NULL, 0}},
+    {"real-audio.m4a", "-f lavfi -i sine=frequency=440:duration=1 -c:a aac -vn", {NULL, 0}},
+    {"real-av.mp4",
+     "-f lavfi -i testsrc=duration=1:size=160x120:rate=10 -f lavfi -i sine=frequency=440:duration=1 -c:v mpeg4 -c:a aac "
+     "-shortest",
+     {NULL, 0}},
+};
+
 static void reset_server(void) { memset(&srv, 0, sizeof srv); }
 
 static const char *request_header(const mmrl_fetch_sink *sink, const char *name) {
@@ -212,6 +228,16 @@ static mmrl_status fake_fetch(void *user_data, const char *url, mmrl_fetch_sink 
     }
     if (strcmp(path, "files/norange.bin") == 0) return serve(sink, big, BIG_SIZE, 0);
     if (strcmp(path, "files/empty.bin") == 0) return serve(sink, big, 0, 1);
+    if (strncmp(path, "files/real-", 11) == 0) {
+        int i;
+        for (i = 0; i < 3; ++i) {
+            if (strcmp(path + 6, real_media[i].name) == 0 && real_media[i].data.data) {
+                return serve(sink, real_media[i].data.data, real_media[i].data.size, 1);
+            }
+        }
+        mmrl_fetch_sink_set_status(sink, 404);
+        return MMRL_OK;
+    }
     if (strcmp(path, "files/video.bin") == 0) return serve(sink, big, 3000, 1);
     if (strcmp(path, "files/audio.bin") == 0) return serve(sink, big + 3000, 2000, 1);
 
@@ -320,6 +346,56 @@ static int same_file(const char *name, const unsigned char *data, size_t size) {
     if (!same) fprintf(stderr, "%s: %lu bytes, expected %lu\n", name, (unsigned long)b.size, (unsigned long)size);
     free(b.data);
     return same;
+}
+
+#ifdef _WIN32
+#define NULL_DEVICE "NUL"
+#define popen _popen
+#define pclose _pclose
+#else
+#define NULL_DEVICE "/dev/null"
+#endif
+
+static int have_ffmpeg = 0;
+
+/* Makes real_media with ffmpeg. Leaves have_ffmpeg 0 when ffmpeg or ffprobe can't be run. */
+static void make_real_media(void) {
+    int i;
+    char cmd[2048], path[1024];
+    if (system("ffmpeg -version >" NULL_DEVICE " 2>&1") != 0 || system("ffprobe -version >" NULL_DEVICE " 2>&1") != 0) {
+        printf("ffmpeg or ffprobe is not installed: skipping the post-processing runs\n");
+        return;
+    }
+    for (i = 0; i < 3; ++i) {
+        out_path(path, sizeof path, real_media[i].name);
+        snprintf(cmd, sizeof cmd, "ffmpeg -y -loglevel error %s \"%s\"", real_media[i].ffmpeg_args, path);
+        if (system(cmd) != 0) {
+            printf("ffmpeg could not make %s: skipping the post-processing runs\n", real_media[i].name);
+            return;
+        }
+        real_media[i].data = read_file(path);
+        remove(path);
+        if (!real_media[i].data.data) return;
+    }
+    have_ffmpeg = 1;
+}
+
+/* What ffprobe says about a file, one line per answer, e.g. "video\naudio\n". */
+static void probe(const char *path, const char *entries, char *out, size_t size) {
+    char cmd[2048];
+    FILE *p;
+    size_t n = 0;
+    snprintf(cmd, sizeof cmd, "ffprobe -v error -show_entries %s -of default=nw=1:nk=1 \"%s\"", entries, path);
+    out[0] = '\0';
+    p = popen(cmd, "r");
+    if (!p) return;
+    while (n + 1 < size) {
+        int c = fgetc(p);
+        if (c == EOF) break;
+        if (c != '\r') out[n++] = (char)c;
+    }
+    out[n] = '\0';
+    pclose(p);
 }
 
 /* ---- Tests ---- */
@@ -651,6 +727,204 @@ static void test_ism(void) {
     mmrl_selection_free(selection);
 }
 
+/* ---- Post-processing ---- */
+
+typedef struct pp_log {
+    int lines;
+    int warnings;
+    char seen[4096];     /* Every info and warning line, joined with newlines. */
+    char hooks[1024];    /* "Merger:start Merger:end ..." */
+    int running;
+    const char *stop_at; /* Return nonzero when this postprocessor starts. */
+} pp_log;
+
+static void on_pp_log(void *user_data, mmrl_log_level level, const char *message) {
+    pp_log *log = (pp_log *)user_data;
+    size_t used = strlen(log->seen);
+    if (level == MMRL_LOG_DEBUG) return;
+    ++log->lines;
+    if (level == MMRL_LOG_WARNING) ++log->warnings;
+    snprintf(log->seen + used, sizeof log->seen - used, "%s\n", message);
+}
+
+static int on_pp_hook(void *user_data, const char *postprocessor, mmrl_pp_status status) {
+    pp_log *log = (pp_log *)user_data;
+    size_t used = strlen(log->hooks);
+    if (status == MMRL_PP_RUNNING) {
+        ++log->running;
+        return 0;
+    }
+    snprintf(log->hooks + used, sizeof log->hooks - used, "%s:%s ", postprocessor,
+             status == MMRL_PP_STARTED ? "start" : "end");
+    return log->stop_at && status == MMRL_PP_STARTED && strcmp(log->stop_at, postprocessor) == 0;
+}
+
+static void pp_options_for(mmrl_postprocess_options *o, pp_log *log) {
+    memset(log, 0, sizeof *log);
+    mmrl_postprocess_options_init(o);
+    o->log = on_pp_log;
+    o->log_user_data = log;
+    o->hook = on_pp_hook;
+    o->hook_user_data = log;
+}
+
+/* Checks that need no ffmpeg. */
+static void test_postprocess_options(void) {
+    mmrl_postprocess_options o;
+    pp_log log;
+    mmrl_download *d = NULL;
+    mmrl_download_options dopts;
+    progress_log plog;
+    const char *bad[] = {"Merger:'unclosed"};
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&dopts, &plog);
+    remove_outputs("Clip merge [merge].mp4");
+    CHECK_STATUS(download("merge", &dopts, &d), MMRL_OK);
+    if (!d) return;
+
+    pp_options_for(&o, &log);
+    CHECK(o.struct_size == sizeof o && o.fixup == MMRL_FIXUP_DETECT_OR_WARN && o.flags == 0);
+    CHECK_STATUS(mmrl_postprocess(NULL, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_postprocess(instance, NULL, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.audio_format = "mp4";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.audio_format = NULL;
+    o.audio_quality = "-3";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.audio_quality = "128K";
+    o.remux_video = "exe";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.remux_video = "mkv";
+    o.recode_video = "mp4";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.remux_video = o.recode_video = NULL;
+    o.postprocessor_args = bad;
+    o.postprocessor_args_count = 1;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.postprocessor_args = NULL;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.postprocessor_args_count = 0;
+    o.struct_size = 8;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+
+    /* Merging without ffmpeg is an error, as in yt-dlp. */
+    pp_options_for(&o, &log);
+    o.ffmpeg_location = MMRL_TEST_OUTPUT "/no-such-ffmpeg";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_POSTPROCESS);
+    CHECK(strstr(mmrl_last_error(instance), "merging of multiple formats but ffmpeg is not installed") != NULL);
+    CHECK(strstr(log.seen, "does not exist! Continuing without ffmpeg") != NULL);
+    CHECK(mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 2);
+    mmrl_download_free(d);
+}
+
+static void test_postprocess_merge(void) {
+    mmrl_postprocess_options o;
+    pp_log log;
+    mmrl_download *d = NULL;
+    mmrl_download_options dopts;
+    progress_log plog;
+    char path[1024], answer[256], part0[1024], part1[1024];
+    const char *ppa[] = {"Merger+ffmpeg_o:-metadata comment=merged-by-mmrl"};
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&dopts, &plog);
+    out_path(path, sizeof path, "Clip realmerge [realmerge].mp4");
+    remove(path);
+    CHECK_STATUS(download("realmerge", &dopts, &d), MMRL_OK);
+    if (!d) return;
+    CHECK(mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 2);
+    snprintf(part0, sizeof part0, "%s", mmrl_download_file(d, 0));
+    snprintf(part1, sizeof part1, "%s", mmrl_download_file(d, 1));
+
+    pp_options_for(&o, &log);
+    o.postprocessor_args = ppa;
+    o.postprocessor_args_count = 1;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_OK);
+    CHECK(same_path(mmrl_download_filename(d), path));
+    CHECK(!mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 1);
+    CHECK(file_exists(path) && !file_exists(part0) && !file_exists(part1));
+    CHECK(strstr(log.seen, "[Merger] Merging formats into") != NULL);
+    CHECK(strstr(log.seen, "Deleting original file") != NULL);
+    CHECK(strcmp(log.hooks, "Merger:start Merger:end ") == 0);
+    probe(path, "stream=codec_type", answer, sizeof answer);
+    CHECK(strcmp(answer, "video\naudio\n") == 0);
+    probe(path, "format_tags=comment", answer, sizeof answer);
+    CHECK(strcmp(answer, "merged-by-mmrl\n") == 0);
+    if (strcmp(answer, "merged-by-mmrl\n") != 0) fprintf(stderr, "comment: [%s]\nlog:\n%s", answer, log.seen);
+
+    /* A second download finds the merged file and needs nothing more. */
+    mmrl_download_free(d);
+    d = NULL;
+    CHECK_STATUS(download("realmerge", &dopts, &d), MMRL_OK);
+    CHECK(d && !mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 1);
+    if (d) {
+        pp_options_for(&o, &log);
+        CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_OK);
+        CHECK(log.hooks[0] == '\0');
+    }
+    mmrl_download_free(d);
+    remove(path);
+}
+
+static void test_postprocess_audio(void) {
+    mmrl_postprocess_options o;
+    pp_log log;
+    mmrl_download *d = NULL;
+    mmrl_download_options dopts;
+    progress_log plog;
+    char video[1024], audio[1024], answer[256];
+
+    memset(&plog, 0, sizeof plog);
+    options_for(&dopts, &plog);
+    out_path(video, sizeof video, "Clip realav [realav].mp4");
+    out_path(audio, sizeof audio, "Clip realav [realav].m4a");
+    remove(video);
+    remove(audio);
+    CHECK_STATUS(download("realav", &dopts, &d), MMRL_OK);
+    if (!d) return;
+
+    pp_options_for(&o, &log);
+    o.flags = MMRL_PP_EXTRACT_AUDIO | MMRL_PP_KEEP_VIDEO | MMRL_PP_EMBED_METADATA;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_OK);
+    CHECK(same_path(mmrl_download_filename(d), audio));
+    CHECK(file_exists(audio) && file_exists(video));
+    CHECK(strstr(log.seen, "[ExtractAudio] Destination:") != NULL);
+    CHECK(strstr(log.seen, "[Metadata] Adding metadata to") != NULL);
+    CHECK(strcmp(log.hooks, "ExtractAudio:start ExtractAudio:end Metadata:start Metadata:end ") == 0);
+    probe(audio, "stream=codec_type", answer, sizeof answer);
+    CHECK(strcmp(answer, "audio\n") == 0);
+    probe(audio, "format_tags=title", answer, sizeof answer);
+    CHECK(strcmp(answer, "Clip realav\n") == 0);
+    mmrl_download_free(d);
+    remove(audio);
+
+    /* Remuxing replaces the mp4 with an mkv. */
+    d = NULL;
+    CHECK_STATUS(download("realav", &dopts, &d), MMRL_OK);
+    if (!d) return;
+    pp_options_for(&o, &log);
+    o.remux_video = "mkv";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_OK);
+    out_path(audio, sizeof audio, "Clip realav [realav].mkv");
+    CHECK(same_path(mmrl_download_filename(d), audio));
+    CHECK(file_exists(audio) && !file_exists(video));
+    mmrl_download_free(d);
+    remove(audio);
+
+    /* The hook can stop post-processing. */
+    d = NULL;
+    CHECK_STATUS(download("realav", &dopts, &d), MMRL_OK);
+    if (!d) return;
+    pp_options_for(&o, &log);
+    o.flags = MMRL_PP_EMBED_METADATA;
+    log.stop_at = "Metadata";
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_CANCELLED);
+    CHECK(file_exists(video));
+    mmrl_download_free(d);
+    remove(video);
+}
+
 int main(void) {
     char dir[1024];
     mmrl_config config;
@@ -675,7 +949,14 @@ int main(void) {
     test_hls();
     test_dash();
     test_ism();
+    test_postprocess_options();
+    make_real_media();
+    if (have_ffmpeg) {
+        test_postprocess_merge();
+        test_postprocess_audio();
+    }
     mmrl_destroy(instance);
+    for (i = 0; i < 3; ++i) free(real_media[i].data.data);
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

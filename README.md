@@ -8,7 +8,7 @@
 
 [MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-> **Project status: milestone 4 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, searches, pages through playlists, picks formats with yt-dlp's `-f` and `-S` syntax, and returns yt-dlp-style results and JSON through its C API. Downloading, post-processing and the command-line tool are still planned. No release builds are available yet.
+> **Project status: milestone 6 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, searches, pages through playlists, picks formats with yt-dlp's `-f` and `-S` syntax, downloads over HTTP, HLS, DASH and Smooth Streaming, and merges and post-processes with an external ffmpeg, all through its C API. Subtitles, thumbnails and the command-line tool are still planned. No release builds are available yet.
 
 MMRL aims to do everything [yt-dlp](https://github.com/yt-dlp/yt-dlp) does, as a native library for C and C++ applications with a command-line tool on top. Site rules live in Lua adapters, so a site can be added or fixed without rebuilding the library. A host can use discovery on its own and handle downloads itself, or, once those milestones land, let MMRL download and post-process too.
 
@@ -45,8 +45,9 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 4. Done: the full info model, playlists, search, embeds and yt-dlp-compatible JSON output.
 5. Done: format selection and sorting with yt-dlp's `-f` and `-S` syntax and defaults.
 6. Done: downloading over HTTP, HLS, DASH and Smooth Streaming, with resume, retries, progress, AES-128 HLS keys and yt-dlp's output templates.
-7. Next: merging and post-processing with an external ffmpeg.
-8. Then: the `mmrl` command, authentication and cookies, and site coverage.
+7. Done: merging and post-processing with an external ffmpeg: fixups, extract audio, remux, recode, metadata and chapters.
+8. Next: subtitles, thumbnails, info JSON, split chapters and SponsorBlock.
+9. Then: the `mmrl` command, authentication and cookies, and site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
 

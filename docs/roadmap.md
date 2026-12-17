@@ -34,10 +34,10 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Done in the API: HLS, DASH and ISM manifests and fragment downloads with resume, live HLS. Live from start and concurrent fragments are planned | 5, 7 |
 | HLS AES-128 | Segments whose key the playlist itself serves | Done | 5 |
 | Output templates | `-o` with fields, paths, filename sanitizing, `--restrict-filenames` | Done in the API: yt-dlp's template syntax and filename rules, checked against yt-dlp | 5 |
-| Merging | Video and audio into one file with ffmpeg | Next: streams are downloaded to yt-dlp's `.fNNN` names, ready to merge | 6 |
-| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Planned | 6 |
-| Subtitles | List, download, automatic captions, convert formats | Planned | 6 |
-| Comments and live chat | Download as JSON | Planned | 6 |
+| Merging | Video and audio into one file with ffmpeg | Done in the API: `mmrl_postprocess` runs an external ffmpeg | 6 |
+| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Done in the API: fixups, extract audio, remux, recode, metadata and chapters, `--postprocessor-args`. Next: subtitles, thumbnails, info JSON, split chapters, SponsorBlock, `--exec` | 6, 6b |
+| Subtitles | List, download, automatic captions, convert formats | Next | 6b |
+| Comments and live chat | Download as JSON | Next | 6b |
 | CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | Planned | 7 |
 | Config files | Global, user and portable config, `--config-locations`, aliases | Planned | 7 |
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Planned | 7 |
@@ -125,11 +125,24 @@ Known differences from yt-dlp:
 - Output templates: no Unicode normalization for the `U` conversion, no `~` expansion, no writing to standard output (`-o -`). Windows device names such as `CON` are made safe on every system; `%x`, `%o` and `%q` work. Case conversions only change ASCII letters.
 - Smooth Streaming language codes must be ASCII. Where a manifest has a duration that yt-dlp fails on, MMRL leaves the duration out.
 
-### 6. Post-processing
+### 6. Merging and post-processing (done)
 
-- Run an external ffmpeg found on the system or named by the host; MMRL will not link ffmpeg.
-- Merge, remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split by chapters, SponsorBlock segments, `--exec` hooks.
-- Subtitle download and conversion, comments and live chat to JSON.
+- `mmrl_postprocess` runs on a finished download: merging, the fixups yt-dlp applies (stretched pixel ratio, DASH m4a, MPEG-TS in MP4 from HLS, duplicate MOOV atoms), `--extract-audio` with `--audio-format` and `--audio-quality`, `--remux-video`, `--recode-video`, `--embed-metadata` and `--embed-chapters`, `--keep-video`, `--no-post-overwrites`, `--fixup` and `--postprocessor-args`. New status `MMRL_ERR_POSTPROCESS`. ABI version 7, library version 0.6.0.
+- ffmpeg and ffprobe are found on `PATH` or through `ffmpeg_location` and run as programs, with their output read and a hook that can stop them; MMRL does not link ffmpeg. Avconv is not supported, as in current yt-dlp.
+- Checked against yt-dlp: 86 generated cases run yt-dlp's postprocessors with a fake ffmpeg and compare the command lines, logs, info changes, metadata files and files left on disk, plus yt-dlp's helpers for quoting, argument lists, format mappings, versions and file extensions. The download tests merge, extract and remux real media when ffmpeg is installed.
+
+Known differences from yt-dlp:
+
+- yt-dlp's `--compat-options allow-unsafe-ext` is not offered.
+- A file name's extension from the download step is not checked against yt-dlp's list of safe extensions; post-processing checks every extension it writes.
+
+### 6b. More post-processing (next)
+
+- Subtitles: list, download, automatic captions, `--convert-subs`, `--embed-subs`.
+- Thumbnails: `--write-thumbnail`, `--convert-thumbnails`, `--embed-thumbnail` (with the switch from webm to mkv that yt-dlp makes).
+- `--write-info-json`, `--split-chapters`, `--remove-chapters` and SponsorBlock, `--parse-metadata` and `--replace-in-metadata`, `--xattrs`, `--concat-playlist`, `-P temp:` and the final move.
+- Comments and live chat to JSON.
+- `--exec` comes with the CLI, which owns running commands.
 
 ### 7. The `mmrl` command
 

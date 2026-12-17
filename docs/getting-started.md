@@ -166,9 +166,35 @@ How it behaves, as in yt-dlp:
 - HLS segments encrypted with AES-128 are decrypted when the playlist itself serves the key. Formats marked DRM-protected, and HLS that uses SAMPLE-AES or another method, give `MMRL_ERR_UNSUPPORTED`; MMRL does not break DRM.
 - Live HLS streams are followed until they end or the callback stops them.
 
-A download of several streams (`137+140`) saves each stream as its own file, named as yt-dlp names them (`Title [id].f137.mp4`, `Title [id].f140.m4a`). `mmrl_download_needs_merge` is then 1, `mmrl_download_file` lists the stream files, and `mmrl_download_filename` is the name the merged file should take. Merging comes in the next milestone. `mmrl_prepare_filename` gives the file name a download would use without downloading anything; free it with `mmrl_free_string`.
+A download of several streams (`137+140`) saves each stream as its own file, named as yt-dlp names them (`Title [id].f137.mp4`, `Title [id].f140.m4a`). `mmrl_download_needs_merge` is then 1, `mmrl_download_file` lists the stream files, and `mmrl_download_filename` is the name the merged file should take. `mmrl_postprocess` merges them. `mmrl_prepare_filename` gives the file name a download would use without downloading anything; free it with `mmrl_free_string`.
 
 The callback gets `downloaded_bytes`, `total_bytes` (0 when unknown) or `total_bytes_estimate`, `fragment_index` and `fragment_count`, `elapsed`, `speed` and `eta` (both -1 when unknown), and which stream of how many. It runs at most every 100 ms, plus once per fragment and once when a file is finished. Returning nonzero stops the download with `MMRL_ERR_CANCELLED` and keeps the partial file for the next call.
+
+### Post-processing
+
+`mmrl_postprocess` runs yt-dlp's post-processing on a finished download. It merges several streams into one file, applies the fixups the download needs, then extracts audio, remuxes or recodes, and embeds metadata, in yt-dlp's order. ffmpeg and ffprobe run as programs found on `PATH`, or where `ffmpeg_location` says (a directory or the program); MMRL does not link them.
+
+```c
+static void on_log(void *user_data, mmrl_log_level level, const char *message) {
+    if (level != MMRL_LOG_DEBUG) fprintf(stderr, "%s\n", message);
+}
+
+mmrl_postprocess_options pp;
+mmrl_postprocess_options_init(&pp);
+pp.flags = MMRL_PP_EXTRACT_AUDIO | MMRL_PP_EMBED_METADATA; /* -x --embed-metadata */
+pp.audio_format = "mp3";                                     /* --audio-format */
+pp.log = on_log;
+if (mmrl_postprocess(mmrl, download, &pp) == MMRL_OK) {
+    printf("final file: %s\n", mmrl_download_filename(download));
+}
+```
+
+- Options follow yt-dlp's: `audio_quality` (`--audio-quality`), `remux_video` and `recode_video` (which can't be used together), `fixup` (`--fixup`), and `postprocessor_args`, an array of `--postprocessor-args` values such as `"Merger+ffmpeg_o1:-metadata comment=x"`.
+- Flags: `MMRL_PP_EXTRACT_AUDIO`, `MMRL_PP_KEEP_VIDEO` (`-k`), `MMRL_PP_NO_POST_OVERWRITES`, `MMRL_PP_EMBED_METADATA` and `MMRL_PP_EMBED_CHAPTERS`.
+- The log callback gets the lines yt-dlp prints, its warnings, and at `MMRL_LOG_DEBUG` the command lines and program output that `--verbose` shows.
+- The hook gets each postprocessor's name (`"Merger"`, `"ExtractAudio"`) when it starts and finishes, and is polled while a program runs; returning nonzero stops the program and gives `MMRL_ERR_CANCELLED`.
+- Files a step replaces are deleted unless `MMRL_PP_KEEP_VIDEO` is set. Afterwards `mmrl_download_filename` is the final file, `mmrl_download_file` lists it alone, and `mmrl_download_needs_merge` is 0. When the merged file is already there, the next `mmrl_download_selection` finds it and downloads nothing.
+- A merge with no ffmpeg fails with `MMRL_ERR_POSTPROCESS`, as yt-dlp does; a fixup with no ffmpeg only warns.
 
 ### Playlists, pages and search
 
@@ -188,7 +214,8 @@ A target of the form `prefix:query` searches with the adapter whose `search_pref
 | `MMRL_ERR_INVALID_RESULT` | An adapter returned something MMRL rejected, such as a non-http URL, an unknown field, or a url result that points back to a page already visited. |
 | `MMRL_ERR_FETCH` | A request failed: no response, a timeout, a bad redirect, an adapter that required a 2xx status and got another, or no way to fetch at all. |
 | `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached, url results led more than three pages deep, or a download was outside `min_filesize` or `max_filesize`. |
-| `MMRL_ERR_CANCELLED` | The progress callback stopped a download. |
+| `MMRL_ERR_CANCELLED` | The progress callback stopped a download, or the post-processing hook stopped post-processing. |
+| `MMRL_ERR_POSTPROCESS` | ffmpeg or ffprobe failed, was missing for a merge, or was given an unsafe extension. The message says which. |
 | `MMRL_ERR_INVALID_ARGUMENT`, `MMRL_ERR_IO`, `MMRL_ERR_OUT_OF_MEMORY`, `MMRL_ERR_INTERNAL` | Bad input (including a bad format selector or sort item), an unreadable adapter directory or a download file that cannot be written, or an internal failure. |
 
 `mmrl_last_error` gives a readable message for the instance's last failure, and `mmrl_last_create_error` does the same for `mmrl_create` on the calling thread.

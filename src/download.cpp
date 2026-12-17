@@ -29,12 +29,6 @@
 #include "outtmpl.hpp"
 #include "piff.hpp"
 
-struct mmrl_download {
-    std::string filename;
-    std::vector<std::string> files;
-    bool needs_merge = false;
-};
-
 namespace mmrl {
 namespace {
 
@@ -220,6 +214,11 @@ public:
     void download_stream(const MediaCandidate &media, const std::string &filename, std::size_t stream, std::size_t streams,
                          bool live, std::vector<std::string> &files);
 
+    void begin(const std::string &filename, std::size_t stream, std::size_t streams);
+    /* Reports a file that is already there. */
+    void found(const std::string &filename);
+    bool real_download() const { return real_download_; }
+
 private:
     struct Response {
         int status = 0;
@@ -236,10 +235,10 @@ private:
     void http(const std::string &url, const std::string &filename);
     void fragments(const MediaCandidate &media, const std::string &filename, bool live);
 
-    void begin(const std::string &filename, std::size_t stream, std::size_t streams);
     void report(mmrl_progress_status status, bool force);
 
     mmrl_instance &inst_;
+    bool real_download_ = false;
     const Options &opt_;
     TransportConfig transport_;
 
@@ -810,12 +809,12 @@ void Job::download_stream(const MediaCandidate &media, const std::string &filena
             remove_quietly(path_from_utf8(filename + ".part"));
             remove_quietly(path_from_utf8(filename + ".ytdl"));
         } else {
-            progress_.downloaded_bytes = progress_.total_bytes = file_size_or_zero(final_path);
+            found(filename);
             files.push_back(filename);
-            report(MMRL_PROGRESS_ALREADY_DOWNLOADED, true);
             return;
         }
     }
+    real_download_ = true;
     const std::string &protocol = media.protocol;
     if (protocol == "http" || protocol.empty()) {
         http(media.url, filename);
@@ -825,6 +824,11 @@ void Job::download_stream(const MediaCandidate &media, const std::string &filena
         throw Error(MMRL_ERR_UNSUPPORTED, "MMRL cannot download the " + protocol + " protocol yet");
     }
     files.push_back(filename);
+}
+
+void Job::found(const std::string &filename) {
+    progress_.downloaded_bytes = progress_.total_bytes = file_size_or_zero(path_from_utf8(filename));
+    report(MMRL_PROGRESS_ALREADY_DOWNLOADED, true);
 }
 
 const mmrl_selection::Download &download_at(const mmrl_selection *selection, std::size_t index) {
@@ -839,9 +843,22 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     const mmrl_selection::Download &d = download_at(&selection, index);
     auto result = std::make_unique<mmrl_download>();
     result->filename = prepare_filename(d, options);
+    result->info = d.info;
+    result->live = selection.live;
     Job job(instance, options);
     const std::size_t n = d.streams.size();
     result->needs_merge = n > 1;
+    if (n > 1 && !(options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES)) {
+        /* The merged file is already there, as yt-dlp's existing_video_file finds it. */
+        std::error_code ec;
+        if (fs::exists(path_from_utf8(result->filename), ec)) {
+            job.begin(result->filename, 0, 1);
+            job.found(result->filename);
+            result->files.push_back(result->filename);
+            result->needs_merge = false;
+            return result;
+        }
+    }
     try {
         for (std::size_t i = 0; i < n; ++i) {
             const MediaCandidate &media = selection.candidates[d.streams[i]];
@@ -862,6 +879,7 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     } catch (const Cancelled &) {
         throw Error(MMRL_ERR_CANCELLED, "the download was cancelled");
     }
+    result->real_download = job.real_download();
     return result;
 }
 
