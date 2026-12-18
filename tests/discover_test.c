@@ -586,7 +586,7 @@ static void test_info_model(void) {
         CHECK(json_has(result, "\"format\": \"720p - 1280x720 (720p)\""));
         CHECK(json_has(result, "\"format_id\": \"hls\", \"url\": \"https://catalog.example/media/42/master.m3u8\", "
                                "\"ext\": \"mp4\", \"protocol\": \"m3u8_native\""));
-        CHECK(json_has(result, "\"vcodec\": \"none\", \"acodec\": \"mp4a.40.2\", \"abr\": 128.0, \"asr\": 44100"));
+        CHECK(json_has(result, "\"vcodec\": \"none\", \"acodec\": \"mp4a.40.2\", \"abr\": 128, \"asr\": 44100"));
         CHECK(json_has(result, "\"resolution\": \"audio only\""));
         CHECK(json_has(result, "{\"url\": \"https://catalog.example/poster/42.jpg\", \"id\": \"poster\"}"));
         CHECK(json_has(result, "\"is_live\": false"));

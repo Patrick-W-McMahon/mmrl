@@ -504,6 +504,23 @@ MMRL_API mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl
                                              const mmrl_download_options *options, mmrl_download **out_download);
 MMRL_API void mmrl_download_free(mmrl_download *download);
 
+/*
+ * yt-dlp's playlist files, written before a playlist's entries: the
+ * playlist's info JSON, description and thumbnails, as the WRITE_INFO_JSON,
+ * WRITE_DESCRIPTION, WRITE_THUMBNAIL and WRITE_ALL_THUMBNAILS flags of
+ * options ask, named by its pl_infojson, pl_description and pl_thumbnail
+ * output templates (and paths). playlist_json is the playlist's info as
+ * JSON, as written; template_json the fields the templates see (NULL: the
+ * same). Messages go to options' log. *out_info_json_written (may be NULL)
+ * is set to 1 when the info JSON was written, not skipped or already there:
+ * yt-dlp then writes it again once the entries are done, which this call
+ * does with updated set to 1 (only the info JSON, always overwritten, as
+ * the "updated playlist"). Added in ABI 9.
+ */
+MMRL_API mmrl_status mmrl_write_playlist_files(mmrl_instance *instance, const char *playlist_json, const char *template_json,
+                                               const mmrl_download_options *options, int updated,
+                                               int *out_info_json_written);
+
 /* The file the download ends in. For several streams, the name the merged file will have. */
 MMRL_API const char *mmrl_download_filename(const mmrl_download *download);
 /* The files written (or found already there), one per stream. */

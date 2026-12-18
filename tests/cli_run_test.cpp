@@ -8,6 +8,7 @@
  */
 #include "cli.hpp"
 #include "run.hpp"
+#include "outtmpl.hpp"
 #include "value.hpp"
 
 #include <algorithm>
@@ -134,6 +135,22 @@ int fake_shell(const std::string &cmd, std::string &out) {
         return 0;
     }
     return 127;
+}
+
+/* json.dumps(sort_keys=True) sorts by code point, as UTF-8 bytes do. */
+Value sorted_keys(const Value &v) {
+    if (v.is_array()) {
+        Value out = Value::array();
+        for (const Value &item : v.items()) out.push(sorted_keys(item));
+        return out;
+    }
+    if (!v.is_object()) return v;
+    std::vector<std::pair<std::string, const Value *>> members;
+    for (const auto &[k, item] : v.members()) members.emplace_back(k, &item);
+    std::sort(members.begin(), members.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
+    Value out = Value::object();
+    for (const auto &[k, item] : members) out.set(k, sorted_keys(*item));
+    return out;
 }
 
 /* The generator's normalize(). */
@@ -346,8 +363,31 @@ int main() {
         for (const auto &e : fs::recursive_directory_iterator(dir)) {
             if (!e.is_regular_file()) continue;
             std::string rel = fs::relative(e.path(), dir).generic_u8string();
-            if (rel.size() > 4 && rel.substr(rel.size() - 4) == ".txt") found[rel] = Value::string(read_all(e.path()));
-            else found[rel] = Value::integer(static_cast<std::int64_t>(fs::file_size(e.path())));
+            if (rel.size() > 4 && rel.substr(rel.size() - 4) == ".txt") {
+                found[rel] = Value::string(read_all(e.path()));
+            } else if (rel.size() > 5 && rel.substr(rel.size() - 5) == ".json") {
+                /* The generator's info JSON by content. */
+                Value obj;
+                std::string text = read_all(e.path());
+                if (mmrl::read_json(text, obj)) {
+                    if (obj.is_object()) {
+                        obj.erase("epoch");
+                        obj.erase("_version");
+                        /* Request headers come with milestone 8, as in the generator. */
+                        obj.erase("http_headers");
+                        if (Value *formats = obj.find("formats"); formats && formats->is_array()) {
+                            for (Value &f : formats->items()) {
+                                if (f.is_object()) f.erase("http_headers");
+                            }
+                        }
+                    }
+                    text = mmrl::python_json(sorted_keys(obj));
+                    for (const auto &d : dirs) text = replace_all(text, d, "{DIR}");
+                }
+                found[rel] = Value::string(text);
+            } else {
+                found[rel] = Value::integer(static_cast<std::int64_t>(fs::file_size(e.path())));
+            }
         }
         for (auto &kv : found) files.set(kv.first, kv.second);
         fs::current_path(start_dir);

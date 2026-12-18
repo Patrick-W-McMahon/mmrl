@@ -145,6 +145,15 @@ CASES = [
     (['-F', '-f', 'nothing', V + 'multi'], {}),
     (['-F', '--match-filters', 'id=b', V + 'a'], {}),
     (['-j', V + 'rich'], {}),
+    # Playlist files.
+    (['--write-info-json', '--write-description', '--write-thumbnail', '-o', '%(id)s.%(ext)s', PL + 'one'], {}),
+    (['--write-info-json', '--no-write-playlist-metafiles', '-o', '%(id)s.%(ext)s', PL + 'one'], {}),
+    (['--write-info-json', '-o', '%(id)s.%(ext)s', '-o', 'pl_infojson:pl/%(playlist_id)s-%(n_entries)s', '-I', '2',
+      PL + 'one'], {}),
+    (['--write-info-json', '--no-clean-info-json', '--flat-playlist', '-o', 'infojson:', PL + 'one'], {}),
+    (['--write-info-json', '-s', PL + 'one'], {}),
+    (['--write-info-json', '--no-overwrites', '-o', '%(id)s.%(ext)s', '-o', 'infojson:', '--skip-download', PL + 'one'],
+     {'PLone.info.json': '{}'}),
     # --exec. Commands that quote a path stay off absolute paths, which Windows quotes another way.
     (['--exec', 'echo %(id)q', V + 'a'], {}),
     (['--exec', 'echo %(title)s', V + 'a'], {}),
@@ -204,7 +213,27 @@ def run_case(args, setup):
                 rel = os.path.relpath(path, d).replace(os.sep, '/')
                 with open(path, 'rb') as f:
                     data = f.read()
-                files[rel] = data.decode() if rel.endswith('.txt') else len(data)
+                if rel.endswith('.txt'):
+                    files[rel] = data.decode()
+                elif rel.endswith('.json'):
+                    # Info JSON by content, less what differs by run and program.
+                    obj = json.loads(data)
+                    if isinstance(obj, dict):
+                        obj.pop('epoch', None)
+                        obj.pop('_version', None)
+                        # Request headers come with milestone 8 (yt-dlp's User-Agent is random per run).
+                        obj.pop('http_headers', None)
+                        for f in obj.get('formats') or []:
+                            if isinstance(f, dict):
+                                f.pop('http_headers', None)
+                        # yt-dlp's geo bypass key in unclean entries; mmrl does no geo bypass.
+                        for e in obj.get('entries') or []:
+                            if isinstance(e, dict):
+                                e.pop('__x_forwarded_for_ip', None)
+                    text = json.dumps(obj, sort_keys=True)
+                    files[rel] = text.replace(os.path.realpath(d), '{DIR}').replace(d, '{DIR}')
+                else:
+                    files[rel] = len(data)
         return {
             'args': args,
             'setup': setup,

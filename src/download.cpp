@@ -1197,6 +1197,71 @@ mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selectio
     }
 }
 
+mmrl_status mmrl_write_playlist_files(mmrl_instance *instance, const char *playlist_json, const char *template_json,
+                                      const mmrl_download_options *options, int updated, int *out_info_json_written) {
+    if (out_info_json_written) *out_info_json_written = 0;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::string &error = instance->last_error;
+    error.clear();
+    using namespace mmrl;
+    Value info, fields;
+    if (!playlist_json || !read_json(playlist_json, info) || !info.is_object()) {
+        error = "playlist_json must be a JSON object";
+        return MMRL_ERR_INVALID_ARGUMENT;
+    }
+    if (template_json) {
+        if (!read_json(template_json, fields) || !fields.is_object()) {
+            error = "template_json must be a JSON object";
+            return MMRL_ERR_INVALID_ARGUMENT;
+        }
+    } else {
+        fields = info;
+    }
+    try {
+        Options o = read_options(options);
+        ExtrasLogger log = [&o](ExtrasLevel level, const std::string &msg) {
+            if (!o.log) return;
+            mmrl_log_level l = level == ExtrasLevel::Info ? MMRL_LOG_INFO : level == ExtrasLevel::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG;
+            o.log(o.log_user_data, l, msg.c_str());
+        };
+        ExtraFilesOptions x;
+        const unsigned f = o.flags;
+        x.write_info_json = (f & MMRL_DOWNLOAD_WRITE_INFO_JSON) != 0;
+        x.clean_info_json = !(f & MMRL_DOWNLOAD_NO_CLEAN_INFO_JSON);
+        x.write_description = !updated && (f & MMRL_DOWNLOAD_WRITE_DESCRIPTION) != 0;
+        x.write_thumbnail = !updated && (f & MMRL_DOWNLOAD_WRITE_THUMBNAIL) != 0;
+        x.write_all_thumbnails = !updated && (f & MMRL_DOWNLOAD_WRITE_ALL_THUMBNAILS) != 0;
+        x.overwrites = (f & MMRL_DOWNLOAD_FORCE_OVERWRITES) ? Overwrites::Force
+                       : (f & MMRL_DOWNLOAD_NO_OVERWRITES)  ? Overwrites::Never
+                                                            : Overwrites::Default;
+        x.epoch = static_cast<long long>(std::time(nullptr));
+        x.version = mmrl_version();
+        const OutputNaming naming = naming_of(o);
+        x.output_path = [&fields, &naming](const std::string &type) { return prepare_output_filename(fields, type, naming); };
+        if (updated) {
+            rewrite_playlist_info_json(info, x, log);
+        } else {
+            Job job(*instance, o);
+            ExtraFetcher fetch = [&job](const std::string &url, const Value *headers) { return job.fetch_extra(url, headers); };
+            bool written = write_playlist_files(info, x, fetch, log);
+            if (out_info_json_written) *out_info_json_written = written ? 1 : 0;
+        }
+        return MMRL_OK;
+    } catch (const Error &e) {
+        error = e.what();
+        return e.status();
+    } catch (const std::bad_alloc &) {
+        error = "out of memory";
+        return MMRL_ERR_OUT_OF_MEMORY;
+    } catch (const std::filesystem::filesystem_error &e) {
+        error = e.what();
+        return MMRL_ERR_IO;
+    } catch (const std::exception &e) {
+        error = e.what();
+        return MMRL_ERR_INTERNAL;
+    }
+}
+
 void mmrl_download_free(mmrl_download *download) { delete download; }
 
 const char *mmrl_download_filename(const mmrl_download *download) { return download ? download->filename.c_str() : nullptr; }

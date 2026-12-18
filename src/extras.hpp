@@ -124,6 +124,18 @@ ExtraFiles write_extra_files(Value &info, const std::string &full_filename, cons
                              const ExtraFetcher &fetch, const ExtrasLogger &log);
 
 /*
+ * The files yt-dlp's process_playlist writes before the entries: the
+ * playlist's info JSON, description and thumbnails, named by the
+ * pl_infojson, pl_description and pl_thumbnail templates. Returns whether
+ * the info JSON was written (not skipped or already there). Throws Error.
+ */
+bool write_playlist_files(Value &info, const ExtraFilesOptions &options, const ExtraFetcher &fetch,
+                          const ExtrasLogger &log);
+
+/* The "updated playlist" info JSON written over the first once the entries are done. */
+void rewrite_playlist_info_json(Value &info, const ExtraFilesOptions &options, const ExtrasLogger &log);
+
+/*
  * yt-dlp's MoveFilesAfterDownloadPP: moves files_to_move (and the video,
  * when downloaded) to where they belong, logging as "[MoveFiles]".
  * Returns the video's final path.

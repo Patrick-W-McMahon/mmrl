@@ -673,12 +673,19 @@ private:
         std::string note = join("format_note", true);
         m.set("format_note", note.empty() ? Value() : Value::string(note));
         double size = 0, tbr = 0;
+        bool whole_tbr = true; /* Python's sum keeps ints as ints. */
         for (const Value *f : parts) {
             size += first_number(f, {"filesize", "filesize_approx"});
             tbr += first_number(f, {"tbr", "vbr", "abr"});
+            for (const char *key : {"tbr", "vbr", "abr"}) {
+                const Value *v = f->find(key);
+                if (!v || !v->is_number()) continue;
+                if (v->type() != Value::Type::Int) whole_tbr = false;
+                break;
+            }
         }
         m.set("filesize_approx", size > 0 ? Value::integer(static_cast<std::int64_t>(size)) : Value());
-        m.set("tbr", Value::number(tbr));
+        m.set("tbr", whole_tbr ? Value::integer(static_cast<std::int64_t>(tbr)) : Value::number(tbr));
         /* yt-dlp copies these with .get(), so a missing one becomes None. */
         auto copy = [&](const Value *from, const char *key) {
             const Value *v = from->find(key);

@@ -367,9 +367,13 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     }
     if (!vcodec.empty()) f.set("vcodec", Value::string(vcodec));
     if (!acodec.empty()) f.set("acodec", Value::string(acodec));
-    if (m.bitrate_kbps > 0) f.set("tbr", Value::number(m.bitrate_kbps));
-    if (m.vbr_kbps > 0) f.set("vbr", Value::number(m.vbr_kbps));
-    if (m.abr_kbps > 0) f.set("abr", Value::number(m.abr_kbps));
+    /* A whole bit rate is an int too, as extractors give it. */
+    auto rate = [](double v) {
+        return v == std::floor(v) && v < 1e15 ? Value::integer(static_cast<std::int64_t>(v)) : Value::number(v);
+    };
+    if (m.bitrate_kbps > 0) f.set("tbr", rate(m.bitrate_kbps));
+    if (m.vbr_kbps > 0) f.set("vbr", rate(m.vbr_kbps));
+    if (m.abr_kbps > 0) f.set("abr", rate(m.abr_kbps));
     if (m.asr) f.set("asr", Value::integer(m.asr));
     if (m.audio_channels) f.set("audio_channels", Value::integer(m.audio_channels));
     if (m.filesize) f.set("filesize", Value::integer(static_cast<std::int64_t>(m.filesize)));

@@ -357,24 +357,26 @@ const Value *http_headers_of(const Value &obj) {
     return h && h->type() == Value::Type::Object ? h : nullptr;
 }
 
-bool write_description(const Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log) {
+/* label is "video" or "playlist"; type names the output template. */
+bool write_description(const Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log,
+                       const std::string &label = "video", const std::string &type = "description") {
     if (!o.write_description) return false;
-    std::string descfn = o.output_path("description");
+    std::string descfn = o.output_path(type);
     if (descfn.empty()) {
-        log_line(log, ExtrasLevel::Debug, "Skipping writing video description");
+        log_line(log, ExtrasLevel::Debug, "Skipping writing " + label + " description");
         return false;
     }
     ensure_dir_exists(descfn);
     const Value *desc = info.find("description");
     if (o.overwrites == Overwrites::Never && exists(descfn)) {
-        log_line(log, ExtrasLevel::Info, "[info] Video description is already present");
+        log_line(log, ExtrasLevel::Info, "[info] " + py_title(label) + " description is already present");
     } else if (!desc || desc->type() == Value::Type::Null) {
-        log_line(log, ExtrasLevel::Info, "[info] There's no video description to write");
+        log_line(log, ExtrasLevel::Info, "[info] There's no " + label + " description to write");
         return false;
     } else {
-        log_line(log, ExtrasLevel::Info, "[info] Writing video description to: " + descfn);
+        log_line(log, ExtrasLevel::Info, "[info] Writing " + label + " description to: " + descfn);
         /* Text mode, as yt-dlp opens it: CRLF on Windows. */
-        write_file(descfn, string_of(desc), true, "Cannot write video description file " + descfn);
+        write_file(descfn, string_of(desc), true, "Cannot write " + label + " description file " + descfn);
     }
     return true;
 }
@@ -427,18 +429,19 @@ void write_subtitles(Value &info, const std::string &filename, const ExtraFilesO
 }
 
 void write_thumbnails(Value &info, const std::string &filename, const ExtraFilesOptions &o, const ExtraFetcher &fetch,
-                      const ExtrasLogger &log, ExtraFiles &out) {
+                      const ExtrasLogger &log, ExtraFiles &out, const std::string &label = "video",
+                      const std::string &type = "thumbnail") {
     const bool write_all = o.write_all_thumbnails;
     if (!write_all && !o.write_thumbnail) return;
     Value *thumbs = info.find("thumbnails");
     if (!thumbs || thumbs->type() != Value::Type::Array || thumbs->items().empty()) {
-        log_line(log, ExtrasLevel::Info, "[info] There are no video thumbnails to download");
+        log_line(log, ExtrasLevel::Info, "[info] There are no " + label + " thumbnails to download");
         return;
     }
     const bool multiple = write_all && thumbs->items().size() > 1;
-    std::string base = o.output_path("thumbnail");
+    std::string base = o.output_path(type);
     if (base.empty()) {
-        log_line(log, ExtrasLevel::Debug, "Skipping writing video thumbnail");
+        log_line(log, ExtrasLevel::Debug, "Skipping writing " + label + " thumbnail");
         return;
     }
     ensure_dir_exists(filename);
@@ -452,12 +455,12 @@ void write_thumbnails(Value &info, const std::string &filename, const ExtraFiles
         std::string id = string_of(t.find("id"));
         if (const Value *idv = t.find("id"); idv && idv->type() == Value::Type::Null) id = "None";
         if (multiple) thumb_ext = id + "." + thumb_ext;
-        std::string display = "video thumbnail " + id;
+        std::string display = label + " thumbnail " + id;
         std::string thumb_filename = replace_ext(filename, thumb_ext, ext);
         std::string thumb_final = replace_ext(base, thumb_ext, ext);
         if (std::optional<std::string> existing = existing_file({thumb_final, thumb_filename}, o.overwrites, log)) {
             log_line(log, ExtrasLevel::Info,
-                     "[info] " + py_capitalize(multiple ? display : std::string("video thumbnail")) + " is already present");
+                     "[info] " + py_capitalize(multiple ? display : label + " thumbnail") + " is already present");
             t.set("filepath", Value::string(*existing));
             set_move(out.files_to_move, *existing, thumb_final);
             wrote = true;
@@ -492,8 +495,15 @@ void write_info_json_file(Value &info, const std::string &path, bool clean, long
     for (const char *key : {"epoch", "_type", "_version"}) {
         if (!info.find(key)) info.set(key, *stamped.find(key));
     }
+    /* autonumber and video_autonumber are template counters: yt-dlp adds them only to the copy
+       that a template is filled from, so they are never in a written info JSON. */
+    Value written = clean ? sanitize_info(info, true, epoch, version) : info;
+    if (written.is_object()) {
+        written.erase("autonumber");
+        written.erase("video_autonumber");
+    }
     std::string json;
-    write_json(clean ? sanitize_info(info, true, epoch, version) : info, json);
+    write_json(written, json);
     /* Written to a temporary file first, then renamed, as yt-dlp does. */
     std::string tmp = path + ".tmp";
     write_file(tmp, json, false, error_message);
@@ -511,23 +521,30 @@ void write_info_json_file(Value &info, const std::string &path, bool clean, long
 
 namespace {
 
-void write_info_json(Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log) {
-    if (!o.write_info_json) return;
-    std::string infofn = o.output_path("infojson");
+/* yt-dlp's _write_info_json: 0 skipped, 1 written, 2 already there. */
+int write_info_json(Value &info, const ExtraFilesOptions &o, const ExtrasLogger &log, const std::string &label = "video",
+                    const std::string &type = "infojson", bool overwrite = false) {
+    if (!o.write_info_json) return 0;
+    std::string infofn = o.output_path(type);
     if (infofn.empty()) {
-        log_line(log, ExtrasLevel::Debug, "Skipping writing video infojson");
-        return;
+        log_line(log, ExtrasLevel::Debug, "Skipping writing " + label + " infojson");
+        return 0;
     }
     ensure_dir_exists(infofn);
-    if (o.overwrites == Overwrites::Never && exists(infofn)) {
-        log_line(log, ExtrasLevel::Info, "[info] Video metadata is already present");
+    int written = 1;
+    if (!overwrite && o.overwrites == Overwrites::Never && exists(infofn)) {
+        log_line(log, ExtrasLevel::Info, "[info] " + py_title(label) + " metadata is already present");
+        written = 2;
     } else {
-        log_line(log, ExtrasLevel::Info, "[info] Writing video metadata as JSON to: " + infofn);
+        log_line(log, ExtrasLevel::Info, "[info] Writing " + label + " metadata as JSON to: " + infofn);
         write_info_json_file(info, infofn, o.clean_info_json, o.epoch, o.version,
-                             "Cannot write video metadata to JSON file " + infofn);
+                             "Cannot write " + label + " metadata to JSON file " + infofn);
     }
-    info.set("infojson_filename", Value::string(infofn));
-    info.set("__infojson_filename", Value::string(infofn));
+    if (label == "video") {
+        info.set("infojson_filename", Value::string(infofn));
+        info.set("__infojson_filename", Value::string(infofn));
+    }
+    return written;
 }
 
 const char kUrlLink[] = "[InternetShortcut]\nURL=%URL%\n";
@@ -926,6 +943,19 @@ ExtraFiles write_extra_files(Value &info, const std::string &full_filename, cons
     if (options.write_webloc_link) write_link(info, "webloc", options, log);
     if (options.write_desktop_link) write_link(info, "desktop", options, log);
     return out;
+}
+
+bool write_playlist_files(Value &info, const ExtraFilesOptions &options, const ExtraFetcher &fetch,
+                          const ExtrasLogger &log) {
+    const bool written = write_info_json(info, options, log, "playlist", "pl_infojson") == 1;
+    write_description(info, options, log, "playlist", "pl_description");
+    ExtraFiles unused;
+    write_thumbnails(info, options.output_path("pl_thumbnail"), options, fetch, log, unused, "playlist", "pl_thumbnail");
+    return written;
+}
+
+void rewrite_playlist_info_json(Value &info, const ExtraFilesOptions &options, const ExtrasLogger &log) {
+    write_info_json(info, options, log, "updated playlist", "pl_infojson", true);
 }
 
 std::string move_files_after_download(const std::string &filepath, const std::string &final_dir,

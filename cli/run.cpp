@@ -1539,9 +1539,30 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
     const Value pl_extra = playlist_infodict(ie, false, more);
 
     const Value *playlist_files = param("allow_playlist_files");
-    if ((!playlist_files || truthy(playlist_files)) && flag("list_thumbnails")) {
+    const bool write_playlist_files = !playlist_files || truthy(playlist_files);
+    if (write_playlist_files && flag("list_thumbnails")) {
         const Value *pid = ie.find("id");
         list_table(pid ? python_str(*pid) : "None", "thumbnails", render_thumbnails_table(ie));
+    }
+    /* The playlist's info JSON, description and thumbnails, before the entries. */
+    bool infojson_written = false;
+    std::string ie_copy_json;
+    if (write_playlist_files && !flag("simulate")) {
+        Value written = ie;
+        Value raw_entries = Value::array();
+        for (const auto &e : entries) raw_entries.push(result_info_json(*e.second));
+        written.set("entries", lazy ? Value() : raw_entries);
+        std::string json;
+        write_json(written, json);
+        Value fields = chain(ie, pl_extra);
+        prepare_for_template(fields);
+        write_json(fields, ie_copy_json);
+        int wrote = 0;
+        if (mmrl_write_playlist_files(instance_, json.c_str(), ie_copy_json.c_str(), &download_, 0, &wrote) != MMRL_OK) {
+            report_error(mmrl_last_error(instance_));
+            return std::nullopt;
+        }
+        infojson_written = wrote != 0;
     }
 
     if (lazy) {
@@ -1597,6 +1618,14 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
             full = processed_index.items()[i].as_int() == static_cast<long long>(i + 1);
         }
         if (full) ie.erase("requested_entries");
+    }
+    if (infojson_written) {
+        std::string json;
+        write_json(ie, json);
+        if (mmrl_write_playlist_files(instance_, json.c_str(), ie_copy_json.c_str(), &download_, 1, nullptr) != MMRL_OK) {
+            report_error(mmrl_last_error(instance_));
+            return std::nullopt;
+        }
     }
     forceprint("playlist", ie);
     if (std::optional<std::string> err = run_exec("playlist", ie)) {

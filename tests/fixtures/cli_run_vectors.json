@@ -1929,6 +1929,229 @@
   },
   {
    "args": [
+    "--write-info-json",
+    "--write-description",
+    "--write-thumbnail",
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[info] Writing playlist metadata as JSON to: PLone.info.json",
+    "[info] There's no playlist description to write",
+    "[info] There are no playlist thumbnails to download",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[info] There's no video description to write",
+    "[info] There are no video thumbnails to download",
+    "[info] Writing video metadata as JSON to: a.info.json",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[info] There's no video description to write",
+    "[info] There are no video thumbnails to download",
+    "[info] Writing video metadata as JSON to: b.info.json",
+    "[download] Destination: b.mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[info] There's no video description to write",
+    "[info] There are no video thumbnails to download",
+    "[info] Writing video metadata as JSON to: c.info.json",
+    "[download] Destination: c.mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[info] Writing updated playlist metadata as JSON to: PLone.info.json",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "PLone.info.json": "{\"_type\": \"playlist\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"id\": \"PLone\", \"playlist_count\": 3, \"title\": \"Playlist one\", \"uploader\": \"Local Uploader\", \"webpage_url\": \"http://localhost:18765/site/pl/one\", \"webpage_url_basename\": \"one\", \"webpage_url_domain\": \"localhost:18765\"}",
+    "a.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"a\", \"duration\": 127, \"duration_string\": \"2:07\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video a\", \"height\": 360, \"id\": \"a\", \"n_entries\": 3, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 1, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video a\", \"upload_date\": \"20230214\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 970, \"webpage_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "a.mp4": 5392,
+    "b.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"b\", \"duration\": 128, \"duration_string\": \"2:08\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9600000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9600000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/b.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video b\", \"height\": 360, \"id\": \"b\", \"n_entries\": 3, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 2, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video b\", \"upload_date\": \"20230315\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/b.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 980, \"webpage_url\": \"http://localhost:18765/site/v/b\", \"webpage_url_basename\": \"b\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "b.mp4": 5429,
+    "c.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"c\", \"duration\": 129, \"duration_string\": \"2:09\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9675000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9675000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/c.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video c\", \"height\": 360, \"id\": \"c\", \"n_entries\": 3, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 3, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video c\", \"upload_date\": \"20230416\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/c.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 990, \"webpage_url\": \"http://localhost:18765/site/v/c\", \"webpage_url_basename\": \"c\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "c.mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--write-info-json",
+    "--no-write-playlist-metafiles",
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[info] Writing video metadata as JSON to: a.info.json",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[info] Writing video metadata as JSON to: b.info.json",
+    "[download] Destination: b.mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[info] Writing video metadata as JSON to: c.info.json",
+    "[download] Destination: c.mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "a.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"a\", \"duration\": 127, \"duration_string\": \"2:07\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video a\", \"height\": 360, \"id\": \"a\", \"n_entries\": 3, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 1, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video a\", \"upload_date\": \"20230214\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 970, \"webpage_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "a.mp4": 5392,
+    "b.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"b\", \"duration\": 128, \"duration_string\": \"2:08\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9600000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9600000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/b.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video b\", \"height\": 360, \"id\": \"b\", \"n_entries\": 3, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 2, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video b\", \"upload_date\": \"20230315\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/b.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 980, \"webpage_url\": \"http://localhost:18765/site/v/b\", \"webpage_url_basename\": \"b\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "b.mp4": 5429,
+    "c.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"c\", \"duration\": 129, \"duration_string\": \"2:09\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9675000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9675000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/c.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video c\", \"height\": 360, \"id\": \"c\", \"n_entries\": 3, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 3, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video c\", \"upload_date\": \"20230416\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/c.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 990, \"webpage_url\": \"http://localhost:18765/site/v/c\", \"webpage_url_basename\": \"c\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "c.mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--write-info-json",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-o",
+    "pl_infojson:pl/%(playlist_id)s-%(n_entries)s",
+    "-I",
+    "2",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[info] Writing playlist metadata as JSON to: pl/PLone-1.info.json",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[info] Writing video metadata as JSON to: b.info.json",
+    "[download] Destination: b.mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[info] Writing updated playlist metadata as JSON to: pl/PLone-1.info.json",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "b.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"b\", \"duration\": 128, \"duration_string\": \"2:08\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9600000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9600000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/b.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video b\", \"height\": 360, \"id\": \"b\", \"n_entries\": 1, \"playlist\": \"Playlist one\", \"playlist_count\": 3, \"playlist_id\": \"PLone\", \"playlist_index\": 2, \"playlist_title\": \"Playlist one\", \"playlist_uploader\": \"Local Uploader\", \"playlist_webpage_url\": \"http://localhost:18765/site/pl/one\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video b\", \"upload_date\": \"20230315\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/b.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 980, \"webpage_url\": \"http://localhost:18765/site/v/b\", \"webpage_url_basename\": \"b\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "b.mp4": 5429,
+    "pl/PLone-1.info.json": "{\"_type\": \"playlist\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"id\": \"PLone\", \"playlist_count\": 3, \"title\": \"Playlist one\", \"uploader\": \"Local Uploader\", \"webpage_url\": \"http://localhost:18765/site/pl/one\", \"webpage_url_basename\": \"one\", \"webpage_url_domain\": \"localhost:18765\"}"
+   }
+  },
+  {
+   "args": [
+    "--write-info-json",
+    "--no-clean-info-json",
+    "--flat-playlist",
+    "-o",
+    "infojson:",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[info] Writing playlist metadata as JSON to: Playlist one [PLone].info.json",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[download] Downloading item 2 of 3",
+    "[download] Downloading item 3 of 3",
+    "[info] Writing updated playlist metadata as JSON to: Playlist one [PLone].info.json",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Playlist one [PLone].info.json": "{\"_type\": \"playlist\", \"entries\": [{\"_type\": \"url\", \"id\": \"a\", \"ie_key\": \"Localsite\", \"title\": \"Video a\", \"url\": \"http://localhost:18765/site/v/a\"}, {\"_type\": \"url\", \"id\": \"b\", \"ie_key\": \"Localsite\", \"title\": \"Video b\", \"url\": \"http://localhost:18765/site/v/b\"}, {\"_type\": \"url\", \"id\": \"c\", \"ie_key\": \"Localsite\", \"title\": \"Video c\", \"url\": \"http://localhost:18765/site/v/c\"}], \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"id\": \"PLone\", \"original_url\": \"http://localhost:18765/site/pl/one\", \"playlist_count\": 3, \"release_year\": null, \"title\": \"Playlist one\", \"uploader\": \"Local Uploader\", \"webpage_url\": \"http://localhost:18765/site/pl/one\", \"webpage_url_basename\": \"one\", \"webpage_url_domain\": \"localhost:18765\"}"
+   }
+  },
+  {
+   "args": [
+    "--write-info-json",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--write-info-json",
+    "--no-overwrites",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-o",
+    "infojson:",
+    "--skip-download",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {
+    "PLone.info.json": "{}"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[info] Playlist metadata is already present",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "PLone.info.json": "{}"
+   }
+  },
+  {
+   "args": [
     "--exec",
     "echo %(id)q",
     "http://localhost:18765/site/v/a"
