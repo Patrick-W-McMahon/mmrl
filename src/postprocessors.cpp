@@ -1401,5 +1401,164 @@ Files xattr_metadata(Context &c, Value &info) {
     return {};
 }
 
+Value playlist_infodict(const Value &playlist) {
+    auto get = [&](const char *key) {
+        const Value *v = playlist.find(key);
+        return v ? *v : Value();
+    };
+    auto truthy = [](const Value &v) {
+        return !(v.type() == Value::Type::Null || (v.is_string() && v.as_string().empty()));
+    };
+    Value out = Value::object();
+    out.set("playlist_count", get("playlist_count"));
+    out.set("playlist", truthy(get("title")) ? get("title") : get("id"));
+    out.set("playlist_id", get("id"));
+    out.set("playlist_title", get("title"));
+    out.set("playlist_uploader", get("uploader"));
+    out.set("playlist_uploader_id", get("uploader_id"));
+    out.set("playlist_channel", get("channel"));
+    out.set("playlist_channel_id", get("channel_id"));
+    out.set("playlist_webpage_url", get("webpage_url"));
+    const Value url = get("webpage_url");
+    if (url.is_string() && !url.as_string().empty()) {
+        out.set("webpage_url", url);
+        /* url_basename and get_domain. */
+        std::string rest = url.as_string();
+        if (std::size_t scheme = rest.find("://"); scheme != std::string::npos) rest = rest.substr(scheme + 3);
+        rest = rest.substr(0, rest.find_first_of("?#"));
+        std::size_t slash = rest.find('/');
+        std::string host = rest.substr(0, slash);
+        std::string path = slash == std::string::npos ? std::string() : rest.substr(slash);
+        while (!path.empty() && path.back() == '/') path.pop_back();
+        out.set("webpage_url_basename", Value::string(path.substr(path.rfind('/') + 1)));
+        if (std::size_t at = host.rfind('@'); at != std::string::npos) host = host.substr(at + 1);
+        if (host.compare(0, 4, "www.") == 0) host = host.substr(4);
+        out.set("webpage_url_domain", Value::string(host));
+    }
+    out.set("playlist_index", Value::integer(0));
+    std::int64_t last = 0;
+    if (const Value *req = playlist.find("requested_entries"); req && req->type() == Value::Type::Array) {
+        for (const Value &i : req->items()) {
+            if (i.is_number()) last = std::max(last, static_cast<std::int64_t>(i.as_double()));
+        }
+    }
+    out.set("__last_playlist_index", Value::integer(last));
+    out.set("extractor", get("extractor"));
+    out.set("extractor_key", get("extractor_key"));
+    return out;
+}
+
+Files concat_playlist(Context &c, Value &info, bool only_multi_video) {
+    FFmpeg f(c, "Concat");
+    if (!restrict_to(f, info, true, true, false)) return {};
+    static const Value no_entries = Value::array();
+    const Value *entries_v = info.find("entries");
+    const Value &entries = entries_v && entries_v->type() == Value::Type::Array ? *entries_v : no_entries;
+    auto truthy = [](const Value &e) {
+        switch (e.type()) {
+            case Value::Type::Null: return false;
+            case Value::Type::Object: return !e.members().empty();
+            case Value::Type::Array: return !e.items().empty();
+            case Value::Type::String: return !e.as_string().empty();
+            case Value::Type::Bool: return e.as_bool();
+            default: return e.as_double() != 0;
+        }
+    };
+    bool any = false;
+    for (const Value &e : entries.items()) any = any || truthy(e);
+    const auto type = str(info, "_type");
+    if (!any || (only_multi_video && (!type || *type != "multi_video"))) return {};
+    auto first_download = [](const Value &e) -> const Value * {
+        if (e.type() != Value::Type::Object) return nullptr;
+        const Value *reqs = e.find("requested_downloads");
+        if (!reqs || reqs->type() != Value::Type::Array || reqs->items().empty()) return nullptr;
+        return &reqs->items()[0];
+    };
+    for (const Value &e : entries.items()) {
+        if (e.type() != Value::Type::Object) continue;
+        const Value *reqs = e.find("requested_downloads");
+        if (reqs && reqs->type() == Value::Type::Array && reqs->items().size() > 1) {
+            throw PostProcessingError{"Concatenation is not supported when downloading multiple separate formats"};
+        }
+    }
+    std::vector<std::string> in_files;
+    for (const Value &e : entries.items()) {
+        const Value *d = first_download(e);
+        if (!d || d->type() != Value::Type::Object) continue;
+        if (const Value *fp = d->find("filepath"); fp && fp->type() != Value::Type::Null) in_files.push_back(python_str(*fp));
+    }
+    if (in_files.size() < entries.items().size()) throw PostProcessingError{"Aborting concatenation because some downloads failed"};
+
+    /* traverse_obj's first path with any result: the downloads' ext, else the entries'. */
+    std::vector<Value> exts;
+    for (const Value &e : entries.items()) {
+        const Value *d = first_download(e);
+        if (!d || d->type() != Value::Type::Object) continue;
+        if (const Value *x = d->find("ext"); x && x->type() != Value::Type::Null) exts.push_back(*x);
+    }
+    if (exts.empty()) {
+        for (const Value &e : entries.items()) {
+            if (e.type() != Value::Type::Object) continue;
+            if (const Value *x = e.find("ext"); x && x->type() != Value::Type::Null) exts.push_back(*x);
+        }
+    }
+    bool same_ext = !exts.empty();
+    for (const Value &x : exts) same_ext = same_ext && python_str(x) == python_str(exts[0]);
+    const Value ext = same_ext ? exts[0] : Value::string("mkv");
+
+    /* ChainMap({'ext': ...}, info, _playlist_infodict(info)): info wins over the playlist fields. */
+    Value fields = playlist_infodict(info);
+    for (const auto &m : info.members()) fields.set(m.first, m.second);
+    fields.set("ext", ext);
+    if (!c.prepare_filename) throw PostProcessingError{"Concatenating a playlist needs the download's output template"};
+    const std::string out_file = c.prepare_filename(fields, "pl_video");
+
+    std::error_code ec;
+    fs::path parent = path_from_utf8(out_file).parent_path();
+    if (!parent.empty()) fs::create_directories(parent, ec);
+    if (ec) throw PostProcessingError{"Unable to create directory " + path_to_utf8(parent) + ": " + ec.message()};
+
+    Files files_to_delete;
+    if (in_files.size() == 1) {
+        if (fs::weakly_canonical(path_from_utf8(in_files[0]), ec) != fs::weakly_canonical(path_from_utf8(out_file), ec)) {
+            f.to_screen("Moving \"" + in_files[0] + "\" to \"" + out_file + "\"");
+        }
+        replace_file(in_files[0], out_file);
+    } else {
+        /* Every file is probed before they are compared, as yt-dlp does. */
+        std::vector<std::vector<std::string>> all_codecs;
+        for (std::size_t i = 0; i < in_files.size(); ++i) {
+            std::vector<std::string> codecs;
+            const Value meta = f.get_metadata_object(in_files[i]);
+            if (const Value *streams = meta.find("streams"); streams && streams->type() == Value::Type::Array) {
+                for (const Value &st : streams->items()) {
+                    if (st.type() != Value::Type::Object) continue;
+                    if (const Value *n = st.find("codec_name"); n && n->type() != Value::Type::Null) codecs.push_back(python_str(*n));
+                }
+            }
+            std::string joined;
+            for (const auto &name : codecs) joined += (joined.empty() ? "" : ", ") + name;
+            f.debug("Codecs = " + joined);
+            all_codecs.push_back(std::move(codecs));
+        }
+        for (const auto &codecs : all_codecs) {
+            if (codecs != all_codecs[0]) {
+                throw PostProcessingError{"The files have different streams/codecs and cannot be concatenated. "
+                                          "Either select different formats or --recode-video them to a common format"};
+            }
+        }
+        f.to_screen("Concatenating " + std::to_string(in_files.size()) + " files; Destination: " + out_file);
+        f.concat_files(in_files, out_file);
+        files_to_delete = in_files;
+    }
+    Value download = Value::object();
+    download.set("filepath", Value::string(out_file));
+    download.set("ext", ext);
+    Value downloads = Value::array();
+    downloads.push(std::move(download));
+    info.set("requested_downloads", std::move(downloads));
+    return files_to_delete;
+}
+
 }  // namespace pp
 }  // namespace mmrl

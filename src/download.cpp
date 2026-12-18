@@ -1197,6 +1197,65 @@ mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selectio
     }
 }
 
+mmrl_status mmrl_concat_playlist(mmrl_instance *instance, const char *playlist_json, const char *template_json,
+                                 const mmrl_download_options *download_options, const mmrl_postprocess_options *options,
+                                 int only_multi_video, char **out_playlist_json) {
+    if (out_playlist_json) *out_playlist_json = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::string &error = instance->last_error;
+    error.clear();
+    using namespace mmrl;
+    Value info, extra = Value::object();
+    if (!playlist_json || !read_json(playlist_json, info) || !info.is_object()) {
+        error = "playlist_json must be a JSON object";
+        return MMRL_ERR_INVALID_ARGUMENT;
+    }
+    if (template_json && (!read_json(template_json, extra) || !extra.is_object())) {
+        error = "template_json must be a JSON object";
+        return MMRL_ERR_INVALID_ARGUMENT;
+    }
+    try {
+        Options o = read_options(download_options);
+        const OutputNaming naming = naming_of(o);
+        PrepareFilename prepare = [&extra, &naming](const Value &fields, const std::string &type) {
+            Value merged = extra;
+            for (const auto &m : fields.members()) merged.set(m.first, m.second);
+            return prepare_output_filename(merged, type, naming);
+        };
+        concat_playlist(info, options, prepare, only_multi_video != 0);
+        if (out_playlist_json) {
+            std::string json;
+            write_json(info, json);
+            char *copy = static_cast<char *>(std::malloc(json.size() + 1));
+            if (!copy) {
+                error = "out of memory";
+                return MMRL_ERR_OUT_OF_MEMORY;
+            }
+            std::memcpy(copy, json.c_str(), json.size() + 1);
+            *out_playlist_json = copy;
+        }
+        return MMRL_OK;
+    } catch (const pp::PostProcessingError &e) {
+        error = e.message;
+        return MMRL_ERR_POSTPROCESS;
+    } catch (const pp::Cancelled &) {
+        error = "post-processing was cancelled";
+        return MMRL_ERR_CANCELLED;
+    } catch (const Error &e) {
+        error = e.what();
+        return e.status();
+    } catch (const std::bad_alloc &) {
+        error = "out of memory";
+        return MMRL_ERR_OUT_OF_MEMORY;
+    } catch (const std::filesystem::filesystem_error &e) {
+        error = e.what();
+        return MMRL_ERR_IO;
+    } catch (const std::exception &e) {
+        error = e.what();
+        return MMRL_ERR_INTERNAL;
+    }
+}
+
 mmrl_status mmrl_write_playlist_files(mmrl_instance *instance, const char *playlist_json, const char *template_json,
                                       const mmrl_download_options *options, int updated, int *out_info_json_written) {
     if (out_info_json_written) *out_info_json_written = 0;

@@ -616,6 +616,26 @@ MMRL_API void mmrl_postprocess_options_init(mmrl_postprocess_options *options);
  */
 MMRL_API mmrl_status mmrl_postprocess(mmrl_instance *instance, mmrl_download *download, const mmrl_postprocess_options *options);
 
+/*
+ * Added in ABI 9. --concat-playlist: yt-dlp's FFmpegConcat, run once a
+ * playlist is done. playlist_json is the playlist with its entries as they
+ * were downloaded: each entry's requested_downloads[0] has its filepath and
+ * ext. With only_multi_video (the default policy, "multi_video"), only a
+ * playlist whose _type is "multi_video" is joined. The joined file is named
+ * by the "pl_video" output template of download_options, filled from the
+ * playlist and its playlist_* fields; template_json (may be NULL) adds
+ * fields the playlist lacks, such as epoch. One file is moved there; more
+ * are joined with ffmpeg's concat demuxer and then deleted, unless
+ * MMRL_PP_KEEP_VIDEO is set. On success *out_playlist_json (if not NULL)
+ * is the playlist with requested_downloads set to the joined file; free it
+ * with mmrl_free_string. Fails with MMRL_ERR_POSTPROCESS and yt-dlp's
+ * message when the files can't be joined.
+ */
+MMRL_API mmrl_status mmrl_concat_playlist(mmrl_instance *instance, const char *playlist_json, const char *template_json,
+                                          const mmrl_download_options *download_options,
+                                          const mmrl_postprocess_options *options, int only_multi_video,
+                                          char **out_playlist_json);
+
 
 #ifdef __cplusplus
 }

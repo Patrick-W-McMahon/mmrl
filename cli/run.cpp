@@ -526,6 +526,7 @@ private:
     std::vector<mmrl_metadata_action> c_actions_;
     std::map<std::string, std::vector<std::string>> exec_;
     std::optional<std::string> pending_format_error_;
+    std::optional<bool> concat_playlist_; /* --concat-playlist: whether only multi_video playlists are joined. */
     mmrl_select_options select_{};
     mmrl_download_options download_{};
     mmrl_postprocess_options pp_{};
@@ -852,6 +853,10 @@ void Runner::build_options() {
     }
     if (flag("keepvideo")) pf |= MMRL_PP_KEEP_VIDEO;
     if (const Value *r = find_pp(params_, "FFmpegVideoRemuxer")) pp_.remux_video = keep(str_of(r->find("preferedformat")));
+    if (const Value *c = find_pp(params_, "FFmpegConcat")) {
+        const Value *only = c->find("only_multi_video");
+        concat_playlist_ = only && truthy(only);
+    }
     if (const Value *r = find_pp(params_, "FFmpegVideoConvertor")) pp_.recode_video = keep(str_of(r->find("preferedformat")));
     if (const Value *e = find_pp(params_, "FFmpegEmbedSubtitle")) {
         pf |= MMRL_PP_EMBED_SUBS;
@@ -1628,6 +1633,29 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
         }
     }
     forceprint("playlist", ie);
+    if (concat_playlist_ && !flag("simulate") && !flag("skip_download")) {
+        /* FFmpegConcat runs before Exec, which is always the last postprocessor of a stage. */
+        std::string json;
+        write_json(ie, json);
+        Value template_fields = Value::object();
+        prepare_for_template(template_fields);
+        std::string template_json;
+        write_json(template_fields, template_json);
+        char *out = nullptr;
+        mmrl_status st = mmrl_concat_playlist(instance_, json.c_str(), template_json.c_str(), &download_, &pp_,
+                                              *concat_playlist_ ? 1 : 0, &out);
+        if (st == MMRL_OK) {
+            if (out) {
+                Value updated;
+                if (read_json(out, updated) && updated.is_object()) ie = std::move(updated);
+                mmrl_free_string(out);
+            }
+        } else {
+            /* run_pp: with -i the error is reported and the playlist goes on. */
+            report_error(mmrl_last_error(instance_));
+            if (!ignore_all_errors()) return std::nullopt;
+        }
+    }
     if (std::optional<std::string> err = run_exec("playlist", ie)) {
         report_error(*err);
         return std::nullopt;

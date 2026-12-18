@@ -11,7 +11,8 @@ No real ffmpeg runs. Every program call goes to a fake that answers the way
 the test case says, and that the C++ test copies:
   - "ffprobe -show_streams FILE" prints case["probe"][basename(FILE)], or
     case["probe"]["*"], with exit code 0.
-  - "ffprobe ... -print_format json FILE" prints case["probe_json"].
+  - "ffprobe ... -print_format json FILE" prints case["probe_json"], or, when that is an
+    object, case["probe_json"][basename(FILE)].
   - "ffmpeg -i FILE" (the audio codec fallback) prints case["ffmpeg_i"] to
     stderr with exit code 1.
   - Any other ffmpeg run fails with case["fail"] when the case has one, and
@@ -30,6 +31,7 @@ from yt_dlp import YoutubeDL
 from yt_dlp.options import parseOpts
 from yt_dlp.postprocessor.common import PostProcessingError
 from yt_dlp.postprocessor.ffmpeg import (
+    FFmpegConcatPP,
     FFmpegExtractAudioPP,
     FFmpegFixupDuplicateMoovPP,
     FFmpegFixupDurationPP,
@@ -80,7 +82,10 @@ def fake_run(cls, cmd, *args, **kwargs):
     STATE['commands'].append(cmd)
     if cmd[0] == 'ffprobe':
         if '-print_format' in cmd:
-            return case.get('probe_json', '{}'), '', 0
+            pj = case.get('probe_json', '{}')
+            if isinstance(pj, dict):
+                pj = pj.get(os.path.basename(cmd[-1][len('file:'):]), '{}')
+            return pj, '', 0
         name = os.path.basename(cmd[-1][len('file:'):])
         probe = case.get('probe', {})
         return probe.get(name, probe.get('*', '')), '', 0
@@ -149,6 +154,8 @@ def make_pp(case, ydl):
         return FFmpegThumbnailsConvertorPP(ydl, a['mapping'])
     if pp == 'EmbedThumbnail':
         return EmbedThumbnailPP(ydl, a.get('already_have', False))
+    if pp == 'Concat':
+        return FFmpegConcatPP(ydl, a.get('only_multi_video', False))
     raise ValueError(pp)
 
 
@@ -633,6 +640,53 @@ case('embed thumbnail fails', 'EmbedThumbnail', thumbs_info(['Clip [abc].jpg']),
      probe_json=PIC0, fail={'code': 1, 'err': 'Error\n'})
 case('embed thumbnail with args', 'EmbedThumbnail', thumbs_info(['Clip [abc].webp']), ['Clip [abc].mp4', 'Clip [abc].webp'],
      probe_json=PIC0, ppa=['EmbedThumbnail:-loglevel error', 'ThumbnailsConvertor:-q:v 2'])
+
+# ---- Concatenating a playlist (--concat-playlist)
+def pl_entry(vid, ext='mp4', **extra):
+    e = {'id': vid, 'title': 'Video ' + vid, 'ext': ext,
+         'requested_downloads': [{'filepath': '{DIR}/' + vid + '.' + ext, 'ext': ext}]}
+    e.update(extra)
+    return e
+
+
+def playlist(entries, kind='playlist', **extra):
+    p = {'_type': kind, 'id': 'PL1', 'title': 'List', 'webpage_url': 'https://example.com/list/PL1',
+         'extractor': 'example', 'extractor_key': 'Example', 'entries': entries}
+    p.update(extra)
+    return p
+
+
+PROBE_H264 = '{"streams": [{"codec_name": "h264"}, {"codec_name": "aac"}]}'
+PROBE_VP9 = '{"streams": [{"codec_name": "vp9"}, {"codec_name": "opus"}]}'
+case('concat three files', 'Concat', playlist([pl_entry('a'), pl_entry('b'), pl_entry('c')]),
+     ['a.mp4', 'b.mp4', 'c.mp4'], probe_json=PROBE_H264)
+case('concat a multi_video only', 'Concat', playlist([pl_entry('a'), pl_entry('b')], 'multi_video'),
+     ['a.mp4', 'b.mp4'], probe_json=PROBE_H264, args={'only_multi_video': True})
+case('concat skips a plain playlist with multi_video', 'Concat', playlist([pl_entry('a'), pl_entry('b')]),
+     ['a.mp4', 'b.mp4'], args={'only_multi_video': True})
+case('concat one file is moved', 'Concat', playlist([pl_entry('a')]), ['a.mp4'])
+case('concat mixed extensions make mkv', 'Concat', playlist([pl_entry('a'), pl_entry('b', 'webm')]),
+     ['a.mp4', 'b.webm'], probe_json=PROBE_H264)
+case('concat different codecs', 'Concat', playlist([pl_entry('a'), pl_entry('b'), pl_entry('c')]),
+     ['a.mp4', 'b.mp4', 'c.mp4'], probe_json={'a.mp4': PROBE_H264, 'b.mp4': PROBE_VP9, 'c.mp4': PROBE_H264})
+case('concat with a failed download', 'Concat', playlist([pl_entry('a'), None, pl_entry('c')]), ['a.mp4', 'c.mp4'])
+case('concat with no file for an entry', 'Concat', playlist([pl_entry('a'), {'id': 'b', 'ext': 'mp4'}]), ['a.mp4'])
+case('concat several formats', 'Concat',
+     playlist([pl_entry('a'), dict(pl_entry('b'), requested_downloads=[{'filepath': '{DIR}/b.f1.mp4', 'ext': 'mp4'},
+                                                                      {'filepath': '{DIR}/b.f2.m4a', 'ext': 'm4a'}])]),
+     ['a.mp4'])
+case('concat no entries', 'Concat', playlist([]), [])
+case('concat only empty entries', 'Concat', playlist([None, {}]), [])
+case('concat entry ext when downloads have none', 'Concat',
+     playlist([dict(pl_entry('a'), requested_downloads=[{'filepath': '{DIR}/a.mp4'}]),
+               dict(pl_entry('b', 'mkv'), requested_downloads=[{'filepath': '{DIR}/b.mkv'}])]),
+     ['a.mp4', 'b.mkv'], probe_json=PROBE_H264)
+case('concat ffmpeg fails', 'Concat', playlist([pl_entry('a'), pl_entry('b')]), ['a.mp4', 'b.mp4'],
+     probe_json=PROBE_H264, fail={'err': 'concat.txt: Invalid data found when processing input\n', 'code': 1})
+case('concat with postprocessor args', 'Concat', playlist([pl_entry('a'), pl_entry('b')]), ['a.mp4', 'b.mp4'],
+     probe_json=PROBE_H264, ppa=['Concat+ffmpeg_o:-threads 2'])
+case('concat title from id', 'Concat', playlist([pl_entry('a'), pl_entry('b')], title=None), ['a.mp4', 'b.mp4'],
+     probe_json=PROBE_H264)
 
 # ---- Versions
 case('old ffmpeg warns', 'FixupStretched', single('mp4', stretched_ratio=2), ['Clip [abc].mp4'],

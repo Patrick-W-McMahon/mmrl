@@ -160,6 +160,11 @@ Files modify_chapters(Context &c, Value &info, const ChapterRemoval &removal, bo
 Files split_chapters(Context &c, Value &info, bool force_keyframes);
 /* XAttrMetadataPP: --xattrs, the Dublin Core and XDG extended attributes. */
 Files xattr_metadata(Context &c, Value &info);
+/* FFmpegConcatPP: --concat-playlist. info is the playlist, its entries as downloaded; the
+   output is named by c.prepare_filename(..., "pl_video"). Sets info["requested_downloads"]. */
+Files concat_playlist(Context &c, Value &info, bool only_multi_video);
+/* YoutubeDL._playlist_infodict(ie_result): the playlist_* fields a playlist's templates see. */
+Value playlist_infodict(const Value &playlist);
 
 /* YoutubeDL._delete_downloaded_files: removes each file once, in order, and drops it from
    info["__files_to_move"]. With message, says "Deleting original file X (pass -k to keep)". */

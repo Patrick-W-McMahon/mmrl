@@ -144,7 +144,9 @@ struct Fake {
         r.exit_code = 0;
         if (cmd[0] == "ffprobe") {
             if (std::find(cmd.begin(), cmd.end(), "-print_format") != cmd.end()) {
-                r.out = str(c, "probe_json", "{}");
+                const Value *pj = c.find("probe_json");
+                if (pj && pj->is_object()) r.out = str(*pj, base_name(after_file_prefix(cmd.back())).c_str(), "{}");
+                else r.out = str(c, "probe_json", "{}");
                 return r;
             }
             const Value *probe = c.find("probe");
@@ -216,6 +218,15 @@ void check_case(const Value &c, const fs::path &root, int index) {
     ctx.keep_video = flag(c, "keep_video");
     ctx.no_post_overwrites = flag(c, "no_post_overwrites");
     ctx.infojson_temp_name = [&dir](const Value &) { return dir + "/Clip [abc].info.json.temp"; };
+    /* The generator's -o "DIR/%(title)s [%(id)s].%(ext)s". */
+    ctx.prepare_filename = [&dir](const Value &fields, const std::string &) {
+        auto field = [&](const char *key) {
+            const Value *v = fields.find(key);
+            if (!v || v->type() == Value::Type::Null) return std::string("NA");
+            return v->is_string() ? v->as_string() : json(*v);
+        };
+        return dir + "/" + field("title") + " [" + field("id") + "]." + field("ext");
+    };
     ctx.write_infojson = [](const Value &, const std::string &path) {
         std::ofstream out(mmrl::path_from_utf8(path), std::ios::binary);
         out << "{}";
@@ -257,6 +268,7 @@ void check_case(const Value &c, const fs::path &root, int index) {
         else if (pp == "EmbedSubtitle") files = mmrl::pp::embed_subtitle(ctx, info, flag(args, "already_have"));
         else if (pp == "ThumbnailsConvertor") files = mmrl::pp::thumbnails_convertor(ctx, info, str(args, "mapping"));
         else if (pp == "EmbedThumbnail") files = mmrl::pp::embed_thumbnail(ctx, info, flag(args, "already_have"));
+        else if (pp == "Concat") files = mmrl::pp::concat_playlist(ctx, info, flag(args, "only_multi_video"));
         else {
             fail("postprocessor", name, "a known postprocessor", pp);
             return;

@@ -2152,6 +2152,324 @@
   },
   {
    "args": [
+    "--concat-playlist",
+    "always",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-I",
+    "1",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[Concat] Moving \"{DIR}/a.mp4\" to \"PLone.mp4\"",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "PLone.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-o",
+    "pl_video:joined/%(playlist_id)s-%(playlist_count)s.%(ext)s",
+    "-I",
+    "2",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: b.mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[Concat] Moving \"{DIR}/b.mp4\" to \"joined/PLone-3.mp4\"",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "joined/PLone-3.mp4": 5429
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-I",
+    "1",
+    "--exec",
+    "playlist:echo %(requested_downloads.0.filepath)q",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[Concat] Moving \"{DIR}/a.mp4\" to \"PLone.mp4\"",
+    "[Exec] Executing command: echo PLone.mp4",
+    "PLone.mp4",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "PLone.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "--skip-download",
+    "-I",
+    "1",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "multi_video",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-I",
+    "1",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "a.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "never",
+    "-o",
+    "%(id)s.%(ext)s",
+    "-I",
+    "1",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "a.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "-i",
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/pl/mixed"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/mixed",
+    "[download] Downloading playlist: Playlist mixed",
+    "[localsite] Playlist Playlist mixed: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: c.mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist mixed"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found",
+    "ERROR: Aborting concatenation because some downloads failed"
+   ],
+   "files": {
+    "a.mp4": 5392,
+    "c.mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "-i",
+    "-o",
+    "%(id)s.%(ext)s",
+    "--exec",
+    "playlist:echo done",
+    "http://localhost:18765/site/pl/mixed"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/mixed",
+    "[download] Downloading playlist: Playlist mixed",
+    "[localsite] Playlist Playlist mixed: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: c.mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[Exec] Executing command: echo done",
+    "done",
+    "[download] Finished downloading playlist: Playlist mixed"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found",
+    "ERROR: Aborting concatenation because some downloads failed"
+   ],
+   "files": {
+    "a.mp4": 5392,
+    "c.mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--concat-playlist",
+    "always",
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/pl/mixed"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/mixed",
+    "[download] Downloading playlist: Playlist mixed",
+    "[localsite] Playlist Playlist mixed: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: c.mp4",
+    "[download] 100% of    5.34KiB in T"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found",
+    "ERROR: Aborting concatenation because some downloads failed"
+   ],
+   "files": {
+    "a.mp4": 5392,
+    "c.mp4": 5466
+   }
+  },
+  {
+   "args": [
     "--exec",
     "echo %(id)q",
     "http://localhost:18765/site/v/a"

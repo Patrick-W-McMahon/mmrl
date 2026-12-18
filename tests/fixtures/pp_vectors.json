@@ -11753,6 +11753,1562 @@
    }
   },
   {
+   "name": "concat three files",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "title": "Video c",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/c.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4",
+    "c.mp4"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.mp4",
+     "{DIR}/b.mp4",
+     "{DIR}/c.mp4"
+    ],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "c",
+       "title": "Video c",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/c.mp4",
+         "ext": "mp4"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/List [PL1].mp4",
+       "ext": "mp4"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/c.mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/List [PL1].mp4.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/List [PL1].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 3 files; Destination: {DIR}/List [PL1].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mp4",
+     "a.mp4",
+     "b.mp4",
+     "c.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat a multi_video only",
+   "pp": "Concat",
+   "info": {
+    "_type": "multi_video",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "args": {
+    "only_multi_video": true
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.mp4",
+     "{DIR}/b.mp4"
+    ],
+    "info": {
+     "_type": "multi_video",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.mp4",
+         "ext": "mp4"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/List [PL1].mp4",
+       "ext": "mp4"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/List [PL1].mp4.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/List [PL1].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 2 files; Destination: {DIR}/List [PL1].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mp4",
+     "a.mp4",
+     "b.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat skips a plain playlist with multi_video",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4"
+   ],
+   "args": {
+    "only_multi_video": true
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.mp4",
+         "ext": "mp4"
+        }
+       ]
+      }
+     ]
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "a.mp4",
+     "b.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat one file is moved",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/List [PL1].mp4",
+       "ext": "mp4"
+      }
+     ]
+    },
+    "commands": [],
+    "logs": [
+     [
+      "info",
+      "[Concat] Moving \"{DIR}/a.mp4\" to \"{DIR}/List [PL1].mp4\""
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat mixed extensions make mkv",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "webm",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.webm",
+        "ext": "webm"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.webm"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.mp4",
+     "{DIR}/b.webm"
+    ],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "webm",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.webm",
+         "ext": "webm"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/List [PL1].mkv",
+       "ext": "mkv"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.webm"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/List [PL1].mkv.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/List [PL1].mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 2 files; Destination: {DIR}/List [PL1].mkv"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mkv",
+     "a.mp4",
+     "b.webm"
+    ]
+   }
+  },
+  {
+   "name": "concat different codecs",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "title": "Video c",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/c.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4",
+    "c.mp4"
+   ],
+   "probe_json": {
+    "a.mp4": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+    "b.mp4": "{\"streams\": [{\"codec_name\": \"vp9\"}, {\"codec_name\": \"opus\"}]}",
+    "c.mp4": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}"
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "The files have different streams/codecs and cannot be concatenated. Either select different formats or --recode-video them to a common format",
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/c.mp4"
+     ]
+    ],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "a.mp4",
+     "b.mp4",
+     "c.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat with a failed download",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     null,
+     {
+      "id": "c",
+      "title": "Video c",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/c.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "c.mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Aborting concatenation because some downloads failed",
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "a.mp4",
+     "c.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat with no file for an entry",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "ext": "mp4"
+     }
+    ]
+   },
+   "files": [
+    "a.mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Aborting concatenation because some downloads failed",
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "a.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat several formats",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.f1.mp4",
+        "ext": "mp4"
+       },
+       {
+        "filepath": "{DIR}/b.f2.m4a",
+        "ext": "m4a"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "Concatenation is not supported when downloading multiple separate formats",
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": [
+     "a.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat no entries",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": []
+   },
+   "files": [],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": []
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": []
+   }
+  },
+  {
+   "name": "concat only empty entries",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     null,
+     {}
+    ]
+   },
+   "files": [],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      null,
+      {}
+     ]
+    },
+    "commands": [],
+    "logs": [],
+    "meta": [],
+    "dir": []
+   }
+  },
+  {
+   "name": "concat entry ext when downloads have none",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mkv",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mkv"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mkv"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.mp4",
+     "{DIR}/b.mkv"
+    ],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "mkv",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.mkv"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/List [PL1].mkv",
+       "ext": "mkv"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mkv"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/List [PL1].mkv.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/List [PL1].mkv"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 2 files; Destination: {DIR}/List [PL1].mkv"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mkv",
+     "a.mp4",
+     "b.mkv"
+    ]
+   }
+  },
+  {
+   "name": "concat ffmpeg fails",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "fail": {
+    "err": "concat.txt: Invalid data found when processing input\n",
+    "code": 1
+   },
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "error": "concat.txt: Invalid data found when processing input",
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/List [PL1].mp4.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/List [PL1].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 2 files; Destination: {DIR}/List [PL1].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mp4.concat",
+     "a.mp4",
+     "b.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat with postprocessor args",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": "List",
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "ppa": [
+    "Concat+ffmpeg_o:-threads 2"
+   ],
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.mp4",
+     "{DIR}/b.mp4"
+    ],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": "List",
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.mp4",
+         "ext": "mp4"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/List [PL1].mp4",
+       "ext": "mp4"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/List [PL1].mp4.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-movflags",
+      "+faststart",
+      "-threads",
+      "2",
+      "file:{DIR}/List [PL1].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 2 files; Destination: {DIR}/List [PL1].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "List [PL1].mp4",
+     "a.mp4",
+     "b.mp4"
+    ]
+   }
+  },
+  {
+   "name": "concat title from id",
+   "pp": "Concat",
+   "info": {
+    "_type": "playlist",
+    "id": "PL1",
+    "title": null,
+    "webpage_url": "https://example.com/list/PL1",
+    "extractor": "example",
+    "extractor_key": "Example",
+    "entries": [
+     {
+      "id": "a",
+      "title": "Video a",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/a.mp4",
+        "ext": "mp4"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "title": "Video b",
+      "ext": "mp4",
+      "requested_downloads": [
+       {
+        "filepath": "{DIR}/b.mp4",
+        "ext": "mp4"
+       }
+      ]
+     }
+    ]
+   },
+   "files": [
+    "a.mp4",
+    "b.mp4"
+   ],
+   "probe_json": "{\"streams\": [{\"codec_name\": \"h264\"}, {\"codec_name\": \"aac\"}]}",
+   "tools": {
+    "version": "6.1.1",
+    "probe": true,
+    "fdk": false,
+    "setts": true,
+    "needs_adtstoasc": false
+   },
+   "expect": {
+    "files_to_delete": [
+     "{DIR}/a.mp4",
+     "{DIR}/b.mp4"
+    ],
+    "info": {
+     "_type": "playlist",
+     "id": "PL1",
+     "title": null,
+     "webpage_url": "https://example.com/list/PL1",
+     "extractor": "example",
+     "extractor_key": "Example",
+     "entries": [
+      {
+       "id": "a",
+       "title": "Video a",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/a.mp4",
+         "ext": "mp4"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "title": "Video b",
+       "ext": "mp4",
+       "requested_downloads": [
+        {
+         "filepath": "{DIR}/b.mp4",
+         "ext": "mp4"
+        }
+       ]
+      }
+     ],
+     "requested_downloads": [
+      {
+       "filepath": "{DIR}/NA [PL1].mp4",
+       "ext": "mp4"
+      }
+     ]
+    },
+    "commands": [
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/a.mp4"
+     ],
+     [
+      "ffprobe",
+      "-hide_banner",
+      "-show_format",
+      "-show_streams",
+      "-print_format",
+      "json",
+      "file:{DIR}/b.mp4"
+     ],
+     [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "repeat+info",
+      "-hide_banner",
+      "-nostdin",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      "file:{DIR}/NA [PL1].mp4.concat",
+      "-map",
+      "0",
+      "-dn",
+      "-ignore_unknown",
+      "-c",
+      "copy",
+      "-c:s",
+      "mov_text",
+      "-movflags",
+      "+faststart",
+      "file:{DIR}/NA [PL1].mp4"
+     ]
+    ],
+    "logs": [
+     [
+      "info",
+      "[Concat] Concatenating 2 files; Destination: {DIR}/NA [PL1].mp4"
+     ]
+    ],
+    "meta": [],
+    "dir": [
+     "NA [PL1].mp4",
+     "a.mp4",
+     "b.mp4"
+    ]
+   }
+  },
+  {
    "name": "old ffmpeg warns",
    "pp": "FixupStretched",
    "info": {

@@ -411,6 +411,13 @@ namespace mmrl {
 bool valid_header_name(std::string_view name);
 bool valid_header_value(std::string_view value);
 constexpr std::size_t kMaxHeaders = 256;
+
+/* yt-dlp's prepare_filename(info, type). */
+using PrepareFilename = std::function<std::string(const Value &, const std::string &)>;
+/* --concat-playlist: FFmpegConcat on a finished playlist, then run_pp's deletion (postprocess.cpp).
+   Throws pp::PostProcessingError and pp::Cancelled. */
+void concat_playlist(Value &playlist, const mmrl_postprocess_options *options, const PrepareFilename &prepare_filename,
+                     bool only_multi_video);
 }  // namespace mmrl
 
 #endif

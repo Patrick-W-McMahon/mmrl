@@ -177,16 +177,14 @@ private:
     pp::Context &c_;
 };
 
-void postprocess(mmrl_download &d, const PpOptions &o) {
-    if (d.skipped) return; /* yt-dlp runs no postprocessors with --skip-download. */
-    pp::Context c;
+/* The context every postprocessor runs in: logging, ffmpeg and ffprobe, -k and --ppa. */
+void setup_context(pp::Context &c, const PpOptions &o, std::string &running_key) {
     if (o.log) {
         c.log = [&o](pp::Level level, const std::string &msg) {
             mmrl_log_level l = level == pp::Level::Info ? MMRL_LOG_INFO : level == pp::Level::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG;
             o.log(o.log_user_data, l, msg.c_str());
         };
     }
-    std::string running_key;
     c.run = [&](const std::vector<std::string> &argv) {
         StopFn stop;
         if (o.hook) {
@@ -203,6 +201,13 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
     c.no_post_overwrites = (o.flags & MMRL_PP_NO_POST_OVERWRITES) != 0;
     running_key = "ffmpeg";
     c.tools = pp::find_tools(o.ffmpeg_location, c.run, c.log);
+}
+
+void postprocess(mmrl_download &d, const PpOptions &o) {
+    if (d.skipped) return; /* yt-dlp runs no postprocessors with --skip-download. */
+    pp::Context c;
+    std::string running_key;
+    setup_context(c, o, running_key);
     if (d.prepare_filename) {
         c.infojson_temp_name = [&d](const Value &i) {
             std::string name = d.prepare_filename(i, "infojson");
@@ -398,6 +403,27 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
 }
 
 }  // namespace
+
+void concat_playlist(Value &playlist, const mmrl_postprocess_options *options, const PrepareFilename &prepare_filename,
+                     bool only_multi_video) {
+    if (only_multi_video) {
+        /* The default policy: most playlists aren't multi_video, so look for no ffmpeg then. */
+        const Value *type = playlist.find("_type");
+        if (!type || !type->is_string() || type->as_string() != "multi_video") return;
+    }
+    PpOptions o = read_options(options);
+    pp::Context c;
+    std::string running_key;
+    setup_context(c, o, running_key);
+    c.prepare_filename = prepare_filename;
+    /* run_pp for FFmpegConcat. */
+    running_key = "Concat";
+    if (o.hook && o.hook(o.hook_user_data, "Concat", MMRL_PP_STARTED)) throw pp::Cancelled{};
+    pp::Files files = pp::concat_playlist(c, playlist, only_multi_video);
+    if (o.hook && o.hook(o.hook_user_data, "Concat", MMRL_PP_FINISHED)) throw pp::Cancelled{};
+    pp::finish_files(c, playlist, files);
+}
+
 }  // namespace mmrl
 
 extern "C" {
