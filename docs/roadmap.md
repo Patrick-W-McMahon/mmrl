@@ -39,7 +39,7 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`, and `--list-subs` in the CLI | 6b, 7 |
 | Files beside the video | Thumbnails, description, info JSON, internet shortcuts | Done in the API: `--write-thumbnail`, `--write-all-thumbnails`, `--convert-thumbnails`, `--embed-thumbnail`, `--write-description`, `--write-info-json`, `--write-link` and its kinds, `--skip-download` | 6b |
 | Comments and live chat | Download as JSON | Comments done, from an adapter's `comments` function. Live chat comes with the site adapters that need it | 6c, 9 |
-| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, yt-dlp's download loop, listing, `--exec` and playlist files. The [options table](options.md) shows each option's status; the downloader options still to act on come in 7d | 7, 7d |
+| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, yt-dlp's download loop, listing, `--exec` and playlist files. The [options table](options.md) shows each option's status; the downloader options still to act on come in 7e | 7, 7e |
 | Config files | Global, user and portable config, `--config-locations`, aliases | Done: yt-dlp's search order under `mmrl.conf` names | 7 |
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Done, with yt-dlp's filter language and messages | 7 |
 | Progress | Progress output and templates, quiet and verbose modes | Done: yt-dlp's progress lines, `--newline`, `--progress-template`, `-q`, `--verbose`. Colors are planned | 7 |
@@ -170,7 +170,7 @@ Known differences from yt-dlp:
 
 ### 7. The `mmrl` command (in progress)
 
-Milestone 7 comes in four parts.
+Milestone 7 comes in five parts.
 
 #### 7a. Options and configuration files (done)
 
@@ -206,7 +206,7 @@ Known differences from yt-dlp:
 - `-j` and `-J` leave out `http_headers` (milestone 8) and yt-dlp's private `__` fields. Keys come in MMRL's order, since Lua tables keep none.
 - With several `--match-filters`, the skip message lists them in the order given; yt-dlp keeps them in a set and lists them in no fixed order.
 - `--lazy-playlist` prints and numbers as yt-dlp does, but MMRL still reads the playlist's pages before it starts.
-- Progress lines have no colors yet and `--sleep-requests` is not applied (7d).
+- Progress lines have no colors yet (7e), and `--sleep-requests` is not applied (milestone 9, with the extractor messages).
 
 #### 7c. The rest of the command (done)
 
@@ -222,9 +222,26 @@ Known differences from yt-dlp:
 - The `post_process` stage of `--exec` runs after MMRL has moved the file, and `before_dl` runs before the files beside the video are written; yt-dlp does both the other way round.
 - The info JSON leaves out `http_headers` until milestone 8.
 
-#### 7d. The remaining downloader options (next)
+#### 7d. Retries, waits and file details (done)
 
-- The options that are read and checked but not acted on yet, each marked "Not yet (7d)" in the [options table](options.md): concurrent fragments (`-N`), `--download-sections`, `--trim-filenames`, `--mtime`, `--check-formats`, `--sleep-requests` and `--sleep-subtitles`, `--retry-sleep`, `--file-access-retries`, `--throttled-rate`, the buffer options, `--keep-fragments`, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
+- `--retry-sleep` for `http` and `fragment` retries (a number, `linear=` or `exp=`), with yt-dlp's messages: `[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...`, `Sleeping 0.50 seconds ...` and `Giving up after 10 retries`. Like yt-dlp, a fragment is retried first by the HTTP downloader (server errors and failed connections, `-R`) and then by the fragment downloader (other errors, `--fragment-retries`), and only server errors (5xx) are retried for a plain download.
+- The fragment downloaders print what yt-dlp prints: `[hlsnative] Downloading m3u8 manifest`, `Total fragments: N`, the destination before the first fragment, `fragment not found; Skipping fragment N ...` and `fragment N not found, unable to continue`. The `.ytdl` state file is written in yt-dlp's own format, so either program can resume the other's download.
+- `--keep-fragments` leaves each fragment beside the download as `NAME.part-FragN`, as it came from the server.
+- `--sleep-subtitles` waits before each subtitle download. Subtitles are now downloaded as yt-dlp downloads them, with a destination line, progress, resuming (`Resuming download at byte N`) and `--mtime`.
+- `--trim-filenames` shortens file names as yt-dlp does, counting characters and keeping up to two extensions.
+- `--mtime` (and `--compat-options mtime-by-default`) gives each file the time in the server's `Last-Modified` header, read as yt-dlp reads it; fragmented downloads take the newest fragment's time.
+- A new library error, `MMRL_ERR_DOWNLOAD`, and log level, `MMRL_LOG_ERROR`, carry the downloader's own error messages.
+- Checked against yt-dlp: 135 command lines run by yt-dlp and by `mmrl` against the same test site, which now also serves subtitles and images, fails some requests on purpose and serves an HLS stream; and 25 `Last-Modified` dates read by yt-dlp's own date code.
+
+Known differences from yt-dlp:
+
+- A failed connection's message is worded by MMRL's transport, not Python's.
+- `--retry-sleep` for `file_access` and `extractor` is read and checked, but those retries come later.
+- `--sleep-requests` moves to milestone 9, with the extractor messages it goes with.
+
+#### 7e. The remaining downloader options (next)
+
+- The options that are read and checked but not acted on yet, each marked "Not yet (7e)" in the [options table](options.md): concurrent fragments (`-N`), `--download-sections`, `--check-formats`, `--file-access-retries`, `--throttled-rate`, the buffer options, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
 
 ### 8. Authentication and cookies
 

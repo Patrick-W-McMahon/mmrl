@@ -43,12 +43,12 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--no-flat-playlist` | Same |  |
 | `--live-from-start` | Same |  |
 | `--no-live-from-start` | Same |  |
-| `--wait-for-video` | Not yet | Read and checked (7d). |
-| `--no-wait-for-video` | Not yet | Read and checked (7d). |
+| `--wait-for-video` | Not yet | Read and checked (7e). |
+| `--no-wait-for-video` | Not yet | Read and checked (7e). |
 | `--mark-watched` | Not yet | Read and checked (milestone 9). |
 | `--no-mark-watched` | Not yet | Read and checked (milestone 9). |
-| `--no-colors`, `--no-colours` | Not yet | Read and checked; output has no colors yet (7d). |
-| `--color` | Not yet | Read and checked; output has no colors yet (7d). |
+| `--no-colors`, `--no-colours` | Not yet | Read and checked; output has no colors yet (7e). |
+| `--color` | Not yet | Read and checked; output has no colors yet (7e). |
 | `--compat-options` | Differs | Every name is accepted; the ones that change what mmrl does are listed in the roadmap. |
 | `--alias` | Same |  |
 | `-t`, `--preset-alias` | Same |  |
@@ -114,34 +114,34 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 
 | Option | mmrl | Notes |
 | --- | --- | --- |
-| `-N`, `--concurrent-fragments` | Not yet | Read and checked; fragments are downloaded one at a time (7d). |
+| `-N`, `--concurrent-fragments` | Not yet | Read and checked; fragments are downloaded one at a time (7e). |
 | `-r`, `--limit-rate`, `--rate-limit` | Same |  |
-| `--throttled-rate` | Not yet | Read and checked (7d). |
+| `--throttled-rate` | Not yet | Read and checked (7e). |
 | `-R`, `--retries` | Same |  |
-| `--file-access-retries` | Not yet | Read and checked (7d). |
+| `--file-access-retries` | Not yet | Read and checked (7e). |
 | `--fragment-retries` | Same |  |
 | `--retry-sleep` | Differs | Waits between http and fragment retries as yt-dlp; file_access and extractor retries come later. |
 | `--skip-unavailable-fragments`, `--no-abort-on-unavailable-fragments` | Same |  |
 | `--abort-on-unavailable-fragments`, `--no-skip-unavailable-fragments` | Same |  |
 | `--keep-fragments` | Same |  |
 | `--no-keep-fragments` | Same |  |
-| `--buffer-size` | Not yet | Read and checked (7d). |
-| `--resize-buffer` | Not yet | Read and checked (7d). |
-| `--no-resize-buffer` | Not yet | Read and checked (7d). |
+| `--buffer-size` | Not yet | Read and checked (7e). |
+| `--resize-buffer` | Not yet | Read and checked (7e). |
+| `--no-resize-buffer` | Not yet | Read and checked (7e). |
 | `--http-chunk-size` | Same |  |
-| `--test` | Not yet | Read and checked (7d). |
+| `--test` | Not yet | Read and checked (7e). |
 | `--playlist-reverse` | Same |  |
 | `--no-playlist-reverse` | Same |  |
 | `--playlist-random` | Same |  |
 | `--lazy-playlist` | Same |  |
 | `--no-lazy-playlist` | Same |  |
-| `--hls-prefer-native` | Not yet | Read and checked; mmrl always downloads HLS itself (7d). |
-| `--hls-prefer-ffmpeg` | Not yet | Read and checked; mmrl always downloads HLS itself (7d). |
-| `--hls-use-mpegts` | Not yet | Read and checked (7d). |
-| `--no-hls-use-mpegts` | Not yet | Read and checked (7d). |
-| `--download-sections` | Not yet | Read and checked; whole files are downloaded (7d). |
-| `--downloader`, `--external-downloader` | Not yet | Read and checked; mmrl always downloads itself (7d). |
-| `--downloader-args`, `--external-downloader-args` | Not yet | Read and checked (7d). |
+| `--hls-prefer-native` | Not yet | Read and checked; mmrl always downloads HLS itself (7e). |
+| `--hls-prefer-ffmpeg` | Not yet | Read and checked; mmrl always downloads HLS itself (7e). |
+| `--hls-use-mpegts` | Not yet | Read and checked (7e). |
+| `--no-hls-use-mpegts` | Not yet | Read and checked (7e). |
+| `--download-sections` | Not yet | Read and checked; whole files are downloaded (7e). |
+| `--downloader`, `--external-downloader` | Not yet | Read and checked; mmrl always downloads itself (7e). |
+| `--downloader-args`, `--external-downloader-args` | Not yet | Read and checked (7e). |
 
 ## Filesystem Options
 
@@ -149,7 +149,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | --- | --- | --- |
 | `-a`, `--batch-file` | Same |  |
 | `--no-batch-file` | Same |  |
-| `--id` | Not yet | Read and checked (7d). |
+| `--id` | Not yet | Read and checked (7e). |
 | `-P`, `--paths` | Same |  |
 | `-o`, `--output` | Same |  |
 | `--output-na-placeholder` | Same |  |
@@ -235,27 +235,27 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--newline` | Same |  |
 | `--no-progress` | Same |  |
 | `--progress` | Same |  |
-| `--console-title` | Not yet | Read and checked (7d). |
+| `--console-title` | Not yet | Read and checked (7e). |
 | `--progress-template` | Same |  |
 | `--progress-delta` | Same |  |
 | `-v`, `--verbose` | Same |  |
 | `--dump-pages` | Not yet | Read and checked (milestone 9). |
 | `--write-pages` | Not yet | Read and checked (milestone 9). |
 | `--load-pages` | Not yet | Read and checked (milestone 9). |
-| `--print-traffic` | Not yet | Read and checked (7d). |
+| `--print-traffic` | Not yet | Read and checked (7e). |
 
 ## Workarounds
 
 | Option | mmrl | Notes |
 | --- | --- | --- |
-| `--encoding` | Not yet | Read and checked; output is always UTF-8 (7d). |
+| `--encoding` | Not yet | Read and checked; output is always UTF-8 (7e). |
 | `--legacy-server-connect` | Not yet | Read and checked (milestone 8). |
 | `--no-check-certificates` | Not yet | Read and checked; certificates are always checked for now (milestone 8). |
 | `--prefer-insecure`, `--prefer-unsecure` | Not yet | Read and checked (milestone 9, with the adapters that offer it). |
 | `--user-agent` | Same |  |
 | `--referer` | Same |  |
 | `--add-headers` | Same |  |
-| `--bidi-workaround` | Not yet | Read and checked (7d). |
+| `--bidi-workaround` | Not yet | Read and checked (7e). |
 | `--sleep-requests` | Not yet | Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages). |
 | `--sleep-interval`, `--min-sleep-interval` | Same |  |
 | `--max-sleep-interval` | Same |  |
@@ -277,9 +277,9 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--all-formats` | Same |  |
 | `--prefer-free-formats` | Same |  |
 | `--no-prefer-free-formats` | Same |  |
-| `--check-formats` | Not yet | Read and checked; formats are not tested before choosing (7d). |
-| `--check-all-formats` | Not yet | Read and checked; formats are not tested before choosing (7d). |
-| `--no-check-formats` | Not yet | Read and checked; formats are not tested before choosing (7d). |
+| `--check-formats` | Not yet | Read and checked; formats are not tested before choosing (7e). |
+| `--check-all-formats` | Not yet | Read and checked; formats are not tested before choosing (7e). |
+| `--no-check-formats` | Not yet | Read and checked; formats are not tested before choosing (7e). |
 | `-F`, `--list-formats` | Same |  |
 | `--list-formats-as-table` | Same |  |
 | `--list-formats-old`, `--no-list-formats-as-table` | Same |  |
@@ -379,8 +379,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | Option | mmrl | Notes |
 | --- | --- | --- |
 | `--extractor-retries` | Not yet | Read and checked (milestone 9). |
-| `--allow-dynamic-mpd`, `--no-ignore-dynamic-mpd` | Not yet | Read and checked (7d). |
-| `--ignore-dynamic-mpd`, `--no-allow-dynamic-mpd` | Not yet | Read and checked (7d). |
-| `--hls-split-discontinuity` | Not yet | Read and checked (7d). |
-| `--no-hls-split-discontinuity` | Not yet | Read and checked (7d). |
+| `--allow-dynamic-mpd`, `--no-ignore-dynamic-mpd` | Not yet | Read and checked (7e). |
+| `--ignore-dynamic-mpd`, `--no-allow-dynamic-mpd` | Not yet | Read and checked (7e). |
+| `--hls-split-discontinuity` | Not yet | Read and checked (7e). |
+| `--no-hls-split-discontinuity` | Not yet | Read and checked (7e). |
 | `--extractor-args` | Not yet | Read and checked; adapters do not read them yet (milestone 9). |
