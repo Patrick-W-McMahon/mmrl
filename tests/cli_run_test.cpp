@@ -20,6 +20,7 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <mutex>
 #include <regex>
 #include <sstream>
 #include <string>
@@ -55,16 +56,19 @@ const char *request_header(const mmrl_fetch_sink *sink, const char *name) {
     return nullptr;
 }
 
-/* Requests seen per /flaky/ path, for the case running now. */
+/* Requests seen per /flaky/ path, for the case running now. With -N, fragments are fetched from several threads. */
 std::map<std::string, int> flaky_requests;
+std::mutex flaky_mutex;
 
 /* The generator's web server. */
 mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     std::string u(url);
     std::string name = u.substr(u.rfind('/') + 1);
-    if (u == std::string(BASE) + "/hls/play.m3u8") {
-        /* As the generator's server: the first segment fails twice, the last always. */
-        static const std::string playlist = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n";
+    if (u == std::string(BASE) + "/hls/play.m3u8" || u == std::string(BASE) + "/hls/n.m3u8") {
+        /* As the generator's server: play.m3u8's first segment fails twice and its last always; n.m3u8's second fails once. */
+        static const std::string play = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n";
+        static const std::string n = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/n1.ts\n#EXTINF:10.0,\n/flaky/1/n2.ts\n#EXTINF:10.0,\n/media/n3.ts\n#EXTINF:10.0,\n/media/n4.ts\n#EXTINF:10.0,\n/media/n5.ts\n#EXT-X-ENDLIST\n";
+        const std::string &playlist = u == std::string(BASE) + "/hls/play.m3u8" ? play : n;
         mmrl_fetch_sink_set_status(sink, 200);
         mmrl_fetch_sink_add_header(sink, "Content-Type", "application/vnd.apple.mpegurl");
         mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(playlist.size()).c_str());
@@ -73,7 +77,12 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     }
     static const std::regex flaky_re("^http://[^/]+/flaky/(\\d+)/");
     std::smatch fm;
-    if (std::regex_search(u, fm, flaky_re) && ++flaky_requests[u] <= std::stoi(fm[1].str())) {
+    bool fail = false;
+    if (std::regex_search(u, fm, flaky_re)) {
+        std::lock_guard<std::mutex> lock(flaky_mutex);
+        fail = ++flaky_requests[u] <= std::stoi(fm[1].str());
+    }
+    if (fail) {
         mmrl_fetch_sink_set_status(sink, 503);
         mmrl_fetch_sink_add_header(sink, "Content-Length", "0");
         return MMRL_OK;

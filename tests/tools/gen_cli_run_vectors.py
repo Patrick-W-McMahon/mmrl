@@ -36,6 +36,8 @@ def media(name):
 
 FAILURES = {}  # Requests seen per /flaky/ path, for the case running now.
 # The hls video's playlist: the first segment fails twice, the last always.
+# The hlsn video's playlist: five segments, the second fails once (for -N).
+PLAYLIST_N = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/n1.ts\n#EXTINF:10.0,\n/flaky/1/n2.ts\n#EXTINF:10.0,\n/media/n3.ts\n#EXTINF:10.0,\n/media/n4.ts\n#EXTINF:10.0,\n/media/n5.ts\n#EXT-X-ENDLIST\n'
 PLAYLIST = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n'
 
 
@@ -47,8 +49,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.rsplit('/', 1)[-1]
-        if self.path == '/hls/play.m3u8':
-            body = PLAYLIST.encode()
+        if self.path in ('/hls/play.m3u8', '/hls/n.m3u8'):
+            body = (PLAYLIST if self.path == '/hls/play.m3u8' else PLAYLIST_N).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/vnd.apple.mpegurl')
             self.send_header('Content-Length', str(len(body)))
@@ -236,6 +238,12 @@ CASES = [
     (['--fixup', 'never', '--fragment-retries', '1', '--abort-on-unavailable-fragments', V + 'hls'], {}),
     (['--fixup', 'never', '--keep-fragments', '-R', '0', V + 'hls'], {}),
     (['--fixup', 'never', '--keep-fragments', '--no-part', '-R', '3', V + 'hls'], {}),
+    # Fragments fetched at once.
+    (['--fixup', 'never', '-N', '3', V + 'hlsn'], {}),
+    (['--fixup', 'never', '-N', '2', '--keep-fragments', '--retry-sleep', '0.01', V + 'hlsn'], {}),
+    (['--fixup', 'never', '-N', '4', V + 'hlsn'], {'Video hlsn [hlsn].mp4.part': '0123456789' * 10,
+     'Video hlsn [hlsn].mp4.ytdl': '{"downloader": {"current_fragment": {"index": 2}, "extra_state": {}}}'}),
+    (['--fixup', 'never', '-N', '3', '--mtime', '-o', '%(id)s.%(ext)s', V + 'hlsn'], {}),
 ]
 
 

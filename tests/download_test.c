@@ -5,6 +5,13 @@
  */
 #include "mmrl/mmrl.h"
 
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
+#include <pthread.h>
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -204,7 +211,30 @@ static mmrl_status serve_fixture(mmrl_fetch_sink *sink, const char *name) {
     return s;
 }
 
+/* With concurrent_fragments, the library calls the fetch callback from several threads, so requests are served one at a time. */
+#ifdef _WIN32
+static CRITICAL_SECTION fetch_lock;
+static void init_fetch_lock(void) { InitializeCriticalSection(&fetch_lock); }
+static void lock_fetch(void) { EnterCriticalSection(&fetch_lock); }
+static void unlock_fetch(void) { LeaveCriticalSection(&fetch_lock); }
+#else
+static pthread_mutex_t fetch_lock = PTHREAD_MUTEX_INITIALIZER;
+static void init_fetch_lock(void) {}
+static void lock_fetch(void) { pthread_mutex_lock(&fetch_lock); }
+static void unlock_fetch(void) { pthread_mutex_unlock(&fetch_lock); }
+#endif
+
+static mmrl_status serve_request(void *user_data, const char *url, mmrl_fetch_sink *sink);
+
 static mmrl_status fake_fetch(void *user_data, const char *url, mmrl_fetch_sink *sink) {
+    mmrl_status s;
+    lock_fetch();
+    s = serve_request(user_data, url, sink);
+    unlock_fetch();
+    return s;
+}
+
+static mmrl_status serve_request(void *user_data, const char *url, mmrl_fetch_sink *sink) {
     const char *path;
     const char *range = request_header(sink, "Range");
     (void)user_data;
@@ -713,6 +743,56 @@ static void test_dash(void) {
     remove_outputs("Clip dash-gap [dash-gap].mp4");
     o.flags = MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT;
     CHECK_STATUS(download("dash-gap", &o, &d), MMRL_ERR_DOWNLOAD);
+}
+
+/* Fragments fetched at once (-N) come out the same, in order. */
+static void test_concurrent_fragments(void) {
+    const char *all = "[init][fragment one][fragment two][fragment three]";
+    buffer expected = read_fixture("hls-expected.bin");
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char state[1024];
+
+    remove_outputs("Clip hls [hls].mp4");
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    o.concurrent_fragments = 3;
+    CHECK_STATUS(download("hls", &o, &d), MMRL_OK);
+    CHECK(expected.data && same_file("Clip hls [hls].mp4", expected.data, expected.size));
+    CHECK(srv.key_requests == 1);
+    CHECK(log.finished == 1 && log.last_fragment_count == 3);
+    mmrl_download_free(d);
+    free(expected.data);
+
+    remove_outputs("Clip dash [dash].mp4");
+    reset_server();
+    memset(&log, 0, sizeof log);
+    CHECK_STATUS(download("dash", &o, &d), MMRL_OK);
+    CHECK(same_file("Clip dash [dash].mp4", (const unsigned char *)all, strlen(all)));
+    mmrl_download_free(d);
+
+    /* Stopped after two fragments, the threads stop and the next call finishes the file. */
+    remove_outputs("Clip dash [dash].mp4");
+    reset_server();
+    memset(&log, 0, sizeof log);
+    log.cancel_at_fragment = 2;
+    CHECK_STATUS(download("dash", &o, &d), MMRL_ERR_CANCELLED);
+    out_path(state, sizeof state, "Clip dash [dash].mp4.ytdl");
+    CHECK(file_exists(state));
+    log.cancel_at_fragment = 0;
+    CHECK_STATUS(download("dash", &o, &d), MMRL_OK);
+    CHECK(same_file("Clip dash [dash].mp4", (const unsigned char *)all, strlen(all)));
+    CHECK(!file_exists(state));
+    mmrl_download_free(d);
+
+    /* A missing fragment is still skipped in its place. */
+    remove_outputs("Clip dash-gap [dash-gap].mp4");
+    o.fragment_retries = 1;
+    CHECK_STATUS(download("dash-gap", &o, &d), MMRL_OK);
+    CHECK(same_file("Clip dash-gap [dash-gap].mp4", (const unsigned char *)"[init][fragment two]", 20));
+    mmrl_download_free(d);
 }
 
 static unsigned long be32(const unsigned char *p) {
@@ -1447,6 +1527,7 @@ int main(void) {
     char dir[1024];
     mmrl_config config;
     unsigned i;
+    init_fetch_lock();
     for (i = 0; i < BIG_SIZE; ++i) big[i] = (unsigned char)((i * 7u + 3u) ^ (i >> 8));
 
     mmrl_config_init(&config);
@@ -1465,6 +1546,7 @@ int main(void) {
     test_failures();
     test_merge();
     test_hls();
+    test_concurrent_fragments();
     test_dash();
     test_ism();
     test_postprocess_options();

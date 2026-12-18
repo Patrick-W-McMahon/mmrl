@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 10u
+#define MMRL_ABI_VERSION 11u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -502,6 +502,15 @@ typedef struct mmrl_download_options {
     double sleep_subtitles;              /* --sleep-subtitles: seconds to wait before downloading each subtitle. */
     mmrl_retry_sleep retry_sleep_http;     /* --retry-sleep http:EXPR */
     mmrl_retry_sleep retry_sleep_fragment; /* --retry-sleep fragment:EXPR */
+    /*
+     * Added in ABI 11. -N: how many fragments of an HLS, DASH or Smooth
+     * Streaming download are fetched at once. 0 or 1: one at a time (the
+     * default). With more, the instance's fetch callback is called from
+     * several threads at once, and the log callback from more than one
+     * thread, though never from two at the same time. The progress callback
+     * is always called from the thread that started the download.
+     */
+    unsigned int concurrent_fragments;
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

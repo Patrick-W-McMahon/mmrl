@@ -10,14 +10,18 @@
 #include <cstddef>
 #include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <exception>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iterator>
 #include <map>
+#include <mutex>
 #include <new>
 #include <optional>
 #include <string>
@@ -129,6 +133,7 @@ struct Options {
     double sleep_subtitles = 0;                       /* --sleep-subtitles */
     mmrl_retry_sleep retry_sleep_http{};              /* --retry-sleep */
     mmrl_retry_sleep retry_sleep_fragment{};
+    unsigned int concurrent_fragments = 1;            /* -N */
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -189,6 +194,7 @@ Options read_options(const mmrl_download_options *in) {
     if (in->sleep_subtitles > 0) o.sleep_subtitles = in->sleep_subtitles;
     o.retry_sleep_http = in->retry_sleep_http;
     o.retry_sleep_fragment = in->retry_sleep_fragment;
+    o.concurrent_fragments = std::max(1u, in->concurrent_fragments);
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
         if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
@@ -352,9 +358,10 @@ private:
 
     mmrl_status fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
                       mmrl_fetch_sink &sink);
+    /* status, when given, gets the HTTP status, or 0 when no response came. */
     std::string fetch_body(const std::string &url, std::size_t max_bytes,
                            std::optional<std::pair<long long, long long>> range = std::nullopt,
-                           std::optional<std::string> *last_modified = nullptr);
+                           std::optional<std::string> *last_modified = nullptr, int *status = nullptr);
     /* try_utime: gives the file the Last-Modified time; the time, or nothing when there is none. */
     std::optional<long long> update_time(const std::string &filename, const std::optional<std::string> &last_modified);
 
@@ -375,14 +382,16 @@ private:
                                              std::optional<std::pair<long long, long long>> range,
                                              std::optional<std::string> *last_modified);
     void say(const std::string &line, mmrl_log_level level = MMRL_LOG_INFO) const {
-        if (opt_.log) opt_.log(opt_.log_user_data, level, line.c_str());
+        if (!opt_.log) return;
+        std::lock_guard<std::mutex> lock(log_mutex_); /* Fragments fetched at once (-N) all report. */
+        opt_.log(opt_.log_user_data, level, line.c_str());
     }
 
     mmrl_instance &inst_;
     bool real_download_ = false;
     const Options &opt_;
     TransportConfig transport_;
-    int last_status_ = 0; /* fetch_body's last HTTP status; 0 when no response came. */
+    mutable std::mutex log_mutex_;
 
     /* Progress for the file being written. */
     mmrl_progress progress_{};
@@ -421,15 +430,15 @@ std::optional<long long> Job::update_time(const std::string &filename, const std
 }
 
 std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::optional<std::pair<long long, long long>> range,
-                            std::optional<std::string> *last_modified) {
+                            std::optional<std::string> *last_modified, int *http_status) {
     mmrl_fetch_sink sink;
     sink.max_bytes = max_bytes;
     std::vector<std::pair<std::string, std::string>> headers;
     if (range) headers.emplace_back("Range", "bytes=" + std::to_string(range->first) + "-" + std::to_string(range->second - 1));
-    last_status_ = 0;
+    if (http_status) *http_status = 0;
     mmrl_status status = fetch(url, headers, sink);
     if (sink.overflow) throw Error(MMRL_ERR_LIMIT, "the response from " + url + " is too large");
-    if (status == MMRL_OK) last_status_ = sink.status;
+    if (status == MMRL_OK && http_status) *http_status = sink.status;
     if (status != MMRL_OK) {
         throw Error(MMRL_ERR_FETCH, "fetching " + url + " failed" + (sink.error.empty() ? "" : ": " + sink.error));
     }
@@ -489,12 +498,13 @@ std::optional<std::string> Job::fragment_body(const std::string &url, std::size_
                                               std::optional<std::pair<long long, long long>> range,
                                               std::optional<std::string> *last_modified) {
     for (unsigned int count = 1;; ++count) {
+        int status = 0;
         try {
-            return fetch_body(url, max_bytes, range, last_modified);
+            return fetch_body(url, max_bytes, range, last_modified, &status);
         } catch (const Error &e) {
             if (e.status() == MMRL_ERR_LIMIT) throw;
             /* HttpFD retries server errors and failed connections; any other error goes to the fragment's retries. */
-            if (last_status_ != 0 && !retryable_status(last_status_)) throw;
+            if (status != 0 && !retryable_status(status)) throw;
             if (count > opt_.retries) {
                 std::string msg = e.what();
                 if (count > 1) msg += ". Giving up after " + std::to_string(count - 1) + " retries";
@@ -862,6 +872,73 @@ std::string iv_for(const FragmentSpec &f) {
     return iv;
 }
 
+/*
+ * Fetches fragments on a few threads, as yt-dlp's -N does, and hands the
+ * results back in order. Workers run at most `window` fragments ahead of
+ * the one being taken, so only that many are held in memory.
+ */
+template <typename Result>
+class FragmentPool {
+public:
+    FragmentPool(unsigned int threads, std::size_t count, std::size_t window, std::function<Result(std::size_t)> work)
+        : count_(count), window_(window), work_(std::move(work)), results_(count) {
+        for (unsigned int i = 0; i < threads && i < count; ++i) threads_.emplace_back([this] { run(); });
+    }
+    ~FragmentPool() {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            stop_ = true;
+        }
+        wake_.notify_all();
+        for (std::thread &t : threads_) t.join();
+    }
+    FragmentPool(const FragmentPool &) = delete;
+    FragmentPool &operator=(const FragmentPool &) = delete;
+
+    /* The i-th result, in order; waits for it. */
+    Result take(std::size_t i) {
+        std::unique_lock<std::mutex> lock(mutex_);
+        done_.wait(lock, [&] { return results_[i].has_value(); });
+        Result r = std::move(*results_[i]);
+        results_[i].reset();
+        taken_ = i + 1;
+        lock.unlock();
+        wake_.notify_all();
+        return r;
+    }
+
+private:
+    void run() {
+        for (;;) {
+            std::size_t i;
+            {
+                std::unique_lock<std::mutex> lock(mutex_);
+                wake_.wait(lock, [&] { return stop_ || next_ >= count_ || next_ < taken_ + window_; });
+                if (stop_ || next_ >= count_) return;
+                i = next_++;
+            }
+            Result r = work_(i);
+            {
+                std::lock_guard<std::mutex> lock(mutex_);
+                results_[i] = std::move(r);
+            }
+            done_.notify_all();
+        }
+    }
+
+    std::size_t count_;
+    std::size_t window_;
+    std::function<Result(std::size_t)> work_;
+    std::vector<std::optional<Result>> results_;
+    std::vector<std::thread> threads_;
+    std::mutex mutex_;
+    std::condition_variable wake_; /* For the workers. */
+    std::condition_variable done_; /* For the one taking results. */
+    std::size_t next_ = 0;
+    std::size_t taken_ = 0;
+    bool stop_ = false;
+};
+
 void Job::fragments(const MediaCandidate &media, const std::string &filename, bool live) {
     const std::string &protocol = media.protocol;
     std::vector<FragmentSpec> list;
@@ -980,61 +1057,98 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     progress_.fragment_index = static_cast<std::size_t>(state.index);
     progress_.downloaded_bytes = state.part_size;
 
+    /* One fragment, fetched and retried as yt-dlp's download_fragment does; on a worker thread with -N. */
+    struct Fetched {
+        bool got = false;
+        std::string data;
+        std::optional<long long> filetime;
+        std::exception_ptr error;
+    };
+    const std::size_t first_position = static_cast<std::size_t>(state.index);
+    const bool ism_header_at_start = ism_header_written;
+    /* yt-dlp never gives up on an HLS segment it can skip; DASH needs its first one, and so does Smooth Streaming for its header. */
+    auto is_fatal = [&](std::size_t pos) {
+        return abort_on_missing || list[pos].is_init || (protocol == "dash" && pos == 0) ||
+               (protocol == "ism" && !ism_header_at_start && pos == first_position);
+    };
+    auto fetch_fragment = [&](std::size_t pos) {
+        Fetched r;
+        const FragmentSpec &frag = list[pos];
+        const long long frag_number = static_cast<long long>(pos) + 1;
+        try {
+            for (unsigned int attempt = 1;; ++attempt) {
+                try {
+                    std::optional<std::string> modified;
+                    std::optional<std::string> body = fragment_body(frag.url, kMaxFragmentBytes, frag.range, &modified);
+                    if (!body) break; /* yt-dlp's downloader gave up on it: no fragment retries. */
+                    r.data = std::move(*body);
+                    if (opt_.flags & MMRL_DOWNLOAD_KEEP_FRAGMENTS) {
+                        /* yt-dlp downloads each fragment to a file of its own and keeps it, as it came. */
+                        fs::path frag_path = path_from_utf8(filename + (use_part ? ".part" : "") + "-Frag" + std::to_string(frag_number));
+                        std::ofstream frag_out(frag_path, std::ios::binary | std::ios::trunc);
+                        frag_out.write(r.data.data(), static_cast<std::streamsize>(r.data.size()));
+                        if (!frag_out) throw Error(MMRL_ERR_IO, "cannot write " + filename + "-Frag" + std::to_string(frag_number));
+                    }
+                    if (modified) {
+                        std::optional<long long> t = parse_rfc2822_time(*modified);
+                        if (t && *t) r.filetime = *t;
+                    }
+                    r.got = true;
+                    break;
+                } catch (const Error &e) {
+                    if (e.status() == MMRL_ERR_LIMIT || e.status() == MMRL_ERR_IO) throw;
+                    if (!report_retry(e.what(), attempt, opt_.fragment_retries, opt_.retry_sleep_fragment,
+                                      "fragment " + std::to_string(frag_number), is_fatal(pos))) {
+                        break;
+                    }
+                }
+            }
+        } catch (...) {
+            r.error = std::current_exception();
+        }
+        return r;
+    };
+
     for (;;) {
+        /* The fragments of this pass still to fetch, in order. */
+        std::vector<std::size_t> todo;
+        for (std::size_t pos = position; pos < list.size(); ++pos) {
+            if (static_cast<long long>(pos) + 1 > state.index) todo.push_back(pos);
+        }
+        const unsigned int threads = opt_.concurrent_fragments;
+        std::optional<FragmentPool<Fetched>> pool;
+        if (threads > 1 && todo.size() > 1) {
+            pool.emplace(threads, todo.size(), std::size_t(threads) * 2, [&](std::size_t i) { return fetch_fragment(todo[i]); });
+        }
+        std::size_t next_todo = 0;
         for (; position < list.size(); ++position) {
             const FragmentSpec &frag = list[position];
             const long long frag_number = static_cast<long long>(position) + 1;
             if (protocol == "hls" && !frag.is_init) last_sequence = frag.media_sequence;
             if (frag_number <= state.index) continue;
 
-            std::string data;
-            bool got = false;
-            std::string error;
-            /* yt-dlp never gives up on an HLS segment it can skip; DASH needs its first one, and so does Smooth Streaming for its header. */
-            const bool fatal = abort_on_missing || frag.is_init || (protocol == "dash" && position == 0) ||
-                               (protocol == "ism" && !ism_header_written);
-            for (unsigned int attempt = 1;; ++attempt) {
+            Fetched fetched = pool ? pool->take(next_todo) : fetch_fragment(position);
+            ++next_todo;
+            if (fetched.error) std::rethrow_exception(fetched.error);
+            const bool fatal = is_fatal(position);
+            const bool got = fetched.got;
+            std::string data = std::move(fetched.data);
+            /* fragment_filetime: the newest fragment that had a time. With -N, yt-dlp keeps it in a copy it then drops. */
+            if (fetched.filetime && !pool) fragment_filetime = fetched.filetime;
+            if (got && frag.method == "AES-128") {
+                /* decrypt_fragment, as yt-dlp does it, once the fragment is in. */
+                auto key = keys.find(frag.key_uri);
+                if (key == keys.end()) {
+                    std::string k = fetch_body(frag.key_uri, kMaxKeyBytes);
+                    if (k.size() != 16 && k.size() != 24 && k.size() != 32) {
+                        throw Error(MMRL_ERR_FETCH, "the AES-128 key is " + std::to_string(k.size()) + " bytes");
+                    }
+                    key = keys.emplace(frag.key_uri, std::move(k)).first;
+                }
                 try {
-                    std::optional<std::string> modified;
-                    std::optional<std::string> body = fragment_body(frag.url, kMaxFragmentBytes, frag.range, &modified);
-                    if (!body) break; /* yt-dlp's downloader gave up on it: no fragment retries. */
-                    data = std::move(*body);
-                    if (opt_.flags & MMRL_DOWNLOAD_KEEP_FRAGMENTS) {
-                        /* yt-dlp downloads each fragment to a file of its own and keeps it, as it came. */
-                        fs::path frag_path = path_from_utf8(filename + (use_part ? ".part" : "") + "-Frag" + std::to_string(frag_number));
-                        std::ofstream frag_out(frag_path, std::ios::binary | std::ios::trunc);
-                        frag_out.write(data.data(), static_cast<std::streamsize>(data.size()));
-                        if (!frag_out) throw Error(MMRL_ERR_IO, "cannot write " + filename + "-Frag" + std::to_string(frag_number));
-                    }
-                    if (modified) {
-                        /* fragment_filetime: the newest fragment that had a time. */
-                        std::optional<long long> t = parse_rfc2822_time(*modified);
-                        if (t && *t) fragment_filetime = *t;
-                    }
-                    if (frag.method == "AES-128") {
-                        auto key = keys.find(frag.key_uri);
-                        if (key == keys.end()) {
-                            std::string k = fetch_body(frag.key_uri, kMaxKeyBytes);
-                            if (k.size() != 16 && k.size() != 24 && k.size() != 32) {
-                                throw Error(MMRL_ERR_FETCH, "the AES-128 key is " + std::to_string(k.size()) + " bytes");
-                            }
-                            key = keys.emplace(frag.key_uri, std::move(k)).first;
-                        }
-                        try {
-                            data = unpad_pkcs7(aes_cbc_decrypt(data, key->second, iv_for(frag)));
-                        } catch (const std::invalid_argument &e) {
-                            throw Error(MMRL_ERR_FETCH, std::string("cannot decrypt the segment: ") + e.what());
-                        }
-                    }
-                    got = true;
-                    break;
-                } catch (const Error &e) {
-                    if (e.status() == MMRL_ERR_LIMIT) throw;
-                    error = e.what();
-                    if (!report_retry(error, attempt, opt_.fragment_retries, opt_.retry_sleep_fragment,
-                                      "fragment " + std::to_string(frag_number), fatal)) {
-                        break;
-                    }
+                    data = unpad_pkcs7(aes_cbc_decrypt(data, key->second, iv_for(frag)));
+                } catch (const std::invalid_argument &e) {
+                    throw Error(MMRL_ERR_FETCH, std::string("cannot decrypt the segment: ") + e.what());
                 }
             }
             if (!got) {
@@ -1079,6 +1193,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
             }
         }
 
+        pool.reset(); /* Every worker is done before the list grows. */
         if (!growing) break;
         /* A live HLS stream: wait for new segments and take those past the newest one. */
         std::this_thread::sleep_for(std::chrono::duration<double>(std::clamp(target_duration, 1.0, 30.0)));
@@ -1328,6 +1443,7 @@ void mmrl_download_options_init(mmrl_download_options *options) {
     options->retry_sleep_http.limit = -1;
     options->retry_sleep_fragment.limit = -1;
     options->stall_timeout_ms = 20000;
+    options->concurrent_fragments = 1;
 }
 
 mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selection *selection, size_t index,

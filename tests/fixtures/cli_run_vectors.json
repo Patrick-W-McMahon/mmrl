@@ -3457,6 +3457,116 @@
     "Video hls [hls].mp4-Frag1": 7865,
     "Video hls [hls].mp4-Frag2": 7902
    }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "-N",
+    "3",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] 100% of   30.30KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsn [hlsn].mp4": 31030
+   }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "-N",
+    "2",
+    "--keep-fragments",
+    "--retry-sleep",
+    "0.01",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "Sleeping 0.01 seconds ...",
+    "[download] 100% of   30.30KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsn [hlsn].mp4": 31030,
+    "Video hlsn [hlsn].mp4.part-Frag1": 6132,
+    "Video hlsn [hlsn].mp4.part-Frag2": 6169,
+    "Video hlsn [hlsn].mp4.part-Frag3": 6206,
+    "Video hlsn [hlsn].mp4.part-Frag4": 6243,
+    "Video hlsn [hlsn].mp4.part-Frag5": 6280
+   }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "-N",
+    "4",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {
+    "Video hlsn [hlsn].mp4.part": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+    "Video hlsn [hlsn].mp4.ytdl": "{\"downloader\": {\"current_fragment\": {\"index\": 2}, \"extra_state\": {}}}"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] 100% of   18.39KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsn [hlsn].mp4": 18829
+   }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "-N",
+    "3",
+    "--mtime",
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: hlsn.mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] 100% of   30.30KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "hlsn.mp4": 31030
+   }
   }
  ]
 }

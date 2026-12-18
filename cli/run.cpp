@@ -30,6 +30,7 @@
 #include <functional>
 #include <limits>
 #include <map>
+#include <mutex>
 #include <memory>
 #include <set>
 #include <string>
@@ -443,8 +444,11 @@ private:
         }
         else write_debug(msg);
     }
+    /* With -N the library logs from its fragment threads, so output is taken one at a time. */
     static void log_cb(void *user, mmrl_log_level level, const char *msg) {
-        static_cast<Runner *>(user)->library_log(level, msg ? msg : "");
+        auto *self = static_cast<Runner *>(user);
+        std::lock_guard<std::mutex> lock(self->output_mutex_);
+        self->library_log(level, msg ? msg : "");
     }
 
     /* Setting up. */
@@ -503,7 +507,9 @@ private:
 
     /* Progress lines. */
     static int progress_cb(void *user, const mmrl_progress *p) {
-        static_cast<Runner *>(user)->on_progress(*p);
+        auto *self = static_cast<Runner *>(user);
+        std::lock_guard<std::mutex> lock(self->output_mutex_);
+        self->on_progress(*p);
         return 0;
     }
     void on_progress(const mmrl_progress &p);
@@ -544,6 +550,7 @@ private:
     bool progress_printed_ = false;
     std::chrono::steady_clock::time_point progress_next_{};
     const Value *progress_info_ = nullptr;
+    std::mutex output_mutex_;
 };
 
 /* ---- Setting up ---- */
@@ -838,6 +845,9 @@ void Runner::build_options() {
     download_.flags = df;
     download_.retries = retries_of(param("retries"), 10);
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);
+    if (std::optional<double> n = num_of(param("concurrent_fragment_downloads")); n && *n >= 1) {
+        download_.concurrent_fragments = static_cast<unsigned int>(std::min(*n, 1024.0));
+    }
     download_.rate_limit = bytes_of(param("ratelimit"));
     download_.http_chunk_size = bytes_of(param("http_chunk_size"));
     download_.min_filesize = bytes_of(param("min_filesize"));

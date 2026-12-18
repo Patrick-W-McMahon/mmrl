@@ -107,9 +107,11 @@ foreach(target mmrl_static mmrl_shared)
     if(mmrl_transport STREQUAL "CURL")
         target_link_libraries(${target} PRIVATE CURL::libcurl)
     elseif(mmrl_transport STREQUAL "WINHTTP")
-        find_package(Threads REQUIRED) # The request timeout runs on a timer thread.
-        target_link_libraries(${target} PRIVATE winhttp Threads::Threads)
+        target_link_libraries(${target} PRIVATE winhttp)
     endif()
+    # Fragments are fetched on threads with -N, and WinHTTP's request timeout runs on a timer thread.
+    find_package(Threads REQUIRED)
+    target_link_libraries(${target} PRIVATE Threads::Threads)
 endforeach()
 target_compile_definitions(mmrl_shared PRIVATE MMRL_BUILD_SHARED INTERFACE MMRL_USE_SHARED)
 
@@ -138,6 +140,8 @@ if(BUILD_TESTING)
         add_executable(mmrl_download_${flavor} tests/download_test.c)
         target_compile_definitions(mmrl_download_${flavor} PRIVATE
             MMRL_TEST_OUTPUT="${CMAKE_CURRENT_BINARY_DIR}/download_out_${flavor}")
+        find_package(Threads REQUIRED) # The test's fetch callback takes a lock.
+        target_link_libraries(mmrl_download_${flavor} PRIVATE Threads::Threads)
         add_executable(mmrl_transport_${flavor} tests/transport_test.cpp)
         target_compile_features(mmrl_transport_${flavor} PRIVATE cxx_std_17)
         if(WIN32)
