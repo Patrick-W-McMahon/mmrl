@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 8u
+#define MMRL_ABI_VERSION 9u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -373,6 +373,17 @@ MMRL_API const mmrl_media *mmrl_selection_stream(const mmrl_selection *selection
 /* Every format, best first by the sort order in use (what "yt-dlp -F" lists, reversed). */
 MMRL_API size_t mmrl_selection_sorted_count(const mmrl_selection *selection);
 MMRL_API const mmrl_media *mmrl_selection_sorted(const mmrl_selection *selection, size_t index);
+
+/*
+ * Every format of a video result as a JSON array, worst first, with the
+ * fields yt-dlp's sorter fills in: what "yt-dlp -F" lists. Of the options
+ * only format_sort and the PREFER_FREE and SORT_FORCE flags count; options
+ * may be NULL. An empty array means the video has no formats. Fails with
+ * MMRL_ERR_INVALID_ARGUMENT for a playlist or URL result or a bad sort item.
+ * Free the string with mmrl_free_string. Added in ABI 9.
+ */
+MMRL_API mmrl_status mmrl_sorted_formats_json(mmrl_instance *instance, const mmrl_result *result,
+                                              const mmrl_select_options *options, char **out_json);
 
 /*
  * The info dictionary as "yt-dlp -J -f ..." prints it: formats sorted worst

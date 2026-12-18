@@ -361,7 +361,10 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     f.set("protocol", Value::string(ytdlp_protocol(m)));
     if (m.width) f.set("width", Value::integer(m.width));
     if (m.height) f.set("height", Value::integer(m.height));
-    if (m.fps > 0) f.set("fps", Value::number(m.fps));
+    if (m.fps > 0) {
+        /* A whole frame rate is an int, as extractors give it ("60fps", not "60.0fps"). */
+        f.set("fps", m.fps == std::floor(m.fps) && m.fps < 1e9 ? Value::integer(static_cast<std::int64_t>(m.fps)) : Value::number(m.fps));
+    }
     if (!vcodec.empty()) f.set("vcodec", Value::string(vcodec));
     if (!acodec.empty()) f.set("acodec", Value::string(acodec));
     if (m.bitrate_kbps > 0) f.set("tbr", Value::number(m.bitrate_kbps));
@@ -384,8 +387,15 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.fragment_base_url) f.set("fragment_base_url", Value::string(*m.fragment_base_url));
     if (m.container) f.set("container", Value::string(*m.container));
 
-    if (!m.filesize && !m.filesize_approx && duration && *duration > 0 && m.bitrate_kbps > 0) {
-        f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * m.bitrate_kbps * (1000.0 / 8))));
+    /* yt-dlp estimates from tbr after its sorter fills tbr in from vbr and abr (a stream that is not there counts 0). */
+    double tbr = m.bitrate_kbps;
+    if (tbr <= 0) {
+        std::optional<double> vbr = vcodec == "none" ? std::optional<double>(0) : m.vbr_kbps > 0 ? std::optional<double>(m.vbr_kbps) : std::nullopt;
+        std::optional<double> abr = acodec == "none" ? std::optional<double>(0) : m.abr_kbps > 0 ? std::optional<double>(m.abr_kbps) : std::nullopt;
+        if (vbr && abr) tbr = *vbr + *abr;
+    }
+    if (!m.filesize && !m.filesize_approx && duration && *duration > 0 && tbr > 0) {
+        f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * tbr * (1000.0 / 8))));
     }
 
     std::string resolution;

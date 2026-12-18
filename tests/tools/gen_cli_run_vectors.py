@@ -131,6 +131,20 @@ CASES = [
     (['--skip-playlist-after-errors', '1', PL + 'mixed'], {}),
     (['-s', '--parse-metadata', 'title:(?P<artist>.+)', '--print', 'artist', V + 'a'], {}),
     (['-s', '--replace-in-metadata', 'title', 'Video', 'Clip', '--print', 'title', V + 'a'], {}),
+    # Listing (7c).
+    (['-F', V + 'multi'], {}),
+    (['-F', V + 'rich'], {}),
+    (['--list-formats-old', '-F', V + 'rich'], {}),
+    (['--compat-options', 'list-formats', '-F', V + 'multi'], {}),
+    (['--list-thumbnails', '--list-subs', V + 'rich'], {}),
+    (['--list-thumbnails', '--list-subs', V + 'a'], {}),
+    (['-F', '--print', 'title', PL + 'one'], {}),
+    (['--list-thumbnails', PL + 'one'], {}),
+    (['--list-thumbnails', '--no-write-playlist-metafiles', PL + 'one'], {}),
+    (['-F', '-s', '--print', 'format_id', V + 'multi'], {}),
+    (['-F', '-f', 'nothing', V + 'multi'], {}),
+    (['-F', '--match-filters', 'id=b', V + 'a'], {}),
+    (['-j', V + 'rich'], {}),
 ]
 
 

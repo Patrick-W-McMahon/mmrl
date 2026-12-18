@@ -669,18 +669,20 @@ private:
         }
         m.set("protocol", Value::string(protocols));
         std::string language = join("language", true);
-        if (!language.empty()) m.set("language", Value::string(language));
+        m.set("language", language.empty() ? Value() : Value::string(language)); /* yt-dlp: "... or None". */
         std::string note = join("format_note", true);
-        if (!note.empty()) m.set("format_note", Value::string(note));
+        m.set("format_note", note.empty() ? Value() : Value::string(note));
         double size = 0, tbr = 0;
         for (const Value *f : parts) {
             size += first_number(f, {"filesize", "filesize_approx"});
             tbr += first_number(f, {"tbr", "vbr", "abr"});
         }
-        if (size > 0) m.set("filesize_approx", Value::integer(static_cast<std::int64_t>(size)));
+        m.set("filesize_approx", size > 0 ? Value::integer(static_cast<std::int64_t>(size)) : Value());
         m.set("tbr", Value::number(tbr));
+        /* yt-dlp copies these with .get(), so a missing one becomes None. */
         auto copy = [&](const Value *from, const char *key) {
-            if (const Value *v = from->find(key)) m.set(key, *v);
+            const Value *v = from->find(key);
+            m.set(key, v ? *v : Value());
         };
         if (video.size() == 1) {
             for (const char *key : {"width", "height", "resolution", "fps", "dynamic_range", "vcodec", "vbr", "stretched_ratio", "aspect_ratio"}) {

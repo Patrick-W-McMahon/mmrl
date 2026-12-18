@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstddef>
+#include <cstdlib>
 #include <cstring>
 #include <new>
 #include <optional>
@@ -321,6 +322,50 @@ mmrl_status mmrl_select_formats(mmrl_instance *instance, const mmrl_result *resu
             o.struct_size = sizeof o;
         }
         *out_selection = mmrl::select(*instance, *result, o).release();
+        return MMRL_OK;
+    } catch (const mmrl::Error &e) {
+        error = e.what();
+        return e.status();
+    } catch (const std::bad_alloc &) {
+        error = "out of memory";
+        return MMRL_ERR_OUT_OF_MEMORY;
+    } catch (const std::exception &e) {
+        error = e.what();
+        return MMRL_ERR_INTERNAL;
+    } catch (...) {
+        error = "unexpected internal error";
+        return MMRL_ERR_INTERNAL;
+    }
+}
+
+mmrl_status mmrl_sorted_formats_json(mmrl_instance *instance, const mmrl_result *result, const mmrl_select_options *options,
+                                     char **out_json) {
+    if (out_json) *out_json = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::string &error = instance->last_error;
+    error.clear();
+    try {
+        if (!result || !out_json) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "result and out_json are required");
+        if (result->kind != MMRL_RESULT_VIDEO) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "formats can only be listed for a video result");
+        }
+        mmrl::SortOptions sort;
+        if (options) {
+            if (options->struct_size < offsetof(mmrl_select_options, sub_langs)) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "options were not set up with mmrl_select_options_init");
+            }
+            if (options->format_sort && *options->format_sort) sort.fields = mmrl::split_sort_string(options->format_sort);
+            sort.prefer_free = (options->flags & MMRL_SELECT_PREFER_FREE) != 0;
+            sort.force = (options->flags & MMRL_SELECT_SORT_FORCE) != 0;
+        }
+        mmrl::Value formats = mmrl::Value::array();
+        for (const mmrl::FormatEntry &e : mmrl::sorted_format_entries(*result, sort)) formats.push(e.format);
+        std::string json;
+        mmrl::write_json(formats, json);
+        char *copy = static_cast<char *>(std::malloc(json.size() + 1));
+        if (!copy) throw std::bad_alloc();
+        std::memcpy(copy, json.c_str(), json.size() + 1);
+        *out_json = copy;
         return MMRL_OK;
     } catch (const mmrl::Error &e) {
         error = e.what();

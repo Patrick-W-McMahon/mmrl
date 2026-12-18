@@ -114,7 +114,7 @@ endforeach()
 target_compile_definitions(mmrl_shared PRIVATE MMRL_BUILD_SHARED INTERFACE MMRL_USE_SHARED)
 
 # The mmrl command: its option parser and settings, and the program.
-add_library(mmrl_cli STATIC cli/optparse.cpp cli/options.cpp cli/config.cpp cli/args.cpp cli/run.cpp)
+add_library(mmrl_cli STATIC cli/optparse.cpp cli/options.cpp cli/config.cpp cli/args.cpp cli/run.cpp cli/listing.cpp)
 target_link_libraries(mmrl_cli PUBLIC mmrl_static)
 target_include_directories(mmrl_cli
     PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/cli" "${CMAKE_CURRENT_SOURCE_DIR}/src")

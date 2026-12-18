@@ -582,7 +582,7 @@ static void test_info_model(void) {
                                "{\"start_time\": 60.0, \"title\": \"Main\"}]"));
         CHECK(json_has(result, "\"subtitles\": {\"de\": [{\"url\": \"https://catalog.example/subs/42.de.vtt\", \"ext\": \"vtt\"}], \"en\": "));
         CHECK(json_has(result, "\"format_id\": \"720p\", \"format_note\": \"720p\", \"url\": \"https://catalog.example/media/42/720.mp4\", "
-                               "\"ext\": \"mp4\", \"protocol\": \"https\", \"width\": 1280, \"height\": 720, \"fps\": 30.0"));
+                               "\"ext\": \"mp4\", \"protocol\": \"https\", \"width\": 1280, \"height\": 720, \"fps\": 30"));
         CHECK(json_has(result, "\"format\": \"720p - 1280x720 (720p)\""));
         CHECK(json_has(result, "\"format_id\": \"hls\", \"url\": \"https://catalog.example/media/42/master.m3u8\", "
                                "\"ext\": \"mp4\", \"protocol\": \"m3u8_native\""));

@@ -9,6 +9,7 @@
 #include "ffmpeg.hpp"
 #include "fileutil.hpp"
 #include "internal.hpp"
+#include "listing.hpp"
 #include "match_filter.hpp"
 #include "metadata.hpp"
 #include "outtmpl.hpp"
@@ -384,6 +385,23 @@ private:
         else ctx_.io.out(s);
     }
     void to_stdout(const std::string &msg) { write_out(msg + "\n"); }
+    /* yt-dlp's __list_table. */
+    void list_table(const std::string &id, const std::string &name, const std::optional<std::string> &table) {
+        if (!table) {
+            to_screen(id + " has no " + name);
+            return;
+        }
+        to_screen("[info] Available " + name + " for " + id + ":");
+        to_stdout(*table);
+    }
+    bool formats_as_table() const {
+        const Value *t = param("listformats_table");
+        if (t && t->is_bool() && !t->as_bool()) return false;
+        if (const Value *compat = param("compat_opts"); compat && compat->is_array())
+            for (const Value &c : compat->items())
+                if (c.is_string() && c.as_string() == "list-formats") return false;
+        return true;
+    }
     void to_screen(const std::string &msg, bool skip_eol = false, bool only_once = false) {
         if (flag("quiet") && !flag("verbose")) return;
         if (only_once && !printed_.insert(msg).second) return;
@@ -466,7 +484,7 @@ private:
     std::string progress_text(const mmrl_progress &p, const std::string &default_template);
 
     const ParsedOptions &opts_;
-    const Value &params_;
+    Value params_; /* A copy: the run settles simulate for listing. */
     RunContext &ctx_;
     mmrl_instance *instance_ = nullptr;
 
@@ -647,6 +665,12 @@ void Runner::build_options() {
                 c_actions_.push_back(c);
             }
         }
+    }
+
+    /* YoutubeDL.__init__: listing alone only simulates. */
+    if (const Value *sim = param("simulate"); (!sim || sim->is_null()) &&
+        (flag("list_thumbnails") || flag("listformats") || flag("listsubtitles"))) {
+        params_.set("simulate", Value::string("list_only"));
     }
 
     /* Selection. */
@@ -1476,6 +1500,12 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
     more.set("n_entries", lazy ? Value() : Value::integer(n_entries));
     const Value pl_extra = playlist_infodict(ie, false, more);
 
+    const Value *playlist_files = param("allow_playlist_files");
+    if ((!playlist_files || truthy(playlist_files)) && flag("list_thumbnails")) {
+        const Value *pid = ie.find("id");
+        list_table(pid ? python_str(*pid) : "None", "thumbnails", render_thumbnails_table(ie));
+    }
+
     if (lazy) {
         if (flag("playlistreverse") || flag("playlistrandom"))
             report_warning("playlistreverse and playlistrandom are not supported with lazy_playlist", true);
@@ -1552,8 +1582,21 @@ std::optional<Value> Runner::process_video(const mmrl_result &result, const Valu
 
     const std::string id = python_str(info.find("id") ? *info.find("id") : Value());
     const std::string extractor = str_of(info.find("extractor"), mmrl_result_adapter(&result) ? mmrl_result_adapter(&result) : "generic");
-    if (flag("listformats") || flag("listsubtitles") || flag("list_thumbnails")) {
-        report_warning("mmrl cannot list formats, subtitles or thumbnails yet", true);
+    if (flag("list_thumbnails")) list_table(id, "thumbnails", render_thumbnails_table(info));
+    if (flag("listsubtitles")) {
+        if (const Value *autos = info.find("automatic_captions"))
+            list_table(id, "automatic captions", render_subtitles_table(autos));
+        list_table(id, "subtitles", render_subtitles_table(info.find("subtitles")));
+    }
+    if (flag("listformats")) {
+        Value listed = info;
+        char *json = nullptr;
+        if (mmrl_sorted_formats_json(instance_, &result, &select_, &json) == MMRL_OK && json) {
+            Value formats;
+            if (read_json(json, formats)) listed.set("formats", std::move(formats));
+            mmrl_free_string(json);
+        }
+        list_table(id, "formats", render_formats_table(listed, formats_as_table()));
     }
     if (sparam("simulate") == "list_only") {
         forced_printings(info, "", true);

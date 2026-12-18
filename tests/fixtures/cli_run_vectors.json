@@ -1666,6 +1666,266 @@
    ],
    "stderr": [],
    "files": {}
+  },
+  {
+   "args": [
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "ID EXT  RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "sd mp4  640x360    | ≈ 41.84MiB  600k http  | avc1.42001E mp4a.40.2",
+    "hd webm 1280x720   | ≈104.61MiB 1500k http  | vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-F",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Available formats for rich:",
+    "ID  EXT RESOLUTION FPS HDR CH |   FILESIZE   TBR PROTO | VCODEC            VBR ACODEC      ABR ASR MORE INFO",
+    "------------------------------------------------------------------------------------------------------------------------",
+    "aud m4a audio only          2 | ≈  6.90MiB  128k http  | audio only            mp4a.40.2  128k 44k [en] medium, m4a_dash",
+    "sd  mp4 640x360               | ≈ 32.33MiB  600k http  | avc1.42001E           mp4a.40.2",
+    "hd  mp4 1920x1080   60 10     |  117.74MiB 2500k http  | avc1.640028.a.b 2500k video only          Premium"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--list-formats-old",
+    "-F",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Available formats for rich:",
+    "format code  extension  resolution  note",
+    "aud          m4a        audio only  [en] medium,  128k, m4a_dash containervideo@   0k, mp4a.40.2@128k (44100Hz), ~6.90MiB",
+    "sd           mp4        640x360      600k, avc1.42001E, mp4a.40.2, ~32.33MiB",
+    "hd           mp4        1920x1080   Premium, 2500k, avc1.640028.a.b.c@2500k, 60fps, video only@  0k, 117.74MiB"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--compat-options",
+    "list-formats",
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "format code  extension  resolution  note",
+    "sd           mp4        640x360      600k, avc1.42001E, mp4a.40.2, ~41.84MiB",
+    "hd           webm       1280x720    1500k, vp9, opus , ~104.61MiB"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--list-thumbnails",
+    "--list-subs",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Available thumbnails for rich:",
+    "ID  Width Height URL",
+    "0   120   90     http://localhost:18765/img/rich-small.jpg",
+    "big 1280  720    http://localhost:18765/img/rich-big.jpg",
+    "[info] Available subtitles for rich:",
+    "Language Name    Formats",
+    "en       English srt, vtt",
+    "fr               vtt"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--list-thumbnails",
+    "--list-subs",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "a has no thumbnails",
+    "a has no subtitles"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-F",
+    "--print",
+    "title",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "ID EXT RESOLUTION | FILESIZE  TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------------",
+    "sd mp4 640x360    | ≈9.08MiB 600k http  | avc1.42001E mp4a.40.2",
+    "Video a",
+    "ID EXT RESOLUTION | FILESIZE  TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------------",
+    "sd mp4 640x360    | ≈9.16MiB 600k http  | avc1.42001E mp4a.40.2",
+    "Video b",
+    "ID EXT RESOLUTION | FILESIZE  TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------------",
+    "sd mp4 640x360    | ≈9.23MiB 600k http  | avc1.42001E mp4a.40.2",
+    "Video c"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--list-thumbnails",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "PLone has no thumbnails",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "a has no thumbnails",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "b has no thumbnails",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "c has no thumbnails",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--list-thumbnails",
+    "--no-write-playlist-metafiles",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "a has no thumbnails",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "b has no thumbnails",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "c has no thumbnails",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-F",
+    "-s",
+    "--print",
+    "format_id",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "ID EXT  RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "sd mp4  640x360    | ≈ 41.84MiB  600k http  | avc1.42001E mp4a.40.2",
+    "hd webm 1280x720   | ≈104.61MiB 1500k http  | vp9         opus",
+    "hd"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-F",
+    "-f",
+    "nothing",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "ID EXT  RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "sd mp4  640x360    | ≈ 41.84MiB  600k http  | avc1.42001E mp4a.40.2",
+    "hd webm 1280x720   | ≈104.61MiB 1500k http  | vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-F",
+    "--match-filters",
+    "id=b",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[download] Video a does not pass filter (id=b), skipping .."
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-j",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"thumbnails\": [{\"url\": \"http://localhost:18765/img/rich-small.jpg\", \"width\": 120, \"height\": 90, \"id\": \"0\", \"resolution\": \"120x90\"}, {\"url\": \"http://localhost:18765/img/rich-big.jpg\", \"id\": \"big\", \"width\": 1280, \"height\": 720, \"resolution\": \"1280x720\"}], \"subtitles\": {\"en\": [{\"url\": \"http://localhost:18765/subs/rich.en.vtt\", \"name\": \"English\", \"ext\": \"vtt\"}, {\"url\": \"http://localhost:18765/subs/rich.en.srt\", \"name\": \"English\", \"ext\": \"srt\"}], \"fr\": [{\"url\": \"http://localhost:18765/subs/rich.fr.vtt\", \"ext\": \"vtt\"}]}, \"id\": \"rich\", \"title\": \"Video rich\", \"uploader\": \"Local Uploader\", \"upload_date\": \"20230303\", \"duration\": 452, \"view_count\": 4220, \"age_limit\": 0, \"formats\": [{\"url\": \"http://localhost:18765/media/rich-aud.m4a\", \"format_id\": \"aud\", \"ext\": \"m4a\", \"vcodec\": \"none\", \"acodec\": \"mp4a.40.2\", \"abr\": 128, \"asr\": 44100, \"audio_channels\": 2, \"language\": \"en\", \"format_note\": \"medium\", \"container\": \"m4a_dash\", \"protocol\": \"http\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 7232000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"aud - audio only (medium)\"}, {\"url\": \"http://localhost:18765/media/rich.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33900000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\"}, {\"url\": \"http://localhost:18765/media/rich-hd.mp4\", \"format_id\": \"hd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.640028.a.b.c\", \"acodec\": \"none\", \"width\": 1920, \"height\": 1080, \"fps\": 60, \"vbr\": 2500, \"filesize\": 123456789, \"dynamic_range\": \"HDR10\", \"format_note\": \"Premium\", \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"tbr\": 2500, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - 1920x1080 (Premium)\"}], \"webpage_url\": \"http://localhost:18765/site/v/rich\", \"original_url\": \"http://localhost:18765/site/v/rich\", \"webpage_url_basename\": \"rich\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"http://localhost:18765/img/rich-big.jpg\", \"display_id\": \"rich\", \"fulltitle\": \"Video rich\", \"duration_string\": \"7:32\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_formats\": [{\"url\": \"http://localhost:18765/media/rich-hd.mp4\", \"format_id\": \"hd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.640028.a.b.c\", \"acodec\": \"none\", \"width\": 1920, \"height\": 1080, \"fps\": 60, \"vbr\": 2500, \"filesize\": 123456789, \"dynamic_range\": \"HDR10\", \"format_note\": \"Premium\", \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"tbr\": 2500, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - 1920x1080 (Premium)\"}, {\"url\": \"http://localhost:18765/media/rich-aud.m4a\", \"format_id\": \"aud\", \"ext\": \"m4a\", \"vcodec\": \"none\", \"acodec\": \"mp4a.40.2\", \"abr\": 128, \"asr\": 44100, \"audio_channels\": 2, \"language\": \"en\", \"format_note\": \"medium\", \"container\": \"m4a_dash\", \"protocol\": \"http\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 7232000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"aud - audio only (medium)\"}], \"format\": \"hd - 1920x1080 (Premium)+aud - audio only (medium)\", \"format_id\": \"hd+aud\", \"ext\": \"mp4\", \"protocol\": \"http+http\", \"language\": \"en\", \"format_note\": \"Premium+medium\", \"filesize_approx\": 130688789, \"tbr\": 2628, \"width\": 1920, \"height\": 1080, \"resolution\": \"1920x1080\", \"fps\": 60, \"dynamic_range\": \"HDR10\", \"vcodec\": \"avc1.640028.a.b.c\", \"vbr\": 2500, \"stretched_ratio\": null, \"aspect_ratio\": 1.78, \"acodec\": \"mp4a.40.2\", \"abr\": 128, \"asr\": 44100, \"audio_channels\": 2, \"_filename\": \"Video rich [rich].mp4\", \"filename\": \"Video rich [rich].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {}
   }
  ]
 }

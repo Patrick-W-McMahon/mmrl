@@ -555,6 +555,11 @@ void prepare_format(Value &format) {
             format.set("preference", Value::integer(-100));
         }
     }
+    /* process_video_result fills aspect_ratio after the sorter's fields, None when it can't tell. */
+    if (const Value *ar = format.find("aspect_ratio"); !ar || ar->is_null()) {
+        auto w = num("width"), h = num("height");
+        format.set("aspect_ratio", w && h && *h != 0 ? Value::number(std::round(100.0 * *w / *h) / 100.0) : Value());
+    }
     if (no_video) format.set("vbr", Value::integer(0));
     if (no_audio) format.set("abr", Value::integer(0));
     auto set_or_erase = [&](const char *key, std::optional<double> value) {

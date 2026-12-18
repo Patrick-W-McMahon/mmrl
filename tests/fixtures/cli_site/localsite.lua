@@ -17,7 +17,27 @@ local function video(id)
       vcodec = "vp9", acodec = "opus", width = 1280, height = 720, bitrate_kbps = 1500 }
   end
   if id == "broken" then media[1].url = BASE .. "/media/none.mp4" end
+  local thumbnails, subtitles
+  if id == "rich" then
+    -- Every column of the format, thumbnail and subtitle tables.
+    media[2] = { kind = "video", url = BASE .. "/media/rich-hd.mp4", format_id = "hd", ext = "mp4",
+      vcodec = "avc1.640028.a.b.c", acodec = "none", width = 1920, height = 1080, fps = 60, vbr_kbps = 2500,
+      filesize = 123456789, dynamic_range = "HDR10", format_note = "Premium" }
+    media[3] = { kind = "audio", url = BASE .. "/media/rich-aud.m4a", format_id = "aud", ext = "m4a",
+      vcodec = "none", acodec = "mp4a.40.2", abr_kbps = 128, asr = 44100, audio_channels = 2, language = "en",
+      format_note = "medium", container = "m4a_dash" }
+    thumbnails = {
+      { url = BASE .. "/img/rich-small.jpg", width = 120, height = 90 },
+      { url = BASE .. "/img/rich-big.jpg", id = "big", width = 1280, height = 720 },
+    }
+    subtitles = {
+      en = { { url = BASE .. "/subs/rich.en.vtt", name = "English" }, { url = BASE .. "/subs/rich.en.srt", name = "English" } },
+      fr = { { url = BASE .. "/subs/rich.fr.vtt" } },
+    }
+  end
   return {
+    thumbnails = thumbnails,
+    subtitles = subtitles,
     id = id,
     title = "Video " .. id,
     uploader = "Local Uploader",
