@@ -322,6 +322,8 @@ struct Cancelled {};
 
 /* How yt-dlp's downloader starts a failed request's message; the command prints it as yt-dlp does. */
 const std::string kGotError = MMRL_DOWNLOAD_GOT_ERROR;
+/* yt-dlp's _TEST_FILE_SIZE: what --test downloads of a file. */
+constexpr unsigned long long kTestFileSize = 10241;
 
 std::string http_error(int status);
 bool retryable_status(int status);
@@ -343,6 +345,8 @@ public:
     /* Reports a file that is already there. */
     void found(const std::string &filename);
     bool real_download() const { return real_download_; }
+    /* A file was given up on for --min-filesize or --max-filesize. */
+    bool aborted() const { return aborted_; }
     /* A subtitle or thumbnail, held in memory. */
     ExtraResponse fetch_extra(const std::string &url, const Value *http_headers);
     /* A subtitle, written to filename as yt-dlp's downloader writes it, with progress. */
@@ -392,6 +396,7 @@ private:
     const Options &opt_;
     TransportConfig transport_;
     mutable std::mutex log_mutex_;
+    bool aborted_ = false;
 
     /* Progress for the file being written. */
     mmrl_progress progress_{};
@@ -651,7 +656,10 @@ void Job::http(const std::string &url, const std::string &filename,
     if (resume > 0) say("[download] Resuming download at byte " + std::to_string(resume));
     std::optional<unsigned long long> total;
     unsigned int failures = 0;
-    bool chunking = opt_.chunk_size > 0;
+    /* --test: one request for the next 10241 bytes, as yt-dlp's _TEST_FILE_SIZE. */
+    const bool test = (opt_.flags & MMRL_DOWNLOAD_TEST) != 0;
+    const unsigned long long chunk_size = test ? kTestFileSize : opt_.chunk_size;
+    bool chunking = chunk_size > 0;
     std::optional<std::string> last_modified;
 
     for (;;) {
@@ -660,7 +668,7 @@ void Job::http(const std::string &url, const std::string &filename,
 
         /* What to ask for: everything from resume, or the next chunk. */
         std::optional<unsigned long long> range_end;
-        if (chunking) range_end = resume + opt_.chunk_size - 1;
+        if (chunking) range_end = resume + chunk_size - 1;
         if (total && range_end && *range_end >= *total) range_end = *total - 1;
         bool ranged = resume > 0 || range_end.has_value();
 
@@ -675,6 +683,9 @@ void Job::http(const std::string &url, const std::string &filename,
         bool restart = false;      /* The server sent the whole file: write it from the start. */
         bool range_done = false;   /* 416 for a file that is already complete. */
         bool mismatch = false;     /* 206 for another range than asked: the partial file can't be trusted. */
+        bool test_full = false;    /* --test: the server ignored the range and the test size is in. */
+        std::string size_abort;    /* --min-filesize or --max-filesize: yt-dlp's message. */
+        const unsigned long long test_end = resume + kTestFileSize;
         unsigned long long got = 0;
         std::optional<unsigned long long> response_total;
         std::string reject; /* Why the response was not used. */
@@ -702,13 +713,23 @@ void Job::http(const std::string &url, const std::string &filename,
                 }
                 if (restart) resume = 0;
                 last_modified = header(sink, "last-modified");
+                if (test) {
+                    /* yt-dlp counts the test size as the file's, also when the server sends more. */
+                    unsigned long long left = response_total && sink.status != 206 ? *response_total : 0;
+                    if (sink.status == 206) left = response_total ? *response_total - std::min(*response_total, resume) : 0;
+                    response_total = resume + (left && left < kTestFileSize ? left : kTestFileSize);
+                }
                 if (response_total) {
+                    /* yt-dlp's downloader gives up on the file, with no error, before writing anything. */
+                    const std::string n = std::to_string(*response_total);
                     if (opt_.min_filesize && *response_total < opt_.min_filesize) {
-                        reject = "the file is smaller than the minimum size";
+                        size_abort = "\r[download] File is smaller than min-filesize (" + n + " bytes < " +
+                                     std::to_string(opt_.min_filesize) + " bytes). Aborting.";
                         return MMRL_ERR_LIMIT;
                     }
                     if (opt_.max_filesize && *response_total > opt_.max_filesize) {
-                        reject = "the file is larger than the maximum size";
+                        size_abort = "\r[download] File is larger than max-filesize (" + n + " bytes > " +
+                                     std::to_string(opt_.max_filesize) + " bytes). Aborting.";
                         return MMRL_ERR_LIMIT;
                     }
                     progress_.total_bytes = *response_total;
@@ -720,18 +741,22 @@ void Job::http(const std::string &url, const std::string &filename,
                 }
                 progress_.downloaded_bytes = resume;
             }
+            if (test && resume + got + size >= test_end) {
+                size = static_cast<std::size_t>(test_end - resume - got);
+                test_full = true;
+            }
             out.write(static_cast<const char *>(data), static_cast<std::streamsize>(size));
             if (!out) {
                 reject = "cannot write " + filename;
                 return MMRL_ERR_IO;
             }
             got += size;
+            if (test_full) {
+                progress_.downloaded_bytes = resume + got;
+                return MMRL_ERR_LIMIT; /* Enough: stop the transfer. */
+            }
             session_bytes_ += size;
             progress_.downloaded_bytes = resume + got;
-            if (opt_.max_filesize && progress_.downloaded_bytes > opt_.max_filesize) {
-                reject = "the file is larger than the maximum size";
-                return MMRL_ERR_LIMIT;
-            }
             try {
                 report(MMRL_PROGRESS_DOWNLOADING, false);
             } catch (const Cancelled &) {
@@ -747,6 +772,16 @@ void Job::http(const std::string &url, const std::string &filename,
 
         mmrl_status status = fetch(url, headers, sink);
         out.close();
+        if (test_full) {
+            resume += got;
+            total = resume;
+            break;
+        }
+        if (!size_abort.empty()) {
+            say(size_abort);
+            aborted_ = true;
+            return;
+        }
         if (status == MMRL_ERR_CANCELLED || sink.write_status == MMRL_ERR_CANCELLED) throw Cancelled{};
         if (sink.write_status == MMRL_ERR_LIMIT) throw Error(MMRL_ERR_LIMIT, reject + ": " + url);
         if (sink.write_status == MMRL_ERR_IO) throw Error(MMRL_ERR_IO, reject);
@@ -792,6 +827,10 @@ void Job::http(const std::string &url, const std::string &filename,
                 failures = 0;
                 if (!total) break;                    /* No size given: whatever came is the file. */
                 if (resume >= *total) break;
+                if (test) {
+                    total = resume; /* --test: the first request is all. */
+                    break;
+                }
                 if (chunking) continue;               /* Next chunk. */
                 /* Short body: fall through and retry from where it stopped. */
                 reject = "the connection closed early";
@@ -1004,6 +1043,12 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         if (protocol == "ism" && !media.ism) throw Error(MMRL_ERR_UNSUPPORTED, "this Smooth Streaming format has no stream details");
     }
 
+    /* --test: only the first fragment, as yt-dlp's downloaders take it (HLS still counts them all). */
+    const bool test = (opt_.flags & MMRL_DOWNLOAD_TEST) != 0;
+    const std::size_t listed = list.size();
+    if (test && list.size() > 1) list.resize(1);
+    if (test) growing = false;
+
     const bool use_part = !(opt_.flags & MMRL_DOWNLOAD_NO_PART);
     const fs::path final_path = path_from_utf8(filename);
     const fs::path part_path = use_part ? path_from_utf8(filename + ".part") : final_path;
@@ -1015,7 +1060,8 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     }
 
     /* _prepare_frag_download */
-    say("[" + fd_name + "] Total fragments: " + (growing ? std::string("unknown (live)") : std::to_string(list.size())));
+    say("[" + fd_name + "] Total fragments: " +
+        (growing ? std::string("unknown (live)") : std::to_string(protocol == "hls" ? listed : list.size())));
     progress_.fragment_count = growing ? 0 : list.size();
     report(MMRL_PROGRESS_DOWNLOADING, true); /* The destination line. */
 
@@ -1135,7 +1181,8 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
             std::string data = std::move(fetched.data);
             /* fragment_filetime: the newest fragment that had a time. With -N, yt-dlp keeps it in a copy it then drops. */
             if (fetched.filetime && !pool) fragment_filetime = fetched.filetime;
-            if (got && frag.method == "AES-128") {
+            /* yt-dlp leaves a --test fragment encrypted: it is cut short and need not decrypt. */
+            if (got && frag.method == "AES-128" && !test) {
                 /* decrypt_fragment, as yt-dlp does it, once the fragment is in. */
                 auto key = keys.find(frag.key_uri);
                 if (key == keys.end()) {
@@ -1243,7 +1290,9 @@ void Job::download_stream(const MediaCandidate &media, const std::string &filena
     real_download_ = true;
     const std::string &protocol = media.protocol;
     if (protocol == "http" || protocol.empty()) {
+        const bool before = aborted_;
         http(media.url, filename);
+        if (aborted_ && !before) return; /* Given up on for its size: there is no file. */
     } else if (protocol == "hls" || protocol == "dash" || protocol == "ism") {
         fragments(media, filename, live);
     } else {
@@ -1426,6 +1475,7 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
         throw Error(MMRL_ERR_CANCELLED, "the download was cancelled");
     }
     result->real_download = job.real_download();
+    result->aborted = job.aborted();
     return result;
 }
 
@@ -1611,6 +1661,8 @@ const char *mmrl_download_file(const mmrl_download *download, size_t index) {
 }
 
 int mmrl_download_needs_merge(const mmrl_download *download) { return download && download->needs_merge ? 1 : 0; }
+
+int mmrl_download_aborted(const mmrl_download *download) { return download && download->aborted ? 1 : 0; }
 
 const char *mmrl_download_info_json(const mmrl_download *download) {
     if (!download) return nullptr;

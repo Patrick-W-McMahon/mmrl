@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 200 same, 11 differ, 71 not yet, 10 not planned.
+Of 292 options: 201 same, 11 differ, 70 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -129,7 +129,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--resize-buffer` | Not yet | Read and checked (7e). |
 | `--no-resize-buffer` | Not yet | Read and checked (7e). |
 | `--http-chunk-size` | Same |  |
-| `--test` | Not yet | Read and checked (7e). |
+| `--test` | Same |  |
 | `--playlist-reverse` | Same |  |
 | `--no-playlist-reverse` | Same |  |
 | `--playlist-random` | Same |  |

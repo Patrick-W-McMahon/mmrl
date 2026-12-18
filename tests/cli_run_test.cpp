@@ -39,6 +39,7 @@ std::string media(const std::string &name) {
     unsigned s = 0;
     for (unsigned char c : name) s += c;
     std::size_t size = 2000 + (s * 37u) % 6000;
+    if (name.rfind("big", 0) == 0) size += 30000; /* Larger than --test's 10241 bytes. */
     std::string out(size, '\0');
     for (std::size_t i = 0; i < size; ++i) out[i] = static_cast<char>((i * 7 + s) & 255);
     return out;

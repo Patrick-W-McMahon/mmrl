@@ -31,6 +31,8 @@ def media(name):
     """The bytes of a media file, as cli_run_test.cpp makes them."""
     s = sum(name.encode())
     size = 2000 + s * 37 % 6000
+    if name.startswith('big'):  # Larger than --test's 10241 bytes.
+        size += 30000
     return bytes((i * 7 + s) & 255 for i in range(size))
 
 
@@ -244,6 +246,13 @@ CASES = [
     (['--fixup', 'never', '-N', '4', V + 'hlsn'], {'Video hlsn [hlsn].mp4.part': '0123456789' * 10,
      'Video hlsn [hlsn].mp4.ytdl': '{"downloader": {"current_fragment": {"index": 2}, "extra_state": {}}}'}),
     (['--fixup', 'never', '-N', '3', '--mtime', '-o', '%(id)s.%(ext)s', V + 'hlsn'], {}),
+    # --test: the start of each file, or its first fragment.
+    (['--test', V + 'a'], {}),
+    (['--test', V + 'big'], {}),
+    (['--test', V + 'big'], {'Video big [big].mp4.part': '0123456789' * 10}),
+    (['--test', '--max-filesize', '9k', V + 'big'], {}),
+    (['--test', '--fixup', 'never', V + 'hlsn'], {}),
+    (['--test', '-f', 'sd+hd', '--fixup', 'never', '-k', V + 'multi'], {}),
 ]
 
 

@@ -419,6 +419,7 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 /* Added in ABI 10. */
 #define MMRL_DOWNLOAD_UPDATE_TIME 0x80000u         /* --mtime: give files the time in the Last-Modified header. */
 #define MMRL_DOWNLOAD_KEEP_FRAGMENTS 0x100000u     /* --keep-fragments: leave each fragment as NAME.part-FragN. */
+#define MMRL_DOWNLOAD_TEST 0x200000u              /* --test: only the start of each file (10241 bytes), or its first fragment. Added in ABI 11. */
 
 /* Added in ABI 10: how long to wait before a retry, as yt-dlp's --retry-sleep. */
 /*
@@ -568,6 +569,12 @@ MMRL_API size_t mmrl_download_file_count(const mmrl_download *download);
 MMRL_API const char *mmrl_download_file(const mmrl_download *download, size_t index); /* NULL if out of range. */
 /* 1 when the streams still need merging into mmrl_download_filename. */
 MMRL_API int mmrl_download_needs_merge(const mmrl_download *download);
+/*
+ * 1 when a file was given up on because its size is outside min_filesize or
+ * max_filesize, as yt-dlp's downloader gives up on it: nothing is
+ * post-processed. Added in ABI 11.
+ */
+MMRL_API int mmrl_download_aborted(const mmrl_download *download);
 /*
  * The download's info dictionary as JSON, as yt-dlp's --print-json prints
  * it after the download (added in ABI 8). NULL only for a NULL download.

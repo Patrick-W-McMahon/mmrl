@@ -3567,6 +3567,125 @@
    "files": {
     "hlsn.mp4": 31030
    }
+  },
+  {
+   "args": [
+    "--test",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--test",
+    "http://localhost:18765/site/v/big"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/big",
+    "[info] big: Downloading 1 format(s): sd",
+    "[download] Destination: Video big [big].mp4",
+    "[download] 100% of   10.00KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video big [big].mp4": 10241
+   }
+  },
+  {
+   "args": [
+    "--test",
+    "http://localhost:18765/site/v/big"
+   ],
+   "setup": {
+    "Video big [big].mp4.part": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/big",
+    "[info] big: Downloading 1 format(s): sd",
+    "[download] Resuming download at byte 100",
+    "[download] Destination: Video big [big].mp4",
+    "[download] 100% of   10.10KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video big [big].mp4": 10341
+   }
+  },
+  {
+   "args": [
+    "--test",
+    "--max-filesize",
+    "9k",
+    "http://localhost:18765/site/v/big"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/big",
+    "[info] big: Downloading 1 format(s): sd",
+    "[download] File is larger than max-filesize (10241 bytes > 9216 bytes). Aborting."
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--test",
+    "--fixup",
+    "never",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] 100% of    5.99KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsn [hlsn].mp4": 6132
+   }
+  },
+  {
+   "args": [
+    "--test",
+    "-f",
+    "sd+hd",
+    "--fixup",
+    "never",
+    "-k",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): sd",
+    "[download] Destination: Video multi [multi].mp4",
+    "[download] 100% of    4.24KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video multi [multi].mp4": 4338
+   }
   }
  ]
 }

@@ -56,7 +56,6 @@ STATUS = {
     'skip_unavailable_fragments': (SAME, ''),
     'buffersize': (NOT_YET, 'Read and checked (7e).'),
     'noresizebuffer': (NOT_YET, 'Read and checked (7e).'),
-    'test': (NOT_YET, 'Read and checked (7e).'),
     'hls_split_discontinuity': (NOT_YET, 'Read and checked (7e).'),
     'dynamic_mpd': (NOT_YET, 'Read and checked (7e).'),
     'hls_use_mpegts': (NOT_YET, 'Read and checked (7e).'),

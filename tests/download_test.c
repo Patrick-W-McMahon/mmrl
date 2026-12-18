@@ -570,6 +570,12 @@ static void test_resume_and_cancel(void) {
     mmrl_download_free(d);
 }
 
+static int file_exists_out(const char *name) {
+    char path[1024];
+    out_path(path, sizeof path, name);
+    return file_exists(path);
+}
+
 static void test_failures(void) {
     mmrl_download_options o;
     progress_log log;
@@ -634,12 +640,21 @@ static void test_failures(void) {
     CHECK(same_file("Clip empty [empty].mp4", big, 0));
     mmrl_download_free(d);
     remove_outputs("Clip http [http].mp4");
+    /* As yt-dlp's downloader, a file outside the size limits is given up on with no error and no file. */
     o.max_filesize = 1000;
-    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_LIMIT);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(mmrl_download_aborted(d) == 1 && mmrl_download_file_count(d) == 0);
+    CHECK(!file_exists_out("Clip http [http].mp4") && !file_exists_out("Clip http [http].mp4.part"));
+    mmrl_download_free(d);
     o.max_filesize = 0;
     o.min_filesize = BIG_SIZE + 1;
-    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_LIMIT);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(mmrl_download_aborted(d) == 1);
+    mmrl_download_free(d);
     o.min_filesize = 0;
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(mmrl_download_aborted(d) == 0);
+    mmrl_download_free(d);
 }
 
 static void test_merge(void) {

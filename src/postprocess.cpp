@@ -204,7 +204,7 @@ void setup_context(pp::Context &c, const PpOptions &o, std::string &running_key)
 }
 
 void postprocess(mmrl_download &d, const PpOptions &o) {
-    if (d.skipped) return; /* yt-dlp runs no postprocessors with --skip-download. */
+    if (d.skipped || d.aborted) return; /* yt-dlp runs no postprocessors with --skip-download, or when the download gave up. */
     pp::Context c;
     std::string running_key;
     setup_context(c, o, running_key);

@@ -842,6 +842,7 @@ void Runner::build_options() {
     if (flag("keepvideo")) df |= MMRL_DOWNLOAD_KEEP_VIDEO;
     if (flag("updatetime")) df |= MMRL_DOWNLOAD_UPDATE_TIME;
     if (flag("keep_fragments")) df |= MMRL_DOWNLOAD_KEEP_FRAGMENTS;
+    if (flag("test")) df |= MMRL_DOWNLOAD_TEST;
     download_.flags = df;
     download_.retries = retries_of(param("retries"), 10);
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);
@@ -1906,7 +1907,7 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     }
     raise_pending(pending_format_error_);
     Archive result = forced;
-    if (download->skipped) {
+    if (download->skipped || download->aborted) {
         processed = download->info;
     } else {
         Value before = download->info;

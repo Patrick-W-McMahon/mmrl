@@ -337,6 +337,7 @@ struct mmrl_download {
     bool real_download = false;      /* Something was fetched, not only found on disk. */
     bool live = false;
     bool skipped = false;            /* --skip-download: only the extra files were written. */
+    bool aborted = false;            /* A file was given up on for its size: nothing is post-processed. */
     mmrl::Value info;                /* The selection's info dict for this download. */
     std::shared_ptr<const std::vector<mmrl::MetadataAction>> metadata_actions; /* From the selection. */
     bool sponsorblock_query = false;              /* From the selection. */
