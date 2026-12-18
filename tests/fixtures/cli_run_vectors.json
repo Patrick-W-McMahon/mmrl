@@ -4099,6 +4099,149 @@
    ],
    "stderr": [],
    "files": {}
+  },
+  {
+   "args": [
+    "--file-access-retries",
+    "2",
+    "http://localhost:18765/site/v/plain"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/plain",
+    "[info] plain: Downloading 1 format(s): sd",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'. Retrying (1/2)...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'. Retrying (2/2)..."
+   ],
+   "stderr": [
+    "ERROR: unable to open for writing: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--file-access-retries",
+    "0",
+    "http://localhost:18765/site/v/plain"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/plain",
+    "[info] plain: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "ERROR: unable to open for writing: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--no-part",
+    "http://localhost:18765/site/v/plain"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/plain",
+    "[info] plain: Downloading 1 format(s): sd",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4'. Retrying (1/3)...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4'. Retrying (2/3)...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4'. Retrying (3/3)..."
+   ],
+   "stderr": [
+    "ERROR: unable to open for writing: [Errno 13] Permission denied: 'Video plain [plain].mp4'"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-q",
+    "http://localhost:18765/site/v/plain"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [],
+   "stderr": [
+    "ERROR: unable to open for writing: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--retry-sleep",
+    "file_access:linear=0.01::0.01",
+    "http://localhost:18765/site/v/plain"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/plain",
+    "[info] plain: Downloading 1 format(s): sd",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'. Retrying (1/3)...",
+    "Sleeping 0.01 seconds ...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'. Retrying (2/3)...",
+    "Sleeping 0.02 seconds ...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'. Retrying (3/3)...",
+    "Sleeping 0.03 seconds ..."
+   ],
+   "stderr": [
+    "ERROR: unable to open for writing: [Errno 13] Permission denied: 'Video plain [plain].mp4.part'"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/v/hls"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hls",
+    "[info] hls: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 3",
+    "[download] Destination: Video hls [hls].mp4",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video hls [hls].mp4.ytdl'. Retrying (1/3)...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video hls [hls].mp4.ytdl'. Retrying (2/3)...",
+    "[download] Unable to open file: [Errno 13] Permission denied: 'Video hls [hls].mp4.ytdl'. Retrying (3/3)..."
+   ],
+   "stderr": [
+    "ERROR: Unable to download video: [Errno 13] Permission denied: 'Video hls [hls].mp4.ytdl'"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-o",
+    "out/%(id)s.%(ext)s",
+    "http://localhost:18765/site/v/plain"
+   ],
+   "setup": {
+    "@readonly": ""
+   },
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/plain",
+    "[info] plain: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "ERROR: Unable to create directory: [Errno 13] Permission denied: 'out'"
+   ],
+   "files": {}
   }
  ]
 }

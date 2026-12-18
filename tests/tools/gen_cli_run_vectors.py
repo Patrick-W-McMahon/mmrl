@@ -279,6 +279,14 @@ CASES = [
     (['--check-all-formats', '-P', 'temp:tt', V + 'half'], {}),
     (['--check-all-formats', '-P', 'hh', V + 'half'], {}),
     (['--check-all-formats', '--match-filter', 'id=nope', V + 'rich'], {}),
+    # A folder the program can't write in ("@readonly"): yt-dlp runs as an unprivileged user.
+    (['--file-access-retries', '2', V + 'plain'], {'@readonly': ''}),
+    (['--file-access-retries', '0', V + 'plain'], {'@readonly': ''}),
+    (['--no-part', V + 'plain'], {'@readonly': ''}),
+    (['-q', V + 'plain'], {'@readonly': ''}),
+    (['--retry-sleep', 'file_access:linear=0.01::0.01', V + 'plain'], {'@readonly': ''}),
+    ([V + 'hls'], {'@readonly': ''}),
+    (['-o', 'out/%(id)s.%(ext)s', V + 'plain'], {'@readonly': ''}),
 ]
 
 
@@ -311,10 +319,18 @@ def run_case(args, setup):
     FAILURES.clear()
     try:
         for name, content in setup.items():
+            if name == '@readonly':
+                continue
             with open(os.path.join(d, name), 'wb') as f:
                 f.write(media(content[7:]) if content.startswith('@media:') else content.encode())
         cmd = [sys.executable, '-I', '-m', 'yt_dlp', '--ignore-config', '--no-cache-dir', '--plugin-dirs', PLUGINS, *args]
-        p = subprocess.run(cmd, cwd=d, capture_output=True, input=b'', timeout=120)
+        env = None
+        if '@readonly' in setup:
+            # The folder stays the generator's (run it as root); yt-dlp runs as nobody, who can't write there.
+            os.chmod(d, 0o755)
+            cmd = ['setpriv', '--reuid=nobody', '--regid=nogroup', '--clear-groups', *cmd]
+            env = {**os.environ, 'HOME': tempfile.gettempdir()}
+        p = subprocess.run(cmd, cwd=d, capture_output=True, input=b'', timeout=120, env=env)
         files = {}
         mtimes = {}
         for root, _, names in os.walk(d):

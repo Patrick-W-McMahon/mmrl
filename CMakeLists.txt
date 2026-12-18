@@ -81,6 +81,7 @@ set(MMRL_SOURCES
     src/chapters.cpp
     src/postprocess.cpp
     src/extras.cpp
+    src/oserror.cpp
     src/url.cpp
     src/fs.cpp
     src/lua_build.cpp
@@ -193,7 +194,7 @@ if(BUILD_TESTING)
     add_test(NAME mmrl_manifest_test COMMAND mmrl_manifest_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
-    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp
+    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/oserror.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp
         src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
     target_include_directories(mmrl_extras_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_extras_test PRIVATE cxx_std_17)

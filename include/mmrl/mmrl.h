@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 11u
+#define MMRL_ABI_VERSION 12u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -474,7 +474,13 @@ typedef struct mmrl_retry_sleep {
 typedef enum mmrl_progress_status {
     MMRL_PROGRESS_DOWNLOADING = 0,
     MMRL_PROGRESS_FINISHED = 1,          /* One file is complete. */
-    MMRL_PROGRESS_ALREADY_DOWNLOADED = 2 /* The file was there already, so nothing was fetched. */
+    MMRL_PROGRESS_ALREADY_DOWNLOADED = 2, /* The file was there already, so nothing was fetched. */
+    /*
+     * Added in ABI 12: a fragmented download (HLS, DASH, Smooth Streaming)
+     * names its file before opening it, as yt-dlp prints its Destination
+     * line. No bytes have come yet. Older hosts can treat it as DOWNLOADING.
+     */
+    MMRL_PROGRESS_STARTED = 3
 } mmrl_progress_status;
 
 typedef struct mmrl_progress {
@@ -541,6 +547,14 @@ typedef struct mmrl_download_options {
      * is always called from the thread that started the download.
      */
     unsigned int concurrent_fragments;
+    /*
+     * Added in ABI 12. --file-access-retries: how many times opening or
+     * renaming a file is tried again when the system refuses it
+     * (EACCES or EINVAL, as when another program holds the file on Windows).
+     * Default 3.
+     */
+    unsigned int file_access_retries;
+    mmrl_retry_sleep retry_sleep_file_access; /* --retry-sleep file_access:EXPR */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

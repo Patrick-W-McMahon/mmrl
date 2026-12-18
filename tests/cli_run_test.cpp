@@ -338,6 +338,7 @@ int main() {
     const fs::path start_dir = fs::current_path();
     const fs::path work = fs::temp_directory_path() / ("mmrl-cli-run-" + std::to_string(std::rand()));
     int checked = 0;
+    int readonly_skipped = 0;
     int index = 0;
     for (const auto &c : doc.find("cases")->items()) {
         std::vector<std::string> args;
@@ -349,11 +350,35 @@ int main() {
         fs::path dir = work / std::to_string(index++);
         fs::create_directories(dir);
         flaky_requests.clear();
+        bool readonly = false;
         for (const auto &kv : c.find("setup")->members()) {
+            if (kv.first == "@readonly") {
+                readonly = true;
+                continue;
+            }
             std::string content = kv.second.as_string();
             std::ofstream f(dir / fs::u8path(kv.first), std::ios::binary);
             if (content.rfind("@media:", 0) == 0) content = media(content.substr(7));
             f << content;
+        }
+        if (readonly) {
+            /*
+             * A folder that can't be written in. Where the system lets this
+             * process write there anyway (root, or Windows, which ignores a
+             * folder's read-only flag), the case can't happen.
+             */
+            const auto writable = fs::perms::owner_write | fs::perms::group_write | fs::perms::others_write;
+            std::error_code pec;
+            fs::permissions(dir, writable, fs::perm_options::remove, pec);
+            const fs::path probe = dir / "probe";
+            bool can_write = static_cast<bool>(std::ofstream(probe));
+            if (can_write || pec) {
+                std::error_code ignored;
+                fs::remove(probe, ignored);
+                fs::permissions(dir, fs::perms::owner_write, fs::perm_options::add, ignored);
+                ++readonly_skipped;
+                continue;
+            }
         }
         fs::current_path(dir);
 
@@ -385,6 +410,8 @@ int main() {
                 status = cli::run_downloads(r, ctx);
             } catch (const std::exception &e) {
                 fs::current_path(start_dir);
+                std::error_code ignored;
+                if (readonly) fs::permissions(dir, fs::perms::owner_write, fs::perm_options::add, ignored);
                 fail(shown, std::string("exception: ") + e.what());
                 continue;
             }
@@ -439,6 +466,7 @@ int main() {
                 found[rel] = Value::integer(static_cast<std::int64_t>(fs::file_size(e.path())));
             }
         }
+        if (readonly) fs::permissions(dir, fs::perms::owner_write, fs::perm_options::add, ec);
         for (auto &kv : found) files.set(kv.first, kv.second);
         for (auto &kv : found_mtimes) mtimes.set(kv.first, Value::integer(kv.second));
         fs::current_path(start_dir);
@@ -458,5 +486,9 @@ int main() {
     std::error_code ec;
     fs::remove_all(work, ec);
     std::printf("cli run: %d cases, %d failures\n", checked, failures);
+    if (readonly_skipped) {
+        std::printf("cli run: %d cases need a folder this process can't write in, which this system doesn't give\n",
+                    readonly_skipped);
+    }
     return failures ? 1 : 0;
 }

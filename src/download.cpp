@@ -134,6 +134,8 @@ struct Options {
     double sleep_subtitles = 0;                       /* --sleep-subtitles */
     mmrl_retry_sleep retry_sleep_http{};              /* --retry-sleep */
     mmrl_retry_sleep retry_sleep_fragment{};
+    unsigned int file_access_retries = 3;             /* --file-access-retries */
+    mmrl_retry_sleep retry_sleep_file_access{};
     unsigned int concurrent_fragments = 1;            /* -N */
 };
 
@@ -195,6 +197,8 @@ Options read_options(const mmrl_download_options *in) {
     if (in->sleep_subtitles > 0) o.sleep_subtitles = in->sleep_subtitles;
     o.retry_sleep_http = in->retry_sleep_http;
     o.retry_sleep_fragment = in->retry_sleep_fragment;
+    o.file_access_retries = in->file_access_retries;
+    o.retry_sleep_file_access = in->retry_sleep_file_access;
     o.concurrent_fragments = std::max(1u, in->concurrent_fragments);
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
@@ -329,6 +333,9 @@ constexpr unsigned long long kTestFileSize = 10241;
 std::string http_error(int status);
 bool retryable_status(int status);
 
+std::optional<FileError> replace_file(const fs::path &from, const fs::path &to, const std::string &from_name,
+                                      const std::string &to_name);
+
 class Job {
 public:
     Job(mmrl_instance &instance, const Options &options) : inst_(instance), opt_(options) {
@@ -388,6 +395,17 @@ private:
     std::optional<std::string> fragment_body(const std::string &url, std::size_t max_bytes,
                                              std::optional<std::pair<long long, long long>> range,
                                              std::optional<std::string> *last_modified);
+    /*
+     * yt-dlp's wrap_file_access: op is tried again, saying so, while it fails
+     * with EACCES or EINVAL and --file-access-retries are left. Nothing when it
+     * worked; else the error, which says how many retries it gave up after
+     * when the operation is not fatal.
+     */
+    std::optional<std::string> file_access(const char *action, bool fatal,
+                                           const std::function<std::optional<FileError>()> &op) const;
+    /* try_rename: a rename the system keeps refusing is an error. */
+    void move_into_place(const fs::path &from, const fs::path &to, const std::string &from_name,
+                         const std::string &to_name) const;
     void say(const std::string &line, mmrl_log_level level = MMRL_LOG_INFO) const {
         if (!opt_.log) return;
         std::lock_guard<std::mutex> lock(log_mutex_); /* Fragments fetched at once (-N) all report. */
@@ -502,6 +520,40 @@ bool Job::report_retry(const std::string &e, unsigned int count, unsigned int re
     return true;
 }
 
+std::optional<std::string> Job::file_access(const char *action, bool fatal,
+                                            const std::function<std::optional<FileError>()> &op) const {
+    for (unsigned int count = 1;; ++count) {
+        std::optional<FileError> e = op();
+        if (!e) return std::nullopt;
+        const bool again = e->err == EACCES || e->err == EINVAL;
+        const unsigned int retries = again ? opt_.file_access_retries : 0;
+        const unsigned int n = again ? count : 1;
+        if (n > retries) {
+            if (fatal || n == 1) return e->text;
+            return e->text + ". Giving up after " + std::to_string(n - 1) + " retries";
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        say(std::string("[download] Unable to ") + action + " file: " + e->text + ". Retrying (" + std::to_string(n) + "/" +
+            std::to_string(retries) + ")...");
+        double delay = retry_delay(opt_.retry_sleep_file_access, n - 1);
+        if (delay != 0) {
+            char buf[64];
+            std::snprintf(buf, sizeof buf, "%.2f", delay);
+            say(std::string("Sleeping ") + buf + " seconds ...");
+            if (delay > 0) std::this_thread::sleep_for(std::chrono::duration<double>(delay));
+        }
+    }
+}
+
+void Job::move_into_place(const fs::path &from, const fs::path &to, const std::string &from_name,
+                          const std::string &to_name) const {
+    if (from == to) return;
+    if (std::optional<std::string> err =
+            file_access("rename", false, [&] { return replace_file(from, to, from_name, to_name); })) {
+        throw Error(MMRL_ERR_IO, "Unable to rename file: " + *err);
+    }
+}
+
 std::optional<std::string> Job::fragment_body(const std::string &url, std::size_t max_bytes,
                                               std::optional<std::pair<long long, long long>> range,
                                               std::optional<std::string> *last_modified) {
@@ -604,14 +656,6 @@ void Job::report(mmrl_progress_status status, bool force) {
 
 /* ---- Files ---- */
 
-void ensure_parent(const fs::path &path) {
-    fs::path parent = path.parent_path();
-    if (parent.empty()) return;
-    std::error_code ec;
-    fs::create_directories(parent, ec);
-    if (ec) throw Error(MMRL_ERR_IO, "cannot create the folder for the download: " + ec.message());
-}
-
 unsigned long long file_size_or_zero(const fs::path &p) {
     std::error_code ec;
     auto size = fs::file_size(p, ec);
@@ -623,16 +667,33 @@ void remove_quietly(const fs::path &p) {
     fs::remove(p, ec);
 }
 
-void move_into_place(const fs::path &from, const fs::path &to) {
-    if (from == to) return;
+/* Opens out, keeping the errno the system gave when it can't. */
+std::optional<FileError> open_out(std::ofstream &out, const fs::path &path, std::ios::openmode mode, const std::string &name) {
+    if (out.is_open()) out.close();
+    out.clear();
+    errno = 0;
+    out.open(path, mode);
+    if (out) return std::nullopt;
+    return os_error(errno ? errno : EIO, name);
+}
+
+/* rename, or on Windows, where rename won't replace a file, remove and rename. */
+std::optional<FileError> replace_file(const fs::path &from, const fs::path &to, const std::string &from_name,
+                                      const std::string &to_name) {
     std::error_code ec;
     fs::rename(from, to, ec);
     if (ec) {
-        /* Windows will not rename over an existing file. */
-        fs::remove(to, ec);
+        std::error_code ignored;
+        fs::remove(to, ignored);
         fs::rename(from, to, ec);
-        if (ec) throw Error(MMRL_ERR_IO, "cannot rename the finished download: " + ec.message());
     }
+    if (!ec) return std::nullopt;
+    return os_error(errno_of(ec), from_name, &to_name);
+}
+
+/* The folder for filename, made as yt-dlp's _ensure_dir_exists makes it. */
+void ensure_parent(const std::string &filename) {
+    if (std::optional<std::string> err = make_parent_dirs(filename)) throw Error(MMRL_ERR_IO, "Unable to create directory: " + *err);
 }
 
 /* ---- HTTP ---- */
@@ -667,7 +728,8 @@ void Job::http(const std::string &url, const std::string &filename,
     const bool use_part = !(opt_.flags & MMRL_DOWNLOAD_NO_PART);
     const fs::path final_path = path_from_utf8(filename);
     const fs::path part_path = use_part ? path_from_utf8(filename + ".part") : final_path;
-    ensure_parent(final_path);
+    const std::string part_name = use_part ? filename + ".part" : filename;
+    ensure_parent(filename);
     if (opt_.flags & MMRL_DOWNLOAD_NO_CONTINUE) remove_quietly(part_path);
 
     unsigned long long resume = file_size_or_zero(part_path);
@@ -752,9 +814,9 @@ void Job::http(const std::string &url, const std::string &filename,
                     }
                     progress_.total_bytes = *response_total;
                 }
-                out.open(part_path, std::ios::binary | (restart || resume == 0 ? std::ios::trunc : std::ios::app));
-                if (!out) {
-                    reject = "cannot write " + filename;
+                const std::ios::openmode mode = std::ios::binary | (restart || resume == 0 ? std::ios::trunc : std::ios::app);
+                if (std::optional<std::string> err = file_access("open", true, [&] { return open_out(out, part_path, mode, part_name); })) {
+                    reject = "unable to open for writing: " + *err;
                     return MMRL_ERR_IO;
                 }
                 progress_.downloaded_bytes = resume;
@@ -870,7 +932,7 @@ void Job::http(const std::string &url, const std::string &filename,
     }
     progress_.downloaded_bytes = file_size_or_zero(part_path);
     if (!progress_.total_bytes) progress_.total_bytes = progress_.downloaded_bytes;
-    move_into_place(part_path, final_path);
+    move_into_place(part_path, final_path, part_name, filename);
     update_time(filename, last_modified); /* yt-dlp keeps the time on the downloader's copy of the info only. */
     report(MMRL_PROGRESS_FINISHED, true);
 }
@@ -911,13 +973,15 @@ std::optional<FragmentState> read_state(const fs::path &path) {
     return s;
 }
 
-void write_state(const fs::path &path, const FragmentState &s) {
+std::optional<FileError> write_state(const fs::path &path, const FragmentState &s, const std::string &name) {
     /* json.dumps of yt-dlp's _write_ytdl_file, so either program can resume the other's download. */
     std::string text = "{\"downloader\": {\"current_fragment\": {\"index\": " + std::to_string(s.index) +
                        "}, \"extra_state\": {}}}";
-    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    std::ofstream out;
+    if (std::optional<FileError> e = open_out(out, path, std::ios::binary | std::ios::trunc, name)) return e;
     out << text;
-    if (!out) throw Error(MMRL_ERR_IO, "cannot write the download state file");
+    if (!out) return os_error(errno ? errno : EIO, name);
+    return std::nullopt;
 }
 
 std::string iv_for(const FragmentSpec &f) {
@@ -1071,7 +1135,9 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     const fs::path final_path = path_from_utf8(filename);
     const fs::path part_path = use_part ? path_from_utf8(filename + ".part") : final_path;
     const fs::path state_path = path_from_utf8(filename + ".ytdl");
-    ensure_parent(final_path);
+    const std::string part_name = use_part ? filename + ".part" : filename;
+    const std::string state_name = filename + ".ytdl";
+    ensure_parent(filename);
     if (opt_.flags & MMRL_DOWNLOAD_NO_CONTINUE) {
         remove_quietly(part_path);
         remove_quietly(state_path);
@@ -1081,7 +1147,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     say("[" + fd_name + "] Total fragments: " +
         (growing ? std::string("unknown (live)") : std::to_string(protocol == "hls" ? listed : list.size())));
     progress_.fragment_count = growing ? 0 : list.size();
-    report(MMRL_PROGRESS_DOWNLOADING, true); /* The destination line. */
+    report(MMRL_PROGRESS_STARTED, true); /* The destination line. */
 
     /* Resume as yt-dlp does: the fragments the state file counts, appended to the .part file as it is. */
     FragmentState state;
@@ -1100,13 +1166,18 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
             }
         }
     }
-    write_state(state_path, state);
-    if (state.index == 0) {
-        std::ofstream create(part_path, std::ios::binary | std::ios::trunc);
-        if (!create) throw Error(MMRL_ERR_IO, "cannot write " + filename);
-    }
-    std::ofstream out(part_path, std::ios::binary | std::ios::app);
-    if (!out) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+    /* Opened as yt-dlp's sanitize_open: an error the retries don't fix ends the download. */
+    auto open_or_fail = [&](const std::function<std::optional<FileError>()> &op) {
+        if (std::optional<std::string> err = file_access("open", true, op)) {
+            throw Error(MMRL_ERR_IO, "Unable to download video: " + *err);
+        }
+    };
+    open_or_fail([&] { return write_state(state_path, state, state_name); });
+    std::ofstream out;
+    open_or_fail([&] {
+        return open_out(out, part_path, std::ios::binary | (state.index == 0 ? std::ios::trunc : std::ios::app), part_name);
+    });
+    report(MMRL_PROGRESS_DOWNLOADING, true); /* _start_frag_download */
 
     std::map<std::string, std::string> keys;
     bool ism_header_written = state.part_size > 0;
@@ -1240,7 +1311,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
                 session_bytes_ += data.size();
             }
             state.index = frag_number;
-            write_state(state_path, state);
+            open_or_fail([&] { return write_state(state_path, state, state_name); });
 
             if (frag.duration) done_duration += *frag.duration;
             progress_.fragment_index = static_cast<std::size_t>(frag_number);
@@ -1279,7 +1350,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     progress_.fragment_count = list.size();
     progress_.total_bytes = state.part_size;
     progress_.downloaded_bytes = state.part_size;
-    move_into_place(part_path, final_path);
+    move_into_place(part_path, final_path, part_name, filename);
     if ((opt_.flags & MMRL_DOWNLOAD_UPDATE_TIME) && fragment_filetime) {
         std::error_code ec;
         set_file_mtime(filename, static_cast<double>(*fragment_filetime), ec);
@@ -1568,6 +1639,8 @@ void mmrl_download_options_init(mmrl_download_options *options) {
     options->fragment_retries = 10;
     options->retry_sleep_http.limit = -1;
     options->retry_sleep_fragment.limit = -1;
+    options->file_access_retries = 3;
+    options->retry_sleep_file_access.limit = -1;
     options->stall_timeout_ms = 20000;
     options->concurrent_fragments = 1;
 }

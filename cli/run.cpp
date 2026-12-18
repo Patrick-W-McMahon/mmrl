@@ -817,6 +817,7 @@ void Runner::build_options() {
         };
         sleep_of("http", download_.retry_sleep_http);
         sleep_of("fragment", download_.retry_sleep_fragment);
+        sleep_of("file_access", download_.retry_sleep_file_access);
     }
     for (const auto &[k, v] : naming_.templates) {
         if (k != "default" && is_output_type(k)) output_templates_.push_back(keep(k + ":" + v));
@@ -856,6 +857,7 @@ void Runner::build_options() {
     download_.flags = df;
     download_.retries = retries_of(param("retries"), 10);
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);
+    download_.file_access_retries = retries_of(param("file_access_retries"), 3);
     if (std::optional<double> n = num_of(param("concurrent_fragment_downloads")); n && *n >= 1) {
         download_.concurrent_fragments = static_cast<unsigned int>(std::min(*n, 1024.0));
     }
@@ -1383,6 +1385,7 @@ void Runner::on_progress(const mmrl_progress &p) {
         open();
         to_screen("[download] Destination: " + file);
     }
+    if (p.status == MMRL_PROGRESS_STARTED) return;
     if (p.status == MMRL_PROGRESS_FINISHED) {
         finished_line(true);
         return;
@@ -1912,10 +1915,17 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     }
     mmrl_download *raw = nullptr;
     mmrl_status st = mmrl_download_selection(instance_, &selection, index, &download_, &raw);
+    std::string msg = st != MMRL_OK || !raw ? mmrl_last_error(instance_) : "";
+    if (st == MMRL_ERR_IO && msg.rfind("unable to open for writing: ", 0) == 0 && !progress_open_) {
+        /* HttpFD returned before its first progress line: FileDownloader still ends the status line. */
+        progress_open_ = true;
+        progress_lastlength_ = 0;
+    } else if (st == MMRL_ERR_IO && msg.rfind("Unable to download video: ", 0) == 0) {
+        progress_open_ = false; /* An OSError out of the fragment downloader skips the status line's end. */
+    }
     progress_end();
     progress_info_ = nullptr;
     if (st != MMRL_OK || !raw) {
-        std::string msg = mmrl_last_error(instance_);
         if (st == MMRL_ERR_DOWNLOAD) {
             if (msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0) msg = "\r" + msg; /* As the downloader's report_error. */
         } else if (st == MMRL_ERR_FETCH || st == MMRL_ERR_LIMIT) msg = "unable to download video data: " + msg;

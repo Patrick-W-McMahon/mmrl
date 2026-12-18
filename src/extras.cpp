@@ -264,11 +264,7 @@ std::string info_ext(const Value &info) {
 }
 
 void ensure_dir_exists(const std::string &path) {
-    fs::path parent = path_from_utf8(path).parent_path();
-    if (parent.empty()) return;
-    std::error_code ec;
-    fs::create_directories(parent, ec);
-    if (ec) throw Error(MMRL_ERR_IO, "unable to create directory " + ec.message());
+    if (std::optional<std::string> err = make_parent_dirs(path)) throw Error(MMRL_ERR_IO, "Unable to create directory: " + *err);
 }
 
 bool exists(const std::string &path) { return file_exists(path); }

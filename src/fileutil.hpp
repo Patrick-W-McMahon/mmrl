@@ -5,6 +5,7 @@
 #include <chrono>
 #include <ctime>
 #include <filesystem>
+#include <optional>
 #include <string>
 #include <system_error>
 
@@ -42,6 +43,23 @@ inline void set_file_mtime(const std::string &path, double seconds, std::error_c
     const std::filesystem::file_time_type when(duration_cast<std::filesystem::file_time_type::duration>(since) + offset);
     std::filesystem::last_write_time(path_from_utf8(path), when, ec);
 }
+
+/* A failed file operation as Python's OSError prints it: "[Errno 13] Permission denied: 'name'". */
+struct FileError {
+    int err = 0;
+    std::string text;
+};
+
+/* errno, with to (for a rename) shown as Python shows it: 'from' -> 'to'. */
+FileError os_error(int err, const std::string &name, const std::string *to = nullptr);
+/* The errno for an error code, on Windows too. */
+int errno_of(const std::error_code &ec);
+/*
+ * os.makedirs of the folder that holds filename, if it is not there. The
+ * error, as os_error gives it, names the folder that could not be made, as
+ * the path was given.
+ */
+std::optional<std::string> make_parent_dirs(const std::string &filename);
 
 }  // namespace mmrl
 
