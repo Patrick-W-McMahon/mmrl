@@ -58,9 +58,13 @@ const char *request_header(const mmrl_fetch_sink *sink, const char *name) {
 /* The generator's web server. */
 mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     std::string u(url);
-    std::string prefix = std::string(BASE) + "/media/";
     std::string name = u.substr(u.rfind('/') + 1);
-    if (u.compare(0, prefix.size(), prefix) != 0 || name == "none.mp4") {
+    bool served = false;
+    for (const char *dir : {"/media/", "/subs/", "/img/"}) {
+        std::string prefix = std::string(BASE) + dir;
+        if (u.compare(0, prefix.size(), prefix) == 0) served = true;
+    }
+    if (!served || name == "none.mp4") {
         mmrl_fetch_sink_set_status(sink, 404);
         mmrl_fetch_sink_add_header(sink, "Content-Length", "0");
         return MMRL_OK;

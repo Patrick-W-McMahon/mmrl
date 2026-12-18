@@ -125,6 +125,7 @@ struct Options {
     std::optional<std::string> ffmpeg_location;       /* --ffmpeg-location */
     std::map<std::string, std::vector<std::string>> pp_args; /* --postprocessor-args */
     unsigned int trim_file_name = 0;                  /* --trim-filenames */
+    double sleep_subtitles = 0;                       /* --sleep-subtitles */
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -182,6 +183,7 @@ Options read_options(const mmrl_download_options *in) {
     o.log = in->log;
     o.log_user_data = in->log_user_data;
     o.trim_file_name = in->trim_file_name;
+    if (in->sleep_subtitles > 0) o.sleep_subtitles = in->sleep_subtitles;
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
         if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
@@ -326,6 +328,8 @@ public:
     bool real_download() const { return real_download_; }
     /* A subtitle or thumbnail, held in memory. */
     ExtraResponse fetch_extra(const std::string &url, const Value *http_headers);
+    /* A subtitle, written to filename as yt-dlp's downloader writes it, with progress. */
+    ExtraResponse download_subtitle(const std::string &url, const Value *http_headers, const std::string &filename);
 
 private:
     struct Response {
@@ -343,10 +347,14 @@ private:
     /* try_utime: gives the file the Last-Modified time; the time, or nothing when there is none. */
     std::optional<long long> update_time(const std::string &filename, const std::optional<std::string> &last_modified);
 
-    void http(const std::string &url, const std::string &filename);
+    void http(const std::string &url, const std::string &filename,
+              const std::vector<std::pair<std::string, std::string>> &request_headers = {});
     void fragments(const MediaCandidate &media, const std::string &filename, bool live);
 
     void report(mmrl_progress_status status, bool force);
+    void say(const std::string &line) const {
+        if (opt_.log) opt_.log(opt_.log_user_data, MMRL_LOG_INFO, line.c_str());
+    }
 
     mmrl_instance &inst_;
     bool real_download_ = false;
@@ -414,14 +422,32 @@ std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::
     return std::move(sink.body);
 }
 
-ExtraResponse Job::fetch_extra(const std::string &url, const Value *http_headers) {
-    ExtraResponse r;
+std::vector<std::pair<std::string, std::string>> header_list(const Value *http_headers) {
     std::vector<std::pair<std::string, std::string>> headers;
     if (http_headers && http_headers->type() == Value::Type::Object) {
         for (const auto &h : http_headers->members()) {
             if (h.second.is_string()) headers.emplace_back(h.first, h.second.as_string());
         }
     }
+    return headers;
+}
+
+ExtraResponse Job::download_subtitle(const std::string &url, const Value *http_headers, const std::string &filename) {
+    ExtraResponse r;
+    begin(filename, 0, 1);
+    try {
+        http(url, filename, header_list(http_headers));
+        r.status = 200;
+        r.written = true;
+    } catch (const Error &e) {
+        r.error = e.what();
+    }
+    return r;
+}
+
+ExtraResponse Job::fetch_extra(const std::string &url, const Value *http_headers) {
+    ExtraResponse r;
+    std::vector<std::pair<std::string, std::string>> headers = header_list(http_headers);
     mmrl_fetch_sink sink;
     sink.max_bytes = 256u * 1024u * 1024u;
     try {
@@ -529,7 +555,8 @@ std::string http_error(int status) {
     return text;
 }
 
-void Job::http(const std::string &url, const std::string &filename) {
+void Job::http(const std::string &url, const std::string &filename,
+               const std::vector<std::pair<std::string, std::string>> &request_headers) {
     const bool use_part = !(opt_.flags & MMRL_DOWNLOAD_NO_PART);
     const fs::path final_path = path_from_utf8(filename);
     const fs::path part_path = use_part ? path_from_utf8(filename + ".part") : final_path;
@@ -537,6 +564,7 @@ void Job::http(const std::string &url, const std::string &filename) {
     if (opt_.flags & MMRL_DOWNLOAD_NO_CONTINUE) remove_quietly(part_path);
 
     unsigned long long resume = file_size_or_zero(part_path);
+    if (resume > 0) say("[download] Resuming download at byte " + std::to_string(resume));
     std::optional<unsigned long long> total;
     unsigned int failures = 0;
     bool chunking = opt_.chunk_size > 0;
@@ -552,7 +580,7 @@ void Job::http(const std::string &url, const std::string &filename) {
         if (total && range_end && *range_end >= *total) range_end = *total - 1;
         bool ranged = resume > 0 || range_end.has_value();
 
-        std::vector<std::pair<std::string, std::string>> headers;
+        std::vector<std::pair<std::string, std::string>> headers = request_headers;
         if (ranged) {
             headers.emplace_back("Range", "bytes=" + std::to_string(resume) + "-" + (range_end ? std::to_string(*range_end) : ""));
         }
@@ -1116,12 +1144,16 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
 #endif
         }
         x.overwrites = overwrites;
+        x.sleep_subtitles = options.sleep_subtitles;
         x.epoch = static_cast<long long>(std::time(nullptr));
         x.version = mmrl_version();
         const OutputNaming naming = naming_of(options);
         Value &info = result->info;
         x.output_path = [&info, &naming](const std::string &type) { return prepare_output_filename(info, type, naming); };
         ExtraFetcher fetch = [&job](const std::string &url, const Value *headers) { return job.fetch_extra(url, headers); };
+        x.download_subtitle = [&job](const std::string &url, const Value *headers, const std::string &file) {
+            return job.download_subtitle(url, headers, file);
+        };
         ExtraFiles extras = write_extra_files(result->info, full_filename, temp_filename, x, fetch, log);
         result->files_to_move = std::move(extras.files_to_move);
         result->clean_info_json = x.clean_info_json;

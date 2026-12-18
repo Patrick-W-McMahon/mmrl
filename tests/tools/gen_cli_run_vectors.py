@@ -42,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.rsplit('/', 1)[-1]
-        if not self.path.startswith('/media/') or name == 'none.mp4':
+        if not self.path.startswith(('/media/', '/subs/', '/img/')) or name == 'none.mp4':
             self.send_response(404)
             self.send_header('Content-Length', '0')
             self.end_headers()
@@ -201,6 +201,9 @@ CASES = [
     (['--no-mtime', V + 'a'], {}),
     (['--compat-options', 'mtime-by-default', '-f', 'hd', V + 'multi'], {}),
     (['--mtime', PL + 'one'], {}),
+    (['--write-subs', '--sub-langs', 'all', '--sleep-subtitles', '0.01', '--skip-download', V + 'rich'], {}),
+    (['--write-subs', '--write-all-thumbnails', '--mtime', '--skip-download', '-o', '%(id)s.%(ext)s', V + 'rich'], {}),
+    (['--write-subs', '--sub-langs', 'fr', '--skip-download', V + 'rich'], {'Video rich [rich].fr.vtt.part': '0123456789' * 10}),
 ]
 
 

@@ -780,6 +780,7 @@ void Runner::build_options() {
     mmrl_download_options_init(&download_);
     download_.output_template = keep(default_tmpl);
     download_.trim_file_name = naming_.trim_file_name;
+    download_.sleep_subtitles = num_of(param("sleep_interval_subtitles")).value_or(0);
     for (const auto &[k, v] : naming_.templates) {
         if (k != "default" && is_output_type(k)) output_templates_.push_back(keep(k + ":" + v));
     }

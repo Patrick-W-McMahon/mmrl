@@ -11,6 +11,9 @@
 #include "outtmpl.hpp"
 
 #include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <thread>
 #include <cctype>
 #include <cstdint>
 #include <ctime>
@@ -414,15 +417,22 @@ void write_subtitles(Value &info, const std::string &filename, const ExtraFilesO
         if (data && data->type() != Value::Type::Null) {
             write_file(sub_filename, string_of(data), false, "Cannot write video subtitles file " + sub_filename);
         } else {
+            if (o.sleep_subtitles > 0) {
+                /* yt-dlp's FileDownloader.download(subtitle=True) waits here. */
+                char buf[64];
+                std::snprintf(buf, sizeof buf, "%.2f", o.sleep_subtitles);
+                log_line(log, ExtrasLevel::Info, std::string("[download] Sleeping ") + buf + " seconds ...");
+                std::this_thread::sleep_for(std::chrono::duration<double>(o.sleep_subtitles));
+            }
             std::string url = string_of(sub.find("url"));
             const Value *headers = http_headers_of(sub);
             if (!headers) headers = http_headers_of(info);
-            ExtraResponse r = fetch(url, headers);
+            ExtraResponse r = o.download_subtitle ? o.download_subtitle(url, headers, sub_filename) : fetch(url, headers);
             if (!ok_status(r.status)) {
                 throw Error(MMRL_ERR_FETCH, "Unable to download video subtitles for " + python_repr(Value::string(lang)) +
                                                 ": " + response_error(r));
             }
-            write_file(sub_filename, r.body, false, "Cannot write video subtitles file " + sub_filename);
+            if (!r.written) write_file(sub_filename, r.body, false, "Cannot write video subtitles file " + sub_filename);
         }
         sub.set("filepath", Value::string(sub_filename));
         set_move(out.files_to_move, sub_filename, sub_final);

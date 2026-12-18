@@ -475,6 +475,7 @@ typedef struct mmrl_download_options {
     size_t postprocessor_args_count;
     /* Added in ABI 10. */
     unsigned int trim_file_name;         /* --trim-filenames: characters kept before the extension. 0: no limit. */
+    double sleep_subtitles;              /* --sleep-subtitles: seconds to wait before downloading each subtitle. */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

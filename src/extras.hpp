@@ -91,6 +91,7 @@ struct ExtraResponse {
     int status = 0;
     std::string body;
     std::string error; /* Why the request failed, when status is 0. */
+    bool written = false; /* The body went straight to the file. */
 };
 using ExtraFetcher = std::function<ExtraResponse(const std::string &url, const Value *http_headers)>;
 
@@ -107,10 +108,14 @@ struct ExtraFilesOptions {
     bool write_webloc_link = false;    /* --write-webloc-link */
     bool write_desktop_link = false;   /* --write-desktop-link */
     Overwrites overwrites = Overwrites::Default;
+    double sleep_subtitles = 0; /* --sleep-subtitles: seconds before each subtitle that is downloaded. */
     long long epoch = 0;
     std::string version; /* MMRL's version, for the info JSON's _version. */
     /* yt-dlp's prepare_filename(info, type): the path, or "" when its template is empty. */
     std::function<std::string(const std::string &type)> output_path;
+    /* yt-dlp downloads subtitles with its downloader: to the file, with progress. Unset: fetch them. */
+    std::function<ExtraResponse(const std::string &url, const Value *http_headers, const std::string &filename)>
+        download_subtitle;
 };
 
 struct ExtraFiles {

@@ -3095,6 +3095,97 @@
     "Video b [b].mp4": 1678874400,
     "Video c [c].mp4": 1678874400
    }
+  },
+  {
+   "args": [
+    "--write-subs",
+    "--sub-langs",
+    "all",
+    "--sleep-subtitles",
+    "0.01",
+    "--skip-download",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] rich: Downloading subtitles: en, fr",
+    "[info] rich: Downloading 1 format(s): hd+aud",
+    "[info] Writing video subtitles to: Video rich [rich].en.srt",
+    "[download] Sleeping N seconds ...",
+    "[download] Destination: Video rich [rich].en.srt",
+    "[download] 100% of    5.46KiB in T",
+    "[info] Writing video subtitles to: Video rich [rich].fr.vtt",
+    "[download] Sleeping N seconds ...",
+    "[download] Destination: Video rich [rich].fr.vtt",
+    "[download] 100% of    5.82KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video rich [rich].en.srt": 5590,
+    "Video rich [rich].fr.vtt": 5960
+   }
+  },
+  {
+   "args": [
+    "--write-subs",
+    "--write-all-thumbnails",
+    "--mtime",
+    "--skip-download",
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] rich: Downloading subtitles: en",
+    "[info] rich: Downloading 1 format(s): hd+aud",
+    "[info] Writing video subtitles to: rich.en.srt",
+    "[download] Destination: rich.en.srt",
+    "[download] 100% of    5.46KiB in T",
+    "[info] Downloading video thumbnail big ...",
+    "[info] Writing video thumbnail big to: rich.big.jpg",
+    "[info] Downloading video thumbnail 0 ...",
+    "[info] Writing video thumbnail 0 to: rich.0.jpg"
+   ],
+   "stderr": [],
+   "files": {
+    "rich.0.jpg": 4727,
+    "rich.big.jpg": 2180,
+    "rich.en.srt": 5590
+   },
+   "mtimes": {
+    "rich.en.srt": 1678874400
+   }
+  },
+  {
+   "args": [
+    "--write-subs",
+    "--sub-langs",
+    "fr",
+    "--skip-download",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {
+    "Video rich [rich].fr.vtt.part": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] rich: Downloading subtitles: fr",
+    "[info] rich: Downloading 1 format(s): hd+aud",
+    "[info] Writing video subtitles to: Video rich [rich].fr.vtt",
+    "[download] Resuming download at byte 100",
+    "[download] Destination: Video rich [rich].fr.vtt",
+    "[download] 100% of    5.82KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video rich [rich].fr.vtt": 5960
+   }
   }
  ]
 }
