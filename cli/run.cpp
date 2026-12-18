@@ -834,6 +834,7 @@ void Runner::build_options() {
     if (flag("writelink")) df |= MMRL_DOWNLOAD_WRITE_LINK;
     if (flag("keepvideo")) df |= MMRL_DOWNLOAD_KEEP_VIDEO;
     if (flag("updatetime")) df |= MMRL_DOWNLOAD_UPDATE_TIME;
+    if (flag("keep_fragments")) df |= MMRL_DOWNLOAD_KEEP_FRAGMENTS;
     download_.flags = df;
     download_.retries = retries_of(param("retries"), 10);
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);

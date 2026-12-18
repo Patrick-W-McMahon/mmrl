@@ -3392,6 +3392,71 @@
     "Video hls [hls].mp4.part": 15767,
     "Video hls [hls].mp4.ytdl": 69
    }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "--keep-fragments",
+    "-R",
+    "0",
+    "http://localhost:18765/site/v/hls"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hls",
+    "[info] hls: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 3",
+    "[download] Destination: Video hls [hls].mp4",
+    "[download] fragment not found; Skipping fragment 1 ...",
+    "[download] fragment not found; Skipping fragment 3 ...",
+    "[download] 100% of    7.72KiB in T"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable",
+    "[download] Got error: HTTP Error 503: Service Unavailable"
+   ],
+   "files": {
+    "Video hls [hls].mp4": 7902,
+    "Video hls [hls].mp4.part-Frag2": 7902
+   }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "--keep-fragments",
+    "--no-part",
+    "-R",
+    "3",
+    "http://localhost:18765/site/v/hls"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hls",
+    "[info] hls: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 3",
+    "[download] Destination: Video hls [hls].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/3)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/3)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/3)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/3)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (3/3)...",
+    "[download] fragment not found; Skipping fragment 3 ...",
+    "[download] 100% of   15.40KiB in T"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable. Giving up after 3 retries"
+   ],
+   "files": {
+    "Video hls [hls].mp4": 15767,
+    "Video hls [hls].mp4-Frag1": 7865,
+    "Video hls [hls].mp4-Frag2": 7902
+   }
   }
  ]
 }

@@ -999,6 +999,13 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
                     std::optional<std::string> body = fragment_body(frag.url, kMaxFragmentBytes, frag.range, &modified);
                     if (!body) break; /* yt-dlp's downloader gave up on it: no fragment retries. */
                     data = std::move(*body);
+                    if (opt_.flags & MMRL_DOWNLOAD_KEEP_FRAGMENTS) {
+                        /* yt-dlp downloads each fragment to a file of its own and keeps it, as it came. */
+                        fs::path frag_path = path_from_utf8(filename + (use_part ? ".part" : "") + "-Frag" + std::to_string(frag_number));
+                        std::ofstream frag_out(frag_path, std::ios::binary | std::ios::trunc);
+                        frag_out.write(data.data(), static_cast<std::streamsize>(data.size()));
+                        if (!frag_out) throw Error(MMRL_ERR_IO, "cannot write " + filename + "-Frag" + std::to_string(frag_number));
+                    }
                     if (modified) {
                         /* fragment_filetime: the newest fragment that had a time. */
                         std::optional<long long> t = parse_rfc2822_time(*modified);

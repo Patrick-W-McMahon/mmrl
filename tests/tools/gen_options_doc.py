@@ -55,7 +55,6 @@ STATUS = {
     'file_access_retries': (NOT_YET, 'Read and checked (7d).'),
     'retry_sleep': (DIFFERS, 'Waits between http and fragment retries as yt-dlp; file_access and extractor retries come later.'),
     'skip_unavailable_fragments': (SAME, ''),
-    'keep_fragments': (NOT_YET, 'Read and checked; fragments are always deleted (7d).'),
     'buffersize': (NOT_YET, 'Read and checked (7d).'),
     'noresizebuffer': (NOT_YET, 'Read and checked (7d).'),
     'test': (NOT_YET, 'Read and checked (7d).'),

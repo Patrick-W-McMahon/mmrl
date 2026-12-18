@@ -418,6 +418,7 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 #define MMRL_DOWNLOAD_KEEP_VIDEO 0x40000u          /* -k: keep the subtitles and thumbnails that convert_* replaced. */
 /* Added in ABI 10. */
 #define MMRL_DOWNLOAD_UPDATE_TIME 0x80000u         /* --mtime: give files the time in the Last-Modified header. */
+#define MMRL_DOWNLOAD_KEEP_FRAGMENTS 0x100000u     /* --keep-fragments: leave each fragment as NAME.part-FragN. */
 
 /* Added in ABI 10: how long to wait before a retry, as yt-dlp's --retry-sleep. */
 /*

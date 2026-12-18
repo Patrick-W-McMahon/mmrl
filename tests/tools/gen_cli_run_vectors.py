@@ -234,6 +234,8 @@ CASES = [
     (['-R', '1', '--retry-sleep', 'fragment:0.01', V + 'down'], {}),
     (['--fixup', 'never', '--fragment-retries', '2', '--retry-sleep', 'fragment:0.01', V + 'hls'], {}),
     (['--fixup', 'never', '--fragment-retries', '1', '--abort-on-unavailable-fragments', V + 'hls'], {}),
+    (['--fixup', 'never', '--keep-fragments', '-R', '0', V + 'hls'], {}),
+    (['--fixup', 'never', '--keep-fragments', '--no-part', '-R', '3', V + 'hls'], {}),
 ]
 
 

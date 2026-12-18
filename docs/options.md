@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 197 same, 11 differ, 74 not yet, 10 not planned.
+Of 292 options: 199 same, 11 differ, 72 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -123,8 +123,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--retry-sleep` | Differs | Waits between http and fragment retries as yt-dlp; file_access and extractor retries come later. |
 | `--skip-unavailable-fragments`, `--no-abort-on-unavailable-fragments` | Same |  |
 | `--abort-on-unavailable-fragments`, `--no-skip-unavailable-fragments` | Same |  |
-| `--keep-fragments` | Not yet | Read and checked; fragments are always deleted (7d). |
-| `--no-keep-fragments` | Not yet | Read and checked; fragments are always deleted (7d). |
+| `--keep-fragments` | Same |  |
+| `--no-keep-fragments` | Same |  |
 | `--buffer-size` | Not yet | Read and checked (7d). |
 | `--resize-buffer` | Not yet | Read and checked (7d). |
 | `--no-resize-buffer` | Not yet | Read and checked (7d). |
