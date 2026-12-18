@@ -972,11 +972,8 @@ Value Runner::forceprint(const std::string &key, const Value &info) {
                     continue;
                 }
                 std::ofstream out(p, std::ios::binary | std::ios::app);
-#ifdef _WIN32
-                out << evaluate(tmpl, copy) << "\r\n";
-#else
+                /* yt-dlp opens this file with newline='', so lines end in \n everywhere. */
                 out << evaluate(tmpl, copy) << "\n";
-#endif
             } catch (const Error &e) {
                 report_error(std::string("Error in output template: ") + e.what());
             }
