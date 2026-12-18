@@ -145,6 +145,25 @@ CASES = [
     (['-F', '-f', 'nothing', V + 'multi'], {}),
     (['-F', '--match-filters', 'id=b', V + 'a'], {}),
     (['-j', V + 'rich'], {}),
+    # --exec. Commands that quote a path stay off absolute paths, which Windows quotes another way.
+    (['--exec', 'echo %(id)q', V + 'a'], {}),
+    (['--exec', 'echo %(title)s', V + 'a'], {}),
+    (['--exec', 'echo %(nope|a b)q', V + 'a'], {}),
+    (['--exec', 'echo %(nope)q', '--output-na-placeholder', 'x y', V + 'a'], {}),
+    (['--compat-options', 'allow-unsafe-exec-expansion', '--exec', 'echo %(id)s', V + 'a'], {}),
+    (['--exec', 'before_dl:echo', '--exec', 'before_dl:echo [{}]', '-o', '%(id)s.%(ext)s', V + 'a'], {}),
+    (['--exec', 'pre_process:echo pre', '--exec', 'after_filter:echo %(id)q', '--exec', 'video:echo %(ext)q',
+      '--exec', 'after_video:echo done', V + 'a'], {}),
+    (['--exec', 'video:echo %(id)q', '--exec', 'echo moved', '-s', V + 'a'], {}),
+    (['--exec', 'playlist:echo %(title)q', '--exec', 'echo %(id)q', PL + 'one'], {}),
+    (['--exec', 'exit %(nope|3)d', V + 'a'], {}),
+    (['--exec', 'pre_process:exit 3', V + 'a'], {}),
+    (['--exec', 'before_dl:exit %(nope|4)d', '--exec', 'echo %(id)q', V + 'a'], {}),
+    (['--exec', 'after_video:exit 5', V + 'a', V + 'b'], {}),
+    (['--exec', 'pre_process:exit 3', '-i', V + 'a'], {}),
+    (['--exec', 'exit %(nope|3)d', '-i', V + 'a', V + 'b'], {}),
+    (['--exec', 'post_process:exit %(nope|6)d', '--exec', 'echo %(id)q', V + 'a'], {}),
+    (['--exec', 'exit %(nope|3)d', '--abort-on-error', V + 'a', V + 'b'], {}),
 ]
 
 

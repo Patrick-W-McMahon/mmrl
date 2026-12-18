@@ -22,6 +22,7 @@
 #include <shellapi.h>
 #else
 #include <sys/ioctl.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #endif
 
@@ -134,6 +135,22 @@ int run(const mmrl::cli::ParsedOptions &r, const mmrl::cli::Environment &env) {
         return line;
     };
     ctx.io.now = [] { return static_cast<long long>(std::time(nullptr)); };
+    ctx.io.shell = [](const std::string &command) {
+        std::fflush(stdout);
+        std::fflush(stderr);
+#ifdef _WIN32
+        int n = MultiByteToWideChar(CP_UTF8, 0, command.c_str(), -1, nullptr, 0);
+        std::wstring wide(n > 0 ? static_cast<std::size_t>(n) : 1, L'\0');
+        if (n > 0) MultiByteToWideChar(CP_UTF8, 0, command.c_str(), -1, &wide[0], n);
+        return _wsystem(wide.c_str());
+#else
+        int status = std::system(command.c_str());
+        if (status == -1) return 127;
+        if (WIFEXITED(status)) return WEXITSTATUS(status);
+        if (WIFSIGNALED(status)) return -WTERMSIG(status);
+        return status;
+#endif
+    };
     return run_downloads(r, ctx);
 }
 

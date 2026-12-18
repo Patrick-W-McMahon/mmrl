@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -88,6 +89,51 @@ std::string replace_all(std::string s, const std::string &from, const std::strin
     if (from.empty()) return s;
     for (std::size_t p = 0; (p = s.find(from, p)) != std::string::npos; p += to.size()) s.replace(p, from.size(), to);
     return s;
+}
+
+/*
+ * The --exec vectors run "echo ..." and "exit N" through /bin/sh. The test
+ * stands in for the shell with those two, so that it runs the same everywhere.
+ */
+int fake_shell(const std::string &cmd, std::string &out) {
+    std::vector<std::string> words;
+    std::string word;
+    bool have = false;
+    for (std::size_t i = 0; i < cmd.size(); ++i) {
+        char c = cmd[i];
+        if (c == '\'') {
+            std::size_t end = cmd.find('\'', i + 1);
+            if (end == std::string::npos) end = cmd.size();
+            word += cmd.substr(i + 1, end - i - 1);
+            have = true;
+            i = end;
+        } else if (c == '"') {
+            for (++i; i < cmd.size() && cmd[i] != '"'; ++i) {
+                if (cmd[i] == '\\' && i + 1 < cmd.size() && std::strchr("\"\\$`", cmd[i + 1])) ++i;
+                word += cmd[i];
+            }
+            have = true;
+        } else if (c == '\\' && i + 1 < cmd.size()) {
+            word += cmd[++i];
+            have = true;
+        } else if (c == ' ' || c == '\t') {
+            if (have) words.push_back(word);
+            word.clear();
+            have = false;
+        } else {
+            word += c;
+            have = true;
+        }
+    }
+    if (have) words.push_back(word);
+    if (words.empty()) return 0;
+    if (words[0] == "exit") return words.size() > 1 ? std::atoi(words[1].c_str()) : 0;
+    if (words[0] == "echo") {
+        for (std::size_t i = 1; i < words.size(); ++i) out += (i > 1 ? " " : "") + words[i];
+        out += "\n";
+        return 0;
+    }
+    return 127;
 }
 
 /* The generator's normalize(). */
@@ -279,6 +325,7 @@ int main() {
                 ctx.io.random = [] { return 0.0; };
                 ctx.io.read_line = []() -> std::optional<std::string> { return std::nullopt; };
                 ctx.io.now = [] { return 1700000000LL; };
+                ctx.io.shell = [&](const std::string &cmd) { return fake_shell(cmd, out); };
                 status = cli::run_downloads(r, ctx);
             } catch (const std::exception &e) {
                 fs::current_path(start_dir);

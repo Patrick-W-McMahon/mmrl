@@ -19,6 +19,12 @@ struct TemplateOptions {
     bool no_windows_filenames = false; /* --no-windows-filenames: only "/" is replaced (not on Windows). */
     std::string na_placeholder = "NA";
     int autonumber_size = 5;
+    /*
+     * yt-dlp's check of an --exec command: a field must use %d, %i, %f or %q
+     * and a default must hold no shell characters, or evaluate_template throws
+     * Error(MMRL_ERR_INVALID_ARGUMENT) with yt-dlp's message.
+     */
+    bool exec_check = false;
 };
 
 /*
@@ -28,6 +34,12 @@ struct TemplateOptions {
  * template yt-dlp would reject.
  */
 std::string evaluate_template(std::string_view tmpl, const Value &info, const TemplateOptions &options);
+
+/* Whether the template names any field, as %(key)s does (an --exec command without one gets the file path). */
+bool template_has_fields(std::string_view tmpl);
+
+/* One argument quoted for the system shell, as yt-dlp's shell_quote(..., shell=True) and %(...)q do. */
+std::string shell_quote_arg(const std::string &s);
 
 /* yt-dlp's sanitize_filename with its current rules. */
 std::string sanitize_filename(std::string_view s, bool restricted);

@@ -28,6 +28,8 @@ struct RunIo {
     std::function<std::optional<std::string>()> read_line;
     /* Seconds since the epoch. */
     std::function<long long()> now;
+    /* --exec: runs a command through the system shell with the standard streams, returning its exit status. */
+    std::function<int(const std::string &command)> shell;
 };
 
 struct RunContext {

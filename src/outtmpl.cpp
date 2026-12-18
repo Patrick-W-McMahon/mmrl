@@ -1541,6 +1541,7 @@ public:
 
     std::string run(std::string_view tmpl) {
         std::string t(tmpl);
+        template_ = t;
         std::string out;
         std::size_t i = 0;
         while (i < t.size()) {
@@ -1586,6 +1587,7 @@ public:
     }
 
 private:
+    std::string template_;
     Value get_value(const KeyMatch &m) {
         Value value = traverse(info_, parse_path(m.fields));
         if (m.negate) {
@@ -1624,6 +1626,28 @@ private:
         }
         if (options_.sanitize && value.is_string() && value.as_string().empty()) value = Value();
         return value;
+    }
+
+    /* YoutubeDL.prepare_outtmpl with _exec=True. */
+    void check_exec(const std::string &fmt, const std::string &default_value) const {
+        static const char *const advisory =
+            "See  https://github.com/yt-dlp/yt-dlp/security/advisories/GHSA-69qj-pvh9-c5wg  for details";
+        const std::string tmpl = python_repr(Value::string(template_));
+        if (fmt.empty() || std::string("difq").find(fmt.back()) == std::string::npos) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "Unsafe conversion(s) in exec command: " + tmpl +
+                                                       "\nConversions such as %()s are too dangerous to be used in "
+                                                       "--exec command templates; use %()q instead. " + advisory);
+        }
+        if (default_value.find_first_of("\"' \n\t;&|^$%*<>{}()[]`#\\") == std::string::npos) return;
+        if (default_value == options_.na_placeholder) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "Unsafe placeholder for exec command: " +
+                                                       python_repr(Value::string(options_.na_placeholder)) +
+                                                       "\nThe --output-na-placeholder argument also applies to "
+                                                       "--exec command templates. " + advisory);
+        }
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "Unsafe default(s) in exec command: " + tmpl +
+                                                   "\nConversions are not applied to --exec command template defaults, "
+                                                   "e.g. %(...|DEFAULT;)q. " + advisory);
     }
 
     std::string sanitize(const Value &value) const {
@@ -1672,6 +1696,8 @@ private:
             else if (last_field == "autonumber") size = options_.autonumber_size;
             if (size >= 0) fmt = "0" + std::to_string(size) + "d";
         }
+
+        if (options_.exec_check) check_exec(fmt, default_value);
 
         Spec spec = parse_spec(fmt);
         char type = spec.type;
@@ -1800,6 +1826,33 @@ private:
 };
 
 }  // namespace
+
+std::string shell_quote_arg(const std::string &s) { return shell_quote_one(s); }
+
+bool template_has_fields(std::string_view t) {
+    for (std::size_t i = 0; i < t.size(); ++i) {
+        if (t[i] != '%') continue;
+        if (i + 1 < t.size() && t[i + 1] == '%') {
+            ++i;
+            continue;
+        }
+        if (i + 1 >= t.size() || t[i + 1] != '(') continue;
+        std::size_t close = t.find(')', i + 2);
+        if (close == std::string_view::npos) return false;
+        std::size_t j = close + 1;
+        while (j < t.size() && t[j] && std::strchr("#0- +", t[j])) ++j;
+        while (j < t.size() && std::isdigit(static_cast<unsigned char>(t[j]))) ++j;
+        if (j < t.size() && t[j] == '.') {
+            std::size_t k = j + 1;
+            while (k < t.size() && std::isdigit(static_cast<unsigned char>(t[k]))) ++k;
+            if (k > j + 1) j = k;
+        }
+        auto is_type = [&](std::size_t k) { return k < t.size() && t[k] && std::strchr("diouxXeEfFgGcrsaljhqBUDS", t[k]); };
+        if (j < t.size() && t[j] && std::strchr("hlL", t[j]) && is_type(j + 1)) ++j;
+        if (is_type(j) && close > i + 2) return true;
+    }
+    return false;
+}
 
 std::string evaluate_template(std::string_view tmpl, const Value &info_in, const TemplateOptions &options) {
     Value info = info_in;

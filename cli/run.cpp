@@ -29,6 +29,7 @@
 #include <fstream>
 #include <functional>
 #include <limits>
+#include <map>
 #include <memory>
 #include <set>
 #include <string>
@@ -397,10 +398,13 @@ private:
     bool formats_as_table() const {
         const Value *t = param("listformats_table");
         if (t && t->is_bool() && !t->as_bool()) return false;
-        if (const Value *compat = param("compat_opts"); compat && compat->is_array())
-            for (const Value &c : compat->items())
-                if (c.is_string() && c.as_string() == "list-formats") return false;
-        return true;
+        return !compat("list-formats");
+    }
+    bool compat(const char *name) const {
+        if (const Value *list = param("compat_opts"); list && list->is_array())
+            for (const Value &c : list->items())
+                if (c.is_string() && c.as_string() == name) return true;
+        return false;
     }
     void to_screen(const std::string &msg, bool skip_eol = false, bool only_once = false) {
         if (flag("quiet") && !flag("verbose")) return;
@@ -451,6 +455,8 @@ private:
     std::optional<Value> process_playlist(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_entry(const mmrl_result &entry, const Value &extra);
     std::optional<Value> process_video(const mmrl_result &result, const Value &extra);
+    std::optional<Value> process_video_result(const mmrl_result &result, const Value &extra,
+                                              std::optional<std::string> &pending);
     enum class Archive { No, Yes, Ignore };
     Archive process_info(mmrl_selection &selection, std::size_t index, Value &processed);
 
@@ -472,6 +478,23 @@ private:
     void record_archive(const Value &info);
 
     void run_metadata(const std::string &when, Value &info, bool log);
+
+    /* --exec (yt-dlp's ExecPP). */
+    bool check_exec_commands();
+    std::optional<std::string> run_exec(const std::string &when, const Value &info);
+    /* A preprocessing stage: a failure is reported now and again by raise_pending. */
+    void exec_preprocess(const std::string &when, const Value &info, std::optional<std::string> &pending);
+    void raise_pending(std::optional<std::string> &pending) {
+        if (!pending) return;
+        std::string msg = *pending;
+        pending.reset();
+        report_error(msg);
+    }
+    /* ignoreerrors is True, not only_download: a failed command is reported and the run goes on. */
+    bool ignore_all_errors() const {
+        const Value *v = param("ignoreerrors");
+        return v && v->is_bool() && v->as_bool();
+    }
 
     /* Progress lines. */
     static int progress_cb(void *user, const mmrl_progress *p) {
@@ -501,6 +524,8 @@ private:
     std::deque<std::string> store_;
     std::vector<const char *> output_templates_, output_paths_, ppa_, sb_mark_, sb_remove_, remove_chapters_;
     std::vector<mmrl_metadata_action> c_actions_;
+    std::map<std::string, std::vector<std::string>> exec_;
+    std::optional<std::string> pending_format_error_;
     mmrl_select_options select_{};
     mmrl_download_options download_{};
     mmrl_postprocess_options pp_{};
@@ -663,6 +688,19 @@ void Runner::build_options() {
                     continue;
                 }
                 c_actions_.push_back(c);
+            }
+        }
+    }
+
+    /* --exec commands by stage, in the order given. */
+    if (const Value *list = param("postprocessors"); list && list->is_array()) {
+        for (const Value &pp : list->items()) {
+            if (str_of(pp.find("key")) != "Exec") continue;
+            std::vector<std::string> &cmds = exec_[str_of(pp.find("when"), "post_process")];
+            if (const Value *c = pp.find("exec_cmd"); c && c->is_array()) {
+                for (const Value &one : c->items()) cmds.push_back(python_str(one));
+            } else if (c && !c->is_null()) {
+                cmds.push_back(python_str(*c));
             }
         }
     }
@@ -1561,11 +1599,24 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
         if (full) ie.erase("requested_entries");
     }
     forceprint("playlist", ie);
+    if (std::optional<std::string> err = run_exec("playlist", ie)) {
+        report_error(*err);
+        return std::nullopt;
+    }
     to_screen("[download] Finished downloading playlist: " + title);
     return ie;
 }
 
-std::optional<Value> Runner::process_video(const mmrl_result &result, const Value &extra_in) {
+std::optional<Value> Runner::process_video(const mmrl_result &result, const Value &extra) {
+    /* process_ie_result raises what preprocessing left pending once the video is done. */
+    std::optional<std::string> pending;
+    std::optional<Value> info = process_video_result(result, extra, pending);
+    raise_pending(pending);
+    return info;
+}
+
+std::optional<Value> Runner::process_video_result(const mmrl_result &result, const Value &extra_in,
+                                                  std::optional<std::string> &pending) {
     ++num_videos_;
     /* process_video_result: a video outside any playlist says so. */
     Value extra = extra_in;
@@ -1576,9 +1627,11 @@ std::optional<Value> Runner::process_video(const mmrl_result &result, const Valu
     Value info = chain(result_info_json(result), extra);
     run_metadata("pre_process", info, false);
     forceprint("pre_process", info);
+    exec_preprocess("pre_process", info, pending);
     if (match_entry(info, Incomplete::formats())) return info;
     run_metadata("after_filter", info, false);
     forceprint("after_filter", info);
+    exec_preprocess("after_filter", info, pending);
 
     const std::string id = python_str(info.find("id") ? *info.find("id") : Value());
     const std::string extractor = str_of(info.find("extractor"), mmrl_result_adapter(&result) ? mmrl_result_adapter(&result) : "generic");
@@ -1663,8 +1716,10 @@ std::optional<Value> Runner::process_video(const mmrl_result &result, const Valu
             if (c.kind != Cancelled::Kind::MaxDownloads) throw;
             archive_flags.insert(Archive::Yes);
             max_reached = true;
+            raise_pending(pending_format_error_);
             break;
         }
+        raise_pending(pending_format_error_);
     }
     if (archive_flags.count(Archive::Yes) && !archive_flags.count(Archive::No)) record_archive(final_info);
 
@@ -1682,6 +1737,10 @@ std::optional<Value> Runner::process_video(const mmrl_result &result, const Valu
         }
     }
     forceprint("after_video", final_info);
+    if (std::optional<std::string> err = run_exec("after_video", final_info)) {
+        report_error(*err);
+        return std::nullopt;
+    }
     if (max_reached) throw Cancelled::max_downloads();
     return final_info;
 }
@@ -1689,8 +1748,10 @@ std::optional<Value> Runner::process_video(const mmrl_result &result, const Valu
 Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t index, Value &processed) {
     Value info = selection.downloads[index].info;
     if (!info.find("format") && info.find("ext")) info.set("format", *info.find("ext"));
+    pending_format_error_.reset();
     if (match_entry(info, Incomplete::none())) return Archive::Ignore;
     run_metadata("video", info, true);
+    exec_preprocess("video", info, pending_format_error_);
     ++num_downloads_;
     std::string full_filename;
     try {
@@ -1719,6 +1780,7 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
         return forced;
     }
     /* The library names the file from these fields too; yt-dlp keeps them out of the info itself. */
+    exec_preprocess("before_dl", info, pending_format_error_);
     Value for_download = info;
     prepare_for_template(for_download);
     selection.downloads[index].info = for_download;
@@ -1748,6 +1810,7 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     for (const char *key : {"autonumber", "video_autonumber"}) {
         if (!info.find(key)) download->info.erase(key);
     }
+    raise_pending(pending_format_error_);
     Archive result = forced;
     if (download->skipped) {
         processed = download->info;
@@ -1762,9 +1825,19 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
             processed = download->info;
             return Archive::No;
         }
+        /* The post_process commands run once the library has moved the file (yt-dlp runs them just before). */
+        std::optional<std::string> err = run_exec("post_process", before);
         Value after = download->info;
         if (!after.find("filepath")) after.set("filepath", Value::string(download->filename));
-        forceprint("after_move", after);
+        if (!err) {
+            forceprint("after_move", after);
+            err = run_exec("after_move", after);
+        }
+        if (err) {
+            report_error("Postprocessing: " + *err);
+            processed = after;
+            return Archive::No;
+        }
         processed = after;
         result = Archive::Yes;
     }
@@ -1772,9 +1845,75 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     return result;
 }
 
+bool Runner::check_exec_commands() {
+    if (compat("allow-unsafe-exec-expansion")) return true;
+    TemplateOptions o = naming_.template_options;
+    o.sanitize = false;
+    o.exec_check = true;
+    Value empty = Value::object();
+    empty.set("autonumber", Value::integer(0));
+    for (const auto &[when, cmds] : exec_) {
+        for (const std::string &cmd : cmds) {
+            try {
+                evaluate_template(cmd, empty, o);
+            } catch (const Error &e) {
+                const std::string msg = e.what();
+                if (msg.rfind("Unsafe ", 0) != 0) continue; /* Only the safety check stops the run. */
+                to_stderr("ERROR: " + msg);
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+std::optional<std::string> Runner::run_exec(const std::string &when, const Value &info) {
+    auto it = exec_.find(when);
+    if (it == exec_.end()) return std::nullopt;
+    for (const std::string &tmpl : it->second) {
+        std::string cmd = tmpl;
+        if (template_has_fields(tmpl)) {
+            try {
+                cmd = evaluate(tmpl, info);
+            } catch (const Error &e) {
+                return std::string(e.what());
+            }
+        } else {
+            const Value *fp = info.find("filepath");
+            if (!fp) fp = info.find("_filename");
+            if (fp && truthy(fp)) {
+                if (cmd.find("{}") == std::string::npos) cmd += " {}";
+                const std::string quoted = shell_quote_arg(python_str(*fp));
+                for (std::size_t p = 0; (p = cmd.find("{}", p)) != std::string::npos; p += quoted.size()) {
+                    cmd.replace(p, 2, quoted);
+                }
+            }
+        }
+        to_screen("[Exec] Executing command: " + cmd);
+        const int code = ctx_.io.shell ? ctx_.io.shell(cmd) : 0;
+        if (code != 0) {
+            const std::string msg = "Command returned error code " + std::to_string(code);
+            /* run_pp: only ignoreerrors=True reports here; anything else goes to the stage. */
+            if (!ignore_all_errors()) return msg;
+            report_error(msg);
+            return std::nullopt;
+        }
+    }
+    return std::nullopt;
+}
+
+void Runner::exec_preprocess(const std::string &when, const Value &info, std::optional<std::string> &pending) {
+    if (std::optional<std::string> err = run_exec(when, info)) {
+        const std::string msg = "Preprocessing: " + *err;
+        if (!pending) pending = msg;
+        report_error(msg, false);
+    }
+}
+
 int Runner::run() {
     const std::vector<std::string> &urls = opts_.urls;
     build_options();
+    if (!check_exec_commands()) return 1;
     const std::string outtmpl = naming_.templates["default"];
     std::optional<double> max_downloads = num_of(param("max_downloads"));
     if (urls.size() > 1 && outtmpl != "-" && outtmpl.find('%') == std::string::npos && !(max_downloads && *max_downloads == 1)) {
