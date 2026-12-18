@@ -17,6 +17,15 @@ local function video(id)
       vcodec = "vp9", acodec = "opus", width = 1280, height = 720, bitrate_kbps = 1500 }
   end
   if id == "broken" then media[1].url = BASE .. "/media/none.mp4" end
+  if id == "hls" then
+    -- Three segments: the first fails twice, the last always (tests/cli_run_test.cpp).
+    media[1] = { kind = "video", url = BASE .. "/hls/play.m3u8", format_id = "hls", ext = "mp4", protocol = "hls",
+      vcodec = "avc1.42001E", acodec = "mp4a.40.2", width = 640, height = 360, bitrate_kbps = 600 }
+  end
+  if id == "flaky" or id == "down" then
+    -- The server answers 503 to the first 2 requests for flaky and to every request for down.
+    media[1].url = BASE .. "/flaky/" .. (id == "flaky" and 2 or 99) .. "/" .. id .. ".mp4"
+  end
   local thumbnails, subtitles
   if id == "rich" then
     -- Every column of the format, thumbnail and subtitle tables.

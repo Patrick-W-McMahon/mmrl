@@ -46,7 +46,8 @@ typedef enum mmrl_status {
     MMRL_ERR_INTERNAL = 10,
     MMRL_ERR_NO_FORMAT = 11,       /* Added in ABI 5: no format matches the format selector. */
     MMRL_ERR_CANCELLED = 12,       /* Added in ABI 6: the progress callback asked to stop. */
-    MMRL_ERR_POSTPROCESS = 13      /* Added in ABI 7: ffmpeg is missing, or a postprocessor failed. */
+    MMRL_ERR_POSTPROCESS = 13,     /* Added in ABI 7: ffmpeg is missing, or a postprocessor failed. */
+    MMRL_ERR_DOWNLOAD = 14         /* Added in ABI 10: the download failed; the error reads as yt-dlp's downloader reports it. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */
@@ -287,7 +288,8 @@ MMRL_API const char *mmrl_result_json(const mmrl_result *result);
 typedef enum mmrl_log_level {
     MMRL_LOG_INFO = 0,    /* What yt-dlp prints, such as "[Merger] Merging formats into ...". */
     MMRL_LOG_WARNING = 1, /* What yt-dlp prints after "WARNING:". */
-    MMRL_LOG_DEBUG = 2    /* Command lines and program output, as yt-dlp's --verbose shows them. */
+    MMRL_LOG_DEBUG = 2,   /* Command lines and program output, as yt-dlp's --verbose shows them. */
+    MMRL_LOG_ERROR = 3    /* Added in ABI 10: what yt-dlp prints after "ERROR:" while the download goes on. */
 } mmrl_log_level;
 
 typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *message);
@@ -417,6 +419,27 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 /* Added in ABI 10. */
 #define MMRL_DOWNLOAD_UPDATE_TIME 0x80000u         /* --mtime: give files the time in the Last-Modified header. */
 
+/* Added in ABI 10: how long to wait before a retry, as yt-dlp's --retry-sleep. */
+/*
+ * Added in ABI 10: an mmrl_download_selection error that starts with this
+ * is yt-dlp's last word on a request that failed every retry, such as
+ * "[download] Got error: HTTP Error 503: Service Unavailable. Giving up after 10 retries".
+ */
+#define MMRL_DOWNLOAD_GOT_ERROR "[download] Got error: "
+
+typedef enum mmrl_retry_sleep_kind {
+    MMRL_RETRY_SLEEP_NONE = 0,   /* Retry at once. */
+    MMRL_RETRY_SLEEP_LINEAR = 1, /* start + step * n seconds before retry n + 1. */
+    MMRL_RETRY_SLEEP_EXP = 2     /* start * step ^ n seconds before retry n + 1. */
+} mmrl_retry_sleep_kind;
+
+typedef struct mmrl_retry_sleep {
+    mmrl_retry_sleep_kind kind;
+    double start;
+    double step;
+    double limit; /* The longest wait. Negative: no limit. */
+} mmrl_retry_sleep;
+
 typedef enum mmrl_progress_status {
     MMRL_PROGRESS_DOWNLOADING = 0,
     MMRL_PROGRESS_FINISHED = 1,          /* One file is complete. */
@@ -476,6 +499,8 @@ typedef struct mmrl_download_options {
     /* Added in ABI 10. */
     unsigned int trim_file_name;         /* --trim-filenames: characters kept before the extension. 0: no limit. */
     double sleep_subtitles;              /* --sleep-subtitles: seconds to wait before downloading each subtitle. */
+    mmrl_retry_sleep retry_sleep_http;     /* --retry-sleep http:EXPR */
+    mmrl_retry_sleep retry_sleep_fragment; /* --retry-sleep fragment:EXPR */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

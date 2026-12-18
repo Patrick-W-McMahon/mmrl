@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 196 same, 10 differ, 76 not yet, 10 not planned.
+Of 292 options: 197 same, 11 differ, 74 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -120,7 +120,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `-R`, `--retries` | Same |  |
 | `--file-access-retries` | Not yet | Read and checked (7d). |
 | `--fragment-retries` | Same |  |
-| `--retry-sleep` | Not yet | Read and checked; retries do not sleep yet (7d). |
+| `--retry-sleep` | Differs | Waits between http and fragment retries as yt-dlp; file_access and extractor retries come later. |
 | `--skip-unavailable-fragments`, `--no-abort-on-unavailable-fragments` | Same |  |
 | `--abort-on-unavailable-fragments`, `--no-skip-unavailable-fragments` | Same |  |
 | `--keep-fragments` | Not yet | Read and checked; fragments are always deleted (7d). |
@@ -256,10 +256,10 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--referer` | Same |  |
 | `--add-headers` | Same |  |
 | `--bidi-workaround` | Not yet | Read and checked (7d). |
-| `--sleep-requests` | Not yet | Read and checked; requests are not spaced out yet (7d). |
+| `--sleep-requests` | Not yet | Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages). |
 | `--sleep-interval`, `--min-sleep-interval` | Same |  |
 | `--max-sleep-interval` | Same |  |
-| `--sleep-subtitles` | Not yet | Read and checked (7d). |
+| `--sleep-subtitles` | Same |  |
 
 ## Video Format Options
 

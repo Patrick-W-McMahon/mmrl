@@ -188,6 +188,7 @@ const char *mmrl_status_string(mmrl_status status) {
         case MMRL_ERR_NO_FORMAT: return "requested format is not available";
         case MMRL_ERR_CANCELLED: return "cancelled";
         case MMRL_ERR_POSTPROCESS: return "post-processing failed";
+        case MMRL_ERR_DOWNLOAD: return "the download failed";
     }
     return "unknown status";
 }

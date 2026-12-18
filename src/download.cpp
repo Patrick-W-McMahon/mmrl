@@ -9,6 +9,7 @@
 #include <cctype>
 #include <cstddef>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -126,6 +127,8 @@ struct Options {
     std::map<std::string, std::vector<std::string>> pp_args; /* --postprocessor-args */
     unsigned int trim_file_name = 0;                  /* --trim-filenames */
     double sleep_subtitles = 0;                       /* --sleep-subtitles */
+    mmrl_retry_sleep retry_sleep_http{};              /* --retry-sleep */
+    mmrl_retry_sleep retry_sleep_fragment{};
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -184,6 +187,8 @@ Options read_options(const mmrl_download_options *in) {
     o.log_user_data = in->log_user_data;
     o.trim_file_name = in->trim_file_name;
     if (in->sleep_subtitles > 0) o.sleep_subtitles = in->sleep_subtitles;
+    o.retry_sleep_http = in->retry_sleep_http;
+    o.retry_sleep_fragment = in->retry_sleep_fragment;
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
         if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
@@ -309,6 +314,12 @@ std::string stream_filename(const std::string &final_name, const std::string &me
 
 struct Cancelled {};
 
+/* How yt-dlp's downloader starts a failed request's message; the command prints it as yt-dlp does. */
+const std::string kGotError = MMRL_DOWNLOAD_GOT_ERROR;
+
+std::string http_error(int status);
+bool retryable_status(int status);
+
 class Job {
 public:
     Job(mmrl_instance &instance, const Options &options) : inst_(instance), opt_(options) {
@@ -352,14 +363,26 @@ private:
     void fragments(const MediaCandidate &media, const std::string &filename, bool live);
 
     void report(mmrl_progress_status status, bool force);
-    void say(const std::string &line) const {
-        if (opt_.log) opt_.log(opt_.log_user_data, MMRL_LOG_INFO, line.c_str());
+    /*
+     * yt-dlp's RetryManager.report_retry for the downloader: attempt count
+     * (from 1) failed with e. Says so and waits when another try is left;
+     * past the last one, a fatal failure throws and any other returns false.
+     */
+    bool report_retry(const std::string &e, unsigned int count, unsigned int retries, const mmrl_retry_sleep &sleep,
+                      const std::string &suffix = "", bool fatal = true) const;
+    /* A fragment over HTTP, retried as yt-dlp's HttpFD retries it; nothing when those retries ran out. */
+    std::optional<std::string> fragment_body(const std::string &url, std::size_t max_bytes,
+                                             std::optional<std::pair<long long, long long>> range,
+                                             std::optional<std::string> *last_modified);
+    void say(const std::string &line, mmrl_log_level level = MMRL_LOG_INFO) const {
+        if (opt_.log) opt_.log(opt_.log_user_data, level, line.c_str());
     }
 
     mmrl_instance &inst_;
     bool real_download_ = false;
     const Options &opt_;
     TransportConfig transport_;
+    int last_status_ = 0; /* fetch_body's last HTTP status; 0 when no response came. */
 
     /* Progress for the file being written. */
     mmrl_progress progress_{};
@@ -403,13 +426,15 @@ std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::
     sink.max_bytes = max_bytes;
     std::vector<std::pair<std::string, std::string>> headers;
     if (range) headers.emplace_back("Range", "bytes=" + std::to_string(range->first) + "-" + std::to_string(range->second - 1));
+    last_status_ = 0;
     mmrl_status status = fetch(url, headers, sink);
     if (sink.overflow) throw Error(MMRL_ERR_LIMIT, "the response from " + url + " is too large");
+    if (status == MMRL_OK) last_status_ = sink.status;
     if (status != MMRL_OK) {
         throw Error(MMRL_ERR_FETCH, "fetching " + url + " failed" + (sink.error.empty() ? "" : ": " + sink.error));
     }
     if (sink.status < 200 || sink.status > 299) {
-        throw Error(MMRL_ERR_FETCH, "HTTP " + std::to_string(sink.status) + " from " + url);
+        throw Error(MMRL_ERR_FETCH, http_error(sink.status));
     }
     if (last_modified) *last_modified = header(sink, "last-modified");
     if (range && sink.status == 200) {
@@ -430,6 +455,55 @@ std::vector<std::pair<std::string, std::string>> header_list(const Value *http_h
         }
     }
     return headers;
+}
+
+double retry_delay(const mmrl_retry_sleep &s, unsigned int n) {
+    double d;
+    switch (s.kind) {
+    case MMRL_RETRY_SLEEP_LINEAR: d = s.start + s.step * n; break;
+    case MMRL_RETRY_SLEEP_EXP: d = s.start * std::pow(s.step, static_cast<double>(n)); break;
+    default: return 0;
+    }
+    return s.limit >= 0 ? std::min(d, s.limit) : d;
+}
+
+bool Job::report_retry(const std::string &e, unsigned int count, unsigned int retries, const mmrl_retry_sleep &sleep,
+                       const std::string &suffix, bool fatal) const {
+    if (count > retries) {
+        if (!fatal) return false;
+        throw Error(MMRL_ERR_DOWNLOAD, kGotError + (count > 1 ? e + ". Giving up after " + std::to_string(count - 1) + " retries" : e));
+    }
+    say(kGotError + e + ". Retrying" + (suffix.empty() ? "" : " " + suffix) + " (" + std::to_string(count) + "/" +
+        std::to_string(retries) + ")...");
+    double delay = retry_delay(sleep, count - 1);
+    if (delay != 0) {
+        char buf[64];
+        std::snprintf(buf, sizeof buf, "%.2f", delay);
+        say(std::string("Sleeping ") + buf + " seconds ...");
+        if (delay > 0) std::this_thread::sleep_for(std::chrono::duration<double>(delay));
+    }
+    return true;
+}
+
+std::optional<std::string> Job::fragment_body(const std::string &url, std::size_t max_bytes,
+                                              std::optional<std::pair<long long, long long>> range,
+                                              std::optional<std::string> *last_modified) {
+    for (unsigned int count = 1;; ++count) {
+        try {
+            return fetch_body(url, max_bytes, range, last_modified);
+        } catch (const Error &e) {
+            if (e.status() == MMRL_ERR_LIMIT) throw;
+            /* HttpFD retries server errors and failed connections; any other error goes to the fragment's retries. */
+            if (last_status_ != 0 && !retryable_status(last_status_)) throw;
+            if (count > opt_.retries) {
+                std::string msg = e.what();
+                if (count > 1) msg += ". Giving up after " + std::to_string(count - 1) + " retries";
+                say(kGotError + msg, MMRL_LOG_ERROR);
+                return std::nullopt;
+            }
+            report_retry(e.what(), count, opt_.retries, opt_.retry_sleep_http);
+        }
+    }
 }
 
 ExtraResponse Job::download_subtitle(const std::string &url, const Value *http_headers, const std::string &filename) {
@@ -530,7 +604,7 @@ void move_into_place(const fs::path &from, const fs::path &to) {
 
 /* ---- HTTP ---- */
 
-bool retryable_status(int status) { return status >= 500 || status == 408 || status == 429; }
+bool retryable_status(int status) { return status >= 500 && status <= 599; } /* As yt-dlp's HttpFD. */
 
 /* yt-dlp's HTTPError text: "HTTP Error 404: Not Found", with Python's reason phrases. */
 std::string http_error(int status) {
@@ -667,8 +741,7 @@ void Job::http(const std::string &url, const std::string &filename,
         if (sink.write_status == MMRL_ERR_LIMIT) throw Error(MMRL_ERR_LIMIT, reject + ": " + url);
         if (sink.write_status == MMRL_ERR_IO) throw Error(MMRL_ERR_IO, reject);
         if (mismatch) {
-            if (failures >= opt_.retries) throw Error(MMRL_ERR_FETCH, "downloading " + url + " failed: " + reject);
-            ++failures;
+            report_retry(reject, ++failures, opt_.retries, opt_.retry_sleep_http);
             remove_quietly(part_path);
             resume = 0;
             total.reset();
@@ -715,13 +788,13 @@ void Job::http(const std::string &url, const std::string &filename,
             }
         }
         bool can_retry = reject.empty() || reject.rfind("HTTP ", 0) != 0 || retryable_status(sink.status);
-        if (!can_retry || failures >= opt_.retries) {
-            std::string why = !reject.empty() ? reject : !sink.error.empty() ? sink.error : mmrl_status_string(status);
+        std::string why = !reject.empty() ? reject : !sink.error.empty() ? sink.error : mmrl_status_string(status);
+        if (!can_retry) {
             /* An HTTP error reads as yt-dlp's does; anything else says which URL failed. */
             if (reject.rfind("HTTP Error ", 0) == 0) throw Error(MMRL_ERR_FETCH, reject);
             throw Error(MMRL_ERR_FETCH, "downloading " + url + " failed: " + why);
         }
-        ++failures;
+        report_retry(why, ++failures, opt_.retries, opt_.retry_sleep_http);
         resume = file_size_or_zero(part_path);
     }
 
@@ -748,7 +821,7 @@ struct FragmentSpec {
     std::optional<double> duration;
 };
 
-/* The .ytdl file beside a .part: how many fragments are in it and how long it is. */
+/* The .ytdl file beside a .part: how many fragments are in it (yt-dlp's own format). */
 struct FragmentState {
     long long index = 0;
     unsigned long long part_size = 0;
@@ -764,25 +837,17 @@ std::optional<FragmentState> read_state(const fs::path &path) {
     if (!dl || !dl->is_object()) return std::nullopt;
     const Value *current = dl->find("current_fragment");
     const Value *index = current && current->is_object() ? current->find("index") : nullptr;
-    const Value *size = dl->find("mmrl_part_size");
-    if (!index || !index->is_number() || !size || !size->is_number()) return std::nullopt;
+    if (!index || !index->is_number()) return std::nullopt;
     FragmentState s;
     s.index = static_cast<long long>(index->as_double());
-    s.part_size = static_cast<unsigned long long>(size->as_double());
     if (s.index < 0) return std::nullopt;
     return s;
 }
 
 void write_state(const fs::path &path, const FragmentState &s) {
-    Value current = Value::object();
-    current.set("index", Value::number(static_cast<double>(s.index)));
-    Value dl = Value::object();
-    dl.set("current_fragment", std::move(current));
-    dl.set("mmrl_part_size", Value::number(static_cast<double>(s.part_size)));
-    Value root = Value::object();
-    root.set("downloader", std::move(dl));
-    std::string text;
-    write_json(root, text);
+    /* json.dumps of yt-dlp's _write_ytdl_file, so either program can resume the other's download. */
+    std::string text = "{\"downloader\": {\"current_fragment\": {\"index\": " + std::to_string(s.index) +
+                       "}, \"extra_state\": {}}}";
     std::ofstream out(path, std::ios::binary | std::ios::trunc);
     out << text;
     if (!out) throw Error(MMRL_ERR_IO, "cannot write the download state file");
@@ -836,7 +901,10 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         return out;
     };
 
+    /* yt-dlp's FD_NAME for each fragment downloader. */
+    const std::string fd_name = protocol == "hls" ? "hlsnative" : protocol == "dash" ? "dashsegments" : protocol;
     if (protocol == "hls") {
+        say("[hlsnative] Downloading m3u8 manifest");
         list = read_hls(0);
         if (list.empty()) throw Error(MMRL_ERR_NO_MEDIA, "the HLS playlist has no segments");
     } else {
@@ -869,16 +937,29 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         remove_quietly(state_path);
     }
 
-    /* Resume: keep the fragments the state file vouches for, drop anything written after. */
+    /* _prepare_frag_download */
+    say("[" + fd_name + "] Total fragments: " + (growing ? std::string("unknown (live)") : std::to_string(list.size())));
+    progress_.fragment_count = growing ? 0 : list.size();
+    report(MMRL_PROGRESS_DOWNLOADING, true); /* The destination line. */
+
+    /* Resume as yt-dlp does: the fragments the state file counts, appended to the .part file as it is. */
     FragmentState state;
-    if (std::optional<FragmentState> saved = read_state(state_path)) {
-        if (file_size_or_zero(part_path) >= saved->part_size && saved->index <= static_cast<long long>(list.size())) {
-            state = *saved;
-            std::error_code ec;
-            fs::resize_file(part_path, state.part_size, ec);
-            if (ec) state = FragmentState{};
+    {
+        std::error_code ec;
+        if (fs::exists(state_path, ec)) {
+            std::optional<FragmentState> saved = read_state(state_path);
+            const unsigned long long resume_len = file_size_or_zero(part_path);
+            if (!saved || (saved->index > 0 && resume_len == 0)) {
+                say(std::string(!saved ? ".ytdl file is corrupt" : "Inconsistent state of incomplete fragment download") +
+                        ". Restarting from the beginning ...",
+                    MMRL_LOG_WARNING);
+            } else if (saved->index <= static_cast<long long>(list.size())) {
+                state = *saved;
+                state.part_size = resume_len;
+            }
         }
     }
+    write_state(state_path, state);
     if (state.index == 0) {
         std::ofstream create(part_path, std::ios::binary | std::ios::trunc);
         if (!create) throw Error(MMRL_ERR_IO, "cannot write " + filename);
@@ -909,10 +990,15 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
             std::string data;
             bool got = false;
             std::string error;
-            for (unsigned int attempt = 0; attempt <= opt_.fragment_retries; ++attempt) {
+            /* yt-dlp never gives up on an HLS segment it can skip; DASH needs its first one, and so does Smooth Streaming for its header. */
+            const bool fatal = abort_on_missing || frag.is_init || (protocol == "dash" && position == 0) ||
+                               (protocol == "ism" && !ism_header_written);
+            for (unsigned int attempt = 1;; ++attempt) {
                 try {
                     std::optional<std::string> modified;
-                    data = fetch_body(frag.url, kMaxFragmentBytes, frag.range, &modified);
+                    std::optional<std::string> body = fragment_body(frag.url, kMaxFragmentBytes, frag.range, &modified);
+                    if (!body) break; /* yt-dlp's downloader gave up on it: no fragment retries. */
+                    data = std::move(*body);
                     if (modified) {
                         /* fragment_filetime: the newest fragment that had a time. */
                         std::optional<long long> t = parse_rfc2822_time(*modified);
@@ -938,13 +1024,15 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
                 } catch (const Error &e) {
                     if (e.status() == MMRL_ERR_LIMIT) throw;
                     error = e.what();
+                    if (!report_retry(error, attempt, opt_.fragment_retries, opt_.retry_sleep_fragment,
+                                      "fragment " + std::to_string(frag_number), fatal)) {
+                        break;
+                    }
                 }
             }
-            /* yt-dlp never gives up on an HLS segment it can skip; DASH needs its first one, and so does Smooth Streaming for its header. */
-            bool fatal = abort_on_missing || frag.is_init || (protocol == "dash" && position == 0) ||
-                         (protocol == "ism" && !ism_header_written);
             if (!got) {
-                if (fatal) throw Error(MMRL_ERR_FETCH, "fragment " + std::to_string(frag_number) + " is unavailable: " + error);
+                if (fatal) throw Error(MMRL_ERR_DOWNLOAD, "fragment " + std::to_string(frag_number) + " not found, unable to continue");
+                say("[download] fragment not found; Skipping fragment " + std::to_string(frag_number) + " ...");
             } else {
                 if (protocol == "ism" && !ism_header_written) {
                     std::optional<std::uint32_t> track = ism_track_id(data);
@@ -1230,6 +1318,8 @@ void mmrl_download_options_init(mmrl_download_options *options) {
     options->struct_size = sizeof *options;
     options->retries = 10;
     options->fragment_retries = 10;
+    options->retry_sleep_http.limit = -1;
+    options->retry_sleep_fragment.limit = -1;
     options->stall_timeout_ms = 20000;
 }
 

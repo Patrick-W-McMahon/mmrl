@@ -34,6 +34,11 @@ def media(name):
     return bytes((i * 7 + s) & 255 for i in range(size))
 
 
+FAILURES = {}  # Requests seen per /flaky/ path, for the case running now.
+# The hls video's playlist: the first segment fails twice, the last always.
+PLAYLIST = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n'
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
 
@@ -42,7 +47,23 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.rsplit('/', 1)[-1]
-        if not self.path.startswith(('/media/', '/subs/', '/img/')) or name == 'none.mp4':
+        if self.path == '/hls/play.m3u8':
+            body = PLAYLIST.encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/vnd.apple.mpegurl')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        m = re.match(r'/flaky/(\d+)/', self.path)
+        if m:
+            FAILURES[self.path] = FAILURES.get(self.path, 0) + 1
+            if FAILURES[self.path] <= int(m.group(1)):
+                self.send_response(503)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
+        if not self.path.startswith(('/media/', '/subs/', '/img/', '/flaky/')) or name == 'none.mp4':
             self.send_response(404)
             self.send_header('Content-Length', '0')
             self.end_headers()
@@ -204,11 +225,22 @@ CASES = [
     (['--write-subs', '--sub-langs', 'all', '--sleep-subtitles', '0.01', '--skip-download', V + 'rich'], {}),
     (['--write-subs', '--write-all-thumbnails', '--mtime', '--skip-download', '-o', '%(id)s.%(ext)s', V + 'rich'], {}),
     (['--write-subs', '--sub-langs', 'fr', '--skip-download', V + 'rich'], {'Video rich [rich].fr.vtt.part': '0123456789' * 10}),
+    # Retries: the server fails the first requests.
+    ([V + 'flaky'], {}),
+    (['--retry-sleep', '0.01', V + 'flaky'], {}),
+    (['--retry-sleep', 'http:linear=0.01::0.01', '-R', '5', V + 'flaky'], {}),
+    (['--retry-sleep', 'exp=0.01:0.02', '-R', '2', V + 'down'], {}),
+    (['-R', '0', V + 'down'], {}),
+    (['-R', '1', '--retry-sleep', 'fragment:0.01', V + 'down'], {}),
+    (['--fixup', 'never', '--fragment-retries', '2', '--retry-sleep', 'fragment:0.01', V + 'hls'], {}),
+    (['--fixup', 'never', '--fragment-retries', '1', '--abort-on-unavailable-fragments', V + 'hls'], {}),
 ]
 
 
 def normalize(text, d):
     text = text.replace(os.path.realpath(d), '{DIR}').replace(d, '{DIR}')
+    # A message printed while a progress line is open lands on that line: give it its own.
+    text = re.sub(r'(?<=\S)\[download\] ', '\n[download] ', text)
     out = []
     for line in text.split('\n'):
         if '\r' in line:
@@ -231,6 +263,7 @@ def normalize(text, d):
 
 def run_case(args, setup):
     d = tempfile.mkdtemp(prefix='mmrl-vec-')
+    FAILURES.clear()
     try:
         for name, content in setup.items():
             with open(os.path.join(d, name), 'wb') as f:

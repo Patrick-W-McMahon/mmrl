@@ -53,7 +53,7 @@ STATUS = {
     'concurrent_fragment_downloads': (NOT_YET, 'Read and checked; fragments are downloaded one at a time (7d).'),
     'throttledratelimit': (NOT_YET, 'Read and checked (7d).'),
     'file_access_retries': (NOT_YET, 'Read and checked (7d).'),
-    'retry_sleep': (NOT_YET, 'Read and checked; retries do not sleep yet (7d).'),
+    'retry_sleep': (DIFFERS, 'Waits between http and fragment retries as yt-dlp; file_access and extractor retries come later.'),
     'skip_unavailable_fragments': (SAME, ''),
     'keep_fragments': (NOT_YET, 'Read and checked; fragments are always deleted (7d).'),
     'buffersize': (NOT_YET, 'Read and checked (7d).'),
@@ -78,8 +78,7 @@ STATUS = {
     # Workarounds
     'encoding': (NOT_YET, 'Read and checked; output is always UTF-8 (7d).'),
     'bidi_workaround': (NOT_YET, 'Read and checked (7d).'),
-    'sleep_interval_requests': (NOT_YET, 'Read and checked; requests are not spaced out yet (7d).'),
-    'sleep_interval_subtitles': (NOT_YET, 'Read and checked (7d).'),
+    'sleep_interval_requests': (NOT_YET, "Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages)."),
     # Video format
     'check_formats': (NOT_YET, 'Read and checked; formats are not tested before choosing (7d).'),
     'allow_unplayable_formats': (NOT_PLANNED, 'Refused in spirit: these are DRM formats, which mmrl does not handle.'),

@@ -560,7 +560,8 @@ static void test_failures(void) {
     reset_server();
     srv.fail_first = 2;
     o.retries = 1;
-    CHECK_STATUS(download("flaky", &o, &d), MMRL_ERR_FETCH);
+    /* yt-dlp's downloader gives up with its own message ("... Giving up after 1 retries"). */
+    CHECK_STATUS(download("flaky", &o, &d), MMRL_ERR_DOWNLOAD);
     o.retries = 10;
 
     /* A dropped connection is resumed where it stopped. */
@@ -711,7 +712,7 @@ static void test_dash(void) {
     mmrl_download_free(d);
     remove_outputs("Clip dash-gap [dash-gap].mp4");
     o.flags = MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT;
-    CHECK_STATUS(download("dash-gap", &o, &d), MMRL_ERR_FETCH);
+    CHECK_STATUS(download("dash-gap", &o, &d), MMRL_ERR_DOWNLOAD);
 }
 
 static unsigned long be32(const unsigned char *p) {

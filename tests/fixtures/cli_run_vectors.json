@@ -3186,6 +3186,212 @@
    "files": {
     "Video rich [rich].fr.vtt": 5960
    }
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/v/flaky"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/flaky",
+    "[info] flaky: Downloading 1 format(s): sd",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/10)...",
+    "[download] Destination: Video flaky [flaky].mp4",
+    "[download] 100% of    3.51KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video flaky [flaky].mp4": 3598
+   }
+  },
+  {
+   "args": [
+    "--retry-sleep",
+    "0.01",
+    "http://localhost:18765/site/v/flaky"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/flaky",
+    "[info] flaky: Downloading 1 format(s): sd",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "Sleeping 0.01 seconds ...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/10)...",
+    "Sleeping 0.01 seconds ...",
+    "[download] Destination: Video flaky [flaky].mp4",
+    "[download] 100% of    3.51KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video flaky [flaky].mp4": 3598
+   }
+  },
+  {
+   "args": [
+    "--retry-sleep",
+    "http:linear=0.01::0.01",
+    "-R",
+    "5",
+    "http://localhost:18765/site/v/flaky"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/flaky",
+    "[info] flaky: Downloading 1 format(s): sd",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/5)...",
+    "Sleeping 0.01 seconds ...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/5)...",
+    "Sleeping 0.02 seconds ...",
+    "[download] Destination: Video flaky [flaky].mp4",
+    "[download] 100% of    3.51KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video flaky [flaky].mp4": 3598
+   }
+  },
+  {
+   "args": [
+    "--retry-sleep",
+    "exp=0.01:0.02",
+    "-R",
+    "2",
+    "http://localhost:18765/site/v/down"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/down",
+    "[info] down: Downloading 1 format(s): sd",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/2)...",
+    "Sleeping 0.01 seconds ...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/2)...",
+    "Sleeping 0.02 seconds ..."
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable. Giving up after 2 retries"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-R",
+    "0",
+    "http://localhost:18765/site/v/down"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/down",
+    "[info] down: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-R",
+    "1",
+    "--retry-sleep",
+    "fragment:0.01",
+    "http://localhost:18765/site/v/down"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/down",
+    "[info] down: Downloading 1 format(s): sd",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/1)..."
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable. Giving up after 1 retries"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "--fragment-retries",
+    "2",
+    "--retry-sleep",
+    "fragment:0.01",
+    "http://localhost:18765/site/v/hls"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hls",
+    "[info] hls: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 3",
+    "[download] Destination: Video hls [hls].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (3/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (4/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (5/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (6/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (7/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (8/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (9/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (10/10)...",
+    "[download] fragment not found; Skipping fragment 3 ...",
+    "[download] 100% of   15.40KiB in T"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable. Giving up after 10 retries"
+   ],
+   "files": {
+    "Video hls [hls].mp4": 15767
+   }
+  },
+  {
+   "args": [
+    "--fixup",
+    "never",
+    "--fragment-retries",
+    "1",
+    "--abort-on-unavailable-fragments",
+    "http://localhost:18765/site/v/hls"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hls",
+    "[info] hls: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 3",
+    "[download] Destination: Video hls [hls].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (2/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (3/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (4/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (5/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (6/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (7/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (8/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (9/10)...",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (10/10)..."
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable. Giving up after 10 retries",
+    "ERROR: fragment 3 not found, unable to continue"
+   ],
+   "files": {
+    "Video hls [hls].mp4.part": 15767,
+    "Video hls [hls].mp4.ytdl": 69
+   }
   }
  ]
 }

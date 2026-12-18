@@ -436,6 +436,11 @@ private:
     void library_log(mmrl_log_level level, const std::string &msg) {
         if (level == MMRL_LOG_INFO) to_screen(msg);
         else if (level == MMRL_LOG_WARNING) report_warning(msg);
+        else if (level == MMRL_LOG_ERROR) {
+            /* An error the download goes on after, as yt-dlp's downloader reports it. */
+            to_stderr("ERROR: " + std::string(msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0 ? "\r" : "") + msg);
+            retcode_ = 1;
+        }
         else write_debug(msg);
     }
     static void log_cb(void *user, mmrl_log_level level, const char *msg) {
@@ -781,6 +786,21 @@ void Runner::build_options() {
     download_.output_template = keep(default_tmpl);
     download_.trim_file_name = naming_.trim_file_name;
     download_.sleep_subtitles = num_of(param("sleep_interval_subtitles")).value_or(0);
+    {
+        /* --retry-sleep, as args.cpp parsed it: {kind, start, step, limit} for each TYPE. */
+        auto sleep_of = [this](const char *type, mmrl_retry_sleep &out) {
+            const Value *all = param("retry_sleep_functions");
+            const Value *f = all && all->type() == Value::Type::Object ? all->find(type) : nullptr;
+            if (!f || f->type() != Value::Type::Object) return;
+            out.kind = str_of(f->find("kind")) == "exp" ? MMRL_RETRY_SLEEP_EXP : MMRL_RETRY_SLEEP_LINEAR;
+            out.start = num_of(f->find("start")).value_or(0);
+            out.step = num_of(f->find("step")).value_or(0);
+            double limit = num_of(f->find("limit")).value_or(-1);
+            out.limit = std::isinf(limit) ? -1 : limit;
+        };
+        sleep_of("http", download_.retry_sleep_http);
+        sleep_of("fragment", download_.retry_sleep_fragment);
+    }
     for (const auto &[k, v] : naming_.templates) {
         if (k != "default" && is_output_type(k)) output_templates_.push_back(keep(k + ":" + v));
     }
@@ -1863,7 +1883,9 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     progress_info_ = nullptr;
     if (st != MMRL_OK || !raw) {
         std::string msg = mmrl_last_error(instance_);
-        if (st == MMRL_ERR_FETCH || st == MMRL_ERR_LIMIT) msg = "unable to download video data: " + msg;
+        if (st == MMRL_ERR_DOWNLOAD) {
+            if (msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0) msg = "\r" + msg; /* As the downloader's report_error. */
+        } else if (st == MMRL_ERR_FETCH || st == MMRL_ERR_LIMIT) msg = "unable to download video data: " + msg;
         report_error(msg);
         return Archive::No;
     }

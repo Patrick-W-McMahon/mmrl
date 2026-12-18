@@ -55,12 +55,31 @@ const char *request_header(const mmrl_fetch_sink *sink, const char *name) {
     return nullptr;
 }
 
+/* Requests seen per /flaky/ path, for the case running now. */
+std::map<std::string, int> flaky_requests;
+
 /* The generator's web server. */
 mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     std::string u(url);
     std::string name = u.substr(u.rfind('/') + 1);
+    if (u == std::string(BASE) + "/hls/play.m3u8") {
+        /* As the generator's server: the first segment fails twice, the last always. */
+        static const std::string playlist = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n";
+        mmrl_fetch_sink_set_status(sink, 200);
+        mmrl_fetch_sink_add_header(sink, "Content-Type", "application/vnd.apple.mpegurl");
+        mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(playlist.size()).c_str());
+        if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0) return mmrl_fetch_sink_write(sink, playlist.data(), playlist.size());
+        return MMRL_OK;
+    }
+    static const std::regex flaky_re("^http://[^/]+/flaky/(\\d+)/");
+    std::smatch fm;
+    if (std::regex_search(u, fm, flaky_re) && ++flaky_requests[u] <= std::stoi(fm[1].str())) {
+        mmrl_fetch_sink_set_status(sink, 503);
+        mmrl_fetch_sink_add_header(sink, "Content-Length", "0");
+        return MMRL_OK;
+    }
     bool served = false;
-    for (const char *dir : {"/media/", "/subs/", "/img/"}) {
+    for (const char *dir : {"/media/", "/subs/", "/img/", "/flaky/"}) {
         std::string prefix = std::string(BASE) + dir;
         if (u.compare(0, prefix.size(), prefix) == 0) served = true;
     }
@@ -173,6 +192,9 @@ std::vector<std::string> normalize(std::string text, const std::vector<std::stri
     static const std::regex version(R"("_version": \{[^{}]*\})");
     static const std::regex agent(R"("User-Agent": "[^"]*")");
     static const std::regex sleeping(R"(\[download\] Sleeping \d+\.\d+ seconds)");
+    /* A message printed while a progress line is open lands on that line: give it its own. */
+    static const std::regex joined(R"((\S)\[download\] )");
+    text = std::regex_replace(text, joined, "$1\n[download] ");
     std::vector<std::string> out;
     std::size_t pos = 0;
     while (true) {
@@ -316,6 +338,7 @@ int main() {
         }
         fs::path dir = work / std::to_string(index++);
         fs::create_directories(dir);
+        flaky_requests.clear();
         for (const auto &kv : c.find("setup")->members()) {
             std::string content = kv.second.as_string();
             std::ofstream f(dir / fs::u8path(kv.first), std::ios::binary);
