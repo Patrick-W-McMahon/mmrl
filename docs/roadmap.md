@@ -239,9 +239,16 @@ Known differences from yt-dlp:
 - `--retry-sleep` for `file_access` and `extractor` is read and checked, but those retries come later.
 - `--sleep-requests` moves to milestone 9, with the extractor messages it goes with.
 
-#### 7e. The remaining downloader options (next)
+#### 7e. The remaining downloader options (in progress)
 
-- The options that are read and checked but not acted on yet, each marked "Not yet (7e)" in the [options table](options.md): concurrent fragments (`-N`), `--download-sections`, `--check-formats`, `--file-access-retries`, `--throttled-rate`, the buffer options, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
+Done, checked against yt-dlp's own output:
+
+- `-N`/`--concurrent-fragments`: HLS, DASH and ISM fragments are fetched at once, written in order.
+- `--test`: only the start of each file is downloaded (10241 bytes, or the first fragment of a stream).
+- `--min-filesize` and `--max-filesize` give up on a file outside the limits, with yt-dlp's messages.
+- `--check-formats`, `--check-all-formats` and `--no-check-formats`: formats are test-downloaded while choosing them, failures are skipped, and with `--check-all-formats` the thumbnails are checked too. The test files go in the `temp` path. Also in the C API as `check_formats` in `mmrl_select_options` and `mmrl_check_all_formats`.
+
+Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, `--file-access-retries`, `--throttled-rate`, the buffer options, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
 
 ### 8. Authentication and cookies
 
