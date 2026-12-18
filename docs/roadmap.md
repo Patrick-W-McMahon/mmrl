@@ -28,18 +28,18 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Done: playlist results, url entries, pages on demand, and in the CLI `--playlist-items`, reverse and random order, `--flat-playlist` and `--lazy-playlist` | 3, 7 |
 | Search | `ytsearch:`-style prefixes | Done: `prefix:`, `prefixN:` and `prefixall:` routed to the adapter that offers the prefix | 3 |
 | JSON output | `-j`, `-J`, `--print`, `--simulate` | Done: `mmrl_result_json` and `mmrl_selection_json` in the API, in the shape of `yt-dlp -J`, and `-j`, `-J`, `--print`, `--print-to-file`, the `--get-*` options and `-s` in the CLI | 3, 4, 7 |
-| Formats | Multiple formats per item, `-F` listing | Done in the API: codecs, frame rate, bitrates, sample rate, channels, sizes, protocol. `-F` comes with the CLI | 3, 7 |
+| Formats | Multiple formats per item, `-F` listing | Done: codecs, frame rate, bitrates, sample rate, channels, sizes, protocol, and `-F` in the CLI | 3, 7 |
 | Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Done, same syntax and defaults: `mmrl_select_formats` in the API, `-f` and `-S` in the CLI | 4, 7 |
 | HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Done in the API: `mmrl_download_selection` | 5 |
 | Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Done in the API: HLS, DASH and ISM manifests and fragment downloads with resume, live HLS. Live from start and concurrent fragments are planned | 5, 7 |
 | HLS AES-128 | Segments whose key the playlist itself serves | Done | 5 |
 | Output templates | `-o` with fields, paths, filename sanitizing, `--restrict-filenames` | Done in the API: yt-dlp's template syntax and filename rules, checked against yt-dlp | 5 |
 | Merging | Video and audio into one file with ffmpeg | Done in the API: `mmrl_postprocess` runs an external ffmpeg | 6 |
-| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Done in the API: fixups, extract audio, remux, recode, metadata and chapters, embedded subtitles, thumbnails and info JSON, converted subtitles and thumbnails, `-P temp:` and the final move, `--postprocessor-args`, `--split-chapters`, `--remove-chapters`, SponsorBlock, `--parse-metadata`, `--replace-in-metadata` and `--xattrs`. `--exec` and `--concat-playlist` come with the CLI | 6, 6b, 6c, 7 |
-| Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`. Listing comes with the CLI | 6b, 7 |
+| Post-processing | Remux, recode, extract audio, embed metadata, subtitles, thumbnails and chapters, split chapters, SponsorBlock, `--exec` | Done in the API: fixups, extract audio, remux, recode, metadata and chapters, embedded subtitles, thumbnails and info JSON, converted subtitles and thumbnails, `-P temp:` and the final move, `--postprocessor-args`, `--split-chapters`, `--remove-chapters`, SponsorBlock, `--parse-metadata`, `--replace-in-metadata` and `--xattrs`, and in the CLI `--exec` and `--concat-playlist` | 6, 6b, 6c, 7 |
+| Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`, and `--list-subs` in the CLI | 6b, 7 |
 | Files beside the video | Thumbnails, description, info JSON, internet shortcuts | Done in the API: `--write-thumbnail`, `--write-all-thumbnails`, `--convert-thumbnails`, `--embed-thumbnail`, `--write-description`, `--write-info-json`, `--write-link` and its kinds, `--skip-download` | 6b |
 | Comments and live chat | Download as JSON | Comments done, from an adapter's `comments` function. Live chat comes with the site adapters that need it | 6c, 9 |
-| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, and yt-dlp's download loop. `-F`, `--exec` and the other listing options come next | 7 |
+| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, yt-dlp's download loop, listing, `--exec` and playlist files. The [options table](options.md) shows each option's status; the downloader options still to act on come in 7d | 7, 7d |
 | Config files | Global, user and portable config, `--config-locations`, aliases | Done: yt-dlp's search order under `mmrl.conf` names | 7 |
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Done, with yt-dlp's filter language and messages | 7 |
 | Progress | Progress output and templates, quiet and verbose modes | Done: yt-dlp's progress lines, `--newline`, `--progress-template`, `-q`, `--verbose`. Colors are planned | 7 |
@@ -170,7 +170,7 @@ Known differences from yt-dlp:
 
 ### 7. The `mmrl` command (in progress)
 
-Milestone 7 comes in three parts.
+Milestone 7 comes in four parts.
 
 #### 7a. Options and configuration files (done)
 
@@ -206,12 +206,25 @@ Known differences from yt-dlp:
 - `-j` and `-J` leave out `http_headers` (milestone 8) and yt-dlp's private `__` fields. Keys come in MMRL's order, since Lua tables keep none.
 - With several `--match-filters`, the skip message lists them in the order given; yt-dlp keeps them in a set and lists them in no fixed order.
 - `--lazy-playlist` prints and numbers as yt-dlp does, but MMRL still reads the playlist's pages before it starts.
-- Progress lines have no colors yet, `--sleep-requests` is not applied, and `--write-playlist-metafiles` writes nothing for playlists yet (7c).
-- `-F`, `--list-subs` and `--list-thumbnails` print a warning until 7c.
+- Progress lines have no colors yet and `--sleep-requests` is not applied (7d).
 
-#### 7c. The rest of the command (next)
+#### 7c. The rest of the command (done)
 
-- `--exec`, `--concat-playlist`, `-F` and the other listing options, playlist info files, and a compatibility table with every yt-dlp option and MMRL's status for it.
+- Listing as yt-dlp prints it: `-F`, `--list-subs` and `--list-thumbnails`, with the same tables, column widths and messages, and the old layout of `--list-formats-old`.
+- `--exec` at every stage (`pre_process`, `after_filter`, `video`, `before_dl`, `post_process`, `after_move`, `after_video`, `playlist`), with yt-dlp's template fields, `{}` and quoting, and its messages when a command fails.
+- Playlist files: `--write-info-json`, `--write-description` and `--write-thumbnail` for a playlist, with `--write-playlist-metafiles`, `--no-write-playlist-metafiles` and `--clean-info-json`, under the `pl_infojson`, `pl_description` and `pl_thumbnail` templates. A whole-number bitrate stays whole in the info JSON, as in yt-dlp.
+- `--concat-playlist` joins a playlist's videos into one file with ffmpeg's concat demuxer, named by the `pl_video` template, with yt-dlp's checks: one format per video, every video downloaded, and the same streams and codecs in each.
+- [docs/options.md](options.md): every yt-dlp option and MMRL's status for it, made from yt-dlp's own parser by `tests/tools/gen_options_doc.py`.
+- Checked against yt-dlp: 113 command lines run by yt-dlp and by `mmrl` against the same test site, and 15 more joining cases run through both post-processors with a stand-in ffmpeg.
+
+Known differences from yt-dlp:
+
+- The `post_process` stage of `--exec` runs after MMRL has moved the file, and `before_dl` runs before the files beside the video are written; yt-dlp does both the other way round.
+- The info JSON leaves out `http_headers` until milestone 8.
+
+#### 7d. The remaining downloader options (next)
+
+- The options that are read and checked but not acted on yet, each marked "Not yet (7d)" in the [options table](options.md): concurrent fragments (`-N`), `--download-sections`, `--trim-filenames`, `--mtime`, `--check-formats`, `--sleep-requests` and `--sleep-subtitles`, `--retry-sleep`, `--file-access-retries`, `--throttled-rate`, the buffer options, `--keep-fragments`, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
 
 ### 8. Authentication and cookies
 

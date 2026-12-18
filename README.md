@@ -8,7 +8,7 @@
 
 [MIT License](LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
 
-> **Project status: milestone 6c of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, searches, pages through playlists, picks formats with yt-dlp's `-f` and `-S` syntax, downloads over HTTP, HLS, DASH and Smooth Streaming, and merges and post-processes with an external ffmpeg, all through its C API. It writes and converts subtitles and thumbnails and embeds them. The command-line tool is still planned. No release builds are available yet.
+> **Project status: milestone 7 of the [roadmap](docs/roadmap.md).** MMRL loads Lua site adapters, fetches pages with its built-in transport (or the host's), finds media on sites with no adapter, searches, pages through playlists, picks formats with yt-dlp's `-f` and `-S` syntax, downloads over HTTP, HLS, DASH and Smooth Streaming, and merges and post-processes with an external ffmpeg, all through its C API. It writes and converts subtitles and thumbnails and embeds them. The `mmrl` command takes every yt-dlp option and runs downloads, listing, `--exec` and playlist files the way yt-dlp does; [docs/options.md](docs/options.md) shows each option's status. No release builds are available yet.
 
 MMRL aims to do everything [yt-dlp](https://github.com/yt-dlp/yt-dlp) does, as a native library for C and C++ applications with a command-line tool on top. Site rules live in Lua adapters, so a site can be added or fixed without rebuilding the library. A host can use discovery on its own and handle downloads itself, or, once those milestones land, let MMRL download and post-process too.
 
@@ -36,6 +36,7 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 | [Architecture](docs/architecture.md) | Discovery layers, routing, and trust boundaries |
 | [Lua adapter guide](docs/lua-adapters.md) | Writing an adapter, the `mmrl.*` helpers, limits, and fixture tests |
 | [Roadmap](docs/roadmap.md) | Every yt-dlp feature area, MMRL's status, and the milestones to parity |
+| [Options](docs/options.md) | Every yt-dlp option and what `mmrl` does with it |
 
 ## Roadmap
 
@@ -48,7 +49,7 @@ The native core owns networking and validation. Lua supplies the site rules, in 
 7. Done: merging and post-processing with an external ffmpeg: fixups, extract audio, remux, recode, metadata and chapters.
 8. Done: subtitles, thumbnails, the description and info JSON, written, converted and embedded.
 9. Done: split and removed chapters, SponsorBlock, metadata parsing, xattrs and comments.
-10. In progress: the `mmrl` command. It reads every yt-dlp option and configuration file and runs downloads the way yt-dlp does; listing options and `--exec` come next.
+10. In progress: the `mmrl` command. It reads every yt-dlp option and configuration file and runs downloads, listing, `--exec`, playlist files and `--concat-playlist` the way yt-dlp does; the remaining downloader options come next.
 11. Planned: authentication and cookies, then site coverage.
 
 The [roadmap](docs/roadmap.md) maps each yt-dlp feature area to these milestones.
