@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 205 same, 11 differ, 66 not yet, 10 not planned.
+Of 292 options: 206 same, 11 differ, 65 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -116,7 +116,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | --- | --- | --- |
 | `-N`, `--concurrent-fragments` | Same |  |
 | `-r`, `--limit-rate`, `--rate-limit` | Same |  |
-| `--throttled-rate` | Not yet | Read and checked (7e). |
+| `--throttled-rate` | Same |  |
 | `-R`, `--retries` | Same |  |
 | `--file-access-retries` | Same |  |
 | `--fragment-retries` | Same |  |

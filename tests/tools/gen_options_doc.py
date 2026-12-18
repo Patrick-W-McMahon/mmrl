@@ -50,7 +50,6 @@ STATUS = {
     # Video selection
     'noplaylist': (NOT_YET, 'Read and checked; adapters are not told yet (milestone 9).'),
     # Download
-    'throttledratelimit': (NOT_YET, 'Read and checked (7e).'),
     'retry_sleep': (DIFFERS, 'Waits between http, fragment and file_access retries as yt-dlp; extractor retries come later.'),
     'skip_unavailable_fragments': (SAME, ''),
     'buffersize': (NOT_YET, 'Read and checked (7e).'),

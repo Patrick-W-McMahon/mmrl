@@ -31,6 +31,13 @@ def video(vid):
         # Five segments: the second fails once.
         formats = [{'url': f'{BASE}/hls/n.m3u8', 'format_id': 'hls', 'ext': 'mp4', 'protocol': 'm3u8_native',
                     'vcodec': 'avc1.42001E', 'acodec': 'mp4a.40.2', 'width': 640, 'height': 360, 'tbr': 600}]
+    if vid == 'slow':
+        # The first request of each run trickles (tests/tools/gen_cli_run_vectors.py), for --throttled-rate.
+        formats[0]['url'] = f'{BASE}/slow/bigslow.mp4'
+    if vid == 'hlsslow':
+        # Two segments: the second trickles the first time.
+        formats = [{'url': f'{BASE}/hls/slow.m3u8', 'format_id': 'hls', 'ext': 'mp4', 'protocol': 'm3u8_native',
+                    'vcodec': 'avc1.42001E', 'acodec': 'mp4a.40.2', 'width': 640, 'height': 360, 'tbr': 600}]
     if vid in ('flaky', 'down'):
         # The server answers 503 to the first 2 requests for flaky and to every request for down.
         formats[0]['url'] = f'{BASE}/flaky/{2 if vid == "flaky" else 99}/{vid}.mp4'

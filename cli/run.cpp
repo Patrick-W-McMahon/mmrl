@@ -463,6 +463,9 @@ private:
     std::optional<Value> process_result(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_playlist(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_entry(const mmrl_result &entry, const Value &extra);
+    template <class F>
+    auto reextracting(F &&step) -> decltype(step());
+    std::optional<Value> extract_info_once(const std::string &url, const Value &extra);
     std::optional<Value> process_video(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_video_result(const mmrl_result &result, const Value &extra,
                                               std::optional<std::string> &pending);
@@ -858,6 +861,7 @@ void Runner::build_options() {
     download_.retries = retries_of(param("retries"), 10);
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);
     download_.file_access_retries = retries_of(param("file_access_retries"), 3);
+    download_.throttled_rate = bytes_of(param("throttledratelimit"));
     if (std::optional<double> n = num_of(param("concurrent_fragment_downloads")); n && *n >= 1) {
         download_.concurrent_fragments = static_cast<unsigned int>(std::min(*n, 1024.0));
     }
@@ -1422,7 +1426,38 @@ void Runner::on_progress(const mmrl_progress &p) {
 
 /* ---- The steps ---- */
 
+/*
+ * yt-dlp's ReExtractInfo: the download asked for the media to be discovered
+ * again (--throttled-rate). Not a std::exception, so that nothing on the way
+ * reports it as an error.
+ */
+struct ReExtract {
+    std::string msg;
+    bool expected;
+};
+
+/* _handle_extraction_exceptions: on ReExtract, say so and run the step again. */
+template <class F>
+auto Runner::reextracting(F &&step) -> decltype(step()) {
+    for (;;) {
+        try {
+            return step();
+        } catch (const ReExtract &e) {
+            if (e.expected) {
+                to_screen(e.msg + "; Re-extracting data");
+            } else {
+                to_stderr("\r");
+                report_warning(e.msg + "; Re-extracting data");
+            }
+        }
+    }
+}
+
 std::optional<Value> Runner::extract_info(const std::string &url, const Value &extra) {
+    return reextracting([&] { return extract_info_once(url, extra); });
+}
+
+std::optional<Value> Runner::extract_info_once(const std::string &url, const Value &extra) {
     const std::string adapter = adapter_for(url);
     to_screen("[" + adapter + "] Extracting URL: " + url);
     mmrl_result *raw = nullptr;
@@ -1654,7 +1689,8 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
         entry_extra.set("playlist_index", Value::integer(index));
         entry_extra.set("playlist_autonumber", Value::integer(static_cast<std::int64_t>(i + 1)));
         entry_extra = chain(entry_extra, pl_extra);
-        std::optional<Value> r = process_entry(*entry, entry_extra);
+        const mmrl_result *item = entry; /* A lambda can't capture a structured binding in C++17. */
+        std::optional<Value> r = reextracting([&] { return process_entry(*item, entry_extra); });
         if (!r) ++failures;
         if (static_cast<double>(failures) >= max_failures) {
             report_error("Skipping the remaining entries in playlist \"" + title + "\" since " + std::to_string(failures) +
@@ -1920,11 +1956,14 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
         /* HttpFD returned before its first progress line: FileDownloader still ends the status line. */
         progress_open_ = true;
         progress_lastlength_ = 0;
-    } else if (st == MMRL_ERR_IO && msg.rfind("Unable to download video: ", 0) == 0) {
-        progress_open_ = false; /* An OSError out of the fragment downloader skips the status line's end. */
+    } else if ((st == MMRL_ERR_IO && msg.rfind("Unable to download video: ", 0) == 0) || st == MMRL_ERR_THROTTLED) {
+        /* An exception out of the downloader skips the status line's end. */
+        progress_open_ = false;
+        progress_lastlength_ = 0;
     }
     progress_end();
     progress_info_ = nullptr;
+    if (st == MMRL_ERR_THROTTLED) throw ReExtract{msg, false};
     if (st != MMRL_OK || !raw) {
         if (st == MMRL_ERR_DOWNLOAD) {
             if (msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0) msg = "\r" + msg; /* As the downloader's report_error. */

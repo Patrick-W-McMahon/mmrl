@@ -189,6 +189,7 @@ const char *mmrl_status_string(mmrl_status status) {
         case MMRL_ERR_CANCELLED: return "cancelled";
         case MMRL_ERR_POSTPROCESS: return "post-processing failed";
         case MMRL_ERR_DOWNLOAD: return "the download failed";
+        case MMRL_ERR_THROTTLED: return "the download speed is below throttle limit";
     }
     return "unknown status";
 }

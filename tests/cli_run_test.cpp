@@ -24,6 +24,7 @@
 #include <regex>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <vector>
 
 using mmrl::Value;
@@ -65,11 +66,13 @@ std::mutex flaky_mutex;
 mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     std::string u(url);
     std::string name = u.substr(u.rfind('/') + 1);
-    if (u == std::string(BASE) + "/hls/play.m3u8" || u == std::string(BASE) + "/hls/n.m3u8") {
+    if (u == std::string(BASE) + "/hls/play.m3u8" || u == std::string(BASE) + "/hls/n.m3u8" || u == std::string(BASE) + "/hls/slow.m3u8") {
         /* As the generator's server: play.m3u8's first segment fails twice and its last always; n.m3u8's second fails once. */
         static const std::string play = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n";
         static const std::string n = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/n1.ts\n#EXTINF:10.0,\n/flaky/1/n2.ts\n#EXTINF:10.0,\n/media/n3.ts\n#EXTINF:10.0,\n/media/n4.ts\n#EXTINF:10.0,\n/media/n5.ts\n#EXT-X-ENDLIST\n";
-        const std::string &playlist = u == std::string(BASE) + "/hls/play.m3u8" ? play : n;
+        /* slow.m3u8's second segment trickles the first time. */
+        static const std::string slow = "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/s1.ts\n#EXTINF:10.0,\n/slow/bigs2.ts\n#EXT-X-ENDLIST\n";
+        const std::string &playlist = u == std::string(BASE) + "/hls/play.m3u8" ? play : u == std::string(BASE) + "/hls/n.m3u8" ? n : slow;
         mmrl_fetch_sink_set_status(sink, 200);
         mmrl_fetch_sink_add_header(sink, "Content-Type", "application/vnd.apple.mpegurl");
         mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(playlist.size()).c_str());
@@ -88,8 +91,30 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
         mmrl_fetch_sink_add_header(sink, "Content-Length", "0");
         return MMRL_OK;
     }
+    static const std::string slow = std::string(BASE) + "/slow/";
+    if (u.compare(0, slow.size(), slow) == 0 && std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0) {
+        bool first;
+        {
+            std::lock_guard<std::mutex> lock(flaky_mutex);
+            first = ++flaky_requests[u] == 1;
+        }
+        if (first) {
+            /* As the generator's server: the first request trickles 1 KiB every quarter second, until the client gives up. */
+            std::string body = media(name);
+            mmrl_fetch_sink_set_status(sink, 200);
+            mmrl_fetch_sink_add_header(sink, "Content-Type", "video/mp4");
+            mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(body.size()).c_str());
+            mmrl_fetch_sink_add_header(sink, "Last-Modified", "Wed, 15 Mar 2023 10:00:00 GMT");
+            for (std::size_t i = 0; i < body.size(); i += 1024) {
+                mmrl_status st = mmrl_fetch_sink_write(sink, body.data() + i, std::min<std::size_t>(1024, body.size() - i));
+                if (st != MMRL_OK) return st;
+                std::this_thread::sleep_for(std::chrono::milliseconds(250));
+            }
+            return MMRL_OK;
+        }
+    }
     bool served = false;
-    for (const char *dir : {"/media/", "/subs/", "/img/", "/flaky/"}) {
+    for (const char *dir : {"/media/", "/subs/", "/img/", "/flaky/", "/slow/"}) {
         std::string prefix = std::string(BASE) + dir;
         if (u.compare(0, prefix.size(), prefix) == 0) served = true;
     }

@@ -47,7 +47,8 @@ typedef enum mmrl_status {
     MMRL_ERR_NO_FORMAT = 11,       /* Added in ABI 5: no format matches the format selector. */
     MMRL_ERR_CANCELLED = 12,       /* Added in ABI 6: the progress callback asked to stop. */
     MMRL_ERR_POSTPROCESS = 13,     /* Added in ABI 7: ffmpeg is missing, or a postprocessor failed. */
-    MMRL_ERR_DOWNLOAD = 14         /* Added in ABI 10: the download failed; the error reads as yt-dlp's downloader reports it. */
+    MMRL_ERR_DOWNLOAD = 14,        /* Added in ABI 10: the download failed; the error reads as yt-dlp's downloader reports it. */
+    MMRL_ERR_THROTTLED = 15        /* Added in ABI 12: the download stayed below throttled_rate; discover the media again and retry. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */
@@ -555,6 +556,8 @@ typedef struct mmrl_download_options {
      */
     unsigned int file_access_retries;
     mmrl_retry_sleep retry_sleep_file_access; /* --retry-sleep file_access:EXPR */
+    unsigned long long throttled_rate; /* --throttled-rate: bytes per second; 0 for none. A plain download that stays
+                                          slower than this for 3 seconds stops with MMRL_ERR_THROTTLED, keeping its part file. */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

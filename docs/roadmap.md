@@ -249,8 +249,13 @@ Done, checked against yt-dlp's own output:
 - `--check-formats`, `--check-all-formats` and `--no-check-formats`: formats are test-downloaded while choosing them, failures are skipped, and with `--check-all-formats` the thumbnails are checked too. The test files go in the `temp` path. Also in the C API as `check_formats` in `mmrl_select_options` and `mmrl_check_all_formats`.
 
 - `--file-access-retries`: opening and renaming a file is tried again when the system refuses it, with yt-dlp's messages and Python's wording of the error. A folder that can't be made gives yt-dlp's "Unable to create directory" error.
+- `--throttled-rate`: a plain download whose average speed stays below the limit for 3 seconds stops, keeps its part file, and the video is found again and its download tried again, with yt-dlp's warning. Also in the C API as `throttled_rate`, which stops with `MMRL_ERR_THROTTLED`. Fragments of HLS and DASH streams are checked one by one, as yt-dlp does.
 
-Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, `--throttled-rate`, the buffer options, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
+Known differences from yt-dlp:
+
+- With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
+
+Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, the buffer options, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
 
 ### 8. Authentication and cookies
 

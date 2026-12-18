@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +41,8 @@ FAILURES = {}  # Requests seen per /flaky/ path, for the case running now.
 # The hls video's playlist: the first segment fails twice, the last always.
 # The hlsn video's playlist: five segments, the second fails once (for -N).
 PLAYLIST_N = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/n1.ts\n#EXTINF:10.0,\n/flaky/1/n2.ts\n#EXTINF:10.0,\n/media/n3.ts\n#EXTINF:10.0,\n/media/n4.ts\n#EXTINF:10.0,\n/media/n5.ts\n#EXT-X-ENDLIST\n'
+# The hlsslow video's playlist: the second segment trickles the first time (for --throttled-rate).
+PLAYLIST_SLOW = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/s1.ts\n#EXTINF:10.0,\n/slow/bigs2.ts\n#EXT-X-ENDLIST\n'
 PLAYLIST = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n'
 
 
@@ -54,8 +57,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self, head=False):
         name = self.path.rsplit('/', 1)[-1]
-        if self.path in ('/hls/play.m3u8', '/hls/n.m3u8'):
-            body = (PLAYLIST if self.path == '/hls/play.m3u8' else PLAYLIST_N).encode()
+        if self.path in ('/hls/play.m3u8', '/hls/n.m3u8', '/hls/slow.m3u8'):
+            body = {'/hls/play.m3u8': PLAYLIST, '/hls/n.m3u8': PLAYLIST_N, '/hls/slow.m3u8': PLAYLIST_SLOW}[self.path].encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/vnd.apple.mpegurl')
             self.send_header('Content-Length', str(len(body)))
@@ -71,7 +74,25 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header('Content-Length', '0')
                 self.end_headers()
                 return
-        if not self.path.startswith(('/media/', '/subs/', '/img/', '/flaky/')) or name == 'none.mp4':
+        if self.path.startswith('/slow/') and not head:
+            FAILURES[self.path] = FAILURES.get(self.path, 0) + 1
+            if FAILURES[self.path] == 1:
+                # The first request trickles 1 KiB every quarter second, until the client gives up.
+                body = media(name)
+                self.send_response(200)
+                self.send_header('Content-Type', 'video/mp4')
+                self.send_header('Content-Length', str(len(body)))
+                self.send_header('Last-Modified', LAST_MODIFIED)
+                self.end_headers()
+                try:
+                    for i in range(0, len(body), 1024):
+                        self.wfile.write(body[i:i + 1024])
+                        time.sleep(0.25)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+                self.close_connection = True
+                return
+        if not self.path.startswith(('/media/', '/subs/', '/img/', '/flaky/', '/slow/')) or name == 'none.mp4':
             self.send_response(404)
             self.send_header('Content-Length', '0')
             self.end_headers()
@@ -238,6 +259,12 @@ CASES = [
     ([V + 'flaky'], {}),
     (['--retry-sleep', '0.01', V + 'flaky'], {}),
     (['--retry-sleep', 'http:linear=0.01::0.01', '-R', '5', V + 'flaky'], {}),
+    # The first request trickles: the download stops after 3 seconds below the limit and the video is found again.
+    # --no-continue, so that the second try doesn't resume at a byte that depends on timing.
+    (['--throttled-rate', '100K', '--no-continue', V + 'slow'], {}),
+    (['--no-progress', '--throttled-rate', '100K', '--no-continue', V + 'slow'], {}),
+    # Without --no-continue: yt-dlp would add the second try to the first one's part file (see the roadmap).
+    (['--throttled-rate', '100K', V + 'hlsslow'], {}),
     (['--retry-sleep', 'exp=0.01:0.02', '-R', '2', V + 'down'], {}),
     (['-R', '0', V + 'down'], {}),
     (['-R', '1', '--retry-sleep', 'fragment:0.01', V + 'down'], {}),

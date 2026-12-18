@@ -137,6 +137,7 @@ struct Options {
     unsigned int file_access_retries = 3;             /* --file-access-retries */
     mmrl_retry_sleep retry_sleep_file_access{};
     unsigned int concurrent_fragments = 1;            /* -N */
+    unsigned long long throttled_rate = 0;            /* --throttled-rate */
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -200,6 +201,7 @@ Options read_options(const mmrl_download_options *in) {
     o.file_access_retries = in->file_access_retries;
     o.retry_sleep_file_access = in->retry_sleep_file_access;
     o.concurrent_fragments = std::max(1u, in->concurrent_fragments);
+    o.throttled_rate = in->throttled_rate;
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
         if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
@@ -372,10 +374,12 @@ private:
 
     mmrl_status fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
                       mmrl_fetch_sink &sink);
-    /* status, when given, gets the HTTP status, or 0 when no response came. */
+    /* status, when given, gets the HTTP status, or 0 when no response came. throttle: a fragment, which
+       --throttled-rate checks on its own as yt-dlp's fragment downloader does. */
     std::string fetch_body(const std::string &url, std::size_t max_bytes,
                            std::optional<std::pair<long long, long long>> range = std::nullopt,
-                           std::optional<std::string> *last_modified = nullptr, int *status = nullptr);
+                           std::optional<std::string> *last_modified = nullptr, int *status = nullptr,
+                           bool throttle = false);
     /* try_utime: gives the file the Last-Modified time; the time, or nothing when there is none. */
     std::optional<long long> update_time(const std::string &filename, const std::optional<std::string> &last_modified);
 
@@ -425,6 +429,7 @@ private:
     Clock::time_point started_{};
     Clock::time_point last_report_{};
     unsigned long long session_bytes_ = 0; /* Fetched in this call, for speed and the rate limit. */
+    std::optional<Clock::time_point> throttle_start_; /* --throttled-rate: since when the speed is below it. */
 };
 
 mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
@@ -456,13 +461,45 @@ std::optional<long long> Job::update_time(const std::string &filename, const std
 }
 
 std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::optional<std::pair<long long, long long>> range,
-                            std::optional<std::string> *last_modified, int *http_status) {
+                            std::optional<std::string> *last_modified, int *http_status, bool throttle) {
     mmrl_fetch_sink sink;
     sink.max_bytes = max_bytes;
     std::vector<std::pair<std::string, std::string>> headers;
     if (range) headers.emplace_back("Range", "bytes=" + std::to_string(range->first) + "-" + std::to_string(range->second - 1));
     if (http_status) *http_status = 0;
+    bool throttled = false;
+    const Clock::time_point start = Clock::now();
+    std::optional<Clock::time_point> slow_since;
+    if (throttle && opt_.throttled_rate) {
+        /* HttpFD's check, for this one response: below the limit for 3 seconds stops it. */
+        sink.writer = [&](const void *data, std::size_t size) -> mmrl_status {
+            if (size > max_bytes - sink.body.size()) {
+                sink.body.append(static_cast<const char *>(data), max_bytes - sink.body.size());
+                sink.overflow = true;
+                return MMRL_ERR_LIMIT;
+            }
+            sink.body.append(static_cast<const char *>(data), size);
+            std::optional<std::string> cl = sink.status >= 200 && sink.status <= 299 ? header(sink, "content-length") : std::nullopt;
+            std::optional<unsigned long long> total = cl ? parse_ull(*cl) : std::nullopt;
+            if (total && sink.body.size() >= *total) return MMRL_OK;
+            const Clock::time_point now = Clock::now();
+            const double took = std::chrono::duration<double>(now - start).count();
+            const double speed = took > 0 ? static_cast<double>(sink.body.size()) / took : 0;
+            if (speed > 0 && speed < static_cast<double>(opt_.throttled_rate)) {
+                if (!slow_since) {
+                    slow_since = now;
+                } else if (now - *slow_since > std::chrono::seconds(3)) {
+                    throttled = true;
+                    return MMRL_ERR_LIMIT;
+                }
+            } else if (speed > 0) {
+                slow_since.reset();
+            }
+            return MMRL_OK;
+        };
+    }
     mmrl_status status = fetch(url, headers, sink);
+    if (throttled) throw Error(MMRL_ERR_THROTTLED, "The download speed is below throttle limit");
     if (sink.overflow) throw Error(MMRL_ERR_LIMIT, "the response from " + url + " is too large");
     if (status == MMRL_OK && http_status) *http_status = sink.status;
     if (status != MMRL_OK) {
@@ -560,9 +597,9 @@ std::optional<std::string> Job::fragment_body(const std::string &url, std::size_
     for (unsigned int count = 1;; ++count) {
         int status = 0;
         try {
-            return fetch_body(url, max_bytes, range, last_modified, &status);
+            return fetch_body(url, max_bytes, range, last_modified, &status, true);
         } catch (const Error &e) {
-            if (e.status() == MMRL_ERR_LIMIT) throw;
+            if (e.status() == MMRL_ERR_LIMIT || e.status() == MMRL_ERR_THROTTLED) throw;
             /* HttpFD retries server errors and failed connections; any other error goes to the fragment's retries. */
             if (status != 0 && !retryable_status(status)) throw;
             if (count > opt_.retries) {
@@ -637,6 +674,7 @@ void Job::begin(const std::string &filename, std::size_t stream, std::size_t str
     started_ = Clock::now();
     last_report_ = Clock::time_point{};
     session_bytes_ = 0;
+    throttle_start_.reset();
 }
 
 void Job::report(mmrl_progress_status status, bool force) {
@@ -764,6 +802,7 @@ void Job::http(const std::string &url, const std::string &filename,
         bool range_done = false;   /* 416 for a file that is already complete. */
         bool mismatch = false;     /* 206 for another range than asked: the partial file can't be trusted. */
         bool test_full = false;    /* --test: the server ignored the range and the test size is in. */
+        bool throttled = false;    /* --throttled-rate: the speed stayed below it for 3 seconds. */
         std::string size_abort;    /* --min-filesize or --max-filesize: yt-dlp's message. */
         const unsigned long long test_end = resume + kTestFileSize;
         unsigned long long got = 0;
@@ -847,11 +886,28 @@ void Job::http(const std::string &url, const std::string &filename,
                 double took = std::chrono::duration<double>(Clock::now() - started_).count();
                 if (should > took) std::this_thread::sleep_for(std::chrono::duration<double>(std::min(should - took, 5.0)));
             }
+            if (opt_.throttled_rate && !(response_total && resume + got >= *response_total)) {
+                /* As yt-dlp: the average speed since the start must stay below the limit for 3 seconds. */
+                const Clock::time_point now = Clock::now();
+                const double took = std::chrono::duration<double>(now - started_).count();
+                const double speed = took > 0 ? static_cast<double>(session_bytes_) / took : 0;
+                if (speed > 0 && speed < static_cast<double>(opt_.throttled_rate)) {
+                    if (!throttle_start_) {
+                        throttle_start_ = now;
+                    } else if (now - *throttle_start_ > std::chrono::seconds(3)) {
+                        throttled = true;
+                        return MMRL_ERR_LIMIT; /* Stop the transfer. */
+                    }
+                } else if (speed > 0) {
+                    throttle_start_.reset();
+                }
+            }
             return MMRL_OK;
         };
 
         mmrl_status status = fetch(url, headers, sink);
         out.close();
+        if (throttled) throw Error(MMRL_ERR_THROTTLED, "The download speed is below throttle limit");
         if (test_full) {
             resume += got;
             total = resume;
@@ -1231,7 +1287,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
                     r.got = true;
                     break;
                 } catch (const Error &e) {
-                    if (e.status() == MMRL_ERR_LIMIT || e.status() == MMRL_ERR_IO) throw;
+                    if (e.status() == MMRL_ERR_LIMIT || e.status() == MMRL_ERR_IO || e.status() == MMRL_ERR_THROTTLED) throw;
                     if (!report_retry(e.what(), attempt, opt_.fragment_retries, opt_.retry_sleep_fragment,
                                       "fragment " + std::to_string(frag_number), is_fatal(pos))) {
                         break;

@@ -3256,6 +3256,86 @@
   },
   {
    "args": [
+    "--throttled-rate",
+    "100K",
+    "--no-continue",
+    "http://localhost:18765/site/v/slow"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/slow",
+    "[info] slow: Downloading 1 format(s): sd",
+    "[download] Destination: Video slow [slow].mp4",
+    "[info] slow: Downloading 1 format(s): sd",
+    "[download] Destination: Video slow [slow].mp4",
+    "[download] 100% of   35.04KiB in T"
+   ],
+   "stderr": [
+    "",
+    "WARNING: The download speed is below throttle limit; Re-extracting data"
+   ],
+   "files": {
+    "Video slow [slow].mp4": 35886
+   }
+  },
+  {
+   "args": [
+    "--no-progress",
+    "--throttled-rate",
+    "100K",
+    "--no-continue",
+    "http://localhost:18765/site/v/slow"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/slow",
+    "[info] slow: Downloading 1 format(s): sd",
+    "[download] Destination: Video slow [slow].mp4",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/slow",
+    "[info] slow: Downloading 1 format(s): sd",
+    "[download] Destination: Video slow [slow].mp4",
+    "[download] Download completed"
+   ],
+   "stderr": [
+    "",
+    "WARNING: The download speed is below throttle limit; Re-extracting data"
+   ],
+   "files": {
+    "Video slow [slow].mp4": 35886
+   }
+  },
+  {
+   "args": [
+    "--throttled-rate",
+    "100K",
+    "http://localhost:18765/site/v/hlsslow"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsslow",
+    "[info] hlsslow: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 2",
+    "[download] Destination: Video hlsslow [hlsslow].mp4",
+    "[info] hlsslow: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 2",
+    "[download] Destination: Video hlsslow [hlsslow].mp4",
+    "[download] 100% of   41.01KiB in T"
+   ],
+   "stderr": [
+    "",
+    "WARNING: The download speed is below throttle limit; Re-extracting data"
+   ],
+   "files": {
+    "Video hlsslow [hlsslow].mp4": 41993
+   }
+  },
+  {
+   "args": [
     "--retry-sleep",
     "exp=0.01:0.02",
     "-R",
