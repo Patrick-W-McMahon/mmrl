@@ -300,6 +300,16 @@ void run_write_cases(const Value &cases) {
     }
 }
 
+void run_time_cases(const Value &cases) {
+    for (const Value &c : cases.items()) {
+        const std::string text = c.find("text")->as_string();
+        std::optional<long long> got = mmrl::parse_rfc2822_time(text);
+        const Value &want = *c.find("time");
+        Value got_value = got ? Value::integer(*got) : Value();
+        expect("time", text, want, got_value);
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -312,6 +322,7 @@ int main() {
     }
     run_subtitle_cases(*root.find("subtitles"));
     run_write_cases(*root.find("writes"));
+    run_time_cases(*root.find("times"));
     std::printf("%d checks, %d failures\n", checked, failures);
     return failures ? 1 : 0;
 }

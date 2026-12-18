@@ -20,6 +20,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGINS = os.path.join(HERE, 'ytdlp_plugins')
 V = 'http://localhost:18765/site/v/'
+# Every media file says it was last changed then; --mtime gives files this time.
+LAST_MODIFIED = 'Wed, 15 Mar 2023 10:00:00 GMT'
+# File times before this are ones --mtime gave, and are checked; later ones are the time of the run.
+OLD = 1600000000 + 100000000
 PL = 'http://localhost:18765/site/pl/'
 
 
@@ -56,6 +60,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
         self.send_header('Content-Type', 'video/webm' if name.endswith('.webm') else 'video/mp4')
         self.send_header('Content-Length', str(end - start + 1))
+        self.send_header('Last-Modified', LAST_MODIFIED)
         self.end_headers()
         self.wfile.write(body[start:end + 1])
 
@@ -186,6 +191,16 @@ CASES = [
     (['--exec', 'exit %(nope|3)d', '-i', V + 'a', V + 'b'], {}),
     (['--exec', 'post_process:exit %(nope|6)d', '--exec', 'echo %(id)q', V + 'a'], {}),
     (['--exec', 'exit %(nope|3)d', '--abort-on-error', V + 'a', V + 'b'], {}),
+    # The remaining downloader options (7d).
+    (['--trim-filenames', '5', V + 'a'], {}),
+    (['--trim-filenames', '3', '--write-info-json', '-o', '%(title)s.x.%(ext)s', V + 'a'], {}),
+    (['--trim-filenames', '2', '-P', 'sub', '--print', 'filename', V + 'a'], {}),
+    (['--trim-filenames', '4', '-o', '%(id)s', V + 'a'], {}),
+    (['--mtime', V + 'a'], {}),
+    (['--mtime', '--print', 'after_move:filetime', '--write-info-json', V + 'a'], {}),
+    (['--no-mtime', V + 'a'], {}),
+    (['--compat-options', 'mtime-by-default', '-f', 'hd', V + 'multi'], {}),
+    (['--mtime', PL + 'one'], {}),
 ]
 
 
@@ -220,12 +235,16 @@ def run_case(args, setup):
         cmd = [sys.executable, '-I', '-m', 'yt_dlp', '--ignore-config', '--no-cache-dir', '--plugin-dirs', PLUGINS, *args]
         p = subprocess.run(cmd, cwd=d, capture_output=True, input=b'', timeout=120)
         files = {}
+        mtimes = {}
         for root, _, names in os.walk(d):
             for n in names:
                 path = os.path.join(root, n)
                 rel = os.path.relpath(path, d).replace(os.sep, '/')
                 with open(path, 'rb') as f:
                     data = f.read()
+                mtime = round(os.stat(path).st_mtime)
+                if mtime < OLD:
+                    mtimes[rel] = mtime
                 if rel.endswith('.txt'):
                     files[rel] = data.decode()
                 elif rel.endswith('.json'):
@@ -254,6 +273,7 @@ def run_case(args, setup):
             'stdout': normalize(p.stdout.decode(), d),
             'stderr': normalize(p.stderr.decode(), d),
             'files': dict(sorted(files.items())),
+            **({'mtimes': dict(sorted(mtimes.items()))} if mtimes else {}),
         }
     finally:
         shutil.rmtree(d)

@@ -2888,6 +2888,213 @@
    "files": {
     "Video a [a].mp4": 5392
    }
+  },
+  {
+   "args": [
+    "--trim-filenames",
+    "5",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video.mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--trim-filenames",
+    "3",
+    "--write-info-json",
+    "-o",
+    "%(title)s.x.%(ext)s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[info] Writing video metadata as JSON to: Vid.info.json",
+    "[download] Destination: Vid.x.mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Vid.info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"a\", \"duration\": 127, \"duration_string\": \"2:07\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video a\", \"height\": 360, \"id\": \"a\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video a\", \"upload_date\": \"20230214\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 970, \"webpage_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "Vid.x.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--trim-filenames",
+    "2",
+    "-P",
+    "sub",
+    "--print",
+    "filename",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "sub/Vi.mp4"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--trim-filenames",
+    "4",
+    "-o",
+    "%(id)s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "a": 5392
+   }
+  },
+  {
+   "args": [
+    "--mtime",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   },
+   "mtimes": {
+    "Video a [a].mp4": 1678874400
+   }
+  },
+  {
+   "args": [
+    "--mtime",
+    "--print",
+    "after_move:filetime",
+    "--write-info-json",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "NA"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].info.json": "{\"_type\": \"video\", \"acodec\": \"mp4a.40.2\", \"age_limit\": 0, \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"display_id\": \"a\", \"duration\": 127, \"duration_string\": \"2:07\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"formats\": [{\"acodec\": \"mp4a.40.2\", \"aspect_ratio\": 1.78, \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"ext\": \"mp4\", \"filesize_approx\": 9525000, \"format\": \"sd - 640x360\", \"format_id\": \"sd\", \"height\": 360, \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"width\": 640}], \"fulltitle\": \"Video a\", \"height\": 360, \"id\": \"a\", \"protocol\": \"http\", \"resolution\": \"640x360\", \"tbr\": 600, \"title\": \"Video a\", \"upload_date\": \"20230214\", \"uploader\": \"Local Uploader\", \"url\": \"http://localhost:18765/media/a.mp4\", \"vcodec\": \"avc1.42001E\", \"video_ext\": \"mp4\", \"view_count\": 970, \"webpage_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"width\": 640}",
+    "Video a [a].mp4": 5392
+   },
+   "mtimes": {
+    "Video a [a].mp4": 1678874400
+   }
+  },
+  {
+   "args": [
+    "--no-mtime",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--compat-options",
+    "mtime-by-default",
+    "-f",
+    "hd",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): hd",
+    "[download] Destination: Video multi [multi].webm",
+    "[download] 100% of    7.08KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video multi [multi].webm": 7249
+   },
+   "mtimes": {
+    "Video multi [multi].webm": 1678874400
+   }
+  },
+  {
+   "args": [
+    "--mtime",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   },
+   "mtimes": {
+    "Video a [a].mp4": 1678874400,
+    "Video b [b].mp4": 1678874400,
+    "Video c [c].mp4": 1678874400
+   }
   }
  ]
 }

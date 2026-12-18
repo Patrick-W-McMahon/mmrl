@@ -2,6 +2,8 @@
 #ifndef MMRL_FILEUTIL_HPP
 #define MMRL_FILEUTIL_HPP
 
+#include <chrono>
+#include <ctime>
 #include <filesystem>
 #include <string>
 #include <system_error>
@@ -29,6 +31,16 @@ inline bool file_exists(const std::string &path) {
 inline bool is_directory(const std::string &path) {
     std::error_code ec;
     return std::filesystem::is_directory(path_from_utf8(path), ec);
+}
+
+/* os.utime(path, (now, seconds)): the modification time, in seconds since 1970. */
+inline void set_file_mtime(const std::string &path, double seconds, std::error_code &ec) {
+    using namespace std::chrono;
+    const auto since = duration_cast<system_clock::duration>(duration<double>(seconds));
+    const auto offset = std::filesystem::file_time_type::clock::now().time_since_epoch() -
+                        duration_cast<std::filesystem::file_time_type::duration>(system_clock::now().time_since_epoch());
+    const std::filesystem::file_time_type when(duration_cast<std::filesystem::file_time_type::duration>(since) + offset);
+    std::filesystem::last_write_time(path_from_utf8(path), when, ec);
 }
 
 }  // namespace mmrl

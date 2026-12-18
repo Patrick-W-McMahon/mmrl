@@ -67,8 +67,6 @@ STATUS = {
     'external_downloader': (NOT_YET, 'Read and checked; mmrl always downloads itself (7d).'),
     'external_downloader_args': (NOT_YET, 'Read and checked (7d).'),
     # Filesystem
-    'trim_file_name': (NOT_YET, 'Read and checked; names are not shortened yet (7d).'),
-    'updatetime': (NOT_YET, 'Read and checked; files keep the time they were written (7d).'),
     'cachedir': (NOT_YET, 'Read and checked; mmrl keeps no cache yet (milestone 9).'),
     'rm_cachedir': (NOT_YET, 'Accepted; mmrl keeps no cache yet (milestone 9).'),
     # Verbosity and simulation

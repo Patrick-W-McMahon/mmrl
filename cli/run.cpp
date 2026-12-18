@@ -662,6 +662,7 @@ void Runner::build_options() {
     to.na_placeholder = sparam("outtmpl_na_placeholder", "NA");
     if (std::optional<double> n = num_of(param("autonumber_size")); n && *n > 0) to.autonumber_size = static_cast<int>(*n);
     naming_.windows = to.windows_filenames;
+    if (std::optional<double> n = num_of(param("trim_file_name")); n && *n > 0) naming_.trim_file_name = static_cast<unsigned int>(*n);
 
     /* Metadata actions. */
     std::vector<std::pair<std::string, const Value *>> parsers;
@@ -778,6 +779,7 @@ void Runner::build_options() {
     /* Downloads. */
     mmrl_download_options_init(&download_);
     download_.output_template = keep(default_tmpl);
+    download_.trim_file_name = naming_.trim_file_name;
     for (const auto &[k, v] : naming_.templates) {
         if (k != "default" && is_output_type(k)) output_templates_.push_back(keep(k + ":" + v));
     }
@@ -810,6 +812,7 @@ void Runner::build_options() {
     if (flag("writedesktoplink")) df |= MMRL_DOWNLOAD_WRITE_DESKTOP_LINK;
     if (flag("writelink")) df |= MMRL_DOWNLOAD_WRITE_LINK;
     if (flag("keepvideo")) df |= MMRL_DOWNLOAD_KEEP_VIDEO;
+    if (flag("updatetime")) df |= MMRL_DOWNLOAD_UPDATE_TIME;
     download_.flags = df;
     download_.retries = retries_of(param("retries"), 10);
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);

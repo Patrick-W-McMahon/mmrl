@@ -11,6 +11,7 @@
 #include "outtmpl.hpp"
 #include "value.hpp"
 
+#include <chrono>
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -81,6 +82,7 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     std::string type = name.size() > 5 && name.substr(name.size() - 5) == ".webm" ? "video/webm" : "video/mp4";
     mmrl_fetch_sink_add_header(sink, "Content-Type", type.c_str());
     mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(end - start + 1).c_str());
+    mmrl_fetch_sink_add_header(sink, "Last-Modified", "Wed, 15 Mar 2023 10:00:00 GMT"); /* As the generator's server. */
     if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0)
         return mmrl_fetch_sink_write(sink, body.data() + start, end - start + 1);
     return MMRL_OK;
@@ -359,10 +361,21 @@ int main() {
         fs::path canon = fs::canonical(dir, ec);
         if (!ec && canon != dir) dirs.insert(dirs.begin(), canon.u8string());
         Value files = Value::object();
+        Value mtimes = Value::object();
         std::map<std::string, Value> found;
+        std::map<std::string, long long> found_mtimes;
         for (const auto &e : fs::recursive_directory_iterator(dir)) {
             if (!e.is_regular_file()) continue;
             std::string rel = fs::relative(e.path(), dir).generic_u8string();
+            {
+                /* The generator's mtimes: only times before OLD, which --mtime gave. */
+                using namespace std::chrono;
+                const auto since = fs::last_write_time(e.path()) - fs::file_time_type::clock::now();
+                const double unix_time = duration<double>(system_clock::now().time_since_epoch()).count() +
+                                         duration<double>(since).count();
+                const long long t = static_cast<long long>(unix_time + 0.5);
+                if (t < 1700000000) found_mtimes[rel] = t;
+            }
             if (rel.size() > 4 && rel.substr(rel.size() - 4) == ".txt") {
                 found[rel] = Value::string(read_all(e.path()));
             } else if (rel.size() > 5 && rel.substr(rel.size() - 5) == ".json") {
@@ -390,6 +403,7 @@ int main() {
             }
         }
         for (auto &kv : found) files.set(kv.first, kv.second);
+        for (auto &kv : found_mtimes) mtimes.set(kv.first, Value::integer(kv.second));
         fs::current_path(start_dir);
         ++checked;
 
@@ -400,6 +414,9 @@ int main() {
         compare_lines(shown, "stderr", *c.find("stderr"), normalize(err, dirs));
         if (json(*c.find("files")) != json(files))
             fail(shown, "files\n  want: " + json(*c.find("files")) + "\n  got:  " + json(files));
+        const Value *want_mtimes = c.find("mtimes");
+        const std::string want_m = want_mtimes ? json(*want_mtimes) : json(Value::object());
+        if (want_m != json(mtimes)) fail(shown, "mtimes\n  want: " + want_m + "\n  got:  " + json(mtimes));
     }
     std::error_code ec;
     fs::remove_all(work, ec);

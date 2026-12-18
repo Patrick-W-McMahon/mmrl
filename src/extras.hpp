@@ -47,6 +47,7 @@ struct OutputNaming {
     std::map<std::string, std::string> paths;      /* -P TYPE:PATH, such as "temp" or "subtitle". */
     TemplateOptions template_options;
     bool windows = false;                          /* sanitize_path's Windows rules. */
+    unsigned int trim_file_name = 0;               /* --trim-filenames: characters before the extension. 0: no limit. */
 };
 
 /* The output types yt-dlp knows (OUTTMPL_TYPES and "temp"); true for name. */
@@ -58,6 +59,9 @@ bool is_output_type(const std::string &name);
  * Returns "" when the type's template gives an empty name.
  */
 std::string prepare_output_filename(const Value &info, const std::string &type, const OutputNaming &naming);
+
+/* yt-dlp's timeconvert: an RFC 2822 date (a Last-Modified header) as seconds since 1970, or nothing. */
+std::optional<long long> parse_rfc2822_time(const std::string &text);
 
 /* yt-dlp's iri_to_uri for http(s) links: nullopt when yt-dlp would refuse the URL. */
 std::optional<std::string> iri_to_uri(const std::string &iri);

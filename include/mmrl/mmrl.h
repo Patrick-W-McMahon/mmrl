@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 9u
+#define MMRL_ABI_VERSION 10u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -414,6 +414,8 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 #define MMRL_DOWNLOAD_WRITE_LINK 0x10000u          /* --write-link: the kind this system uses. */
 #define MMRL_DOWNLOAD_NO_OVERWRITES 0x20000u       /* --no-overwrites: keep files that are there. */
 #define MMRL_DOWNLOAD_KEEP_VIDEO 0x40000u          /* -k: keep the subtitles and thumbnails that convert_* replaced. */
+/* Added in ABI 10. */
+#define MMRL_DOWNLOAD_UPDATE_TIME 0x80000u         /* --mtime: give files the time in the Last-Modified header. */
 
 typedef enum mmrl_progress_status {
     MMRL_PROGRESS_DOWNLOADING = 0,
@@ -471,6 +473,8 @@ typedef struct mmrl_download_options {
     const char *ffmpeg_location;         /* --ffmpeg-location, for the two above. NULL: search PATH. */
     const char *const *postprocessor_args; /* --postprocessor-args for the two above, each "NAME:ARGS" or "ARGS". */
     size_t postprocessor_args_count;
+    /* Added in ABI 10. */
+    unsigned int trim_file_name;         /* --trim-filenames: characters kept before the extension. 0: no limit. */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

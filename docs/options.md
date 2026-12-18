@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 193 same, 10 differ, 79 not yet, 10 not planned.
+Of 292 options: 196 same, 10 differ, 76 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -159,7 +159,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--no-restrict-filenames` | Same |  |
 | `--windows-filenames` | Same |  |
 | `--no-windows-filenames` | Same |  |
-| `--trim-filenames`, `--trim-file-names` | Not yet | Read and checked; names are not shortened yet (7d). |
+| `--trim-filenames`, `--trim-file-names` | Same |  |
 | `-w`, `--no-overwrites` | Same |  |
 | `--force-overwrites`, `--yes-overwrites` | Same |  |
 | `--no-force-overwrites` | Same |  |
@@ -167,8 +167,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--no-continue` | Same |  |
 | `--part` | Same |  |
 | `--no-part` | Same |  |
-| `--mtime` | Not yet | Read and checked; files keep the time they were written (7d). |
-| `--no-mtime` | Not yet | Read and checked; files keep the time they were written (7d). |
+| `--mtime` | Same |  |
+| `--no-mtime` | Same |  |
 | `--write-description` | Same |  |
 | `--no-write-description` | Same |  |
 | `--write-info-json` | Same |  |

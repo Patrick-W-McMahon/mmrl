@@ -27,6 +27,7 @@
 #include "aes.hpp"
 #include "extras.hpp"
 #include "ffmpeg.hpp"
+#include "fileutil.hpp"
 #include "internal.hpp"
 #include "manifest.hpp"
 #include "outtmpl.hpp"
@@ -123,6 +124,7 @@ struct Options {
     std::string convert_thumbnails;                   /* --convert-thumbnails */
     std::optional<std::string> ffmpeg_location;       /* --ffmpeg-location */
     std::map<std::string, std::vector<std::string>> pp_args; /* --postprocessor-args */
+    unsigned int trim_file_name = 0;                  /* --trim-filenames */
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -179,6 +181,7 @@ Options read_options(const mmrl_download_options *in) {
     o.progress_user_data = in->progress_user_data;
     o.log = in->log;
     o.log_user_data = in->log_user_data;
+    o.trim_file_name = in->trim_file_name;
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
         if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
@@ -263,6 +266,7 @@ OutputNaming naming_of(const Options &o) {
     n.paths = o.paths;
     n.template_options = template_options(o);
     n.windows = windows_names(o);
+    n.trim_file_name = o.trim_file_name;
     return n;
 }
 
@@ -334,7 +338,10 @@ private:
     mmrl_status fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
                       mmrl_fetch_sink &sink);
     std::string fetch_body(const std::string &url, std::size_t max_bytes,
-                           std::optional<std::pair<long long, long long>> range = std::nullopt);
+                           std::optional<std::pair<long long, long long>> range = std::nullopt,
+                           std::optional<std::string> *last_modified = nullptr);
+    /* try_utime: gives the file the Last-Modified time; the time, or nothing when there is none. */
+    std::optional<long long> update_time(const std::string &filename, const std::optional<std::string> &last_modified);
 
     void http(const std::string &url, const std::string &filename);
     void fragments(const MediaCandidate &media, const std::string &filename, bool live);
@@ -372,7 +379,18 @@ mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::
 }
 
 /* A small response held in memory: a playlist, a key or a fragment. Throws Error on failure. */
-std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::optional<std::pair<long long, long long>> range) {
+std::optional<long long> Job::update_time(const std::string &filename, const std::optional<std::string> &last_modified) {
+    if (!(opt_.flags & MMRL_DOWNLOAD_UPDATE_TIME) || !last_modified) return std::nullopt;
+    std::error_code ec;
+    if (!fs::is_regular_file(path_from_utf8(filename), ec)) return std::nullopt;
+    std::optional<long long> when = parse_rfc2822_time(*last_modified);
+    if (!when || *when == 0) return std::nullopt;
+    set_file_mtime(filename, static_cast<double>(*when), ec);
+    return when;
+}
+
+std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::optional<std::pair<long long, long long>> range,
+                            std::optional<std::string> *last_modified) {
     mmrl_fetch_sink sink;
     sink.max_bytes = max_bytes;
     std::vector<std::pair<std::string, std::string>> headers;
@@ -385,6 +403,7 @@ std::string Job::fetch_body(const std::string &url, std::size_t max_bytes, std::
     if (sink.status < 200 || sink.status > 299) {
         throw Error(MMRL_ERR_FETCH, "HTTP " + std::to_string(sink.status) + " from " + url);
     }
+    if (last_modified) *last_modified = header(sink, "last-modified");
     if (range && sink.status == 200) {
         /* The server sent the whole file: cut out the range, as a client must. */
         if (static_cast<unsigned long long>(range->second) > sink.body.size()) {
@@ -521,6 +540,7 @@ void Job::http(const std::string &url, const std::string &filename) {
     std::optional<unsigned long long> total;
     unsigned int failures = 0;
     bool chunking = opt_.chunk_size > 0;
+    std::optional<std::string> last_modified;
 
     for (;;) {
         progress_.downloaded_bytes = resume;
@@ -569,6 +589,7 @@ void Job::http(const std::string &url, const std::string &filename) {
                     return MMRL_ERR_FETCH;
                 }
                 if (restart) resume = 0;
+                last_modified = header(sink, "last-modified");
                 if (response_total) {
                     if (opt_.min_filesize && *response_total < opt_.min_filesize) {
                         reject = "the file is smaller than the minimum size";
@@ -682,6 +703,7 @@ void Job::http(const std::string &url, const std::string &filename) {
     progress_.downloaded_bytes = file_size_or_zero(part_path);
     if (!progress_.total_bytes) progress_.total_bytes = progress_.downloaded_bytes;
     move_into_place(part_path, final_path);
+    update_time(filename, last_modified); /* yt-dlp keeps the time on the downloader's copy of the info only. */
     report(MMRL_PROGRESS_FINISHED, true);
 }
 
@@ -838,6 +860,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
 
     std::map<std::string, std::string> keys;
     bool ism_header_written = state.part_size > 0;
+    std::optional<long long> fragment_filetime;
     const bool abort_on_missing = (opt_.flags & MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT) != 0;
     double done_duration = 0;
     int idle_reloads = 0;
@@ -860,7 +883,13 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
             std::string error;
             for (unsigned int attempt = 0; attempt <= opt_.fragment_retries; ++attempt) {
                 try {
-                    data = fetch_body(frag.url, kMaxFragmentBytes, frag.range);
+                    std::optional<std::string> modified;
+                    data = fetch_body(frag.url, kMaxFragmentBytes, frag.range, &modified);
+                    if (modified) {
+                        /* fragment_filetime: the newest fragment that had a time. */
+                        std::optional<long long> t = parse_rfc2822_time(*modified);
+                        if (t && *t) fragment_filetime = *t;
+                    }
                     if (frag.method == "AES-128") {
                         auto key = keys.find(frag.key_uri);
                         if (key == keys.end()) {
@@ -948,6 +977,10 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     progress_.total_bytes = state.part_size;
     progress_.downloaded_bytes = state.part_size;
     move_into_place(part_path, final_path);
+    if ((opt_.flags & MMRL_DOWNLOAD_UPDATE_TIME) && fragment_filetime) {
+        std::error_code ec;
+        set_file_mtime(filename, static_cast<double>(*fragment_filetime), ec);
+    }
     remove_quietly(state_path);
     report(MMRL_PROGRESS_FINISHED, true);
 }

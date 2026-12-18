@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdint>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -860,6 +861,183 @@ bool is_output_type(const std::string &name) {
     return false;
 }
 
+static std::string ascii_lower(std::string s) {
+    for (char &c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+
+/* Python's int() on a plain decimal, which also takes a sign and surrounding spaces. */
+static std::optional<long long> py_int(std::string s) {
+    while (!s.empty() && std::isspace(static_cast<unsigned char>(s.back()))) s.pop_back();
+    std::size_t i = 0;
+    while (i < s.size() && std::isspace(static_cast<unsigned char>(s[i]))) ++i;
+    s.erase(0, i);
+    bool neg = false;
+    if (!s.empty() && (s[0] == '+' || s[0] == '-')) {
+        neg = s[0] == '-';
+        s.erase(0, 1);
+    }
+    if (s.empty() || s.size() > 12) return std::nullopt;
+    long long v = 0;
+    for (char c : s) {
+        if (c < '0' || c > '9') return std::nullopt;
+        v = v * 10 + (c - '0');
+    }
+    return neg ? -v : v;
+}
+
+static long long days_from_civil(long long y, long long m, long long d) {
+    y -= m <= 2;
+    const long long era = (y >= 0 ? y : y - 399) / 400;
+    const long long yoe = y - era * 400;
+    const long long doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+    const long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + doe - 719468;
+}
+
+/*
+ * yt-dlp's timeconvert: email.utils.parsedate_tz, then mktime_tz. The
+ * same lenient reading of an RFC 2822 date, such as a Last-Modified header.
+ */
+std::optional<long long> parse_rfc2822_time(const std::string &text) {
+    static const char *const kDays[] = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"};
+    static const char *const kMonths[] = {"jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+                                          "january", "february", "march", "april", "may", "june", "july", "august",
+                                          "september", "october", "november", "december"};
+    std::vector<std::string> data;
+    {
+        std::string word;
+        for (char c : text) {
+            if (std::isspace(static_cast<unsigned char>(c))) {
+                if (!word.empty()) data.push_back(word);
+                word.clear();
+            } else {
+                word += c;
+            }
+        }
+        if (!word.empty()) data.push_back(word);
+    }
+    if (data.empty()) return std::nullopt;
+    auto is_day = [](const std::string &w) {
+        for (const char *d : kDays) {
+            if (ascii_lower(w) == d) return true;
+        }
+        return false;
+    };
+    if (data[0].back() == ',' || is_day(data[0])) {
+        data.erase(data.begin());
+    } else if (std::size_t i = data[0].rfind(','); i != std::string::npos) {
+        data[0] = data[0].substr(i + 1);
+    }
+    if (data.size() == 3) {
+        /* RFC 850: "15-Mar-23 10:00:00 GMT". */
+        std::vector<std::string> stuff;
+        std::size_t pos = 0;
+        for (;;) {
+            std::size_t dash = data[0].find('-', pos);
+            stuff.push_back(data[0].substr(pos, dash == std::string::npos ? std::string::npos : dash - pos));
+            if (dash == std::string::npos) break;
+            pos = dash + 1;
+        }
+        if (stuff.size() == 3) {
+            stuff.push_back(data[1]);
+            stuff.push_back(data[2]);
+            data = stuff;
+        }
+    }
+    if (data.size() == 4) {
+        const std::string s = data[3];
+        std::size_t i = s.find('+');
+        if (i == std::string::npos) i = s.find('-');
+        if (i != std::string::npos && i > 0) {
+            data[3] = s.substr(0, i);
+            data.push_back(s.substr(i));
+        } else {
+            data.emplace_back();
+        }
+    }
+    if (data.size() < 5) return std::nullopt;
+    std::string dd = data[0], mm = ascii_lower(data[1]), yy = data[2], tm = data[3], tz = data[4];
+    if (dd.empty() || mm.empty() || yy.empty()) return std::nullopt;
+    auto month_of = [](const std::string &m) -> int {
+        for (int i = 0; i < 24; ++i) {
+            if (m == kMonths[i]) return i % 12 + 1;
+        }
+        return 0;
+    };
+    int month = month_of(mm);
+    if (!month) {
+        std::string swapped = ascii_lower(dd);
+        dd = data[1];
+        month = month_of(swapped);
+        if (!month) return std::nullopt;
+    }
+    if (dd.back() == ',') dd.pop_back();
+    if (std::size_t i = yy.find(':'); i != std::string::npos && i > 0) std::swap(yy, tm);
+    if (!yy.empty() && yy.back() == ',') yy.pop_back();
+    if (yy.empty() || !std::isdigit(static_cast<unsigned char>(yy[0]))) std::swap(yy, tz);
+    if (tm.empty()) return std::nullopt;
+    if (tm.back() == ',') tm.pop_back();
+    auto split = [](const std::string &s, char sep) {
+        std::vector<std::string> parts;
+        std::size_t pos = 0;
+        for (;;) {
+            std::size_t at = s.find(sep, pos);
+            parts.push_back(s.substr(pos, at == std::string::npos ? std::string::npos : at - pos));
+            if (at == std::string::npos) return parts;
+            pos = at + 1;
+        }
+    };
+    std::vector<std::string> t = split(tm, ':');
+    if (t.size() == 1 && tm.find('.') != std::string::npos) t = split(tm, '.');
+    if (t.size() == 2) t.emplace_back("0");
+    if (t.size() != 3) return std::nullopt;
+    std::optional<long long> y = py_int(yy), d = py_int(dd), hh = py_int(t[0]), mi = py_int(t[1]), ss = py_int(t[2]);
+    if (!y || !d || !hh || !mi || !ss) return std::nullopt;
+    if (*y < 100) *y += *y > 68 ? 1900 : 2000;
+    std::optional<long long> offset;
+    static const std::pair<const char *, long long> kZones[] = {{"UT", 0},     {"UTC", 0},    {"GMT", 0},    {"Z", 0},
+                                                                {"AST", -400}, {"ADT", -300}, {"EST", -500}, {"EDT", -400},
+                                                                {"CST", -600}, {"CDT", -500}, {"MST", -700}, {"MDT", -600},
+                                                                {"PST", -800}, {"PDT", -700}};
+    std::string zone = tz;
+    for (char &c : zone) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    bool known = false;
+    for (const auto &[name, value] : kZones) {
+        if (zone == name) {
+            offset = value;
+            known = true;
+        }
+    }
+    if (!known) {
+        offset = py_int(zone);
+        if (offset && *offset == 0 && !zone.empty() && zone[0] == '-') offset.reset();
+    }
+    if (offset && *offset) {
+        long long sign = *offset < 0 ? -1 : 1, v = *offset < 0 ? -*offset : *offset;
+        offset = sign * ((v / 100) * 3600 + (v % 100) * 60);
+    }
+    if (*y < 1 || *y > 9999 || *d < -100000 || *d > 100000 || *hh < -1000000 || *hh > 1000000 || *mi < -1000000 ||
+        *mi > 1000000 || *ss < -1000000 || *ss > 1000000) {
+        return std::nullopt;
+    }
+    if (!offset) {
+        /* No zone: local time, as time.mktime reads it. */
+        std::tm local{};
+        local.tm_year = static_cast<int>(*y - 1900);
+        local.tm_mon = month - 1;
+        local.tm_mday = static_cast<int>(*d);
+        local.tm_hour = static_cast<int>(*hh);
+        local.tm_min = static_cast<int>(*mi);
+        local.tm_sec = static_cast<int>(*ss);
+        local.tm_isdst = -1;
+        std::time_t when = std::mktime(&local);
+        if (when == static_cast<std::time_t>(-1)) return std::nullopt;
+        return static_cast<long long>(when);
+    }
+    return days_from_civil(*y, month, 1) * 86400 + (*d - 1) * 86400 + *hh * 3600 + *mi * 60 + *ss - *offset;
+}
+
 std::string prepare_output_filename(const Value &info, const std::string &type, const OutputNaming &naming) {
     auto pick = [&](const std::string &key) -> const std::string * {
         auto it = naming.templates.find(key);
@@ -876,6 +1054,27 @@ std::string prepare_output_filename(const Value &info, const std::string &type, 
                         : type == "annotation"                            ? "annotations.xml"
                                                                           : nullptr;
     if (force) filename = replace_ext(filename, force, info_ext(info));
+    if (naming.trim_file_name) {
+        /* filename.rsplit('.', 2): the name is cut, the last two dotted parts are kept. */
+        std::vector<std::string> parts;
+        std::string rest = filename;
+        for (int i = 0; i < 2; ++i) {
+            std::size_t dot = rest.rfind('.');
+            if (dot == std::string::npos) break;
+            parts.insert(parts.begin(), rest.substr(dot + 1));
+            rest.erase(dot);
+        }
+        std::size_t cut = 0;
+        for (unsigned int n = 0; cut < rest.size() && n < naming.trim_file_name; ++n) {
+            ++cut;
+            while (cut < rest.size() && (static_cast<unsigned char>(rest[cut]) & 0xC0) == 0x80) ++cut;
+        }
+        filename = rest.substr(0, cut);
+        for (const std::string &p : parts) {
+            if (p.empty()) continue;
+            filename += filename.empty() ? p : "." + p;
+        }
+    }
     if (filename == "-") return filename;
     /* get_output_path: os.path.join(home, paths[type], filename). */
     fs::path joined = path_from_utf8(naming.home);

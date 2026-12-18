@@ -327,9 +327,33 @@ def run_write_case(name, params, info, existing):
         shutil.rmtree(root, ignore_errors=True)
 
 
+# yt-dlp's timeconvert, for --mtime's Last-Modified header. Every case names a zone: a date
+# without one is read as local time, which depends on the machine.
+TIME_CASES = [
+    'Wed, 15 Mar 2023 10:00:00 GMT', 'Wed, 15 Mar 2023 10:00:00 +0200', 'Wed, 15 Mar 2023 10:00:00 -0530',
+    '15 Mar 2023 10:00 UTC', 'Wednesday, 15-Mar-23 10:00:00 GMT', 'Wed Mar 15 10:00:00 2023 EST',
+    '15 March 2023 10:00:00 PDT', 'Mar 15 2023 10:00:00 Z', 'Wed, 15 Mar 2023 10:00:00+0100',
+    'Thu, 01 Jan 1970 00:00:00 GMT', 'Fri, 31 Dec 1999 23:59:59 GMT', 'Sun, 06 Nov 94 08:49:37 GMT',
+    'Sun, 06 Nov 69 08:49:37 GMT', 'Wed, 15 Mar 2023 10.00.30 GMT', 'Wed, 31 Feb 2023 10:00:00 GMT',
+    'Wed, 15 Mar 2023 25:61:61 GMT', 'Wed, 15 Mar 2023 10:00:00 +9999',
+    '2023-03-15T10:00:00Z', '', 'garbage', 'Wed, 15 Foo 2023 10:00:00 GMT', 'Wed, 15 Mar 2023 GMT',
+    'Wed, 15 Mar 2023 10 GMT', 'wed, 15 mar 2023 10:00:00 gmt', '  Wed,  15  Mar  2023  10:00:00  GMT  ',
+]
+
+
+def time_case(text):
+    from yt_dlp.utils import timeconvert
+    try:
+        value = timeconvert(text)
+    except Exception:
+        value = None
+    return {'text': text, 'time': value}
+
+
 def main():
     out = {'subtitles': [run_sub_case(*c) for c in SUB_CASES],
-           'writes': [run_write_case(*c) for c in WRITE_CASES]}
+           'writes': [run_write_case(*c) for c in WRITE_CASES],
+           'times': [time_case(t) for t in TIME_CASES]}
     json.dump(out, sys.stdout, indent=1, ensure_ascii=False)
     sys.stdout.write('\n')
 
