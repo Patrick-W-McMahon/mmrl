@@ -28,10 +28,11 @@ ctest --test-dir build --output-on-failure
 
 The tests link C and C++ programs against both the static and the shared library, and run the discovery tests against local fixtures. The transport test starts a small HTTP server on 127.0.0.1 and talks to it through the built-in transport; it is skipped in a build with no transport. No test leaves the machine.
 
-The build also makes the `mmrl` program (`build/mmrl`, or `build\Release\mmrl.exe` on Windows). It takes yt-dlp's options and reads configuration files named `mmrl.conf` in the places yt-dlp looks for its own. For now it checks the options and settings; downloading from the command line comes next.
+The build also makes the `mmrl` program (`build/mmrl`, or `build\Release\mmrl.exe` on Windows). It takes yt-dlp's options, reads configuration files named `mmrl.conf` in the places yt-dlp looks for its own, and downloads the way yt-dlp does. It loads site adapters from the folder named in `MMRL_ADAPTER_DIR`, or from an `adapters` folder next to the program; with neither, it uses the built-in generic adapter.
 
 ```sh
 build/mmrl --help
+build/mmrl -o "%(title)s.%(ext)s" https://example.com/media/clip.mp4
 ```
 
 ## Pick a library form

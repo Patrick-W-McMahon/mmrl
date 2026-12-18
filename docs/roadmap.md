@@ -25,11 +25,11 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Generic extractor | Direct media links, HTML5 `<video>`/`<audio>`, Open Graph, JSON-LD, embeds | Done: embedded players on sites an adapter handles are followed into that adapter | 2, 3 |
 | Networking | HTTP client, redirects, timeouts, retries, headers, proxies, IPv4/IPv6 choice, rate limits | Done: built-in transport, redirects, timeouts, stall timeouts, headers, POST, proxies, download retries and rate limits. IP version choice comes with the CLI | 2, 5, 7 |
 | Info model | Title, uploader, dates, duration, description, tags, view counts, thumbnails, chapters | Done: yt-dlp's info fields, checked strictly, with derived fields such as `upload_date` and `duration_string` | 3 |
-| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Done: playlist results, url entries, pages on demand. `--playlist-items`, reverse and random order come with the CLI | 3, 7 |
+| Playlists and channels | Lazy, paged entries, `--playlist-items`, reverse and random order | Done: playlist results, url entries, pages on demand, and in the CLI `--playlist-items`, reverse and random order, `--flat-playlist` and `--lazy-playlist` | 3, 7 |
 | Search | `ytsearch:`-style prefixes | Done: `prefix:`, `prefixN:` and `prefixall:` routed to the adapter that offers the prefix | 3 |
-| JSON output | `-j`, `-J`, `--print`, `--simulate` | Done in the API: `mmrl_result_json` and, after selection, `mmrl_selection_json`, in the shape of `yt-dlp -J` with `requested_formats` and `requested_downloads`. The options come with the CLI | 3, 4, 7 |
+| JSON output | `-j`, `-J`, `--print`, `--simulate` | Done: `mmrl_result_json` and `mmrl_selection_json` in the API, in the shape of `yt-dlp -J`, and `-j`, `-J`, `--print`, `--print-to-file`, the `--get-*` options and `-s` in the CLI | 3, 4, 7 |
 | Formats | Multiple formats per item, `-F` listing | Done in the API: codecs, frame rate, bitrates, sample rate, channels, sizes, protocol. `-F` comes with the CLI | 3, 7 |
-| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Done in the API, same syntax and defaults: `mmrl_select_formats`. The options come with the CLI | 4, 7 |
+| Format selection | `-f` selector language (`bv*+ba/b`, filters, merging), `-S` sorting | Done, same syntax and defaults: `mmrl_select_formats` in the API, `-f` and `-S` in the CLI | 4, 7 |
 | HTTP downloads | Resume, ranges, chunked download, retries, `.part` files, rate limit | Done in the API: `mmrl_download_selection` | 5 |
 | Streaming protocols | HLS, DASH, ISM, live streams, live from start, fragment concurrency | Done in the API: HLS, DASH and ISM manifests and fragment downloads with resume, live HLS. Live from start and concurrent fragments are planned | 5, 7 |
 | HLS AES-128 | Segments whose key the playlist itself serves | Done | 5 |
@@ -39,10 +39,10 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`. Listing comes with the CLI | 6b, 7 |
 | Files beside the video | Thumbnails, description, info JSON, internet shortcuts | Done in the API: `--write-thumbnail`, `--write-all-thumbnails`, `--convert-thumbnails`, `--embed-thumbnail`, `--write-description`, `--write-info-json`, `--write-link` and its kinds, `--skip-download` | 6b |
 | Comments and live chat | Download as JSON | Comments done, from an adapter's `comments` function. Live chat comes with the site adapters that need it | 6c, 9 |
-| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | Started: every option, with yt-dlp's checks and settings. Running downloads comes next | 7 |
+| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, and yt-dlp's download loop. `-F`, `--exec` and the other listing options come next | 7 |
 | Config files | Global, user and portable config, `--config-locations`, aliases | Done: yt-dlp's search order under `mmrl.conf` names | 7 |
-| Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Planned | 7 |
-| Progress | Progress output and templates, quiet and verbose modes | Planned | 7 |
+| Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Done, with yt-dlp's filter language and messages | 7 |
+| Progress | Progress output and templates, quiet and verbose modes | Done: yt-dlp's progress lines, `--newline`, `--progress-template`, `-q`, `--verbose`. Colors are planned | 7 |
 | Authentication | `--username`/`--password`, `.netrc`, two-factor prompts, video passwords | Planned | 8 |
 | Cookies | Cookies kept across a discovery's requests, Netscape cookie files, cookies from a browser profile | Planned | 8 |
 | Site coverage | yt-dlp ships over a thousand extractors | Planned, adapter by adapter | 9 |
@@ -179,7 +179,7 @@ Milestone 7 comes in three parts.
 - yt-dlp's checks on every option, with its error messages and warnings: retries, sleep intervals, sizes, dates, output and print templates, chapters and download ranges, cookies from a browser, playlist items, post-processor arguments and the conflicts between options.
 - The same settings yt-dlp hands to its downloader, and the same post-processor list, in the same order.
 - Checked against yt-dlp: 688 command lines run through yt-dlp's own parser, compared setting by setting (674 checked; the rest print help or the version, or prompt for a password).
-- The program reads and checks the options; downloading from the command line comes in 7b.
+- The program reads and checks the options; 7b runs the downloads.
 
 Known differences from yt-dlp:
 
@@ -187,13 +187,31 @@ Known differences from yt-dlp:
 - `-U` and `--update-to` are accepted, but MMRL does not update itself; update it the way you installed it.
 - The help text is MMRL's own, and error messages that come from Python itself (regular expressions, string formats) are worded by MMRL.
 
-#### 7b. Running downloads (next)
+#### 7b. Running downloads (done)
 
-- The run loop: discovery, `--playlist-items`, filters, the download archive, `--print`, simulation, JSON output, progress output and templates, and post-processing.
+- `mmrl URL...` runs yt-dlp's download loop on the library: discovery, playlists (`-I`, `--playlist-start`/`--playlist-end`, `--playlist-reverse`, `--playlist-random`, `--lazy-playlist`, `--flat-playlist`, `--skip-playlist-after-errors`), format selection, download, post-processing and moving the files.
+- The filters, in yt-dlp's order and with its messages: `--match-filters` and `--break-match-filters` (yt-dlp's filter language, including the interactive `-`), `--match-title`, `--reject-title`, `--date`/`--datebefore`/`--dateafter`, `--min-views`/`--max-views` and `--age-limit`.
+- The download archive (`--download-archive`, `--force-write-archive`, `--break-on-existing`, `--break-per-input`), `--max-downloads`, `--abort-on-error` and yt-dlp's exit statuses (1 when something failed, 101 when a run was stopped early).
+- Printing: `--print`, `--print-to-file` and their stages (`pre_process`, `after_filter`, `video`, `post_process`, `after_move`, `after_video`, `playlist`), the `--get-*` options, `-j`/`-J`, `-s` and `--skip-download`.
+- Progress lines as yt-dlp prints them: on a terminal or not, `--newline`, `--no-progress`, `--progress-template`, `--progress-delta`, `-q`, `--no-warnings` and `--verbose`; `--sleep-interval` and `--max-sleep-interval`.
+- `--parse-metadata` and `--replace-in-metadata` at every stage, SponsorBlock, chapters, subtitles, thumbnails and every post-processor option from milestones 6 to 6d.
+- The program finds adapters in `MMRL_ADAPTER_DIR`, or in an `adapters` folder next to it.
+- The info JSON gained what yt-dlp adds to every video: `display_id`, `fulltitle`, `release_year`, `_has_drm`, `playlist` and `playlist_index` outside a playlist, `vbr` and `abr` filled in from `tbr`, and flat playlist entries with `_type`, `url` and `ie_key`. `webpage_url_domain` keeps the port, `filesize_approx` counts kilobits of 1000 bits, a whole-number `duration` stays whole, and `requested_downloads` leaves out what the video already says, all as in yt-dlp.
+- Checked against yt-dlp: 67 command lines run by yt-dlp and by `mmrl` against the same test site (a Lua adapter here, a matching yt-dlp plugin there), comparing the exit status, standard output, standard error and the files left behind.
 
-#### 7c. The rest of the command
+Known differences from yt-dlp:
 
-- `--exec`, `--concat-playlist`, `-F` and the other listing options, and a compatibility table with every yt-dlp option and MMRL's status for it.
+- Extractor messages such as `[generic] clip: Downloading webpage` are not printed, and an adapter's error is worded by MMRL.
+- The generic adapter makes one result for a page with several HTML5 videos, where yt-dlp makes a playlist (milestone 9).
+- `-j` and `-J` leave out `http_headers` (milestone 8) and yt-dlp's private `__` fields. Keys come in MMRL's order, since Lua tables keep none.
+- With several `--match-filters`, the skip message lists them in the order given; yt-dlp keeps them in a set and lists them in no fixed order.
+- `--lazy-playlist` prints and numbers as yt-dlp does, but MMRL still reads the playlist's pages before it starts.
+- Progress lines have no colors yet, `--sleep-requests` is not applied, and `--write-playlist-metafiles` writes nothing for playlists yet (7c).
+- `-F`, `--list-subs` and `--list-thumbnails` print a warning until 7c.
+
+#### 7c. The rest of the command (next)
+
+- `--exec`, `--concat-playlist`, `-F` and the other listing options, playlist info files, and a compatibility table with every yt-dlp option and MMRL's status for it.
 
 ### 8. Authentication and cookies
 

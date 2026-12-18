@@ -543,6 +543,12 @@ void json_value(const Value &v, bool ensure_ascii, int indent, int depth, std::s
 
 }  // namespace
 
+std::string python_json(const Value &v, bool ensure_ascii, int indent) {
+    std::string out;
+    json_value(v, ensure_ascii, indent, 0, out);
+    return out;
+}
+
 std::string python_str(const Value &v) {
     std::string out;
     repr_value(v, false, true, out);

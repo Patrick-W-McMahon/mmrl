@@ -126,6 +126,7 @@ local function collector(base)
       mime_type = mime,
       width = positive_int(info.width),
       height = positive_int(info.height),
+      format_id = info.format_id,
     }
   end
   function self.list() return list end
@@ -389,9 +390,32 @@ local function expand_manifests(media)
   return out, subs
 end
 
+-- yt-dlp's unquote(os.path.splitext(url_basename(url))[0]).
 local function file_title(url)
-  local name = url:match("^[^?#]*/([^/?#]+)")
-  return name and clean_text((name:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)))
+  local path = url:match("^[%a][%w+.-]*://[^/?#]*([^?#]*)") or url:match("^([^?#]*)") or ""
+  path = path:gsub("^/+", ""):gsub("/+$", "")
+  local name = path:match("([^/]*)$") or ""
+  local leading = #(name:match("^%.*"))
+  local dot
+  for i = #name, leading + 1, -1 do
+    if name:sub(i, i) == "." then dot = i break end
+  end
+  if dot then name = name:sub(1, dot - 1) end
+  name = name:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+  if name == "" then return nil end
+  return name
+end
+
+-- yt-dlp names a direct link's one format after its content type, as "mp4" for "video/mp4".
+local function direct_format_id(content_type)
+  local ct = (content_type or ""):lower()
+  local id = ct:match("^video/([^;%s]+)") or ct:match("^audio/([^;%s]+)")
+  if id then return id end
+  for _, sub in ipairs({ "ogg", "vnd.apple.mpegurl", "x-mpegurl", "mpegurl" }) do
+    local rest = ct:match("^application/(.*)$")
+    if rest and (rest == sub or rest:sub(1, #sub + 1) == sub .. ";" or rest:sub(1, #sub + 1) == sub .. " ") then return sub end
+  end
+  return nil
 end
 
 return {
@@ -416,7 +440,7 @@ return {
       end
       if protocol == "ism" then return nil end
       local found = collector(r.url)
-      found.add(r.url, { kind = kind, mime_type = r.content_type })
+      found.add(r.url, { kind = kind, mime_type = r.content_type, format_id = direct_format_id(r.content_type) or "0" })
       return { title = file_title(r.url), media = found.list() }
     end
     if r.content_type and not r.content_type:find("html", 1, true) then

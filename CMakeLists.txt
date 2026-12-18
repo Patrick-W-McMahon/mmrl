@@ -114,7 +114,7 @@ endforeach()
 target_compile_definitions(mmrl_shared PRIVATE MMRL_BUILD_SHARED INTERFACE MMRL_USE_SHARED)
 
 # The mmrl command: its option parser and settings, and the program.
-add_library(mmrl_cli STATIC cli/optparse.cpp cli/options.cpp cli/config.cpp cli/args.cpp)
+add_library(mmrl_cli STATIC cli/optparse.cpp cli/options.cpp cli/config.cpp cli/args.cpp cli/run.cpp)
 target_link_libraries(mmrl_cli PUBLIC mmrl_static)
 target_include_directories(mmrl_cli
     PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/cli" "${CMAKE_CURRENT_SOURCE_DIR}/src")
@@ -256,4 +256,12 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_match_filter_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_match_filter_test COMMAND mmrl_match_filter_test)
+
+    add_executable(mmrl_cli_run_test tests/cli_run_test.cpp)
+    target_link_libraries(mmrl_cli_run_test PRIVATE mmrl_cli)
+    target_compile_definitions(mmrl_cli_run_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_cli_run_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_cli_run_test COMMAND mmrl_cli_run_test)
 endif()

@@ -1,0 +1,1671 @@
+{
+ "yt_dlp_version": "2026.12.12",
+ "cases": [
+  {
+   "args": [
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--no-progress",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] Download completed"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--newline",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "-q",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "-s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "id",
+    "--print",
+    "duration_string",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video a",
+    "a",
+    "2:07"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-O",
+    "%(title)s|%(upload_date)s|%(view_count)d",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video a|20230214|970"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--print",
+    "id,title",
+    "--print",
+    "{id,title}",
+    "--print",
+    "title=",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "a",
+    "Video a",
+    "{\"id\": \"a\", \"title\": \"Video a\"}",
+    "title = \"Video a\""
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--get-title",
+    "--get-id",
+    "--get-url",
+    "--get-duration",
+    "--get-filename",
+    "--get-format",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video a",
+    "a",
+    "http://localhost:18765/media/a.mp4",
+    "Video a [a].mp4",
+    "2:07",
+    "sd - 640x360"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-o",
+    "%(id)s.%(ext)s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "a.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "-P",
+    "sub",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: sub/Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "sub/Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {
+    "Video a [a].mp4": "@media:a.mp4"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Video a [a].mp4 has already been downloaded",
+    "[download] 100% of    5.27KiB"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--sleep-interval",
+    "0.01",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Sleeping N seconds ...",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "-j",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"id\": \"a\", \"title\": \"Video a\", \"uploader\": \"Local Uploader\", \"upload_date\": \"20230214\", \"duration\": 127, \"view_count\": 970, \"age_limit\": 0, \"formats\": [{\"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\"}], \"webpage_url\": \"http://localhost:18765/site/v/a\", \"original_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"a\", \"fulltitle\": \"Video a\", \"duration_string\": \"2:07\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"_filename\": \"Video a [a].mp4\", \"filename\": \"Video a [a].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-J",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"id\": \"a\", \"title\": \"Video a\", \"uploader\": \"Local Uploader\", \"upload_date\": \"20230214\", \"duration\": 127, \"view_count\": 970, \"age_limit\": 0, \"formats\": [{\"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\"}], \"webpage_url\": \"http://localhost:18765/site/v/a\", \"original_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"a\", \"fulltitle\": \"Video a\", \"duration_string\": \"2:07\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"_filename\": \"Video a [a].mp4\", \"filename\": \"Video a [a].mp4\", \"__write_download_archive\": false}], \"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--print",
+    "after_move:filepath",
+    "--print",
+    "post_process:%(filepath)s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video a [a].mp4",
+    "{DIR}/Video a [a].mp4"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--age-limit",
+    "10",
+    "http://localhost:18765/site/v/adult"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/adult",
+    "[download] Skipping \"Video adult\" because it is age restricted"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-f",
+    "hd",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): hd",
+    "[download] Destination: Video multi [multi].webm",
+    "[download] 100% of    7.08KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video multi [multi].webm": 7249
+   }
+  },
+  {
+   "args": [
+    "-f",
+    "best[ext=mp4]",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): sd",
+    "[download] Destination: Video multi [multi].mp4",
+    "[download] 100% of    4.24KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video multi [multi].mp4": 4338
+   }
+  },
+  {
+   "args": [
+    "-f",
+    "nothing",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi"
+   ],
+   "stderr": [
+    "ERROR: [localsite] multi: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-f",
+    "nothing",
+    "--ignore-no-formats-error",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi"
+   ],
+   "stderr": [
+    "WARNING: Requested format is not available",
+    "ERROR: [localsite] multi: No video formats found!"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-o",
+    "fixed.mp4",
+    "http://localhost:18765/site/v/a",
+    "http://localhost:18765/site/v/b"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [],
+   "stderr": [
+    "ERROR: Fixed output name but more than one file to download: fixed.mp4"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/v/a",
+    "http://localhost:18765/site/v/b"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429
+   }
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/v/broken"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--abort-on-error",
+    "http://localhost:18765/site/v/broken",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "-I",
+    "2",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video b [b].mp4": 5429
+   }
+  },
+  {
+   "args": [
+    "-I",
+    "::-1",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "-I",
+    "1,3",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 2 items of 3",
+    "[download] Downloading item 1 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "-I",
+    "-1:",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--playlist-reverse",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--playlist-start",
+    "2",
+    "--playlist-end",
+    "3",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 2 items of 3",
+    "[download] Downloading item 1 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 2 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--playlist-start",
+    "2",
+    "-I",
+    "1",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 1 items of 3",
+    "[download] Downloading item 1 of 1",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [
+    "WARNING: Ignoring playliststart and playlistend because playlistitems was given"
+   ],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--max-downloads",
+    "2",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 101,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[info] Maximum number of downloads reached, stopping due to --max-downloads",
+    "Aborting remaining downloads"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429
+   }
+  },
+  {
+   "args": [
+    "--max-downloads",
+    "1",
+    "--break-per-input",
+    "http://localhost:18765/site/pl/one",
+    "http://localhost:18765/site/v/c"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[info] Maximum number of downloads reached, stopping due to --max-downloads",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[info] Maximum number of downloads reached, stopping due to --max-downloads"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--match-filters",
+    "id!=b",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[download] Video b does not pass filter (id!=b), skipping ..",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--match-filters",
+    "id=a",
+    "--match-filters",
+    "id=a",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[download] Video b does not pass filter (id=a), skipping ..",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[download] Video c does not pass filter (id=a), skipping ..",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "-q",
+    "--print",
+    "id",
+    "--match-filters",
+    "id=a",
+    "--match-filters",
+    "id=c",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "a",
+    "c"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-f",
+    "nothing",
+    "--ignore-no-formats-error",
+    "-s",
+    "--print",
+    "title",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video multi"
+   ],
+   "stderr": [
+    "WARNING: Requested format is not available"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--lazy-playlist",
+    "--playlist-reverse",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading N/A items of 3",
+    "[download] Downloading item 1 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [
+    "WARNING: --playlist-reverse is ignored since --lazy-playlist was given"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--break-match-filters",
+    "id!=b",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 101,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[download] Video b does not pass filter (id!=b), skipping ..",
+    "[info] Encountered a video that did not match filter, stopping due to --break-match-filter",
+    "Aborting remaining downloads"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--match-filters",
+    "title*=Video",
+    "--match-filters",
+    "view_count>975",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--reject-title",
+    "Video b",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[download] \"Video b\" title matched reject pattern \"Video b\"",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--match-title",
+    "video [AC]",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[download] \"Video b\" title did not match pattern \"video [AC]\"",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--datebefore",
+    "20230320",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[download] 2023-04-16 upload date is not in range 0001-01-01 to 2023-03-20",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429
+   }
+  },
+  {
+   "args": [
+    "--dateafter",
+    "20230320",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[download] 2023-02-14 upload date is not in range 2023-03-20 to 9999-12-31",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[download] 2023-03-15 upload date is not in range 2023-03-20 to 9999-12-31",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--min-views",
+    "980",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[download] Skipping Video a, because it has not reached minimum view count (970/980)",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video b [b].mp4": 5429,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--max-views",
+    "980",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: Video b [b].mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[download] Skipping Video c, because it has exceeded the maximum view count (990/980)",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video b [b].mp4": 5429
+   }
+  },
+  {
+   "args": [
+    "--download-archive",
+    "arch.txt",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {
+    "arch.txt": "localsite b\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] b: Video b has already been recorded in the archive",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466,
+    "arch.txt": "localsite b\nlocalsite a\nlocalsite c\n"
+   }
+  },
+  {
+   "args": [
+    "--download-archive",
+    "arch.txt",
+    "--break-on-existing",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {
+    "arch.txt": "localsite b\n"
+   },
+   "exit": 101,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 2 items of 3",
+    "[download] Downloading item 1 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] b: Video b has already been recorded in the archive",
+    "[info] Encountered a video that is already in the archive, stopping due to --break-on-existing",
+    "Aborting remaining downloads"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "arch.txt": "localsite b\nlocalsite a\n"
+   }
+  },
+  {
+   "args": [
+    "--download-archive",
+    "arch.txt",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--download-archive",
+    "arch.txt",
+    "-s",
+    "--force-write-archive",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "arch.txt": "localsite a\nlocalsite b\nlocalsite c\n"
+   }
+  },
+  {
+   "args": [
+    "--flat-playlist",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[download] Downloading item 2 of 3",
+    "[download] Downloading item 3 of 3",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url",
+    "--print",
+    "title",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "http://localhost:18765/site/v/a",
+    "Video a",
+    "http://localhost:18765/site/v/b",
+    "Video b",
+    "http://localhost:18765/site/v/c",
+    "Video c"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--flat-playlist",
+    "-J",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"uploader\": \"Local Uploader\", \"id\": \"PLone\", \"title\": \"Playlist one\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Localsite\", \"id\": \"a\", \"title\": \"Video a\", \"_type\": \"url\", \"url\": \"http://localhost:18765/site/v/a\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Localsite\", \"id\": \"b\", \"title\": \"Video b\", \"_type\": \"url\", \"url\": \"http://localhost:18765/site/v/b\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Localsite\", \"id\": \"c\", \"title\": \"Video c\", \"_type\": \"url\", \"url\": \"http://localhost:18765/site/v/c\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"http://localhost:18765/site/pl/one\", \"original_url\": \"http://localhost:18765/site/pl/one\", \"webpage_url_basename\": \"one\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--print",
+    "playlist:%(title)s %(playlist_count)s",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Playlist one 3"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-o",
+    "%(playlist_index)s-%(playlist_autonumber)s-%(n_entries)s-%(title)s.%(ext)s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: 1-1-3-Video a.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: 2-2-3-Video b.mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: 3-3-3-Video c.mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "1-1-3-Video a.mp4": 5392,
+    "2-2-3-Video b.mp4": 5429,
+    "3-3-3-Video c.mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "-o",
+    "%(autonumber)s %(video_autonumber)s.%(ext)s",
+    "--autonumber-start",
+    "5",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: 00005 1.mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Destination: 00006 2.mp4",
+    "[download] 100% of    5.30KiB in T",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: 00007 3.mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "00005 1.mp4": 5392,
+    "00006 2.mp4": 5429,
+    "00007 3.mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--print-to-file",
+    "%(title)s",
+    "out.txt",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[info] Writing '%(title)s' to: out.txt",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[info] Writing '%(title)s' to: out.txt",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[info] Writing '%(title)s' to: out.txt",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "out.txt": "Video a\nVideo b\nVideo c\n"
+   }
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/pl/two"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/two",
+    "[download] Downloading playlist: Playlist two",
+    "[localsite] Playlist Playlist two: Downloading 4 items of 4",
+    "[download] Downloading item 1 of 4",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/d",
+    "[info] d: Downloading 1 format(s): sd",
+    "[download] Destination: Video d [d].mp4",
+    "[download] 100% of    5.37KiB in T",
+    "[download] Downloading item 2 of 4",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/e",
+    "[info] e: Downloading 1 format(s): sd",
+    "[download] Destination: Video e [e].mp4",
+    "[download] 100% of    5.41KiB in T",
+    "[download] Downloading item 3 of 4",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): hd",
+    "[download] Destination: Video multi [multi].webm",
+    "[download] 100% of    7.08KiB in T",
+    "[download] Downloading item 4 of 4",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/f",
+    "[info] f: Downloading 1 format(s): sd",
+    "[download] Destination: Video f [f].mp4",
+    "[download] 100% of    5.45KiB in T",
+    "[download] Finished downloading playlist: Playlist two"
+   ],
+   "stderr": [],
+   "files": {
+    "Video d [d].mp4": 5503,
+    "Video e [e].mp4": 5540,
+    "Video f [f].mp4": 5577,
+    "Video multi [multi].webm": 7249
+   }
+  },
+  {
+   "args": [
+    "-I",
+    "3:",
+    "http://localhost:18765/site/pl/two"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/two",
+    "[download] Downloading playlist: Playlist two",
+    "[localsite] Playlist Playlist two: Downloading 2 items of 4",
+    "[download] Downloading item 1 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): hd",
+    "[download] Destination: Video multi [multi].webm",
+    "[download] 100% of    7.08KiB in T",
+    "[download] Downloading item 2 of 2",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/f",
+    "[info] f: Downloading 1 format(s): sd",
+    "[download] Destination: Video f [f].mp4",
+    "[download] 100% of    5.45KiB in T",
+    "[download] Finished downloading playlist: Playlist two"
+   ],
+   "stderr": [],
+   "files": {
+    "Video f [f].mp4": 5577,
+    "Video multi [multi].webm": 7249
+   }
+  },
+  {
+   "args": [
+    "--lazy-playlist",
+    "-s",
+    "http://localhost:18765/site/pl/two"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/two",
+    "[download] Downloading playlist: Playlist two",
+    "[localsite] Playlist Playlist two: Downloading N/A items of 4",
+    "[download] Downloading item 1 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/d",
+    "[info] d: Downloading 1 format(s): sd",
+    "[download] Downloading item 2 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/e",
+    "[info] e: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] multi: Downloading 1 format(s): hd",
+    "[download] Downloading item 4 of N/A",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/f",
+    "[info] f: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist two"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "http://localhost:18765/site/pl/mixed"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/mixed",
+    "[download] Downloading playlist: Playlist mixed",
+    "[localsite] Playlist Playlist mixed: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist mixed"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found"
+   ],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "--abort-on-error",
+    "http://localhost:18765/site/pl/mixed"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/mixed",
+    "[download] Downloading playlist: Playlist mixed",
+    "[localsite] Playlist Playlist mixed: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found"
+   ],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--skip-playlist-after-errors",
+    "1",
+    "http://localhost:18765/site/pl/mixed"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/mixed",
+    "[download] Downloading playlist: Playlist mixed",
+    "[localsite] Playlist Playlist mixed: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T",
+    "[download] Downloading item 2 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/broken",
+    "[info] broken: Downloading 1 format(s): sd",
+    "[download] Downloading item 3 of 3",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in T",
+    "[download] Finished downloading playlist: Playlist mixed"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found"
+   ],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466
+   }
+  },
+  {
+   "args": [
+    "-s",
+    "--parse-metadata",
+    "title:(?P<artist>.+)",
+    "--print",
+    "artist",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video a"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-s",
+    "--replace-in-metadata",
+    "title",
+    "Video",
+    "Clip",
+    "--print",
+    "title",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Clip a"
+   ],
+   "stderr": [],
+   "files": {}
+  }
+ ]
+}

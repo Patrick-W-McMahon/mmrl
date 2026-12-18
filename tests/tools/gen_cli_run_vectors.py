@@ -1,0 +1,201 @@
+"""Generates tests/fixtures/cli_run_vectors.json: what yt-dlp prints and
+writes for each set of options when it downloads from the "localsite"
+test site (tests/tools/ytdlp_plugins), so tests/cli_run_test.cpp can check
+that mmrl does the same with tests/fixtures/cli_site/localsite.lua.
+
+Run with the yt-dlp the vectors should match, from an empty directory:
+    python -I gen_cli_run_vectors.py OUT.json
+It serves the media files on 127.0.0.1:18765 while it runs.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLUGINS = os.path.join(HERE, 'ytdlp_plugins')
+V = 'http://localhost:18765/site/v/'
+PL = 'http://localhost:18765/site/pl/'
+
+
+def media(name):
+    """The bytes of a media file, as cli_run_test.cpp makes them."""
+    s = sum(name.encode())
+    size = 2000 + s * 37 % 6000
+    return bytes((i * 7 + s) & 255 for i in range(size))
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        name = self.path.rsplit('/', 1)[-1]
+        if not self.path.startswith('/media/') or name == 'none.mp4':
+            self.send_response(404)
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
+        body = media(name)
+        start, end = 0, len(body) - 1
+        m = re.match(r'bytes=(\d+)-(\d*)', self.headers.get('Range', ''))
+        if m:
+            start = int(m.group(1))
+            if m.group(2):
+                end = min(end, int(m.group(2)))
+            self.send_response(206)
+            self.send_header('Content-Range', f'bytes {start}-{end}/{len(body)}')
+        else:
+            self.send_response(200)
+        self.send_header('Content-Type', 'video/webm' if name.endswith('.webm') else 'video/mp4')
+        self.send_header('Content-Length', str(end - start + 1))
+        self.end_headers()
+        self.wfile.write(body[start:end + 1])
+
+
+# Each case: the options, then files to put in the directory first
+# ("@media:NAME" is that media file's bytes).
+CASES = [
+    ([V + 'a'], {}),
+    (['--no-progress', V + 'a'], {}),
+    (['--newline', V + 'a'], {}),
+    (['-q', V + 'a'], {}),
+    (['-s', V + 'a'], {}),
+    (['--print', 'title', '--print', 'id', '--print', 'duration_string', V + 'a'], {}),
+    (['-O', '%(title)s|%(upload_date)s|%(view_count)d', V + 'a'], {}),
+    (['--print', 'id,title', '--print', '{id,title}', '--print', 'title=', V + 'a'], {}),
+    (['--get-title', '--get-id', '--get-url', '--get-duration', '--get-filename', '--get-format', V + 'a'], {}),
+    (['-o', '%(id)s.%(ext)s', V + 'a'], {}),
+    (['-P', 'sub', V + 'a'], {}),
+    ([V + 'a'], {'Video a [a].mp4': '@media:a.mp4'}),
+    (['--sleep-interval', '0.01', V + 'a'], {}),
+    (['-j', V + 'a'], {}),
+    (['-J', V + 'a'], {}),
+    (['--print', 'after_move:filepath', '--print', 'post_process:%(filepath)s', V + 'a'], {}),
+    (['--age-limit', '10', V + 'adult'], {}),
+    (['-f', 'hd', V + 'multi'], {}),
+    (['-f', 'best[ext=mp4]', V + 'multi'], {}),
+    (['-f', 'nothing', V + 'multi'], {}),
+    (['-f', 'nothing', '--ignore-no-formats-error', V + 'multi'], {}),
+    (['-o', 'fixed.mp4', V + 'a', V + 'b'], {}),
+    ([V + 'a', V + 'b'], {}),
+    ([V + 'broken'], {}),
+    (['--abort-on-error', V + 'broken', V + 'a'], {}),
+    ([PL + 'one'], {}),
+    (['-I', '2', PL + 'one'], {}),
+    (['-I', '::-1', PL + 'one'], {}),
+    (['-I', '1,3', PL + 'one'], {}),
+    (['-I', '-1:', PL + 'one'], {}),
+    (['--playlist-reverse', PL + 'one'], {}),
+    (['--playlist-start', '2', '--playlist-end', '3', PL + 'one'], {}),
+    (['--playlist-start', '2', '-I', '1', PL + 'one'], {}),
+    (['--max-downloads', '2', PL + 'one'], {}),
+    (['--max-downloads', '1', '--break-per-input', PL + 'one', V + 'c'], {}),
+    (['--match-filters', 'id!=b', PL + 'one'], {}),
+    # yt-dlp keeps several match filters in a set, so its message lists them in no fixed order.
+    (['--match-filters', 'id=a', '--match-filters', 'id=a', PL + 'one'], {}),
+    (['-q', '--print', 'id', '--match-filters', 'id=a', '--match-filters', 'id=c', PL + 'one'], {}),
+    (['-f', 'nothing', '--ignore-no-formats-error', '-s', '--print', 'title', V + 'multi'], {}),
+    (['--lazy-playlist', '--playlist-reverse', '-s', PL + 'one'], {}),
+    (['--break-match-filters', 'id!=b', PL + 'one'], {}),
+    (['--match-filters', 'title*=Video', '--match-filters', 'view_count>975', PL + 'one'], {}),
+    (['--reject-title', 'Video b', PL + 'one'], {}),
+    (['--match-title', 'video [AC]', PL + 'one'], {}),
+    (['--datebefore', '20230320', PL + 'one'], {}),
+    (['--dateafter', '20230320', PL + 'one'], {}),
+    (['--min-views', '980', PL + 'one'], {}),
+    (['--max-views', '980', PL + 'one'], {}),
+    (['--download-archive', 'arch.txt', PL + 'one'], {'arch.txt': 'localsite b\n'}),
+    (['--download-archive', 'arch.txt', '--break-on-existing', PL + 'one'], {'arch.txt': 'localsite b\n'}),
+    (['--download-archive', 'arch.txt', '-s', PL + 'one'], {}),
+    (['--download-archive', 'arch.txt', '-s', '--force-write-archive', PL + 'one'], {}),
+    (['--flat-playlist', PL + 'one'], {}),
+    (['--flat-playlist', '--print', 'url', '--print', 'title', PL + 'one'], {}),
+    (['--flat-playlist', '-J', PL + 'one'], {}),
+    (['--print', 'playlist:%(title)s %(playlist_count)s', '-s', PL + 'one'], {}),
+    (['-o', '%(playlist_index)s-%(playlist_autonumber)s-%(n_entries)s-%(title)s.%(ext)s', PL + 'one'], {}),
+    (['-o', '%(autonumber)s %(video_autonumber)s.%(ext)s', '--autonumber-start', '5', PL + 'one'], {}),
+    (['--print-to-file', '%(title)s', 'out.txt', '-s', PL + 'one'], {}),
+    ([PL + 'two'], {}),
+    (['-I', '3:', PL + 'two'], {}),
+    (['--lazy-playlist', '-s', PL + 'two'], {}),
+    ([PL + 'mixed'], {}),
+    (['--abort-on-error', PL + 'mixed'], {}),
+    (['--skip-playlist-after-errors', '1', PL + 'mixed'], {}),
+    (['-s', '--parse-metadata', 'title:(?P<artist>.+)', '--print', 'artist', V + 'a'], {}),
+    (['-s', '--replace-in-metadata', 'title', 'Video', 'Clip', '--print', 'title', V + 'a'], {}),
+]
+
+
+def normalize(text, d):
+    text = text.replace(os.path.realpath(d), '{DIR}').replace(d, '{DIR}')
+    out = []
+    for line in text.split('\n'):
+        if '\r' in line:
+            parts = [p for p in line.split('\r') if p.strip()]
+            line = parts[-1] if parts else ''
+        line = line.rstrip()
+        # Progress lines along the way depend on timing; keep the last one only.
+        if re.match(r'^\[download\] +(\d+\.\d+%|  N/A%|[\d.]+[KMGTPEZY]?i?B at|N/A at) ', line):
+            continue
+        line = re.sub(r' in \d\d:\d\d:\d\d( at .*)?$', ' in T', line)
+        line = re.sub(r'"epoch": \d+', '"epoch": 0', line)
+        line = re.sub(r'"_version": \{[^{}]*\}', '"_version": {}', line)
+        line = re.sub(r'"User-Agent": "[^"]*"', '"User-Agent": "UA"', line)
+        line = re.sub(r'\[download\] Sleeping \d+\.\d+ seconds', '[download] Sleeping N seconds', line)
+        out.append(line)
+    while out and out[-1] == '':
+        out.pop()
+    return out
+
+
+def run_case(args, setup):
+    d = tempfile.mkdtemp(prefix='mmrl-vec-')
+    try:
+        for name, content in setup.items():
+            with open(os.path.join(d, name), 'wb') as f:
+                f.write(media(content[7:]) if content.startswith('@media:') else content.encode())
+        cmd = [sys.executable, '-I', '-m', 'yt_dlp', '--ignore-config', '--no-cache-dir', '--plugin-dirs', PLUGINS, *args]
+        p = subprocess.run(cmd, cwd=d, capture_output=True, input=b'', timeout=120)
+        files = {}
+        for root, _, names in os.walk(d):
+            for n in names:
+                path = os.path.join(root, n)
+                rel = os.path.relpath(path, d).replace(os.sep, '/')
+                with open(path, 'rb') as f:
+                    data = f.read()
+                files[rel] = data.decode() if rel.endswith('.txt') else len(data)
+        return {
+            'args': args,
+            'setup': setup,
+            'exit': p.returncode,
+            'stdout': normalize(p.stdout.decode(), d),
+            'stderr': normalize(p.stderr.decode(), d),
+            'files': dict(sorted(files.items())),
+        }
+    finally:
+        shutil.rmtree(d)
+
+
+def main():
+    server = ThreadingHTTPServer(('127.0.0.1', 18765), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        cases = [run_case(a, s) for a, s in CASES]
+    finally:
+        server.shutdown()
+    import yt_dlp.version
+    with open(sys.argv[1], 'w', encoding='utf-8') as f:
+        json.dump({'yt_dlp_version': yt_dlp.version.__version__, 'cases': cases}, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+
+
+if __name__ == '__main__':
+    main()

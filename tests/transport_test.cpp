@@ -277,7 +277,7 @@ int main() {
             std::fprintf(stderr, "generic: %s\n", mmrl_last_error(instance));
         }
         mmrl_result_free(result);
-        expect_title(instance, "/media/a.mp4", "a.mp4");
+        expect_title(instance, "/media/a.mp4", "a");
         mmrl_destroy(instance);
     }
 

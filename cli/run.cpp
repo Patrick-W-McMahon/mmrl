@@ -1,0 +1,1773 @@
+/*
+ * The run loop: YoutubeDL.download, process_ie_result, the playlist walk,
+ * _match_entry, process_video_result and process_info, driving the
+ * library's discovery, selection, download and post-processing.
+ */
+#include "run.hpp"
+
+#include "extras.hpp"
+#include "ffmpeg.hpp"
+#include "fileutil.hpp"
+#include "internal.hpp"
+#include "match_filter.hpp"
+#include "metadata.hpp"
+#include "outtmpl.hpp"
+#include "process.hpp"
+#include "pyregex.hpp"
+#include "shlex.hpp"
+
+#include <algorithm>
+#include <cctype>
+#include <chrono>
+#include <climits>
+#include <cmath>
+#include <cstdio>
+#include <ctime>
+#include <deque>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <limits>
+#include <memory>
+#include <set>
+#include <string>
+#include <vector>
+
+namespace mmrl::cli {
+
+/* ---- yt-dlp's number formatting ---- */
+
+std::string format_bytes(std::optional<double> bytes) {
+    if (!bytes || *bytes < 0 || std::isnan(*bytes)) return "N/A";
+    static const char *const suffixes[] = {"", "Ki", "Mi", "Gi", "Ti", "Pi", "Ei", "Zi", "Yi"};
+    const double num = *bytes;
+    long exponent = 0;
+    if (num != 0) {
+        double l = std::log(num) / std::log(1024.0);
+        exponent = std::min(static_cast<long>(std::trunc(l)), 8L);
+    }
+    /* Python indexes from the end for a negative exponent. */
+    long index = exponent < 0 ? 9 + exponent : exponent;
+    if (index < 0) index = 0;
+    double converted = num / std::pow(1024.0, static_cast<double>(exponent));
+    char buf[64];
+    std::snprintf(buf, sizeof buf, "%.2f%sB", converted, suffixes[index]);
+    return buf;
+}
+
+namespace {
+
+struct TimeTuple {
+    double hours, minutes, seconds, milliseconds;
+};
+
+TimeTuple timetuple_from_msec(double msec) {
+    double secs = std::floor(msec / 1000);
+    msec = msec - secs * 1000;
+    double mins = std::floor(secs / 60);
+    secs -= mins * 60;
+    double hrs = std::floor(mins / 60);
+    mins -= hrs * 60;
+    return {hrs, mins, secs, msec};
+}
+
+std::string right(const std::string &s, std::size_t width) {
+    return s.size() >= width ? s : std::string(width - s.size(), ' ') + s;
+}
+
+std::string trim(const std::string &s) {
+    std::size_t a = s.find_first_not_of(" \t\r\n"), b = s.find_last_not_of(" \t\r\n");
+    return a == std::string::npos ? std::string() : s.substr(a, b - a + 1);
+}
+
+}  // namespace
+
+std::string format_seconds(std::optional<double> seconds) {
+    if (!seconds) return " Unknown";
+    TimeTuple t = timetuple_from_msec(*seconds * 1000);
+    if (t.hours > 99) return "--:--:--";
+    char buf[64];
+    std::snprintf(buf, sizeof buf, "%02lld:%02lld:%02lld", static_cast<long long>(t.hours),
+                  static_cast<long long>(t.minutes), static_cast<long long>(t.seconds));
+    return buf;
+}
+
+std::string format_eta(std::optional<double> seconds) {
+    std::string s = format_seconds(seconds);
+    if (s.rfind("00:", 0) == 0) s = s.substr(3);
+    return right(s, 8);
+}
+
+std::string format_speed(std::optional<double> speed) {
+    if (!speed) return " Unknown B/s";
+    return right(format_bytes(speed), 10) + "/s";
+}
+
+std::string format_percent(std::optional<double> percent) {
+    if (!percent) return "  N/A%";
+    char buf[64];
+    std::snprintf(buf, sizeof buf, "%5.1f%%", *percent);
+    return buf;
+}
+
+namespace {
+
+/* ---- Small helpers on settings and info ---- */
+
+bool truthy(const Value *v) {
+    if (!v) return false;
+    switch (v->type()) {
+        case Value::Type::Null: return false;
+        case Value::Type::Bool: return v->as_bool();
+        case Value::Type::Int: return v->as_int() != 0;
+        case Value::Type::Double: return v->as_double() != 0;
+        case Value::Type::String: return !v->as_string().empty();
+        case Value::Type::Array: return !v->items().empty();
+        case Value::Type::Object: return !v->members().empty();
+    }
+    return false;
+}
+
+bool present(const Value *v) { return v && !v->is_null(); }
+
+std::string str_of(const Value *v, const std::string &fallback = "") {
+    return v && v->is_string() ? v->as_string() : fallback;
+}
+
+std::optional<double> num_of(const Value *v) {
+    if (v && v->is_number()) return v->as_double();
+    if (v && v->is_bool()) return v->as_bool() ? 1.0 : 0.0;
+    return std::nullopt;
+}
+
+/* info.setdefault(key, value) for each key of extra. */
+void add_extra_info(Value &info, const Value &extra) {
+    if (!info.is_object() || !extra.is_object()) return;
+    for (const auto &[k, v] : extra.members()) {
+        if (!info.find(k)) info.set(k, v);
+    }
+}
+
+/* A copy of a with the keys of b that a lacks (collections.ChainMap(a, b)). */
+Value chain(const Value &a, const Value &b) {
+    Value out = a;
+    add_extra_info(out, b);
+    return out;
+}
+
+std::string url_basename(const std::string &url) {
+    std::string path = url;
+    std::size_t q = path.find_first_of("?#");
+    if (q != std::string::npos) path = path.substr(0, q);
+    std::size_t scheme = path.find("://");
+    if (scheme != std::string::npos) {
+        std::size_t slash = path.find('/', scheme + 3);
+        path = slash == std::string::npos ? "" : path.substr(slash);
+    }
+    while (!path.empty() && path.back() == '/') path.pop_back();
+    std::size_t slash = path.rfind('/');
+    return slash == std::string::npos ? path : path.substr(slash + 1);
+}
+
+std::string get_domain(const std::string &url) {
+    std::optional<Url> u = parse_http_url(url);
+    if (!u) return "";
+    std::string host = u->host;
+    if (host.rfind("www.", 0) == 0) host = host.substr(4);
+    return host;
+}
+
+/* yt-dlp's format_tmpl in _forceprint: "title,id" and "{a,b}" shorthands. */
+std::string format_tmpl(const std::string &tmpl) {
+    std::string body = tmpl;
+    bool eq = !body.empty() && body.back() == '=';
+    if (eq) body.pop_back();
+    if (body.empty()) return tmpl;
+    auto word = [](unsigned char c) { return std::isalnum(c) || c == '_' || c >= 0x80 || c == '.' || c == ':' || c == ','; };
+    bool has_dict = false;
+    std::size_t i = 0;
+    while (i < body.size()) {
+        unsigned char c = static_cast<unsigned char>(body[i]);
+        if (word(c)) {
+            ++i;
+        } else if (c == '-' && i + 1 < body.size() && std::isdigit(static_cast<unsigned char>(body[i + 1]))) {
+            i += 2;
+        } else if (c == '{') {
+            std::size_t j = i + 1;
+            std::size_t inner = 0;
+            while (j < body.size()) {
+                unsigned char d = static_cast<unsigned char>(body[j]);
+                if (word(d)) {
+                    ++j, ++inner;
+                } else if (d == '-' && j + 1 < body.size() && std::isdigit(static_cast<unsigned char>(body[j + 1]))) {
+                    j += 2, ++inner;
+                } else {
+                    break;
+                }
+            }
+            if (inner == 0 || j >= body.size() || body[j] != '}') return tmpl;
+            has_dict = true;
+            i = j + 1;
+        } else {
+            return tmpl;
+        }
+    }
+    std::string t = tmpl;
+    std::string fmt_pre = "%(", fmt_post = ")s";
+    bool equals_form = false;
+    if (!t.empty() && t[0] == '{') {
+        t = "." + t;
+        fmt_post = ")j";
+    }
+    if (!t.empty() && t.back() == '=') {
+        t.pop_back();
+        equals_form = true;
+    }
+    auto fmt = [&](const std::string &x) { return equals_form ? x + " = %(" + x + ")#j" : fmt_pre + x + fmt_post; };
+    if (has_dict) return fmt(t);
+    std::string out;
+    std::size_t start = 0;
+    while (true) {
+        std::size_t comma = t.find(',', start);
+        if (!out.empty() || start > 0) out += '\n';
+        out += fmt(t.substr(start, comma == std::string::npos ? std::string::npos : comma - start));
+        if (comma == std::string::npos) break;
+        start = comma + 1;
+    }
+    return out;
+}
+
+/* yt-dlp's formatSeconds. */
+std::string format_seconds_short(double secs) {
+    TimeTuple t = timetuple_from_msec(secs * 1000);
+    char buf[64];
+    if (t.hours) std::snprintf(buf, sizeof buf, "%lld:%02lld:%02lld", (long long)t.hours, (long long)t.minutes, (long long)t.seconds);
+    else if (t.minutes) std::snprintf(buf, sizeof buf, "%lld:%02lld", (long long)t.minutes, (long long)t.seconds);
+    else std::snprintf(buf, sizeof buf, "%lld", (long long)t.seconds);
+    return buf;
+}
+
+const std::set<std::string> &format_fields() {
+    static const std::set<std::string> fields = {
+        "manifest_stream_number", "width", "height", "aspect_ratio", "tbr", "abr", "asr", "audio_channels", "vbr",
+        "fps", "filesize", "filesize_approx", "preference", "language_preference", "quality", "source_preference",
+        "stretched_ratio", "available_at", "rows", "columns", "url", "request_data", "manifest_url", "ext", "format",
+        "format_id", "format_note", "resolution", "dynamic_range", "acodec", "vcodec", "container", "protocol",
+        "fragment_base_url", "fragments", "hls_media_playlist_data", "is_from_start", "language", "http_headers",
+        "no_resume", "has_drm", "extra_param_to_segment_url", "extra_param_to_key_url", "hls_aes", "impersonate",
+        "downloader_options", "is_dash_periods", "player_url", "page_url", "app", "play_path", "tc_url",
+        "flash_version", "rtmp_live", "rtmp_conn", "rtmp_protocol", "rtmp_real_time", "cookies"};
+    return fields;
+}
+
+/* ---- What stops a run ---- */
+
+/* trouble() without --ignore-errors: the run ends with status 1. */
+struct DownloadError {
+    std::string message;
+};
+
+/* DownloadCancelled and its kinds. */
+struct Cancelled {
+    enum class Kind { MaxDownloads, Existing, Rejected } kind;
+    std::string message;
+    static Cancelled max_downloads() {
+        return {Kind::MaxDownloads, "Maximum number of downloads reached, stopping due to --max-downloads"};
+    }
+    static Cancelled existing() {
+        return {Kind::Existing, "Encountered a video that is already in the archive, stopping due to --break-on-existing"};
+    }
+    static Cancelled rejected() {
+        return {Kind::Rejected, "Encountered a video that did not match filter, stopping due to --break-match-filter"};
+    }
+};
+
+/* What _match_entry is told about fields that are not known yet. */
+struct Incomplete {
+    bool any = false;
+    MatchIncomplete keys;
+    static Incomplete none() { return {}; }
+    static Incomplete all() {
+        Incomplete i;
+        i.any = true;
+        i.keys.all = true;
+        return i;
+    }
+    static Incomplete formats() {
+        Incomplete i;
+        i.any = true;
+        i.keys.keys = format_fields();
+        return i;
+    }
+};
+
+struct ResultDeleter {
+    void operator()(mmrl_result *r) const { mmrl_result_free(r); }
+};
+struct SelectionDeleter {
+    void operator()(mmrl_selection *s) const { mmrl_selection_free(s); }
+};
+struct DownloadDeleter {
+    void operator()(mmrl_download *d) const { mmrl_download_free(d); }
+};
+using ResultPtr = std::unique_ptr<mmrl_result, ResultDeleter>;
+using SelectionPtr = std::unique_ptr<mmrl_selection, SelectionDeleter>;
+using DownloadPtr = std::unique_ptr<mmrl_download, DownloadDeleter>;
+
+/* A playlist's entries across its pages, fetched as they are needed. */
+class PlaylistPages {
+public:
+    PlaylistPages(mmrl_instance *instance, const mmrl_result &first, std::function<void(const std::string &)> on_error)
+        : instance_(instance), last_(&first), on_error_(std::move(on_error)) {
+        take(first);
+    }
+    /* Entry i (from 0), or nullptr past the end. */
+    const mmrl_result *get(std::size_t i) {
+        while (entries_.size() <= i && more()) {
+        }
+        return i < entries_.size() ? entries_[i] : nullptr;
+    }
+    std::size_t size() {
+        while (more()) {
+        }
+        return entries_.size();
+    }
+    bool exhausted() const { return exhausted_; }
+
+private:
+    void take(const mmrl_result &page) {
+        for (std::size_t i = 0; i < mmrl_result_entry_count(&page); ++i) entries_.push_back(mmrl_result_entry(&page, i));
+        exhausted_ = !mmrl_result_has_more(&page);
+    }
+    bool more() {
+        if (exhausted_) return false;
+        mmrl_result *next = nullptr;
+        if (mmrl_discover_more(instance_, last_, &next) != MMRL_OK || !next) {
+            exhausted_ = true;
+            on_error_(mmrl_last_error(instance_));
+            return false;
+        }
+        pages_.emplace_back(next);
+        last_ = next;
+        take(*next);
+        return true;
+    }
+
+    mmrl_instance *instance_;
+    const mmrl_result *last_;
+    std::function<void(const std::string &)> on_error_;
+    std::vector<const mmrl_result *> entries_;
+    std::vector<ResultPtr> pages_;
+    bool exhausted_ = false;
+};
+
+/* ---- The runner ---- */
+
+class Runner {
+public:
+    Runner(const ParsedOptions &opts, RunContext &ctx) : opts_(opts), params_(opts.ydl_opts), ctx_(ctx) {}
+    ~Runner() {
+        if (instance_) mmrl_destroy(instance_);
+    }
+
+    int run();
+
+private:
+    /* Settings. */
+    const Value *param(const char *key) const { return params_.find(key); }
+    bool flag(const char *key) const { return truthy(param(key)); }
+    std::string sparam(const char *key, const std::string &fallback = "") const { return str_of(param(key), fallback); }
+
+    /* Output, as YoutubeDL's to_screen, to_stdout and the reports. */
+    void write_out(const std::string &s) {
+        if (flag("logtostderr")) ctx_.io.err(s);
+        else ctx_.io.out(s);
+    }
+    void to_stdout(const std::string &msg) { write_out(msg + "\n"); }
+    void to_screen(const std::string &msg, bool skip_eol = false, bool only_once = false) {
+        if (flag("quiet") && !flag("verbose")) return;
+        if (only_once && !printed_.insert(msg).second) return;
+        const std::string line = skip_eol ? msg : msg + "\n";
+        if (flag("quiet")) ctx_.io.err(line);
+        else write_out(line);
+    }
+    void to_stderr(const std::string &msg, bool only_once = false) {
+        if (only_once && !printed_.insert(msg).second) return;
+        ctx_.io.err(msg + "\n");
+    }
+    void report_warning(const std::string &msg, bool only_once = false) {
+        if (flag("no_warnings")) {
+            if (flag("verbose")) to_stderr("[debug] WARNING: " + msg, only_once);
+            return;
+        }
+        to_stderr("WARNING: " + msg, only_once);
+    }
+    void write_debug(const std::string &msg) {
+        if (flag("verbose")) to_stderr("[debug] " + msg);
+    }
+    void report_error(const std::string &msg, bool is_error = true) {
+        to_stderr("ERROR: " + msg);
+        if (!is_error) return;
+        if (!flag("ignoreerrors")) throw DownloadError{msg};
+        retcode_ = 1;
+    }
+    void library_log(mmrl_log_level level, const std::string &msg) {
+        if (level == MMRL_LOG_INFO) to_screen(msg);
+        else if (level == MMRL_LOG_WARNING) report_warning(msg);
+        else write_debug(msg);
+    }
+    static void log_cb(void *user, mmrl_log_level level, const char *msg) {
+        static_cast<Runner *>(user)->library_log(level, msg ? msg : "");
+    }
+
+    /* Setting up. */
+    bool create_instance();
+    void build_options();
+    void load_archive();
+    const char *keep(const std::string &s) { return store_.emplace_back(s).c_str(); }
+    std::string adapter_for(const std::string &url) const;
+
+    /* The steps of a run. */
+    std::optional<Value> extract_info(const std::string &url, const Value &extra);
+    std::optional<Value> process_result(const mmrl_result &result, const Value &extra);
+    std::optional<Value> process_playlist(const mmrl_result &result, const Value &extra);
+    std::optional<Value> process_entry(const mmrl_result &entry, const Value &extra);
+    std::optional<Value> process_video(const mmrl_result &result, const Value &extra);
+    enum class Archive { No, Yes, Ignore };
+    Archive process_info(mmrl_selection &selection, std::size_t index, Value &processed);
+
+    std::optional<std::string> match_entry(const Value &info, const Incomplete &incomplete, bool silent = false);
+    std::optional<std::string> check_filter(const Value &info, const Incomplete &incomplete);
+    std::optional<std::string> run_match_filter(const Value &info, const Incomplete &incomplete);
+
+    /* Printing. */
+    void prepare_for_template(Value &info);
+    std::string prepare_filename(const Value &info, const std::string *outtmpl = nullptr);
+    std::string evaluate(const std::string &tmpl, const Value &info);
+    Value forceprint(const std::string &key, const Value &info);
+    void forced_printings(Value &info, const std::string &filename, bool incomplete);
+    Value sanitize(const Value &info) const;
+
+    /* The download archive. */
+    std::optional<std::string> archive_id(const Value &info) const;
+    bool in_archive(const Value &info) const;
+    void record_archive(const Value &info);
+
+    void run_metadata(const std::string &when, Value &info, bool log);
+
+    /* Progress lines. */
+    static int progress_cb(void *user, const mmrl_progress *p) {
+        static_cast<Runner *>(user)->on_progress(*p);
+        return 0;
+    }
+    void on_progress(const mmrl_progress &p);
+    void progress_line(const std::string &text);
+    void progress_end();
+    std::string progress_text(const mmrl_progress &p, const std::string &default_template);
+
+    const ParsedOptions &opts_;
+    const Value &params_;
+    RunContext &ctx_;
+    mmrl_instance *instance_ = nullptr;
+
+    std::set<std::string> archive_;
+    std::set<std::string> printed_;
+    long long num_downloads_ = 0;
+    long long num_videos_ = 0;
+    int retcode_ = 0;
+    int playlist_level_ = 0;
+    std::set<std::string> playlist_urls_;
+
+    OutputNaming naming_;
+    std::vector<MetadataAction> actions_;
+    std::deque<std::string> store_;
+    std::vector<const char *> output_templates_, output_paths_, ppa_, sb_mark_, sb_remove_, remove_chapters_;
+    std::vector<mmrl_metadata_action> c_actions_;
+    mmrl_select_options select_{};
+    mmrl_download_options download_{};
+    mmrl_postprocess_options pp_{};
+
+    /* The file progress is being shown for. */
+    std::string progress_file_;
+    std::size_t progress_stream_ = 0;
+    bool progress_open_ = false;
+    std::size_t progress_lastlength_ = 0;
+    bool progress_printed_ = false;
+    std::chrono::steady_clock::time_point progress_next_{};
+    const Value *progress_info_ = nullptr;
+};
+
+/* ---- Setting up ---- */
+
+std::string Runner::adapter_for(const std::string &url) const {
+    if (std::optional<Url> u = parse_http_url(url)) {
+        if (const Adapter *a = find_adapter(instance_->adapters, u->host)) return a->name();
+        return "generic";
+    }
+    std::size_t colon = url.find(':');
+    if (colon != std::string::npos) {
+        std::string prefix = url.substr(0, colon);
+        for (const auto &a : instance_->adapters) {
+            const std::string &sp = a->search_prefix();
+            if (!sp.empty() && prefix.rfind(sp, 0) == 0) return a->name();
+        }
+    }
+    return "generic";
+}
+
+bool Runner::create_instance() {
+    mmrl_config config;
+    mmrl_config_init(&config);
+    config.adapter_dir = ctx_.adapter_dir.c_str();
+    config.fetch = ctx_.fetch;
+    config.fetch_user_data = ctx_.fetch_user_data;
+    config.disable_builtin_transport = ctx_.disable_builtin_transport ? 1 : 0;
+    config.disable_generic = ctx_.disable_generic ? 1 : 0;
+    std::string user_agent;
+    if (const Value *headers = param("http_headers"); headers && headers->is_object()) {
+        for (const auto &[k, v] : headers->members()) {
+            std::string lower = k;
+            std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return std::tolower(c); });
+            if (lower == "user-agent" && v.is_string()) user_agent = v.as_string();
+        }
+    }
+    if (!user_agent.empty()) config.user_agent = keep(user_agent);
+    if (const Value *proxy = param("proxy"); proxy && proxy->is_string()) config.proxy = keep(proxy->as_string());
+    if (std::optional<double> t = num_of(param("socket_timeout")); t && *t > 0) {
+        config.timeout_ms = static_cast<unsigned long>(*t * 1000);
+    }
+    if (mmrl_create(&config, &instance_) != MMRL_OK) {
+        to_stderr(std::string("ERROR: ") + mmrl_last_create_error());
+        return false;
+    }
+    return true;
+}
+
+unsigned int retries_of(const Value *v, unsigned int fallback) {
+    if (!v || !v->is_number()) return fallback;
+    double d = v->as_double();
+    if (std::isinf(d) || d > static_cast<double>(UINT_MAX)) return UINT_MAX;
+    return d < 0 ? 0 : static_cast<unsigned int>(d);
+}
+
+unsigned long long bytes_of(const Value *v) {
+    if (!v || !v->is_number()) return 0;
+    double d = v->as_double();
+    return d <= 0 ? 0 : static_cast<unsigned long long>(d);
+}
+
+/* The postprocessor of a kind in the settings, or nullptr. */
+const Value *find_pp(const Value &params, const std::string &key) {
+    const Value *list = params.find("postprocessors");
+    if (!list || !list->is_array()) return nullptr;
+    for (const Value &pp : list->items()) {
+        if (str_of(pp.find("key")) == key) return &pp;
+    }
+    return nullptr;
+}
+
+std::string escape_colons(const std::string &s) {
+    std::string out;
+    for (char c : s) {
+        if (c == ':') out += '\\';
+        out += c;
+    }
+    return out;
+}
+
+std::string number_text(const Value &v) {
+    if (v.is_string()) return v.as_string();
+    if (v.is_int()) return std::to_string(v.as_int());
+    double d = v.as_double();
+    if (std::isinf(d)) return "inf";
+    if (d == std::floor(d) && std::fabs(d) < 1e15) return std::to_string(static_cast<long long>(d));
+    return python_float(d);
+}
+
+void Runner::build_options() {
+    const bool windows_build =
+#ifdef _WIN32
+        true;
+#else
+        false;
+#endif
+    /* Output names. */
+    const Value *outtmpl = param("outtmpl");
+    std::string default_tmpl = "%(title)s [%(id)s].%(ext)s";
+    if (outtmpl && outtmpl->is_object()) {
+        for (const auto &[k, v] : outtmpl->members()) {
+            if (!v.is_string()) continue;
+            if (k == "default") default_tmpl = v.as_string();
+            else naming_.templates[k] = v.as_string();
+        }
+    }
+    naming_.templates["default"] = default_tmpl;
+    const Value *paths = param("paths");
+    if (paths && paths->is_object()) {
+        for (const auto &[k, v] : paths->members()) {
+            if (!v.is_string()) continue;
+            if (k == "home") naming_.home = v.as_string();
+            else naming_.paths[k] = v.as_string();
+        }
+    }
+    TemplateOptions &to = naming_.template_options;
+    to.restrict_filenames = flag("restrictfilenames");
+    const Value *winnames = param("windowsfilenames");
+    to.windows_filenames = windows_build || (winnames && winnames->is_bool() && winnames->as_bool());
+    to.no_windows_filenames = winnames && winnames->is_bool() && !winnames->as_bool();
+    to.na_placeholder = sparam("outtmpl_na_placeholder", "NA");
+    if (std::optional<double> n = num_of(param("autonumber_size")); n && *n > 0) to.autonumber_size = static_cast<int>(*n);
+    naming_.windows = to.windows_filenames;
+
+    /* Metadata actions. */
+    std::vector<std::pair<std::string, const Value *>> parsers;
+    if (const Value *list = param("postprocessors"); list && list->is_array()) {
+        for (const Value &pp : list->items()) {
+            if (str_of(pp.find("key")) != "MetadataParser") continue;
+            const std::string when = str_of(pp.find("when"), "pre_process");
+            const Value *acts = pp.find("actions");
+            if (!acts || !acts->is_array()) continue;
+            for (const Value &a : acts->items()) {
+                if (!a.is_array() || a.items().empty()) continue;
+                const auto &parts = a.items();
+                const std::string kind = str_of(&parts[0]);
+                mmrl_metadata_action c{};
+                if (kind == "interpretter" && parts.size() >= 3) {
+                    std::string spec = when + ":" + escape_colons(str_of(&parts[1])) + ":" + str_of(&parts[2]);
+                    c.parse = keep(spec);
+                    actions_.push_back(parse_metadata_option(spec));
+                } else if (kind == "replacer" && parts.size() >= 4) {
+                    c.fields = keep(when + ":" + str_of(&parts[1]));
+                    c.regex = keep(str_of(&parts[2]));
+                    c.replace = keep(str_of(&parts[3]));
+                    for (MetadataAction &m : replace_in_metadata_option(c.fields, c.regex, c.replace)) actions_.push_back(m);
+                } else {
+                    continue;
+                }
+                c_actions_.push_back(c);
+            }
+        }
+    }
+
+    /* Selection. */
+    mmrl_select_options_init(&select_);
+    if (const Value *f = param("format"); f && f->is_string() && !f->as_string().empty()) select_.format = keep(f->as_string());
+    if (const Value *s = param("format_sort"); s && s->is_array() && !s->items().empty()) {
+        std::string joined;
+        for (const Value &item : s->items()) {
+            if (!joined.empty()) joined += ',';
+            joined += str_of(&item);
+        }
+        select_.format_sort = keep(joined);
+    }
+    if (const Value *m = param("merge_output_format"); m && m->is_string()) select_.merge_output_format = keep(m->as_string());
+    unsigned int sf = 0;
+    bool can_merge = true;
+    if (ctx_.ffmpeg_available) {
+        can_merge = ctx_.ffmpeg_available();
+    } else {
+        std::optional<std::string> location;
+        if (const Value *l = param("ffmpeg_location"); l && l->is_string()) location = l->as_string();
+        pp::Runner runner = [](const std::vector<std::string> &argv) { return run_process(argv); };
+        can_merge = pp::find_tools(location, runner, [](pp::Level, const std::string &) {}).available();
+    }
+    if (!can_merge) sf |= MMRL_SELECT_NO_MERGE;
+    if (flag("prefer_free_formats")) sf |= MMRL_SELECT_PREFER_FREE;
+    if (flag("format_sort_force")) sf |= MMRL_SELECT_SORT_FORCE;
+    if (flag("allow_multiple_video_streams")) sf |= MMRL_SELECT_VIDEO_MULTISTREAMS;
+    if (flag("allow_multiple_audio_streams")) sf |= MMRL_SELECT_AUDIO_MULTISTREAMS;
+    if (flag("live_from_start")) sf |= MMRL_SELECT_LIVE_FROM_START;
+    if (flag("writesubtitles")) sf |= MMRL_SELECT_WRITE_SUBS;
+    if (flag("writeautomaticsub")) sf |= MMRL_SELECT_WRITE_AUTO_SUBS;
+    if (flag("allsubtitles")) sf |= MMRL_SELECT_ALL_SUBS;
+    if (flag("getcomments")) sf |= MMRL_SELECT_GET_COMMENTS;
+    select_.flags = sf;
+    if (const Value *l = param("subtitleslangs"); l && l->is_array() && !l->items().empty()) {
+        std::string joined;
+        for (const Value &item : l->items()) {
+            if (!joined.empty()) joined += ',';
+            joined += str_of(&item);
+        }
+        select_.sub_langs = keep(joined);
+    }
+    if (const Value *s = param("subtitlesformat"); s && s->is_string()) select_.sub_format = keep(s->as_string());
+    select_.log = &Runner::log_cb;
+    select_.log_user_data = this;
+    select_.metadata_actions = c_actions_.empty() ? nullptr : c_actions_.data();
+    select_.metadata_action_count = c_actions_.size();
+    if (const Value *sb = find_pp(params_, "SponsorBlock")) {
+        if (const Value *cats = sb->find("categories"); cats && cats->is_array()) {
+            for (const Value &c : cats->items()) sb_mark_.push_back(keep(str_of(&c)));
+        }
+        if (const Value *api = sb->find("api"); api && api->is_string()) select_.sponsorblock_api = keep(api->as_string());
+    }
+    const Value *modify = find_pp(params_, "ModifyChapters");
+    if (modify) {
+        if (const Value *rm = modify->find("remove_sponsor_segments"); rm && rm->is_array()) {
+            for (const Value &c : rm->items()) sb_remove_.push_back(keep(str_of(&c)));
+        }
+    }
+    select_.sponsorblock_mark = sb_mark_.empty() ? nullptr : sb_mark_.data();
+    select_.sponsorblock_mark_count = sb_mark_.size();
+    select_.sponsorblock_remove = sb_remove_.empty() ? nullptr : sb_remove_.data();
+    select_.sponsorblock_remove_count = sb_remove_.size();
+
+    /* Downloads. */
+    mmrl_download_options_init(&download_);
+    download_.output_template = keep(default_tmpl);
+    for (const auto &[k, v] : naming_.templates) {
+        if (k != "default" && is_output_type(k)) output_templates_.push_back(keep(k + ":" + v));
+    }
+    download_.output_templates = output_templates_.empty() ? nullptr : output_templates_.data();
+    download_.output_template_count = output_templates_.size();
+    if (!naming_.home.empty()) download_.output_dir = keep(naming_.home);
+    for (const auto &[k, v] : naming_.paths) {
+        if (is_output_type(k)) output_paths_.push_back(keep(k + ":" + v));
+    }
+    download_.output_paths = output_paths_.empty() ? nullptr : output_paths_.data();
+    download_.output_path_count = output_paths_.size();
+    download_.na_placeholder = keep(to.na_placeholder);
+    unsigned int df = 0;
+    if (flag("nopart")) df |= MMRL_DOWNLOAD_NO_PART;
+    if (const Value *c = param("continuedl"); c && c->is_bool() && !c->as_bool()) df |= MMRL_DOWNLOAD_NO_CONTINUE;
+    if (to.restrict_filenames) df |= MMRL_DOWNLOAD_RESTRICT_FILENAMES;
+    if (winnames && winnames->is_bool()) df |= winnames->as_bool() ? MMRL_DOWNLOAD_WINDOWS_FILENAMES : MMRL_DOWNLOAD_NO_WINDOWS_FILENAMES;
+    if (const Value *o = param("overwrites"); o && o->is_bool()) df |= o->as_bool() ? MMRL_DOWNLOAD_FORCE_OVERWRITES : MMRL_DOWNLOAD_NO_OVERWRITES;
+    if (const Value *s = param("skip_unavailable_fragments"); s && s->is_bool() && !s->as_bool()) {
+        df |= MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT;
+    }
+    if (flag("skip_download")) df |= MMRL_DOWNLOAD_SKIP_DOWNLOAD;
+    if (flag("writedescription")) df |= MMRL_DOWNLOAD_WRITE_DESCRIPTION;
+    if (flag("writeinfojson")) df |= MMRL_DOWNLOAD_WRITE_INFO_JSON;
+    if (const Value *c = param("clean_infojson"); c && c->is_bool() && !c->as_bool()) df |= MMRL_DOWNLOAD_NO_CLEAN_INFO_JSON;
+    if (flag("writethumbnail")) df |= MMRL_DOWNLOAD_WRITE_THUMBNAIL;
+    if (flag("write_all_thumbnails")) df |= MMRL_DOWNLOAD_WRITE_ALL_THUMBNAILS;
+    if (flag("writeurllink")) df |= MMRL_DOWNLOAD_WRITE_URL_LINK;
+    if (flag("writewebloclink")) df |= MMRL_DOWNLOAD_WRITE_WEBLOC_LINK;
+    if (flag("writedesktoplink")) df |= MMRL_DOWNLOAD_WRITE_DESKTOP_LINK;
+    if (flag("writelink")) df |= MMRL_DOWNLOAD_WRITE_LINK;
+    if (flag("keepvideo")) df |= MMRL_DOWNLOAD_KEEP_VIDEO;
+    download_.flags = df;
+    download_.retries = retries_of(param("retries"), 10);
+    download_.fragment_retries = retries_of(param("fragment_retries"), 10);
+    download_.rate_limit = bytes_of(param("ratelimit"));
+    download_.http_chunk_size = bytes_of(param("http_chunk_size"));
+    download_.min_filesize = bytes_of(param("min_filesize"));
+    download_.max_filesize = bytes_of(param("max_filesize"));
+    download_.progress = &Runner::progress_cb;
+    download_.progress_user_data = this;
+    download_.log = &Runner::log_cb;
+    download_.log_user_data = this;
+    if (const Value *c = find_pp(params_, "FFmpegSubtitlesConvertor")) download_.convert_subs = keep(str_of(c->find("format")));
+    if (const Value *c = find_pp(params_, "FFmpegThumbnailsConvertor")) download_.convert_thumbnails = keep(str_of(c->find("format")));
+    const char *ffmpeg_location = nullptr;
+    if (const Value *l = param("ffmpeg_location"); l && l->is_string()) ffmpeg_location = keep(l->as_string());
+    download_.ffmpeg_location = ffmpeg_location;
+    if (const Value *args = param("postprocessor_args"); args && args->is_object()) {
+        for (const auto &[k, v] : args->members()) {
+            std::string joined;
+            if (v.is_array()) {
+                for (const Value &a : v.items()) {
+                    if (!joined.empty()) joined += ' ';
+                    joined += shlex_quote(str_of(&a));
+                }
+            }
+            ppa_.push_back(keep(k == "default" ? joined : k + ":" + joined));
+        }
+    }
+    download_.postprocessor_args = ppa_.empty() ? nullptr : ppa_.data();
+    download_.postprocessor_args_count = ppa_.size();
+
+    /* Post-processing. */
+    mmrl_postprocess_options_init(&pp_);
+    pp_.ffmpeg_location = ffmpeg_location;
+    unsigned int pf = 0;
+    if (const Value *x = find_pp(params_, "FFmpegExtractAudio")) {
+        pf |= MMRL_PP_EXTRACT_AUDIO;
+        if (const Value *c = x->find("preferredcodec"); c && c->is_string()) pp_.audio_format = keep(c->as_string());
+        if (const Value *q = x->find("preferredquality"); present(q)) pp_.audio_quality = keep(number_text(*q));
+        if (truthy(x->find("nopostoverwrites"))) pf |= MMRL_PP_NO_POST_OVERWRITES;
+    }
+    if (flag("keepvideo")) pf |= MMRL_PP_KEEP_VIDEO;
+    if (const Value *r = find_pp(params_, "FFmpegVideoRemuxer")) pp_.remux_video = keep(str_of(r->find("preferedformat")));
+    if (const Value *r = find_pp(params_, "FFmpegVideoConvertor")) pp_.recode_video = keep(str_of(r->find("preferedformat")));
+    if (const Value *e = find_pp(params_, "FFmpegEmbedSubtitle")) {
+        pf |= MMRL_PP_EMBED_SUBS;
+        if (truthy(e->find("already_have_subtitle"))) pf |= MMRL_PP_KEEP_SUBS;
+    }
+    if (const Value *m = find_pp(params_, "FFmpegMetadata")) {
+        if (truthy(m->find("add_metadata"))) pf |= MMRL_PP_EMBED_METADATA;
+        if (truthy(m->find("add_chapters"))) pf |= MMRL_PP_EMBED_CHAPTERS;
+        const Value *j = m->find("add_infojson");
+        if (j && j->is_bool() && j->as_bool()) pf |= MMRL_PP_EMBED_INFO_JSON;
+        else if (!j || j->is_null() || (j->is_bool() && !j->as_bool())) pf |= MMRL_PP_NO_EMBED_INFO_JSON;
+    }
+    if (const Value *t = find_pp(params_, "EmbedThumbnail")) {
+        pf |= MMRL_PP_EMBED_THUMBNAIL;
+        if (truthy(t->find("already_have_thumbnail"))) pf |= MMRL_PP_KEEP_THUMBNAIL;
+    }
+    if (const Value *s = find_pp(params_, "FFmpegSplitChapters")) {
+        pf |= MMRL_PP_SPLIT_CHAPTERS;
+        if (truthy(s->find("force_keyframes"))) pf |= MMRL_PP_FORCE_KEYFRAMES_AT_CUTS;
+    }
+    if (modify) {
+        if (truthy(modify->find("force_keyframes"))) pf |= MMRL_PP_FORCE_KEYFRAMES_AT_CUTS;
+        if (const Value *p = modify->find("remove_chapters_patterns"); p && p->is_array()) {
+            for (const Value &x : p->items()) remove_chapters_.push_back(keep(str_of(&x)));
+        }
+        if (const Value *r = modify->find("remove_ranges"); r && r->is_array()) {
+            for (const Value &range : r->items()) {
+                if (!range.is_array() || range.items().size() != 2) continue;
+                remove_chapters_.push_back(keep("*" + number_text(range.items()[0]) + "-" + number_text(range.items()[1])));
+            }
+        }
+        if (const Value *t = modify->find("sponsorblock_chapter_title"); t && t->is_string()) {
+            pp_.sponsorblock_chapter_title = keep(t->as_string());
+        }
+    }
+    pp_.remove_chapters = remove_chapters_.empty() ? nullptr : remove_chapters_.data();
+    pp_.remove_chapters_count = remove_chapters_.size();
+    if (find_pp(params_, "XAttrMetadata")) pf |= MMRL_PP_XATTRS;
+    pp_.flags = pf;
+    const std::string fixup = sparam("fixup");
+    pp_.fixup = fixup == "never" || fixup == "ignore" ? MMRL_FIXUP_NEVER
+                : fixup == "warn"                     ? MMRL_FIXUP_WARN
+                : fixup == "force"                    ? MMRL_FIXUP_FORCE
+                                                      : MMRL_FIXUP_DETECT_OR_WARN;
+    pp_.postprocessor_args = download_.postprocessor_args;
+    pp_.postprocessor_args_count = download_.postprocessor_args_count;
+    pp_.log = &Runner::log_cb;
+    pp_.log_user_data = this;
+}
+
+void Runner::load_archive() {
+    const Value *fn = param("download_archive");
+    if (!fn || !fn->is_string()) return;
+    write_debug("Loading archive file " + python_repr(*fn));
+    std::ifstream in(path_from_utf8(fn->as_string()), std::ios::binary);
+    std::string line;
+    while (std::getline(in, line)) archive_.insert(trim(line));
+}
+
+/* ---- The download archive ---- */
+
+std::optional<std::string> Runner::archive_id(const Value &info) const {
+    const Value *id = info.find("id");
+    if (!truthy(id)) return std::nullopt;
+    std::string extractor = str_of(info.find("extractor_key"));
+    if (extractor.empty()) extractor = str_of(info.find("ie_key"));
+    if (extractor.empty()) extractor = str_of(info.find("extractor"));
+    if (extractor.empty()) return std::nullopt;
+    std::transform(extractor.begin(), extractor.end(), extractor.begin(), [](unsigned char c) { return std::tolower(c); });
+    return extractor + " " + python_str(*id);
+}
+
+bool Runner::in_archive(const Value &info) const {
+    if (!param("download_archive") || !param("download_archive")->is_string()) return false;
+    if (std::optional<std::string> id = archive_id(info); id && archive_.count(*id)) return true;
+    if (const Value *old = info.find("_old_archive_ids"); old && old->is_array()) {
+        for (const Value &o : old->items()) {
+            if (o.is_string() && archive_.count(o.as_string())) return true;
+        }
+    }
+    return false;
+}
+
+void Runner::record_archive(const Value &info) {
+    const Value *fn = param("download_archive");
+    if (!fn || !fn->is_string()) return;
+    std::optional<std::string> id = archive_id(info);
+    if (!id) return;
+    write_debug("Adding to archive: " + *id);
+    std::ofstream out(path_from_utf8(fn->as_string()), std::ios::binary | std::ios::app);
+    out << *id << "\n";
+    archive_.insert(*id);
+}
+
+/* ---- Templates and printing ---- */
+
+void Runner::prepare_for_template(Value &info) {
+    if (!info.is_object()) return;
+    if (!info.find("epoch")) info.set("epoch", Value::integer(ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr))));
+    long long start = 1;
+    if (std::optional<double> s = num_of(param("autonumber_start"))) start = static_cast<long long>(*s);
+    info.set("autonumber", Value::integer(start - 1 + num_downloads_));
+    info.set("video_autonumber", Value::integer(num_videos_));
+}
+
+std::string Runner::prepare_filename(const Value &info, const std::string *outtmpl) {
+    Value copy = info;
+    prepare_for_template(copy);
+    if (!outtmpl) {
+        std::string name = prepare_output_filename(copy, "", naming_);
+        /* final_ext: the name says what post-processing will make of it. */
+        const std::string final_ext = sparam("final_ext");
+        const std::string ext = str_of(copy.find("ext"));
+        if (!final_ext.empty() && !ext.empty() && final_ext != ext && name.size() > final_ext.size() + 1 &&
+            name.compare(name.size() - final_ext.size() - 1, std::string::npos, "." + final_ext) == 0) {
+            name = name.substr(0, name.size() - final_ext.size()) + ext;
+        }
+        return name;
+    }
+    OutputNaming naming = naming_;
+    naming.templates.clear();
+    naming.templates["default"] = *outtmpl;
+    return prepare_output_filename(copy, "", naming);
+}
+
+std::string Runner::evaluate(const std::string &tmpl, const Value &info) {
+    TemplateOptions o = naming_.template_options;
+    o.sanitize = false;
+    return evaluate_template(tmpl, info, o);
+}
+
+Value Runner::sanitize(const Value &info) const {
+    long long epoch = ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr));
+    return sanitize_info(info, false, epoch, mmrl_version());
+}
+
+Value Runner::forceprint(const std::string &key, const Value &info) {
+    Value copy = info;
+    prepare_for_template(copy);
+    if (!copy.find("filename")) {
+        try {
+            copy.set("filename", Value::string(prepare_filename(info)));
+        } catch (const Error &) {
+        }
+    }
+    if (const Value *requested = info.find("requested_formats"); requested && requested->is_array()) {
+        std::string urls;
+        for (const Value &f : requested->items()) {
+            if (!urls.empty()) urls += '\n';
+            urls += str_of(f.find("url")) + str_of(f.find("play_path"));
+        }
+        copy.set("urls", Value::string(urls));
+    } else if (truthy(info.find("url"))) {
+        copy.set("urls", Value::string(str_of(info.find("url")) + str_of(info.find("play_path"))));
+    }
+    const Value *fp = param("forceprint");
+    if (const Value *list = fp ? fp->find(key) : nullptr; list && list->is_array()) {
+        for (const Value &t : list->items()) {
+            try {
+                to_stdout(evaluate(format_tmpl(str_of(&t)), copy));
+            } catch (const Error &e) {
+                report_error(std::string("Error in output template: ") + e.what());
+            }
+        }
+    }
+    const Value *ptf = param("print_to_file");
+    if (const Value *list = ptf ? ptf->find(key) : nullptr; list && list->is_array()) {
+        for (const Value &pair : list->items()) {
+            if (!pair.is_array() || pair.items().size() != 2) continue;
+            const std::string file_tmpl = str_of(&pair.items()[1]);
+            const std::string tmpl = format_tmpl(str_of(&pair.items()[0]));
+            try {
+                const std::string filename = prepare_filename(info, &file_tmpl);
+                to_screen("[info] Writing " + python_repr(Value::string(tmpl)) + " to: " + filename);
+                std::error_code ec;
+                std::filesystem::path p = path_from_utf8(filename);
+                if (p.has_parent_path()) std::filesystem::create_directories(p.parent_path(), ec);
+                if (ec) {
+                    report_error("Unable to create directory: " + ec.message());
+                    continue;
+                }
+                std::ofstream out(p, std::ios::binary | std::ios::app);
+#ifdef _WIN32
+                out << evaluate(tmpl, copy) << "\r\n";
+#else
+                out << evaluate(tmpl, copy) << "\n";
+#endif
+            } catch (const Error &e) {
+                report_error(std::string("Error in output template: ") + e.what());
+            }
+        }
+    }
+    return copy;
+}
+
+void Runner::forced_printings(Value &info, const std::string &filename, bool incomplete) {
+    if (!filename.empty()) info.set("filename", Value::string(filename));
+    Value copy = forceprint("video", info);
+    auto print_field = [&](const std::string &field, const std::string &actual, bool optional) {
+        if (!flag(("force" + field).c_str())) return;
+        const Value *v = copy.find(actual);
+        if (present(copy.find(field)) || (!optional && !incomplete)) to_stdout(v ? python_str(*v) : "NA");
+    };
+    print_field("title", "title", false);
+    print_field("id", "id", false);
+    print_field("url", "urls", false);
+    print_field("thumbnail", "thumbnail", true);
+    print_field("description", "description", true);
+    print_field("filename", "filename", false);
+    if (flag("forceduration")) {
+        if (std::optional<double> d = num_of(copy.find("duration"))) to_stdout(format_seconds_short(*d));
+    }
+    print_field("format", "format", false);
+    if (flag("forcejson")) {
+        to_stdout(python_json(sanitize(info)));
+    }
+}
+
+void Runner::run_metadata(const std::string &when, Value &info, bool log) {
+    if (actions_.empty()) return;
+    MetadataLogger logger;
+    if (log) {
+        logger = [this](MetadataLog level, const std::string &msg) {
+            library_log(level == MetadataLog::Info ? MMRL_LOG_INFO : level == MetadataLog::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG, msg);
+        };
+    }
+    try {
+        run_metadata_actions(actions_, when, info, logger, naming_.template_options.na_placeholder);
+    } catch (const Error &e) {
+        if (log) report_error(std::string("Preprocessing: ") + e.what(), false);
+    }
+}
+
+/* ---- Filters ---- */
+
+std::optional<std::string> Runner::run_match_filter(const Value &info, const Incomplete &incomplete) {
+    const Value *mf = param("match_filter");
+    if (!mf || !mf->is_object()) return std::nullopt;
+    auto list_of = [](const Value *v) {
+        std::vector<std::string> out;
+        if (v && v->is_array()) {
+            for (const Value &x : v->items()) {
+                if (!x.is_string()) continue;
+                if (std::find(out.begin(), out.end(), x.as_string()) == out.end()) out.push_back(x.as_string());
+            }
+        } else if (v && v->is_string()) {
+            out.push_back(v->as_string());
+        }
+        return out;
+    };
+    const std::string video_title = [&] {
+        for (const char *k : {"title", "id"}) {
+            if (truthy(info.find(k))) return python_str(*info.find(k));
+        }
+        return std::string("entry");
+    }();
+    auto fails = [&](const std::vector<std::string> &filters) -> std::optional<std::string> {
+        if (filters.empty()) return std::nullopt;
+        for (const std::string &f : filters) {
+            if (match_str(f, info, incomplete.keys)) return std::nullopt;
+        }
+        std::string joined;
+        for (const std::string &f : filters) {
+            if (!joined.empty()) joined += ") | (";
+            joined += trim(f);
+        }
+        return video_title + " does not pass filter (" + joined + "), skipping ..";
+    };
+    std::vector<std::string> breaking = list_of(mf->find("breaking"));
+    std::vector<std::string> filters = list_of(mf->find("filters"));
+    bool interactive = false;
+    if (auto it = std::find(filters.begin(), filters.end(), "-"); it != filters.end()) {
+        interactive = true;
+        filters.erase(it);
+    }
+    if (std::optional<std::string> msg = fails(breaking)) throw Cancelled{Cancelled::Kind::Rejected, *msg};
+    std::optional<std::string> msg = fails(filters);
+    if (msg) return msg;
+    if (interactive && !incomplete.any) {
+        while (true) {
+            std::string filename;
+            try {
+                filename = prepare_filename(info);
+            } catch (const Error &) {
+            }
+            to_screen("Download \"" + filename + "\"? (Y/n): ", true);
+            std::optional<std::string> reply = ctx_.io.read_line ? ctx_.io.read_line() : std::nullopt;
+            if (!reply) throw DownloadError{"EOF when reading a line"};
+            std::string r = trim(*reply);
+            std::transform(r.begin(), r.end(), r.begin(), [](unsigned char c) { return std::tolower(c); });
+            if (r == "y" || r.empty()) return std::nullopt;
+            if (r == "n") return "Skipping " + video_title;
+        }
+    }
+    return std::nullopt;
+}
+
+std::optional<std::string> Runner::check_filter(const Value &info, const Incomplete &incomplete) {
+    const std::string type = str_of(info.find("_type"), "video");
+    if (type == "playlist" || type == "multi_video") return std::nullopt;
+    /* MMRL cannot tell whether a URL entry is a single video, as yt-dlp's is_single_video can't for most sites. */
+    if (type == "url" || type == "url_transparent") return std::nullopt;
+
+    std::string video_title = "entry";
+    if (const Value *t = info.find("title")) video_title = python_str(*t);
+    else if (const Value *id = info.find("id")) video_title = python_str(*id);
+
+    if (const Value *title = info.find("title"); title && title->is_string()) {
+        if (const Value *m = param("matchtitle"); truthy(m)) {
+            if (!PyRegex("(?i)" + m->as_string()).search(title->as_string())) {
+                return "\"" + title->as_string() + "\" title did not match pattern \"" + m->as_string() + "\"";
+            }
+        }
+        if (const Value *r = param("rejecttitle"); truthy(r)) {
+            if (PyRegex("(?i)" + r->as_string()).search(title->as_string())) {
+                return "\"" + title->as_string() + "\" title matched reject pattern \"" + r->as_string() + "\"";
+            }
+        }
+    }
+    if (const Value *date = info.find("upload_date"); present(date) && date->is_string() && date->as_string().size() == 8) {
+        const std::string &d = date->as_string();
+        const std::string iso = d.substr(0, 4) + "-" + d.substr(4, 2) + "-" + d.substr(6, 2);
+        const Value *range = param("daterange");
+        if (range && range->is_array() && range->items().size() == 2) {
+            const std::string start = str_of(&range->items()[0]), end = str_of(&range->items()[1]);
+            if (iso < start || iso > end) return iso + " upload date is not in range " + start + " to " + end;
+        }
+    }
+    if (std::optional<double> views = num_of(info.find("view_count")); views && !info.find("view_count")->is_bool()) {
+        auto d = [](double x) { return std::to_string(static_cast<long long>(x)); };
+        if (std::optional<double> mn = num_of(param("min_views")); mn && *views < *mn) {
+            return "Skipping " + video_title + ", because it has not reached minimum view count (" + d(*views) + "/" + d(*mn) + ")";
+        }
+        if (std::optional<double> mx = num_of(param("max_views")); mx && *views > *mx) {
+            return "Skipping " + video_title + ", because it has exceeded the maximum view count (" + d(*views) + "/" + d(*mx) + ")";
+        }
+    }
+    if (std::optional<double> limit = num_of(param("age_limit"))) {
+        if (std::optional<double> content = num_of(info.find("age_limit")); content && *limit < *content) {
+            return "Skipping \"" + video_title + "\" because it is age restricted";
+        }
+    }
+    try {
+        return run_match_filter(info, incomplete);
+    } catch (const MatchTypeError &e) {
+        /* yt-dlp retries without incomplete=, which fails the same way. */
+        if (incomplete.any) return std::nullopt;
+        report_error(e.what());
+        return std::string("Skipping ") + video_title;
+    } catch (const Cancelled &) {
+        throw;
+    } catch (const Error &e) {
+        report_error(e.what());
+        return std::string("Skipping ") + video_title;
+    }
+}
+
+std::optional<std::string> Runner::match_entry(const Value &info, const Incomplete &incomplete, bool silent) {
+    std::optional<std::string> reason;
+    Cancelled::Kind kind;
+    bool breaking = false;
+    if (in_archive(info)) {
+        std::string r;
+        if (truthy(info.find("id"))) r += python_str(*info.find("id")) + ": ";
+        if (truthy(info.find("title"))) r += python_str(*info.find("title")) + " ";
+        reason = r + "has already been recorded in the archive";
+        kind = Cancelled::Kind::Existing;
+        breaking = flag("break_on_existing");
+    } else {
+        try {
+            reason = check_filter(info, incomplete);
+            kind = Cancelled::Kind::Rejected;
+            breaking = flag("break_on_reject");
+        } catch (const Cancelled &c) {
+            reason = c.message;
+            kind = c.kind;
+            breaking = truthy(param("match_filter"));
+        }
+    }
+    if (reason) {
+        if (!silent) to_screen("[download] " + *reason);
+        if (breaking) throw kind == Cancelled::Kind::Existing ? Cancelled::existing() : Cancelled::rejected();
+    }
+    return reason;
+}
+
+/* ---- Progress ---- */
+
+void Runner::progress_line(const std::string &text) {
+    if (flag("noprogress")) return;
+    if (flag("progress_with_newline")) {
+        write_out(text + "\n");
+        return;
+    }
+    if (ctx_.io.out_tty) {
+        write_out("\r\x1b[K" + text);
+        progress_printed_ = true;
+        return;
+    }
+    std::string padded = text;
+    if (progress_lastlength_ > text.size()) padded += std::string(progress_lastlength_ - text.size(), ' ');
+    progress_lastlength_ = text.size();
+    write_out("\r" + padded);
+    progress_printed_ = true;
+}
+
+void Runner::progress_end() {
+    if (!progress_open_) return;
+    progress_open_ = false;
+    if (flag("noprogress") || flag("progress_with_newline")) return;
+    if (!flag("quiet")) {
+        write_out("\n");
+    } else if (ctx_.io.out_tty) {
+        write_out("\r\x1b[K");
+    } else {
+        write_out("\r" + std::string(progress_lastlength_, ' ') + "\r");
+    }
+    progress_lastlength_ = 0;
+}
+
+std::string Runner::progress_text(const mmrl_progress &p, const std::string &default_template) {
+    const Value *templates = param("progress_template");
+    const Value *custom = templates && templates->is_object() ? templates->find("download") : nullptr;
+    if (!custom || !custom->is_string() || custom->as_string().empty()) return "[download] " + default_template;
+    Value progress = Value::object();
+    progress.set("status", Value::string(p.status == MMRL_PROGRESS_DOWNLOADING ? "downloading" : "finished"));
+    progress.set("filename", Value::string(p.filename ? p.filename : ""));
+    progress.set("downloaded_bytes", Value::integer(static_cast<std::int64_t>(p.downloaded_bytes)));
+    if (p.total_bytes) progress.set("total_bytes", Value::integer(static_cast<std::int64_t>(p.total_bytes)));
+    if (p.total_bytes_estimate) progress.set("total_bytes_estimate", Value::integer(static_cast<std::int64_t>(p.total_bytes_estimate)));
+    progress.set("elapsed", Value::number(p.elapsed));
+    progress.set("speed", p.speed >= 0 ? Value::number(p.speed) : Value());
+    progress.set("eta", p.eta >= 0 ? Value::number(p.eta) : Value());
+    if (p.fragment_index || p.fragment_count) {
+        progress.set("fragment_index", Value::integer(static_cast<std::int64_t>(p.fragment_index)));
+        if (p.fragment_count) progress.set("fragment_count", Value::integer(static_cast<std::int64_t>(p.fragment_count)));
+    }
+    progress.set("_default_template", Value::string(default_template));
+    Value root = Value::object();
+    root.set("info", progress_info_ ? *progress_info_ : Value::object());
+    root.set("progress", std::move(progress));
+    try {
+        return evaluate(custom->as_string(), root);
+    } catch (const Error &) {
+        return "[download] " + default_template;
+    }
+}
+
+void Runner::on_progress(const mmrl_progress &p) {
+    const std::string file = p.filename ? p.filename : "";
+    const bool same = progress_open_ && file == progress_file_ && p.stream_index == progress_stream_;
+    auto open = [&] {
+        progress_end();
+        progress_open_ = true;
+        progress_file_ = file;
+        progress_stream_ = p.stream_index;
+        progress_lastlength_ = 0;
+        progress_next_ = std::chrono::steady_clock::now();
+    };
+    auto finished_line = [&](bool with_time) {
+        if (flag("noprogress")) to_screen("[download] Download completed");
+        std::optional<double> total;
+        if (p.total_bytes || p.status == MMRL_PROGRESS_ALREADY_DOWNLOADED) total = static_cast<double>(p.total_bytes);
+        std::string t = "100%";
+        if (total) t += " of " + right(format_bytes(total), 10);
+        if (with_time) {
+            t += " in " + format_seconds(p.elapsed);
+            if (total && p.elapsed > 0) t += " at " + trim(format_speed(*total / p.elapsed));
+        }
+        progress_line(progress_text(p, t));
+        progress_end();
+    };
+    if (p.status == MMRL_PROGRESS_ALREADY_DOWNLOADED) {
+        progress_end();
+        to_screen("[download] " + file + " has already been downloaded");
+        open();
+        finished_line(false);
+        return;
+    }
+    if (!same) {
+        open();
+        to_screen("[download] Destination: " + file);
+    }
+    if (p.status == MMRL_PROGRESS_FINISHED) {
+        finished_line(true);
+        return;
+    }
+    if (std::optional<double> delta = num_of(param("progress_delta")); delta && *delta > 0) {
+        auto now = std::chrono::steady_clock::now();
+        if (now < progress_next_) return;
+        progress_next_ += std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(*delta));
+    }
+    std::optional<double> percent;
+    if (p.total_bytes) percent = 100.0 * static_cast<double>(p.downloaded_bytes) / static_cast<double>(p.total_bytes);
+    else if (p.total_bytes_estimate) percent = 100.0 * static_cast<double>(p.downloaded_bytes) / static_cast<double>(p.total_bytes_estimate);
+    else if (p.downloaded_bytes == 0) percent = 0;
+    const std::optional<double> speed = p.speed >= 0 ? std::optional<double>(p.speed) : std::nullopt;
+    const std::optional<double> eta = p.eta >= 0 ? std::optional<double>(p.eta) : std::nullopt;
+    std::string t;
+    if (p.total_bytes) {
+        t = format_percent(percent) + " of " + right(format_bytes(static_cast<double>(p.total_bytes)), 10) + " at " +
+            format_speed(speed) + " ETA " + trim(format_eta(eta));
+    } else if (p.total_bytes_estimate) {
+        t = format_percent(percent) + " of ~" + right(format_bytes(static_cast<double>(p.total_bytes_estimate)), 10) +
+            " at " + format_speed(speed) + " ETA " + trim(format_eta(eta));
+    } else {
+        t = right(format_bytes(static_cast<double>(p.downloaded_bytes)), 10) + " at " + format_speed(speed) + " (" +
+            format_seconds(p.elapsed) + ")";
+    }
+    if (p.fragment_index && p.fragment_count) {
+        t += " (frag " + std::to_string(p.fragment_index) + "/" + std::to_string(p.fragment_count) + ")";
+    } else if (p.fragment_index) {
+        t += " (frag " + std::to_string(p.fragment_index) + ")";
+    }
+    progress_line(progress_text(p, t));
+}
+
+/* ---- The steps ---- */
+
+std::optional<Value> Runner::extract_info(const std::string &url, const Value &extra) {
+    const std::string adapter = adapter_for(url);
+    to_screen("[" + adapter + "] Extracting URL: " + url);
+    mmrl_result *raw = nullptr;
+    if (mmrl_discover(instance_, url.c_str(), &raw) != MMRL_OK || !raw) {
+        std::string msg = mmrl_last_error(instance_);
+        if (msg.empty() || msg[0] != '[') msg = "[" + adapter + "] " + msg;
+        report_error(msg);
+        return std::nullopt;
+    }
+    ResultPtr result(raw);
+    return process_result(*result, extra);
+}
+
+std::optional<Value> Runner::process_result(const mmrl_result &result, const Value &extra) {
+    switch (mmrl_result_get_kind(&result)) {
+        case MMRL_RESULT_PLAYLIST: return process_playlist(result, extra);
+        case MMRL_RESULT_URL: return process_entry(result, extra);
+        case MMRL_RESULT_VIDEO:
+        default: return process_video(result, extra);
+    }
+}
+
+std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value &extra) {
+    if (mmrl_result_get_kind(&entry) != MMRL_RESULT_URL) return process_result(entry, extra);
+    const char *url = mmrl_result_url(&entry);
+    if (!url) return std::nullopt;
+    const Value *flat = param("extract_flat");
+    const bool is_flat = (flat && flat->is_bool() && flat->as_bool()) ||
+                         (flat && flat->is_string() && flat->as_string() == "in_playlist" && extra.find("playlist"));
+    if (is_flat) {
+        Value info = chain(result_info_json(entry), extra);
+        run_metadata("pre_process", info, true);
+        forced_printings(info, "", true);
+        if (flag("force_write_download_archive")) record_archive(info);
+        return result_info_json(entry);
+    }
+    return extract_info(url, extra);
+}
+
+Value playlist_infodict(const Value &info, bool strict, const Value &more = Value::object()) {
+    auto get = [&](const char *k) { return info.find(k) ? *info.find(k) : Value(); };
+    Value out = Value::object();
+    out.set("playlist_count", get("playlist_count"));
+    Value title = get("title");
+    out.set("playlist", truthy(&title) ? title : get("id"));
+    out.set("playlist_id", get("id"));
+    out.set("playlist_title", title);
+    out.set("playlist_uploader", get("uploader"));
+    out.set("playlist_uploader_id", get("uploader_id"));
+    out.set("playlist_channel", get("channel"));
+    out.set("playlist_channel_id", get("channel_id"));
+    out.set("playlist_webpage_url", get("webpage_url"));
+    for (const auto &[k, v] : more.members()) out.set(k, v);
+    if (strict) return out;
+    if (const std::string wp = str_of(info.find("webpage_url")); !wp.empty()) {
+        out.set("webpage_url", Value::string(wp));
+        out.set("webpage_url_basename", Value::string(url_basename(wp)));
+        out.set("webpage_url_domain", Value::string(get_domain(wp)));
+    }
+    out.set("playlist_index", Value::integer(0));
+    long long last = 0;
+    if (const Value *req = info.find("requested_entries"); req && req->is_array()) {
+        for (const Value &r : req->items()) last = std::max<long long>(last, r.as_int());
+    }
+    out.set("__last_playlist_index", Value::integer(last));
+    out.set("extractor", get("extractor"));
+    out.set("extractor_key", get("extractor_key"));
+    return out;
+}
+
+std::optional<Value> Runner::process_playlist(const mmrl_result &result, const Value &extra) {
+    (void)extra;
+    Value ie = result_info_json(result);
+    if (!ie.find("_type")) ie.set("_type", Value::string("playlist"));
+    const std::string webpage_url = str_of(ie.find("webpage_url"));
+    if (!webpage_url.empty() && playlist_urls_.count(webpage_url)) {
+        const Value *t = truthy(ie.find("title")) ? ie.find("title") : ie.find("id");
+        to_screen("[download] Skipping already downloaded playlist: " + (t ? python_str(*t) : std::string("None")));
+        return std::nullopt;
+    }
+    struct Level {
+        Runner &r;
+        explicit Level(Runner &runner, const std::string &url) : r(runner) {
+            ++r.playlist_level_;
+            r.playlist_urls_.insert(url);
+        }
+        ~Level() {
+            if (--r.playlist_level_ == 0) r.playlist_urls_.clear();
+        }
+    } level(*this, webpage_url);
+
+    const Value common = playlist_infodict(ie, true);
+    const std::string title = truthy(common.find("playlist")) ? python_str(*common.find("playlist")) : "<Untitled>";
+    if (match_entry(common, Incomplete::all())) return std::nullopt;
+    to_screen("[download] Downloading " + str_of(ie.find("_type"), "playlist") + ": " + title);
+
+    PlaylistPages pages(instance_, result, [this](const std::string &msg) { report_error(msg); });
+
+    /* PlaylistEntries.get_requested_items */
+    std::string spec = sparam("playlist_items");
+    long long pstart = 1;
+    if (std::optional<double> s = num_of(param("playliststart"))) pstart = static_cast<long long>(*s);
+    std::optional<long long> pend;
+    if (std::optional<double> e = num_of(param("playlistend")); e && *e != -1) pend = static_cast<long long>(*e);
+    if (spec.empty()) {
+        spec = std::to_string(pstart) + ":" + (pend ? std::to_string(*pend) : std::string());
+    } else if (pstart != 1 || pend) {
+        report_warning("Ignoring playliststart and playlistend because playlistitems was given", true);
+    }
+    std::vector<PlaylistItem> items;
+    try {
+        items = parse_playlist_items(spec);
+    } catch (const std::exception &e) {
+        report_error(e.what());
+        return std::nullopt;
+    }
+    std::vector<std::pair<long long, const mmrl_result *>> entries;
+    std::set<long long> seen;
+    bool stop = false;
+    for (const PlaylistItem &item : items) {
+        if (stop) break;
+        long long step = 1, start = 0;
+        double end = 0;
+        std::optional<long long> istart = item.is_slice ? item.start : std::optional<long long>(item.index);
+        std::optional<double> iend = item.is_slice ? item.end : std::optional<double>(static_cast<double>(item.index));
+        if (item.is_slice && item.step) step = *item.step;
+        auto len = [&] { return static_cast<long long>(pages.size()); };
+        if (!istart) start = step > 0 ? 0 : len() - 1;
+        else start = *istart >= 0 ? *istart - 1 : len() + *istart;
+        if (!iend) end = step < 0 ? 0 : std::numeric_limits<double>::infinity();
+        else end = *iend >= 0 ? *iend - 1 : static_cast<double>(len()) + *iend;
+        end += step > 0 ? 1 : -1;
+        for (long long i = start; step > 0 ? static_cast<double>(i) < end : static_cast<double>(i) > end; i += step) {
+            if (i < 0) {
+                if (step < 0) break;
+                continue;
+            }
+            const mmrl_result *e = pages.get(static_cast<std::size_t>(i));
+            if (!e) {
+                if (step > 0) break;
+                continue;
+            }
+            if (!seen.insert(i + 1).second) continue;
+            entries.emplace_back(i + 1, e);
+            try {
+                if (!flag("lazy_playlist")) match_entry(result_info_json(*e), Incomplete::all(), true);
+            } catch (const Cancelled &c) {
+                if (c.kind != Cancelled::Kind::MaxDownloads) {
+                    stop = true;
+                    break;
+                }
+                throw;
+            }
+        }
+    }
+    const long long n_entries = static_cast<long long>(entries.size());
+    /* --lazy-playlist: yt-dlp doesn't count the entries first, so it says N/A. */
+    const bool lazy = flag("lazy_playlist");
+    const std::string n_entries_text = lazy ? "N/A" : std::to_string(n_entries);
+    Value requested = Value::array();
+    for (const auto &e : entries) requested.push(Value::integer(e.first));
+    ie.set("requested_entries", lazy ? Value() : requested);
+    if (!truthy(ie.find("playlist_count")) && pages.exhausted()) {
+        ie.set("playlist_count", Value::integer(static_cast<std::int64_t>(pages.size())));
+    }
+    Value more = Value::object();
+    more.set("n_entries", lazy ? Value() : Value::integer(n_entries));
+    const Value pl_extra = playlist_infodict(ie, false, more);
+
+    if (lazy) {
+        if (flag("playlistreverse") || flag("playlistrandom"))
+            report_warning("playlistreverse and playlistrandom are not supported with lazy_playlist", true);
+    } else if (flag("playlistreverse")) {
+        std::reverse(entries.begin(), entries.end());
+    } else if (flag("playlistrandom")) {
+        for (std::size_t i = entries.size(); i > 1; --i) {
+            double r = ctx_.io.random ? ctx_.io.random() : 0;
+            std::size_t j = static_cast<std::size_t>(r * static_cast<double>(i));
+            std::swap(entries[i - 1], entries[std::min(j, i - 1)]);
+        }
+    }
+    std::string count_note;
+    if (present(ie.find("playlist_count"))) count_note = " of " + python_str(*ie.find("playlist_count"));
+    to_screen("[" + str_of(ie.find("extractor"), mmrl_result_adapter(&result) ? mmrl_result_adapter(&result) : "generic") +
+              "] Playlist " + title + ": Downloading " + n_entries_text + " items" + count_note);
+
+    long long failures = 0;
+    double max_failures = std::numeric_limits<double>::infinity();
+    if (std::optional<double> m = num_of(param("skip_playlist_after_errors")); m && *m > 0) max_failures = *m;
+    Value processed = Value::array();
+    Value processed_index = Value::array();
+    for (std::size_t i = 0; i < entries.size(); ++i) {
+        const auto &[index, entry] = entries[i];
+        Value pos = Value::object();
+        pos.set("n_entries", lazy ? Value() : Value::integer(n_entries));
+        pos.set("playlist_index", Value::integer(index));
+        pos.set("playlist_autonumber", Value::integer(static_cast<std::int64_t>(i + 1)));
+        Value entry_copy = chain(result_info_json(*entry), chain(pos, common));
+        if (match_entry(entry_copy, Incomplete::all())) continue;
+        to_screen("[download] Downloading item " + std::to_string(i + 1) + " of " + n_entries_text);
+        Value entry_extra = Value::object();
+        entry_extra.set("playlist_index", Value::integer(index));
+        entry_extra.set("playlist_autonumber", Value::integer(static_cast<std::int64_t>(i + 1)));
+        entry_extra = chain(entry_extra, pl_extra);
+        std::optional<Value> r = process_entry(*entry, entry_extra);
+        if (!r) ++failures;
+        if (static_cast<double>(failures) >= max_failures) {
+            report_error("Skipping the remaining entries in playlist \"" + title + "\" since " + std::to_string(failures) +
+                         " items failed extraction");
+            break;
+        }
+        processed.push(r ? *r : Value());
+        processed_index.push(Value::integer(index));
+    }
+    ie.set("entries", processed);
+    ie.set("requested_entries", processed_index);
+    if (const Value *count = ie.find("playlist_count"); count && count->is_number()) {
+        bool full = static_cast<long long>(processed_index.items().size()) == count->as_int();
+        for (std::size_t i = 0; full && i < processed_index.items().size(); ++i) {
+            full = processed_index.items()[i].as_int() == static_cast<long long>(i + 1);
+        }
+        if (full) ie.erase("requested_entries");
+    }
+    forceprint("playlist", ie);
+    to_screen("[download] Finished downloading playlist: " + title);
+    return ie;
+}
+
+std::optional<Value> Runner::process_video(const mmrl_result &result, const Value &extra_in) {
+    ++num_videos_;
+    /* process_video_result: a video outside any playlist says so. */
+    Value extra = extra_in;
+    if (!extra.find("playlist")) {
+        extra.set("playlist", Value());
+        extra.set("playlist_index", Value());
+    }
+    Value info = chain(result_info_json(result), extra);
+    run_metadata("pre_process", info, false);
+    forceprint("pre_process", info);
+    if (match_entry(info, Incomplete::formats())) return info;
+    run_metadata("after_filter", info, false);
+    forceprint("after_filter", info);
+
+    const std::string id = python_str(info.find("id") ? *info.find("id") : Value());
+    const std::string extractor = str_of(info.find("extractor"), mmrl_result_adapter(&result) ? mmrl_result_adapter(&result) : "generic");
+    if (flag("listformats") || flag("listsubtitles") || flag("list_thumbnails")) {
+        report_warning("mmrl cannot list formats, subtitles or thumbnails yet", true);
+    }
+    if (sparam("simulate") == "list_only") {
+        forced_printings(info, "", true);
+        return info;
+    }
+
+    mmrl_selection *raw = nullptr;
+    mmrl_status st = mmrl_select_formats(instance_, &result, &select_, &raw);
+    if (st == MMRL_ERR_NO_FORMAT) {
+        if (flag("ignore_no_formats_error")) {
+            /* yt-dlp goes on with no format: printing works, downloading fails. */
+            report_warning("Requested format is not available");
+            if (match_entry(info, Incomplete::none())) return info;
+            ++num_downloads_;
+            std::string filename;
+            try {
+                filename = prepare_filename(info);
+            } catch (const Error &) {
+            }
+            info.set("_filename", Value::string(filename));
+            forced_printings(info, filename, true);
+            if (flag("simulate")) return info;
+            report_error("[" + extractor + "] " + id + ": No video formats found!");
+            return std::nullopt;
+        }
+        report_error("[" + extractor + "] " + id + ": Requested format is not available. Use --list-formats for a list of available formats");
+        return std::nullopt;
+    }
+    if (st != MMRL_OK || !raw) {
+        report_error(mmrl_last_error(instance_));
+        return std::nullopt;
+    }
+    SelectionPtr selection(raw);
+    Value final_info;
+    if (!read_json(selection->json, final_info) || !final_info.is_object()) final_info = info;
+    add_extra_info(final_info, extra);
+    /* yt-dlp keeps one epoch for a video once a template has used it. */
+    const long long epoch = ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr));
+    if (!final_info.find("epoch")) final_info.set("epoch", Value::integer(epoch));
+    for (auto &d : selection->downloads) {
+        add_extra_info(d.info, extra);
+        if (!d.info.find("epoch")) d.info.set("epoch", Value::integer(epoch));
+    }
+    /* The 'video' stage runs here, once, so that what is printed matches what is downloaded. */
+    if (selection->metadata_actions) {
+        auto rest = std::make_shared<std::vector<MetadataAction>>();
+        for (const MetadataAction &a : *selection->metadata_actions) {
+            if (a.when != "video") rest->push_back(a);
+        }
+        selection->metadata_actions = rest;
+    }
+
+    std::string ids;
+    for (const auto &d : selection->downloads) ids += (ids.empty() ? "" : ", ") + d.format_id;
+    to_screen("[info] " + id + ": Downloading " + std::to_string(selection->downloads.size()) + " format(s): " + ids);
+
+    bool max_reached = false;
+    std::set<Archive> archive_flags;
+    std::vector<Value> processed(selection->downloads.size());
+    for (std::size_t i = 0; i < selection->downloads.size(); ++i) {
+        try {
+            archive_flags.insert(process_info(*selection, i, processed[i]));
+        } catch (const Cancelled &c) {
+            if (c.kind != Cancelled::Kind::MaxDownloads) throw;
+            archive_flags.insert(Archive::Yes);
+            max_reached = true;
+            break;
+        }
+    }
+    if (archive_flags.count(Archive::Yes) && !archive_flags.count(Archive::No)) record_archive(final_info);
+
+    /* requested_downloads with what each download added. */
+    if (Value *req = final_info.find("requested_downloads"); req && req->is_array()) {
+        for (std::size_t i = 0; i < req->items().size() && i < processed.size(); ++i) {
+            if (!processed[i].is_object()) continue;
+            for (const auto &[k, v] : processed[i].members()) {
+                const Value *top = final_info.find(k);
+                std::string a, b;
+                if (top) write_json(*top, a);
+                write_json(v, b);
+                if (!top || a != b) req->items()[i].set(k, v);
+            }
+        }
+    }
+    forceprint("after_video", final_info);
+    if (max_reached) throw Cancelled::max_downloads();
+    return final_info;
+}
+
+Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t index, Value &processed) {
+    Value info = selection.downloads[index].info;
+    if (!info.find("format") && info.find("ext")) info.set("format", *info.find("ext"));
+    if (match_entry(info, Incomplete::none())) return Archive::Ignore;
+    run_metadata("video", info, true);
+    ++num_downloads_;
+    std::string full_filename;
+    try {
+        full_filename = prepare_filename(info);
+    } catch (const Error &e) {
+        report_error(std::string("Error in output template: ") + e.what());
+        return Archive::No;
+    }
+    if (!naming_.paths.empty() || !naming_.home.empty()) {
+        if (std::filesystem::path(path_from_utf8(full_filename)).is_absolute() &&
+            truthy(param("paths"))) {
+            report_warning("--paths is ignored since an absolute path is given in output template", true);
+        }
+    }
+    info.set("_filename", Value::string(full_filename));
+    forced_printings(info, full_filename, !info.find("format"));
+    processed = info;
+    auto check_max = [&] {
+        if (std::optional<double> m = num_of(param("max_downloads")); m && static_cast<double>(num_downloads_) >= *m) {
+            throw Cancelled::max_downloads();
+        }
+    };
+    const Archive forced = flag("force_write_download_archive") ? Archive::Yes : Archive::No;
+    if (flag("simulate")) {
+        check_max();
+        return forced;
+    }
+    /* The library names the file from these fields too; yt-dlp keeps them out of the info itself. */
+    Value for_download = info;
+    prepare_for_template(for_download);
+    selection.downloads[index].info = for_download;
+    progress_info_ = &selection.downloads[index].info;
+
+    if (!flag("skip_download")) {
+        double lo = num_of(param("sleep_interval")).value_or(0), hi = num_of(param("max_sleep_interval")).value_or(0);
+        double interval = hi > 0 ? lo + (ctx_.io.random ? ctx_.io.random() : 0) * (hi - lo) : lo;
+        if (interval > 0) {
+            char buf[64];
+            std::snprintf(buf, sizeof buf, "%.2f", interval);
+            to_screen(std::string("[download] Sleeping ") + buf + " seconds ...");
+            if (ctx_.io.sleep) ctx_.io.sleep(interval);
+        }
+    }
+    mmrl_download *raw = nullptr;
+    mmrl_status st = mmrl_download_selection(instance_, &selection, index, &download_, &raw);
+    progress_end();
+    progress_info_ = nullptr;
+    if (st != MMRL_OK || !raw) {
+        std::string msg = mmrl_last_error(instance_);
+        if (st == MMRL_ERR_FETCH || st == MMRL_ERR_LIMIT) msg = "unable to download video data: " + msg;
+        report_error(msg);
+        return Archive::No;
+    }
+    DownloadPtr download(raw);
+    for (const char *key : {"autonumber", "video_autonumber"}) {
+        if (!info.find(key)) download->info.erase(key);
+    }
+    Archive result = forced;
+    if (download->skipped) {
+        processed = download->info;
+    } else {
+        Value before = download->info;
+        if (!before.find("filepath")) before.set("filepath", Value::string(download->filename));
+        forceprint("post_process", before);
+        st = mmrl_postprocess(instance_, download.get(), &pp_);
+        if (st != MMRL_OK) {
+            std::string msg = mmrl_last_error(instance_);
+            report_error(st == MMRL_ERR_POSTPROCESS ? "Postprocessing: " + msg : msg);
+            processed = download->info;
+            return Archive::No;
+        }
+        Value after = download->info;
+        if (!after.find("filepath")) after.set("filepath", Value::string(download->filename));
+        forceprint("after_move", after);
+        processed = after;
+        result = Archive::Yes;
+    }
+    check_max();
+    return result;
+}
+
+int Runner::run() {
+    const std::vector<std::string> &urls = opts_.urls;
+    build_options();
+    const std::string outtmpl = naming_.templates["default"];
+    std::optional<double> max_downloads = num_of(param("max_downloads"));
+    if (urls.size() > 1 && outtmpl != "-" && outtmpl.find('%') == std::string::npos && !(max_downloads && *max_downloads == 1)) {
+        to_stderr("ERROR: Fixed output name but more than one file to download: " + outtmpl);
+        return 1;
+    }
+    if (!create_instance()) return 1;
+    load_archive();
+    try {
+        for (const std::string &url : urls) {
+            try {
+                std::optional<Value> res = extract_info(url, Value::object());
+                if (res && flag("dump_single_json")) to_stdout(python_json(sanitize(*res)));
+            } catch (const Cancelled &c) {
+                to_screen("[info] " + c.message);
+                if (!flag("break_per_url")) throw;
+                num_downloads_ = 0;
+            }
+        }
+    } catch (const Cancelled &) {
+        to_screen("Aborting remaining downloads");
+        return 101;
+    } catch (const DownloadError &) {
+        return 1;
+    }
+    return retcode_;
+}
+
+}  // namespace
+
+int run_downloads(const ParsedOptions &opts, RunContext &context) {
+    Runner runner(opts, context);
+    return runner.run();
+}
+
+}  // namespace mmrl::cli

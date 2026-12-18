@@ -39,6 +39,9 @@ std::string sanitize_path(std::string_view s, bool windows);
 std::string python_str(const Value &v);
 std::string python_repr(const Value &v);
 
+/* Python's json.dumps(v, ensure_ascii=ensure_ascii, indent=indent or None). */
+std::string python_json(const Value &v, bool ensure_ascii = true, int indent = 0);
+
 }  // namespace mmrl
 
 #endif

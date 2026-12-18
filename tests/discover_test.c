@@ -326,22 +326,22 @@ static void test_generic(void) {
     if (r) CHECK(media_is(r, 0, MMRL_MEDIA_VIDEO, "https://static.generic.example/assets/v.webm", "http", "webm", NULL, 0, 0));
     mmrl_result_free(r);
 
-    r = generic(instance, "https://generic.example/media/song.mp3", "song.mp3", 1);
+    r = generic(instance, "https://generic.example/media/song.mp3", "song", 1);
     if (r) CHECK(media_is(r, 0, MMRL_MEDIA_AUDIO, "https://generic.example/media/song.mp3", "http", "mp3", "audio/mpeg", 0, 0));
     mmrl_result_free(r);
 
-    r = generic(instance, "https://generic.example/media/list.m3u8", "list.m3u8", 1);
+    r = generic(instance, "https://generic.example/media/list.m3u8", "list", 1);
     if (r) {
         CHECK(media_is(r, 0, MMRL_MEDIA_VIDEO, "https://generic.example/media/list.m3u8", "hls", "m3u8",
                        "application/vnd.apple.mpegurl", 0, 0));
     }
     mmrl_result_free(r);
 
-    r = generic(instance, "https://generic.example/media/manifest.mpd", "manifest.mpd", 1);
+    r = generic(instance, "https://generic.example/media/manifest.mpd", "manifest", 1);
     if (r) CHECK(str_eq(mmrl_result_media(r, 0)->protocol, "dash"));
     mmrl_result_free(r);
 
-    r = generic(instance, "https://generic.example/media/photo.jpg", "photo.jpg", 1);
+    r = generic(instance, "https://generic.example/media/photo.jpg", "photo", 1);
     if (r) CHECK(mmrl_result_media(r, 0)->kind == MMRL_MEDIA_IMAGE);
     mmrl_result_free(r);
 
@@ -367,7 +367,7 @@ static void test_manifests(void) {
     if (!instance) return;
 
     /* A master playlist straight from a link: its variants, its audio group and its subtitles. */
-    r = generic(instance, "https://generic.example/media/master.m3u8", "master.m3u8", 3);
+    r = generic(instance, "https://generic.example/media/master.m3u8", "master", 3);
     if (r) {
         CHECK(str_eq(mmrl_result_media(r, 0)->format_id, "hls-aud-Main"));
         CHECK(mmrl_result_media(r, 0)->kind == MMRL_MEDIA_AUDIO);
@@ -387,7 +387,7 @@ static void test_manifests(void) {
     mmrl_result_free(r);
 
     /* A DASH manifest: segment templates become fragment lists. */
-    r = generic(instance, "https://generic.example/media/dash/stream.mpd", "stream.mpd", 2);
+    r = generic(instance, "https://generic.example/media/dash/stream.mpd", "stream", 2);
     if (r) {
         CHECK(media_is(r, 0, MMRL_MEDIA_VIDEO, "https://generic.example/media/dash/stream.mpd", "dash", "mp4", NULL, 1280, 720));
         CHECK(media_is(r, 1, MMRL_MEDIA_AUDIO, "https://generic.example/media/dash/stream.mpd", "dash", "m4a", NULL, 0, 0));
@@ -669,7 +669,7 @@ static void test_playlists(void) {
     CHECK(number_is(entry, "duration", 60));
     CHECK(mmrl_result_entry(page1, 3) == NULL);
     CHECK(json_has(page1, "\"entries\": [{\"_type\": \"url\", \"url\": \"https://catalog.example/video/1\", \"ie_key\": \"Catalog\", "
-                          "\"id\": \"1\", \"title\": \"Catalog video 1\", \"duration\": 60.0"));
+                          "\"id\": \"1\", \"title\": \"Catalog video 1\", \"duration\": 60"));
     CHECK(json_has(page1, "\"_type\": \"playlist\"}"));
     CHECK(json_has(mmrl_result_entry(page1, 1), "{\"_type\": \"url\""));
 
@@ -848,7 +848,7 @@ static void test_format_selection(void) {
     CHECK(json_has(result, "\"dynamic_range\": \"HDR10\""));
     CHECK(json_has(result, "\"has_drm\": true"));
     CHECK(json_has(result, "\"preference\": -2000.0"));
-    CHECK(json_has(result, "\"filesize_approx\": 51200000"));
+    CHECK(json_has(result, "\"filesize_approx\": 50000000"));
     CHECK(json_has(result, "\"formats\": [{\"format_id\": \"hdr\""));
 
     /* The default: best video with the best audio, or the best single file. */

@@ -3,9 +3,17 @@
  * configuration files.
  */
 #include "cli.hpp"
+#include "run.hpp"
 
+#include <chrono>
+#include <cstdio>
 #include <cstdlib>
+#include <ctime>
+#include <filesystem>
 #include <iostream>
+#include <memory>
+#include <random>
+#include <thread>
 #include <string>
 #include <vector>
 
@@ -16,6 +24,8 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 #endif
+
+namespace fs = std::filesystem;
 
 namespace {
 
@@ -54,6 +64,79 @@ int terminal_width() {
     return 80;
 }
 
+bool stdout_is_terminal() {
+#ifdef _WIN32
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    if (!GetConsoleMode(h, &mode)) return false;
+    /* Progress lines use "\r" and ESC[K, as yt-dlp's do. */
+    return SetConsoleMode(h, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
+#else
+    return isatty(STDOUT_FILENO) != 0;
+#endif
+}
+
+/* An empty directory that is removed when the run ends, for a build with no adapters beside it. */
+struct EmptyDir {
+    std::string path;
+    EmptyDir() {
+        std::error_code ec;
+        std::random_device rd;
+        for (int i = 0; i < 8 && path.empty(); ++i) {
+            fs::path p = fs::temp_directory_path(ec) / ("mmrl-adapters-" + std::to_string(rd()));
+            if (!ec && fs::create_directory(p, ec)) path = p.u8string();
+        }
+    }
+    ~EmptyDir() {
+        std::error_code ec;
+        if (!path.empty()) fs::remove(fs::u8path(path), ec);
+    }
+};
+
+}  // namespace
+
+namespace {
+
+int run(const mmrl::cli::ParsedOptions &r, const mmrl::cli::Environment &env) {
+    using namespace mmrl::cli;
+    RunContext ctx;
+    std::unique_ptr<EmptyDir> empty;
+    if (std::optional<std::string> dir = env.getenv("MMRL_ADAPTER_DIR"); dir && !dir->empty()) {
+        std::error_code ec;
+        fs::path p = fs::absolute(fs::u8path(*dir), ec);
+        ctx.adapter_dir = ec ? *dir : p.u8string();
+    } else {
+        fs::path p = fs::u8path(env.executable_dir) / "adapters";
+        std::error_code ec;
+        if (fs::is_directory(p, ec)) {
+            ctx.adapter_dir = p.u8string();
+        } else {
+            empty = std::make_unique<EmptyDir>();
+            ctx.adapter_dir = empty->path;
+        }
+    }
+    ctx.io.out = [](const std::string &s) {
+        std::fwrite(s.data(), 1, s.size(), stdout);
+        std::fflush(stdout);
+    };
+    ctx.io.err = [](const std::string &s) {
+        std::fflush(stdout);
+        std::fwrite(s.data(), 1, s.size(), stderr);
+        std::fflush(stderr);
+    };
+    ctx.io.out_tty = stdout_is_terminal();
+    ctx.io.sleep = [](double seconds) { std::this_thread::sleep_for(std::chrono::duration<double>(seconds)); };
+    auto engine = std::make_shared<std::mt19937_64>(std::random_device{}());
+    ctx.io.random = [engine] { return std::uniform_real_distribution<double>(0.0, 1.0)(*engine); };
+    ctx.io.read_line = []() -> std::optional<std::string> {
+        std::string line;
+        if (!std::getline(std::cin, line)) return std::nullopt;
+        return line;
+    };
+    ctx.io.now = [] { return static_cast<long long>(std::time(nullptr)); };
+    return run_downloads(r, ctx);
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -80,8 +163,7 @@ int main(int argc, char **argv) {
             std::cerr << parser->usage_error("You must provide at least one URL.\nType mmrl --help to see a list of all options.");
             return 2;
         }
-        std::cerr << "ERROR: mmrl reads these options, but downloading from the command line is not ready yet\n";
-        return 1;
+        return run(r, env);
     } catch (const UsageError &e) {
         std::cerr << e.message;
         return 2;

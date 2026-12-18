@@ -1,0 +1,77 @@
+-- The "localsite" site for the mmrl command's run tests. It mirrors
+-- tests/tools/ytdlp_plugins/yt_dlp_plugins/extractor/localsite.py, the
+-- same site written as a yt-dlp extractor, so both programs see the same
+-- videos and playlists. It fetches nothing; every answer is built from the URL.
+
+local BASE = "http://localhost:18765"
+
+local function video(id)
+  local n = 0
+  for i = 1, #id do n = n + id:byte(i) end
+  local media = {
+    { kind = "video", url = BASE .. "/media/" .. id .. ".mp4", format_id = "sd", ext = "mp4",
+      vcodec = "avc1.42001E", acodec = "mp4a.40.2", width = 640, height = 360, bitrate_kbps = 600 },
+  }
+  if id == "multi" then
+    media[2] = { kind = "video", url = BASE .. "/media/multi-hd.webm", format_id = "hd", ext = "webm",
+      vcodec = "vp9", acodec = "opus", width = 1280, height = 720, bitrate_kbps = 1500 }
+  end
+  if id == "broken" then media[1].url = BASE .. "/media/none.mp4" end
+  return {
+    id = id,
+    title = "Video " .. id,
+    uploader = "Local Uploader",
+    upload_date = string.format("2023%02d%02d", n % 12 + 1, n % 28 + 1),
+    duration = 30 + n % 600,
+    view_count = n * 10,
+    age_limit = id == "adult" and 18 or 0,
+    media = media,
+  }
+end
+
+local PLAYLISTS = {
+  one = { "a", "b", "c" },
+  two = { "d", "e", "multi", "f" },
+  mixed = { "a", "broken", "c" },
+}
+
+local function entries(ids, from, to)
+  local out = {}
+  for i = from, to do
+    local id = ids[i]
+    out[#out + 1] = { type = "url", url = BASE .. "/site/v/" .. id, id = id, title = "Video " .. id }
+  end
+  return out
+end
+
+return {
+  name = "localsite",
+  hosts = { "localhost" },
+
+  extract = function(url)
+    local path = url:match("^http://localhost:18765(/.*)$")
+    if not path then return nil end
+    local id = path:match("^/site/v/([%w]+)$")
+    if id then return video(id) end
+    local name = path:match("^/site/pl/([%w]+)$")
+    local ids = name and PLAYLISTS[name]
+    if ids then
+      local result = { type = "playlist", id = "PL" .. name, title = "Playlist " .. name, uploader = "Local Uploader",
+        entries = entries(ids, 1, #ids) }
+      if name == "two" then
+        -- Two pages, so the run reads the second one only when it needs it.
+        result.entries = entries(ids, 1, 2)
+        result.next_page = "two:3"
+        result.playlist_count = #ids
+      end
+      return result
+    end
+    return nil
+  end,
+
+  page = function(token)
+    local name, from = token:match("^(%w+):(%d+)$")
+    local ids = PLAYLISTS[name]
+    return { type = "playlist", entries = entries(ids, tonumber(from), #ids) }
+  end,
+}

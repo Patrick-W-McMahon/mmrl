@@ -1,0 +1,321 @@
+/*
+ * Checks the mmrl command's run loop against yt-dlp's own runs
+ * (tests/tools/gen_cli_run_vectors.py). Both read the same small site: a
+ * Lua adapter here (tests/fixtures/cli_site) and a matching yt-dlp plugin
+ * there, with media files whose bytes both sides make the same way. Each
+ * case compares the exit status, standard output, standard error, and the
+ * files left in the directory.
+ */
+#include "cli.hpp"
+#include "run.hpp"
+#include "value.hpp"
+
+#include <algorithm>
+#include <cstdio>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <regex>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using mmrl::Value;
+namespace cli = mmrl::cli;
+namespace fs = std::filesystem;
+
+namespace {
+
+const char *const BASE = "http://localhost:18765";
+
+/* A media file's bytes, made as the generator makes them. */
+std::string media(const std::string &name) {
+    unsigned s = 0;
+    for (unsigned char c : name) s += c;
+    std::size_t size = 2000 + (s * 37u) % 6000;
+    std::string out(size, '\0');
+    for (std::size_t i = 0; i < size; ++i) out[i] = static_cast<char>((i * 7 + s) & 255);
+    return out;
+}
+
+const char *request_header(const mmrl_fetch_sink *sink, const char *name) {
+    std::size_t n = mmrl_fetch_sink_request_header_count(sink);
+    for (std::size_t i = 0; i < n; ++i) {
+        const char *h = mmrl_fetch_sink_request_header_name(sink, i);
+        std::string a(h), b(name);
+        std::transform(a.begin(), a.end(), a.begin(), ::tolower);
+        std::transform(b.begin(), b.end(), b.begin(), ::tolower);
+        if (a == b) return mmrl_fetch_sink_request_header_value(sink, i);
+    }
+    return nullptr;
+}
+
+/* The generator's web server. */
+mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
+    std::string u(url);
+    std::string prefix = std::string(BASE) + "/media/";
+    std::string name = u.substr(u.rfind('/') + 1);
+    if (u.compare(0, prefix.size(), prefix) != 0 || name == "none.mp4") {
+        mmrl_fetch_sink_set_status(sink, 404);
+        mmrl_fetch_sink_add_header(sink, "Content-Length", "0");
+        return MMRL_OK;
+    }
+    std::string body = media(name);
+    std::size_t start = 0, end = body.size() - 1;
+    const char *range = request_header(sink, "Range");
+    std::cmatch m;
+    static const std::regex range_re("bytes=(\\d+)-(\\d*)");
+    if (range && std::regex_search(range, m, range_re)) {
+        start = std::stoul(m[1].str());
+        if (m[2].length()) end = std::min(end, static_cast<std::size_t>(std::stoul(m[2].str())));
+        mmrl_fetch_sink_set_status(sink, 206);
+        std::string cr = "bytes " + std::to_string(start) + "-" + std::to_string(end) + "/" + std::to_string(body.size());
+        mmrl_fetch_sink_add_header(sink, "Content-Range", cr.c_str());
+    } else {
+        mmrl_fetch_sink_set_status(sink, 200);
+    }
+    std::string type = name.size() > 5 && name.substr(name.size() - 5) == ".webm" ? "video/webm" : "video/mp4";
+    mmrl_fetch_sink_add_header(sink, "Content-Type", type.c_str());
+    mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(end - start + 1).c_str());
+    if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0)
+        return mmrl_fetch_sink_write(sink, body.data() + start, end - start + 1);
+    return MMRL_OK;
+}
+
+std::string replace_all(std::string s, const std::string &from, const std::string &to) {
+    if (from.empty()) return s;
+    for (std::size_t p = 0; (p = s.find(from, p)) != std::string::npos; p += to.size()) s.replace(p, from.size(), to);
+    return s;
+}
+
+/* The generator's normalize(). */
+std::vector<std::string> normalize(std::string text, const std::vector<std::string> &dirs) {
+    for (const auto &d : dirs) text = replace_all(text, d, "{DIR}");
+#ifdef _WIN32
+    /* The vectors come from Linux: compare paths with forward slashes. */
+    text = replace_all(text, "\\\\", "/");
+    text = replace_all(text, "\\", "/");
+#endif
+    static const std::regex progress(R"(^\[download\] +(\d+\.\d+%|  N/A%|[\d.]+[KMGTPEZY]?i?B at|N/A at) )");
+    static const std::regex elapsed(R"( in \d\d:\d\d:\d\d( at .*)?$)");
+    static const std::regex epoch(R"("epoch": \d+)");
+    static const std::regex version(R"("_version": \{[^{}]*\})");
+    static const std::regex agent(R"("User-Agent": "[^"]*")");
+    static const std::regex sleeping(R"(\[download\] Sleeping \d+\.\d+ seconds)");
+    std::vector<std::string> out;
+    std::size_t pos = 0;
+    while (true) {
+        std::size_t nl = text.find('\n', pos);
+        std::string line = text.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos);
+        if (line.find('\r') != std::string::npos) {
+            std::vector<std::string> parts;
+            std::size_t q = 0;
+            while (true) {
+                std::size_t r = line.find('\r', q);
+                std::string part = line.substr(q, r == std::string::npos ? std::string::npos : r - q);
+                if (part.find_first_not_of(" \t\f\v") != std::string::npos) parts.push_back(part);
+                if (r == std::string::npos) break;
+                q = r + 1;
+            }
+            line = parts.empty() ? "" : parts.back();
+        }
+        while (!line.empty() && std::isspace(static_cast<unsigned char>(line.back()))) line.pop_back();
+        if (!std::regex_search(line, progress)) {
+            line = std::regex_replace(line, elapsed, " in T");
+            line = std::regex_replace(line, epoch, "\"epoch\": 0");
+            line = std::regex_replace(line, version, "\"_version\": {}");
+            line = std::regex_replace(line, agent, "\"User-Agent\": \"UA\"");
+            line = std::regex_replace(line, sleeping, "[download] Sleeping N seconds");
+            out.push_back(line);
+        }
+        if (nl == std::string::npos) break;
+        pos = nl + 1;
+    }
+    while (!out.empty() && out.back().empty()) out.pop_back();
+    return out;
+}
+
+std::string read_all(const fs::path &p) {
+    std::ifstream in(p, std::ios::binary);
+    return std::string(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+}
+
+std::string json(const Value &v) {
+    std::string s;
+    mmrl::write_json(v, s);
+    return s;
+}
+
+std::string show_lines(const std::vector<std::string> &lines) {
+    std::string s;
+    for (const auto &l : lines) s += "    " + l + "\n";
+    return s;
+}
+
+int failures = 0;
+
+void fail(const std::string &args, const std::string &what) {
+    ++failures;
+    std::cerr << "FAIL [" << args << "]\n" << what << "\n";
+}
+
+/*
+ * A JSON line in a form both sides can be compared in: keys sorted, numbers
+ * compared by value (an adapter's 127 and an extractor's 127.0 are the
+ * same), and without what mmrl leaves out on purpose: yt-dlp's private
+ * "__" fields and http_headers (see the 7b notes in docs/roadmap.md).
+ */
+void canonical(const Value &v, std::string &out) {
+    switch (v.type()) {
+    case Value::Type::Object: {
+        std::vector<std::pair<std::string, const Value *>> members;
+        for (const auto &m : v.members()) {
+            if (m.first.compare(0, 2, "__") == 0 || m.first == "http_headers") continue;
+            members.emplace_back(m.first, &m.second);
+        }
+        std::sort(members.begin(), members.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
+        out += '{';
+        for (const auto &m : members) {
+            out += json(Value::string(m.first)) + ':';
+            canonical(*m.second, out);
+            out += ',';
+        }
+        out += '}';
+        break;
+    }
+    case Value::Type::Array:
+        out += '[';
+        for (const auto &item : v.items()) {
+            canonical(item, out);
+            out += ',';
+        }
+        out += ']';
+        break;
+    case Value::Type::Int:
+    case Value::Type::Double: {
+        char buf[64];
+        std::snprintf(buf, sizeof buf, "%.12g", v.as_double());
+        out += buf;
+        break;
+    }
+    default: out += json(v);
+    }
+}
+
+std::string comparable(const std::string &line) {
+    if (line.empty() || line[0] != '{') return line;
+    Value v;
+    if (!mmrl::read_json(line, v)) return line;
+    std::string out;
+    canonical(v, out);
+    return out;
+}
+
+void compare_lines(const std::string &args, const char *stream, const Value &want_v,
+                   const std::vector<std::string> &got) {
+    std::vector<std::string> want;
+    for (const auto &l : want_v.items()) want.push_back(l.as_string());
+    bool same = want.size() == got.size();
+    for (std::size_t i = 0; same && i < want.size(); ++i) same = comparable(want[i]) == comparable(got[i]);
+    if (!same) fail(args, std::string(stream) + "\n  want:\n" + show_lines(want) + "  got:\n" + show_lines(got));
+}
+
+}  // namespace
+
+int main() {
+    const std::string fixtures = MMRL_TEST_FIXTURES;
+    Value doc;
+    {
+        std::string text = read_all(fs::u8path(fixtures + "/cli_run_vectors.json"));
+        if (!mmrl::read_json(text, doc)) {
+            std::cerr << "cannot read cli_run_vectors.json\n";
+            return 1;
+        }
+    }
+    const fs::path start_dir = fs::current_path();
+    const fs::path work = fs::temp_directory_path() / ("mmrl-cli-run-" + std::to_string(std::rand()));
+    int checked = 0;
+    int index = 0;
+    for (const auto &c : doc.find("cases")->items()) {
+        std::vector<std::string> args;
+        std::string shown;
+        for (const auto &a : c.find("args")->items()) {
+            args.push_back(a.as_string());
+            shown += (shown.empty() ? "" : " ") + a.as_string();
+        }
+        fs::path dir = work / std::to_string(index++);
+        fs::create_directories(dir);
+        for (const auto &kv : c.find("setup")->members()) {
+            std::string content = kv.second.as_string();
+            std::ofstream f(dir / fs::u8path(kv.first), std::ios::binary);
+            if (content.rfind("@media:", 0) == 0) content = media(content.substr(7));
+            f << content;
+        }
+        fs::current_path(dir);
+
+        std::string out, err;
+        int status = 0;
+        {
+            std::vector<std::string> argv{"--ignore-config"};
+            argv.insert(argv.end(), args.begin(), args.end());
+            cli::Environment env = cli::Environment::system("mmrl");
+            auto parser = cli::make_parser();
+            try {
+                cli::ParsedOptions r = cli::parse_options(*parser, argv, true, env);
+                /* As main() prints them. */
+                for (const auto &w : r.deprecations) err += "DeprecationWarning: " + w + "\n";
+                for (const auto &w : r.warnings) err += "WARNING: " + w + "\n";
+                cli::RunContext ctx;
+                ctx.adapter_dir = fixtures + "/cli_site";
+                ctx.fetch = fetch;
+                ctx.disable_builtin_transport = true;
+                ctx.ffmpeg_available = [] { return true; };
+                ctx.io.out = [&](const std::string &s) { out += s; };
+                ctx.io.err = [&](const std::string &s) { err += s; };
+                ctx.io.out_tty = false;
+                ctx.io.sleep = [](double) {};
+                ctx.io.random = [] { return 0.0; };
+                ctx.io.read_line = []() -> std::optional<std::string> { return std::nullopt; };
+                ctx.io.now = [] { return 1700000000LL; };
+                status = cli::run_downloads(r, ctx);
+            } catch (const std::exception &e) {
+                fs::current_path(start_dir);
+                fail(shown, std::string("exception: ") + e.what());
+                continue;
+            }
+        }
+
+        std::vector<std::string> dirs{dir.u8string(), dir.generic_u8string()};
+#ifdef _WIN32
+        dirs.push_back(replace_all(dir.u8string(), "\\", "\\\\")); /* As JSON writes it. */
+#endif
+        std::error_code ec;
+        fs::path canon = fs::canonical(dir, ec);
+        if (!ec && canon != dir) dirs.insert(dirs.begin(), canon.u8string());
+        Value files = Value::object();
+        std::map<std::string, Value> found;
+        for (const auto &e : fs::recursive_directory_iterator(dir)) {
+            if (!e.is_regular_file()) continue;
+            std::string rel = fs::relative(e.path(), dir).generic_u8string();
+            if (rel.size() > 4 && rel.substr(rel.size() - 4) == ".txt") found[rel] = Value::string(read_all(e.path()));
+            else found[rel] = Value::integer(static_cast<std::int64_t>(fs::file_size(e.path())));
+        }
+        for (auto &kv : found) files.set(kv.first, kv.second);
+        fs::current_path(start_dir);
+        ++checked;
+
+        long long want_exit = c.find("exit")->as_int();
+        if (want_exit != status)
+            fail(shown, "exit: want " + std::to_string(want_exit) + ", got " + std::to_string(status));
+        compare_lines(shown, "stdout", *c.find("stdout"), normalize(out, dirs));
+        compare_lines(shown, "stderr", *c.find("stderr"), normalize(err, dirs));
+        if (json(*c.find("files")) != json(files))
+            fail(shown, "files\n  want: " + json(*c.find("files")) + "\n  got:  " + json(files));
+    }
+    std::error_code ec;
+    fs::remove_all(work, ec);
+    std::printf("cli run: %d cases, %d failures\n", checked, failures);
+    return failures ? 1 : 0;
+}

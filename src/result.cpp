@@ -241,7 +241,8 @@ void add_page_fields(Value &info, const std::string &webpage_url) {
     std::string path = parsed->path;
     std::size_t slash = path.rfind('/');
     set_if_absent(info, "webpage_url_basename", Value::string(slash == std::string::npos ? path : path.substr(slash + 1)));
-    std::string host = parsed->host;
+    /* yt-dlp's get_domain: the network location, port included, without a leading "www.". */
+    std::string host = parsed->host + (parsed->port.empty() ? std::string() : ":" + parsed->port);
     if (host.compare(0, 4, "www.") == 0) host = host.substr(4);
     set_if_absent(info, "webpage_url_domain", Value::string(host));
 }
@@ -303,6 +304,21 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         if (!result->next_page) set_if_absent(info, "playlist_count", Value::integer(static_cast<std::int64_t>(result->entries.size())));
     }
     derive_common(info);
+    /* yt-dlp's _fill_common_fields and the start of process_video_result. */
+    if (!info.find("release_year") || !info.find("release_year")->is_int()) {
+        const Value *date = info.find("release_date");
+        if (date && date->is_string() && date->as_string().size() >= 4)
+            info.set("release_year", Value::integer(std::stoll(date->as_string().substr(0, 4))));
+        else
+            info.set("release_year", Value());
+    }
+    if (result->kind == MMRL_RESULT_VIDEO) {
+        const Value *title = info.find("title");
+        info.set("fulltitle", title ? *title : Value());
+        if (const Value *id = info.find("id"); id && !info.find("display_id")) info.set("display_id", *id);
+        bool drm = std::any_of(result->candidates.begin(), result->candidates.end(), [](const MediaCandidate &c) { return c.has_drm; });
+        info.set("_has_drm", drm ? Value::boolean(true) : Value());
+    }
     return result;
 }
 
@@ -369,7 +385,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.container) f.set("container", Value::string(*m.container));
 
     if (!m.filesize && !m.filesize_approx && duration && *duration > 0 && m.bitrate_kbps > 0) {
-        f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * m.bitrate_kbps * 128.0)));
+        f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * m.bitrate_kbps * (1000.0 / 8))));
     }
 
     std::string resolution;
@@ -407,15 +423,7 @@ std::optional<double> duration_of(const mmrl_result &r) {
 }
 
 Value to_json_value(const mmrl_result &r) {
-    if (r.kind == MMRL_RESULT_URL) {
-        Value out = Value::object();
-        out.set("_type", Value::string("url"));
-        out.set("url", Value::string(*r.url));
-        if (!r.adapter.empty()) out.set("ie_key", Value::string(extractor_key(r.adapter)));
-        Value info = ordered_info(r.info);
-        for (const auto &member : info.members()) out.set(member.first, member.second);
-        return out;
-    }
+    if (r.kind == MMRL_RESULT_URL) return result_info_json(r);
     Value out = ordered_info(r.info);
     if (r.kind == MMRL_RESULT_VIDEO) {
         /* Worst first, as yt-dlp lists them, with its default sort order. */
@@ -464,7 +472,17 @@ std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const 
     return entries;
 }
 
-Value result_info_json(const mmrl_result &result) { return ordered_info(result.info); }
+Value result_info_json(const mmrl_result &result) {
+    if (result.kind != MMRL_RESULT_URL) return ordered_info(result.info);
+    /* A playlist entry still to be extracted, as yt-dlp's url_result makes it. */
+    Value out = Value::object();
+    out.set("_type", Value::string("url"));
+    out.set("url", Value::string(*result.url));
+    if (!result.adapter.empty()) out.set("ie_key", Value::string(extractor_key(result.adapter)));
+    Value info = ordered_info(result.info);
+    for (const auto &member : info.members()) out.set(member.first, member.second);
+    return out;
+}
 
 mmrl_media make_media(const MediaCandidate &c) {
     mmrl_media m{};

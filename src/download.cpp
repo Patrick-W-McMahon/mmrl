@@ -487,6 +487,29 @@ void move_into_place(const fs::path &from, const fs::path &to) {
 
 bool retryable_status(int status) { return status >= 500 || status == 408 || status == 429; }
 
+/* yt-dlp's HTTPError text: "HTTP Error 404: Not Found", with Python's reason phrases. */
+std::string http_error(int status) {
+    static const std::pair<int, const char *> phrases[] = {
+        {400, "Bad Request"}, {401, "Unauthorized"}, {402, "Payment Required"}, {403, "Forbidden"},
+        {404, "Not Found"}, {405, "Method Not Allowed"}, {406, "Not Acceptable"}, {407, "Proxy Authentication Required"},
+        {408, "Request Timeout"}, {409, "Conflict"}, {410, "Gone"}, {411, "Length Required"},
+        {412, "Precondition Failed"}, {413, "Content Too Large"}, {414, "URI Too Long"}, {415, "Unsupported Media Type"},
+        {416, "Range Not Satisfiable"}, {417, "Expectation Failed"}, {418, "I'm a Teapot"}, {421, "Misdirected Request"},
+        {422, "Unprocessable Content"}, {423, "Locked"}, {424, "Failed Dependency"}, {425, "Too Early"},
+        {426, "Upgrade Required"}, {428, "Precondition Required"}, {429, "Too Many Requests"},
+        {431, "Request Header Fields Too Large"}, {451, "Unavailable For Legal Reasons"},
+        {500, "Internal Server Error"}, {501, "Not Implemented"}, {502, "Bad Gateway"}, {503, "Service Unavailable"},
+        {504, "Gateway Timeout"}, {505, "HTTP Version Not Supported"}, {506, "Variant Also Negotiates"},
+        {507, "Insufficient Storage"}, {508, "Loop Detected"}, {510, "Not Extended"},
+        {511, "Network Authentication Required"},
+    };
+    std::string text = "HTTP Error " + std::to_string(status) + ":";
+    for (const auto &p : phrases) {
+        if (p.first == status) return text + " " + p.second;
+    }
+    return text;
+}
+
 void Job::http(const std::string &url, const std::string &filename) {
     const bool use_part = !(opt_.flags & MMRL_DOWNLOAD_NO_PART);
     const fs::path final_path = path_from_utf8(filename);
@@ -542,7 +565,7 @@ void Job::http(const std::string &url, const std::string &filename) {
                     if (ranged) chunking = false; /* The server ignores ranges: take it in one go. */
                     if (std::optional<std::string> cl = header(sink, "content-length")) response_total = parse_ull(*cl);
                 } else {
-                    reject = "HTTP " + std::to_string(status);
+                    reject = http_error(status);
                     return MMRL_ERR_FETCH;
                 }
                 if (restart) resume = 0;
@@ -625,7 +648,7 @@ void Job::http(const std::string &url, const std::string &filename) {
                 total = resume;
                 break;
             } else {
-                reject = "HTTP " + std::to_string(sink.status);
+                reject = http_error(sink.status);
             }
         }
 
@@ -645,6 +668,8 @@ void Job::http(const std::string &url, const std::string &filename) {
         bool can_retry = reject.empty() || reject.rfind("HTTP ", 0) != 0 || retryable_status(sink.status);
         if (!can_retry || failures >= opt_.retries) {
             std::string why = !reject.empty() ? reject : !sink.error.empty() ? sink.error : mmrl_status_string(status);
+            /* An HTTP error reads as yt-dlp's does; anything else says which URL failed. */
+            if (reject.rfind("HTTP Error ", 0) == 0) throw Error(MMRL_ERR_FETCH, reject);
             throw Error(MMRL_ERR_FETCH, "downloading " + url + " failed: " + why);
         }
         ++failures;

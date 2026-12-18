@@ -558,8 +558,8 @@ void prepare_format(Value &format) {
     if (no_video) format.set("vbr", Value::integer(0));
     if (no_audio) format.set("abr", Value::integer(0));
     auto set_or_erase = [&](const char *key, std::optional<double> value) {
-        if (value && *value != 0) format.set(key, Value::number(*value));
-        else format.erase(key);
+        /* yt-dlp writes None when it can't tell. */
+        format.set(key, value && *value != 0 ? Value::number(*value) : Value());
     };
     if (!num("vbr").value_or(0) && !no_video) {
         auto tbr = num("tbr"), abr = num("abr");

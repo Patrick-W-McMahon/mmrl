@@ -18,6 +18,13 @@
 namespace mmrl {
 namespace {
 
+std::string json_text(const Value &v) {
+    std::string s;
+    write_json(v, s);
+    return s;
+}
+
+
 std::vector<std::string> split_merge_formats(const char *text) {
     std::vector<std::string> out;
     if (!text || !*text) return out;
@@ -267,7 +274,14 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
         for (const auto &member : pick.format.members()) d.info.set(member.first, member.second);
         for (std::size_t s : pick.streams) d.streams.push_back(n - 1 - s);
         out->downloads.push_back(std::move(d));
-        downloads.push(pick.format);
+        /* yt-dlp's "Remove copied info": what the video's fields already say (a missing field counts as None). */
+        Value own = Value::object();
+        for (const auto &member : pick.format.members()) {
+            const Value *v = info.find(member.first);
+            if (v ? json_text(*v) == json_text(member.second) : member.second.is_null()) continue;
+            own.set(member.first, member.second);
+        }
+        downloads.push(std::move(own));
     }
     for (const auto &member : picks.back().format.members()) info.set(member.first, member.second);
     info.set("requested_downloads", std::move(downloads));

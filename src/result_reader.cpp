@@ -493,7 +493,12 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
         case Kind::Count: return Value::integer(expect_integer(L, path, 0, kMaxCount));
         case Kind::SmallInt: return Value::integer(expect_integer(L, path, 0, 10000));
         case Kind::AgeLimit: return Value::integer(expect_integer(L, path, 0, 120));
-        case Kind::Seconds: return Value::number(expect_number(L, path, 0, 1e9));
+        case Kind::Seconds: {
+            /* Kept whole when the adapter gave a whole number, as yt-dlp keeps an extractor's int. */
+            double v = expect_number(L, path, 0, 1e9);
+            if (lua_isinteger(L, -1)) return Value::integer(static_cast<std::int64_t>(v));
+            return Value::number(v);
+        }
         case Kind::Rating: return Value::number(expect_number(L, path, 0, 100));
         case Kind::TextList: return read_text_list(L, path);
         case Kind::Thumbnails: return read_thumbnails(L, path);
