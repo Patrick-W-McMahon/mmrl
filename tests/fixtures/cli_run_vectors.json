@@ -2642,7 +2642,7 @@
   {
    "args": [
     "--exec",
-    "playlist:echo %(title)q",
+    "playlist:echo %(id)q",
     "--exec",
     "echo %(id)q",
     "http://localhost:18765/site/pl/one"
@@ -2674,8 +2674,8 @@
     "[download] 100% of    5.34KiB in T",
     "[Exec] Executing command: echo c",
     "c",
-    "[Exec] Executing command: echo 'Playlist one'",
-    "Playlist one",
+    "[Exec] Executing command: echo PLone",
+    "PLone",
     "[download] Finished downloading playlist: Playlist one"
    ],
    "stderr": [],

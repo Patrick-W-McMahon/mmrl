@@ -167,7 +167,7 @@ CASES = [
     (['--concat-playlist', 'always', '-i', '-o', '%(id)s.%(ext)s', PL + 'mixed'], {}),
     (['--concat-playlist', 'always', '-i', '-o', '%(id)s.%(ext)s', '--exec', 'playlist:echo done', PL + 'mixed'], {}),
     (['--concat-playlist', 'always', '-o', '%(id)s.%(ext)s', PL + 'mixed'], {}),
-    # --exec. Commands that quote a path stay off absolute paths, which Windows quotes another way.
+    # --exec. %(...)q stays off values with spaces and off absolute paths, which Windows quotes another way.
     (['--exec', 'echo %(id)q', V + 'a'], {}),
     (['--exec', 'echo %(title)s', V + 'a'], {}),
     (['--exec', 'echo %(nope|a b)q', V + 'a'], {}),
@@ -177,7 +177,7 @@ CASES = [
     (['--exec', 'pre_process:echo pre', '--exec', 'after_filter:echo %(id)q', '--exec', 'video:echo %(ext)q',
       '--exec', 'after_video:echo done', V + 'a'], {}),
     (['--exec', 'video:echo %(id)q', '--exec', 'echo moved', '-s', V + 'a'], {}),
-    (['--exec', 'playlist:echo %(title)q', '--exec', 'echo %(id)q', PL + 'one'], {}),
+    (['--exec', 'playlist:echo %(id)q', '--exec', 'echo %(id)q', PL + 'one'], {}),
     (['--exec', 'exit %(nope|3)d', V + 'a'], {}),
     (['--exec', 'pre_process:exit 3', V + 'a'], {}),
     (['--exec', 'before_dl:exit %(nope|4)d', '--exec', 'echo %(id)q', V + 'a'], {}),
