@@ -24,6 +24,11 @@ return {
     local base = { id = case, title = "Clip " .. case }
     if case == "http" or case == "flaky" or case == "cut" or case == "norange" or case == "missing" or case == "empty" or case == "off" or case == "badcomment" then
       base.media = one("https://dl.example/files/" .. case .. ".bin")
+    elseif case == "checkfmt" then
+      base.media = {
+        { kind = "video", url = "https://dl.example/files/missing.bin", ext = "mp4", vcodec = "avc1.64001f", acodec = "mp4a.40.2", height = 720 },
+        { kind = "video", url = "https://dl.example/files/http.bin", ext = "mp4", vcodec = "avc1.64001f", acodec = "mp4a.40.2", height = 360 },
+      }
     elseif case == "merge" then
       base.media = {
         { kind = "video", url = "https://dl.example/files/video.bin", ext = "mp4", vcodec = "avc1.64001f", acodec = "none", height = 720 },

@@ -1174,6 +1174,34 @@ static void test_comments(void) {
     }
 }
 
+/* --check-formats and --check-all-formats drop the format whose file is missing. */
+static void test_check_formats(void) {
+    mmrl_result *result = NULL;
+    mmrl_result *checked = NULL;
+    mmrl_selection *selection = NULL;
+    mmrl_select_options so;
+    CHECK_STATUS(mmrl_discover(instance, "https://dl.example/watch/checkfmt", &result), MMRL_OK);
+    if (!result) return;
+    mmrl_select_options_init(&so);
+    so.check_formats = MMRL_CHECK_FORMATS_NONE;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+    if (selection) CHECK(mmrl_selection_stream(selection, 0, 0)->height == 720);
+    mmrl_selection_free(selection);
+    selection = NULL;
+    so.check_formats = MMRL_CHECK_FORMATS_SELECTED;
+    CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+    if (selection) CHECK(mmrl_selection_stream(selection, 0, 0)->height == 360);
+    mmrl_selection_free(selection);
+    CHECK_STATUS(mmrl_check_all_formats(instance, result, &so, &checked), MMRL_OK);
+    if (checked) {
+        CHECK(mmrl_result_media_count(checked) == 1);
+        CHECK(mmrl_result_media(checked, 0)->height == 360);
+        mmrl_result_free(checked);
+    }
+    CHECK(mmrl_result_media_count(result) == 2);
+    mmrl_result_free(result);
+}
+
 /* Checks that need no ffmpeg. */
 static void test_postprocess_options(void) {
     mmrl_postprocess_options o;
@@ -1569,6 +1597,7 @@ int main(void) {
     test_chapter_options();
     test_xattrs();
     test_comments();
+    test_check_formats();
     test_extra_files();
     make_real_media();
     if (have_ffmpeg) {

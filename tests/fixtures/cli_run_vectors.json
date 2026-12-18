@@ -3686,6 +3686,419 @@
    "files": {
     "Video multi [multi].mp4": 4338
    }
+  },
+  {
+   "args": [
+    "--check-formats",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing format hd",
+    "[info] Testing format sd",
+    "[info] half: Downloading 1 format(s): sd",
+    "[download] Destination: Video half [half].mp4",
+    "[download] 100% of    4.89KiB in T"
+   ],
+   "stderr": [
+    "WARNING: Unable to download format hd. Skipping..."
+   ],
+   "files": {
+    "Video half [half].mp4": 5010
+   }
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing thumbnail gone",
+    "[info] Unable to connect to thumbnail gone URL 'http://localhost:18765/img/none.mp4' - HTTP Error 404: Not Found. Skipping...",
+    "[info] Testing thumbnail 0",
+    "[info] Testing format hd",
+    "[info] Unable to download format hd. Skipping...",
+    "[info] Testing format sd",
+    "[info] half: Downloading 1 format(s): sd",
+    "[download] Destination: Video half [half].mp4",
+    "[download] 100% of    4.89KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video half [half].mp4": 5010
+   }
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-f",
+    "all",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing format hd",
+    "[info] Testing format sd",
+    "[info] half: Downloading 1 format(s): sd",
+    "[download] Destination: Video half [half].mp4",
+    "[download] 100% of    4.89KiB in T"
+   ],
+   "stderr": [
+    "WARNING: Unable to download format hd. Skipping..."
+   ],
+   "files": {
+    "Video half [half].mp4": 5010
+   }
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-f",
+    "hd",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing format hd"
+   ],
+   "stderr": [
+    "WARNING: Unable to download format hd. Skipping...",
+    "ERROR: [localsite] half: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-f",
+    "hd/sd",
+    "--print",
+    "format_id",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "sd"
+   ],
+   "stderr": [
+    "WARNING: Unable to download format hd. Skipping..."
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-f",
+    "mergeall",
+    "--video-multistreams",
+    "--audio-multistreams",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing format sd",
+    "[info] Testing format hd",
+    "[info] half: Downloading 1 format(s): sd",
+    "[download] Destination: Video half [half].mp4",
+    "[download] 100% of    4.89KiB in T"
+   ],
+   "stderr": [
+    "WARNING: Unable to download format hd. Skipping..."
+   ],
+   "files": {
+    "Video half [half].mp4": 5010
+   }
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-f",
+    "bv*+ba/b",
+    "-s",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Testing format hd",
+    "[info] multi: Downloading 1 format(s): hd"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-formats",
+    "http://localhost:18765/site/v/down"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/down",
+    "[info] Testing format sd"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable",
+    "WARNING: Unable to download format sd. Skipping...",
+    "ERROR: [localsite] down: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-i",
+    "http://localhost:18765/site/v/down"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/down",
+    "[info] Testing format sd"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable",
+    "WARNING: Unable to download format sd. Skipping...",
+    "ERROR: [localsite] down: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-formats",
+    "--fixup",
+    "never",
+    "http://localhost:18765/site/v/hls"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hls",
+    "[info] Testing format hls"
+   ],
+   "stderr": [
+    "[download] Got error: HTTP Error 503: Service Unavailable",
+    "ERROR: fragment 1 not found, unable to continue",
+    "WARNING: Unable to download format hls. Skipping...",
+    "ERROR: [localsite] hls: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-formats",
+    "-J",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"thumbnails\": [{\"url\": \"http://localhost:18765/img/half.jpg\", \"width\": 120, \"height\": 90, \"id\": \"0\", \"resolution\": \"120x90\"}, {\"url\": \"http://localhost:18765/img/none.mp4\", \"id\": \"gone\", \"width\": 1280, \"height\": 720, \"resolution\": \"1280x720\"}], \"id\": \"half\", \"title\": \"Video half\", \"uploader\": \"Local Uploader\", \"upload_date\": \"20230420\", \"duration\": 441, \"view_count\": 4110, \"age_limit\": 0, \"formats\": [{\"url\": \"http://localhost:18765/media/half.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33075000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"__working\": true}, {\"url\": \"http://localhost:18765/media/none.mp4\", \"format_id\": \"hd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.64001F\", \"acodec\": \"mp4a.40.2\", \"width\": 1280, \"height\": 720, \"tbr\": 1500, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 82687500, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - 1280x720\", \"__working\": false}], \"webpage_url\": \"http://localhost:18765/site/v/half\", \"original_url\": \"http://localhost:18765/site/v/half\", \"webpage_url_basename\": \"half\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"http://localhost:18765/img/none.mp4\", \"display_id\": \"half\", \"fulltitle\": \"Video half\", \"duration_string\": \"7:21\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"http://localhost:18765/media/half.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33075000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"__working\": true, \"_filename\": \"Video half [half].mp4\", \"filename\": \"Video half [half].mp4\", \"__write_download_archive\": false}], \"url\": \"http://localhost:18765/media/half.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33075000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"__working\": true, \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Unable to download format hd. Skipping..."
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--no-check-formats",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] half: Downloading 1 format(s): hd"
+   ],
+   "stderr": [
+    "ERROR: unable to download video data: HTTP Error 404: Not Found"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "-F",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing thumbnail gone",
+    "[info] Unable to connect to thumbnail gone URL 'http://localhost:18765/img/none.mp4' - HTTP Error 404: Not Found. Skipping...",
+    "[info] Testing thumbnail 0",
+    "[info] Testing format hd",
+    "[info] Unable to download format hd. Skipping...",
+    "[info] Testing format sd",
+    "[info] Available formats for half:",
+    "ID EXT RESOLUTION |  FILESIZE  TBR PROTO | VCODEC      ACODEC",
+    "----------------------------------------------------------------",
+    "sd mp4 640x360    | ≈31.54MiB 600k http  | avc1.42001E mp4a.40.2"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "--list-thumbnails",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing thumbnail gone",
+    "[info] Unable to connect to thumbnail gone URL 'http://localhost:18765/img/none.mp4' - HTTP Error 404: Not Found. Skipping...",
+    "[info] Testing thumbnail 0",
+    "[info] Testing format hd",
+    "[info] Unable to download format hd. Skipping...",
+    "[info] Testing format sd",
+    "[info] Available thumbnails for half:",
+    "ID Width Height URL",
+    "0  120   90     http://localhost:18765/img/half.jpg"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "-J",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"thumbnails\": [{\"url\": \"http://localhost:18765/img/half.jpg\", \"width\": 120, \"height\": 90, \"id\": \"0\", \"resolution\": \"120x90\"}], \"id\": \"half\", \"title\": \"Video half\", \"uploader\": \"Local Uploader\", \"upload_date\": \"20230420\", \"duration\": 441, \"view_count\": 4110, \"age_limit\": 0, \"formats\": [{\"url\": \"http://localhost:18765/media/half.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33075000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"__working\": true}], \"webpage_url\": \"http://localhost:18765/site/v/half\", \"original_url\": \"http://localhost:18765/site/v/half\", \"webpage_url_basename\": \"half\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"http://localhost:18765/img/half.jpg\", \"display_id\": \"half\", \"fulltitle\": \"Video half\", \"duration_string\": \"7:21\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"http://localhost:18765/media/half.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33075000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"__working\": true, \"_filename\": \"Video half [half].mp4\", \"filename\": \"Video half [half].mp4\", \"__write_download_archive\": false}], \"url\": \"http://localhost:18765/media/half.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 33075000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"__working\": true, \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "-s",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Testing thumbnail big",
+    "[info] Testing format hd",
+    "[info] Testing format sd",
+    "[info] Testing format aud",
+    "[info] Testing thumbnail 0",
+    "[info] rich: Downloading 1 format(s): hd+aud"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "-s",
+    "--print",
+    "thumbnail",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "http://localhost:18765/img/rich-big.jpg"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "-P",
+    "temp:tt",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing thumbnail gone",
+    "[info] Unable to connect to thumbnail gone URL 'http://localhost:18765/img/none.mp4' - HTTP Error 404: Not Found. Skipping...",
+    "[info] Testing thumbnail 0",
+    "[info] Testing format hd",
+    "[info] Unable to download format hd. Skipping...",
+    "[info] Testing format sd",
+    "[info] half: Downloading 1 format(s): sd",
+    "[download] Destination: tt/Video half [half].mp4",
+    "[download] 100% of    4.89KiB in T",
+    "[MoveFiles] Moving file \"tt/Video half [half].mp4\" to \"{DIR}/Video half [half].mp4\""
+   ],
+   "stderr": [],
+   "files": {
+    "Video half [half].mp4": 5010
+   }
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "-P",
+    "hh",
+    "http://localhost:18765/site/v/half"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/half",
+    "[info] Testing thumbnail gone",
+    "[info] Unable to connect to thumbnail gone URL 'http://localhost:18765/img/none.mp4' - HTTP Error 404: Not Found. Skipping...",
+    "[info] Testing thumbnail 0",
+    "[info] Testing format hd",
+    "[info] Unable to download format hd. Skipping...",
+    "[info] Testing format sd",
+    "[info] half: Downloading 1 format(s): sd",
+    "[download] Destination: hh/Video half [half].mp4",
+    "[download] 100% of    4.89KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "hh/Video half [half].mp4": 5010
+   }
+  },
+  {
+   "args": [
+    "--check-all-formats",
+    "--match-filter",
+    "id=nope",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Testing thumbnail big",
+    "[info] Testing format hd",
+    "[info] Testing format sd",
+    "[info] Testing format aud",
+    "[info] Testing thumbnail 0",
+    "[download] Video rich does not pass filter (id=nope), skipping .."
+   ],
+   "stderr": [],
+   "files": {}
   }
  ]
 }

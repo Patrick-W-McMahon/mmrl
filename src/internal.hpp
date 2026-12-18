@@ -191,6 +191,8 @@ struct MediaCandidate {
     std::optional<double> source_preference;
     std::optional<std::string> dynamic_range; /* SDR, HDR10, HDR10+, HDR12, HLG or DV. */
     bool has_drm = false;
+    bool needs_testing = false;   /* yt-dlp's __needs_testing: --check-formats' default tests it before choosing it. */
+    std::optional<bool> working;  /* yt-dlp's __working: what a test download (--check-formats) found. */
     /* Added for downloading (milestone 5). */
     std::optional<std::string> manifest_url;
     std::optional<std::string> fragment_base_url;
@@ -382,6 +384,18 @@ std::vector<std::size_t> format_candidates(const mmrl_result &result);
 
 /* The C view of a candidate. Points into it. */
 mmrl_media make_media(const MediaCandidate &c);
+
+using TestLog = std::function<void(mmrl_log_level, const std::string &)>;
+/*
+ * yt-dlp's dl(test=True) for one format (--check-formats): the start of it
+ * is downloaded, as --test does, into a temporary file in dir (the
+ * system's temporary directory when empty) that is removed afterwards.
+ * True when it worked. Like yt-dlp's quiet test downloader, only
+ * warnings and errors are logged.
+ */
+bool test_format(mmrl_instance &instance, const MediaCandidate &media, const std::string &dir, const TestLog &log);
+/* A HEAD request, as yt-dlp's check_thumbnails makes it: nothing when it answered, else the error's text. */
+std::optional<std::string> head_request_error(mmrl_instance &instance, const std::string &url);
 
 }  // namespace mmrl
 

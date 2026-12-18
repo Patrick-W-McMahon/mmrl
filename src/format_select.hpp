@@ -7,6 +7,7 @@
 #define MMRL_FORMAT_SELECT_HPP
 
 #include <cstddef>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -46,6 +47,9 @@ struct SelectOptions {
     bool allow_multiple_audio = false; /* --audio-multistreams */
     bool prefer_free = false;          /* Picks webm, then mkv, for merges when merge_output is empty. */
     std::vector<std::string> merge_output; /* --merge-output-format, split at "/". */
+    /* --check-formats: which formats are tested before they are picked, and the test (true: it works; called once a format). */
+    enum class Check { Default, Selected, None } check = Check::Default;
+    std::function<bool(std::size_t)> test;
 };
 
 /* One thing to download: a format, or several merged into one file. */

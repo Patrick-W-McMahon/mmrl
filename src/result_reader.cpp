@@ -634,6 +634,9 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
                 bad(L, p, "must be SDR, HDR10, HDR10+, HDR12, HLG or DV");
             }
             m.dynamic_range = std::move(range);
+        } else if (key == "__needs_testing") {
+            if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
+            m.needs_testing = lua_toboolean(L, -1) != 0;
         } else if (key == "has_drm") {
             if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
             m.has_drm = lua_toboolean(L, -1) != 0;

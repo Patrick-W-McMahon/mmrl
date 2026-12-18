@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 201 same, 11 differ, 70 not yet, 10 not planned.
+Of 292 options: 204 same, 11 differ, 67 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -277,9 +277,9 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--all-formats` | Same |  |
 | `--prefer-free-formats` | Same |  |
 | `--no-prefer-free-formats` | Same |  |
-| `--check-formats` | Not yet | Read and checked; formats are not tested before choosing (7e). |
-| `--check-all-formats` | Not yet | Read and checked; formats are not tested before choosing (7e). |
-| `--no-check-formats` | Not yet | Read and checked; formats are not tested before choosing (7e). |
+| `--check-formats` | Same |  |
+| `--check-all-formats` | Same |  |
+| `--no-check-formats` | Same |  |
 | `-F`, `--list-formats` | Same |  |
 | `--list-formats-as-table` | Same |  |
 | `--list-formats-old`, `--no-list-formats-as-table` | Same |  |

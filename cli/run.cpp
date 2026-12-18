@@ -758,6 +758,16 @@ void Runner::build_options() {
     if (flag("allsubtitles")) sf |= MMRL_SELECT_ALL_SUBS;
     if (flag("getcomments")) sf |= MMRL_SELECT_GET_COMMENTS;
     select_.flags = sf;
+    if (const Value *check = param("check_formats")) {
+        if (check->is_string() && check->as_string() == "selected") select_.check_formats = MMRL_CHECK_FORMATS_SELECTED;
+        else if (check->is_bool()) select_.check_formats = check->as_bool() ? MMRL_CHECK_FORMATS_ALL : MMRL_CHECK_FORMATS_NONE;
+    }
+    {
+        /* yt-dlp's get_output_path('temp'): the home path joined with the temp path. */
+        auto temp = naming_.paths.find("temp");
+        std::string dir = join_path(naming_.home, temp == naming_.paths.end() ? std::string() : temp->second, windows_build);
+        if (!dir.empty()) select_.check_formats_dir = keep(dir);
+    }
     if (const Value *l = param("subtitleslangs"); l && l->is_array() && !l->items().empty()) {
         std::string joined;
         for (const Value &item : l->items()) {
@@ -1708,9 +1718,18 @@ std::optional<Value> Runner::process_video(const mmrl_result &result, const Valu
     return info;
 }
 
-std::optional<Value> Runner::process_video_result(const mmrl_result &result, const Value &extra_in,
+std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, const Value &extra_in,
                                                   std::optional<std::string> &pending) {
     ++num_videos_;
+    /* --check-all-formats: thumbnails and formats are tested before anything else is done with the video. */
+    ResultPtr checked;
+    if (select_.check_formats == MMRL_CHECK_FORMATS_ALL) {
+        mmrl_result *raw = nullptr;
+        const int saved = retcode_; /* yt-dlp keeps its return code over the test downloads. */
+        if (mmrl_check_all_formats(instance_, &extracted, &select_, &raw) == MMRL_OK) checked.reset(raw);
+        retcode_ = saved;
+    }
+    const mmrl_result &result = checked ? *checked : extracted;
     /* process_video_result: a video outside any playlist says so. */
     Value extra = extra_in;
     if (!extra.find("playlist")) {
@@ -1750,7 +1769,9 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &result, con
     }
 
     mmrl_selection *raw = nullptr;
+    const int saved_retcode = retcode_; /* As above, for --check-formats' test downloads. */
     mmrl_status st = mmrl_select_formats(instance_, &result, &select_, &raw);
+    if (select_.check_formats != MMRL_CHECK_FORMATS_NONE) retcode_ = saved_retcode;
     if (st == MMRL_ERR_NO_FORMAT) {
         if (flag("ignore_no_formats_error")) {
             /* yt-dlp goes on with no format: printing works, downloading fails. */

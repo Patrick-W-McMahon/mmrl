@@ -16,6 +16,11 @@ local function video(id)
     media[2] = { kind = "video", url = BASE .. "/media/multi-hd.webm", format_id = "hd", ext = "webm",
       vcodec = "vp9", acodec = "opus", width = 1280, height = 720, bitrate_kbps = 1500 }
   end
+  if id == "half" then
+    -- The better format is missing, for --check-formats.
+    media[2] = { kind = "video", url = BASE .. "/media/none.mp4", format_id = "hd", ext = "mp4",
+      vcodec = "avc1.64001F", acodec = "mp4a.40.2", width = 1280, height = 720, bitrate_kbps = 1500 }
+  end
   if id == "broken" then media[1].url = BASE .. "/media/none.mp4" end
   if id == "hls" then
     -- Three segments: the first fails twice, the last always (tests/cli_run_test.cpp).
@@ -32,6 +37,12 @@ local function video(id)
     media[1].url = BASE .. "/flaky/" .. (id == "flaky" and 2 or 99) .. "/" .. id .. ".mp4"
   end
   local thumbnails, subtitles
+  if id == "half" then
+    thumbnails = {
+      { url = BASE .. "/img/half.jpg", width = 120, height = 90 },
+      { url = BASE .. "/img/none.mp4", id = "gone", width = 1280, height = 720 },
+    }
+  end
   if id == "rich" then
     -- Every column of the format, thumbnail and subtitle tables.
     media[2] = { kind = "video", url = BASE .. "/media/rich-hd.mp4", format_id = "hd", ext = "mp4",

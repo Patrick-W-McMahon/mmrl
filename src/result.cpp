@@ -387,6 +387,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.dynamic_range) f.set("dynamic_range", Value::string(*m.dynamic_range));
     else if (vcodec != "none" && m.kind == MMRL_MEDIA_VIDEO) f.set("dynamic_range", Value::string("SDR"));
     if (m.has_drm) f.set("has_drm", Value::boolean(true));
+    if (m.needs_testing && !m.working.value_or(false)) f.set("__needs_testing", Value::boolean(true));
     if (m.manifest_url) f.set("manifest_url", Value::string(*m.manifest_url));
     if (m.fragment_base_url) f.set("fragment_base_url", Value::string(*m.fragment_base_url));
     if (m.container) f.set("container", Value::string(*m.container));
@@ -415,6 +416,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     std::string format = m.format_id + " - " + (resolution.empty() ? "unknown" : resolution);
     if (m.format_note) format += " (" + *m.format_note + ")";
     f.set("format", Value::string(format));
+    if (m.working) f.set("__working", Value::boolean(*m.working));
     return f;
 }
 

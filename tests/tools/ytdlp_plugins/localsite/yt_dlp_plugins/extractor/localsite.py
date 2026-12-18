@@ -17,6 +17,10 @@ def video(vid):
     if vid == 'multi':
         formats.append({'url': f'{BASE}/media/multi-hd.webm', 'format_id': 'hd', 'ext': 'webm', 'vcodec': 'vp9',
                         'acodec': 'opus', 'width': 1280, 'height': 720, 'tbr': 1500})
+    if vid == 'half':
+        # The better format is missing, for --check-formats.
+        formats.append({'url': f'{BASE}/media/none.mp4', 'format_id': 'hd', 'ext': 'mp4', 'vcodec': 'avc1.64001F',
+                        'acodec': 'mp4a.40.2', 'width': 1280, 'height': 720, 'tbr': 1500})
     if vid == 'broken':
         formats[0]['url'] = f'{BASE}/media/none.mp4'
     if vid == 'hls':
@@ -31,6 +35,9 @@ def video(vid):
         # The server answers 503 to the first 2 requests for flaky and to every request for down.
         formats[0]['url'] = f'{BASE}/flaky/{2 if vid == "flaky" else 99}/{vid}.mp4'
     extra = {}
+    if vid == 'half':
+        extra = {'thumbnails': [{'url': f'{BASE}/img/half.jpg', 'width': 120, 'height': 90},
+                                {'url': f'{BASE}/img/none.mp4', 'id': 'gone', 'width': 1280, 'height': 720}]}
     if vid == 'rich':
         # Every column of the format, thumbnail and subtitle tables.
         formats += [

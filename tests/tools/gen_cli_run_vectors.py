@@ -49,7 +49,10 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def do_GET(self):
+    def do_HEAD(self):
+        self.do_GET(head=True)
+
+    def do_GET(self, head=False):
         name = self.path.rsplit('/', 1)[-1]
         if self.path in ('/hls/play.m3u8', '/hls/n.m3u8'):
             body = (PLAYLIST if self.path == '/hls/play.m3u8' else PLAYLIST_N).encode()
@@ -57,7 +60,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/vnd.apple.mpegurl')
             self.send_header('Content-Length', str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            if not head:
+                self.wfile.write(body)
             return
         m = re.match(r'/flaky/(\d+)/', self.path)
         if m:
@@ -87,7 +91,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(end - start + 1))
         self.send_header('Last-Modified', LAST_MODIFIED)
         self.end_headers()
-        self.wfile.write(body[start:end + 1])
+        if not head:
+            self.wfile.write(body[start:end + 1])
 
 
 # Each case: the options, then files to put in the directory first
@@ -253,6 +258,27 @@ CASES = [
     (['--test', '--max-filesize', '9k', V + 'big'], {}),
     (['--test', '--fixup', 'never', V + 'hlsn'], {}),
     (['--test', '-f', 'sd+hd', '--fixup', 'never', '-k', V + 'multi'], {}),
+    # --check-formats: test downloads while choosing (the half video's better format is missing).
+    (['--check-formats', V + 'half'], {}),
+    (['--check-all-formats', V + 'half'], {}),
+    (['--check-formats', '-f', 'all', V + 'half'], {}),
+    (['--check-formats', '-f', 'hd', V + 'half'], {}),
+    (['--check-formats', '-f', 'hd/sd', '--print', 'format_id', V + 'half'], {}),
+    (['--check-formats', '-f', 'mergeall', '--video-multistreams', '--audio-multistreams', V + 'half'], {}),
+    (['--check-formats', '-f', 'bv*+ba/b', '-s', V + 'multi'], {}),
+    (['--check-formats', V + 'down'], {}),
+    (['--check-formats', '-i', V + 'down'], {}),
+    (['--check-formats', '--fixup', 'never', V + 'hls'], {}),
+    (['--check-formats', '-J', V + 'half'], {}),
+    (['--no-check-formats', V + 'half'], {}),
+    (['--check-all-formats', '-F', V + 'half'], {}),
+    (['--check-all-formats', '--list-thumbnails', V + 'half'], {}),
+    (['--check-all-formats', '-J', V + 'half'], {}),
+    (['--check-all-formats', '-s', V + 'rich'], {}),
+    (['--check-all-formats', '-s', '--print', 'thumbnail', V + 'rich'], {}),
+    (['--check-all-formats', '-P', 'temp:tt', V + 'half'], {}),
+    (['--check-all-formats', '-P', 'hh', V + 'half'], {}),
+    (['--check-all-formats', '--match-filter', 'id=nope', V + 'rich'], {}),
 ]
 
 

@@ -322,6 +322,14 @@ typedef struct mmrl_metadata_action {
     const char *replace; /* --replace-in-metadata's REPLACE, with \1 or \g<name> for groups. */
 } mmrl_metadata_action;
 
+/* Added in ABI 11: which formats a test download (as --test makes it) checks before they are chosen. */
+typedef enum mmrl_check_formats {
+    MMRL_CHECK_FORMATS_DEFAULT = 0,  /* Only formats the site marked "__needs_testing". */
+    MMRL_CHECK_FORMATS_SELECTED = 1, /* --check-formats: each format the selector would pick, until one works. */
+    MMRL_CHECK_FORMATS_ALL = 2,      /* --check-all-formats: every format first; see mmrl_check_all_formats. */
+    MMRL_CHECK_FORMATS_NONE = 3      /* --no-check-formats */
+} mmrl_check_formats;
+
 typedef struct mmrl_select_options {
     size_t struct_size;              /* Set by mmrl_select_options_init. */
     const char *format;              /* -f. NULL or "" for the default. */
@@ -349,9 +357,30 @@ typedef struct mmrl_select_options {
     const char *const *sponsorblock_remove;
     size_t sponsorblock_remove_count;
     const char *sponsorblock_api; /* --sponsorblock-api. NULL: "https://sponsor.ajay.app". */
+    /*
+     * Added in ABI 11. A format that fails its test is skipped: with a
+     * warning "Unable to download format ID. Skipping...", or, for
+     * MMRL_CHECK_FORMATS_ALL, an "[info]" line. The formats in the
+     * selection's JSON say what their test found in "__working".
+     */
+    mmrl_check_formats check_formats;
+    const char *check_formats_dir; /* Where test files go (yt-dlp's "temp" path). NULL or "": the system's temporary directory. */
 } mmrl_select_options;
 
 MMRL_API void mmrl_select_options_init(mmrl_select_options *options);
+
+/*
+ * yt-dlp's --check-all-formats for a video result: thumbnails that do not
+ * answer a HEAD request and formats whose test download fails are left
+ * out of the copy put in out_checked, with "[info]" lines to the options'
+ * log, in yt-dlp's order (the best thumbnail until one works, every
+ * format best first by the options' sort, then the other thumbnails).
+ * Use the copy for listing and selecting; free it with mmrl_result_free.
+ * Fails with MMRL_ERR_INVALID_ARGUMENT for a playlist or URL result.
+ * Added in ABI 11.
+ */
+MMRL_API mmrl_status mmrl_check_all_formats(mmrl_instance *instance, const mmrl_result *result,
+                                            const mmrl_select_options *options, mmrl_result **out_checked);
 
 typedef struct mmrl_selection mmrl_selection;
 

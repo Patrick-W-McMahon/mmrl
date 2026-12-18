@@ -190,7 +190,47 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     std::vector<FormatEntry> sorted = sorted_format_entries(result, sort);
     if (sorted.empty()) throw Error(MMRL_ERR_NO_FORMAT, "no video formats found");
 
+    /* yt-dlp's _check_formats: each format is tested once, and a format already tested is not tested again. */
+    if (options.check_formats > MMRL_CHECK_FORMATS_NONE) throw Error(MMRL_ERR_INVALID_ARGUMENT, "check_formats is not a mmrl_check_formats value");
+    const std::string check_dir = options.check_formats_dir ? options.check_formats_dir : "";
+    std::vector<std::optional<bool>> tested(sorted.size());
+    auto test_one = [&](std::size_t i, bool warning) {
+        if (tested[i]) return *tested[i];
+        const MediaCandidate &media = result.candidates[sorted[i].candidate];
+        bool ok;
+        if (media.working) {
+            ok = *media.working;
+        } else {
+            const std::string id = string_field(sorted[i].format, "format_id");
+            log_to(options, MMRL_LOG_INFO, "[info] Testing format " + id);
+            ok = test_format(instance, media, check_dir, [&options](mmrl_log_level level, const std::string &msg) { log_to(options, level, msg); });
+            if (!ok) {
+                const std::string msg = "Unable to download format " + id + ". Skipping...";
+                if (warning) log_to(options, MMRL_LOG_WARNING, msg);
+                else log_to(options, MMRL_LOG_INFO, "[info] " + msg);
+            }
+        }
+        tested[i] = ok;
+        sorted[i].format.set("__working", Value::boolean(ok));
+        if (ok) sorted[i].format.erase("__needs_testing");
+        return ok;
+    };
+    if (options.check_formats == MMRL_CHECK_FORMATS_ALL) {
+        /* --check-all-formats: every format, best first, before anything is chosen; mmrl_check_all_formats has usually done it. */
+        for (std::size_t i = sorted.size(); i-- > 0;) test_one(i, false);
+        std::vector<FormatEntry> working;
+        for (std::size_t i = 0; i < sorted.size(); ++i) {
+            if (*tested[i]) working.push_back(std::move(sorted[i]));
+        }
+        sorted = std::move(working);
+        if (sorted.empty()) throw Error(MMRL_ERR_NO_FORMAT, "requested format is not available");
+    }
+
     SelectOptions select;
+    select.check = options.check_formats == MMRL_CHECK_FORMATS_SELECTED ? SelectOptions::Check::Selected
+                   : options.check_formats == MMRL_CHECK_FORMATS_DEFAULT ? SelectOptions::Check::Default
+                                                                          : SelectOptions::Check::None;
+    select.test = [&test_one](std::size_t i) { return test_one(i, true); };
     select.allow_multiple_video = (options.flags & MMRL_SELECT_VIDEO_MULTISTREAMS) != 0;
     select.allow_multiple_audio = (options.flags & MMRL_SELECT_AUDIO_MULTISTREAMS) != 0;
     select.prefer_free = sort.prefer_free;
@@ -291,6 +331,100 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     return out;
 }
 
+/* Python's repr of a string, as yt-dlp's messages quote URLs with !r. */
+std::string python_repr(const std::string &s) {
+    const char quote = s.find('\'') != std::string::npos && s.find('"') == std::string::npos ? '"' : '\'';
+    std::string out(1, quote);
+    for (char c : s) {
+        if (c == quote || c == '\\') out += '\\';
+        out += c;
+    }
+    return out + quote;
+}
+
+std::unique_ptr<mmrl_result> check_all_formats(mmrl_instance &instance, const mmrl_result &result, const mmrl_select_options &options) {
+    if (result.kind != MMRL_RESULT_VIDEO) throw Error(MMRL_ERR_INVALID_ARGUMENT, "formats can only be checked in a video result");
+    auto out = std::make_unique<mmrl_result>();
+    out->kind = result.kind;
+    out->adapter = result.adapter;
+    out->url = result.url;
+    out->info = result.info;
+    out->candidates = result.candidates;
+    const std::string dir = options.check_formats_dir ? options.check_formats_dir : "";
+
+    /* Thumbnails: yt-dlp's check_thumbnails over a lazy list, best first. */
+    std::vector<std::optional<bool>> thumb_ok;
+    std::size_t thumb_count = 0;
+    if (const Value *thumbs = out->info.find("thumbnails"); thumbs && thumbs->type() == Value::Type::Array) {
+        thumb_count = thumbs->items().size();
+    }
+    thumb_ok.resize(thumb_count);
+    auto test_thumb = [&](std::size_t i) {
+        const Value &t = out->info.find("thumbnails")->items()[i];
+        const Value *id = t.find("id");
+        const std::string name = id && id->is_string() ? id->as_string() : id && id->is_number() ? json_text(*id) : "None";
+        const std::string url = string_field(t, "url");
+        log_to(options, MMRL_LOG_INFO, "[info] Testing thumbnail " + name);
+        if (std::optional<std::string> error = head_request_error(instance, url)) {
+            log_to(options, MMRL_LOG_INFO, "[info] Unable to connect to thumbnail " + name + " URL " + python_repr(url) + " - " + *error +
+                                               ". Skipping...");
+            thumb_ok[i] = false;
+        } else {
+            thumb_ok[i] = true;
+        }
+    };
+    /* A thumbnail taken from the best one is chosen again from those that work, which tests them until one does. */
+    const Value *thumbnail = out->info.find("thumbnail");
+    const bool derived = thumb_count && thumbnail && thumbnail->is_string() &&
+                         thumbnail->as_string() == string_field(out->info.find("thumbnails")->items().back(), "url");
+    if (derived) {
+        for (std::size_t i = thumb_count; i-- > 0;) {
+            test_thumb(i);
+            if (*thumb_ok[i]) break;
+        }
+    }
+
+    /* Formats: every one, best first. */
+    SortOptions sort;
+    if (options.format_sort && *options.format_sort) sort.fields = split_sort_string(options.format_sort);
+    sort.prefer_free = (options.flags & MMRL_SELECT_PREFER_FREE) != 0;
+    sort.force = (options.flags & MMRL_SELECT_SORT_FORCE) != 0;
+    std::vector<FormatEntry> sorted = sorted_format_entries(*out, sort);
+    for (std::size_t i = sorted.size(); i-- > 0;) {
+        MediaCandidate &media = out->candidates[sorted[i].candidate];
+        if (media.working) continue;
+        const std::string id = string_field(sorted[i].format, "format_id");
+        log_to(options, MMRL_LOG_INFO, "[info] Testing format " + id);
+        media.working = test_format(instance, media, dir, [&options](mmrl_log_level level, const std::string &msg) { log_to(options, level, msg); });
+        if (!*media.working) log_to(options, MMRL_LOG_INFO, "[info] Unable to download format " + id + ". Skipping...");
+    }
+    std::vector<MediaCandidate> kept;
+    for (MediaCandidate &c : out->candidates) {
+        if (c.working.value_or(true)) kept.push_back(std::move(c));
+    }
+    out->candidates = std::move(kept);
+    for (const MediaCandidate &c : out->candidates) out->media.push_back(make_media(c));
+
+    /* The thumbnails not tested yet, then only those that work are kept. */
+    for (std::size_t i = thumb_count; i-- > 0;) {
+        if (!thumb_ok[i]) test_thumb(i);
+    }
+    if (thumb_count) {
+        Value working = Value::array();
+        for (std::size_t i = 0; i < thumb_count; ++i) {
+            if (*thumb_ok[i]) working.push(out->info.find("thumbnails")->items()[i]);
+        }
+        const bool any = !working.items().empty();
+        const std::string best = any ? string_field(working.items().back(), "url") : std::string();
+        out->info.set("thumbnails", std::move(working));
+        if (derived) {
+            if (any) out->info.set("thumbnail", Value::string(best));
+            else out->info.erase("thumbnail");
+        }
+    }
+    return out;
+}
+
 }  // namespace
 }  // namespace mmrl
 
@@ -300,6 +434,37 @@ void mmrl_select_options_init(mmrl_select_options *options) {
     if (!options) return;
     std::memset(options, 0, sizeof *options);
     options->struct_size = sizeof *options;
+}
+
+mmrl_status mmrl_check_all_formats(mmrl_instance *instance, const mmrl_result *result, const mmrl_select_options *options,
+                                   mmrl_result **out_checked) {
+    if (out_checked) *out_checked = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    std::string &error = instance->last_error;
+    error.clear();
+    try {
+        if (!result || !out_checked) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "result and out_checked are required");
+        mmrl_select_options o;
+        mmrl_select_options_init(&o);
+        if (options) {
+            if (options->struct_size < offsetof(mmrl_select_options, sub_langs)) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "options were not set up with mmrl_select_options_init");
+            }
+            std::memcpy(&o, options, std::min(options->struct_size, sizeof o));
+            o.struct_size = sizeof o;
+        }
+        *out_checked = mmrl::check_all_formats(*instance, *result, o).release();
+        return MMRL_OK;
+    } catch (const mmrl::Error &e) {
+        error = e.what();
+        return e.status();
+    } catch (const std::bad_alloc &) {
+        error = "out of memory";
+        return MMRL_ERR_OUT_OF_MEMORY;
+    } catch (const std::exception &e) {
+        error = e.what();
+        return MMRL_ERR_INTERNAL;
+    }
 }
 
 mmrl_status mmrl_select_formats(mmrl_instance *instance, const mmrl_result *result, const mmrl_select_options *options,

@@ -77,7 +77,6 @@ STATUS = {
     'bidi_workaround': (NOT_YET, 'Read and checked (7e).'),
     'sleep_interval_requests': (NOT_YET, "Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages)."),
     # Video format
-    'check_formats': (NOT_YET, 'Read and checked; formats are not tested before choosing (7e).'),
     'allow_unplayable_formats': (NOT_PLANNED, 'Refused in spirit: these are DRM formats, which mmrl does not handle.'),
     # Subtitles: all the same.
     # Authentication

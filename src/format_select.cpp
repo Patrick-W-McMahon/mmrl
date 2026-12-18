@@ -442,6 +442,16 @@ public:
 private:
     const Value &fmt(std::size_t i) const { return sorted_[i].format; }
 
+    /* yt-dlp's _check_formats inside the selector: whether format i may be picked, testing it when the mode asks. */
+    bool works(std::size_t i) const {
+        if (!options_.test || options_.check == SelectOptions::Check::None) return true;
+        if (options_.check == SelectOptions::Check::Default) {
+            const Value *t = fmt(i).find("__needs_testing");
+            if (!(t && t->type() == Value::Type::Bool && t->as_bool())) return true;
+        }
+        return options_.test(i);
+    }
+
     Pick single(std::size_t i) const {
         Pick p;
         p.single = &fmt(i);
@@ -501,7 +511,9 @@ private:
         if (spec == "all") {
             return [this](const Context &ctx) {
                 std::vector<Pick> out;
-                for (auto it = ctx.formats.rbegin(); it != ctx.formats.rend(); ++it) out.push_back(single(*it));
+                for (auto it = ctx.formats.rbegin(); it != ctx.formats.rend(); ++it) {
+                    if (works(*it)) out.push_back(single(*it));
+                }
                 return out;
             };
         }
@@ -509,7 +521,7 @@ private:
             return [this](const Context &ctx) {
                 std::vector<std::size_t> playable;
                 for (std::size_t i : ctx.formats) {
-                    if (has_video(fmt(i)) || has_audio(fmt(i))) playable.push_back(i);
+                    if ((has_video(fmt(i)) || has_audio(fmt(i))) && works(i)) playable.push_back(i);
                 }
                 std::vector<Pick> out;
                 if (playable.empty()) return out;
@@ -552,8 +564,15 @@ private:
                 }
             }
             if (reverse) std::reverse(matches.begin(), matches.end());
+            /* The index-th that works: formats are tested in this order only until it is found, as yt-dlp's LazyList does. */
             std::vector<Pick> out;
-            if (index - 1 < matches.size()) out.push_back(single(matches[index - 1]));
+            std::size_t found = 0;
+            for (std::size_t i : matches) {
+                if (works(i) && ++found == index) {
+                    out.push_back(single(i));
+                    break;
+                }
+            }
             return out;
         };
     }

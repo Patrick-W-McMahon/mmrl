@@ -22,6 +22,7 @@
 #include <iterator>
 #include <map>
 #include <mutex>
+#include <random>
 #include <new>
 #include <optional>
 #include <string>
@@ -349,6 +350,8 @@ public:
     bool aborted() const { return aborted_; }
     /* A subtitle or thumbnail, held in memory. */
     ExtraResponse fetch_extra(const std::string &url, const Value *http_headers);
+    /* A HEAD request, as yt-dlp's urlopen(HEADRequest(url)): nothing when it answered, else the error's text. */
+    std::optional<std::string> head_error(const std::string &url);
     /* A subtitle, written to filename as yt-dlp's downloader writes it, with progress. */
     ExtraResponse download_subtitle(const std::string &url, const Value *http_headers, const std::string &filename);
 
@@ -553,6 +556,21 @@ ExtraResponse Job::fetch_extra(const std::string &url, const Value *http_headers
         r.error = e.what();
     }
     return r;
+}
+
+std::optional<std::string> Job::head_error(const std::string &url) {
+    mmrl_fetch_sink sink;
+    sink.method = "HEAD";
+    sink.max_bytes = 64u * 1024u;
+    mmrl_status status;
+    try {
+        status = fetch(url, {}, sink);
+    } catch (const Error &e) {
+        return std::string(e.what());
+    }
+    if (status != MMRL_OK) return sink.error.empty() ? std::string("the request failed") : sink.error;
+    if (sink.status >= 400) return http_error(sink.status);
+    return std::nullopt;
 }
 
 void Job::begin(const std::string &filename, std::size_t stream, std::size_t streams) {
@@ -1479,7 +1497,65 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     return result;
 }
 
+bool run_test_format(mmrl_instance &instance, const MediaCandidate &media, const std::string &dir, const TestLog &log) {
+    /* yt-dlp gives the test downloader only these parameters, so it has no retries and no rate limit. */
+    Options o;
+    o.flags = MMRL_DOWNLOAD_TEST | MMRL_DOWNLOAD_NO_PART | MMRL_DOWNLOAD_FORCE_OVERWRITES | MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT;
+    o.retries = 0;
+    o.fragment_retries = 0;
+    o.log = [](void *user, mmrl_log_level level, const char *msg) {
+        if (level != MMRL_LOG_WARNING && level != MMRL_LOG_ERROR) return; /* The test downloader is quiet. */
+        const TestLog &out = *static_cast<const TestLog *>(user);
+        if (out) out(level, msg ? msg : "");
+    };
+    o.log_user_data = const_cast<TestLog *>(&log);
+
+    std::error_code ec;
+    fs::path folder = dir.empty() ? fs::temp_directory_path(ec) : path_from_utf8(dir);
+    if (!dir.empty()) fs::create_directories(folder, ec);
+    /* As Python's NamedTemporaryFile(suffix='.tmp'): a new file with a random name. */
+    static const char kLetters[] = "abcdefghijklmnopqrstuvwxyz0123456789_";
+    std::random_device random;
+    fs::path file;
+    for (int attempt = 0; attempt < 100; ++attempt) {
+        std::string name = "tmp";
+        for (int i = 0; i < 8; ++i) name += kLetters[random() % (sizeof kLetters - 1)];
+        fs::path candidate = folder / path_from_utf8(name + ".tmp");
+        if (!fs::exists(candidate, ec)) {
+            file = candidate;
+            break;
+        }
+    }
+    if (file.empty()) return false;
+    { std::ofstream create(file, std::ios::binary); }
+    const std::string filename = path_to_utf8(file);
+    bool ok = false;
+    try {
+        Job job(instance, o);
+        std::vector<std::string> files;
+        job.download_stream(media, filename, 0, 1, false, files);
+        ok = !job.aborted();
+    } catch (const Cancelled &) {
+    } catch (const Error &e) {
+        /* What yt-dlp's downloader reports as an error is printed; what it raises (a 404, say) is not. */
+        if (e.status() == MMRL_ERR_DOWNLOAD && log) log(MMRL_LOG_ERROR, e.what());
+    } catch (const std::exception &) {
+    }
+    for (const char *suffix : {"", ".part", ".ytdl"}) remove_quietly(path_from_utf8(filename + suffix));
+    return ok;
+}
+
 }  // namespace
+
+bool test_format(mmrl_instance &instance, const MediaCandidate &media, const std::string &dir, const TestLog &log) {
+    return run_test_format(instance, media, dir, log);
+}
+
+std::optional<std::string> head_request_error(mmrl_instance &instance, const std::string &url) {
+    Job job(instance, Options{});
+    return job.head_error(url);
+}
+
 }  // namespace mmrl
 
 extern "C" {
