@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 14u
+#define MMRL_ABI_VERSION 15u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -577,6 +577,15 @@ typedef struct mmrl_download_options {
     mmrl_retry_sleep retry_sleep_file_access; /* --retry-sleep file_access:EXPR */
     unsigned long long throttled_rate; /* --throttled-rate: bytes per second; 0 for none. A plain download that stays
                                           slower than this for 3 seconds stops with MMRL_ERR_THROTTLED, keeping its part file. */
+    /*
+     * Added in ABI 15. When a download's info has section_start or
+     * section_end (yt-dlp's --download-sections), it is downloaded with
+     * ffmpeg, as yt-dlp's FFmpegFD does: one ffmpeg run that cuts the
+     * section and, for a format of several streams, merges them.
+     */
+    int hls_use_mpegts;          /* --hls-use-mpegts for an HLS stream: 1 yes, 0 no, -1 (the default) live streams only. */
+    int ffmpeg_log_level;        /* 0: ffmpeg runs with -hide_banner; 1: also -loglevel quiet (-q); 2: -loglevel verbose (-v). */
+    int force_keyframes_at_cuts; /* --force-keyframes-at-cuts: re-encode the section instead of copying the streams. */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

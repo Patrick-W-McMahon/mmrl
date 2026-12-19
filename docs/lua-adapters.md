@@ -77,6 +77,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `timestamp`, `release_timestamp`, `modified_timestamp` | Whole seconds since 1970-01-01 UTC. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
 | `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
 | `duration` | Seconds, a number. MMRL adds `duration_string`. |
+| `section_start`, `section_end` | Seconds, a number: the part of the media this video is, such as a clip of a longer stream. MMRL downloads that part with ffmpeg, as yt-dlp does. |
 | `view_count`, `concurrent_view_count`, `like_count`, `dislike_count`, `repost_count`, `comment_count`, `channel_follower_count`, `episode_number` | Whole number |
 | `release_year`, `season_number`, `track_number`, `disc_number` | Whole number up to 10000 |
 | `age_limit` | Whole number, 0 to 120 |

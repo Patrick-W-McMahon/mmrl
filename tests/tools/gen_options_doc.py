@@ -53,7 +53,7 @@ STATUS = {
     'skip_unavailable_fragments': (SAME, ''),
     'buffersize': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
     'noresizebuffer': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
-    'download_ranges': (NOT_YET, 'Read and checked; whole files are downloaded (7e).'),
+    'download_ranges': (DIFFERS, "Cut with ffmpeg as yt-dlp; ffmpeg's messages show only with -v, DASH, Smooth Streaming and one part of an HLS playlist can't be cut, and ffmpeg gets no proxy and only the User-Agent header."),
     'hls_prefer_native': (NOT_YET, 'Read and checked; mmrl always downloads HLS itself (7e).'),
     'external_downloader': (NOT_YET, 'Read and checked; mmrl always downloads itself (7e).'),
     'external_downloader_args': (NOT_YET, 'Read and checked (7e).'),

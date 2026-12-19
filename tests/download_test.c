@@ -15,6 +15,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef _WIN32
+#include <sys/stat.h>
+#endif
 
 #ifndef MMRL_TEST_FIXTURES
 #error "MMRL_TEST_FIXTURES must point at tests/fixtures"
@@ -1570,6 +1573,118 @@ static void test_postprocess_embed(void) {
     remove(png);
 }
 
+
+/* ---- Sections (FFmpegFD) ---- */
+
+/* A file's bytes with a NUL after them, for strstr. */
+static buffer read_text(const char *path) {
+    buffer b = read_file(path);
+    unsigned char *t;
+    if (!b.data) return b;
+    t = (unsigned char *)realloc(b.data, b.size + 1);
+    if (!t) {
+        free(b.data);
+        b.data = NULL;
+        return b;
+    }
+    t[b.size] = 0;
+    b.data = t;
+    return b;
+}
+
+#ifndef _WIN32
+/* A stand-in for ffmpeg that writes its arguments to args.txt beside it and "cut" to its last argument. */
+static void write_fake_ffmpeg(const char *dir, int exit_code) {
+    char path[1024], script[1024];
+    FILE *f;
+    snprintf(path, sizeof path, "mkdir -p \"%s\"", dir);
+    CHECK(system(path) == 0);
+    snprintf(path, sizeof path, "%s/ffmpeg", dir);
+    snprintf(script, sizeof script,
+             "#!/bin/sh\n"
+             "case \"$1\" in -version|-bsfs) echo 'ffmpeg version 6.1.1 Copyright'; exit 0;; esac\n"
+             "printf '%%s\\n' \"$@\" > \"$(dirname \"$0\")/args.txt\"\n"
+             "for last; do :; done\n"
+             "printf cut > \"${last#file:}\"\n"
+             "exit %d\n",
+             exit_code);
+    f = fopen(path, "wb");
+    CHECK(f != NULL);
+    if (!f) return;
+    fputs(script, f);
+    fclose(f);
+    CHECK(chmod(path, 0755) == 0);
+}
+#endif
+
+static void test_sections(void) {
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+
+    /* No ffmpeg: a section can't be downloaded at all. */
+    o.ffmpeg_location = MMRL_TEST_OUTPUT "/no-such-ffmpeg";
+    CHECK_STATUS(download("section-dash", &o, &d), MMRL_ERR_UNSUPPORTED);
+    CHECK(strstr(mmrl_last_error(instance), "but ffmpeg is not installed. Aborting") != NULL);
+    mmrl_download_free(d);
+
+#ifndef _WIN32
+    {
+        char ok[1024], fail[1024], args[1100];
+        buffer got;
+        snprintf(ok, sizeof ok, "%s/fake-ffmpeg-ok", MMRL_TEST_OUTPUT);
+        snprintf(fail, sizeof fail, "%s/fake-ffmpeg-fail", MMRL_TEST_OUTPUT);
+        write_fake_ffmpeg(ok, 0);
+        write_fake_ffmpeg(fail, 3);
+
+        /* ffmpeg reads DASH manifests whole, so it can't cut one of MMRL's fragment lists. */
+        o.ffmpeg_location = ok;
+        CHECK_STATUS(download("section-dash", &o, &d), MMRL_ERR_UNSUPPORTED);
+        CHECK(strcmp(mmrl_last_error(instance), "This format cannot be partially downloaded. Aborting") == 0);
+        mmrl_download_free(d);
+
+        remove_outputs("Clip section [section].mp4");
+        reset_server();
+        CHECK_STATUS(download("section", &o, &d), MMRL_OK);
+        CHECK(srv.requests == 0); /* ffmpeg fetches the media itself. */
+        CHECK(same_file("Clip section [section].mp4", (const unsigned char *)"cut", 3));
+        CHECK(log.finished == 1);
+        mmrl_download_free(d);
+        snprintf(args, sizeof args, "%s/args.txt", ok);
+        got = read_text(args);
+        CHECK(got.data && strstr((const char *)got.data,
+                                 "-y\n-hide_banner\n-headers\nUser-Agent: mmrl/") == (const char *)got.data);
+        CHECK(got.data && strstr((const char *)got.data, "\r\n\n-ss\n2\n-t\n2.5\n-i\nhttps://dl.example/files/http.bin\n"
+                                                         "-c\ncopy\n-f\nmp4\nfile:") != NULL);
+        CHECK(got.data && strstr((const char *)got.data, "Clip section [section].mp4.part\n") != NULL);
+        free(got.data);
+
+        /* The file is there: nothing runs again. */
+        memset(&log, 0, sizeof log);
+        remove(args);
+        CHECK_STATUS(download("section", &o, &d), MMRL_OK);
+        CHECK(log.already == 1 && !file_exists(args));
+        mmrl_download_free(d);
+
+        remove_outputs("Clip section [section].mp4");
+        o.ffmpeg_location = fail;
+        o.force_keyframes_at_cuts = 1;
+        o.ffmpeg_log_level = 1;
+        CHECK_STATUS(download("section", &o, &d), MMRL_ERR_DOWNLOAD);
+        CHECK(strcmp(mmrl_last_error(instance), "ffmpeg exited with code 3") == 0);
+        mmrl_download_free(d);
+        snprintf(args, sizeof args, "%s/args.txt", fail);
+        got = read_text(args);
+        CHECK(got.data && strstr((const char *)got.data, "-y\n-loglevel\nquiet\n-hide_banner\n") == (const char *)got.data);
+        CHECK(got.data && strstr((const char *)got.data, "\n-c\ncopy\n") == NULL); /* Re-encoded at the cuts. */
+        free(got.data);
+        remove_outputs("Clip section [section].mp4");
+    }
+#endif
+}
+
 int main(void) {
     char dir[1024];
     mmrl_config config;
@@ -1603,6 +1718,7 @@ int main(void) {
     test_comments();
     test_check_formats();
     test_extra_files();
+    test_sections();
     make_real_media();
     if (have_ffmpeg) {
         test_postprocess_merge();

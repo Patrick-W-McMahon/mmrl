@@ -91,6 +91,8 @@ const FieldSpec kMetadata[] = {
     {"modified_date", Kind::Date},
     {"release_year", Kind::SmallInt},
     {"duration", Kind::Seconds},
+    {"section_start", Kind::Seconds},
+    {"section_end", Kind::Seconds},
     {"view_count", Kind::Count},
     {"concurrent_view_count", Kind::Count},
     {"like_count", Kind::Count},

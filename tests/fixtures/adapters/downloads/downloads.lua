@@ -50,6 +50,15 @@ return {
       base.duration = 4
       base.chapters = { { start_time = 0, end_time = 1, title = "Intro" }, { start_time = 1, end_time = 3, title = "Main" },
                         { start_time = 3, end_time = 4, title = "Outro" } }
+    elseif case == "section" then
+      -- A clip of a longer video, as yt-dlp's YouTube clips are: downloaded with ffmpeg.
+      base.media = one("https://dl.example/files/http.bin")
+      base.section_start = 2
+      base.section_end = 4.5
+    elseif case == "section-dash" then
+      base.media = one("https://dl.example/dash/manifest.mpd", {
+        protocol = "dash", fragment_base_url = "https://dl.example/dash/", fragments = { { path = "init.mp4" } } })
+      base.section_start = 1
     elseif case == "hls" or case == "sample-aes" then
       local name = case == "hls" and "media.m3u8" or "sample-aes.m3u8"
       base.media = one("https://dl.example/hls/" .. name, { protocol = "hls", ext = "mp4" })

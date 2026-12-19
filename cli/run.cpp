@@ -492,6 +492,8 @@ private:
                                               std::optional<std::string> &pending);
     enum class Archive { No, Yes, Ignore };
     Archive process_info(mmrl_selection &selection, std::size_t index, Value &processed);
+    /* yt-dlp's download_range_func: the sections of info to download ({} for all of it). */
+    std::vector<Value> requested_ranges(const Value &info, const std::string &id);
 
     std::optional<std::string> match_entry(const Value &info, const Incomplete &incomplete, bool silent = false);
     std::optional<std::string> check_filter(const Value &info, const Incomplete &incomplete);
@@ -960,6 +962,9 @@ void Runner::build_options() {
     download_.fragment_retries = retries_of(param("fragment_retries"), 10);
     download_.file_access_retries = retries_of(param("file_access_retries"), 3);
     download_.throttled_rate = bytes_of(param("throttledratelimit"));
+    if (const Value *m = param("hls_use_mpegts"); m && !m->is_null()) download_.hls_use_mpegts = truthy(m) ? 1 : 0;
+    download_.ffmpeg_log_level = flag("quiet") ? 1 : flag("verbose") ? 2 : 0;
+    download_.force_keyframes_at_cuts = flag("force_keyframes_at_cuts") ? 1 : 0;
     if (std::optional<double> n = num_of(param("concurrent_fragment_downloads")); n && *n >= 1) {
         download_.concurrent_fragments = static_cast<unsigned int>(std::min(*n, 1024.0));
     }
@@ -2057,39 +2062,107 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         selection->metadata_actions = rest;
     }
 
-    std::string ids;
-    for (const auto &d : selection->downloads) ids += (ids.empty() ? "" : ", ") + d.format_id;
-    to_screen("[info] " + id + ": Downloading " + std::to_string(selection->downloads.size()) + " format(s): " + ids);
+    const std::vector<Value> ranges = requested_ranges(info, id);
+    if (!ranges.empty()) {
+        std::string ids;
+        for (const auto &d : selection->downloads) ids += (ids.empty() ? "" : ", ") + d.format_id;
+        to_screen("[info] " + id + ": Downloading " + std::to_string(selection->downloads.size()) + " format(s): " + ids);
+        if (!(ranges.size() == 1 && ranges[0].members().empty())) {
+            std::string list;
+            for (const Value &r : ranges) {
+                auto one = [&r](const char *key) {
+                    const Value *v = r.find(key);
+                    char buf[64];
+                    std::snprintf(buf, sizeof buf, "%.1f", v && v->is_number() ? v->as_double() : 0.0);
+                    return std::string(buf);
+                };
+                list += (list.empty() ? "" : ", ") + one("start_time") + "-" + one("end_time");
+            }
+            to_screen("[info] " + id + ": Downloading " + std::to_string(ranges.size()) + " time ranges: " + list);
+        }
+    }
+
+    /* The sections: offset + each range's start, as process_video_result works them out. */
+    struct Num {
+        double v = 0;
+        bool integer = true;
+        Value value() const { return integer ? Value::integer(static_cast<long long>(v)) : Value::number(v); }
+    };
+    auto num = [](const Value *v, Num fallback) {
+        if (!v || !v->is_number() || v->as_double() == 0) return fallback;
+        return Num{v->as_double(), v->is_int()};
+    };
+    auto add = [](Num a, Num b) { return Num{a.v + b.v, a.integer && b.integer}; };
+    const Num offset = num(info.find("section_start"), Num{});
+    const Num duration = num(info.find("duration"), Num{HUGE_VAL, false});
+    auto section_fields = [&](const Value &chapter) {
+        Value fields = Value::object();
+        const Value *end = chapter.find("end_time");
+        Num chosen = end && end->is_number() ? Num{end->as_double(), end->is_int()} : duration;
+        if (duration.v < chosen.v) chosen = duration; /* min(), which keeps the first of two equal values. */
+        const Num end_time = add(offset, chosen);
+        const bool none = std::isinf(end_time.v) || end_time.v > offset.v + duration.v + 1;
+        if (chapter.members().empty() && offset.v == 0) return fields;
+        const Value *start = chapter.find("start_time");
+        fields.set("section_start", add(offset, start && start->is_number() ? Num{start->as_double(), start->is_int()} : Num{}).value());
+        fields.set("section_end", none ? Value() : end_time.value());
+        const Value *title = chapter.find("title");
+        fields.set("section_title", title ? *title : Value());
+        const Value *index = chapter.find("index");
+        fields.set("section_number", index ? *index : Value());
+        return fields;
+    };
 
     bool max_reached = false;
     std::set<Archive> archive_flags;
-    std::vector<Value> processed(selection->downloads.size());
-    for (std::size_t i = 0; i < selection->downloads.size(); ++i) {
-        try {
-            archive_flags.insert(process_info(*selection, i, processed[i]));
-        } catch (const Cancelled &c) {
-            if (c.kind != Cancelled::Kind::MaxDownloads) throw;
-            archive_flags.insert(Archive::Yes);
-            max_reached = true;
+    const std::size_t formats = selection->downloads.size();
+    std::vector<Value> processed(formats * ranges.size());
+    std::vector<std::size_t> processed_format(processed.size());
+    std::size_t attempted = 0; /* yt-dlp lists each download before it runs it. */
+    for (std::size_t i = 0; i < formats && !max_reached; ++i) {
+        const Value original = selection->downloads[i].info;
+        for (std::size_t r = 0; r < ranges.size(); ++r) {
+            const std::size_t k = i * ranges.size() + r;
+            processed_format[k] = i;
+            Value with_section = original;
+            const Value fields = section_fields(ranges[r]);
+            for (const auto &[key, v] : fields.members()) with_section.set(key, v);
+            selection->downloads[i].info = with_section;
+            attempted = k + 1;
+            try {
+                archive_flags.insert(process_info(*selection, i, processed[k]));
+            } catch (const Cancelled &c) {
+                if (c.kind != Cancelled::Kind::MaxDownloads) throw;
+                archive_flags.insert(Archive::Yes);
+                max_reached = true;
+                raise_pending(pending_format_error_);
+                break;
+            }
             raise_pending(pending_format_error_);
-            break;
         }
-        raise_pending(pending_format_error_);
+        selection->downloads[i].info = original;
     }
     if (archive_flags.count(Archive::Yes) && !archive_flags.count(Archive::No)) record_archive(final_info);
 
-    /* requested_downloads with what each download added. */
+    /* requested_downloads: one for each format and section, with what each download added. */
     if (Value *req = final_info.find("requested_downloads"); req && req->is_array()) {
-        for (std::size_t i = 0; i < req->items().size() && i < processed.size(); ++i) {
-            if (!processed[i].is_object()) continue;
-            for (const auto &[k, v] : processed[i].members()) {
-                const Value *top = final_info.find(k);
-                std::string a, b;
-                if (top) write_json(*top, a);
-                write_json(v, b);
-                if (!top || a != b) req->items()[i].set(k, v);
+        Value rebuilt = Value::array();
+        for (std::size_t k = 0; k < attempted; ++k) {
+            const std::size_t i = processed_format[k];
+            if (i >= req->items().size()) continue;
+            Value item = req->items()[i];
+            if (processed[k].is_object()) {
+                for (const auto &[key, v] : processed[k].members()) {
+                    const Value *top = final_info.find(key);
+                    std::string a, b;
+                    if (top) write_json(*top, a);
+                    write_json(v, b);
+                    if (!top || a != b) item.set(key, v);
+                }
             }
+            rebuilt.push(std::move(item));
         }
+        *req = std::move(rebuilt);
     }
     forceprint("after_video", final_info);
     if (std::optional<std::string> err = run_exec("after_video", final_info)) {
@@ -2098,6 +2171,70 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
     }
     if (max_reached) throw Cancelled::max_downloads();
     return final_info;
+}
+
+std::vector<Value> Runner::requested_ranges(const Value &info, const std::string &id) {
+    const Value *spec = param("download_ranges");
+    if (!spec || !spec->is_object()) return {Value::object()};
+    const Value *patterns = spec->find("chapters");
+    const Value *ranges = spec->find("ranges");
+    const bool from_url = truthy(spec->find("from_url"));
+    const bool any_patterns = patterns && patterns->is_array() && !patterns->items().empty();
+    const bool any_ranges = ranges && ranges->is_array() && !ranges->items().empty();
+    std::vector<Value> out;
+
+    const Value *chapters = info.find("chapters");
+    const bool have_chapters = chapters && chapters->is_array() && !chapters->items().empty();
+    bool matched = false;
+    if (any_patterns) {
+        for (const Value &p : patterns->items()) {
+            PyRegex regex(p.as_string());
+            if (!have_chapters) continue;
+            for (std::size_t i = 0; i < chapters->items().size(); ++i) {
+                const Value &chapter = chapters->items()[i];
+                const Value *title = chapter.find("title");
+                if (!regex.search(title && title->is_string() ? title->as_string() : python_str(title ? *title : Value()))) continue;
+                matched = true;
+                Value c = chapter;
+                c.set("index", Value::integer(static_cast<long long>(i)));
+                out.push_back(std::move(c));
+            }
+        }
+        if (!matched) {
+            to_screen("[info] " + id + ": " + (have_chapters ? "There are no chapters matching the regex"
+                                                             : "Cannot match chapters since chapter information is unavailable"));
+        }
+    }
+    /* _handle_negative_timestamp */
+    const Value *duration = info.find("duration");
+    auto from_end = [duration](const Value &t) {
+        if (duration && duration->is_number() && duration->as_double() != 0 && t.is_number() && t.as_double() < 0) {
+            double d = duration->as_double() + t.as_double();
+            if (d < 0) return Value::integer(0);
+            return duration->is_int() && t.is_int() ? Value::integer(static_cast<long long>(d)) : Value::number(d);
+        }
+        return t;
+    };
+    if (any_ranges) {
+        for (const Value &pair : ranges->items()) {
+            if (!pair.is_array() || pair.items().size() != 2) continue;
+            Value r = Value::object();
+            r.set("start_time", from_end(pair.items()[0]));
+            r.set("end_time", from_end(pair.items()[1]));
+            out.push_back(std::move(r));
+        }
+    }
+    const Value *start = info.find("start_time");
+    const Value *end = info.find("end_time");
+    if (from_url && (truthy(start) || truthy(end))) {
+        Value r = Value::object();
+        r.set("start_time", truthy(start) ? *start : Value::integer(0));
+        r.set("end_time", truthy(end) ? *end : Value::number(HUGE_VAL));
+        out.push_back(std::move(r));
+    } else if (!any_ranges && !any_patterns) {
+        out.push_back(Value::object());
+    }
+    return out;
 }
 
 Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t index, Value &processed) {
@@ -2169,6 +2306,7 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     if (st != MMRL_OK || !raw) {
         if (st == MMRL_ERR_DOWNLOAD) {
             if (msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0) msg = "\r" + msg; /* As the downloader's report_error. */
+            else if (msg.rfind("ffmpeg exited with code ", 0) == 0) to_stderr("\n"); /* As ExternalFD. */
         } else if (st == MMRL_ERR_FETCH || st == MMRL_ERR_LIMIT) msg = "unable to download video data: " + msg;
         report_error(msg);
         return Archive::No;

@@ -262,14 +262,16 @@ Done, checked against yt-dlp's own output:
 - `--buffer-size` and `--no-resize-buffer` are read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.
 - `--wait-for-video`: a video with no formats yet, such as a live stream that hasn't started, is waited for (until its release time, within the limits given) and then discovered again, with yt-dlp's messages; Ctrl+C tries again at once. Also in the C API as `keep_videos_without_media` in `mmrl_config` (ABI 13), which keeps such a video as a result instead of failing with `MMRL_ERR_NO_MEDIA`. A video with no formats now gives yt-dlp's "No video formats found!" error.
 - `--print-traffic`: each request and response is printed as Python's http.client prints it for yt-dlp (`send: b'GET ...'`, `reply: 'HTTP/1.1 200 OK\r\n'`, `header: Name: value`). Also in the C API as `traffic` and `traffic_user_data` in `mmrl_config` (ABI 14), for the built-in transport.
+- `--download-sections`: chapters matching a regex and time ranges (with `*`, `inf` and negative times counted from the end) are each downloaded as their own file with ffmpeg, cut as yt-dlp's FFmpegFD cuts them (`-ss`, `-t` and `-c copy`, or re-encoded with `--force-keyframes-at-cuts`), with `section_start`, `section_end`, `section_title` and `section_number` for the output template and yt-dlp's messages. A video whose adapter sets `section_start` or `section_end`, such as a clip, is cut the same way. Also in the C API: `hls_use_mpegts`, `ffmpeg_log_level` and `force_keyframes_at_cuts` in `mmrl_download_options` (ABI 15).
 
 Known differences from yt-dlp:
 
 - `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers. With WinHTTP, only the last request of a redirect chain is shown.
+- `--download-sections` shows ffmpeg's own messages only with `-v`. It can't cut DASH or Smooth Streaming formats or one part of an HLS playlist, which give "This format cannot be partially downloaded". ffmpeg gets the User-Agent header only, since mmrl's info has no `http_headers` yet (milestone 8), and `--proxy` is not passed to it.
 - yt-dlp adds a request to report a bug to its "No video formats found!" error; mmrl leaves it out, since the adapter, not mmrl, found no formats.
 - With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
 
-Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, `--hls-prefer-native` and `--hls-prefer-ffmpeg`, and external downloaders and their arguments.
+Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--hls-prefer-native` and `--hls-prefer-ffmpeg`, and external downloaders and their arguments.
 
 ### 8. Authentication and cookies
 

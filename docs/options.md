@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 217 same, 18 differ, 47 not yet, 10 not planned.
+Of 292 options: 217 same, 19 differ, 46 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -139,7 +139,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--hls-prefer-ffmpeg` | Not yet | Read and checked; mmrl always downloads HLS itself (7e). |
 | `--hls-use-mpegts` | Same |  |
 | `--no-hls-use-mpegts` | Same |  |
-| `--download-sections` | Not yet | Read and checked; whole files are downloaded (7e). |
+| `--download-sections` | Differs | Cut with ffmpeg as yt-dlp; ffmpeg's messages show only with -v, DASH, Smooth Streaming and one part of an HLS playlist can't be cut, and ffmpeg gets no proxy and only the User-Agent header. |
 | `--downloader`, `--external-downloader` | Not yet | Read and checked; mmrl always downloads itself (7e). |
 | `--downloader-args`, `--external-downloader-args` | Not yet | Read and checked (7e). |
 
