@@ -3422,6 +3422,543 @@
   },
   {
    "args": [
+    "--id",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: a.mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [
+    "WARNING: --id is deprecated. Use -o \"%(id)s.%(ext)s\" instead"
+   ],
+   "files": {
+    "a.mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--console-title",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--encoding",
+    "utf-8",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--bidi-workaround",
+    "-s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "WARNING: Could not find fribidi executable, ignoring --bidi-workaround. Make sure that  fribidi  is an executable file in one of the directories in your $PATH."
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--buffer-size",
+    "16K",
+    "--no-resize-buffer",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--no-colors",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in \u001b[1;37mT\u001b[0m"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "--newline",
+    "http://localhost:18765/site/v/hlsn",
+    "--fixup",
+    "never"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] 100% of   30.30KiB in \u001b[1;37mT\u001b[0m"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsn [hlsn].mp4": 31030
+   }
+  },
+  {
+   "args": [
+    "--color",
+    "stderr:always",
+    "-f",
+    "nothing",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi"
+   ],
+   "stderr": [
+    "\u001b[0;31mERROR:\u001b[0m [localsite] multi: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "-f",
+    "nothing",
+    "--ignore-no-formats-error",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi"
+   ],
+   "stderr": [
+    "\u001b[0;33mWARNING:\u001b[0m Requested format is not available",
+    "\u001b[0;31mERROR:\u001b[0m [localsite] multi: No video formats found!"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "stdout:always",
+    "-C",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item \u001b[0;32m1\u001b[0m of \u001b[0;94m3\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item \u001b[0;32m2\u001b[0m of \u001b[0;94m3\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item \u001b[0;32m3\u001b[0m of \u001b[0;94m3\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [
+    "Deprecated Feature: The following options have been deprecated: -C",
+    "Please remove them from your command/configuration to avoid future errors.",
+    "See  https://github.com/yt-dlp/yt-dlp/issues/14198  for more details"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "--download-archive",
+    "arch.txt",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {
+    "arch.txt": "localsite b\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading 3 items of 3",
+    "[download] Downloading item \u001b[0;32m1\u001b[0m of \u001b[0;94m3\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in \u001b[1;37mT\u001b[0m",
+    "[download] \u001b[0;32mb\u001b[0m: \u001b[0;94mVideo b\u001b[0m has already been recorded in the archive",
+    "[download] Downloading item \u001b[0;32m3\u001b[0m of \u001b[0;94m3\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Destination: Video c [c].mp4",
+    "[download] 100% of    5.34KiB in \u001b[1;37mT\u001b[0m",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392,
+    "Video c [c].mp4": 5466,
+    "arch.txt": "localsite b\nlocalsite a\nlocalsite c\n"
+   }
+  },
+  {
+   "args": [
+    "--color",
+    "no_color",
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "ID EXT  RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "sd mp4  640x360    | ≈ 41.84MiB  600k http  | avc1.42001E mp4a.40.2",
+    "hd webm 1280x720   | ≈104.61MiB 1500k http  | vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "\u001b[0;33mID\u001b[0m \u001b[0;33mEXT\u001b[0m  \u001b[0;33mRESOLUTION\u001b[0m \u001b[0;33m\u001b[0;34m│\u001b[0;33m\u001b[0m \u001b[0;33m  FILESIZE\u001b[0m \u001b[0;33m  TBR\u001b[0m \u001b[0;33mPROTO\u001b[0m \u001b[0;33m\u001b[0;34m│\u001b[0;33m\u001b[0m \u001b[0;33mVCODEC\u001b[0m      \u001b[0;33mACODEC\u001b[0m",
+    "\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m",
+    "\u001b[0;32msd\u001b[0m mp4  640x360    \u001b[0;34m│\u001b[0m ≈ 41.84MiB  600k http  \u001b[0;34m│\u001b[0m avc1.42001E mp4a.40.2",
+    "\u001b[0;32mhd\u001b[0m webm 1280x720   \u001b[0;34m│\u001b[0m ≈104.61MiB 1500k http  \u001b[0;34m│\u001b[0m vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "-F",
+    "--list-thumbnails",
+    "--list-subs",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Available thumbnails for rich:",
+    "\u001b[0;33mID\u001b[0m  \u001b[0;33mWidth\u001b[0m \u001b[0;33mHeight\u001b[0m \u001b[0;33mURL\u001b[0m",
+    "0   120   90     http://localhost:18765/img/rich-small.jpg",
+    "big 1280  720    http://localhost:18765/img/rich-big.jpg",
+    "[info] Available subtitles for rich:",
+    "\u001b[0;33mLanguage\u001b[0m \u001b[0;33mName\u001b[0m    \u001b[0;33mFormats\u001b[0m",
+    "en       English srt, vtt",
+    "fr               vtt",
+    "[info] Available formats for rich:",
+    "\u001b[0;33mID\u001b[0m  \u001b[0;33mEXT\u001b[0m \u001b[0;33mRESOLUTION\u001b[0m \u001b[0;33mFPS\u001b[0m \u001b[0;33mHDR\u001b[0m \u001b[0;33mCH\u001b[0m \u001b[0;33m\u001b[0;34m│\u001b[0;33m\u001b[0m \u001b[0;33m  FILESIZE\u001b[0m \u001b[0;33m  TBR\u001b[0m \u001b[0;33mPROTO\u001b[0m \u001b[0;33m\u001b[0;34m│\u001b[0;33m\u001b[0m \u001b[0;33mVCODEC\u001b[0m          \u001b[0;33m  VBR\u001b[0m \u001b[0;33mACODEC\u001b[0m     \u001b[0;33m ABR\u001b[0m \u001b[0;33mASR\u001b[0m \u001b[0;33mMORE INFO\u001b[0m",
+    "\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m\u001b[0;34m─\u001b[0m",
+    "\u001b[0;32maud\u001b[0m m4a audio only          2 \u001b[0;34m│\u001b[0m ≈  6.90MiB  128k http  \u001b[0;34m│\u001b[0m \u001b[0;90maudio only\u001b[0m            mp4a.40.2  128k 44k [en] medium, m4a_dash",
+    "\u001b[0;32msd\u001b[0m  mp4 640x360               \u001b[0;34m│\u001b[0m ≈ 32.33MiB  600k http  \u001b[0;34m│\u001b[0m avc1.42001E           mp4a.40.2",
+    "\u001b[0;32mhd\u001b[0m  mp4 1920x1080   60 10     \u001b[0;34m│\u001b[0m  117.74MiB 2500k http  \u001b[0;34m│\u001b[0m avc1.640028.a.b 2500k \u001b[0;90mvideo only\u001b[0m          Premium"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "--list-formats-old",
+    "-F",
+    "--list-thumbnails",
+    "http://localhost:18765/site/v/rich"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/rich",
+    "[info] Available thumbnails for rich:",
+    "ID  Width Height URL",
+    "0   120   90     http://localhost:18765/img/rich-small.jpg",
+    "big 1280  720    http://localhost:18765/img/rich-big.jpg",
+    "[info] Available formats for rich:",
+    "format code  extension  resolution  note",
+    "aud          m4a        audio only  [en] medium,  128k, m4a_dash containervideo@   0k, mp4a.40.2@128k (44100Hz), ~6.90MiB",
+    "sd           mp4        640x360      600k, avc1.42001E, mp4a.40.2, ~32.33MiB",
+    "hd           mp4        1920x1080   Premium, 2500k, avc1.640028.a.b.c@2500k, 60fps, video only@  0k, 117.74MiB"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "--encoding",
+    "ascii",
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "\u001b[0;33mID\u001b[0m \u001b[0;33mEXT\u001b[0m  \u001b[0;33mRESOLUTION\u001b[0m \u001b[0;33m\u001b[0;34m|\u001b[0;33m\u001b[0m \u001b[0;33m  FILESIZE\u001b[0m \u001b[0;33m  TBR\u001b[0m \u001b[0;33mPROTO\u001b[0m \u001b[0;33m\u001b[0;34m|\u001b[0;33m\u001b[0m \u001b[0;33mVCODEC\u001b[0m      \u001b[0;33mACODEC\u001b[0m",
+    "\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m\u001b[0;34m-\u001b[0m",
+    "\u001b[0;32msd\u001b[0m mp4  640x360    \u001b[0;34m|\u001b[0m  41.84MiB  600k http  \u001b[0;34m|\u001b[0m avc1.42001E mp4a.40.2",
+    "\u001b[0;32mhd\u001b[0m webm 1280x720   \u001b[0;34m|\u001b[0m 104.61MiB 1500k http  \u001b[0;34m|\u001b[0m vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "-q",
+    "--print",
+    "id",
+    "-f",
+    "nothing",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [],
+   "stderr": [
+    "\u001b[0;31mERROR:\u001b[0m [localsite] multi: Requested format is not available. Use --list-formats for a list of available formats"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "--playlist-reverse",
+    "--lazy-playlist",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading N/A items of 3",
+    "[download] Downloading item \u001b[0;32m1\u001b[0m of \u001b[0;94mN/A\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item \u001b[0;32m2\u001b[0m of \u001b[0;94mN/A\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item \u001b[0;32m3\u001b[0m of \u001b[0;94mN/A\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [
+    "\u001b[0;33mWARNING:\u001b[0m --playlist-reverse is ignored since --lazy-playlist was given"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--color",
+    "always",
+    "--no-warnings",
+    "--playlist-reverse",
+    "--lazy-playlist",
+    "-s",
+    "http://localhost:18765/site/pl/one"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/pl/one",
+    "[download] Downloading playlist: Playlist one",
+    "[localsite] Playlist Playlist one: Downloading N/A items of 3",
+    "[download] Downloading item \u001b[0;32m1\u001b[0m of \u001b[0;94mN/A\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Downloading item \u001b[0;32m2\u001b[0m of \u001b[0;94mN/A\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/b",
+    "[info] b: Downloading 1 format(s): sd",
+    "[download] Downloading item \u001b[0;32m3\u001b[0m of \u001b[0;94mN/A\u001b[0m",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/c",
+    "[info] c: Downloading 1 format(s): sd",
+    "[download] Finished downloading playlist: Playlist one"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--id",
+    "-o",
+    "%(title)s.%(ext)s",
+    "-s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd"
+   ],
+   "stderr": [
+    "WARNING: --id is ignored since --output was given"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--encoding",
+    "ascii",
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "ID EXT  RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "sd mp4  640x360    |  41.84MiB  600k http  | avc1.42001E mp4a.40.2",
+    "hd webm 1280x720   | 104.61MiB 1500k http  | vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--encoding",
+    "latin-1",
+    "-F",
+    "http://localhost:18765/site/v/multi"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/multi",
+    "[info] Available formats for multi:",
+    "ID EXT  RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "sd mp4  640x360    |  41.84MiB  600k http  | avc1.42001E mp4a.40.2",
+    "hd webm 1280x720   | 104.61MiB 1500k http  | vp9         opus"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--encoding",
+    "US-ASCII",
+    "-s",
+    "--print",
+    "café ≈ %(id)s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "caf  a"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
     "--retry-sleep",
     "exp=0.01:0.02",
     "-R",

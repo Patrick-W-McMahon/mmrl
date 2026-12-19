@@ -21,6 +21,8 @@
 #include <windows.h>
 #include <shellapi.h>
 #else
+#include <fcntl.h>
+#include <spawn.h>
 #include <sys/ioctl.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -65,15 +67,22 @@ int terminal_width() {
     return 80;
 }
 
-bool stdout_is_terminal() {
+/*
+ * yt-dlp's supports_terminal_sequences: a terminal that takes escape codes
+ * (colors, and progress lines with "\r" and ESC[K). On Windows the console is
+ * asked to read them first.
+ */
+bool takes_terminal_codes(bool err, const mmrl::cli::Environment &env) {
 #ifdef _WIN32
-    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    (void)env;
+    HANDLE h = GetStdHandle(err ? STD_ERROR_HANDLE : STD_OUTPUT_HANDLE);
     DWORD mode = 0;
     if (!GetConsoleMode(h, &mode)) return false;
-    /* Progress lines use "\r" and ESC[K, as yt-dlp's do. */
     return SetConsoleMode(h, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
 #else
-    return isatty(STDOUT_FILENO) != 0;
+    std::optional<std::string> term = env.getenv("TERM");
+    if (!term || term->empty()) return false;
+    return isatty(err ? STDERR_FILENO : STDOUT_FILENO) != 0;
 #endif
 }
 
@@ -98,6 +107,158 @@ struct EmptyDir {
 
 namespace {
 
+#ifndef _WIN32
+extern "C" char **environ;
+
+/*
+ * --bidi-workaround as yt-dlp does it: bidiv, or else fribidi, reads each
+ * message on its standard input and writes it to a pseudo-terminal, which
+ * the message is read back from, a line at a time.
+ */
+class BidiFilter {
+public:
+    static std::shared_ptr<BidiFilter> start(int width) {
+        int master = posix_openpt(O_RDWR | O_NOCTTY);
+        if (master < 0) return nullptr;
+        auto filter = std::shared_ptr<BidiFilter>(new BidiFilter);
+        filter->master_ = master;
+        if (grantpt(master) != 0 || unlockpt(master) != 0) return nullptr;
+        const char *name = ptsname(master);
+        if (!name) return nullptr;
+        const int slave = open(name, O_RDWR | O_NOCTTY);
+        if (slave < 0) return nullptr;
+        int in[2];
+        if (pipe(in) != 0) {
+            close(slave);
+            return nullptr;
+        }
+        const std::string w = std::to_string(width);
+        const std::vector<std::vector<std::string>> programs{{"bidiv", "-w", w}, {"fribidi", "-c", "UTF-8", "-w", w}};
+        for (const auto &argv : programs) {
+            posix_spawn_file_actions_t actions;
+            posix_spawn_file_actions_init(&actions);
+            posix_spawn_file_actions_adddup2(&actions, in[0], STDIN_FILENO);
+            posix_spawn_file_actions_adddup2(&actions, slave, STDOUT_FILENO);
+            posix_spawn_file_actions_addclose(&actions, in[1]);
+            posix_spawn_file_actions_addclose(&actions, master);
+            std::vector<char *> args;
+            for (const auto &a : argv) args.push_back(const_cast<char *>(a.c_str()));
+            args.push_back(nullptr);
+            pid_t pid = 0;
+            const int rc = posix_spawnp(&pid, args[0], &actions, nullptr, args.data(), environ);
+            posix_spawn_file_actions_destroy(&actions);
+            if (rc == 0) {
+                filter->pid_ = pid;
+                break;
+            }
+        }
+        close(in[0]);
+        close(slave);
+        if (filter->pid_ <= 0) {
+            close(in[1]);
+            return nullptr;
+        }
+        filter->in_ = in[1];
+        return filter;
+    }
+
+    ~BidiFilter() {
+        if (in_ >= 0) close(in_);
+        if (pid_ > 0) {
+            int status = 0;
+            waitpid(pid_, &status, 0);
+        }
+        if (master_ >= 0) close(master_);
+    }
+
+    std::string operator()(const std::string &message) {
+        const std::string text = message + "\n";
+        for (std::size_t done = 0; done < text.size();) {
+            const ssize_t n = write(in_, text.data() + done, text.size() - done);
+            if (n <= 0) return message;
+            done += static_cast<std::size_t>(n);
+        }
+        /* As many lines back as went in. */
+        std::size_t lines = 1;
+        for (char c : message) lines += c == '\n';
+        std::string res;
+        while (lines) {
+            char c;
+            const ssize_t n = read(master_, &c, 1);
+            if (n <= 0) break;
+            res += c;
+            if (c == '\n') --lines;
+        }
+        if (!res.empty()) res.pop_back();
+        return res;
+    }
+
+private:
+    BidiFilter() = default;
+    int master_ = -1;
+    int in_ = -1;
+    pid_t pid_ = -1;
+};
+#endif
+
+/* The terminal, the clock and the shell, for a run. */
+void set_up_io(mmrl::cli::RunIo &io, const mmrl::cli::Environment &env) {
+    io.out = [](const std::string &s) {
+        std::fwrite(s.data(), 1, s.size(), stdout);
+        std::fflush(stdout);
+    };
+    io.err = [](const std::string &s) {
+        std::fflush(stdout);
+        std::fwrite(s.data(), 1, s.size(), stderr);
+        std::fflush(stderr);
+    };
+    io.out_tty = takes_terminal_codes(false, env);
+    io.err_tty = takes_terminal_codes(true, env);
+    io.getenv = env.getenv;
+    io.sleep = [](double seconds) { std::this_thread::sleep_for(std::chrono::duration<double>(seconds)); };
+    auto engine = std::make_shared<std::mt19937_64>(std::random_device{}());
+    io.random = [engine] { return std::uniform_real_distribution<double>(0.0, 1.0)(*engine); };
+    io.read_line = []() -> std::optional<std::string> {
+        std::string line;
+        if (!std::getline(std::cin, line)) return std::nullopt;
+        return line;
+    };
+    io.now = [] { return static_cast<long long>(std::time(nullptr)); };
+    io.shell = [](const std::string &command) {
+        std::fflush(stdout);
+        std::fflush(stderr);
+#ifdef _WIN32
+        int n = MultiByteToWideChar(CP_UTF8, 0, command.c_str(), -1, nullptr, 0);
+        std::wstring wide(n > 0 ? static_cast<std::size_t>(n) : 1, L'\0');
+        if (n > 0) MultiByteToWideChar(CP_UTF8, 0, command.c_str(), -1, &wide[0], n);
+        return _wsystem(wide.c_str());
+#else
+        int status = std::system(command.c_str());
+        if (status == -1) return 127;
+        if (WIFEXITED(status)) return WEXITSTATUS(status);
+        if (WIFSIGNALED(status)) return -WTERMSIG(status);
+        return status;
+#endif
+    };
+#ifndef _WIN32
+    io.start_bidi = []() -> std::function<std::string(const std::string &)> {
+        std::shared_ptr<BidiFilter> filter = BidiFilter::start(terminal_width());
+        if (!filter) return nullptr;
+        return [filter](const std::string &message) { return (*filter)(message); };
+    };
+#endif
+#ifdef _WIN32
+    io.set_console_title = [](const std::string &title) {
+        if (!GetConsoleWindow()) return;
+        int n = MultiByteToWideChar(CP_UTF8, 0, title.c_str(), -1, nullptr, 0);
+        if (n <= 0) return;
+        std::wstring wide(static_cast<std::size_t>(n), L'\0');
+        MultiByteToWideChar(CP_UTF8, 0, title.c_str(), -1, &wide[0], n);
+        SetConsoleTitleW(wide.c_str());
+    };
+#endif
+}
+
 int run(const mmrl::cli::ParsedOptions &r, const mmrl::cli::Environment &env) {
     using namespace mmrl::cli;
     RunContext ctx;
@@ -116,41 +277,7 @@ int run(const mmrl::cli::ParsedOptions &r, const mmrl::cli::Environment &env) {
             ctx.adapter_dir = empty->path;
         }
     }
-    ctx.io.out = [](const std::string &s) {
-        std::fwrite(s.data(), 1, s.size(), stdout);
-        std::fflush(stdout);
-    };
-    ctx.io.err = [](const std::string &s) {
-        std::fflush(stdout);
-        std::fwrite(s.data(), 1, s.size(), stderr);
-        std::fflush(stderr);
-    };
-    ctx.io.out_tty = stdout_is_terminal();
-    ctx.io.sleep = [](double seconds) { std::this_thread::sleep_for(std::chrono::duration<double>(seconds)); };
-    auto engine = std::make_shared<std::mt19937_64>(std::random_device{}());
-    ctx.io.random = [engine] { return std::uniform_real_distribution<double>(0.0, 1.0)(*engine); };
-    ctx.io.read_line = []() -> std::optional<std::string> {
-        std::string line;
-        if (!std::getline(std::cin, line)) return std::nullopt;
-        return line;
-    };
-    ctx.io.now = [] { return static_cast<long long>(std::time(nullptr)); };
-    ctx.io.shell = [](const std::string &command) {
-        std::fflush(stdout);
-        std::fflush(stderr);
-#ifdef _WIN32
-        int n = MultiByteToWideChar(CP_UTF8, 0, command.c_str(), -1, nullptr, 0);
-        std::wstring wide(n > 0 ? static_cast<std::size_t>(n) : 1, L'\0');
-        if (n > 0) MultiByteToWideChar(CP_UTF8, 0, command.c_str(), -1, &wide[0], n);
-        return _wsystem(wide.c_str());
-#else
-        int status = std::system(command.c_str());
-        if (status == -1) return 127;
-        if (WIFEXITED(status)) return WEXITSTATUS(status);
-        if (WIFSIGNALED(status)) return -WTERMSIG(status);
-        return status;
-#endif
-    };
+    set_up_io(ctx.io, env);
     return run_downloads(r, ctx);
 }
 
@@ -174,15 +301,17 @@ int main(int argc, char **argv) {
             std::cout << parser->format_help(terminal_width());
             return 0;
         }
-        for (const auto &w : r.deprecations) std::cerr << "DeprecationWarning: " << w << "\n";
-        for (const auto &w : r.warnings) std::cerr << "WARNING: " << w << "\n";
         if (r.urls.empty()) {
-            std::cerr << parser->usage_error("You must provide at least one URL.\nType mmrl --help to see a list of all options.");
+            RunContext ctx;
+            set_up_io(ctx.io, env);
+            report_startup_messages(r, ctx);
+            /* yt-dlp's main() puts a blank line before a usage error. */
+            std::cerr << "\n" << parser->usage_error("You must provide at least one URL.\nType mmrl --help to see a list of all options.");
             return 2;
         }
         return run(r, env);
     } catch (const UsageError &e) {
-        std::cerr << e.message;
+        std::cerr << "\n" << e.message;
         return 2;
     } catch (const ExitRequest &e) {
         std::cerr << e.message << "\n";

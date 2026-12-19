@@ -10,6 +10,7 @@
 #include "fileutil.hpp"
 #include "internal.hpp"
 #include "listing.hpp"
+#include "style.hpp"
 #include "match_filter.hpp"
 #include "metadata.hpp"
 #include "outtmpl.hpp"
@@ -374,6 +375,8 @@ public:
     }
 
     int run();
+    /* What yt-dlp reports as its YoutubeDL starts: the warnings from reading the options. */
+    void startup_messages();
 
 private:
     /* Settings. */
@@ -382,11 +385,16 @@ private:
     std::string sparam(const char *key, const std::string &fallback = "") const { return str_of(param(key), fallback); }
 
     /* Output, as YoutubeDL's to_screen, to_stdout and the reports. */
+    /* What goes to the standard streams, in the --encoding. */
+    void raw_out(const std::string &s) { ctx_.io.out(encoding_ ? encode_text(s, *encoding_) : s); }
+    void raw_err(const std::string &s) { ctx_.io.err(encoding_ ? encode_text(s, *encoding_) : s); }
     void write_out(const std::string &s) {
-        if (flag("logtostderr")) ctx_.io.err(s);
-        else ctx_.io.out(s);
+        if (flag("logtostderr")) raw_err(s);
+        else raw_out(s);
     }
-    void to_stdout(const std::string &msg) { write_out(msg + "\n"); }
+    void to_stdout(const std::string &msg) { write_out(bidi(msg) + "\n"); }
+    /* --bidi-workaround: the message as bidiv or fribidi lays it out. */
+    std::string bidi(const std::string &msg) { return bidi_ ? bidi_(msg) : msg; }
     /* yt-dlp's __list_table. */
     void list_table(const std::string &id, const std::string &name, const std::optional<std::string> &table) {
         if (!table) {
@@ -410,26 +418,29 @@ private:
     void to_screen(const std::string &msg, bool skip_eol = false, bool only_once = false) {
         if (flag("quiet") && !flag("verbose")) return;
         if (only_once && !printed_.insert(msg).second) return;
-        const std::string line = skip_eol ? msg : msg + "\n";
-        if (flag("quiet")) ctx_.io.err(line);
+        const std::string line = skip_eol ? bidi(msg) : bidi(msg) + "\n";
+        if (flag("quiet")) raw_err(line);
         else write_out(line);
     }
     void to_stderr(const std::string &msg, bool only_once = false) {
         if (only_once && !printed_.insert(msg).second) return;
-        ctx_.io.err(msg + "\n");
+        raw_err(bidi(msg) + "\n");
     }
     void report_warning(const std::string &msg, bool only_once = false) {
         if (flag("no_warnings")) {
             if (flag("verbose")) to_stderr("[debug] WARNING: " + msg, only_once);
             return;
         }
-        to_stderr("WARNING: " + msg, only_once);
+        to_stderr(err_style_("WARNING:", styles::warning) + " " + msg, only_once);
+    }
+    void deprecated_feature(const std::string &msg) {
+        to_stderr(err_style_("Deprecated Feature:", styles::error) + " " + msg, true);
     }
     void write_debug(const std::string &msg) {
         if (flag("verbose")) to_stderr("[debug] " + msg);
     }
     void report_error(const std::string &msg, bool is_error = true) {
-        to_stderr("ERROR: " + msg);
+        to_stderr(err_style_("ERROR:", styles::error) + " " + msg);
         if (!is_error) return;
         if (!flag("ignoreerrors")) throw DownloadError{msg};
         retcode_ = 1;
@@ -439,7 +450,8 @@ private:
         else if (level == MMRL_LOG_WARNING) report_warning(msg);
         else if (level == MMRL_LOG_ERROR) {
             /* An error the download goes on after, as yt-dlp's downloader reports it. */
-            to_stderr("ERROR: " + std::string(msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0 ? "\r" : "") + msg);
+            to_stderr(err_style_("ERROR:", styles::error) + " " + std::string(msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0 ? "\r" : "") +
+                      msg);
             retcode_ = 1;
         }
         else write_debug(msg);
@@ -452,6 +464,7 @@ private:
     }
 
     /* Setting up. */
+    void set_up_output();
     bool create_instance();
     void build_options();
     void load_archive();
@@ -518,7 +531,13 @@ private:
     void on_progress(const mmrl_progress &p);
     void progress_line(const std::string &text);
     void progress_end();
-    std::string progress_text(const mmrl_progress &p, const std::string &default_template);
+    /* The progress line, or with key "download-title" the console title, from --progress-template. */
+    std::string progress_text(const mmrl_progress &p, const std::string &default_template, const char *key = "download",
+                              const std::string &prefix = "[download] ");
+    /* A progress field colored as yt-dlp colors it (its ProgressStyles). */
+    std::string progress_style(const std::string &text, const char *format) const {
+        return progress_colors_ ? format_text(text, format) : text;
+    }
 
     const ParsedOptions &opts_;
     Value params_; /* A copy: the run settles simulate for listing. */
@@ -554,9 +573,73 @@ private:
     std::chrono::steady_clock::time_point progress_next_{};
     const Value *progress_info_ = nullptr;
     std::mutex output_mutex_;
+
+    /* How each stream is colored (yt-dlp's _allow_colors), set up by set_up_output. */
+    TextStyle out_style_, err_style_, screen_style_;
+    std::optional<OutputEncoding> encoding_; /* --encoding, when it isn't UTF-8 and mmrl can write it. */
+    std::function<std::string(const std::string &)> bidi_;
+    bool output_set_up_ = false;
+    /* Progress lines redraw with ESC[K (yt-dlp's _HAVE_FULLCAP) and are colored. */
+    bool progress_fullcap_ = false;
+    bool progress_colors_ = false;
+    /* --console-title: the stream the title codes go to, if either takes them. */
+    std::function<void(const std::string &)> console_;
+    bool console_title_saved_ = false;
+    ListStyle list_style() const { return {out_style_, formats_as_table()}; }
+    /* Console title codes (yt-dlp's to_console_title, save_ and restore_console_title). */
+    void console_title(const std::optional<std::string> &message, int progress_state, std::optional<double> percent = std::nullopt);
 };
 
 /* ---- Setting up ---- */
+
+void Runner::set_up_output() {
+    if (output_set_up_) return;
+    output_set_up_ = true;
+    auto env = [&](const char *name) -> std::optional<std::string> {
+        return ctx_.io.getenv ? ctx_.io.getenv(name) : std::nullopt;
+    };
+    const std::optional<std::string> term = env("TERM");
+    const std::optional<std::string> nc = env("NO_COLOR");
+    const bool no_color = nc && !nc->empty();
+    const Value *color = param("color");
+    auto policy = [&](const char *stream) {
+        if (color && color->is_object())
+            if (const Value *p = color->find(stream); p && p->is_string() && !p->as_string().empty()) return p->as_string();
+        if (color && color->is_string() && !color->as_string().empty()) return color->as_string();
+        return std::string("auto");
+    };
+    /* With logtostderr the output stream is standard error, so its policy is stderr's. */
+    const bool out_is_err = flag("logtostderr");
+    const ColorAllow out = color_allow(policy(out_is_err ? "stderr" : "stdout"), out_is_err ? ctx_.io.err_tty : ctx_.io.out_tty, term,
+                                       no_color);
+    const ColorAllow err = color_allow(policy("stderr"), ctx_.io.err_tty, term, no_color);
+    OutputEncoding encoding = OutputEncoding::Utf8;
+    if (const Value *enc = param("encoding"); enc && enc->is_string() && !enc->as_string().empty())
+        if (std::optional<OutputEncoding> e = output_encoding(enc->as_string())) encoding = *e;
+    if (encoding != OutputEncoding::Utf8) encoding_ = encoding;
+    out_style_ = {out, encoding};
+    err_style_ = {err, encoding};
+    screen_style_ = flag("quiet") ? err_style_ : out_style_;
+    progress_fullcap_ = out != ColorAllow::Off;
+    progress_colors_ = out == ColorAllow::On;
+    /* yt-dlp's console: the first of standard error and standard output that takes terminal codes. */
+    if (ctx_.io.err_tty) console_ = [this](const std::string &s) { raw_err(s); };
+    else if (ctx_.io.out_tty) console_ = [this](const std::string &s) { raw_out(s); };
+}
+
+void Runner::startup_messages() {
+    set_up_output();
+    if (flag("bidi_workaround")) {
+        if (ctx_.io.start_bidi) bidi_ = ctx_.io.start_bidi();
+        if (!bidi_)
+            report_warning("Could not find fribidi executable, ignoring --bidi-workaround. "
+                           "Make sure that  fribidi  is an executable file in one of the directories in your $PATH.");
+    }
+    if (const Value *useid = param("useid"); useid && !useid->is_null())
+        report_warning("--id is deprecated. Use -o \"%(id)s.%(ext)s\" instead");
+    for (const std::string &w : opts_.warnings) report_warning(w);
+    for (const std::string &d : opts_.deprecations) deprecated_feature(d);
+}
 
 std::string Runner::adapter_for(const std::string &url) const {
     if (std::optional<Url> u = parse_http_url(url)) {
@@ -1194,7 +1277,7 @@ std::optional<std::string> Runner::run_match_filter(const Value &info, const Inc
                 filename = prepare_filename(info);
             } catch (const Error &) {
             }
-            to_screen("Download \"" + filename + "\"? (Y/n): ", true);
+            to_screen(screen_style_("Download \"" + screen_style_(filename, styles::filename) + "\"? (Y/n): ", styles::emphasis), true);
             std::optional<std::string> reply = ctx_.io.read_line ? ctx_.io.read_line() : std::nullopt;
             if (!reply) throw DownloadError{"EOF when reading a line"};
             std::string r = trim(*reply);
@@ -1272,8 +1355,8 @@ std::optional<std::string> Runner::match_entry(const Value &info, const Incomple
     bool breaking = false;
     if (in_archive(info)) {
         std::string r;
-        if (truthy(info.find("id"))) r += python_str(*info.find("id")) + ": ";
-        if (truthy(info.find("title"))) r += python_str(*info.find("title")) + " ";
+        if (truthy(info.find("id"))) r += screen_style_(python_str(*info.find("id")), styles::id) + ": ";
+        if (truthy(info.find("title"))) r += screen_style_(python_str(*info.find("title")), styles::emphasis) + " ";
         reason = r + "has already been recorded in the archive";
         kind = Cancelled::Kind::Existing;
         breaking = flag("break_on_existing");
@@ -1303,7 +1386,7 @@ void Runner::progress_line(const std::string &text) {
         write_out(text + "\n");
         return;
     }
-    if (ctx_.io.out_tty) {
+    if (progress_fullcap_) {
         write_out("\r\x1b[K" + text);
         progress_printed_ = true;
         return;
@@ -1321,7 +1404,7 @@ void Runner::progress_end() {
     if (flag("noprogress") || flag("progress_with_newline")) return;
     if (!flag("quiet")) {
         write_out("\n");
-    } else if (ctx_.io.out_tty) {
+    } else if (progress_fullcap_) {
         write_out("\r\x1b[K");
     } else {
         write_out("\r" + std::string(progress_lastlength_, ' ') + "\r");
@@ -1329,10 +1412,11 @@ void Runner::progress_end() {
     progress_lastlength_ = 0;
 }
 
-std::string Runner::progress_text(const mmrl_progress &p, const std::string &default_template) {
+std::string Runner::progress_text(const mmrl_progress &p, const std::string &default_template, const char *key,
+                                  const std::string &prefix) {
     const Value *templates = param("progress_template");
-    const Value *custom = templates && templates->is_object() ? templates->find("download") : nullptr;
-    if (!custom || !custom->is_string() || custom->as_string().empty()) return "[download] " + default_template;
+    const Value *custom = templates && templates->is_object() ? templates->find(key) : nullptr;
+    if (!custom || !custom->is_string() || custom->as_string().empty()) return prefix + default_template;
     Value progress = Value::object();
     progress.set("status", Value::string(p.status == MMRL_PROGRESS_DOWNLOADING ? "downloading" : "finished"));
     progress.set("filename", Value::string(p.filename ? p.filename : ""));
@@ -1353,7 +1437,7 @@ std::string Runner::progress_text(const mmrl_progress &p, const std::string &def
     try {
         return evaluate(custom->as_string(), root);
     } catch (const Error &) {
-        return "[download] " + default_template;
+        return prefix + default_template;
     }
 }
 
@@ -1375,10 +1459,11 @@ void Runner::on_progress(const mmrl_progress &p) {
         std::string t = "100%";
         if (total) t += " of " + right(format_bytes(total), 10);
         if (with_time) {
-            t += " in " + format_seconds(p.elapsed);
-            if (total && p.elapsed > 0) t += " at " + trim(format_speed(*total / p.elapsed));
+            t += " in " + progress_style(format_seconds(p.elapsed), "bold white");
+            if (total && p.elapsed > 0) t += " at " + progress_style(trim(format_speed(*total / p.elapsed)), "green");
         }
         progress_line(progress_text(p, t));
+        console_title(progress_text(p, t, "download-title", "mmrl "), 3, 100.0);
         progress_end();
     };
     if (p.status == MMRL_PROGRESS_ALREADY_DOWNLOADED) {
@@ -1408,16 +1493,18 @@ void Runner::on_progress(const mmrl_progress &p) {
     else if (p.downloaded_bytes == 0) percent = 0;
     const std::optional<double> speed = p.speed >= 0 ? std::optional<double>(p.speed) : std::nullopt;
     const std::optional<double> eta = p.eta >= 0 ? std::optional<double>(p.eta) : std::nullopt;
+    const std::string percent_str = progress_style(format_percent(percent), "light blue");
+    const std::string speed_str = progress_style(format_speed(speed), "green");
+    const std::string eta_str = progress_style(trim(format_eta(eta)), "yellow");
     std::string t;
     if (p.total_bytes) {
-        t = format_percent(percent) + " of " + right(format_bytes(static_cast<double>(p.total_bytes)), 10) + " at " +
-            format_speed(speed) + " ETA " + trim(format_eta(eta));
+        t = percent_str + " of " + right(format_bytes(static_cast<double>(p.total_bytes)), 10) + " at " + speed_str + " ETA " + eta_str;
     } else if (p.total_bytes_estimate) {
-        t = format_percent(percent) + " of ~" + right(format_bytes(static_cast<double>(p.total_bytes_estimate)), 10) +
-            " at " + format_speed(speed) + " ETA " + trim(format_eta(eta));
+        t = percent_str + " of ~" + right(format_bytes(static_cast<double>(p.total_bytes_estimate)), 10) + " at " + speed_str +
+            " ETA " + eta_str;
     } else {
-        t = right(format_bytes(static_cast<double>(p.downloaded_bytes)), 10) + " at " + format_speed(speed) + " (" +
-            format_seconds(p.elapsed) + ")";
+        t = progress_style(right(format_bytes(static_cast<double>(p.downloaded_bytes)), 10), "light blue") + " at " + speed_str +
+            " (" + progress_style(format_seconds(p.elapsed), "bold white") + ")";
     }
     if (p.fragment_index && p.fragment_count) {
         t += " (frag " + std::to_string(p.fragment_index) + "/" + std::to_string(p.fragment_count) + ")";
@@ -1425,6 +1512,21 @@ void Runner::on_progress(const mmrl_progress &p) {
         t += " (frag " + std::to_string(p.fragment_index) + ")";
     }
     progress_line(progress_text(p, t));
+    /* yt-dlp's _ProgressState: VISIBLE with a percentage, INDETERMINATE without one. */
+    console_title(progress_text(p, t, "download-title", "mmrl "), percent ? 1 : 3, percent);
+}
+
+void Runner::console_title(const std::optional<std::string> &message, int progress_state, std::optional<double> percent) {
+    if (!flag("consoletitle")) return;
+    if (message) {
+        const std::string title = remove_terminal_sequences(*message);
+        if (console_) console_("\x1b]0;" + title + "\x07");
+        else if (ctx_.io.set_console_title) ctx_.io.set_console_title(title);
+    }
+    if (progress_state >= 0 && console_) {
+        const long long pc = percent ? static_cast<long long>(*percent) : 0;
+        console_("\x1b]9;4;" + std::to_string(progress_state) + ";" + std::to_string(pc) + "\x07");
+    }
 }
 
 /* ---- The steps ---- */
@@ -1634,7 +1736,7 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
     const bool write_playlist_files = !playlist_files || truthy(playlist_files);
     if (write_playlist_files && flag("list_thumbnails")) {
         const Value *pid = ie.find("id");
-        list_table(pid ? python_str(*pid) : "None", "thumbnails", render_thumbnails_table(ie));
+        list_table(pid ? python_str(*pid) : "None", "thumbnails", render_thumbnails_table(ie, list_style()));
     }
     /* The playlist's info JSON, description and thumbnails, before the entries. */
     bool infojson_written = false;
@@ -1687,7 +1789,8 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
         pos.set("playlist_autonumber", Value::integer(static_cast<std::int64_t>(i + 1)));
         Value entry_copy = chain(result_info_json(*entry), chain(pos, common));
         if (match_entry(entry_copy, Incomplete::all())) continue;
-        to_screen("[download] Downloading item " + std::to_string(i + 1) + " of " + n_entries_text);
+        to_screen("[download] Downloading item " + screen_style_(std::to_string(i + 1), styles::id) + " of " +
+                  screen_style_(n_entries_text, styles::emphasis));
         Value entry_extra = Value::object();
         entry_extra.set("playlist_index", Value::integer(index));
         entry_extra.set("playlist_autonumber", Value::integer(static_cast<std::int64_t>(i + 1)));
@@ -1789,11 +1892,11 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
 
     const std::string id = python_str(info.find("id") ? *info.find("id") : Value());
     const std::string extractor = str_of(info.find("extractor"), mmrl_result_adapter(&result) ? mmrl_result_adapter(&result) : "generic");
-    if (flag("list_thumbnails")) list_table(id, "thumbnails", render_thumbnails_table(info));
+    if (flag("list_thumbnails")) list_table(id, "thumbnails", render_thumbnails_table(info, list_style()));
     if (flag("listsubtitles")) {
         if (const Value *autos = info.find("automatic_captions"))
-            list_table(id, "automatic captions", render_subtitles_table(autos));
-        list_table(id, "subtitles", render_subtitles_table(info.find("subtitles")));
+            list_table(id, "automatic captions", render_subtitles_table(autos, list_style()));
+        list_table(id, "subtitles", render_subtitles_table(info.find("subtitles"), list_style()));
     }
     if (flag("listformats")) {
         Value listed = info;
@@ -1803,7 +1906,7 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
             if (read_json(json, formats)) listed.set("formats", std::move(formats));
             mmrl_free_string(json);
         }
-        list_table(id, "formats", render_formats_table(listed, formats_as_table()));
+        list_table(id, "formats", render_formats_table(listed, list_style()));
     }
     if (sparam("simulate") == "list_only") {
         forced_printings(info, "", true);
@@ -2080,7 +2183,21 @@ void Runner::exec_preprocess(const std::string &when, const Value &info, std::op
 
 int Runner::run() {
     const std::vector<std::string> &urls = opts_.urls;
+    startup_messages();
     build_options();
+    /* yt-dlp's __enter__ and __exit__: the console title is kept and given back, and the progress state cleared. */
+    if (!flag("simulate")) {
+        if (flag("consoletitle") && console_) console_("\x1b[22;0t");
+        console_title_saved_ = true;
+    }
+    console_title(std::nullopt, 3);
+    struct Restore {
+        Runner &r;
+        ~Restore() {
+            if (r.console_title_saved_ && r.flag("consoletitle") && r.console_) r.console_("\x1b[23;0t");
+            r.console_title(std::nullopt, 0);
+        }
+    } restore{*this};
     if (!check_exec_commands()) return 1;
     const std::string outtmpl = naming_.templates["default"];
     std::optional<double> max_downloads = num_of(param("max_downloads"));
@@ -2115,6 +2232,11 @@ int Runner::run() {
 int run_downloads(const ParsedOptions &opts, RunContext &context) {
     Runner runner(opts, context);
     return runner.run();
+}
+
+void report_startup_messages(const ParsedOptions &opts, RunContext &context) {
+    Runner runner(opts, context);
+    runner.startup_messages();
 }
 
 }  // namespace mmrl::cli

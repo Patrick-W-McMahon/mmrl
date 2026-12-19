@@ -25,7 +25,6 @@ STATUS = {
     'allowed_extractors': (NOT_YET, 'Read and checked; every adapter is used for now (milestone 9).'),
     'list_extractors': (DIFFERS, 'Lists the Lua adapters mmrl found.'),
     'list_extractor_descriptions': (DIFFERS, 'Lists the Lua adapters mmrl found.'),
-    'color': (NOT_YET, 'Read and checked; output has no colors yet (7e).'),
     'compat_opts': (DIFFERS, 'Every name is accepted; the ones that change what mmrl does are listed in the roadmap.'),
     'remote_components': (NOT_PLANNED, 'Needs a JavaScript runtime, which needs a decision first (milestone 9).'),
     'js_runtimes': (NOT_PLANNED, 'Needs a JavaScript runtime, which needs a decision first (milestone 9).'),
@@ -52,8 +51,8 @@ STATUS = {
     # Download
     'retry_sleep': (DIFFERS, 'Waits between http, fragment and file_access retries as yt-dlp; extractor retries come later.'),
     'skip_unavailable_fragments': (SAME, ''),
-    'buffersize': (NOT_YET, 'Read and checked (7e).'),
-    'noresizebuffer': (NOT_YET, 'Read and checked (7e).'),
+    'buffersize': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
+    'noresizebuffer': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
     'download_ranges': (NOT_YET, 'Read and checked; whole files are downloaded (7e).'),
     'hls_prefer_native': (NOT_YET, 'Read and checked; mmrl always downloads HLS itself (7e).'),
     'external_downloader': (NOT_YET, 'Read and checked; mmrl always downloads itself (7e).'),
@@ -66,10 +65,8 @@ STATUS = {
     'write_pages': (NOT_YET, 'Read and checked (milestone 9).'),
     'load_pages': (NOT_YET, 'Read and checked (milestone 9).'),
     'debug_printtraffic': (NOT_YET, 'Read and checked (7e).'),
-    'consoletitle': (NOT_YET, 'Read and checked (7e).'),
     # Workarounds
-    'encoding': (NOT_YET, 'Read and checked; output is always UTF-8 (7e).'),
-    'bidi_workaround': (NOT_YET, 'Read and checked (7e).'),
+    'encoding': (DIFFERS, 'UTF-8, ASCII, Latin-1 and Windows-1252, with their usual aliases; any other encoding is written as UTF-8.'),
     'sleep_interval_requests': (NOT_YET, "Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages)."),
     # Video format
     'allow_unplayable_formats': (NOT_PLANNED, 'Refused in spirit: these are DRM formats, which mmrl does not handle.'),
@@ -96,7 +93,6 @@ STATUS = {
     'extractor_args': (NOT_YET, 'Read and checked; adapters do not read them yet (milestone 9).'),
     'mark_watched': (NOT_YET, 'Read and checked (milestone 9).'),
     'wait_for_video': (NOT_YET, 'Read and checked (7e).'),
-    'useid': (NOT_YET, 'Read and checked (7e).'),
 }
 
 

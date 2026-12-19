@@ -206,7 +206,7 @@ Known differences from yt-dlp:
 - `-j` and `-J` leave out `http_headers` (milestone 8) and yt-dlp's private `__` fields. Keys come in MMRL's order, since Lua tables keep none.
 - With several `--match-filters`, the skip message lists them in the order given; yt-dlp keeps them in a set and lists them in no fixed order.
 - `--lazy-playlist` prints and numbers as yt-dlp does, but MMRL still reads the playlist's pages before it starts.
-- Progress lines have no colors yet (7e), and `--sleep-requests` is not applied (milestone 9, with the extractor messages).
+- `--sleep-requests` is not applied (milestone 9, with the extractor messages).
 
 #### 7c. The rest of the command (done)
 
@@ -254,12 +254,18 @@ Done, checked against yt-dlp's own output:
 - `--ignore-dynamic-mpd`: a live ("dynamic") DASH manifest gives no formats, as in yt-dlp. Also in the C API as `ignore_dynamic_mpd` in `mmrl_config`, which `mmrl.mpd_formats` follows.
 - `--hls-split-discontinuity`: an HLS playlist gives one format for each part between `#EXT-X-DISCONTINUITY` tags, with yt-dlp's format ids and `format_index`, and only that part is downloaded. `mmrl.m3u8_formats` reads the media playlists a master playlist names to count their parts, as yt-dlp does. Also in the C API as `hls_split_discontinuity` in `mmrl_config`. Adapters can set `format_index` on an HLS format themselves.
 - The HLS downloader's "Total fragments" counts every media segment of the playlist, as yt-dlp's does.
+- `--color` and `--no-colors`: messages, progress lines and the `-F`, `--list-thumbnails` and `--list-subs` tables are colored as yt-dlp colors them, for each of stdout and stderr, with `auto`, `always`, `never`, `no_color` and the `-tty` forms, `NO_COLOR` and `TERM=dumb`. On Windows, colors need a console that takes them.
+- `--encoding`: output is written in UTF-8, ASCII, Latin-1 or Windows-1252, leaving out what the encoding can't write, as yt-dlp does. The tables fall back to yt-dlp's ASCII lines when the encoding has no box-drawing characters.
+- `--console-title`: the terminal's title shows the download's progress, and the title is saved and put back, with yt-dlp's terminal codes. On Windows the console's title is set.
+- `--bidi-workaround`: messages go through `bidiv` or `fribidi`, as in yt-dlp, with its warning when neither is found.
+- `--id` gives yt-dlp's warning to use `-o` instead. Old option names now give yt-dlp's "Deprecated Feature:" message, once each, and a usage error starts with a blank line, as in yt-dlp.
+- `--buffer-size` and `--no-resize-buffer` are read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.
 
 Known differences from yt-dlp:
 
 - With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
 
-Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, the buffer options, the HLS and DASH options, external downloaders, `--color`, `--console-title`, `--encoding`, `--wait-for-video` and the rest.
+Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, `--hls-prefer-native` and `--hls-prefer-ffmpeg`, external downloaders and their arguments, `--wait-for-video` and `--print-traffic`.
 
 ### 8. Authentication and cookies
 

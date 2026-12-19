@@ -272,6 +272,33 @@ CASES = [
     # An HLS download that stays MPEG-TS needs no fixup; --fixup warn shows whether one is asked for.
     (['--hls-use-mpegts', '--fixup', 'warn', V + 'hlsn'], {}),
     (['--no-hls-use-mpegts', '--fixup', 'warn', V + 'hlsn'], {}),
+    # Options that change only how output is written, or nothing visible.
+    (['--id', V + 'a'], {}),
+    (['--console-title', V + 'a'], {}),
+    (['--encoding', 'utf-8', V + 'a'], {}),
+    (['--bidi-workaround', '-s', V + 'a'], {}),
+    (['--buffer-size', '16K', '--no-resize-buffer', V + 'a'], {}),
+    # Colors: the standard streams here aren't terminals, so only always and no_color show anything.
+    (['--no-colors', V + 'a'], {}),
+    (['--color', 'always', V + 'a'], {}),
+    (['--color', 'always', '--newline', V + 'hlsn', '--fixup', 'never'], {}),
+    (['--color', 'stderr:always', '-f', 'nothing', V + 'multi'], {}),
+    (['--color', 'always', '-f', 'nothing', '--ignore-no-formats-error', V + 'multi'], {}),
+    (['--color', 'stdout:always', '-C', '-s', PL + 'one'], {}),
+    (['--color', 'always', '--download-archive', 'arch.txt', PL + 'one'], {'arch.txt': 'localsite b\n'}),
+    (['--color', 'no_color', '-F', V + 'multi'], {}),
+    (['--color', 'always', '-F', V + 'multi'], {}),
+    (['--color', 'always', '-F', '--list-thumbnails', '--list-subs', V + 'rich'], {}),
+    (['--color', 'always', '--list-formats-old', '-F', '--list-thumbnails', V + 'rich'], {}),
+    (['--color', 'always', '--encoding', 'ascii', '-F', V + 'multi'], {}),
+    (['--color', 'always', '-q', '--print', 'id', '-f', 'nothing', V + 'multi'], {}),
+    (['--color', 'always', '--playlist-reverse', '--lazy-playlist', '-s', PL + 'one'], {}),
+    (['--color', 'always', '--no-warnings', '--playlist-reverse', '--lazy-playlist', '-s', PL + 'one'], {}),
+    (['--id', '-o', '%(title)s.%(ext)s', '-s', V + 'a'], {}),
+    # --encoding: what the encoding can't write is left out.
+    (['--encoding', 'ascii', '-F', V + 'multi'], {}),
+    (['--encoding', 'latin-1', '-F', V + 'multi'], {}),
+    (['--encoding', 'US-ASCII', '-s', '--print', 'caf\u00e9 \u2248 %(id)s', V + 'a'], {}),
     (['--retry-sleep', 'exp=0.01:0.02', '-R', '2', V + 'down'], {}),
     (['-R', '0', V + 'down'], {}),
     (['-R', '1', '--retry-sleep', 'fragment:0.01', V + 'down'], {}),
@@ -326,6 +353,8 @@ CASES = [
 
 def normalize(text, d):
     text = text.replace(os.path.realpath(d), '{DIR}').replace(d, '{DIR}')
+    # Progress lines that redraw in place clear the line first (ESC[K).
+    text = text.replace('\033[K', '')
     # A message printed while a progress line is open lands on that line: give it its own.
     text = re.sub(r'(?<=\S)\[download\] ', '\n[download] ', text)
     out = []
@@ -335,9 +364,10 @@ def normalize(text, d):
             line = parts[-1] if parts else ''
         line = line.rstrip()
         # Progress lines along the way depend on timing; keep the last one only.
-        if re.match(r'^\[download\] +(\d+\.\d+%|  N/A%|[\d.]+[KMGTPEZY]?i?B at|N/A at) ', line):
+        # (Colored progress lines are matched without their colors.)
+        if re.match(r'^\[download\] +(\d+\.\d+%|  N/A%|[\d.]+[KMGTPEZY]?i?B at|N/A at) ', re.sub(r'\033\[[^m]+m', '', line)):
             continue
-        line = re.sub(r' in \d\d:\d\d:\d\d( at .*)?$', ' in T', line)
+        line = re.sub(r' in (\033\[[0-9;]+m)?\d\d:\d\d:\d\d(\033\[0m)?( at .*)?$', r' in \1T\2', line)
         line = re.sub(r'"epoch": \d+', '"epoch": 0', line)
         line = re.sub(r'"_version": \{[^{}]*\}', '"_version": {}', line)
         line = re.sub(r'"User-Agent": "[^"]*"', '"User-Agent": "UA"', line)

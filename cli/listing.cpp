@@ -1,6 +1,7 @@
 #include "listing.hpp"
 #include "outtmpl.hpp"
 #include "run.hpp"
+#include "style.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -67,7 +68,9 @@ std::string short_protocol(const std::string &proto) {
     return proto;
 }
 
-std::size_t width_of(const std::string &s) {
+std::size_t width_of(const std::string &text) {
+    /* yt-dlp measures cells without their color codes. */
+    const std::string s = remove_terminal_sequences(text);
     std::size_t n = 0;
     for (unsigned char c : s) {
         if (c == '\t') continue;
@@ -91,7 +94,7 @@ std::string replace_all(std::string s, const std::string &from, const std::strin
     return s;
 }
 
-std::string simplified_codec(const Value &f, const char *field) {
+std::string simplified_codec(const Value &f, const char *field, const TextStyle &style) {
     const Value *codec = get(f, field);
     if (!truthy(codec)) return "unknown";
     const std::string c = text_of(codec);
@@ -111,7 +114,7 @@ std::string simplified_codec(const Value &f, const char *field) {
     const Value *vcodec = get(f, "vcodec");
     if (std::string(field) == "vcodec" && acodec && text_of(acodec) == "none") return "images";
     if (std::string(field) == "acodec" && vcodec && text_of(vcodec) == "none") return "";
-    return std::string(field) == "vcodec" ? "audio only" : "video only";
+    return style(std::string(field) == "vcodec" ? "audio only" : "video only", styles::suppress);
 }
 
 /* yt-dlp's _format_note, for --list-formats-old. */
@@ -258,7 +261,16 @@ std::string render_table(const std::vector<std::string> &header_in, const std::v
     return out;
 }
 
-std::optional<std::string> render_formats_table(const Value &info, bool table) {
+static std::vector<std::string> list_headers(const std::vector<std::string> &headers, const ListStyle &style) {
+    if (!style.table) return headers;
+    std::vector<std::string> out;
+    for (const std::string &h : headers) out.push_back(style.out(h, styles::headers));
+    return out;
+}
+
+std::optional<std::string> render_formats_table(const Value &info, const ListStyle &style) {
+    const bool table = style.table;
+    const TextStyle &out = style.out;
     const std::vector<const Value *> formats = formats_of(info);
     if (formats.empty()) return std::nullopt;
     std::vector<std::vector<std::string>> rows;
@@ -274,6 +286,7 @@ std::optional<std::string> render_formats_table(const Value &info, bool table) {
         }
         return render_table({"format code", "extension", "resolution", "note"}, rows, "", 1);
     }
+    const std::string delim = out("\xE2\x94\x82", styles::delim, "|", true); /* │ */
     const Value *duration = get(info, "duration");
     for (const Value *fp : formats) {
         const Value &f = *fp;
@@ -290,7 +303,7 @@ std::optional<std::string> render_formats_table(const Value &info, bool table) {
             size = "\xE2\x89\x88\t" + format_bytes(a->as_double()); /* ≈ */
         } else if (const Value *tbr = get(f, "tbr"); tbr && duration) {
             double bytes = std::trunc(duration->as_double() * tbr->as_double() * (1000.0 / 8));
-            if (bytes != 0) size = "~\t" + format_bytes(bytes);
+            if (bytes != 0) size = out("~\t" + format_bytes(bytes), styles::suppress);
         }
         std::string range;
         if (const Value *dr = get(f, "dynamic_range"); dr && text_of(dr) != "SDR") range = replace_all(text_of(dr), "HDR", "");
@@ -298,42 +311,44 @@ std::optional<std::string> render_formats_table(const Value &info, bool table) {
         const Value *asr = get(f, "asr");
         const Value *drm = get(f, "has_drm");
         std::string drm_text;
-        if (drm && drm->is_string() && drm->as_string() == "maybe") drm_text = "Maybe DRM";
-        else if (truthy(drm)) drm_text = "DRM";
+        if (drm && drm->is_string() && drm->as_string() == "maybe") drm_text = out("Maybe DRM", styles::warning);
+        else if (truthy(drm)) drm_text = out("DRM", styles::bad_format);
         const std::string ext = field(f, "ext");
         std::string container;
         if (const Value *c = get(f, "container"); c && !(get(f, "ext") && text_of(c) == text_of(get(f, "ext")))) container = text_of(c);
         const std::string lang = field(f, "language");
         rows.push_back({
-            field(f, "format_id"),
+            out(field(f, "format_id"), styles::id),
             ext,
             format_resolution(f),
             right_round("fps", ""),
             range,
             truthy(ch) ? "\t" + text_of(ch) : std::string(),
-            "|",
+            delim,
             size,
             right_round("tbr", "k"),
             short_protocol(field(f, "protocol")),
-            "|",
-            simplified_codec(f, "vcodec"),
+            delim,
+            simplified_codec(f, "vcodec", out),
             right_round("vbr", "k"),
-            simplified_codec(f, "acodec"),
+            simplified_codec(f, "acodec", out),
             right_round("abr", "k"),
             truthy(asr) ? "\t" + format_decimal_suffix(asr->as_double()) : std::string(),
             join_nonempty({lang.empty() ? "" : "[" + lang + "]",
-                           join_nonempty({ext == "f4f" || ext == "f4m" ? "UNSUPPORTED" : "", drm_text,
-                                          truthy(get(f, "__needs_testing")) ? "Untested" : "", field(f, "format_note"), container},
+                           join_nonempty({ext == "f4f" || ext == "f4m" ? out("UNSUPPORTED", styles::bad_format) : "", drm_text,
+                                          truthy(get(f, "__needs_testing")) ? out("Untested", styles::warning) : "",
+                                          field(f, "format_note"), container},
                                          ", ")},
                           " "),
         });
     }
-    return render_table({"ID", "EXT", "RESOLUTION", "\tFPS", "HDR", "CH", "|", "\tFILESIZE", "\tTBR", "PROTO", "|", "VCODEC",
-                         "\tVBR", "ACODEC", "\tABR", "\tASR", "MORE INFO"},
-                        rows, "-", 0, true);
+    return render_table(list_headers({"ID", "EXT", "RESOLUTION", "\tFPS", "HDR", "CH", delim, "\tFILESIZE", "\tTBR", "PROTO", delim,
+                                      "VCODEC", "\tVBR", "ACODEC", "\tABR", "\tASR", "MORE INFO"},
+                                     style),
+                        rows, out("\xE2\x94\x80", styles::delim, "-", true), 0, true); /* ─ */
 }
 
-std::optional<std::string> render_thumbnails_table(const Value &info) {
+std::optional<std::string> render_thumbnails_table(const Value &info, const ListStyle &style) {
     const Value *thumbs = get(info, "thumbnails");
     if (!thumbs || !thumbs->is_array() || thumbs->items().empty()) return std::nullopt;
     std::vector<std::vector<std::string>> rows;
@@ -342,10 +357,10 @@ std::optional<std::string> render_thumbnails_table(const Value &info) {
         rows.push_back({text_of(get(t, "id")), truthy(w) ? text_of(w) : "unknown", truthy(h) ? text_of(h) : "unknown",
                         text_of(get(t, "url"))});
     }
-    return render_table({"ID", "Width", "Height", "URL"}, rows);
+    return render_table(list_headers({"ID", "Width", "Height", "URL"}, style), rows);
 }
 
-std::optional<std::string> render_subtitles_table(const Value *subtitles) {
+std::optional<std::string> render_subtitles_table(const Value *subtitles, const ListStyle &style) {
     if (!truthy(subtitles) || !subtitles->is_object()) return std::nullopt;
     std::vector<std::vector<std::string>> rows;
     for (const auto &[lang, tracks] : subtitles->members()) {
@@ -366,7 +381,7 @@ std::optional<std::string> render_subtitles_table(const Value *subtitles) {
         };
         rows.push_back({lang, join(names), join(exts)});
     }
-    return render_table({"Language", "Name", "Formats"}, rows, "", 0, true);
+    return render_table(list_headers({"Language", "Name", "Formats"}, style), rows, "", 0, true);
 }
 
 } // namespace mmrl::cli

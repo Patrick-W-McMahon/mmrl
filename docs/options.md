@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 212 same, 11 differ, 59 not yet, 10 not planned.
+Of 292 options: 217 same, 15 differ, 50 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -47,8 +47,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--no-wait-for-video` | Not yet | Read and checked (7e). |
 | `--mark-watched` | Not yet | Read and checked (milestone 9). |
 | `--no-mark-watched` | Not yet | Read and checked (milestone 9). |
-| `--no-colors`, `--no-colours` | Not yet | Read and checked; output has no colors yet (7e). |
-| `--color` | Not yet | Read and checked; output has no colors yet (7e). |
+| `--no-colors`, `--no-colours` | Same |  |
+| `--color` | Same |  |
 | `--compat-options` | Differs | Every name is accepted; the ones that change what mmrl does are listed in the roadmap. |
 | `--alias` | Same |  |
 | `-t`, `--preset-alias` | Same |  |
@@ -125,9 +125,9 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--abort-on-unavailable-fragments`, `--no-skip-unavailable-fragments` | Same |  |
 | `--keep-fragments` | Same |  |
 | `--no-keep-fragments` | Same |  |
-| `--buffer-size` | Not yet | Read and checked (7e). |
-| `--resize-buffer` | Not yet | Read and checked (7e). |
-| `--no-resize-buffer` | Not yet | Read and checked (7e). |
+| `--buffer-size` | Differs | Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see. |
+| `--resize-buffer` | Differs | Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see. |
+| `--no-resize-buffer` | Differs | Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see. |
 | `--http-chunk-size` | Same |  |
 | `--test` | Same |  |
 | `--playlist-reverse` | Same |  |
@@ -149,7 +149,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | --- | --- | --- |
 | `-a`, `--batch-file` | Same |  |
 | `--no-batch-file` | Same |  |
-| `--id` | Not yet | Read and checked (7e). |
+| `--id` | Same |  |
 | `-P`, `--paths` | Same |  |
 | `-o`, `--output` | Same |  |
 | `--output-na-placeholder` | Same |  |
@@ -235,7 +235,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--newline` | Same |  |
 | `--no-progress` | Same |  |
 | `--progress` | Same |  |
-| `--console-title` | Not yet | Read and checked (7e). |
+| `--console-title` | Same |  |
 | `--progress-template` | Same |  |
 | `--progress-delta` | Same |  |
 | `-v`, `--verbose` | Same |  |
@@ -248,14 +248,14 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 
 | Option | mmrl | Notes |
 | --- | --- | --- |
-| `--encoding` | Not yet | Read and checked; output is always UTF-8 (7e). |
+| `--encoding` | Differs | UTF-8, ASCII, Latin-1 and Windows-1252, with their usual aliases; any other encoding is written as UTF-8. |
 | `--legacy-server-connect` | Not yet | Read and checked (milestone 8). |
 | `--no-check-certificates` | Not yet | Read and checked; certificates are always checked for now (milestone 8). |
 | `--prefer-insecure`, `--prefer-unsecure` | Not yet | Read and checked (milestone 9, with the adapters that offer it). |
 | `--user-agent` | Same |  |
 | `--referer` | Same |  |
 | `--add-headers` | Same |  |
-| `--bidi-workaround` | Not yet | Read and checked (7e). |
+| `--bidi-workaround` | Same |  |
 | `--sleep-requests` | Not yet | Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages). |
 | `--sleep-interval`, `--min-sleep-interval` | Same |  |
 | `--max-sleep-interval` | Same |  |

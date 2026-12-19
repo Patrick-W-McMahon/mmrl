@@ -228,7 +228,10 @@ std::vector<std::string> normalize(std::string text, const std::vector<std::stri
     text = replace_all(text, "\\", "/");
 #endif
     static const std::regex progress(R"(^\[download\] +(\d+\.\d+%|  N/A%|[\d.]+[KMGTPEZY]?i?B at|N/A at) )");
-    static const std::regex elapsed(R"( in \d\d:\d\d:\d\d( at .*)?$)");
+    static const std::regex elapsed("( in )(\x1b\\[[0-9;]+m)?\\d\\d:\\d\\d:\\d\\d(\x1b\\[0m)?( at .*)?$");
+    static const std::regex colors("\x1b\\[[^m]+m");
+    /* Progress lines that redraw in place clear the line first (ESC[K). */
+    text = replace_all(text, "\x1b[K", "");
     static const std::regex epoch(R"("epoch": \d+)");
     static const std::regex version(R"("_version": \{[^{}]*\})");
     static const std::regex agent(R"("User-Agent": "[^"]*")");
@@ -254,8 +257,9 @@ std::vector<std::string> normalize(std::string text, const std::vector<std::stri
             line = parts.empty() ? "" : parts.back();
         }
         while (!line.empty() && std::isspace(static_cast<unsigned char>(line.back()))) line.pop_back();
-        if (!std::regex_search(line, progress)) {
-            line = std::regex_replace(line, elapsed, " in T");
+        /* (Colored progress lines are matched without their colors.) */
+        if (!std::regex_search(std::regex_replace(line, colors, ""), progress)) {
+            line = std::regex_replace(line, elapsed, " in $2T$3");
             line = std::regex_replace(line, epoch, "\"epoch\": 0");
             line = std::regex_replace(line, version, "\"_version\": {}");
             line = std::regex_replace(line, agent, "\"User-Agent\": \"UA\"");
@@ -422,9 +426,6 @@ int main() {
             auto parser = cli::make_parser();
             try {
                 cli::ParsedOptions r = cli::parse_options(*parser, argv, true, env);
-                /* As main() prints them. */
-                for (const auto &w : r.deprecations) err += "DeprecationWarning: " + w + "\n";
-                for (const auto &w : r.warnings) err += "WARNING: " + w + "\n";
                 cli::RunContext ctx;
                 ctx.adapter_dir = fixtures + "/cli_site";
                 ctx.fetch = fetch;

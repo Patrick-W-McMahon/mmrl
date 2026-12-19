@@ -22,6 +22,17 @@ struct RunIo {
     std::function<void(const std::string &)> out; /* Standard output. */
     std::function<void(const std::string &)> err; /* Standard error. */
     bool out_tty = false;                         /* Standard output is a terminal that takes escape codes. */
+    bool err_tty = false;                         /* Standard error is one. */
+    /* An environment variable ($TERM, $NO_COLOR), or nullopt when it isn't set. NULL: none is set. */
+    std::function<std::optional<std::string>(const std::string &name)> getenv;
+    /*
+     * --bidi-workaround: starts bidiv or fribidi and gives back a function
+     * that passes a message through it, or NULL when neither can be run.
+     * NULL: there is no such program.
+     */
+    std::function<std::function<std::string(const std::string &)>()> start_bidi;
+    /* --console-title where the console takes no terminal codes (an older Windows console). NULL: none. */
+    std::function<void(const std::string &title)> set_console_title;
     std::function<void(double seconds)> sleep;
     std::function<double()> random; /* Uniform in [0, 1). */
     /* One line typed by the user, or nullopt at the end of input (the "-" match filter asks). */
@@ -49,6 +60,12 @@ struct RunContext {
  * (--max-downloads, --break-on-existing and the like).
  */
 int run_downloads(const ParsedOptions &opts, RunContext &context);
+
+/*
+ * The warnings from reading the options, as run_downloads reports them first,
+ * for a run that stops before it starts (no URL given).
+ */
+void report_startup_messages(const ParsedOptions &opts, RunContext &context);
 
 /* The helpers yt-dlp's progress lines use, exposed for tests. */
 std::string format_bytes(std::optional<double> bytes);
