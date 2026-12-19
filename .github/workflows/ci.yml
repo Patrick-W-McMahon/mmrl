@@ -39,6 +39,7 @@ jobs:
       - name: Configure
         run: cmake -S . -B build ${{ matrix.configure }}
       - name: Build
-        run: cmake --build build --config Release --parallel
+        # A bare --parallel lets make start every compile at once, which runs the Linux runners out of memory.
+        run: cmake --build build --config Release --parallel 4
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
