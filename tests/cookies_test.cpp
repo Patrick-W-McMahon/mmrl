@@ -54,6 +54,8 @@ void run_case(const Value &c, double now) {
             const std::string url = step.find("get")->as_string();
             std::optional<std::string> got = jar.cookie_header(url);
             expect(name + ": Cookie for " + url, text_or_none(step.find("cookie")), got ? *got : "<none>");
+            const std::string field = mmrl::cookies_field(jar.cookies_for_url(url));
+            expect(name + ": cookies field for " + url, text_or_none(step.find("field")), field.empty() ? "<none>" : field);
         }
     }
     expect(name + ": saved file", c.find("saved")->as_string(), jar.netscape_text("yt-dlp"));

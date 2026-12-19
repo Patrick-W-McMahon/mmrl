@@ -471,6 +471,122 @@
   },
   {
    "args": [
+    "-j",
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "{\"id\": \"m1\", \"title\": \"Members video m1\", \"formats\": [{\"url\": \"http://127.0.0.1:18765/media/m1.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"cookies\": \"session=alice-token; Domain=127.0.0.1; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\"}], \"webpage_url\": \"http://127.0.0.1:18765/members/m1\", \"original_url\": \"http://127.0.0.1:18765/members/m1\", \"webpage_url_basename\": \"m1\", \"webpage_url_domain\": \"127.0.0.1:18765\", \"extractor\": \"localmembers\", \"extractor_key\": \"Localmembers\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"m1\", \"fulltitle\": \"Members video m1\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"http://127.0.0.1:18765/media/m1.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"cookies\": \"session=alice-token; Domain=127.0.0.1; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"_filename\": \"Members video m1 [m1].mp4\", \"filename\": \"Members video m1 [m1].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-j",
+    "--cookies",
+    "c.txt",
+    "-u",
+    "tfa",
+    "-p",
+    "s3cret",
+    "-2",
+    "123456",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    "c.txt": "# Netscape HTTP Cookie File\n127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b\"c\n127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "{\"id\": \"m1\", \"title\": \"Members video m1\", \"formats\": [{\"url\": \"http://127.0.0.1:18765/media/m1.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"cookies\": \"q=\\\"a b\\\\\\\"c\\\"; Domain=127.0.0.1; Path=/media; Expires=2000000000; session=tfa-token; Domain=127.0.0.1; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\"}], \"webpage_url\": \"http://127.0.0.1:18765/members/m1\", \"original_url\": \"http://127.0.0.1:18765/members/m1\", \"webpage_url_basename\": \"m1\", \"webpage_url_domain\": \"127.0.0.1:18765\", \"extractor\": \"localmembers\", \"extractor_key\": \"Localmembers\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"m1\", \"fulltitle\": \"Members video m1\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"http://127.0.0.1:18765/media/m1.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"cookies\": \"q=\\\"a b\\\\\\\"c\\\"; Domain=127.0.0.1; Path=/media; Expires=2000000000; session=tfa-token; Domain=127.0.0.1; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"_filename\": \"Members video m1 [m1].mp4\", \"filename\": \"Members video m1 [m1].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {
+    "c.txt": "# Netscape HTTP Cookie File\n# This file is generated by {PROGRAM}.  Do not edit.\n\n127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b\"c\n127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n127.0.0.1\tFALSE\t/\tFALSE\t0\tsession\ttfa-token\n"
+   }
+  },
+  {
+   "args": [
+    "--cookies",
+    "c.txt",
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "--no-progress",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    "c.txt": "# Netscape HTTP Cookie File\n127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b\"c\n127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] Download completed"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video m1 [m1].mp4": 7649,
+    "c.txt": "# Netscape HTTP Cookie File\n# This file is generated by {PROGRAM}.  Do not edit.\n\n127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b\"c\n127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n127.0.0.1\tFALSE\t/\tFALSE\t0\tsession\talice-token\n"
+   }
+  },
+  {
+   "args": [
+    "--cookies",
+    "c.txt",
+    "-j",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {
+    "c.txt": "# Netscape HTTP Cookie File\n127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b\"c\n127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "{\"id\": \"a\", \"title\": \"Video a\", \"uploader\": \"Local Uploader\", \"upload_date\": \"20230214\", \"duration\": 127, \"view_count\": 970, \"age_limit\": 0, \"formats\": [{\"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\"}], \"webpage_url\": \"http://localhost:18765/site/v/a\", \"original_url\": \"http://localhost:18765/site/v/a\", \"webpage_url_basename\": \"a\", \"webpage_url_domain\": \"localhost:18765\", \"extractor\": \"localsite\", \"extractor_key\": \"Localsite\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"a\", \"fulltitle\": \"Video a\", \"duration_string\": \"2:07\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"http://localhost:18765/media/a.mp4\", \"format_id\": \"sd\", \"ext\": \"mp4\", \"vcodec\": \"avc1.42001E\", \"acodec\": \"mp4a.40.2\", \"width\": 640, \"height\": 360, \"tbr\": 600, \"protocol\": \"http\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": 9525000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 640x360\", \"_filename\": \"Video a [a].mp4\", \"filename\": \"Video a [a].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [],
+   "files": {
+    "c.txt": "# Netscape HTTP Cookie File\n# This file is generated by {PROGRAM}.  Do not edit.\n\n127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b\"c\n127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n"
+   }
+  },
+  {
+   "args": [
+    "--cookies",
+    "c.txt",
+    "--print",
+    "%(cookies)s",
+    "-s",
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    "c.txt": "# Netscape HTTP Cookie File\nfoo\tbar\n127.0.0.1\tFALSE\t/\tFALSE\t0\tsid\tabc\n#HttpOnly_.example.com\tTRUE\t/\tTRUE\t2000000000\th\t1\n.example.com\tTRUE\t/old\tFALSE\t1000\tgone\tx\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "sid=abc; Domain=127.0.0.1; Path=/; session=alice-token; Domain=127.0.0.1; Path=/"
+   ],
+   "stderr": [
+    "WARNING: skipping cookie file entry due to invalid length 2: 'foo\\tbar\\n'"
+   ],
+   "files": {
+    "c.txt": "# Netscape HTTP Cookie File\n# This file is generated by {PROGRAM}.  Do not edit.\n\n127.0.0.1\tFALSE\t/\tFALSE\t0\tsid\tabc\n127.0.0.1\tFALSE\t/\tFALSE\t0\tsession\talice-token\n.example.com\tTRUE\t/\tTRUE\t2000000000\th\t1\n"
+   }
+  },
+  {
+   "args": [
     "--no-progress",
     "http://localhost:18765/site/v/a"
    ],

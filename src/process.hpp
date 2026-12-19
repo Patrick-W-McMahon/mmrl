@@ -23,11 +23,11 @@ using StopFn = std::function<bool()>;
 
 /*
  * Runs argv[0], found on PATH when it has no directory part, with stdin
- * closed. Keeps up to max_output bytes of each stream: the start of stdout
- * and the end of stderr.
+ * closed, or reading input when that is given (Popen's input=). Keeps up to
+ * max_output bytes of each stream: the start of stdout and the end of stderr.
  */
 ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop = {},
-                          std::size_t max_output = 64u * 1024 * 1024);
+                          std::size_t max_output = 64u * 1024 * 1024, const std::string *input = nullptr);
 
 /*
  * Python's Popen(command, shell=True, text=True, stdout=PIPE): runs command

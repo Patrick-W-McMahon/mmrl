@@ -18,6 +18,7 @@
 #else
 #include <cerrno>
 #include <csignal>
+#include <pthread.h>
 #include <fcntl.h>
 #include <poll.h>
 #include <spawn.h>
@@ -141,7 +142,8 @@ void drain(HANDLE pipe, std::string &buf, std::size_t max, bool tail) {
 
 }  // namespace
 
-ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop, std::size_t max_output) {
+ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop, std::size_t max_output,
+                          const std::string *input) {
     ProcessResult result;
     if (argv.empty()) return result;
     SECURITY_ATTRIBUTES sa{};
@@ -156,7 +158,13 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     }
     SetHandleInformation(out_read, HANDLE_FLAG_INHERIT, 0);
     SetHandleInformation(err_read, HANDLE_FLAG_INHERIT, 0);
-    HANDLE null_in = CreateFileW(L"NUL", GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, &sa, OPEN_EXISTING, 0, nullptr);
+    HANDLE null_in = INVALID_HANDLE_VALUE, in_write = nullptr;
+    if (input) {
+        if (!CreatePipe(&null_in, &in_write, &sa, 0)) null_in = INVALID_HANDLE_VALUE;
+        else SetHandleInformation(in_write, HANDLE_FLAG_INHERIT, 0);
+    } else {
+        null_in = CreateFileW(L"NUL", GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, &sa, OPEN_EXISTING, 0, nullptr);
+    }
 
     STARTUPINFOW si{};
     si.cb = sizeof si;
@@ -175,11 +183,25 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     if (!ok) {
         CloseHandle(out_read);
         CloseHandle(err_read);
+        if (in_write) CloseHandle(in_write);
         return result;
     }
     result.started = true;
     std::thread out_thread([&] { drain(out_read, result.out, max_output, false); });
     std::thread err_thread([&] { drain(err_read, result.err, max_output, true); });
+    std::thread in_thread;
+    if (in_write) {
+        in_thread = std::thread([&] {
+            std::size_t done = 0;
+            while (done < input->size()) {
+                DWORD wrote = 0;
+                const DWORD n = static_cast<DWORD>(std::min<std::size_t>(input->size() - done, 65536));
+                if (!WriteFile(in_write, input->data() + done, n, &wrote, nullptr) || wrote == 0) break;
+                done += wrote;
+            }
+            CloseHandle(in_write);
+        });
+    }
     for (;;) {
         DWORD w = WaitForSingleObject(pi.hProcess, 100);
         if (w == WAIT_OBJECT_0) break;
@@ -191,6 +213,7 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     }
     out_thread.join();
     err_thread.join();
+    if (in_thread.joinable()) in_thread.join();
     DWORD code = 1;
     GetExitCodeProcess(pi.hProcess, &code);
     result.exit_code = static_cast<int>(code);
@@ -254,21 +277,37 @@ ShellResult run_shell_capture(const std::string &command) {
 
 #else
 
-ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop, std::size_t max_output) {
+ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop, std::size_t max_output,
+                          const std::string *input) {
     ProcessResult result;
     if (argv.empty()) return result;
-    int out_pipe[2], err_pipe[2];
+    int out_pipe[2], err_pipe[2], in_pipe[2] = {-1, -1};
     if (pipe(out_pipe) != 0) return result;
     if (pipe(err_pipe) != 0) {
         close(out_pipe[0]);
         close(out_pipe[1]);
         return result;
     }
+    if (input && pipe(in_pipe) != 0) {
+        for (int fd : {out_pipe[0], out_pipe[1], err_pipe[0], err_pipe[1]}) close(fd);
+        return result;
+    }
     for (int fd : {out_pipe[0], err_pipe[0]}) fcntl(fd, F_SETFD, FD_CLOEXEC);
+    if (input) {
+        fcntl(in_pipe[1], F_SETFD, FD_CLOEXEC);
+#ifdef F_SETNOSIGPIPE
+        fcntl(in_pipe[1], F_SETNOSIGPIPE, 1); /* macOS: a program that stops reading gives EPIPE, not SIGPIPE. */
+#endif
+    }
 
     posix_spawn_file_actions_t actions;
     posix_spawn_file_actions_init(&actions);
-    posix_spawn_file_actions_addopen(&actions, 0, "/dev/null", O_RDONLY, 0);
+    if (input) {
+        posix_spawn_file_actions_adddup2(&actions, in_pipe[0], 0);
+        posix_spawn_file_actions_addclose(&actions, in_pipe[0]);
+    } else {
+        posix_spawn_file_actions_addopen(&actions, 0, "/dev/null", O_RDONLY, 0);
+    }
     posix_spawn_file_actions_adddup2(&actions, out_pipe[1], 1);
     posix_spawn_file_actions_adddup2(&actions, err_pipe[1], 2);
     posix_spawn_file_actions_addclose(&actions, out_pipe[1]);
@@ -282,10 +321,31 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     posix_spawn_file_actions_destroy(&actions);
     close(out_pipe[1]);
     close(err_pipe[1]);
+    if (input) close(in_pipe[0]);
     if (rc != 0) {
         close(out_pipe[0]);
         close(err_pipe[0]);
+        if (input) close(in_pipe[1]);
         return result;
+    }
+    std::thread in_thread;
+    if (input) {
+        const int fd = in_pipe[1];
+        in_thread = std::thread([fd, input] {
+            /* SIGPIPE stays blocked in this thread: one raised by a write here is dropped when the thread ends. */
+            sigset_t pipe_only;
+            sigemptyset(&pipe_only);
+            sigaddset(&pipe_only, SIGPIPE);
+            pthread_sigmask(SIG_BLOCK, &pipe_only, nullptr);
+            std::size_t done = 0;
+            while (done < input->size()) {
+                const ssize_t n = write(fd, input->data() + done, input->size() - done);
+                if (n > 0) done += static_cast<std::size_t>(n);
+                else if (n < 0 && errno == EINTR) continue;
+                else break;
+            }
+            close(fd);
+        });
     }
 
     pollfd fds[2] = {{out_pipe[0], POLLIN, 0}, {err_pipe[0], POLLIN, 0}};
@@ -313,6 +373,7 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     }
     close(out_pipe[0]);
     close(err_pipe[0]);
+    if (in_thread.joinable()) in_thread.join();
     int status = 0;
     while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {
     }

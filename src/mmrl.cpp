@@ -322,7 +322,7 @@ mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path) {
     return guarded(instance->last_error, [&] {
         if (!path || !*path) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "path is required");
         mmrl::load_pending_cookies(instance->fetcher); /* YoutubeDLCookieJar.save goes through the cookiejar too. */
-        std::string text = instance->fetcher.cookies->netscape_text("MMRL");
+        std::string text = instance->fetcher.cookies->save_text("MMRL");
 #ifdef _WIN32
         /* Python writes the file in text mode. */
         std::string crlf;

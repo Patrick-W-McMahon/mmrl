@@ -1,9 +1,9 @@
 -- The members' part of the test site, for signing in. It mirrors the
 -- LocalmembersIE class in tests/tools/ytdlp_plugins/localsite/
 -- yt_dlp_plugins/extractor/localsite.py. Its pages are on 127.0.0.1, so it
--- is a site of its own; it signs in at the main site's /login.
+-- is a site of its own. Signing in at its /login sets a session cookie.
 
-local BASE = "http://localhost:18765"
+local BASE = "http://127.0.0.1:18765"
 local signed_in = false
 
 local function id_of(url)

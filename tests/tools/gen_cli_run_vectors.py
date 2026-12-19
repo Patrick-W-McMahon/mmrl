@@ -65,6 +65,8 @@ class Handler(BaseHTTPRequestHandler):
         form = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode()
         body = (LOGINS.get(form, 'bad') if self.path == '/login' else '').encode()
         self.send_response(200 if self.path == '/login' else 404)
+        if body == b'ok':
+            self.send_header('Set-Cookie', f'session={form.split("&")[0][9:]}-token; Path=/')
         self.send_header('Content-Type', 'text/plain')
         self.send_header('Content-Length', str(len(body)))
         self.end_headers()
@@ -151,6 +153,11 @@ COOKIES = ('# Netscape HTTP Cookie File\n'
            '#HttpOnly_.example.com\tTRUE\t/\tTRUE\t2000000000\th\t1\n'
            '.example.com\tTRUE\t/old\tFALSE\t1000\tgone\tx\n')
 
+# Cookies for the members' part of the site: q is quoted in the cookies field, and m is for other paths.
+MCOOKIES = ('# Netscape HTTP Cookie File\n'
+            '127.0.0.1\tFALSE\t/media\tFALSE\t2000000000\tq\ta b"c\n'
+            '127.0.0.1\tFALSE\t/members\tFALSE\t0\tm\t1\n')
+
 CASES = [
     ([V + 'a'], {}),
     # --cookies: read when first needed, written back when the run ends.
@@ -176,6 +183,12 @@ CASES = [
     (['--netrc', '--netrc-location', 'nope', M + 'm1'], {}),
     (['--netrc-cmd', 'echo machine {} login alice password s3cret', M + 'm1'], {}),
     (['--netrc-cmd', 'exit 3', M + 'm1'], {}),
+    # The sign-in's cookie goes with each format, and back to the --cookies file.
+    (['-j', '-u', 'alice', '-p', 's3cret', M + 'm1'], {}),
+    (['-j', '--cookies', 'c.txt', '-u', 'tfa', '-p', 's3cret', '-2', '123456', M + 'm1'], {'c.txt': MCOOKIES}),
+    (['--cookies', 'c.txt', '-u', 'alice', '-p', 's3cret', '--no-progress', M + 'm1'], {'c.txt': MCOOKIES}),
+    (['--cookies', 'c.txt', '-j', V + 'a'], {'c.txt': MCOOKIES}),
+    (['--cookies', 'c.txt', '--print', '%(cookies)s', '-s', '-u', 'alice', '-p', 's3cret', M + 'm1'], {'c.txt': COOKIES}),
     (['--no-progress', V + 'a'], {}),
     (['--newline', V + 'a'], {}),
     (['-q', V + 'a'], {}),

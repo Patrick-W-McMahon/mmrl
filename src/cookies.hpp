@@ -74,6 +74,18 @@ public:
     /* The file YoutubeDLCookieJar.save writes, with this header line. */
     std::string netscape_text(const std::string &generator = "MMRL") const;
 
+    /* YoutubeDLCookieJar.save: as netscape_text, after giving each session
+       cookie an expiry of 0, as save does. Those cookies count as expired
+       from then on, so later requests no longer send them, as in yt-dlp. */
+    std::string save_text(const std::string &generator = "MMRL");
+
+    /* _really_save alone: the cookie lines with no header, and an empty
+       expiry for a session cookie. curl reads these on its input. */
+    std::string cookie_lines() const;
+
+    /* The file set_pending_file named, read or not (the cookiejar's filename). */
+    std::optional<std::string> filename() const;
+
     /* The Cookie header for a request to url, as add_cookie_header makes it.
        Clears expired cookies afterwards, as Python does. */
     std::optional<std::string> cookie_header(const std::string &url);
@@ -107,8 +119,8 @@ private:
 
     Clock now_;
     mutable std::mutex mu_;
-    std::mutex load_mu_; /* Held while the pending file is read; taken before mu_. */
-    std::optional<std::string> pending_;
+    mutable std::mutex load_mu_; /* Held while the pending file is read; taken before mu_. */
+    std::optional<std::string> pending_, filename_;
     Warn pending_warn_, pending_error_;
     std::vector<DomainEntry> domains_; /* Python's dict of dicts of dicts, in insertion order. */
 };
@@ -118,6 +130,14 @@ std::optional<long long> http2time(const std::string &text, double now);
 
 /* Python's repr() of a str. */
 std::string python_str_repr(std::string_view text);
+
+/* http.cookies' _quote, as SimpleCookie.value_encode quotes a cookie's value. */
+std::string cookie_value_quote(std::string_view value);
+
+/* The "cookies" field yt-dlp's _calc_headers gives a format: each cookie as
+   "name=value; Domain=...; Path=...; Secure; Expires=...; Version=...",
+   joined with "; ". Empty when there are none. */
+std::string cookies_field(const std::vector<Cookie> &cookies);
 
 }  // namespace mmrl
 

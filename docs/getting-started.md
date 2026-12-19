@@ -296,6 +296,8 @@ mmrl_save_cookies(instance, "cookies.txt");
 
 A file that doesn't exist is not an error. `mmrl_set_cookie_file` names a file to read only when the cookies are first needed, as the `mmrl` command does.
 
+Each format in a selection's JSON has yt-dlp's `cookies` field when the instance has cookies for its URL. ffmpeg and external downloaders are given the cookies too. wget and aria2c read them from a file: the one `mmrl_set_cookie_file` named, which is written first, or a temporary file that is removed afterwards. As in yt-dlp, writing a cookie file gives session cookies an expiry of 0, so they are not sent after that.
+
 ### Signing in
 
 Adapters for sites with accounts sign in once per instance, before their first discovery, as yt-dlp's extractors do. Give the login with `mmrl_set_login`: a username and password, `use_netrc` with an optional `netrc_location` (a `.netrc` file, or a folder that holds one; the home folder by default), or a `netrc_command` whose output is read as a `.netrc` file (`{}` in it becomes the site's machine name). `twofactor` and `video_password` are passed on to the adapter, and `prompt` asks the user for a two-factor code that wasn't given.

@@ -72,12 +72,18 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
         const char *data = static_cast<const char *>(mmrl_fetch_sink_request_body(sink, &size));
         const std::string form(data ? data : "", size);
         std::string body;
-        if (u == std::string(BASE) + "/login") {
+        const bool login = u == std::string(BASE) + "/login" || u == "http://127.0.0.1:18765/login";
+        if (login) {
             body = form == "username=alice&password=s3cret" || form == "username=tfa&password=s3cret&code=123456" ? "ok"
                    : form == "username=tfa&password=s3cret"                                                       ? "code"
                                                                                                                   : "bad";
         }
-        mmrl_fetch_sink_set_status(sink, u == std::string(BASE) + "/login" ? 200 : 404);
+        mmrl_fetch_sink_set_status(sink, login ? 200 : 404);
+        if (body == "ok") {
+            /* A session cookie named for the user. */
+            const std::string user = form.substr(9, form.find('&') - 9);
+            mmrl_fetch_sink_add_header(sink, "Set-Cookie", ("session=" + user + "-token; Path=/").c_str());
+        }
         mmrl_fetch_sink_add_header(sink, "Content-Type", "text/plain");
         mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(body.size()).c_str());
         return mmrl_fetch_sink_write(sink, body.data(), body.size());
@@ -151,8 +157,10 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     }
     bool served = false;
     for (const char *dir : {"/media/", "/subs/", "/img/", "/flaky/", "/slow/"}) {
-        std::string prefix = std::string(BASE) + dir;
-        if (u.compare(0, prefix.size(), prefix) == 0) served = true;
+        for (const char *host : {BASE, "http://127.0.0.1:18765"}) {
+            const std::string prefix = std::string(host) + dir;
+            if (u.compare(0, prefix.size(), prefix) == 0) served = true;
+        }
     }
     if (!served || name == "none.mp4") {
         mmrl_fetch_sink_set_status(sink, 404);

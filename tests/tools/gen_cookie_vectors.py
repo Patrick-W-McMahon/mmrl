@@ -5,7 +5,8 @@ with its default policy), with the clock fixed:
   {"load": text, "filename": name}   -> the warnings it printed and any error
   {"set": url, "headers": [...]}     -> extract_cookies for a response to url
   {"get": url}                       -> the Cookie header a request to url gets
-and ends with the cookie file the jar would save.
+and ends with the cookie file the jar would save. Each "get" also gives the
+"cookies" field YoutubeDL._calc_headers would give a format at that URL.
 
 Run with the reference yt-dlp: python -I gen_cookie_vectors.py OUT.json
 """
@@ -22,6 +23,7 @@ import urllib.request
 NOW = 1766000000.5
 time.time = lambda: NOW
 
+from yt_dlp import YoutubeDL  # noqa: E402
 from yt_dlp.cookies import YoutubeDLCookieJar  # noqa: E402
 
 HEADER = '# Netscape HTTP Cookie File\n'
@@ -149,7 +151,25 @@ CASES = [
         {'set': 'http://www.example.com/', 'headers': ['sid=new; Domain=.example.com; Path=/', 'more=1']},
         {'get': 'http://www.example.com/'},
     ]),
+    ('field-values', [
+        {'load': HEADER + ''.join(f'v.example.com\tFALSE\t/\t{secure}\t{exp}\t{name}\t{value}\n' for name, value, secure, exp in [
+            ('plain', 'abc123', 'FALSE', '0'), ('legal', "!#$%&'*+-.^_`|~:", 'FALSE', '0'),
+            ('space', 'a b', 'FALSE', '0'), ('quote', 'say "hi"', 'FALSE', '0'), ('slash', 'a\\b', 'FALSE', '0'),
+            ('semi', 'x;y,z', 'FALSE', '0'), ('brackets', '(a)[b]{c}<d>=?@/', 'FALSE', '0'),
+            ('latin', 'caf\u00e9', 'FALSE', '0'), ('snow', '\u2603!', 'FALSE', '0'), ('ctrl', 'a\x7fb\x01', 'FALSE', '0'),
+            ('empty', '', 'FALSE', '0'), ('sec', 'on', 'TRUE', '2000000000'),
+        ]), 'filename': 'values.txt'},
+        {'get': 'https://v.example.com/'},
+        {'get': 'http://v.example.com/'},
+    ]),
 ]
+
+
+def calc_headers_cookies(jar, url):
+    fake = type('Fake', (), {'params': {'http_headers': {}}, 'cookiejar': jar})()
+    info = {'url': url}
+    YoutubeDL._calc_headers(fake, info)
+    return info.get('cookies')
 
 
 class Response:
@@ -191,7 +211,8 @@ def run(steps):
         else:
             req = urllib.request.Request(step['get'])
             jar.add_cookie_header(req)
-            out.append({'get': step['get'], 'cookie': req.get_header('Cookie')})
+            out.append({'get': step['get'], 'cookie': req.get_header('Cookie'),
+                        'field': calc_headers_cookies(jar, step['get'])})
     buf = io.StringIO()
     jar.save(buf)
     return out, buf.getvalue()

@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "chapters.hpp"
+#include "cookies.hpp"
 #include "extras.hpp"
 #include "format_select.hpp"
 #include "internal.hpp"
@@ -56,6 +57,23 @@ bool is_live(const mmrl_result &result) {
 std::string string_field(const Value &format, const char *key) {
     const Value *v = format.find(key);
     return v && v->is_string() ? v->as_string() : std::string();
+}
+
+/* yt-dlp's _calc_headers gives each format a "cookies" field, when the jar has
+   any for its URL. It comes before the "format" field that is filled in later. */
+void add_format_cookies(mmrl_instance &instance, std::vector<FormatEntry> &formats) {
+    if (!instance.fetcher.cookies) return;
+    load_pending_cookies(instance.fetcher);
+    if (instance.fetcher.cookies->empty()) return;
+    for (FormatEntry &e : formats) {
+        const std::string url = string_field(e.format, "url");
+        if (url.empty()) continue;
+        const std::string field = cookies_field(instance.fetcher.cookies->cookies_for_url(url));
+        if (field.empty()) continue;
+        auto &members = e.format.members();
+        auto at = std::find_if(members.begin(), members.end(), [](const auto &m) { return m.first == "format"; });
+        members.insert(at, {"cookies", Value::string(field)});
+    }
 }
 
 /* --parse-metadata and --replace-in-metadata, in the order given. */
@@ -189,6 +207,7 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     sort.prefer_free = (options.flags & MMRL_SELECT_PREFER_FREE) != 0;
     sort.force = (options.flags & MMRL_SELECT_SORT_FORCE) != 0;
     std::vector<FormatEntry> sorted = sorted_format_entries(result, sort);
+    add_format_cookies(instance, sorted);
     if (sorted.empty()) throw Error(MMRL_ERR_NO_FORMAT, "no video formats found");
 
     /* yt-dlp's _check_formats: each format is tested once, and a format already tested is not tested again. */
@@ -524,8 +543,10 @@ mmrl_status mmrl_sorted_formats_json(mmrl_instance *instance, const mmrl_result 
             sort.prefer_free = (options->flags & MMRL_SELECT_PREFER_FREE) != 0;
             sort.force = (options->flags & MMRL_SELECT_SORT_FORCE) != 0;
         }
+        std::vector<mmrl::FormatEntry> sorted = mmrl::sorted_format_entries(*result, sort);
+        mmrl::add_format_cookies(*instance, sorted);
         mmrl::Value formats = mmrl::Value::array();
-        for (const mmrl::FormatEntry &e : mmrl::sorted_format_entries(*result, sort)) formats.push(e.format);
+        for (const mmrl::FormatEntry &e : sorted) formats.push(e.format);
         std::string json;
         mmrl::write_json(formats, json);
         char *copy = static_cast<char *>(std::malloc(json.size() + 1));

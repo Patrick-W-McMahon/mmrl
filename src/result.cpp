@@ -400,8 +400,11 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
         std::optional<double> abr = acodec == "none" ? std::optional<double>(0) : m.abr_kbps > 0 ? std::optional<double>(m.abr_kbps) : std::nullopt;
         if (vbr && abr) tbr = *vbr + *abr;
     }
-    if (!m.filesize && !m.filesize_approx && duration && *duration > 0 && tbr > 0) {
-        f.set("filesize_approx", Value::integer(static_cast<std::int64_t>(*duration * tbr * (1000.0 / 8))));
+    /* process_video_result: a format with no size and no manifest gets filesize_from_tbr, None when it can't tell. */
+    if (!m.filesize && !m.filesize_approx && !m.manifest_url) {
+        f.set("filesize_approx", duration && *duration > 0 && tbr > 0
+                                     ? Value::integer(static_cast<std::int64_t>(*duration * tbr * (1000.0 / 8)))
+                                     : Value());
     }
 
     std::string resolution;

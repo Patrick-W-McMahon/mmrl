@@ -4,6 +4,8 @@ from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError
 
 BASE = 'http://localhost:18765'
+# The members' part of the site is on its own host.
+MBASE = 'http://127.0.0.1:18765'
 PLAYLISTS = {
     'one': ['a', 'b', 'c'],
     'two': ['d', 'e', 'multi', 'f'],
@@ -111,10 +113,10 @@ class LocalmembersIE(InfoExtractor):
     def _perform_login(self, username, password):
         self.to_screen(f'Signing in as {username}')
         form = f'username={username}&password={password}'
-        answer = self._download_webpage(f'{BASE}/login', None, note=False, data=form.encode())
+        answer = self._download_webpage(f'{MBASE}/login', None, note=False, data=form.encode())
         if answer == 'code':
             code = self._get_tfa_info('the code from your app')
-            answer = self._download_webpage(f'{BASE}/login', None, note=False, data=f'{form}&code={code}'.encode())
+            answer = self._download_webpage(f'{MBASE}/login', None, note=False, data=f'{form}&code={code}'.encode())
         if answer != 'ok':
             raise ExtractorError('Wrong username, password or code', expected=True)
         self._signed_in = True
@@ -133,6 +135,6 @@ class LocalmembersIE(InfoExtractor):
         return {
             'id': vid,
             'title': f'Members video {vid}',
-            'formats': [{'url': f'{BASE}/media/{vid}.mp4', 'format_id': 'sd', 'ext': 'mp4', 'vcodec': 'avc1.42001E',
+            'formats': [{'url': f'{MBASE}/media/{vid}.mp4', 'format_id': 'sd', 'ext': 'mp4', 'vcodec': 'avc1.42001E',
                          'acodec': 'mp4a.40.2', 'width': 640, 'height': 360, 'tbr': 600}],
         }
