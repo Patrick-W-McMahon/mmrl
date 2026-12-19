@@ -1219,7 +1219,11 @@ static void test_postprocess_options(void) {
 
     pp_options_for(&o, &log);
     CHECK(o.struct_size == sizeof o && o.fixup == MMRL_FIXUP_DETECT_OR_WARN && o.flags == 0);
+    CHECK(o.hls_use_mpegts == -1);
     CHECK_STATUS(mmrl_postprocess(NULL, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.hls_use_mpegts = 2;
+    CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);
+    o.hls_use_mpegts = -1;
     CHECK_STATUS(mmrl_postprocess(instance, NULL, &o), MMRL_ERR_INVALID_ARGUMENT);
     o.audio_format = "mp4";
     CHECK_STATUS(mmrl_postprocess(instance, d, &o), MMRL_ERR_INVALID_ARGUMENT);

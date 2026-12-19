@@ -28,6 +28,7 @@ struct PpOptions {
     std::optional<std::string> ffmpeg_location;
     unsigned int flags = 0;
     mmrl_fixup_policy fixup = MMRL_FIXUP_DETECT_OR_WARN;
+    int hls_use_mpegts = -1;
     std::string audio_format = "best";
     std::optional<double> audio_quality = 5.0;
     std::string remux_video;
@@ -68,6 +69,8 @@ PpOptions read_options(const mmrl_postprocess_options *o) {
         throw Error(MMRL_ERR_INVALID_ARGUMENT, "fixup must be one of the MMRL_FIXUP_* values");
     }
     out.fixup = o->fixup;
+    if (o->hls_use_mpegts < -1 || o->hls_use_mpegts > 1) throw Error(MMRL_ERR_INVALID_ARGUMENT, "hls_use_mpegts must be -1, 0 or 1");
+    out.hls_use_mpegts = o->hls_use_mpegts;
     if (o->audio_format) {
         out.audio_format = o->audio_format;
         if (!pp::valid_audio_format(out.audio_format)) {
@@ -296,8 +299,8 @@ void postprocess(mmrl_download &d, const PpOptions &o) {
         if (!by_ffmpeg) {
             ffmpeg_fixup(ext == "m4a" && info_str(info, "container") == std::optional<std::string>("m4a_dash"),
                          "writing DASH m4a. Only some players support this container", "FixupM4a", pp::fixup_m4a);
-            ffmpeg_fixup(downloader == "hlsnative" || is_live, "Possible MPEG-TS in MP4 container or malformed AAC timestamps",
-                         "FixupM3u8", pp::fixup_m3u8);
+            ffmpeg_fixup((downloader == "hlsnative" && o.hls_use_mpegts != 1) || (is_live && o.hls_use_mpegts == -1),
+                         "Possible MPEG-TS in MP4 container or malformed AAC timestamps", "FixupM3u8", pp::fixup_m3u8);
             ffmpeg_fixup(downloader == "dashsegments" && (is_live || truthy(info.find("is_dash_periods"))),
                          "Possible duplicate MOOV atoms", "FixupDuplicateMoov", pp::fixup_duplicate_moov);
         }
@@ -433,6 +436,7 @@ void mmrl_postprocess_options_init(mmrl_postprocess_options *options) {
     std::memset(options, 0, sizeof *options);
     options->struct_size = sizeof *options;
     options->fixup = MMRL_FIXUP_DETECT_OR_WARN;
+    options->hls_use_mpegts = -1;
 }
 
 mmrl_status mmrl_postprocess(mmrl_instance *instance, mmrl_download *download, const mmrl_postprocess_options *options) {

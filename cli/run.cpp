@@ -953,6 +953,7 @@ void Runner::build_options() {
                 : fixup == "warn"                     ? MMRL_FIXUP_WARN
                 : fixup == "force"                    ? MMRL_FIXUP_FORCE
                                                       : MMRL_FIXUP_DETECT_OR_WARN;
+    if (const Value *m = param("hls_use_mpegts"); m && !m->is_null()) pp_.hls_use_mpegts = truthy(m) ? 1 : 0;
     pp_.postprocessor_args = download_.postprocessor_args;
     pp_.postprocessor_args_count = download_.postprocessor_args_count;
     pp_.log = &Runner::log_cb;

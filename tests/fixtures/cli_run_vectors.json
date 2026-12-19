@@ -3338,6 +3338,54 @@
   },
   {
    "args": [
+    "--hls-use-mpegts",
+    "--fixup",
+    "warn",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] 100% of   30.30KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsn [hlsn].mp4": 31030
+   }
+  },
+  {
+   "args": [
+    "--no-hls-use-mpegts",
+    "--fixup",
+    "warn",
+    "http://localhost:18765/site/v/hlsn"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsn",
+    "[info] hlsn: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 5",
+    "[download] Destination: Video hlsn [hlsn].mp4",
+    "[download] Got error: HTTP Error 503: Service Unavailable. Retrying (1/10)...",
+    "[download] 100% of   30.30KiB in T"
+   ],
+   "stderr": [
+    "WARNING: hlsn: Possible MPEG-TS in MP4 container or malformed AAC timestamps"
+   ],
+   "files": {
+    "Video hlsn [hlsn].mp4": 31030
+   }
+  },
+  {
+   "args": [
     "--retry-sleep",
     "exp=0.01:0.02",
     "-R",

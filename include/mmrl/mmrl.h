@@ -695,6 +695,12 @@ typedef struct mmrl_postprocess_options {
     const char *const *remove_chapters;
     size_t remove_chapters_count;
     const char *sponsorblock_chapter_title; /* --sponsorblock-chapter-title. NULL: "[SponsorBlock]: %(category_names)l". */
+    /*
+     * Added in ABI 12. --hls-use-mpegts: 1 when an HLS download is meant to stay
+     * MPEG-TS, so it is not fixed up; 0 for --no-hls-use-mpegts; -1 (the
+     * default) when neither was given, which also fixes up live streams.
+     */
+    int hls_use_mpegts;
 } mmrl_postprocess_options;
 
 MMRL_API void mmrl_postprocess_options_init(mmrl_postprocess_options *options);

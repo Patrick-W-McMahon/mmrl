@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 206 same, 11 differ, 65 not yet, 10 not planned.
+Of 292 options: 208 same, 11 differ, 63 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -137,8 +137,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--no-lazy-playlist` | Same |  |
 | `--hls-prefer-native` | Not yet | Read and checked; mmrl always downloads HLS itself (7e). |
 | `--hls-prefer-ffmpeg` | Not yet | Read and checked; mmrl always downloads HLS itself (7e). |
-| `--hls-use-mpegts` | Not yet | Read and checked (7e). |
-| `--no-hls-use-mpegts` | Not yet | Read and checked (7e). |
+| `--hls-use-mpegts` | Same |  |
+| `--no-hls-use-mpegts` | Same |  |
 | `--download-sections` | Not yet | Read and checked; whole files are downloaded (7e). |
 | `--downloader`, `--external-downloader` | Not yet | Read and checked; mmrl always downloads itself (7e). |
 | `--downloader-args`, `--external-downloader-args` | Not yet | Read and checked (7e). |

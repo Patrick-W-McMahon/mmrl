@@ -265,6 +265,9 @@ CASES = [
     (['--no-progress', '--throttled-rate', '100K', '--no-continue', V + 'slow'], {}),
     # Without --no-continue: yt-dlp would add the second try to the first one's part file (see the roadmap).
     (['--fixup', 'never', '--throttled-rate', '100K', V + 'hlsslow'], {}),
+    # An HLS download that stays MPEG-TS needs no fixup; --fixup warn shows whether one is asked for.
+    (['--hls-use-mpegts', '--fixup', 'warn', V + 'hlsn'], {}),
+    (['--no-hls-use-mpegts', '--fixup', 'warn', V + 'hlsn'], {}),
     (['--retry-sleep', 'exp=0.01:0.02', '-R', '2', V + 'down'], {}),
     (['-R', '0', V + 'down'], {}),
     (['-R', '1', '--retry-sleep', 'fragment:0.01', V + 'down'], {}),
