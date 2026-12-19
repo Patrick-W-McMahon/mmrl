@@ -61,6 +61,7 @@ struct ManifestOptions {
     std::optional<double> preference;
     std::optional<double> quality;
     bool live = false; /* HLS only: keep format ids that do not depend on bandwidth. */
+    bool dynamic_mpd = true; /* DASH only: false gives no formats for a manifest of type "dynamic" (--ignore-dynamic-mpd). */
 };
 
 /*

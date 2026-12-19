@@ -410,6 +410,26 @@ static void test_manifests(void) {
     }
     mmrl_result_free(r);
 
+    /* A live DASH manifest keeps its format unless ignore_dynamic_mpd is set. */
+    r = NULL;
+    CHECK_STATUS(mmrl_discover(instance, "https://stream.example/live", &r), MMRL_OK);
+    if (r) CHECK(json_has(r, "\"title\": \"Live 1\"") && mmrl_result_media_count(r) == 1);
+    mmrl_result_free(r);
+    {
+        mmrl_config config;
+        mmrl_instance *ignoring;
+        mmrl_config_init(&config);
+        CHECK(config.ignore_dynamic_mpd == 0);
+        config.ignore_dynamic_mpd = 1;
+        ignoring = create("adapters/manifests", serve_fixture, NULL, &config);
+        if (ignoring) {
+            r = NULL;
+            CHECK_STATUS(mmrl_discover(ignoring, "https://stream.example/live", &r), MMRL_ERR_NO_MEDIA);
+            CHECK(r == NULL);
+            mmrl_destroy(ignoring);
+        }
+    }
+
     /* A fragment list written by the adapter. */
     r = NULL;
     CHECK_STATUS(mmrl_discover(instance, "https://stream.example/list", &r), MMRL_OK);

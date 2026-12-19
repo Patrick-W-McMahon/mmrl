@@ -55,7 +55,6 @@ STATUS = {
     'buffersize': (NOT_YET, 'Read and checked (7e).'),
     'noresizebuffer': (NOT_YET, 'Read and checked (7e).'),
     'hls_split_discontinuity': (NOT_YET, 'Read and checked (7e).'),
-    'dynamic_mpd': (NOT_YET, 'Read and checked (7e).'),
     'download_ranges': (NOT_YET, 'Read and checked; whole files are downloaded (7e).'),
     'hls_prefer_native': (NOT_YET, 'Read and checked; mmrl always downloads HLS itself (7e).'),
     'external_downloader': (NOT_YET, 'Read and checked; mmrl always downloads itself (7e).'),

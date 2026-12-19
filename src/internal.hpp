@@ -137,6 +137,7 @@ struct DiscoverContext {
         std::shared_ptr<const IsmParams> ism;
     };
     std::vector<FragmentSet> fragment_sets;
+    bool ignore_dynamic_mpd = false; /* mmrl_config.ignore_dynamic_mpd. */
 };
 
 constexpr std::size_t kMaxFragmentSets = 4096;
@@ -288,6 +289,7 @@ struct mmrl_instance {
     mmrl::Fetcher fetcher{};
     std::vector<std::unique_ptr<mmrl::Adapter>> adapters;
     std::unique_ptr<mmrl::Adapter> generic;
+    bool ignore_dynamic_mpd = false;
     std::string last_error;
 };
 

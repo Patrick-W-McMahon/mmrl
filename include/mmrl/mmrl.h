@@ -123,6 +123,9 @@ typedef struct mmrl_config {
     const char *proxy;             /* Built-in transport, e.g. "http://proxy:3128". NULL: system setting. "": no proxy. */
     unsigned long timeout_ms;      /* Built-in transport, per request. 0 means the default (30000). */
     unsigned int max_redirects;    /* Built-in transport. 0 means the default (10). */
+
+    /* Added in ABI 12. */
+    int ignore_dynamic_mpd; /* Nonzero: mmrl.mpd_formats finds no formats in a live ("dynamic") DASH manifest, as --ignore-dynamic-mpd. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

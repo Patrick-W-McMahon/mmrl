@@ -110,6 +110,7 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.fetcher = &instance.fetcher;
     context.limits = &instance.limits;
     context.adapters = &instance.adapters;
+    context.ignore_dynamic_mpd = instance.ignore_dynamic_mpd;
     return context;
 }
 
@@ -223,6 +224,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->transport.proxy = config_string(config->proxy, "proxy");
         instance->transport.timeout_ms = config->timeout_ms ? config->timeout_ms : kDefaultTimeoutMs;
         instance->transport.max_redirects = config->max_redirects ? config->max_redirects : kDefaultMaxRedirects;
+        instance->ignore_dynamic_mpd = config->ignore_dynamic_mpd != 0;
         if (config->fetch) {
             instance->fetcher.fetch = config->fetch;
             instance->fetcher.user_data = config->fetch_user_data;

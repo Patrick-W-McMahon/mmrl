@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 208 same, 11 differ, 63 not yet, 10 not planned.
+Of 292 options: 210 same, 11 differ, 61 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -379,8 +379,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | Option | mmrl | Notes |
 | --- | --- | --- |
 | `--extractor-retries` | Not yet | Read and checked (milestone 9). |
-| `--allow-dynamic-mpd`, `--no-ignore-dynamic-mpd` | Not yet | Read and checked (7e). |
-| `--ignore-dynamic-mpd`, `--no-allow-dynamic-mpd` | Not yet | Read and checked (7e). |
+| `--allow-dynamic-mpd`, `--no-ignore-dynamic-mpd` | Same |  |
+| `--ignore-dynamic-mpd`, `--no-allow-dynamic-mpd` | Same |  |
 | `--hls-split-discontinuity` | Not yet | Read and checked (7e). |
 | `--no-hls-split-discontinuity` | Not yet | Read and checked (7e). |
 | `--extractor-args` | Not yet | Read and checked; adapters do not read them yet (milestone 9). |

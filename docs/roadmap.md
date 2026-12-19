@@ -251,6 +251,7 @@ Done, checked against yt-dlp's own output:
 - `--file-access-retries`: opening and renaming a file is tried again when the system refuses it, with yt-dlp's messages and Python's wording of the error. A folder that can't be made gives yt-dlp's "Unable to create directory" error.
 - `--throttled-rate`: a plain download whose average speed stays below the limit for 3 seconds stops, keeps its part file, and the video is found again and its download tried again, with yt-dlp's warning. Also in the C API as `throttled_rate`, which stops with `MMRL_ERR_THROTTLED`. Fragments of HLS and DASH streams are checked one by one, as yt-dlp does.
 - `--hls-use-mpegts` and `--no-hls-use-mpegts`: an HLS download kept as MPEG-TS is not fixed up, and without either option a live stream is, as in yt-dlp. Also in the C API as `hls_use_mpegts` in `mmrl_postprocess_options`.
+- `--ignore-dynamic-mpd`: a live ("dynamic") DASH manifest gives no formats, as in yt-dlp. Also in the C API as `ignore_dynamic_mpd` in `mmrl_config`, which `mmrl.mpd_formats` follows.
 
 Known differences from yt-dlp:
 

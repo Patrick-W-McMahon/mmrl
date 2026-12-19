@@ -1432,6 +1432,10 @@ std::string merge_key(const Value &fields) {
 
 ManifestResult parse_mpd(std::string_view doc, const std::string &mpd_url, const ManifestOptions &options) {
     std::unique_ptr<xml::Element> root = xml::parse(doc);
+    if (!options.dynamic_mpd) {
+        const std::string *type = root->attribute("type");
+        if (type && *type == "dynamic") return {};
+    }
     /* base_url(): re.match(r'https?://[^?#]+/', url) */
     std::string mpd_base_url;
     if (is_http_prefix(mpd_url)) {

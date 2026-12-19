@@ -163,6 +163,7 @@ void check_manifests(const Value &root, const char *kind) {
         if (const Value *v = o.find("preference")) options.preference = v->as_double();
         if (const Value *v = o.find("quality")) options.quality = v->as_double();
         if (const Value *v = o.find("live")) options.live = v->as_bool();
+        if (const Value *v = o.find("dynamic_mpd")) options.dynamic_mpd = v->as_bool();
         ++checked;
         mmrl::ManifestResult r;
         try {

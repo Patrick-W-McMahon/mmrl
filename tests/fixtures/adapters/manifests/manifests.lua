@@ -28,6 +28,12 @@ return {
       return { media = { { kind = "video", url = "https://stream.example/a", protocol = "ism" } } }
     elseif case == "bad-path" then
       return { media = { { kind = "video", url = "https://stream.example/a.mpd", protocol = "dash", fragments = { { path = "1.m4s" } } } } }
+    elseif case == "live" then
+      -- A live DASH manifest; mmrl_config.ignore_dynamic_mpd leaves out its format.
+      local media = mmrl.mpd_formats([[<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic"><Period><AdaptationSet mimeType="video/mp4">
+        <Representation id="v" bandwidth="800000" width="640" height="360"><BaseURL>v.mp4</BaseURL></Representation>
+        </AdaptationSet></Period></MPD>]], "https://stream.example/live.mpd")
+      return { title = "Live " .. #media, media = media }
     elseif case == "parse-error" then
       local media, err = mmrl.mpd_formats("<not xml", "https://stream.example/a.mpd")
       if media == nil and type(err) == "string" then return nil end

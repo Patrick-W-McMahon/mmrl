@@ -451,6 +451,7 @@ int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
     }
     if (!parse_http_url(url)) return luaL_error(L, "%s: the manifest URL must be an absolute http(s) URL", name);
     if (!runtime_of(L)->context) return fail(L, MMRL_ERR_ADAPTER, "the manifest helpers can only be called during extract");
+    if (runtime_of(L)->context->ignore_dynamic_mpd) options.dynamic_mpd = false;
     ManifestResult result;
     std::string message;
     try {

@@ -22,6 +22,8 @@ from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import base_url, parse_codecs, parse_duration, parse_m3u8_attributes
 
 IE = InfoExtractor(YoutubeDL({'quiet': True, 'no_warnings': True}))
+# The same with --ignore-dynamic-mpd.
+IE_NO_DYNAMIC = InfoExtractor(YoutubeDL({'quiet': True, 'no_warnings': True, 'dynamic_mpd': False}))
 
 
 class TooMany(Exception):
@@ -223,6 +225,14 @@ def hls_case(doc, options):
 DASH_NS = 'urn:mpeg:dash:schema:mpd:2011'
 
 MPD_HANDWRITTEN = [
+    # A live stream, which --ignore-dynamic-mpd leaves out; static is kept, as is a type in another case.
+    *(f'''<MPD xmlns="{DASH_NS}" type="{kind}" minimumUpdatePeriod="PT2S">
+  <Period><AdaptationSet mimeType="video/mp4">
+    <Representation id="v" bandwidth="800000" width="640" height="360" codecs="avc1.4d401e">
+      <BaseURL>live/v.mp4</BaseURL>
+    </Representation>
+  </AdaptationSet></Period>
+</MPD>''' for kind in ('dynamic', 'static', 'Dynamic')),
     # A single on-demand file per representation.
     f'''<?xml version="1.0"?>
 <MPD xmlns="{DASH_NS}" xmlns:yt="http://youtube.com/yt/2012/10/10" mediaPresentationDuration="PT1M30.5S">
@@ -450,7 +460,8 @@ def random_mpd(rng):
 def mpd_case(doc, options):
     def go():
         mpd = compat_etree_fromstring(doc)
-        formats, subtitles = IE._parse_mpd_formats_and_subtitles(mpd, options.get('id'), base_url(MPD_URL), MPD_URL)
+        ie = IE if options.get('dynamic_mpd', True) else IE_NO_DYNAMIC
+        formats, subtitles = ie._parse_mpd_formats_and_subtitles(mpd, options.get('id'), base_url(MPD_URL), MPD_URL)
         return result(formats, subtitles)
     out = run(go)
     if out is None:
@@ -726,7 +737,7 @@ def main():
             out['m3u8'].append(case)
 
     for doc in MPD_HANDWRITTEN:
-        for options in ({}, {'id': 'dash'}):
+        for options in ({}, {'id': 'dash'}, {'dynamic_mpd': False}):
             case = mpd_case(doc, options)
             if case:
                 out['mpd'].append(case)
