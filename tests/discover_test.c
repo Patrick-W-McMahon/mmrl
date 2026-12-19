@@ -1049,6 +1049,46 @@ static void test_http_headers(void) {
     mmrl_destroy(instance);
 }
 
+/* mmrl_set_browser_cookies: names checked, Firefox read when the cookies are first needed, failures read again. */
+static void test_browser_cookies(void) {
+    mmrl_instance *instance = create("adapters/catalog", NULL, NULL, NULL);
+    char profile[1024];
+    if (!instance) return;
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, "netscape", NULL, NULL, NULL, NULL, NULL), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strstr(mmrl_last_error(instance), "unsupported browser specified for cookies: \"netscape\"") != NULL);
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, "chrome", NULL, "gnome", NULL, NULL, NULL), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strstr(mmrl_last_error(instance), "unsupported keyring specified for cookies: \"GNOME\"") != NULL);
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, NULL, NULL, NULL, NULL, NULL, NULL), MMRL_ERR_INVALID_ARGUMENT);
+
+    /* A profile folder with no cookies.sqlite: the error each time the cookies are needed. */
+    fixture_path(profile, sizeof profile, "browser/ffempty/");
+    login_log[0] = 0;
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, "FireFox", profile, NULL, NULL, collect_log, NULL), MMRL_OK);
+    CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_ERR_COOKIES);
+    CHECK(strstr(mmrl_last_error(instance), "could not find firefox cookies database in") != NULL);
+    CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_ERR_COOKIES);
+    CHECK(strncmp(login_log, "Extracting cookies from firefox\ncould not find firefox cookies database in", 74) == 0);
+
+    /* Another call replaces the browser; the Shopping container holds one cookie. */
+    fixture_path(profile, sizeof profile, "browser/ff17/");
+    login_log[0] = 0;
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, "firefox", profile, NULL, "Shopping", collect_log, NULL), MMRL_OK);
+    CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_OK);
+    CHECK(strstr(login_log, "Extracting cookies from firefox\n") == login_log);
+    CHECK(strstr(login_log, "Only loading cookies from firefox container \"Shopping\", ID 12\n") != NULL);
+    CHECK(strstr(login_log, "Extracted 1 cookies from firefox\n") != NULL);
+    /* Read once: a later need reads nothing. */
+    login_log[0] = 0;
+    CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_OK);
+    CHECK(login_log[0] == 0);
+
+    /* The Chromium browsers come later. */
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, "edge", NULL, NULL, NULL, collect_log, NULL), MMRL_OK);
+    CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_ERR_COOKIES);
+    CHECK(str_eq(mmrl_last_error(instance), "MMRL cannot read cookies from edge yet"));
+    mmrl_destroy(instance);
+}
+
 static void test_login(void) {
     mmrl_result *result = NULL;
     mmrl_login_options login;
@@ -1120,6 +1160,7 @@ int main(void) {
     test_version();
     test_login();
     test_http_headers();
+    test_browser_cookies();
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

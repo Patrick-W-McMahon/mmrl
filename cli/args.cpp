@@ -1431,6 +1431,27 @@ ParsedOptions finish_options(Parser &parser, Value opts, std::vector<std::string
     if (const Value *file = out.ydl_opts.find("cookiefile"); file && file->is_string()) {
         out.cookie_file = expand_path(file->as_string(), env);
     }
+    if (const Value *spec = out.ydl_opts.find("cookiesfrombrowser"); spec && spec->is_array() && spec->items().size() == 4) {
+        auto text = [&](size_t i) -> std::optional<std::string> {
+            const Value &v = spec->items()[i];
+            return v.is_string() ? std::optional<std::string>(v.as_string()) : std::nullopt;
+        };
+        ParsedOptions::BrowserCookies b;
+        b.browser = spec->items()[0].as_string();
+        b.profile = text(1);
+        b.keyring = text(2);
+        b.container = text(3);
+        if (b.profile) {
+            /* _is_path(expand_path(profile)): os.path.sep or os.path.altsep. */
+            std::string expanded = expand_path(*b.profile, env);
+#ifdef _WIN32
+            if (expanded.find_first_of("\\/") != std::string::npos) b.profile = expanded;
+#else
+            if (expanded.find('/') != std::string::npos) b.profile = expanded;
+#endif
+        }
+        out.cookies_from_browser = std::move(b);
+    }
     out.warnings = std::move(c.warnings);
     out.deprecations = std::move(c.deprecations);
     out.options = std::move(opts);

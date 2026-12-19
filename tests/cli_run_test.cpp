@@ -481,8 +481,11 @@ int main() {
                 continue;
             }
             std::string content = kv.second.as_string();
-            std::ofstream f(dir / fs::u8path(kv.first), std::ios::binary);
+            const fs::path target = dir / fs::u8path(kv.first);
+            fs::create_directories(target.parent_path());
+            std::ofstream f(target, std::ios::binary);
             if (content.rfind("@media:", 0) == 0) content = media(content.substr(7));
+            if (content.rfind("@file:", 0) == 0) content = read_all(fs::u8path(fixtures + "/" + content.substr(6)));
             f << content;
         }
         if (readonly) {

@@ -877,6 +877,15 @@ bool CookieJar::load_file(const std::string &path, const Warn &warn) {
     return true;
 }
 
+std::vector<Cookie> CookieJar::all() const {
+    std::lock_guard<std::mutex> lock(mu_);
+    std::vector<Cookie> out;
+    for (const DomainEntry &d : domains_) {
+        for (const PathEntry &p : d.paths) out.insert(out.end(), p.cookies.begin(), p.cookies.end());
+    }
+    return out;
+}
+
 void CookieJar::set_pending_file(const std::string &path, Warn warn, Warn error) {
     std::lock_guard<std::mutex> lock(load_mu_);
     pending_ = filename_ = path;
@@ -884,16 +893,36 @@ void CookieJar::set_pending_file(const std::string &path, Warn warn, Warn error)
     pending_error_ = std::move(error);
 }
 
+void CookieJar::set_pending_browser(std::function<std::vector<Cookie>()> extract, Warn error) {
+    std::lock_guard<std::mutex> lock(load_mu_);
+    pending_browser_ = std::move(extract);
+    browser_error_ = std::move(error);
+}
+
 void CookieJar::ensure_loaded() {
     std::lock_guard<std::mutex> lock(load_mu_);
-    if (!pending_) return;
-    try {
-        load_file(*pending_, pending_warn_);
-    } catch (const CookieLoadError &e) {
-        if (pending_error_) pending_error_(e.what());
-        throw;
+    if (!pending_ && !pending_browser_) return;
+    if (pending_browser_) {
+        std::vector<Cookie> cookies;
+        try {
+            cookies = pending_browser_();
+        } catch (const CookieLoadError &e) {
+            if (browser_error_) browser_error_(e.what());
+            throw;
+        }
+        std::lock_guard<std::mutex> lock2(mu_);
+        for (const Cookie &c : cookies) set_cookie_locked(c);
+    }
+    if (pending_) {
+        try {
+            load_file(*pending_, pending_warn_);
+        } catch (const CookieLoadError &e) {
+            if (pending_error_) pending_error_(e.what());
+            throw;
+        }
     }
     pending_.reset();
+    pending_browser_ = nullptr;
 }
 
 }  // namespace mmrl

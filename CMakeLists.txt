@@ -86,6 +86,8 @@ set(MMRL_SOURCES
     src/cookies.cpp
     src/fetch.cpp
     src/headers.cpp
+    src/sqlite.cpp
+    src/browser.cpp
     src/netrc.cpp
     src/login.cpp
     src/traffic.cpp
@@ -219,6 +221,27 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_netrc_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_netrc_test COMMAND mmrl_netrc_test)
+
+    # The SQLite reader is checked against files Python's sqlite3 wrote and what it reads back.
+    add_executable(mmrl_sqlite_test tests/sqlite_test.cpp src/sqlite.cpp src/url.cpp src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_sqlite_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_sqlite_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_sqlite_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_sqlite_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_sqlite_test COMMAND mmrl_sqlite_test)
+
+    # Firefox and Safari cookies are checked against what yt-dlp itself reads from the same files.
+    add_executable(mmrl_browser_test tests/browser_test.cpp src/browser.cpp src/sqlite.cpp src/cookies.cpp src/oserror.cpp src/url.cpp
+        src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_browser_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_browser_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_browser_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_browser_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_browser_test COMMAND mmrl_browser_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
     add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/oserror.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp

@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 20u
+#define MMRL_ABI_VERSION 21u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -344,6 +344,31 @@ typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *m
 MMRL_API mmrl_status mmrl_load_cookies(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data);
 MMRL_API mmrl_status mmrl_set_cookie_file(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data);
 MMRL_API mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path);
+
+/*
+ * Cookies from the user's own browser (ABI 21), as yt-dlp's
+ * --cookies-from-browser BROWSER[+KEYRING][:PROFILE][::CONTAINER]. The
+ * browser's cookie store is read when the cookies are first needed, like the
+ * file mmrl_set_cookie_file names, and before that file, so the file's
+ * cookies win over the browser's. browser is one of brave, chrome, chromium,
+ * edge, firefox, opera, safari, vivaldi and whale (any case); this version
+ * reads firefox and safari, and the others fail with "MMRL cannot read
+ * cookies from X yet". profile is a profile name or, if it holds a path
+ * separator, the path of a profile folder (Firefox) or cookie file (Safari);
+ * NULL uses the browser's default places. keyring (BASICTEXT, GNOMEKEYRING,
+ * KWALLET, KWALLET5 or KWALLET6) is for the Chromium browsers. container is
+ * a Firefox container name, or "none" for cookies outside every container;
+ * NULL reads them all. yt-dlp's messages go to log: "Extracting cookies from
+ * firefox" and "Extracted N cookies from firefox" at MMRL_LOG_INFO, the
+ * database path at MMRL_LOG_DEBUG, and a failed read at MMRL_LOG_ERROR, such
+ * as "could not find firefox cookies database in [...]"; the call that
+ * needed the cookies then fails with MMRL_ERR_COOKIES, and the next one
+ * reads the browser again. Cookies are never sent anywhere but to the sites
+ * that set them. Each call replaces the browser of the call before.
+ */
+MMRL_API mmrl_status mmrl_set_browser_cookies(mmrl_instance *instance, const char *browser, const char *profile,
+                                              const char *keyring, const char *container, mmrl_log_fn log,
+                                              void *log_user_data);
 
 /*
  * Adapter messages (ABI 19). Adapters print what yt-dlp's extractors print

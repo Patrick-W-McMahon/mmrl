@@ -784,6 +784,14 @@ bool Runner::create_instance() {
         return false;
     }
     /* yt-dlp reads the file when its cookiejar is first used. */
+    if (opts_.cookies_from_browser) {
+        const auto &b = *opts_.cookies_from_browser;
+        auto c = [](const std::optional<std::string> &v) { return v ? v->c_str() : nullptr; };
+        if (mmrl_set_browser_cookies(instance_, b.browser.c_str(), c(b.profile), c(b.keyring), c(b.container), log_cb, this) != MMRL_OK) {
+            to_stderr(std::string("ERROR: ") + mmrl_last_error(instance_));
+            return false;
+        }
+    }
     if (opts_.cookie_file) mmrl_set_cookie_file(instance_, opts_.cookie_file->c_str(), log_cb, this);
     return true;
 }

@@ -1,4 +1,5 @@
 /* The public C API. No C++ exception crosses this boundary. */
+#include "browser.hpp"
 #include "cookies.hpp"
 #include "fileutil.hpp"
 #include "internal.hpp"
@@ -338,6 +339,48 @@ mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path) {
         if (out) out.write(text.data(), static_cast<std::streamsize>(text.size()));
         if (out) out.close();
         if (!out) throw mmrl::Error(MMRL_ERR_IO, std::string("cannot write the cookie file ") + path);
+    });
+}
+
+mmrl_status mmrl_set_browser_cookies(mmrl_instance *instance, const char *browser, const char *profile,
+                                     const char *keyring, const char *container, mmrl_log_fn log, void *log_user_data) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (!browser || !*browser) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "browser is required");
+        mmrl::BrowserSpec spec;
+        spec.browser = browser;
+        std::transform(spec.browser.begin(), spec.browser.end(), spec.browser.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        if (!mmrl::is_supported_browser(spec.browser)) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT,
+                              "unsupported browser specified for cookies: \"" + spec.browser +
+                                  "\". Supported browsers are: brave, chrome, chromium, edge, firefox, opera, safari, vivaldi, whale");
+        }
+        if (keyring) {
+            std::string k = keyring;
+            std::transform(k.begin(), k.end(), k.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+            if (!mmrl::is_supported_keyring(k)) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT,
+                                  "unsupported keyring specified for cookies: \"" + k +
+                                      "\". Supported keyrings are: BASICTEXT, GNOMEKEYRING, KWALLET, KWALLET5, KWALLET6");
+            }
+            spec.keyring = k;
+        }
+        if (profile) spec.profile = std::string(profile);
+        if (container) spec.container = std::string(container);
+        mmrl::BrowserLog blog;
+        blog.info = cookie_log(log, log_user_data, MMRL_LOG_INFO);
+        blog.warning = cookie_log(log, log_user_data, MMRL_LOG_WARNING);
+        blog.debug = cookie_log(log, log_user_data, MMRL_LOG_DEBUG);
+        blog.error = cookie_log(log, log_user_data, MMRL_LOG_ERROR);
+        auto quiet = [](const std::string &) {};
+        if (!blog.info) blog.info = quiet;
+        if (!blog.warning) blog.warning = quiet;
+        if (!blog.debug) blog.debug = quiet;
+        if (!blog.error) blog.error = quiet;
+        instance->fetcher.cookies->set_pending_browser(
+            [spec, blog] { return mmrl::extract_browser_cookies(spec, blog); },
+            cookie_log(log, log_user_data, MMRL_LOG_ERROR));
     });
 }
 

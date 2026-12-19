@@ -62,6 +62,12 @@ struct ParsedOptions {
     std::string debug_text; /* "[debug] Command-line config: ..." lines, when --verbose was given. */
     /* --cookies, with ~ and $VARS expanded as load_cookies expands it. */
     std::optional<std::string> cookie_file;
+    /* --cookies-from-browser, with the profile expanded as _parse_browser_specification expands it. */
+    struct BrowserCookies {
+        std::string browser;
+        std::optional<std::string> profile, keyring, container;
+    };
+    std::optional<BrowserCookies> cookies_from_browser;
 };
 
 /*

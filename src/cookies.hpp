@@ -37,7 +37,9 @@ struct Cookie {
     std::optional<long long> expires; /* Seconds since the epoch; nothing for a session cookie. */
     bool discard = false;
 
-    bool is_expired(double now) const { return expires && static_cast<double>(*expires) <= now; }
+    bool is_expired(double now) const {
+        return expires && static_cast<double>(*expires) <= now;
+    }
 };
 
 /* A cookie file that cannot be used; what() reads as yt-dlp's error. */
@@ -71,6 +73,12 @@ public:
     void set_pending_file(const std::string &path, Warn warn, Warn error);
     void ensure_loaded();
 
+    /* Cookies from a browser, read on first use before the pending file, as
+       load_cookies reads them: extract gives them or throws CookieLoadError,
+       whose message goes to error. Until the file is read too, each
+       ensure_loaded reads the browser again, as yt-dlp does. */
+    void set_pending_browser(std::function<std::vector<Cookie>()> extract, Warn error);
+
     /* The file YoutubeDLCookieJar.save writes, with this header line. */
     std::string netscape_text(const std::string &generator = "MMRL") const;
 
@@ -100,6 +108,9 @@ public:
     /* Sets a cookie without checks, as set_cookie. */
     void set_cookie(const Cookie &cookie);
 
+    /* Every cookie, in jar order (iterating the jar). */
+    std::vector<Cookie> all() const;
+
     bool empty() const;
     std::size_t size() const;
 
@@ -122,6 +133,8 @@ private:
     mutable std::mutex load_mu_; /* Held while the pending file is read; taken before mu_. */
     std::optional<std::string> pending_, filename_;
     Warn pending_warn_, pending_error_;
+    std::function<std::vector<Cookie>()> pending_browser_;
+    Warn browser_error_;
     std::vector<DomainEntry> domains_; /* Python's dict of dicts of dicts, in insertion order. */
 };
 

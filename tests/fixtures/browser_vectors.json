@@ -1,0 +1,920 @@
+{
+ "cases": [
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": null,
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "work",
+     "value": "w1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "shop",
+     "value": "s1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "part",
+     "value": "p1",
+     "path": "/media",
+     "expires": 2000000500,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "h",
+     "value": "x y",
+     "path": "/",
+     "expires": 2000000001,
+     "secure": true,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "gone",
+     "value": "old",
+     "path": "/",
+     "expires": 1000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "lonely",
+     "value": "dup",
+     "path": "/a",
+     "expires": 1900000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ],
+    [
+     "debug",
+     "Firefox cookies database version: 17"
+    ],
+    [
+     "info",
+     "Extracted 8 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": "Shopping",
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "shop",
+     "value": "s1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ],
+    [
+     "debug",
+     "Firefox cookies database version: 17"
+    ],
+    [
+     "debug",
+     "Only loading cookies from firefox container \"Shopping\", ID 12"
+    ],
+    [
+     "info",
+     "Extracted 1 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": "Work",
+   "error": "could not find firefox container \"Work\" in containers.json",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": "userContextPersonal.label",
+   "cookies": [
+    {
+     "domain": "example.org",
+     "name": "lonely",
+     "value": "dup",
+     "path": "/a",
+     "expires": 1900000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ],
+    [
+     "debug",
+     "Firefox cookies database version: 17"
+    ],
+    [
+     "debug",
+     "Only loading cookies from firefox container \"userContextPersonal.label\", ID 1"
+    ],
+    [
+     "info",
+     "Extracted 1 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": "none",
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "part",
+     "value": "p1",
+     "path": "/media",
+     "expires": 2000000500,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "h",
+     "value": "x y",
+     "path": "/",
+     "expires": 2000000001,
+     "secure": true,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "gone",
+     "value": "old",
+     "path": "/",
+     "expires": 1000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "lonely",
+     "value": "é ü",
+     "path": "/a",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ],
+    [
+     "debug",
+     "Firefox cookies database version: 17"
+    ],
+    [
+     "debug",
+     "Only loading cookies not belonging to any container"
+    ],
+    [
+     "info",
+     "Extracted 6 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": "Bad id",
+   "error": "could not find firefox container \"Bad id\" in containers.json",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff17",
+   "container": "Nope",
+   "error": "could not find firefox container \"Nope\" in containers.json",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff15",
+   "container": null,
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "work",
+     "value": "w1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "shop",
+     "value": "s1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "part",
+     "value": "p1",
+     "path": "/media",
+     "expires": 2000000500,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "h",
+     "value": "x y",
+     "path": "/",
+     "expires": 2000000001,
+     "secure": true,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "gone",
+     "value": "old",
+     "path": "/",
+     "expires": 1000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "lonely",
+     "value": "dup",
+     "path": "/a",
+     "expires": 1900000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}Profiles/abc.default/cookies.sqlite\""
+    ],
+    [
+     "debug",
+     "Firefox cookies database version: 15"
+    ],
+    [
+     "info",
+     "Extracted 8 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ff18",
+   "container": null,
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "work",
+     "value": "w1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "shop",
+     "value": "s1",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "part",
+     "value": "p1",
+     "path": "/media",
+     "expires": 2000000500,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "h",
+     "value": "x y",
+     "path": "/",
+     "expires": 2000000001,
+     "secure": true,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "gone",
+     "value": "old",
+     "path": "/",
+     "expires": 1000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "lonely",
+     "value": "dup",
+     "path": "/a",
+     "expires": 1900000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}x/cookies.sqlite\""
+    ],
+    [
+     "warning",
+     "Possibly unsupported firefox cookies database version: 18"
+    ],
+    [
+     "info",
+     "Extracted 8 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ffempty",
+   "container": null,
+   "error": "could not find firefox cookies database in '{PROFILE}'",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ffnojson",
+   "container": "Work",
+   "error": "could not read containers.json in '{PROFILE}'",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ]
+   ]
+  },
+  {
+   "kind": "firefox",
+   "profile": "ffnojson",
+   "container": "none",
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "part",
+     "value": "p1",
+     "path": "/media",
+     "expires": 2000000500,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "h",
+     "value": "x y",
+     "path": "/",
+     "expires": 2000000001,
+     "secure": true,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "gone",
+     "value": "old",
+     "path": "/",
+     "expires": 1000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "lonely",
+     "value": "é ü",
+     "path": "/a",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from firefox"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{PROFILE}cookies.sqlite\""
+    ],
+    [
+     "debug",
+     "Firefox cookies database version: 17"
+    ],
+    [
+     "debug",
+     "Only loading cookies not belonging to any container"
+    ],
+    [
+     "info",
+     "Extracted 6 cookies from firefox"
+    ]
+   ]
+  },
+  {
+   "kind": "safari",
+   "file": "basic",
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "h",
+     "value": "x",
+     "path": "/",
+     "expires": 2000000001,
+     "secure": true,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "a",
+     "value": "é",
+     "path": "/p",
+     "expires": 1900000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "debug",
+     "skipping 4 bytes (unknown page header field): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 1): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 2): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown record field 3): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 1): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 2): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown record field 3): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown page header field): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 1): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 2): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown record field 3): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (footer): b'\\x07\\x17 \\x05\\x00\\x00\\x00K'"
+    ]
+   ]
+  },
+  {
+   "kind": "safari",
+   "file": "emptypage",
+   "cookies": [],
+   "log": [
+    [
+     "debug",
+     "a cookies page of size 12 has no cookies"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (footer): b'\\x07\\x17 \\x05\\x00\\x00\\x00K'"
+    ]
+   ]
+  },
+  {
+   "kind": "safari",
+   "file": "nopages",
+   "cookies": [],
+   "log": [
+    [
+     "debug",
+     "skipping 8 bytes (footer): b'\\x07\\x17 \\x05\\x00\\x00\\x00K'"
+    ]
+   ]
+  },
+  {
+   "kind": "safari",
+   "file": "badsig",
+   "error": "unexpected value: b'kooc' != b'cook' (database signature)",
+   "log": []
+  },
+  {
+   "kind": "safari",
+   "file": "badpage",
+   "error": "unexpected value: b'\\x00\\x00\\x02\\x00' != b'\\x00\\x00\\x01\\x00' (page signature)",
+   "log": []
+  },
+  {
+   "kind": "safari",
+   "file": "truncated",
+   "error": "reached end of input",
+   "log": []
+  },
+  {
+   "kind": "safari",
+   "file": "badutf8",
+   "cookies": [
+    {
+     "domain": "b.com",
+     "name": "ok",
+     "value": "v",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "debug",
+     "skipping 4 bytes (unknown page header field): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 1): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 2): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown record field 3): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "warning",
+     "failed to parse Safari cookie because UTF-8 decoding failed"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 1): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 2): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown record field 3): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (footer): b'\\x07\\x17 \\x05\\x00\\x00\\x00K'"
+    ]
+   ]
+  },
+  {
+   "kind": "safari",
+   "file": "padded",
+   "cookies": [
+    {
+     "domain": "a.com",
+     "name": "n",
+     "value": "v",
+     "path": "/",
+     "expires": 2000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "debug",
+     "skipping 4 bytes (unknown page header field): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 1): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 4 bytes (unknown record field 2): b'\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (unknown record field 3): b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 6 bytes (space in between pages): b'\\x00\\x00\\x00\\x00\\x00\\x00'"
+    ],
+    [
+     "debug",
+     "skipping 8 bytes (footer): b'\\x07\\x17 \\x05\\x00\\x00\\x00K'"
+    ]
+   ]
+  }
+ ]
+}

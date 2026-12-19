@@ -167,7 +167,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 # Each case: the options, then files to put in the directory first
-# ("@media:NAME" is that media file's bytes).
+# ("@media:NAME" is that media file's bytes, "@file:PATH" the bytes of
+# tests/fixtures/PATH, and a name may hold folders).
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fixtures')
+FF = '@file:browser/ff17/cookies.sqlite'
+FF_CONTAINERS = '@file:browser/ff17/containers.json'
 COOKIES = ('# Netscape HTTP Cookie File\n'
            'foo\tbar\n'
            '127.0.0.1\tFALSE\t/\tFALSE\t0\tsid\tabc\n'
@@ -210,6 +214,19 @@ CASES = [
     (['--cookies', 'c.txt', '-u', 'alice', '-p', 's3cret', '--no-progress', M + 'm1'], {'c.txt': MCOOKIES}),
     (['--cookies', 'c.txt', '-j', V + 'a'], {'c.txt': MCOOKIES}),
     (['--cookies', 'c.txt', '--print', '%(cookies)s', '-s', '-u', 'alice', '-p', 's3cret', M + 'm1'], {'c.txt': COOKIES}),
+    # Cookies from the browser (milestone 8e): a Firefox profile folder, its containers, and a --cookies file too.
+    (['--cookies-from-browser', 'firefox:./ff', '-s', V + 'a'], {'ff/cookies.sqlite': FF}),
+    (['--cookies-from-browser', 'firefox:./ff', '--print', '%(cookies)s', '-s', V + 'a'], {'ff/cookies.sqlite': FF}),
+    (['--cookies-from-browser', 'firefox:./ff::Shopping', '--cookies', 'out.txt', '-s', V + 'a'],
+     {'ff/cookies.sqlite': FF, 'ff/containers.json': FF_CONTAINERS}),
+    (['--cookies-from-browser', 'Firefox:./ff::none', '--print', '%(cookies)s', '-s', V + 'a'], {'ff/cookies.sqlite': FF}),
+    (['--cookies-from-browser', 'firefox:./ff::Nope', '-s', V + 'a'], {'ff/cookies.sqlite': FF, 'ff/containers.json': FF_CONTAINERS}),
+    (['--cookies-from-browser', 'firefox:./ff::Work', '-s', V + 'a'], {'ff/cookies.sqlite': FF}),
+    (['--cookies-from-browser', 'firefox:./nope', '-s', V + 'a'], {}),
+    (['--cookies-from-browser', 'firefox:./p', '-s', V + 'a'], {'p/Profiles/abc.default/cookies.sqlite': '@file:browser/ff15/Profiles/abc.default/cookies.sqlite'}),
+    (['--cookies-from-browser', 'firefox:./ff', '--cookies', 'c.txt', '--print', '%(cookies)s', '-s', V + 'a'],
+     {'ff/cookies.sqlite': FF, 'c.txt': COOKIES}),
+    (['--cookies-from-browser', 'firefox:./ff', '-s', V + 'a'], {'ff/cookies.sqlite': 'not a database'}),
     # Request headers (milestone 8d): the video's and a format's own, the defaults, and the options.
     (['-j', V + 'hdr'], {}),
     (['--no-progress', V + 'hdr'], {}),
@@ -502,8 +519,16 @@ def run_case(args, setup):
         for name, content in setup.items():
             if name == '@readonly':
                 continue
-            with open(os.path.join(d, name), 'wb') as f:
-                f.write(media(content[7:]) if content.startswith('@media:') else content.encode())
+            path = os.path.join(d, *name.split('/'))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'wb') as f:
+                if content.startswith('@media:'):
+                    f.write(media(content[7:]))
+                elif content.startswith('@file:'):
+                    with open(os.path.join(FIXTURES, *content[6:].split('/')), 'rb') as src:
+                        f.write(src.read())
+                else:
+                    f.write(content.encode())
         cmd = [sys.executable, '-I', '-m', 'yt_dlp', '--ignore-config', '--no-cache-dir', '--plugin-dirs', PLUGINS, *args]
         env = None
         if '@readonly' in setup:

@@ -321,9 +321,22 @@ Known differences from yt-dlp:
 - MMRL names one recent Chrome for its User-Agent, where yt-dlp picks one at random. A `Cookie` given with `--add-header` is not taken into the jar as yt-dlp does (deprecated there); MMRL warns and leaves it out.
 - Checked against yt-dlp: `http_headers` is now compared in every run's JSON, and 7 more runs against the test site, whose server checks a format's headers before it serves the file and echoes the headers a page request carries.
 
+#### 8e. Cookies from Firefox and Safari (done)
+
+- `--cookies-from-browser firefox[:PROFILE][::CONTAINER]` reads Firefox's `cookies.sqlite`: from a profile folder, a profile name, or the newest profile in Firefox's own folders, with yt-dlp's choice of database and its messages. A container picks the cookies of one Firefox container by its name in `containers.json`, and `none` the cookies outside every container. Expiries in milliseconds (Firefox 142 and later) are read as yt-dlp reads them.
+- `--cookies-from-browser safari[:FILE]` reads Safari's `Cookies.binarycookies` on macOS, as yt-dlp does.
+- MMRL reads the database with its own read-only SQLite file reader, so it needs no SQLite library. The cookies are read when first needed, before the `--cookies` file, whose cookies win, and both are saved back to the `--cookies` file when the run ends.
+- In the C API (ABI 21): `mmrl_set_browser_cookies`.
+- Checked against yt-dlp and Python's `sqlite3`: 16 databases read cell by cell (pages of 512 to 65536 bytes, overflow pages, UTF-16, altered tables, broken files), 20 Firefox and Safari cookie stores read through yt-dlp's own functions, Firefox's default folders on Linux, and 10 more runs of the command (253 in all) against the test site.
+
+Known differences from yt-dlp:
+
+- No progress bar while the cookies load. Firefox profiles with the same change time are taken in name order.
+- A `containers.json` that is not valid JSON fails with a different message. Tables declared `WITHOUT ROWID` cannot be read; Firefox does not use them.
+
 #### Still to come in milestone 8
 
-- Cookies read from the user's own browser profile on request (`--cookies-from-browser`).
+- Cookies from Chrome, Chromium, Edge, Brave, Opera, Vivaldi and Whale, with their cookie decryption (8f).
 - Client certificates, `--no-check-certificate` and `--source-address`.
 
 ### 9. Site coverage and updates

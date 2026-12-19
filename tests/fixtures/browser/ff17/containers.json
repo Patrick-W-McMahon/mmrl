@@ -1,0 +1,41 @@
+{
+ "version": 5,
+ "lastUserContextId": 12,
+ "identities": [
+  {
+   "userContextId": 1,
+   "public": true,
+   "icon": "fingerprint",
+   "color": "blue",
+   "l10nID": "userContextPersonal.label",
+   "accessKey": "userContextPersonal.accesskey"
+  },
+  {
+   "userContextId": 2,
+   "public": true,
+   "icon": "briefcase",
+   "color": "orange",
+   "l10nID": "userContextWork.label",
+   "accessKey": "userContextWork.accesskey"
+  },
+  {
+   "userContextId": 12,
+   "public": true,
+   "icon": "cart",
+   "color": "green",
+   "name": "Shopping"
+  },
+  {
+   "userContextId": "7",
+   "public": true,
+   "icon": "dollar",
+   "color": "red",
+   "name": "Bad id"
+  },
+  {
+   "userContextId": 4294967295,
+   "public": false,
+   "name": "userContextIdInternal.thumbnail"
+  }
+ ]
+}
