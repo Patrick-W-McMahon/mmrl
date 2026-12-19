@@ -258,13 +258,19 @@ Value sorted_keys(const Value &v) {
 }
 
 /* The generator's normalize(). */
+#ifdef _WIN32
+/* The vectors come from Linux: paths are compared with forward slashes. */
+std::string slashes(const std::string &text) { return replace_all(replace_all(text, "\\\\", "/"), "\\", "/"); }
+
+/* A JSON line keeps its escapes, and its strings are given forward slashes once it is read (see canonical). */
+bool is_json_object(const std::string &line) {
+    Value v;
+    return !line.empty() && line[0] == '{' && mmrl::read_json(line, v);
+}
+#endif
+
 std::vector<std::string> normalize(std::string text, const std::vector<std::string> &dirs) {
     for (const auto &d : dirs) text = replace_all(text, d, "{DIR}");
-#ifdef _WIN32
-    /* The vectors come from Linux: compare paths with forward slashes. */
-    text = replace_all(text, "\\\\", "/");
-    text = replace_all(text, "\\", "/");
-#endif
     static const std::regex progress(R"(^\[download\] +(\d+\.\d+%|  N/A%|[\d.]+[KMGTPEZY]?i?B at|N/A at) )");
     static const std::regex elapsed("( in )(\x1b\\[[0-9;]+m)?\\d\\d:\\d\\d:\\d\\d(\x1b\\[0m)?( at .*)?$");
     static const std::regex colors("\x1b\\[[^m]+m");
@@ -302,6 +308,9 @@ std::vector<std::string> normalize(std::string text, const std::vector<std::stri
             line = std::regex_replace(line, version, "\"_version\": {}");
             line = std::regex_replace(line, agent, "\"User-Agent\": \"UA\"");
             line = std::regex_replace(line, sleeping, "[download] Sleeping N seconds");
+#ifdef _WIN32
+            if (!is_json_object(line)) line = slashes(line);
+#endif
             out.push_back(line);
         }
         if (nl == std::string::npos) break;
@@ -374,6 +383,9 @@ void canonical(const Value &v, std::string &out) {
         out += buf;
         break;
     }
+#ifdef _WIN32
+    case Value::Type::String: out += json(Value::string(slashes(v.as_string()))); break;
+#endif
     default: out += json(v);
     }
 }
@@ -392,8 +404,8 @@ void compare_lines(const std::string &args, const char *stream, const Value &wan
     std::vector<std::string> want;
     for (const auto &l : want_v.items()) {
 #ifdef _WIN32
-        /* normalize() turned every backslash in the output into a slash, escapes such as \t included. */
-        want.push_back(replace_all(replace_all(l.as_string(), "\\\\", "/"), "\\", "/"));
+        /* As normalize() treats the output: forward slashes, outside JSON lines' escapes. */
+        want.push_back(is_json_object(l.as_string()) ? l.as_string() : slashes(l.as_string()));
 #else
         want.push_back(l.as_string());
 #endif
