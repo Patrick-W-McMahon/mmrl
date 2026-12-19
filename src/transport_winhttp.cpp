@@ -128,6 +128,36 @@ std::wstring proxy_name(const std::string &proxy) {
     return widen(p);
 }
 
+
+/* "host" or "host:port" of the request's URL (after redirects), as the Host header WinHTTP sends. */
+std::string host_header(HINTERNET request) {
+    DWORD url_size = 0;
+    WinHttpQueryOption(request, WINHTTP_OPTION_URL, nullptr, &url_size);
+    if (url_size == 0) return {};
+    std::vector<wchar_t> url(url_size / sizeof(wchar_t) + 1, L'\0');
+    if (!WinHttpQueryOption(request, WINHTTP_OPTION_URL, url.data(), &url_size)) return {};
+    URL_COMPONENTS parts;
+    ZeroMemory(&parts, sizeof parts);
+    parts.dwStructSize = sizeof parts;
+    parts.dwHostNameLength = static_cast<DWORD>(-1);
+    if (!WinHttpCrackUrl(url.data(), 0, 0, &parts) || !parts.lpszHostName) return {};
+    std::string host = narrow(parts.lpszHostName, parts.dwHostNameLength);
+    bool default_port = (parts.nScheme == INTERNET_SCHEME_HTTPS && parts.nPort == 443) ||
+                        (parts.nScheme == INTERNET_SCHEME_HTTP && parts.nPort == 80);
+    if (!default_port) host += ":" + std::to_string(parts.nPort);
+    return host;
+}
+
+/* WinHTTP adds Host when it sends a request but leaves it out of the request headers it reports. */
+void add_host_line(std::string &block, const std::string &host) {
+    std::size_t pos = block.find("\r\n");
+    if (pos == std::string::npos) return;
+    for (std::size_t at = pos; at != std::string::npos && at + 2 < block.size(); at = block.find("\r\n", at + 2)) {
+        if (_strnicmp(block.c_str() + at + 2, "host:", 5) == 0) return;
+    }
+    block.insert(pos + 2, "Host: " + host + "\r\n");
+}
+
 }  // namespace
 
 bool builtin_transport_available() { return true; }
@@ -248,7 +278,11 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         };
         if (config->traffic) {
             std::string sent;
-            if (raw_headers(WINHTTP_QUERY_FLAG_REQUEST_HEADERS, sent)) trace_sent(*config, sent + sink->request_body);
+            if (raw_headers(WINHTTP_QUERY_FLAG_REQUEST_HEADERS, sent)) {
+                std::string host = host_header(request.get());
+                if (!host.empty()) add_host_line(sent, host);
+                trace_sent(*config, sent + sink->request_body);
+            }
         }
         {
             std::string text;

@@ -293,6 +293,7 @@ int main() {
             CHECK(send == 0);
             if (send >= 0) {
                 const std::string &line = traffic.lines[static_cast<std::size_t>(send)];
+                std::printf("%s\n", line.c_str());
                 CHECK(line.find("\\r\\nHost: 127.0.0.1:") != std::string::npos);
                 CHECK(line.find("\\r\\nUser-Agent: mmrl-test/1\\r\\n") != std::string::npos);
                 CHECK(ends_with(line, "\\r\\n\\r\\n'"));
