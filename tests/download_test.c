@@ -1745,9 +1745,9 @@ static void test_downloaders(void) {
     choice[0].downloader = "native";
     CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
 
-    /* aria2c and the others are passed over, as when they are not installed. */
+    /* A downloader that is not installed is passed over. */
     choice[0].protocol = "default";
-    choice[0].downloader = "aria2c";
+    choice[0].downloader = MMRL_TEST_OUTPUT "/no-such-dir/aria2c";
     remove_outputs("Clip http [http].mp4");
     reset_server();
     CHECK_STATUS(download("http", &o, &d), MMRL_OK);
@@ -1899,13 +1899,20 @@ static void test_external_downloaders(void) {
     o.no_progress = -1;
     o.rate_limit = 0;
 
-    /* An older curl reads cookies from a file it is named. */
+    /* An older curl reads cookies from /dev/fd/0 where that is a link (as on Linux), and from a file elsewhere. */
     write_fake_tool(dir, "curl", "curl 7.50.0 (x86_64-pc-linux-gnu)", 0);
     remove_outputs(file);
     CHECK_STATUS(download("http", &o, &d), MMRL_OK);
     mmrl_download_free(d);
     got = read_text(args);
-    CHECK(got.data && strstr((const char *)got.data, "\n--cookie\n/dev/fd/0\n") != NULL);
+    {
+        struct stat fd0;
+        if (lstat("/dev/fd/0", &fd0) == 0 && S_ISLNK(fd0.st_mode)) {
+            CHECK(got.data && strstr((const char *)got.data, "\n--cookie\n/dev/fd/0\n") != NULL);
+        } else {
+            CHECK(got.data && strstr((const char *)got.data, ".cookies\n--header\n") != NULL);
+        }
+    }
     free(got.data);
 
     /* wget is given a cookies file, which is gone afterwards. */
