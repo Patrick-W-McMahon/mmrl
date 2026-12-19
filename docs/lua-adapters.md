@@ -54,7 +54,7 @@ An adapter function returns `nil` for "nothing here", or a table whose `type` sa
 
 | `type` | Meaning | Required fields |
 | --- | --- | --- |
-| `"video"` (the default) | One item with media candidates. Audio-only items are videos too, as in yt-dlp. | `media`, a non-empty list |
+| `"video"` (the default) | One item with media candidates. Audio-only items are videos too, as in yt-dlp. | `media`, a non-empty list; an empty one only for a video with no media yet, such as a live stream that hasn't started (`live_status = "is_upcoming"`), which a host keeps only with `keep_videos_without_media` |
 | `"playlist"` | A list of entries: a playlist, a channel, search results. | `entries`, a list of videos and `"url"` entries |
 | `"url"` | "The media is over there": an embedded player, a short link, a playlist item. | `url` |
 

@@ -5,7 +5,10 @@
 #include "cli.hpp"
 #include "run.hpp"
 
+#include <atomic>
+#include <cerrno>
 #include <chrono>
+#include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
@@ -22,6 +25,7 @@
 #include <shellapi.h>
 #else
 #include <fcntl.h>
+#include <signal.h>
 #include <spawn.h>
 #include <sys/ioctl.h>
 #include <sys/wait.h>
@@ -205,6 +209,45 @@ private:
 };
 #endif
 
+/* --wait-for-video: waits, returning early with true when Ctrl+C is pressed. */
+#ifdef _WIN32
+std::atomic<bool> g_ctrl_c{false};
+
+BOOL WINAPI on_ctrl_c(DWORD type) {
+    if (type != CTRL_C_EVENT) return FALSE;
+    g_ctrl_c = true;
+    return TRUE;
+}
+
+bool wait_or_ctrl_c(double seconds) {
+    g_ctrl_c = false;
+    SetConsoleCtrlHandler(on_ctrl_c, TRUE);
+    const auto end = std::chrono::steady_clock::now() + std::chrono::duration<double>(seconds);
+    while (!g_ctrl_c && std::chrono::steady_clock::now() < end) Sleep(50);
+    SetConsoleCtrlHandler(on_ctrl_c, FALSE);
+    return g_ctrl_c;
+}
+#else
+volatile std::sig_atomic_t g_ctrl_c = 0;
+
+void on_ctrl_c(int) { g_ctrl_c = 1; }
+
+bool wait_or_ctrl_c(double seconds) {
+    struct sigaction action = {}, old = {};
+    action.sa_handler = on_ctrl_c;
+    sigemptyset(&action.sa_mask);
+    g_ctrl_c = 0;
+    sigaction(SIGINT, &action, &old);
+    struct timespec left;
+    left.tv_sec = static_cast<time_t>(seconds);
+    left.tv_nsec = static_cast<long>((seconds - static_cast<double>(left.tv_sec)) * 1e9);
+    struct timespec rest;
+    while (!g_ctrl_c && nanosleep(&left, &rest) == -1 && errno == EINTR) left = rest;
+    sigaction(SIGINT, &old, nullptr);
+    return g_ctrl_c != 0;
+}
+#endif
+
 /* The terminal, the clock and the shell, for a run. */
 void set_up_io(mmrl::cli::RunIo &io, const mmrl::cli::Environment &env) {
     io.out = [](const std::string &s) {
@@ -228,6 +271,10 @@ void set_up_io(mmrl::cli::RunIo &io, const mmrl::cli::Environment &env) {
         return line;
     };
     io.now = [] { return static_cast<long long>(std::time(nullptr)); };
+    io.clock = [] {
+        return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
+    };
+    io.wait = wait_or_ctrl_c;
     io.shell = [](const std::string &command) {
         std::fflush(stdout);
         std::fflush(stderr);

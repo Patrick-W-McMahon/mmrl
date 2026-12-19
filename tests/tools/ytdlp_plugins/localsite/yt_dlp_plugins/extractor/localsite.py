@@ -85,6 +85,13 @@ class LocalsiteIE(InfoExtractor):
 
     def _real_extract(self, url):
         kind, name = self._match_valid_url(url).group('kind', 'id')
+        if kind == 'v' and name in ('soon', 'past'):
+            # Upcoming the first time in each run, for --wait-for-video.
+            if self._download_webpage(f'{BASE}/count/{name}', name, note=False) == '1':
+                info = {'id': name, 'title': f'Video {name}', 'live_status': 'is_upcoming'}
+                if name == 'past':
+                    info['release_timestamp'] = 1600000000
+                return info
         if kind == 'v':
             return video(name)
         ids = PLAYLISTS[name]

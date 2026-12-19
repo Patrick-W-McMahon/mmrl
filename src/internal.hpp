@@ -293,6 +293,7 @@ struct mmrl_instance {
     std::unique_ptr<mmrl::Adapter> generic;
     bool ignore_dynamic_mpd = false;
     bool hls_split_discontinuity = false;
+    bool keep_videos_without_media = false;
     std::string last_error;
 };
 

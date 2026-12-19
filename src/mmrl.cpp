@@ -227,6 +227,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->transport.max_redirects = config->max_redirects ? config->max_redirects : kDefaultMaxRedirects;
         instance->ignore_dynamic_mpd = config->ignore_dynamic_mpd != 0;
         instance->hls_split_discontinuity = config->hls_split_discontinuity != 0;
+        instance->keep_videos_without_media = config->keep_videos_without_media != 0;
         if (config->fetch) {
             instance->fetcher.fetch = config->fetch;
             instance->fetcher.user_data = config->fetch_user_data;
@@ -351,7 +352,9 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
             }
 
             std::optional<mmrl::Extraction> ext = match->extract(page, context);
-            bool empty = !ext || (ext->type == mmrl::Extraction::Type::Video && ext->media.empty()) ||
+            bool empty = !ext ||
+                         (ext->type == mmrl::Extraction::Type::Video && ext->media.empty() &&
+                          (generic || !instance->keep_videos_without_media)) ||
                          (ext->type == mmrl::Extraction::Type::Playlist && ext->entries.empty() && !ext->next_page);
             if (empty) {
                 if (generic) {

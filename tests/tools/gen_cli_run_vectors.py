@@ -68,6 +68,17 @@ class Handler(BaseHTTPRequestHandler):
             if not head:
                 self.wfile.write(body)
             return
+        if self.path.startswith('/count/'):
+            # How many times this path was asked for in the case running now, for --wait-for-video.
+            FAILURES[self.path] = FAILURES.get(self.path, 0) + 1
+            body = str(FAILURES[self.path]).encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/plain')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            if not head:
+                self.wfile.write(body)
+            return
         m = re.match(r'/flaky/(\d+)/', self.path)
         if m:
             FAILURES[self.path] = FAILURES.get(self.path, 0) + 1
@@ -296,6 +307,14 @@ CASES = [
     (['--color', 'always', '--no-warnings', '--playlist-reverse', '--lazy-playlist', '-s', PL + 'one'], {}),
     (['--id', '-o', '%(title)s.%(ext)s', '-s', V + 'a'], {}),
     # --encoding: what the encoding can't write is left out.
+    # --wait-for-video: soon and past are upcoming the first time they are extracted.
+    (['--wait-for-video', '1', '--no-progress', V + 'soon'], {}),
+    (['--wait-for-video', '1', V + 'soon'], {}),
+    (['--wait-for-video', '1', '--no-progress', V + 'past'], {}),
+    (['--wait-for-video', '1', V + 'a'], {}),
+    (['--wait-for-video', '1', '--no-progress', '--color', 'always', V + 'soon'], {}),
+    (['--ignore-no-formats-error', V + 'soon'], {}),
+    (['--ignore-no-formats-error', '-s', '--print', 'title', V + 'soon'], {}),
     (['--encoding', 'ascii', '-F', V + 'multi'], {}),
     (['--encoding', 'latin-1', '-F', V + 'multi'], {}),
     (['--encoding', 'US-ASCII', '-s', '--print', 'caf\u00e9 \u2248 %(id)s', V + 'a'], {}),

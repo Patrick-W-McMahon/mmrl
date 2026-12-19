@@ -34,6 +34,10 @@ struct RunIo {
     /* --console-title where the console takes no terminal codes (an older Windows console). NULL: none. */
     std::function<void(const std::string &title)> set_console_title;
     std::function<void(double seconds)> sleep;
+    /* Seconds since the epoch, with fractions. NULL: now. */
+    std::function<double()> clock;
+    /* --wait-for-video: waits, and returns true if Ctrl+C was pressed meanwhile. NULL: sleep. */
+    std::function<bool(double seconds)> wait;
     std::function<double()> random; /* Uniform in [0, 1). */
     /* One line typed by the user, or nullopt at the end of input (the "-" match filter asks). */
     std::function<std::optional<std::string>()> read_line;

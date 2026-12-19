@@ -1,7 +1,8 @@
 -- The "localsite" site for the mmrl command's run tests. It mirrors
 -- tests/tools/ytdlp_plugins/yt_dlp_plugins/extractor/localsite.py, the
 -- same site written as a yt-dlp extractor, so both programs see the same
--- videos and playlists. It fetches nothing; every answer is built from the URL.
+-- videos and playlists. It fetches nothing but the /count/ page of the
+-- upcoming videos; every other answer is built from the URL.
 
 local BASE = "http://localhost:18765"
 
@@ -111,6 +112,14 @@ return {
     local path = url:match("^http://localhost:18765(/.*)$")
     if not path then return nil end
     local id = path:match("^/site/v/([%w]+)$")
+    if id == "soon" or id == "past" then
+      -- Upcoming the first time in each run, for --wait-for-video.
+      if mmrl.fetch(BASE .. "/count/" .. id).body == "1" then
+        local info = { id = id, title = "Video " .. id, live_status = "is_upcoming", media = {} }
+        if id == "past" then info.release_timestamp = 1600000000 end
+        return info
+      end
+    end
     if id then return video(id) end
     local name = path:match("^/site/pl/([%w]+)$")
     local ids = name and PLAYLISTS[name]

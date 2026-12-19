@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 12u
+#define MMRL_ABI_VERSION 13u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -129,6 +129,11 @@ typedef struct mmrl_config {
     int hls_split_discontinuity; /* Nonzero: mmrl.m3u8_formats makes one format for each part of a playlist between
                                     #EXT-X-DISCONTINUITY tags, fetching the playlists a master playlist names, as
                                     --hls-split-discontinuity. */
+
+    /* Added in ABI 13. */
+    int keep_videos_without_media; /* Nonzero: a video that an adapter returns with no media is still a result, as
+                                      yt-dlp keeps a video with no formats (an upcoming live stream, for example),
+                                      instead of failing with MMRL_ERR_NO_MEDIA. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

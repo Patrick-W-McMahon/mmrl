@@ -92,7 +92,7 @@ STATUS = {
     'extractor_retries': (NOT_YET, 'Read and checked (milestone 9).'),
     'extractor_args': (NOT_YET, 'Read and checked; adapters do not read them yet (milestone 9).'),
     'mark_watched': (NOT_YET, 'Read and checked (milestone 9).'),
-    'wait_for_video': (NOT_YET, 'Read and checked (7e).'),
+    'wait_for_video': (DIFFERS, 'Waits for a video that has no formats yet, then looks again, as yt-dlp. Adapters cannot yet say that a channel is not live now, which yt-dlp also waits for.'),
 }
 
 

@@ -428,6 +428,21 @@ static void test_manifests(void) {
             CHECK(r == NULL);
             mmrl_destroy(ignoring);
         }
+        /* With keep_videos_without_media the video is still a result, with no media. */
+        CHECK(config.keep_videos_without_media == 0);
+        config.keep_videos_without_media = 1;
+        ignoring = create("adapters/manifests", serve_fixture, NULL, &config);
+        if (ignoring) {
+            r = NULL;
+            CHECK_STATUS(mmrl_discover(ignoring, "https://stream.example/live", &r), MMRL_OK);
+            if (r) {
+                CHECK(mmrl_result_get_kind(r) == MMRL_RESULT_VIDEO);
+                CHECK(mmrl_result_media_count(r) == 0);
+                CHECK(json_has(r, "\"title\": \"Live 0\""));
+            }
+            mmrl_result_free(r);
+            mmrl_destroy(ignoring);
+        }
     }
 
     /* A fragment list written by the adapter. */

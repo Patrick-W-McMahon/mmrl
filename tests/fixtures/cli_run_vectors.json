@@ -3902,6 +3902,165 @@
   },
   {
    "args": [
+    "--wait-for-video",
+    "1",
+    "--no-progress",
+    "http://localhost:18765/site/v/soon"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon",
+    "[wait] Waiting for 00:00:01 - Press Ctrl+C to try now",
+    "[wait] Remaining time until next attempt: 00:00:00",
+    "[wait] Wait period ended; Re-extracting data",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon",
+    "[info] soon: Downloading 1 format(s): sd",
+    "[download] Destination: Video soon [soon].mp4",
+    "[download] Download completed"
+   ],
+   "stderr": [
+    "WARNING: Release time of video is not known"
+   ],
+   "files": {
+    "Video soon [soon].mp4": 6342
+   }
+  },
+  {
+   "args": [
+    "--wait-for-video",
+    "1",
+    "http://localhost:18765/site/v/soon"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon",
+    "[wait] Waiting for 00:00:01 - Press Ctrl+C to try now",
+    "[wait] Wait period ended; Re-extracting data",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon",
+    "[info] soon: Downloading 1 format(s): sd",
+    "[download] Destination: Video soon [soon].mp4",
+    "[download] 100% of    6.19KiB in T"
+   ],
+   "stderr": [
+    "WARNING: Release time of video is not known"
+   ],
+   "files": {
+    "Video soon [soon].mp4": 6342
+   }
+  },
+  {
+   "args": [
+    "--wait-for-video",
+    "1",
+    "--no-progress",
+    "http://localhost:18765/site/v/past"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/past",
+    "[wait] Waiting for 00:00:01 - Press Ctrl+C to try now",
+    "[wait] Remaining time until next attempt: 00:00:00",
+    "[wait] Wait period ended; Re-extracting data",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/past",
+    "[info] past: Downloading 1 format(s): sd",
+    "[download] Destination: Video past [past].mp4",
+    "[download] Download completed"
+   ],
+   "stderr": [
+    "WARNING: Video should already be available according to extracted info"
+   ],
+   "files": {
+    "Video past [past].mp4": 6083
+   }
+  },
+  {
+   "args": [
+    "--wait-for-video",
+    "1",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "--wait-for-video",
+    "1",
+    "--no-progress",
+    "--color",
+    "always",
+    "http://localhost:18765/site/v/soon"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon",
+    "[wait] Waiting for 00:00:01 - Press Ctrl+C to try now",
+    "[wait] Remaining time until next attempt: \u001b[0;94m00:00:00\u001b[0m",
+    "[wait] Wait period ended; Re-extracting data",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon",
+    "[info] soon: Downloading 1 format(s): sd",
+    "[download] Destination: Video soon [soon].mp4",
+    "[download] Download completed"
+   ],
+   "stderr": [
+    "\u001b[0;33mWARNING:\u001b[0m Release time of video is not known"
+   ],
+   "files": {
+    "Video soon [soon].mp4": 6342
+   }
+  },
+  {
+   "args": [
+    "--ignore-no-formats-error",
+    "http://localhost:18765/site/v/soon"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/soon"
+   ],
+   "stderr": [
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available",
+    "ERROR: [localsite] soon: No video formats found!"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--ignore-no-formats-error",
+    "-s",
+    "--print",
+    "title",
+    "http://localhost:18765/site/v/soon"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Video soon"
+   ],
+   "stderr": [
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
     "--encoding",
     "ascii",
     "-F",

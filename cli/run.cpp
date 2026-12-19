@@ -479,6 +479,8 @@ private:
     template <class F>
     auto reextracting(F &&step) -> decltype(step());
     std::optional<Value> extract_info_once(const std::string &url, const Value &extra);
+    void wait_for_video(const mmrl_result &result);
+    double clock_now() const;
     std::optional<Value> process_video(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_video_result(const mmrl_result &result, const Value &extra,
                                               std::optional<std::string> &pending);
@@ -680,6 +682,7 @@ bool Runner::create_instance() {
     }
     if (const Value *d = param("dynamic_mpd"); d && !d->is_null() && !truthy(d)) config.ignore_dynamic_mpd = 1;
     if (const Value *s = param("hls_split_discontinuity"); s && truthy(s)) config.hls_split_discontinuity = 1;
+    config.keep_videos_without_media = 1; /* yt-dlp reports a video with no formats itself, or waits for it. */
     if (mmrl_create(&config, &instance_) != MMRL_OK) {
         to_stderr(std::string("ERROR: ") + mmrl_last_create_error());
         return false;
@@ -1573,7 +1576,79 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
         return std::nullopt;
     }
     ResultPtr result(raw);
+    wait_for_video(*result);
     return process_result(*result, extra);
+}
+
+double Runner::clock_now() const {
+    if (ctx_.io.clock) return ctx_.io.clock();
+    if (ctx_.io.now) return static_cast<double>(ctx_.io.now());
+    return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
+/*
+ * yt-dlp's _wait_for_video: --wait-for-video waits for a video that has no
+ * formats yet, such as a live stream that hasn't started, then has it
+ * discovered again.
+ */
+void Runner::wait_for_video(const mmrl_result &result) {
+    const Value *range = param("wait_for_video");
+    if (!range || !range->is_array() || range->items().size() != 2) return;
+    if (mmrl_result_get_kind(&result) != MMRL_RESULT_VIDEO || mmrl_result_media_count(&result) > 0) return;
+    const Value info = result_info_json(result);
+    const std::optional<double> min_wait = num_of(&range->items()[0]), max_wait = num_of(&range->items()[1]);
+    auto format_dur = [](double seconds) {
+        const long long secs = static_cast<long long>(std::floor(seconds * 1000)) / 1000;
+        char buf[64];
+        std::snprintf(buf, sizeof buf, "%02lld:%02lld:%02lld", secs / 3600, secs / 60 % 60, secs % 60);
+        return std::string(buf);
+    };
+    std::string last_msg;
+    auto progress = [&](const std::string &msg) {
+        std::string full = msg + "\n";
+        if (!flag("noprogress")) {
+            full = msg + std::string(last_msg.size() > msg.size() ? last_msg.size() - msg.size() : 0, ' ') + "\r";
+        } else if (!last_msg.empty()) {
+            return;
+        }
+        to_screen(full, true);
+        last_msg = msg;
+    };
+
+    std::optional<double> diff;
+    if (std::optional<double> release = num_of(info.find("release_timestamp"))) diff = *release - clock_now();
+    const bool have_min = min_wait && *min_wait != 0, have_max = max_wait && *max_wait != 0;
+    if (!diff && str_of(info.find("live_status")) == "is_upcoming") {
+        double pick = have_max && have_min ? *min_wait + (ctx_.io.random ? ctx_.io.random() : 0) * (*max_wait - *min_wait)
+                                           : (have_max ? *max_wait : min_wait.value_or(0));
+        diff = std::nearbyint(pick); /* Python's round(), halves to even. */
+        report_warning("Release time of video is not known");
+    } else if (diff.value_or(0) <= 0) {
+        report_warning("Video should already be available according to extracted info");
+    }
+    double wait = std::max(diff.value_or(0), min_wait.value_or(0));
+    if (have_max) wait = std::min(wait, *max_wait);
+    to_screen("[wait] Waiting for " + format_dur(wait) + " - Press Ctrl+C to try now");
+
+    const double wait_till = clock_now() + wait;
+    for (;;) {
+        const double left = wait_till - clock_now();
+        if (left <= 0) {
+            progress("");
+            throw ReExtract{"[wait] Wait period ended", true};
+        }
+        progress("[wait] Remaining time until next attempt: " + screen_style_(format_dur(left), styles::emphasis));
+        bool interrupted = false;
+        if (ctx_.io.wait) {
+            interrupted = ctx_.io.wait(1);
+        } else if (ctx_.io.sleep) {
+            ctx_.io.sleep(1);
+        }
+        if (interrupted) {
+            progress("");
+            throw ReExtract{"[wait] Interrupted by user", true};
+        }
+    }
 }
 
 std::optional<Value> Runner::process_result(const mmrl_result &result, const Value &extra) {
@@ -1875,6 +1950,17 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         retcode_ = saved;
     }
     const mmrl_result &result = checked ? *checked : extracted;
+    if (mmrl_result_media_count(&result) == 0) {
+        /* raise_no_formats: an error, or with --ignore-no-formats-error a warning. */
+        if (!flag("ignore_no_formats_error")) {
+            const Value raw = result_info_json(result);
+            const char *adapter = mmrl_result_adapter(&result);
+            report_error("[" + str_of(raw.find("extractor"), adapter ? adapter : "generic") + "] " +
+                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": No video formats found!");
+            return std::nullopt;
+        }
+        report_warning("No video formats found!");
+    }
     /* process_video_result: a video outside any playlist says so. */
     Value extra = extra_in;
     if (!extra.find("playlist")) {

@@ -85,6 +85,20 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
         if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0) return mmrl_fetch_sink_write(sink, playlist.data(), playlist.size());
         return MMRL_OK;
     }
+    static const std::string count = std::string(BASE) + "/count/";
+    if (u.compare(0, count.size(), count) == 0) {
+        /* How many times this URL was asked for in the case running now, for --wait-for-video. */
+        std::string n;
+        {
+            std::lock_guard<std::mutex> lock(flaky_mutex);
+            n = std::to_string(++flaky_requests[u]);
+        }
+        mmrl_fetch_sink_set_status(sink, 200);
+        mmrl_fetch_sink_add_header(sink, "Content-Type", "text/plain");
+        mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(n.size()).c_str());
+        if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0) return mmrl_fetch_sink_write(sink, n.data(), n.size());
+        return MMRL_OK;
+    }
     static const std::regex flaky_re("^http://[^/]+/flaky/(\\d+)/");
     std::smatch fm;
     bool fail = false;
@@ -435,6 +449,13 @@ int main() {
                 ctx.io.err = [&](const std::string &s) { err += s; };
                 ctx.io.out_tty = false;
                 ctx.io.sleep = [](double) {};
+                /* A clock that moves a millisecond each time it is read, and by the time waited. */
+                double clock = 1700000000.0;
+                ctx.io.clock = [&clock] { return clock += 0.001; };
+                ctx.io.wait = [&clock](double seconds) {
+                    clock += seconds;
+                    return false;
+                };
                 ctx.io.random = [] { return 0.0; };
                 ctx.io.read_line = []() -> std::optional<std::string> { return std::nullopt; };
                 ctx.io.now = [] { return 1700000000LL; };
