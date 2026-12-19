@@ -127,6 +127,7 @@ std::string_view trim_ascii_space(std::string_view s) {
 }  // namespace
 
 std::string Url::str() const {
+    if (scheme == "data") return "data:" + path;
     std::string out = scheme + "://" + host;
     if (!port.empty()) out += ":" + port;
     out += path.empty() ? "/" : path;
@@ -198,9 +199,67 @@ std::optional<Url> parse_http_url(std::string_view text) {
     return url;
 }
 
+bool is_local_url(std::string_view text) {
+    std::size_t colon = scheme_end(text);
+    if (colon == std::string_view::npos) return false;
+    std::string scheme = lower(text.substr(0, colon));
+    return scheme == "file" || scheme == "data";
+}
+
+std::optional<Url> parse_media_url(std::string_view text) {
+    if (std::optional<Url> http = parse_http_url(text)) return http;
+    if (text.empty() || text.size() > kMaxUrlLength || has_forbidden_bytes(text)) return std::nullopt;
+    std::size_t colon = scheme_end(text);
+    if (colon == std::string_view::npos) return std::nullopt;
+    Url url;
+    url.scheme = lower(text.substr(0, colon));
+    std::string_view rest = text.substr(colon + 1);
+    if (url.scheme == "data") {
+        /* Opaque: everything after "data:" is the media type and the data. */
+        url.path = std::string(rest);
+        return url;
+    }
+    if (url.scheme != "file") return std::nullopt;
+    if (rest.substr(0, 2) == "//") {
+        rest.remove_prefix(2);
+        std::size_t host_end = rest.find_first_of("/?#");
+        std::string_view authority = rest.substr(0, host_end);
+        if (authority.find('@') != std::string_view::npos) return std::nullopt;
+        url.host = lower(authority);
+        std::string_view name = url.host;
+        std::size_t port_colon = name.rfind(':');
+        if (port_colon != std::string_view::npos && name.find(']') == std::string_view::npos) name = name.substr(0, port_colon);
+        if (!name.empty() && !valid_reg_name(name) && !valid_ipv6_literal(name)) return std::nullopt;
+        rest = host_end == std::string_view::npos ? std::string_view() : rest.substr(host_end);
+    }
+    /* "file:/path" is "file:///path", as urllib reads it. */
+    if (rest.empty() || rest.front() != '/') return std::nullopt;
+    Parts p = split_path(rest);
+    url.path = p.path;
+    url.query = p.query;
+    url.fragment = p.fragment;
+    url.has_query = p.has_query;
+    url.has_fragment = p.has_fragment;
+    if (url.path.empty()) url.path = "/";
+    return url;
+}
+
 std::optional<std::string> resolve_url(std::string_view base_text, std::string_view ref_text) {
     std::optional<Url> base = parse_http_url(base_text);
-    if (!base) return std::nullopt;
+    /* A local playlist or manifest (--enable-file-urls) may name other local files. */
+    const bool file_base = !base && (base = parse_media_url(base_text)) && base->scheme == "file";
+    if (base && base->scheme == "data") {
+        /* A data: URL has no path to resolve against: only another data: URL comes out. */
+        std::optional<Url> abs = parse_media_url(trim_ascii_space(ref_text));
+        if (abs && abs->scheme == "data") return abs->str();
+        return std::nullopt;
+    }
+    if (!base || (!file_base && base->scheme != "http" && base->scheme != "https")) return std::nullopt;
+    const auto parse = [file_base](std::string_view text) -> std::optional<Url> {
+        std::optional<Url> u = parse_http_url(text);
+        if (!u && file_base && (u = parse_media_url(text)) && u->scheme != "file") u.reset();
+        return u;
+    };
 
     std::string ref;
     for (char c : trim_ascii_space(ref_text)) {
@@ -209,12 +268,12 @@ std::optional<std::string> resolve_url(std::string_view base_text, std::string_v
     if (ref.size() > kMaxUrlLength) return std::nullopt;
 
     if (scheme_end(ref) != std::string_view::npos) {
-        std::optional<Url> abs = parse_http_url(ref);
+        std::optional<Url> abs = parse(ref);
         if (!abs) return std::nullopt;
         return abs->str();
     }
     if (ref.rfind("//", 0) == 0) {
-        std::optional<Url> abs = parse_http_url(base->scheme + ":" + ref);
+        std::optional<Url> abs = parse(base->scheme + ":" + ref);
         if (!abs) return std::nullopt;
         return abs->str();
     }
@@ -244,7 +303,7 @@ std::optional<std::string> resolve_url(std::string_view base_text, std::string_v
         if (out.path.empty() || out.path.front() != '/') out.path.insert(0, "/");
     }
     std::string result = out.str();
-    if (!parse_http_url(result)) return std::nullopt;
+    if (!parse(result)) return std::nullopt;
     return result;
 }
 

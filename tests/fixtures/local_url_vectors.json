@@ -1,0 +1,542 @@
+{
+ "files": [
+  [
+   "a.mp4",
+   "616263"
+  ],
+  [
+   "B.MP4",
+   "00010203"
+  ],
+  [
+   "x.mp4.gz",
+   "677a"
+  ],
+  [
+   "x.tgz",
+   "746172"
+  ],
+  [
+   "a b.webm",
+   "7765626d"
+  ],
+  [
+   "noext",
+   "706c61696e"
+  ],
+  [
+   "x.unknownext",
+   ""
+  ],
+  [
+   "list.m3u8",
+   "234558544d33550a"
+  ],
+  [
+   ".hidden",
+   "68"
+  ],
+  [
+   "x.mkv",
+   "6d6b76"
+  ]
+ ],
+ "dirs": [
+  "sub"
+ ],
+ "mtime": 1797700000,
+ "cases": [
+  {
+   "url": "file://{dir}/a.mp4",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/a.mp4",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "3"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "616263"
+  },
+  {
+   "url": "file://localhost{dir}/a.mp4",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://localhost{dir}/a.mp4",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "3"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "616263"
+  },
+  {
+   "url": "file:{dir}/a.mp4",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/a.mp4",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "3"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "616263"
+  },
+  {
+   "url": "file://{dir}/B.MP4",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/B.MP4",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "4"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "00010203"
+  },
+  {
+   "url": "file://{dir}/x.mp4.gz",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/x.mp4.gz",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "2"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "677a"
+  },
+  {
+   "url": "file://{dir}/x.tgz",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/x.tgz",
+   "headers": [
+    [
+     "Content-type",
+     "application/x-tar"
+    ],
+    [
+     "Content-length",
+     "3"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "746172"
+  },
+  {
+   "url": "file://{dir}/a%20b.webm",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/a%20b.webm",
+   "headers": [
+    [
+     "Content-type",
+     "video/webm"
+    ],
+    [
+     "Content-length",
+     "4"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "7765626d"
+  },
+  {
+   "url": "file://{dir}/noext",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/noext",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain"
+    ],
+    [
+     "Content-length",
+     "5"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "706c61696e"
+  },
+  {
+   "url": "file://{dir}/x.unknownext",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/x.unknownext",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain"
+    ],
+    [
+     "Content-length",
+     "0"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "url": "file://{dir}/list.m3u8",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/list.m3u8",
+   "headers": [
+    [
+     "Content-type",
+     "application/vnd.apple.mpegurl"
+    ],
+    [
+     "Content-length",
+     "8"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "234558544d33550a"
+  },
+  {
+   "url": "file://{dir}/.hidden",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/.hidden",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain"
+    ],
+    [
+     "Content-length",
+     "1"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "68"
+  },
+  {
+   "url": "file://{dir}/x.mkv",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/x.mkv",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain"
+    ],
+    [
+     "Content-length",
+     "3"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "6d6b76"
+  },
+  {
+   "url": "file://{dir}/a.mp4#frag",
+   "file_urls": true,
+   "ok": true,
+   "final_url": "file://{dir}/a.mp4",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "3"
+    ],
+    [
+     "Last-modified",
+     "Sat, 19 Dec 2026 17:06:40 GMT"
+    ]
+   ],
+   "body": "616263"
+  },
+  {
+   "url": "file://{dir}/a.mp4?x=1",
+   "file_urls": true,
+   "ok": false,
+   "error": "[Errno 2] No such file or directory: '{dir}/a.mp4?x=1'"
+  },
+  {
+   "url": "file://{dir}/missing.mp4",
+   "file_urls": true,
+   "ok": false,
+   "error": "[Errno 2] No such file or directory: '{dir}/missing.mp4'"
+  },
+  {
+   "url": "file://{dir}/sub",
+   "file_urls": true,
+   "ok": false,
+   "error": "[Errno 21] Is a directory: '{dir}/sub'"
+  },
+  {
+   "url": "file://otherhost{dir}/a.mp4",
+   "file_urls": true,
+   "ok": false,
+   "error": "<urlopen error file not on local host>"
+  },
+  {
+   "url": "file://localhost:80{dir}/a.mp4",
+   "file_urls": true,
+   "ok": false,
+   "error": "<urlopen error file not on local host>"
+  },
+  {
+   "url": "file://otherhost{dir}/missing.mp4",
+   "file_urls": true,
+   "ok": false,
+   "error": "[Errno 2] No such file or directory: '{dir}/missing.mp4'"
+  },
+  {
+   "url": "data:text/plain;base64,aGVsbG8=",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:text/plain;base64,aGVsbG8=",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain"
+    ],
+    [
+     "Content-length",
+     "5"
+    ]
+   ],
+   "body": "68656c6c6f"
+  },
+  {
+   "url": "data:,hi%20there",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:,hi%20there",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain;charset=US-ASCII"
+    ],
+    [
+     "Content-length",
+     "8"
+    ]
+   ],
+   "body": "6869207468657265"
+  },
+  {
+   "url": "data:video/mp4;base64,AAAA",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:video/mp4;base64,AAAA",
+   "headers": [
+    [
+     "Content-type",
+     "video/mp4"
+    ],
+    [
+     "Content-length",
+     "3"
+    ]
+   ],
+   "body": "000000"
+  },
+  {
+   "url": "data:text/html;charset=utf-8,<p>x",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:text/html;charset=utf-8,%3Cp%3Ex",
+   "headers": [
+    [
+     "Content-type",
+     "text/html;charset=utf-8"
+    ],
+    [
+     "Content-length",
+     "4"
+    ]
+   ],
+   "body": "3c703e78"
+  },
+  {
+   "url": "data:;base64,YQ==",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:;base64,YQ==",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain;charset=US-ASCII"
+    ],
+    [
+     "Content-length",
+     "1"
+    ]
+   ],
+   "body": "61"
+  },
+  {
+   "url": "data:;base64,YQ",
+   "file_urls": false,
+   "ok": false,
+   "error": "Incorrect padding"
+  },
+  {
+   "url": "data:;base64,Y",
+   "file_urls": false,
+   "ok": false,
+   "error": "Invalid base64-encoded string: number of data characters (1) cannot be 1 more than a multiple of 4"
+  },
+  {
+   "url": "data:;base64,bad*",
+   "file_urls": false,
+   "ok": false,
+   "error": "Incorrect padding"
+  },
+  {
+   "url": "data:;base64,Y%20Q%20=%20=",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:;base64,Y%20Q%20=%20=",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain;charset=US-ASCII"
+    ],
+    [
+     "Content-length",
+     "1"
+    ]
+   ],
+   "body": "61"
+  },
+  {
+   "url": "data:audio/mpeg,%zz%41",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:audio/mpeg,%zz%41",
+   "headers": [
+    [
+     "Content-type",
+     "audio/mpeg"
+    ],
+    [
+     "Content-length",
+     "4"
+    ]
+   ],
+   "body": "257a7a41"
+  },
+  {
+   "url": "data:foo",
+   "file_urls": false,
+   "ok": false,
+   "error": "not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "url": "data:;base64,",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:;base64,",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain;charset=US-ASCII"
+    ],
+    [
+     "Content-length",
+     "0"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "url": "DATA:,upper",
+   "file_urls": false,
+   "ok": true,
+   "final_url": "data:,upper",
+   "headers": [
+    [
+     "Content-type",
+     "text/plain;charset=US-ASCII"
+    ],
+    [
+     "Content-length",
+     "5"
+    ]
+   ],
+   "body": "7570706572"
+  },
+  {
+   "url": "file://{dir}/a.mp4",
+   "file_urls": false,
+   "ok": false,
+   "error": "file:// URLs are disabled by default in yt-dlp for security reasons. Use --enable-file-urls to enable at your own risk."
+  }
+ ]
+}

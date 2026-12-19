@@ -450,7 +450,7 @@ int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
         else if (!lua_isnil(L, -1)) return luaL_error(L, "%s option 'live' must be a boolean", name);
         lua_pop(L, 1);
     }
-    if (!parse_http_url(url)) return luaL_error(L, "%s: the manifest URL must be an absolute http(s) URL", name);
+    if (!parse_media_url(url)) return luaL_error(L, "%s: the manifest URL must be an absolute http(s), file: or data: URL", name);
     if (!runtime_of(L)->context) return fail(L, MMRL_ERR_ADAPTER, "the manifest helpers can only be called during extract");
     DiscoverContext *ctx = runtime_of(L)->context;
     if (ctx->ignore_dynamic_mpd) options.dynamic_mpd = false;
@@ -461,7 +461,7 @@ int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
             const std::string prefix = "Failed to download m3u8 playlist information: ";
             if (!ctx->fetcher->fetch) throw std::runtime_error(prefix + "no fetch callback was given and this build has no built-in transport");
             if (ctx->fetch_count >= ctx->limits->max_fetches) throw std::runtime_error(prefix + "fetch limit reached for this discovery");
-            std::optional<Url> parsed = parse_http_url(playlist_url);
+            std::optional<Url> parsed = parse_media_url(playlist_url);
             if (!parsed) throw std::runtime_error(prefix + "not an http(s) URL: " + playlist_url);
             parsed->has_fragment = false;
             parsed->fragment.clear();
@@ -609,8 +609,8 @@ int host_fetch(lua_State *L) {
         if (ctx->fetch_count >= ctx->limits->max_fetches) {
             return fail(L, MMRL_ERR_LIMIT, "fetch limit reached for this discovery");
         }
-        std::optional<Url> parsed = parse_http_url(url);
-        if (!parsed) return fail(L, MMRL_ERR_ADAPTER, "mmrl.fetch needs an absolute http(s) URL");
+        std::optional<Url> parsed = parse_media_url(url);
+        if (!parsed) return fail(L, MMRL_ERR_ADAPTER, "mmrl.fetch needs an absolute http(s), file: or data: URL");
         parsed->has_fragment = false; /* Fragments are never sent to servers. */
         parsed->fragment.clear();
         std::string target = wire_url(parsed->str());

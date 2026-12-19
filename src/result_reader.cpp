@@ -220,8 +220,8 @@ std::int64_t expect_integer(lua_State *L, const std::string &path, double min, d
 
 std::string expect_url(lua_State *L, const std::string &path) {
     std::string s = expect_string(L, path);
-    std::optional<Url> url = parse_http_url(s);
-    if (!url) bad(L, path, "must be an absolute http(s) URL");
+    std::optional<Url> url = parse_media_url(s);
+    if (!url) bad(L, path, "must be an absolute http(s), file: or data: URL");
     return url->str();
 }
 

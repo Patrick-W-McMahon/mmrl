@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 22u
+#define MMRL_ABI_VERSION 23u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -155,6 +155,10 @@ typedef struct mmrl_config {
                                                 user's Personal store; a separate key file cannot be used. */
     const char *client_certificate_key;      /* Its private key file, when it is not in client_certificate. */
     const char *client_certificate_password; /* The key's password, when it is encrypted. */
+
+    /* Added in ABI 23. */
+    int enable_file_urls; /* Nonzero: file: URLs are read from local files, as --enable-file-urls. Off, they fail.
+                             data: URLs are always read, with any transport or fetch callback. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

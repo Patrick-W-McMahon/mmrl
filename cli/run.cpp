@@ -738,6 +738,7 @@ bool Runner::create_instance() {
         config.timeout_ms = static_cast<unsigned long>(*t * 1000);
     }
     if (flag("nocheckcertificate")) config.no_check_certificate = 1;
+    if (flag("enable_file_urls")) config.enable_file_urls = 1;
     for (auto [key, field] : {std::pair<const char *, const char **>{"source_address", &config.source_address},
                               {"client_certificate", &config.client_certificate},
                               {"client_certificate_key", &config.client_certificate_key},

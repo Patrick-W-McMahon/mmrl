@@ -32,7 +32,7 @@ std::string lower(std::string s) {
 
 /* The extension in a URL's last path segment, lowercased, or "". */
 std::string url_ext(const std::string &url) {
-    std::optional<Url> parsed = parse_http_url(url);
+    std::optional<Url> parsed = parse_media_url(url);
     if (!parsed) return std::string();
     std::string_view path = parsed->path;
     std::size_t slash = path.rfind('/');
@@ -86,7 +86,7 @@ void finish_protocols(std::vector<MediaCandidate> &media) {
 
 /* yt-dlp's id fallback: the last path segment without its extension, else the host. */
 std::string id_from_url(const std::string &url) {
-    std::optional<Url> parsed = parse_http_url(url);
+    std::optional<Url> parsed = parse_media_url(url);
     if (!parsed) return url;
     std::string path = parsed->path;
     while (!path.empty() && path.back() == '/') path.pop_back();
@@ -236,7 +236,7 @@ void images_to_thumbnails(const std::vector<MediaCandidate> &media, Value &info)
 }
 
 void add_page_fields(Value &info, const std::string &webpage_url) {
-    std::optional<Url> parsed = parse_http_url(webpage_url);
+    std::optional<Url> parsed = parse_media_url(webpage_url);
     if (!parsed) return;
     std::string path = parsed->path;
     std::size_t slash = path.rfind('/');
@@ -244,11 +244,12 @@ void add_page_fields(Value &info, const std::string &webpage_url) {
     /* yt-dlp's get_domain: the network location, port included, without a leading "www.". */
     std::string host = parsed->host + (parsed->port.empty() ? std::string() : ":" + parsed->port);
     if (host.compare(0, 4, "www.") == 0) host = host.substr(4);
-    set_if_absent(info, "webpage_url_domain", Value::string(host));
+    /* A file: URL with no host has no domain. */
+    set_if_absent(info, "webpage_url_domain", host.empty() ? Value() : Value::string(host));
 }
 
 std::string entry_adapter(const std::string &url, const mmrl_instance &instance) {
-    std::optional<Url> parsed = parse_http_url(url);
+    std::optional<Url> parsed = parse_media_url(url);
     if (!parsed) return std::string();
     if (const Adapter *a = find_adapter(instance.adapters, parsed->host)) return a->name();
     if (instance.generic && instance.fetcher.fetch) return "generic";
@@ -327,6 +328,7 @@ std::string ytdlp_protocol(const MediaCandidate &m) {
     if (m.protocol == "hls") return "m3u8_native";
     if (m.protocol == "dash") return "http_dash_segments";
     if (m.protocol == "ism") return "ism";
+    if (is_local_url(m.url)) return lower(m.url.substr(0, 4)); /* determine_protocol: the URL's scheme. */
     return m.url.compare(0, 6, "https:") == 0 ? "https" : "http";
 }
 

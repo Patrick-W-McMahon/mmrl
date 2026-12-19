@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 227 same, 31 differ, 24 not yet, 10 not planned.
+Of 292 options: 227 same, 32 differ, 23 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -64,13 +64,13 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--list-impersonate-targets` | Not planned | Lists no targets: mmrl does not imitate a browser's TLS. |
 | `-4`, `--force-ipv4` | Differs | As yt-dlp with the libcurl transport, and passed to curl, wget and aria2c. The Windows (WinHTTP) build cannot choose the address and stops with an error. |
 | `-6`, `--force-ipv6` | Differs | As yt-dlp with the libcurl transport, and passed to curl, wget and aria2c. The Windows (WinHTTP) build cannot choose the address and stops with an error. |
-| `--enable-file-urls` | Not yet | Read and checked; file:// URLs are not opened yet (milestone 8). |
+| `--enable-file-urls` | Differs | Reads file: URLs as yt-dlp, with the same headers and errors; the message when it is off names mmrl. Only an empty host, localhost and 127.0.0.1 count as this computer, not its own host name. data: URLs are always read, as yt-dlp. |
 
 ## Geo-restriction
 
 | Option | mmrl | Notes |
 | --- | --- | --- |
-| `--geo-verification-proxy` | Not yet | Read and checked (milestone 8). |
+| `--geo-verification-proxy` | Not yet | Read and checked; only site adapters use it (milestone 9). |
 | `--xff` | Differs | Only "default" and "never": mmrl does not forge location headers. |
 | `--geo-bypass` | Differs | Same as `--xff default`: mmrl does not forge location headers. |
 | `--no-geo-bypass` | Same | mmrl never forges location headers, so this changes nothing. |
@@ -249,7 +249,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | Option | mmrl | Notes |
 | --- | --- | --- |
 | `--encoding` | Differs | UTF-8, ASCII, Latin-1 and Windows-1252, with their usual aliases; any other encoding is written as UTF-8. |
-| `--legacy-server-connect` | Not yet | Read and checked (milestone 8). |
+| `--legacy-server-connect` | Not yet | Read and checked. libcurl and WinHTTP have no portable switch for OpenSSL's legacy renegotiation, so servers that need it still fail (milestone 9). |
 | `--no-check-certificates` | Same | Also passed to curl, wget and aria2c. |
 | `--prefer-insecure`, `--prefer-unsecure` | Not yet | Read and checked (milestone 9, with the adapters that offer it). |
 | `--user-agent` | Same |  |

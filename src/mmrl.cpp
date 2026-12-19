@@ -78,7 +78,7 @@ std::optional<SearchTarget> parse_search(const mmrl_instance &instance, const st
     for (char c : head) {
         if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')) return std::nullopt;
     }
-    if (head == "http" || head == "https") return std::nullopt;
+    if (head == "http" || head == "https" || head == "file" || head == "data") return std::nullopt;
     if (target.compare(colon + 1, 2, "//") == 0) return std::nullopt; /* A URL with another scheme. */
 
     for (const auto &adapter : instance.adapters) {
@@ -272,6 +272,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
                                   "the built-in WinHTTP transport cannot connect from a chosen source address");
             }
         }
+        instance->fetcher.enable_file_urls = config->enable_file_urls != 0;
         instance->fetcher.cookies = std::make_shared<mmrl::CookieJar>();
         instance->fetcher.headers =
             std::make_shared<const mmrl::HeaderList>(mmrl::HeaderList{{"User-Agent", instance->transport.user_agent}});
@@ -467,7 +468,7 @@ mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target) {
         mmrl::Adapter *adapter = nullptr;
         if (std::optional<SearchTarget> search = parse_search(*instance, input)) {
             adapter = const_cast<mmrl::Adapter *>(search->adapter);
-        } else if (std::optional<mmrl::Url> url = mmrl::parse_http_url(input)) {
+        } else if (std::optional<mmrl::Url> url = mmrl::parse_media_url(input)) {
             adapter = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, url->host));
             if (!adapter && instance->generic && instance->fetcher.fetch) adapter = instance->generic.get();
         }
@@ -537,14 +538,14 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
             return;
         }
 
-        std::optional<mmrl::Url> parsed = mmrl::parse_http_url(input);
-        if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s) URL or a search");
+        std::optional<mmrl::Url> parsed = mmrl::parse_media_url(input);
+        if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s), file: or data: URL or a search");
         std::string page = parsed->str();
         std::set<std::string> visited;
 
         for (int hop = 0;; ++hop) {
             visited.insert(page);
-            std::optional<mmrl::Url> here = mmrl::parse_http_url(page);
+            std::optional<mmrl::Url> here = mmrl::parse_media_url(page);
             mmrl::Adapter *match = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, here->host));
             bool generic = false;
             if (!match) {

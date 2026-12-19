@@ -2099,6 +2099,69 @@ static void test_external_downloaders(void) {
 #endif
 }
 
+/* file: URLs (with enable_file_urls) and data: URLs are read without the fetch callback, as urllib reads them. */
+static void test_local_urls(void) {
+    char dir[1024], source[1024], url[1300];
+    const char *file = "local-source [local-source].mp4";
+    const char *data_file = "mp4;base64,AAAA [mp4;base64,AAAA].mp4";
+    static const unsigned char zeros[3] = {0, 0, 0};
+    mmrl_config config;
+    mmrl_instance *local = NULL;
+    mmrl_result *result = NULL;
+    mmrl_selection *selection = NULL;
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    int pass;
+
+    out_path(source, sizeof source, "local-source.mp4");
+    write_bytes(source, big, BIG_SIZE);
+    snprintf(url, sizeof url, "file://%s%s", source[0] == '/' ? "" : "/", source);
+#ifdef _WIN32
+    {
+        char *c;
+        for (c = url; *c; ++c) {
+            if (*c == '\\') *c = '/';
+        }
+    }
+#endif
+    mmrl_config_init(&config);
+    snprintf(dir, sizeof dir, "%s/adapters/downloads", MMRL_TEST_FIXTURES);
+    config.adapter_dir = dir;
+    config.disable_builtin_transport = 1;
+    config.fetch = fake_fetch;
+    config.enable_file_urls = 1;
+    CHECK_STATUS(mmrl_create(&config, &local), MMRL_OK);
+    if (!local) return;
+    for (pass = 0; pass < 2; ++pass) {
+        const char *target = pass == 0 ? url : "data:video/mp4;base64,AAAA";
+        const char *name = pass == 0 ? file : data_file;
+        remove_outputs(name);
+        reset_server();
+        memset(&log, 0, sizeof log);
+        options_for(&o, &log);
+        result = NULL;
+        selection = NULL;
+        CHECK_STATUS(mmrl_discover(local, target, &result), MMRL_OK);
+        if (!result) {
+            fprintf(stderr, "  %s: %s\n", target, mmrl_last_error(local));
+            continue;
+        }
+        CHECK_STATUS(mmrl_select_formats(local, result, NULL, &selection), MMRL_OK);
+        mmrl_result_free(result);
+        if (!selection) continue;
+        CHECK_STATUS(mmrl_download_selection(local, selection, 0, &o, &d), MMRL_OK);
+        mmrl_selection_free(selection);
+        CHECK(pass == 0 ? same_file(name, big, BIG_SIZE) : same_file(name, zeros, sizeof zeros));
+        CHECK(log.finished == 1 && srv.requests == 0);
+        mmrl_download_free(d);
+        d = NULL;
+        remove_outputs(name);
+    }
+    mmrl_destroy(local);
+    remove(source);
+}
+
 int main(void) {
     char dir[1024];
     mmrl_config config;
@@ -2135,6 +2198,7 @@ int main(void) {
     test_sections();
     test_downloaders();
     test_external_downloaders();
+    test_local_urls();
     make_real_media();
     if (have_ffmpeg) {
         test_postprocess_merge();

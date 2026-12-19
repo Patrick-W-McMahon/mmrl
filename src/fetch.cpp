@@ -160,6 +160,9 @@ mmrl_status perform_fetch(const Fetcher &fetcher, void *user_data, const std::st
         mmrl_fetch_sink_set_error(&sink, e.what());
         return e.status();
     }
+    /* urllib's DataHandler and FileHandler: no cookies, no redirects, the same with any transport. */
+    mmrl_status local_status = MMRL_OK;
+    if (fetch_local_url(fetcher, url, sink, local_status)) return local_status;
     if (!fetcher.builtin) {
         /* A host's transport follows redirects itself: cookies for the first URL, kept from the last response. */
         add_default_headers(fetcher, sink.request_headers);

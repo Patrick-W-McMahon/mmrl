@@ -360,6 +360,54 @@ static void test_generic(void) {
     mmrl_destroy(instance);
 }
 
+/* file: URLs with enable_file_urls, and data: URLs always: read without the fetch callback. */
+static void test_local_urls(void) {
+    char path[1024], url[1200];
+    mmrl_config config;
+    mmrl_instance *instance;
+    mmrl_result *r = NULL;
+    const mmrl_media *m;
+
+    fixture_path(path, sizeof path, "local/clip.mp4");
+    snprintf(url, sizeof url, "file://%s%s", path[0] == '/' ? "" : "/", path);
+
+    instance = create("adapters/good", serve_fixture, NULL, NULL);
+    if (instance) {
+        CHECK_STATUS(mmrl_discover(instance, url, &r), MMRL_ERR_FETCH);
+        CHECK(strstr(mmrl_last_error(instance), "file:// URLs are disabled by default") != NULL);
+        mmrl_result_free(r);
+        r = generic(instance, "data:video/mp4;base64,AAAA", "mp4;base64,AAAA", 1);
+        if (r) {
+            CHECK(media_is(r, 0, MMRL_MEDIA_VIDEO, "data:video/mp4;base64,AAAA", "http", NULL, "video/mp4", 0, 0));
+            CHECK(json_has(r, "\"protocol\": \"data\""));
+            mmrl_result_free(r);
+        }
+        mmrl_destroy(instance);
+    }
+
+    mmrl_config_init(&config);
+    config.enable_file_urls = 1;
+    instance = create("adapters/good", serve_fixture, NULL, &config);
+    if (!instance) return;
+    r = generic(instance, url, "clip", 1);
+    if (r) {
+        m = mmrl_result_media(r, 0);
+        CHECK(m && str_eq(m->url, url) && str_eq(m->ext, "mp4") && str_eq(m->mime_type, "video/mp4"));
+        CHECK(json_has(r, "\"webpage_url_domain\": null") && json_has(r, "\"protocol\": \"file\""));
+        mmrl_result_free(r);
+    }
+    /* "file:/path" is the same file. */
+    snprintf(url, sizeof url, "file:%s%s", path[0] == '/' ? "" : "/", path);
+    r = generic(instance, url, "clip", 1);
+    mmrl_result_free(r);
+    r = NULL;
+    snprintf(url, sizeof url, "file://otherhost%s%s", path[0] == '/' ? "" : "/", path);
+    CHECK_STATUS(mmrl_discover(instance, url, &r), MMRL_ERR_FETCH);
+    CHECK(strstr(mmrl_last_error(instance), "file not on local host") != NULL);
+    mmrl_result_free(r);
+    mmrl_destroy(instance);
+}
+
 static void test_manifests(void) {
     mmrl_instance *instance = create("adapters/manifests", serve_fixture, NULL, NULL);
     mmrl_result *r = NULL;
@@ -1150,6 +1198,7 @@ int main(void) {
     test_request_options();
     test_generic();
     test_manifests();
+    test_local_urls();
     test_sandbox();
     test_limits_and_bad_results();
     test_response_size_limit();

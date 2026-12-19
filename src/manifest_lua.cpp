@@ -53,7 +53,7 @@ std::optional<long long> integer_field(const Value &fields, const char *key, dou
 std::optional<std::string> url_field(const Value &fields, const char *key) {
     std::optional<std::string> s = string_field(fields, key);
     if (!s) return std::nullopt;
-    std::optional<Url> url = parse_http_url(*s);
+    std::optional<Url> url = parse_media_url(*s);
     if (!url) return std::nullopt;
     return url->str();
 }

@@ -558,8 +558,8 @@ mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::
     if (!inst_.fetcher.fetch) {
         throw Error(MMRL_ERR_FETCH, "no fetch callback was given and this build has no built-in transport");
     }
-    std::optional<Url> parsed = parse_http_url(url);
-    if (!parsed) throw Error(MMRL_ERR_FETCH, "cannot download from " + url + ": not an http(s) URL");
+    std::optional<Url> parsed = parse_media_url(url);
+    if (!parsed) throw Error(MMRL_ERR_FETCH, "cannot download from " + url + ": not an http(s), file: or data: URL");
     parsed->has_fragment = false;
     parsed->fragment.clear();
     std::string target = wire_url(parsed->str());
@@ -1616,10 +1616,19 @@ bool wants_section(const Value &info) {
     return truthy_number(info.find("section_start")) || truthy_number(info.find("section_end"));
 }
 
+/* re.sub(r'^file://(?:localhost)?/', replacement, url), FFmpegFD's fix for how ffmpeg reads file: URLs. */
+std::string replace_file_prefix(const std::string &url, const char *replacement) {
+    for (const char *prefix : {"file://localhost/", "file:///"}) {
+        const std::size_t n = std::char_traits<char>::length(prefix);
+        if (url.compare(0, n, prefix) == 0) return replacement + url.substr(n);
+    }
+    return url;
+}
+
 /* FFmpegFD.supports for mmrl's protocols: plain files and HLS playlists that ffmpeg reads whole. */
 bool ffmpeg_supports(const MediaCandidate &media) {
     if (media.has_drm) return false;
-    if (media.protocol == "http" || media.protocol.empty()) return true;
+    if (media.protocol == "http" || media.protocol.empty()) return !is_local_url(media.url); /* "file" and "data". */
     if (media.protocol == "dash") return true; /* FFmpegFD is given the manifest. */
     return media.protocol == "hls" && !media.format_index;
 }
@@ -1646,7 +1655,7 @@ Downloader pick_downloader(const Options &o, const MediaCandidate &media, bool l
     if (!ed.empty() && !native) {
         if (external_downloader_name(ed) == "ffmpeg") {
             if (ffmpeg_supports(media) && ffmpeg_ok()) return Downloader::FFmpeg;
-        } else if ((media.protocol == "http" || media.protocol.empty()) && !media.has_drm) {
+        } else if ((media.protocol == "http" || media.protocol.empty()) && !media.has_drm && !is_local_url(media.url)) {
             /* ExternalFD.can_download: the program runs, and the format is plain HTTP. Else it is passed over. */
             if (const ExternalTool *found = find_tool(ed)) {
                 *tool = found;
@@ -1703,7 +1712,7 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, con
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         const MediaCandidate &media = *inputs[i];
         const Value *fmt = multiple && i < requested->items().size() ? &requested->items()[i] : &info;
-        const std::string &url = media.url;
+        std::string url = media.url;
         const bool is_http = url.rfind("http://", 0) == 0 || url.rfind("https://", 0) == 0;
         const Value *headers = fmt->find("http_headers");
         if (!headers || !headers->is_object() || headers->members().empty()) headers = info.find("http_headers");
@@ -1735,6 +1744,15 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, con
         protocol = media.protocol;
         /* ffmpeg could read past a live DASH manifest's newest segments without -re. */
         if (protocol == "dash" && live) args.push_back("-re");
+        if (inst_.fetcher.enable_file_urls && url.compare(0, 5, "file:") == 0) {
+            /* ffmpeg reads a local playlist's segments only from these, and takes "file:" off as a prefix. */
+            args.insert(args.end(), {"-protocol_whitelist", "file,crypto,data,http,https,tcp,tls"});
+#ifdef _WIN32
+            url = replace_file_prefix(url, "file:");
+#else
+            url = replace_file_prefix(url, "file:/");
+#endif
+        }
         const std::vector<std::string> extra = fd_args.configuration_args("ffmpeg", {"_i" + std::to_string(i + 1), "_i"});
         args.insert(args.end(), extra.begin(), extra.end());
         args.insert(args.end(), {"-i", url});

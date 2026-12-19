@@ -37,7 +37,7 @@ private:
 /* ---- URLs (url.cpp) ---- */
 
 struct Url {
-    std::string scheme;   /* Lowercase, "http" or "https". */
+    std::string scheme;   /* Lowercase, "http" or "https"; "file" or "data" from parse_media_url. */
     std::string host;     /* Lowercase, no trailing dot. IPv6 keeps its brackets. */
     std::string port;     /* Digits, or empty. */
     std::string path;     /* Starts with "/", or is empty. */
@@ -53,6 +53,12 @@ constexpr std::size_t kMaxUrlLength = 8192;
 
 /* Parses an absolute http(s) URL. Returns nothing if it is not one. */
 std::optional<Url> parse_http_url(std::string_view text);
+
+/* Also takes "file:" URLs (host empty, "localhost" or another name; "file:/path" is read as "file:///path") and
+   "data:" URLs, whose path holds all that follows "data:". For the places a media URL may be local. */
+std::optional<Url> parse_media_url(std::string_view text);
+/* True if text starts with "file:" or "data:", in any case. */
+bool is_local_url(std::string_view text);
 
 /* Resolves ref against an absolute http(s) base, as a browser would for an href. */
 std::optional<std::string> resolve_url(std::string_view base, std::string_view ref);
@@ -131,7 +137,16 @@ struct Fetcher {
     std::shared_ptr<CookieJar> cookies;
     /* yt-dlp's params['http_headers']: sent with every request that does not set the header itself. */
     std::shared_ptr<const HeaderList> headers;
+    /* --enable-file-urls: file: URLs are read from local files. data: URLs are always answered. */
+    bool enable_file_urls = false;
 };
+
+/* Answers a file: or data: URL as urllib does, without a transport. Returns false, touching nothing, for any
+   other URL. */
+bool fetch_local_url(const Fetcher &fetcher, const std::string &url, mmrl_fetch_sink &sink, mmrl_status &status);
+/* Whether a file's type may also come from the system's tables (mime.types files, the Windows registry), as
+   Python's mimetypes reads them, or only from Python's own. For tests; call it before the first file: URL. */
+void use_system_mime_types(bool use);
 
 /*
  * Every request goes through here. The jar's Cookie header is added (unless the

@@ -85,6 +85,7 @@ set(MMRL_SOURCES
     src/url.cpp
     src/cookies.cpp
     src/fetch.cpp
+    src/local_url.cpp
     src/headers.cpp
     src/sqlite.cpp
     src/browser.cpp
@@ -119,9 +120,10 @@ foreach(target mmrl_static mmrl_shared)
     elseif(mmrl_transport STREQUAL "WINHTTP")
         target_link_libraries(${target} PRIVATE winhttp)
     endif()
-    # Chromium's cookie key on Windows is protected with DPAPI (CryptUnprotectData).
+    # Chromium's cookie key on Windows is protected with DPAPI (CryptUnprotectData), and
+    # file: URLs read the registry's file types (advapi32), as Python's mimetypes does.
     if(WIN32)
-        target_link_libraries(${target} PRIVATE crypt32)
+        target_link_libraries(${target} PRIVATE crypt32 advapi32)
     endif()
     # Fragments are fetched on threads with -N, and WinHTTP's request timeout runs on a timer thread.
     find_package(Threads REQUIRED)
@@ -177,6 +179,17 @@ if(BUILD_TESTING)
         endforeach()
         set_tests_properties(mmrl_transport_${flavor} PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)
     endforeach()
+
+    # file: and data: URLs are checked against what yt-dlp's own urlopen answered.
+    add_executable(mmrl_local_url_test tests/local_url_test.cpp)
+    target_include_directories(mmrl_local_url_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_local_url_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_local_url_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    target_link_libraries(mmrl_local_url_test PRIVATE mmrl_static)
+    if(MSVC)
+        target_compile_options(mmrl_local_url_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_local_url_test COMMAND mmrl_local_url_test)
 
     # Sorting and selection are tested directly, without going through Lua.
     add_executable(mmrl_format_test tests/format_test.cpp src/format_sort.cpp src/format_select.cpp src/json_write.cpp)

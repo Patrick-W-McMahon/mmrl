@@ -217,8 +217,8 @@ MMRL adds a global `mmrl` table:
 
 | Function | Returns |
 | --- | --- |
-| `mmrl.fetch(url [, options])` | A response table (below). Raises an error if the request fails or a limit is reached. A non-2xx status is not an error unless you ask for `require_ok`; check `status`. |
-| `mmrl.resolve_url(base, ref)` | `ref` resolved against `base` as a browser would, or `nil` if the result is not an http(s) URL. Removes `.` and `..` segments. |
+| `mmrl.fetch(url [, options])` | A response table (below). Raises an error if the request fails or a limit is reached. A non-2xx status is not an error unless you ask for `require_ok`; check `status`. `url` is http(s), a `data:` URL, or a `file:` URL when the caller turned on file URLs. |
+| `mmrl.resolve_url(base, ref)` | `ref` resolved against `base` as a browser would, or `nil` if the result is not a URL mmrl reads. Removes `.` and `..` segments. An http(s) base gives only http(s) URLs; a `file:` base also gives `file:` URLs; a `data:` base gives only an absolute `data:` ref. |
 | `mmrl.json_decode(text)` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. Raises an error on invalid JSON. |
 | `mmrl.html_unescape(text)` | Text with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric character references decoded. |
 | `mmrl.adapter_for(url)` | The name of the adapter that would handle `url`, or `nil` (generic discovery does not count). Useful to decide whether an embedded player is worth a `"url"` result. |
