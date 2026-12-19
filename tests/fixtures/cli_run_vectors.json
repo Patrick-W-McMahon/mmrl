@@ -3338,6 +3338,42 @@
   },
   {
    "args": [
+    "--fixup",
+    "never",
+    "http://localhost:18765/site/v/hlsdisc"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/hlsdisc",
+    "[info] hlsdisc: Downloading 1 format(s): hls",
+    "[hlsnative] Downloading m3u8 manifest",
+    "[hlsnative] Total fragments: 3",
+    "[download] Destination: Video hlsdisc [hlsdisc].mp4",
+    "[download] 100% of   11.36KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Video hlsdisc [hlsdisc].mp4": 11635
+   }
+  },
+  {
+   "args": [
+    "--simulate",
+    "--print",
+    "%(format_index)s %(format_id)s",
+    "http://localhost:18765/site/v/hlsdisc"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "1 hls"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
     "--hls-use-mpegts",
     "--fixup",
     "warn",

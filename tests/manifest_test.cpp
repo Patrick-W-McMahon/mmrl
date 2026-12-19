@@ -8,6 +8,8 @@
 #include <cstdio>
 #include <fstream>
 #include <iterator>
+#include <set>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -164,6 +166,18 @@ void check_manifests(const Value &root, const char *kind) {
         if (const Value *v = o.find("quality")) options.quality = v->as_double();
         if (const Value *v = o.find("live")) options.live = v->as_bool();
         if (const Value *v = o.find("dynamic_mpd")) options.dynamic_mpd = v->as_bool();
+        if (const Value *v = o.find("split")) options.split_discontinuity = v->as_bool();
+        std::vector<std::string> fetched;
+        const Value *playlists = c.find("playlists");
+        if (playlists) {
+            options.fetch_playlist = [&](const std::string &playlist_url) {
+                fetched.push_back(playlist_url);
+                const Value *p = playlists->find(playlist_url);
+                if (!p) throw std::runtime_error("yt-dlp did not fetch " + playlist_url);
+                if (p->is_null()) throw std::runtime_error("HTTP 404");
+                return p->as_string();
+            };
+        }
         ++checked;
         mmrl::ManifestResult r;
         try {
@@ -181,6 +195,9 @@ void check_manifests(const Value &root, const char *kind) {
         const Value &expected = *c.find("result");
         Value got = result_value(r, expected);
         if (!same(got, expected)) fail(kind, doc, json(expected), json(got));
+        if (playlists && std::set<std::string>(fetched.begin(), fetched.end()).size() != playlists->members().size()) {
+            fail(kind, doc, std::to_string(playlists->members().size()) + " playlists fetched", std::to_string(fetched.size()));
+        }
     }
 }
 

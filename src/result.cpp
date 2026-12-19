@@ -355,6 +355,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     std::string vcodec = m.vcodec ? *m.vcodec : (m.kind != MMRL_MEDIA_VIDEO ? "none" : "");
     std::string acodec = m.acodec ? *m.acodec : (m.kind == MMRL_MEDIA_IMAGE ? "none" : "");
     f.set("format_id", Value::string(m.format_id));
+    if (m.format_index) f.set("format_index", Value::integer(*m.format_index));
     if (m.format_note) f.set("format_note", Value::string(*m.format_note));
     f.set("url", Value::string(m.url));
     f.set("ext", Value::string(ext));

@@ -19,9 +19,36 @@ from yt_dlp.downloader.hls import HlsFD
 from yt_dlp.downloader import ism as ism_module
 from yt_dlp.extractor import common as common_module
 from yt_dlp.extractor.common import InfoExtractor
-from yt_dlp.utils import base_url, parse_codecs, parse_duration, parse_m3u8_attributes
+from yt_dlp.utils import ExtractorError, base_url, parse_codecs, parse_duration, parse_m3u8_attributes
 
 IE = InfoExtractor(YoutubeDL({'quiet': True, 'no_warnings': True}))
+# The same with --hls-split-discontinuity. It reads each media playlist a master playlist names,
+# which come from split_playlist below, so every case can say what was fetched.
+IE_SPLIT = InfoExtractor(YoutubeDL({'quiet': True, 'no_warnings': True, 'hls_split_discontinuity': True}))
+FETCHED = {}
+
+
+def split_playlist(url):
+    """A media playlist for url with 0 to 3 discontinuities, or None for a fetch that fails."""
+    if 'missing' in url:
+        return None
+    n = sum(map(ord, url)) % 4
+    doc = '#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\na.ts\n'
+    for i in range(n):
+        doc += '#EXT-X-DISCONTINUITY\n#EXTINF:4,\nd%d.ts\n' % i
+    return doc
+
+
+def fake_download_webpage(url, video_id, *args, **kwargs):
+    doc = split_playlist(url)
+    FETCHED[url] = doc
+    if doc is None:
+        raise ExtractorError('Failed to download m3u8 playlist information: HTTP Error 404: Not Found')
+    return doc
+
+
+IE_SPLIT._download_webpage = fake_download_webpage
+
 # The same with --ignore-dynamic-mpd.
 IE_NO_DYNAMIC = InfoExtractor(YoutubeDL({'quiet': True, 'no_warnings': True, 'dynamic_mpd': False}))
 
@@ -133,6 +160,15 @@ HLS_HANDWRITTEN = [
     '//proto.example.com/rel.m3u8\n?only=query\n',
 ]
 
+# For --hls-split-discontinuity: a media playlist with parts, and a master playlist with one that can't be read.
+HLS_DISCONTINUOUS = [
+    '#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\na.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:4,\nb.ts\n'
+    '#EXT-X-DISCONTINUITY-SEQUENCE:3\n#EXTINF:4,\nc.ts\n',
+    '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000\nok.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000\nmissing.m3u8\n',
+    '#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="a",NAME="x"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="a",NAME="y",URI="y.m3u8"\n'
+    '#EXT-X-STREAM-INF:BANDWIDTH=1000,CODECS="avc1.4d401f,mp4a.40.2",AUDIO="a"\nv.m3u8\n',
+]
+
 HLS_OPTIONS = [
     {},
     {'id': 'hls'},
@@ -209,15 +245,21 @@ def random_m3u8(rng):
 
 
 def hls_case(doc, options):
+    FETCHED.clear()
+    ie = IE_SPLIT if options.get('split') else IE
+
     def go():
-        formats, subtitles = IE._parse_m3u8_formats_and_subtitles(
+        formats, subtitles = ie._parse_m3u8_formats_and_subtitles(
             doc, M3U8_URL, ext=options.get('ext'), preference=options.get('preference'),
             quality=options.get('quality'), m3u8_id=options.get('id'), live=options.get('live', False))
         return result(formats, subtitles)
     out = run(go)
     if out is None:
         return None
-    return {'doc': doc, 'url': M3U8_URL, 'options': options, **({'result': out} if 'error' not in out else out)}
+    case = {'doc': doc, 'url': M3U8_URL, 'options': options, **({'result': out} if 'error' not in out else out)}
+    if options.get('split'):
+        case['playlists'] = dict(FETCHED)
+    return case
 
 
 # ---------------------------------------------------------------- DASH
@@ -733,6 +775,16 @@ def main():
                 out['m3u8'].append(case)
     for _ in range(500):
         case = hls_case(random_m3u8(rng), rng.choice(HLS_OPTIONS))
+        if case:
+            out['m3u8'].append(case)
+    for doc in HLS_HANDWRITTEN + HLS_DISCONTINUOUS:
+        for options in ({'split': True}, {'id': 'hls', 'split': True}, {'id': 'live', 'live': True, 'split': True}):
+            case = hls_case(doc, options)
+            if case:
+                out['m3u8'].append(case)
+    split_rng = random.Random(rng.random())
+    for _ in range(150):
+        case = hls_case(random_m3u8(split_rng), {**split_rng.choice(HLS_OPTIONS), 'split': True})
         if case:
             out['m3u8'].append(case)
 

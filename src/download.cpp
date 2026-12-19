@@ -1122,6 +1122,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
     std::optional<long long> last_sequence; /* HLS: the newest segment taken, to follow a live playlist. */
     bool growing = false;
     double target_duration = 0;
+    long long media_frags = 0; /* HLS: the playlist's media segments, all of them, as yt-dlp's total_frags. */
 
     auto read_hls = [&](long long skip) {
         std::string doc = utf8_ignore(fetch_body(media.url, kMaxPlaylistBytes));
@@ -1130,7 +1131,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         }
         HlsMediaPlaylist playlist;
         try {
-            playlist = parse_hls_media_playlist(doc, media.url, std::nullopt, skip);
+            playlist = parse_hls_media_playlist(doc, media.url, media.format_index, skip);
         } catch (const std::exception &e) {
             throw Error(MMRL_ERR_FETCH, std::string("cannot read the HLS playlist: ") + e.what());
         }
@@ -1140,6 +1141,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         }
         growing = live && !playlist.ended;
         target_duration = playlist.target_duration;
+        media_frags = playlist.media_frags;
         std::vector<FragmentSpec> out;
         for (HlsFragment &h : playlist.fragments) {
             FragmentSpec f;
@@ -1181,9 +1183,10 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         if (protocol == "ism" && !media.ism) throw Error(MMRL_ERR_UNSUPPORTED, "this Smooth Streaming format has no stream details");
     }
 
-    /* --test: only the first fragment, as yt-dlp's downloaders take it (HLS still counts them all). */
+    /* --test: only the first fragment, as yt-dlp's downloaders take it (HLS still counts them all,
+       those outside the --hls-split-discontinuity part too). */
     const bool test = (opt_.flags & MMRL_DOWNLOAD_TEST) != 0;
-    const std::size_t listed = list.size();
+    const std::size_t listed = protocol == "hls" ? static_cast<std::size_t>(media_frags) : list.size();
     if (test && list.size() > 1) list.resize(1);
     if (test) growing = false;
 

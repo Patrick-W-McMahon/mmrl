@@ -41,6 +41,11 @@ local function video(id)
     media[1] = { kind = "video", url = BASE .. "/hls/slow.m3u8", format_id = "hls", ext = "mp4", protocol = "hls",
       vcodec = "avc1.42001E", acodec = "mp4a.40.2", width = 640, height = 360, bitrate_kbps = 600 }
   end
+  if id == "hlsdisc" then
+    -- Three segments with a discontinuity after the first; only the part after it is the format.
+    media[1] = { kind = "video", url = BASE .. "/hls/disc.m3u8", format_id = "hls", format_index = 1, ext = "mp4",
+      protocol = "hls", vcodec = "avc1.42001E", acodec = "mp4a.40.2", width = 640, height = 360, bitrate_kbps = 600 }
+  end
   if id == "flaky" or id == "down" then
     -- The server answers 503 to the first 2 requests for flaky and to every request for down.
     media[1].url = BASE .. "/flaky/" .. (id == "flaky" and 2 or 99) .. "/" .. id .. ".mp4"

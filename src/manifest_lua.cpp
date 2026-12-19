@@ -172,6 +172,7 @@ bool push_media(lua_State *L, const ManifestFormat &f, DiscoverContext *context)
             lua_setfield(L, -2, "has_drm");
         }
     }
+    if (auto v = integer_field(fields, "format_index", 0, 1e15)) set_integer(L, "format_index", *v);
     if (auto v = url_field(fields, "manifest_url")) set_string(L, "manifest_url", *v);
     if (auto v = url_field(fields, "fragment_base_url")) set_string(L, "fragment_base_url", *v);
     if (auto container = string_field(fields, "container")) {

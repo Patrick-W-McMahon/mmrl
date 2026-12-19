@@ -120,6 +120,7 @@ Each entry in `media`:
 | `dynamic_range` | string, optional | `"SDR"`, `"HDR10"`, `"HDR10+"`, `"HDR12"`, `"HLG"` or `"DV"`. Video formats without it count as SDR. |
 | `has_drm` | boolean, optional | `true` for DRM-protected streams. MMRL lists them but never selects them. |
 | `manifest_url` | string, optional | The manifest the format came from, when `url` points elsewhere |
+| `format_index` | integer, optional | For `"hls"`: download only the part of the playlist after this many `#EXT-X-DISCONTINUITY` tags, counting from 0. `mmrl.m3u8_formats` sets it when the host asks for split playlists. |
 | `fragments` | list, optional | For `"dash"`, `"hls"` and `"ism"`: the pieces to download in order, each `{ url = ... }` or `{ path = ... }` with an optional `duration` in seconds. The manifest helpers fill this in for you. |
 | `fragment_base_url` | string, optional | What fragment `path`s are resolved against. Required when any fragment uses `path`. |
 | `container` | string, optional | yt-dlp's container hint, such as `"mp4_dash"` or `"webm_dash"` |
@@ -189,7 +190,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.ism_formats(text, url [, options])` | The same for a Smooth Streaming manifest. |
 | `mmrl.null` | A value that stands for JSON `null`. |
 
-The manifest helpers follow yt-dlp's `_extract_m3u8_formats`, `_extract_mpd_formats` and `_extract_ism_formats` and are checked against them. They take an `options` table with `id` (yt-dlp's `m3u8_id`, `mpd_id` or `ism_id`, used as the start of each format id), `ext` (HLS only), `preference`, `quality` and `live` (HLS only). They can only be called from `extract`. You fetch the manifest yourself, so you choose its headers:
+The manifest helpers follow yt-dlp's `_extract_m3u8_formats`, `_extract_mpd_formats` and `_extract_ism_formats` and are checked against them. They take an `options` table with `id` (yt-dlp's `m3u8_id`, `mpd_id` or `ism_id`, used as the start of each format id), `ext` (HLS only), `preference`, `quality` and `live` (HLS only). They can only be called from `extract`. You fetch the manifest yourself, so you choose its headers. When the host sets `hls_split_discontinuity` (`--hls-split-discontinuity`), `mmrl.m3u8_formats` fetches each media playlist a master playlist names, with no extra headers, and those fetches count toward the discovery's fetch limit. When the host sets `ignore_dynamic_mpd`, `mmrl.mpd_formats` finds no formats in a live DASH manifest.
 
 ```lua
 local r = mmrl.fetch(manifest_url, { require_ok = true })

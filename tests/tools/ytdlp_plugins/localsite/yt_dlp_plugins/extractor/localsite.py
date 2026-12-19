@@ -38,6 +38,11 @@ def video(vid):
         # Two segments: the second trickles the first time.
         formats = [{'url': f'{BASE}/hls/slow.m3u8', 'format_id': 'hls', 'ext': 'mp4', 'protocol': 'm3u8_native',
                     'vcodec': 'avc1.42001E', 'acodec': 'mp4a.40.2', 'width': 640, 'height': 360, 'tbr': 600}]
+    if vid == 'hlsdisc':
+        # Three segments with a discontinuity after the first; only the part after it is the format.
+        formats = [{'url': f'{BASE}/hls/disc.m3u8', 'format_id': 'hls', 'format_index': 1, 'ext': 'mp4',
+                    'protocol': 'm3u8_native', 'vcodec': 'avc1.42001E', 'acodec': 'mp4a.40.2', 'width': 640,
+                    'height': 360, 'tbr': 600}]
     if vid in ('flaky', 'down'):
         # The server answers 503 to the first 2 requests for flaky and to every request for down.
         formats[0]['url'] = f'{BASE}/flaky/{2 if vid == "flaky" else 99}/{vid}.mp4'

@@ -699,10 +699,40 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
     };
     const std::vector<std::string_view> lines = split_lines(doc);
 
+    /* yt-dlp's _extract_m3u8_playlist_indices: [None] unless --hls-split-discontinuity, when it is one index
+       for each #EXT-X-DISCONTINUITY plus one, read from the playlist itself or fetched from its URL. */
+    auto count_parts = [](std::string_view playlist) {
+        long long n = 1;
+        for (std::string_view line : split_lines(playlist)) n += starts_with(line, "#EXT-X-DISCONTINUITY") ? 1 : 0;
+        return n;
+    };
+    auto indices = [&](const std::optional<std::string> &url, std::optional<std::string_view> playlist) {
+        std::vector<std::optional<long long>> out;
+        if (!options.split_discontinuity) {
+            out.emplace_back();
+            return out;
+        }
+        long long n = 0;
+        if (playlist) {
+            n = count_parts(*playlist);
+        } else if (url) {
+            if (!options.fetch_playlist) throw std::runtime_error("cannot fetch m3u8 playlist information");
+            n = count_parts(options.fetch_playlist(*url));
+        }
+        for (long long i = 0; i < n; ++i) out.emplace_back(i);
+        return out;
+    };
+    /* join_nonempty leaves out index 0, as it does every falsy value. */
+    auto index_part = [](const std::optional<long long> &idx) {
+        return idx && *idx ? std::optional<std::string>(std::to_string(*idx)) : std::nullopt;
+    };
+    auto index_value = [](const std::optional<long long> &idx) { return idx ? Value::integer(*idx) : Value(); };
+
     if (doc.find("#EXT-X-TARGETDURATION") != std::string_view::npos) {
+        for (const auto &idx : indices(std::nullopt, doc)) {
         ManifestFormat f;
-        f.fields.set("format_id", Value::string(join_nonempty({options.id})));
-        f.fields.set("format_index", Value());
+        f.fields.set("format_id", Value::string(join_nonempty({options.id, index_part(idx)})));
+        f.fields.set("format_index", index_value(idx));
         f.fields.set("url", Value::string(m3u8_url));
         f.fields.set("ext", opt_string(options.ext));
         f.fields.set("protocol", Value::string("m3u8_native"));
@@ -710,6 +740,7 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
         f.fields.set("quality", opt_number(options.quality));
         f.fields.set("has_drm", Value::boolean(has_drm));
         result.formats.push_back(std::move(f));
+        }
         return result;
     }
 
@@ -759,11 +790,12 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
         const std::string *def = media.get("DEFAULT");
         const std::string *autoselect = media.get("AUTOSELECT");
         bool is_alternate = (def && *def == "NO") || (autoselect && *autoselect == "NO");
+        for (const auto &idx : indices(manifest_url, std::nullopt)) {
         HlsFormat hf;
         Value &f = hf.f.fields;
-        f.set("format_id", Value::string(join_nonempty({options.id, group_id, name})));
+        f.set("format_id", Value::string(join_nonempty({options.id, group_id, name, index_part(idx)})));
         f.set("format_note", Value::string(*name));
-        f.set("format_index", Value());
+        f.set("format_index", index_value(idx));
         f.set("url", Value::string(manifest_url));
         f.set("manifest_url", Value::string(m3u8_url));
         f.set("language", opt_string(media.opt("LANGUAGE")));
@@ -776,6 +808,7 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
         f.set("source_preference", is_audio && is_alternate ? Value::integer(-2) : Value());
         if (is_audio && !is_alternate) hf.audio_group_id = *group_id;
         formats.push_back(std::move(hf));
+        }
     }
 
     Attributes last;
@@ -791,6 +824,7 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
         else tbr = float_or_none(last.get("BANDWIDTH"), 1000);
         std::string manifest_url = format_url(strip(line));
 
+        for (const auto &idx : indices(manifest_url, std::nullopt)) {
         std::optional<std::string> middle;
         if (!options.live) {
             std::optional<std::string> stream_name;
@@ -807,8 +841,8 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
         }
         HlsFormat hf;
         Value &f = hf.f.fields;
-        f.set("format_id", Value::string(join_nonempty({options.id, middle})));
-        f.set("format_index", Value());
+        f.set("format_id", Value::string(join_nonempty({options.id, middle, index_part(idx)})));
+        f.set("format_index", index_value(idx));
         f.set("url", Value::string(manifest_url));
         f.set("manifest_url", Value::string(m3u8_url));
         f.set("tbr", opt_number(tbr));
@@ -904,6 +938,7 @@ ManifestResult parse_m3u8(std::string_view doc, const std::string &m3u8_url, con
             fields.set("url", Value::string(*progressive));
             http.f.fields = std::move(fields);
             formats.push_back(std::move(http));
+        }
         }
         last = Attributes{};
     }

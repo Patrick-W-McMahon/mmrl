@@ -451,7 +451,36 @@ int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
     }
     if (!parse_http_url(url)) return luaL_error(L, "%s: the manifest URL must be an absolute http(s) URL", name);
     if (!runtime_of(L)->context) return fail(L, MMRL_ERR_ADAPTER, "the manifest helpers can only be called during extract");
-    if (runtime_of(L)->context->ignore_dynamic_mpd) options.dynamic_mpd = false;
+    DiscoverContext *ctx = runtime_of(L)->context;
+    if (ctx->ignore_dynamic_mpd) options.dynamic_mpd = false;
+    if (ctx->hls_split_discontinuity) {
+        options.split_discontinuity = true;
+        /* The media playlists a master playlist names, which yt-dlp reads to count their parts. */
+        options.fetch_playlist = [ctx](const std::string &playlist_url) {
+            const std::string prefix = "Failed to download m3u8 playlist information: ";
+            if (!ctx->fetcher->fetch) throw std::runtime_error(prefix + "no fetch callback was given and this build has no built-in transport");
+            if (ctx->fetch_count >= ctx->limits->max_fetches) throw std::runtime_error(prefix + "fetch limit reached for this discovery");
+            std::optional<Url> parsed = parse_http_url(playlist_url);
+            if (!parsed) throw std::runtime_error(prefix + "not an http(s) URL: " + playlist_url);
+            parsed->has_fragment = false;
+            parsed->fragment.clear();
+            std::string target = wire_url(parsed->str());
+            mmrl_fetch_sink sink;
+            sink.max_bytes = ctx->limits->max_response_bytes;
+            ++ctx->fetch_count;
+            mmrl_status status = ctx->fetcher->fetch(ctx->fetcher->user_data, target.c_str(), &sink);
+            if (sink.overflow) throw std::runtime_error(prefix + "response from " + target + " is larger than the size limit");
+            if (status != MMRL_OK) {
+                throw std::runtime_error(prefix + "fetching " + target + " failed: " +
+                                         (sink.error.empty() ? std::string(mmrl_status_string(status)) : sink.error));
+            }
+            if (sink.status < 200 || sink.status > 299) {
+                throw std::runtime_error(prefix + "HTTP " + std::to_string(sink.status) + " from " +
+                                         (sink.final_url.empty() ? target : sink.final_url));
+            }
+            return std::move(sink.body);
+        };
+    }
     ManifestResult result;
     std::string message;
     try {

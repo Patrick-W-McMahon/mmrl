@@ -3,6 +3,7 @@
 
 #include "value.hpp"
 
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -61,6 +62,10 @@ struct ManifestOptions {
     std::optional<double> preference;
     std::optional<double> quality;
     bool live = false; /* HLS only: keep format ids that do not depend on bandwidth. */
+    /* HLS only (--hls-split-discontinuity): one format for each part of a playlist between #EXT-X-DISCONTINUITY tags.
+       fetch_playlist reads a media playlist a master playlist points at, and throws std::runtime_error when it can't. */
+    bool split_discontinuity = false;
+    std::function<std::string(const std::string &url)> fetch_playlist;
     bool dynamic_mpd = true; /* DASH only: false gives no formats for a manifest of type "dynamic" (--ignore-dynamic-mpd). */
 };
 

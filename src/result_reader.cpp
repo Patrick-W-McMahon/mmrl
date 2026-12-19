@@ -646,6 +646,8 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
                 bad(L, p, "must be \"http\", \"hls\", \"dash\" or \"ism\"");
             }
             m.protocol = std::move(protocol);
+        } else if (key == "format_index") {
+            m.format_index = expect_integer(L, p, 0, kMaxCount);
         } else if (key == "manifest_url") {
             m.manifest_url = expect_url(L, p);
         } else if (key == "fragment_base_url") {

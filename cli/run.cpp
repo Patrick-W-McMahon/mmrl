@@ -596,6 +596,7 @@ bool Runner::create_instance() {
         config.timeout_ms = static_cast<unsigned long>(*t * 1000);
     }
     if (const Value *d = param("dynamic_mpd"); d && !d->is_null() && !truthy(d)) config.ignore_dynamic_mpd = 1;
+    if (const Value *s = param("hls_split_discontinuity"); s && truthy(s)) config.hls_split_discontinuity = 1;
     if (mmrl_create(&config, &instance_) != MMRL_OK) {
         to_stderr(std::string("ERROR: ") + mmrl_last_create_error());
         return false;

@@ -137,7 +137,8 @@ struct DiscoverContext {
         std::shared_ptr<const IsmParams> ism;
     };
     std::vector<FragmentSet> fragment_sets;
-    bool ignore_dynamic_mpd = false; /* mmrl_config.ignore_dynamic_mpd. */
+    bool ignore_dynamic_mpd = false;      /* mmrl_config.ignore_dynamic_mpd. */
+    bool hls_split_discontinuity = false; /* mmrl_config.hls_split_discontinuity. */
 };
 
 constexpr std::size_t kMaxFragmentSets = 4096;
@@ -198,6 +199,7 @@ struct MediaCandidate {
     std::optional<std::string> manifest_url;
     std::optional<std::string> fragment_base_url;
     std::optional<std::string> container;
+    std::optional<long long> format_index; /* HLS: the part of the playlist between discontinuities to download (from 0). */
     std::shared_ptr<const FragmentList> fragments;
     std::shared_ptr<const IsmParams> ism;
 };
@@ -290,6 +292,7 @@ struct mmrl_instance {
     std::vector<std::unique_ptr<mmrl::Adapter>> adapters;
     std::unique_ptr<mmrl::Adapter> generic;
     bool ignore_dynamic_mpd = false;
+    bool hls_split_discontinuity = false;
     std::string last_error;
 };
 

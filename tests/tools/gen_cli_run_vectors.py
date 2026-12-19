@@ -42,6 +42,7 @@ FAILURES = {}  # Requests seen per /flaky/ path, for the case running now.
 # The hlsn video's playlist: five segments, the second fails once (for -N).
 PLAYLIST_N = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/n1.ts\n#EXTINF:10.0,\n/flaky/1/n2.ts\n#EXTINF:10.0,\n/media/n3.ts\n#EXTINF:10.0,\n/media/n4.ts\n#EXTINF:10.0,\n/media/n5.ts\n#EXT-X-ENDLIST\n'
 # The hlsslow video's playlist: the second segment trickles the first time (for --throttled-rate).
+PLAYLIST_DISC = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/d1.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:10.0,\n/media/d2.ts\n#EXTINF:10.0,\n/media/d3.ts\n#EXT-X-ENDLIST\n'
 PLAYLIST_SLOW = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/media/s1.ts\n#EXTINF:10.0,\n/slow/bigs2.ts\n#EXT-X-ENDLIST\n'
 PLAYLIST = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:10.0,\n/flaky/2/seg1.ts\n#EXTINF:10.0,\n/media/seg2.ts\n#EXTINF:10.0,\n/flaky/99/seg3.ts\n#EXT-X-ENDLIST\n'
 
@@ -57,8 +58,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self, head=False):
         name = self.path.rsplit('/', 1)[-1]
-        if self.path in ('/hls/play.m3u8', '/hls/n.m3u8', '/hls/slow.m3u8'):
-            body = {'/hls/play.m3u8': PLAYLIST, '/hls/n.m3u8': PLAYLIST_N, '/hls/slow.m3u8': PLAYLIST_SLOW}[self.path].encode()
+        if self.path in ('/hls/play.m3u8', '/hls/n.m3u8', '/hls/slow.m3u8', '/hls/disc.m3u8'):
+            body = {'/hls/play.m3u8': PLAYLIST, '/hls/n.m3u8': PLAYLIST_N, '/hls/slow.m3u8': PLAYLIST_SLOW,
+                    '/hls/disc.m3u8': PLAYLIST_DISC}[self.path].encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/vnd.apple.mpegurl')
             self.send_header('Content-Length', str(len(body)))
@@ -265,6 +267,8 @@ CASES = [
     (['--no-progress', '--throttled-rate', '100K', '--no-continue', V + 'slow'], {}),
     # Without --no-continue: yt-dlp would add the second try to the first one's part file (see the roadmap).
     (['--fixup', 'never', '--throttled-rate', '100K', V + 'hlsslow'], {}),
+    (['--fixup', 'never', V + 'hlsdisc'], {}),
+    (['--simulate', '--print', '%(format_index)s %(format_id)s', V + 'hlsdisc'], {}),
     # An HLS download that stays MPEG-TS needs no fixup; --fixup warn shows whether one is asked for.
     (['--hls-use-mpegts', '--fixup', 'warn', V + 'hlsn'], {}),
     (['--no-hls-use-mpegts', '--fixup', 'warn', V + 'hlsn'], {}),

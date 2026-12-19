@@ -126,6 +126,9 @@ typedef struct mmrl_config {
 
     /* Added in ABI 12. */
     int ignore_dynamic_mpd; /* Nonzero: mmrl.mpd_formats finds no formats in a live ("dynamic") DASH manifest, as --ignore-dynamic-mpd. */
+    int hls_split_discontinuity; /* Nonzero: mmrl.m3u8_formats makes one format for each part of a playlist between
+                                    #EXT-X-DISCONTINUITY tags, fetching the playlists a master playlist names, as
+                                    --hls-split-discontinuity. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */
