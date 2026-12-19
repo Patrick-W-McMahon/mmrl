@@ -132,6 +132,41 @@ bool global_init() {
 
 }  // namespace
 
+namespace {
+
+/* The family of a URL's host when it is an address written out: 4, 6, or 0 for a name. */
+int literal_family(std::string_view url) {
+    std::size_t start = url.find("://");
+    if (start == std::string_view::npos) return 0;
+    start += 3;
+    std::size_t end = url.find_first_of("/?#", start);
+    std::string_view authority = url.substr(start, end == std::string_view::npos ? std::string_view::npos : end - start);
+    const std::size_t at = authority.rfind('@');
+    if (at != std::string_view::npos) authority.remove_prefix(at + 1);
+    if (!authority.empty() && authority.front() == '[') return 6;
+    const std::size_t colon = authority.find(':');
+    if (colon != std::string_view::npos) authority = authority.substr(0, colon);
+    int parts = 0;
+    std::size_t i = 0;
+    while (i <= authority.size()) {
+        std::size_t dot = authority.find('.', i);
+        if (dot == std::string_view::npos) dot = authority.size();
+        const std::string_view part = authority.substr(i, dot - i);
+        if (part.empty() || part.size() > 3) return 0;
+        int value = 0;
+        for (char c : part) {
+            if (c < '0' || c > '9') return 0;
+            value = value * 10 + (c - '0');
+        }
+        if (value > 255) return 0;
+        ++parts;
+        i = dot + 1;
+    }
+    return parts == 4 ? 4 : 0;
+}
+
+}  // namespace
+
 bool builtin_transport_available() { return true; }
 bool builtin_transport_binds_source_address() { return true; }
 
@@ -204,6 +239,14 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     std::string bind_to;
     if (config->source_address) {
         const bool v6 = config->source_address->find(':') != std::string::npos;
+        /* libcurl's IPRESOLVE does not apply to an address written in the URL, so check it as yt-dlp does. */
+        const int family = literal_family(url);
+        if (family && family != (v6 ? 6 : 4)) {
+            const std::string want = v6 ? "6" : "4";
+            mmrl_fetch_sink_set_error(sink, ("No remote IPv" + want + " addresses available for connect. Can't use \"" +
+                                             *config->source_address + "\" as source address").c_str());
+            return MMRL_ERR_FETCH;
+        }
         curl_easy_setopt(h, CURLOPT_IPRESOLVE, v6 ? CURL_IPRESOLVE_V6 : CURL_IPRESOLVE_V4);
         /* An empty address binds to any (IPv4) address, as Python's bind(("", 0)). */
         if (!config->source_address->empty()) {

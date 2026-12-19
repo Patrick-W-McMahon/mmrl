@@ -363,7 +363,12 @@ int main() {
             expect_title(instance, "/t/peer", "200|" + g_base + "/peer|text/plain|-|127.0.0.1");
         } else {
             /* No IPv6 address for 127.0.0.1, and 192.0.2.1 (a documentation address) is not this machine's. */
+            std::fprintf(stderr, "source address %s\n", source);
             discover(instance, "/t/peer", MMRL_ERR_FETCH);
+            if (chosen == "::") {
+                CHECK(std::strstr(mmrl_last_error(instance),
+                                  "No remote IPv6 addresses available for connect. Can't use \"::\" as source address") != nullptr);
+            }
         }
         mmrl_destroy(instance);
 #endif
