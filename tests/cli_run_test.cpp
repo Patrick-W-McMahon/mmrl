@@ -366,7 +366,14 @@ std::string comparable(const std::string &line) {
 void compare_lines(const std::string &args, const char *stream, const Value &want_v,
                    const std::vector<std::string> &got) {
     std::vector<std::string> want;
-    for (const auto &l : want_v.items()) want.push_back(l.as_string());
+    for (const auto &l : want_v.items()) {
+#ifdef _WIN32
+        /* normalize() turned every backslash in the output into a slash, escapes such as \t included. */
+        want.push_back(replace_all(replace_all(l.as_string(), "\\\\", "/"), "\\", "/"));
+#else
+        want.push_back(l.as_string());
+#endif
+    }
     bool same = want.size() == got.size();
     for (std::size_t i = 0; same && i < want.size(); ++i) same = comparable(want[i]) == comparable(got[i]);
     if (!same) fail(args, std::string(stream) + "\n  want:\n" + show_lines(want) + "  got:\n" + show_lines(got));
