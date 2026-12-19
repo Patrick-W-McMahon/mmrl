@@ -567,6 +567,9 @@ private:
     std::deque<std::string> store_;
     std::vector<const char *> output_templates_, output_paths_, ppa_, sb_mark_, sb_remove_, remove_chapters_;
     std::vector<mmrl_metadata_action> c_actions_;
+    std::vector<mmrl_downloader_choice> downloaders_;
+    std::deque<std::vector<const char *>> downloader_arg_lists_; /* A deque, so the lists do not move. */
+    std::vector<mmrl_downloader_args> downloader_args_;
     std::map<std::string, std::vector<std::string>> exec_;
     std::optional<std::string> pending_format_error_;
     std::optional<bool> concat_playlist_; /* --concat-playlist: whether only multi_video playlists are joined. */
@@ -965,6 +968,27 @@ void Runner::build_options() {
     if (const Value *m = param("hls_use_mpegts"); m && !m->is_null()) download_.hls_use_mpegts = truthy(m) ? 1 : 0;
     download_.ffmpeg_log_level = flag("quiet") ? 1 : flag("verbose") ? 2 : 0;
     download_.force_keyframes_at_cuts = flag("force_keyframes_at_cuts") ? 1 : 0;
+    if (const Value *h = param("hls_prefer_native"); h && h->is_bool()) download_.hls_prefer_native = h->as_bool() ? 1 : 0;
+    if (const Value *eds = param("external_downloader"); eds && eds->is_object()) {
+        for (const auto &[proto, path] : eds->members()) {
+            if (path.is_string()) downloaders_.push_back({keep(proto), keep(path.as_string())});
+        }
+    }
+    download_.downloaders = downloaders_.empty() ? nullptr : downloaders_.data();
+    download_.downloader_count = downloaders_.size();
+    if (const Value *ea = param("external_downloader_args"); ea && ea->is_object()) {
+        for (const auto &[name, list] : ea->members()) {
+            std::vector<const char *> &args = downloader_arg_lists_.emplace_back();
+            if (list.is_array()) {
+                for (const Value &v : list.items()) {
+                    if (v.is_string()) args.push_back(keep(v.as_string()));
+                }
+            }
+            downloader_args_.push_back({keep(name), args.empty() ? nullptr : args.data(), args.size()});
+        }
+    }
+    download_.downloader_args = downloader_args_.empty() ? nullptr : downloader_args_.data();
+    download_.downloader_args_count = downloader_args_.size();
     if (std::optional<double> n = num_of(param("concurrent_fragment_downloads")); n && *n >= 1) {
         download_.concurrent_fragments = static_cast<unsigned int>(std::min(*n, 1024.0));
     }
@@ -1496,6 +1520,7 @@ void Runner::on_progress(const mmrl_progress &p) {
         to_screen("[download] Destination: " + file);
     }
     if (p.status == MMRL_PROGRESS_STARTED) return;
+    if (p.status == MMRL_PROGRESS_DOWNLOADING && p.external) return; /* yt-dlp shows nothing while ffmpeg runs. */
     if (p.status == MMRL_PROGRESS_FINISHED) {
         finished_line(true);
         return;

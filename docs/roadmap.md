@@ -263,15 +263,21 @@ Done, checked against yt-dlp's own output:
 - `--wait-for-video`: a video with no formats yet, such as a live stream that hasn't started, is waited for (until its release time, within the limits given) and then discovered again, with yt-dlp's messages; Ctrl+C tries again at once. Also in the C API as `keep_videos_without_media` in `mmrl_config` (ABI 13), which keeps such a video as a result instead of failing with `MMRL_ERR_NO_MEDIA`. A video with no formats now gives yt-dlp's "No video formats found!" error.
 - `--print-traffic`: each request and response is printed as Python's http.client prints it for yt-dlp (`send: b'GET ...'`, `reply: 'HTTP/1.1 200 OK\r\n'`, `header: Name: value`). Also in the C API as `traffic` and `traffic_user_data` in `mmrl_config` (ABI 14), for the built-in transport.
 - `--download-sections`: chapters matching a regex and time ranges (with `*`, `inf` and negative times counted from the end) are each downloaded as their own file with ffmpeg, cut as yt-dlp's FFmpegFD cuts them (`-ss`, `-t` and `-c copy`, or re-encoded with `--force-keyframes-at-cuts`), with `section_start`, `section_end`, `section_title` and `section_number` for the output template and yt-dlp's messages. A video whose adapter sets `section_start` or `section_end`, such as a clip, is cut the same way. Also in the C API: `hls_use_mpegts`, `ffmpeg_log_level` and `force_keyframes_at_cuts` in `mmrl_download_options` (ABI 15).
+- `--downloader` and `--downloader-args`, `--hls-prefer-native` and `--hls-prefer-ffmpeg`: each stream gets the downloader yt-dlp would pick. ffmpeg downloads what it is named for (by protocol, or `default`), HLS with `--hls-prefer-ffmpeg`, and live HLS and live DASH streams. Streams that all go to ffmpeg are read in one ffmpeg run, so nothing is left to merge. Arguments for `ffmpeg`, `ffmpeg_i1`, `ffmpeg_i`, `ffmpeg_o1` and `ffmpeg_o` go where yt-dlp puts them. `--download-sections` can now cut DASH formats too. Also in the C API: `downloaders`, `downloader_args` and `hls_prefer_native` in `mmrl_download_options`, and `external` in `mmrl_progress`, set while ffmpeg runs (ABI 16).
 
 Known differences from yt-dlp:
 
 - `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers. With WinHTTP, only the last request of a redirect chain is shown.
-- `--download-sections` shows ffmpeg's own messages only with `-v`. It can't cut DASH or Smooth Streaming formats or one part of an HLS playlist, which give "This format cannot be partially downloaded". ffmpeg gets the User-Agent header only, since mmrl's info has no `http_headers` yet (milestone 8), and `--proxy` is not passed to it.
+- When ffmpeg downloads, its own messages show only with `-v`. It gets the User-Agent header only, since mmrl's info has no `http_headers` yet (milestone 8), and `--proxy` is not passed to it.
+- `--download-sections` can't cut Smooth Streaming formats or one part of an HLS playlist, which give "This format cannot be partially downloaded". Such a stream also stays with mmrl's own downloader when ffmpeg would otherwise be picked.
+- `aria2c`, `curl`, `wget`, `axel` and `httpie` are accepted by `--downloader` but passed over, as yt-dlp passes over one that isn't installed, so mmrl downloads itself.
+- A live stream that yt-dlp gives to ffmpeg is downloaded by mmrl's own downloader, with a warning, when ffmpeg is not installed; yt-dlp stops with an error. Ctrl+C during a live ffmpeg download stops mmrl, where yt-dlp keeps what was downloaded.
+- mmrl's HLS downloader refuses SAMPLE-AES streams, where yt-dlp hands them to ffmpeg. An adapter's `m3u8` formats are treated as `m3u8_native`, so they go to ffmpeg only when picked as above.
+- A host can stop an ffmpeg download from its progress callback, which hears of the part file's size while ffmpeg runs; the `mmrl` command shows nothing then, as yt-dlp.
 - yt-dlp adds a request to report a bug to its "No video formats found!" error; mmrl leaves it out, since the adapter, not mmrl, found no formats.
 - With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
 
-Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--hls-prefer-native` and `--hls-prefer-ffmpeg`, and external downloaders and their arguments.
+Still to do: `aria2c`, `curl`, `wget`, `axel` and `httpie` as external downloaders.
 
 ### 8. Authentication and cookies
 

@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 15u
+#define MMRL_ABI_VERSION 16u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -517,10 +517,29 @@ typedef struct mmrl_progress {
     double elapsed;                          /* Seconds since this file started. */
     double speed;                            /* Bytes per second, or -1 when not known yet. */
     double eta;                              /* Seconds left, or -1 when not known. */
+    /*
+     * Added in ABI 16: 1 when ffmpeg does the download. downloaded_bytes is
+     * then the part file's size so far, and yt-dlp shows no progress line
+     * for it; the calls still let the host stop the download.
+     */
+    int external;
 } mmrl_progress;
 
 /* Called as a download goes, and once when each file finishes. Return nonzero to stop (MMRL_ERR_CANCELLED). */
 typedef int (*mmrl_progress_fn)(void *user_data, const mmrl_progress *progress);
+
+/* Added in ABI 16: one --downloader choice. */
+typedef struct mmrl_downloader_choice {
+    const char *protocol;   /* "default", "http", "ftp", "m3u8", "dash", "rtsp", "rtmp" or "mms" (yt-dlp's short names). */
+    const char *downloader; /* "native", "ffmpeg", or the name or path of another external downloader (see below). */
+} mmrl_downloader_choice;
+
+/* Added in ABI 16: one --downloader-args entry, already split into arguments. */
+typedef struct mmrl_downloader_args {
+    const char *name; /* "ffmpeg", "ffmpeg_i1", "ffmpeg_i", "ffmpeg_o1", "ffmpeg_o", another downloader's name, or "default". */
+    const char *const *args;
+    size_t arg_count;
+} mmrl_downloader_args;
 
 typedef struct mmrl_download_options {
     size_t struct_size;                 /* Set by mmrl_download_options_init. */
@@ -586,6 +605,21 @@ typedef struct mmrl_download_options {
     int hls_use_mpegts;          /* --hls-use-mpegts for an HLS stream: 1 yes, 0 no, -1 (the default) live streams only. */
     int ffmpeg_log_level;        /* 0: ffmpeg runs with -hide_banner; 1: also -loglevel quiet (-q); 2: -loglevel verbose (-v). */
     int force_keyframes_at_cuts; /* --force-keyframes-at-cuts: re-encode the section instead of copying the streams. */
+    /*
+     * Added in ABI 16. Which downloader takes each format, as yt-dlp's
+     * get_suitable_downloader picks it: "native" for MMRL's own, "ffmpeg"
+     * for one ffmpeg run (which also merges a format of several streams).
+     * Live HLS and live DASH go to ffmpeg unless "native" is chosen for
+     * them; when ffmpeg can't be found, MMRL downloads them itself with a
+     * warning. MMRL does not run the other external downloaders (aria2c,
+     * curl, wget, axel, httpie) yet, so it passes over them, as yt-dlp
+     * passes over one that is not installed.
+     */
+    const mmrl_downloader_choice *downloaders;    /* --downloader */
+    size_t downloader_count;
+    const mmrl_downloader_args *downloader_args;  /* --downloader-args */
+    size_t downloader_args_count;
+    int hls_prefer_native; /* 1: --hls-prefer-native, 0: --hls-prefer-ffmpeg, -1 (the default): neither. */
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);

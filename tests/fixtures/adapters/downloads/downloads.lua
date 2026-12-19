@@ -59,9 +59,10 @@ return {
       base.media = one("https://dl.example/dash/manifest.mpd", {
         protocol = "dash", fragment_base_url = "https://dl.example/dash/", fragments = { { path = "init.mp4" } } })
       base.section_start = 1
-    elseif case == "hls" or case == "sample-aes" then
-      local name = case == "hls" and "media.m3u8" or "sample-aes.m3u8"
+    elseif case == "hls" or case == "sample-aes" or case == "live-hls" then
+      local name = case == "sample-aes" and "sample-aes.m3u8" or "media.m3u8"
       base.media = one("https://dl.example/hls/" .. name, { protocol = "hls", ext = "mp4" })
+      if case == "live-hls" then base.live_status = "is_live" end
     elseif case == "dash" then
       base.media = one("https://dl.example/dash/manifest.mpd", {
         protocol = "dash", fragment_base_url = "https://dl.example/dash/",
@@ -71,9 +72,10 @@ return {
       base.media = one("https://dl.example/dash/manifest.mpd", {
         protocol = "dash", fragment_base_url = "https://dl.example/dash/",
         fragments = { { path = "init.mp4" }, { path = "gone.m4s" }, { path = "2.m4s" } } })
-    elseif case == "ism" then
+    elseif case == "ism" or case == "section-ism" then
       local media = mmrl.ism_formats(ISM, "https://dl.example/ism/v.ism/Manifest", { id = "mss" })
       base.media = media
+      if case == "section-ism" then base.section_start = 1 end
     else
       return nil
     end

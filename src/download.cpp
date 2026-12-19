@@ -65,6 +65,24 @@ std::string lower(std::string s) {
     return s;
 }
 
+/* yt-dlp's get_external_downloader: which downloader a name or path is ("ffmpeg", "aria2c", ...), or empty. */
+std::string external_downloader_name(const std::string &path) {
+    std::size_t cut = path.find_last_of("/\\");
+    std::string base = cut == std::string::npos ? path : path.substr(cut + 1);
+    std::size_t dot = base.rfind('.');
+    std::size_t lead = base.find_first_not_of('.');
+    if (dot != std::string::npos && lead != std::string::npos && dot > lead) base = base.substr(0, dot);
+    static const std::pair<const char *, const char *> kKinds[] = {
+        {"curl", "curl"}, {"axel", "axel"}, {"wget", "wget"}, {"aria2c", "aria2c"}, {"httpie", "http"}, {"ffmpeg", "ffmpeg"}};
+    for (const auto &[name, exe] : kKinds) {
+        if (base == name) return name;
+    }
+    for (const auto &[name, exe] : kKinds) {
+        if (base.find(exe) != std::string::npos) return name;
+    }
+    return {};
+}
+
 /* The last value of a response header (redirects can leave earlier ones). */
 std::optional<std::string> header(const mmrl_fetch_sink &sink, const char *name) {
     std::optional<std::string> found;
@@ -141,6 +159,9 @@ struct Options {
     int hls_use_mpegts = -1;                          /* --hls-use-mpegts, for ffmpeg */
     int ffmpeg_log_level = 0;                         /* -q / -v, for ffmpeg */
     bool force_keyframes_at_cuts = false;             /* --force-keyframes-at-cuts */
+    std::map<std::string, std::string> downloaders;   /* --downloader: short protocol name (or "default") to its value */
+    std::map<std::string, std::vector<std::string>> downloader_args; /* --downloader-args, names in lower case */
+    int hls_prefer_native = -1;                       /* --hls-prefer-native / --hls-prefer-ffmpeg */
 };
 
 /* Splits "TYPE:VALUE" (or "TYPE,TYPE:VALUE") as yt-dlp's -o and -P do; types not known make it untyped. */
@@ -210,6 +231,39 @@ Options read_options(const mmrl_download_options *in) {
     o.hls_use_mpegts = in->hls_use_mpegts;
     o.ffmpeg_log_level = in->ffmpeg_log_level;
     o.force_keyframes_at_cuts = in->force_keyframes_at_cuts != 0;
+    if (in->hls_prefer_native < -1 || in->hls_prefer_native > 1) throw Error(MMRL_ERR_INVALID_ARGUMENT, "hls_prefer_native must be -1, 0 or 1");
+    o.hls_prefer_native = in->hls_prefer_native;
+    if (in->downloader_count && !in->downloaders) throw Error(MMRL_ERR_INVALID_ARGUMENT, "downloaders is NULL but downloader_count is not 0");
+    for (std::size_t i = 0; i < in->downloader_count; ++i) {
+        const mmrl_downloader_choice &c = in->downloaders[i];
+        if (!c.protocol || !c.downloader || !is_valid_utf8(c.protocol) || !is_valid_utf8(c.downloader) || !*c.downloader) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "each downloaders entry needs a protocol and a downloader, in UTF-8");
+        }
+        static const char *const kProtocols[] = {"default", "http", "ftp", "m3u8", "dash", "rtsp", "rtmp", "mms"};
+        const std::string proto = lower(c.protocol);
+        if (std::find(std::begin(kProtocols), std::end(kProtocols), proto) == std::end(kProtocols)) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string("unknown downloaders protocol \"") + c.protocol + "\"");
+        }
+        if (lower(c.downloader) != "native" && external_downloader_name(c.downloader).empty()) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string("No such external downloader \"") + c.downloader + "\"");
+        }
+        o.downloaders[proto] = c.downloader;
+    }
+    if (in->downloader_args_count && !in->downloader_args) {
+        throw Error(MMRL_ERR_INVALID_ARGUMENT, "downloader_args is NULL but downloader_args_count is not 0");
+    }
+    for (std::size_t i = 0; i < in->downloader_args_count; ++i) {
+        const mmrl_downloader_args &a = in->downloader_args[i];
+        if (!a.name || !is_valid_utf8(a.name) || (a.arg_count && !a.args)) {
+            throw Error(MMRL_ERR_INVALID_ARGUMENT, "each downloader_args entry needs a name and its arguments");
+        }
+        std::vector<std::string> list;
+        for (std::size_t k = 0; k < a.arg_count; ++k) {
+            if (!a.args[k] || !is_valid_utf8(a.args[k])) throw Error(MMRL_ERR_INVALID_ARGUMENT, "downloader_args arguments must be UTF-8 strings");
+            list.emplace_back(a.args[k]);
+        }
+        o.downloader_args[lower(a.name)] = std::move(list);
+    }
     auto read_list = [](const char *const *items, std::size_t count, const char *what) {
         std::vector<std::string> out;
         if (count && !items) throw Error(MMRL_ERR_INVALID_ARGUMENT, std::string(what) + " is NULL but its count is not 0");
@@ -396,9 +450,11 @@ private:
     void fragments(const MediaCandidate &media, const std::string &filename, bool live);
 
 public:
-    /* yt-dlp's FFmpegFD: the streams of info, cut to its section, in one ffmpeg run. */
-    void ffmpeg_download(const std::vector<const MediaCandidate *> &streams, const Value &info, const std::string &filename,
-                         bool live);
+    /* yt-dlp's FFmpegFD: inputs in one ffmpeg run (several are merged), cut to info's section if it has one.
+       stream and streams are for the progress reports. */
+    void ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, const Value &info, const std::string &filename,
+                         bool live, std::size_t stream = 0, std::size_t streams = 1);
+    void warn(const std::string &line) const { say(line, MMRL_LOG_WARNING); }
 
 private:
 
@@ -1504,19 +1560,54 @@ bool wants_section(const Value &info) {
 bool ffmpeg_supports(const MediaCandidate &media) {
     if (media.has_drm) return false;
     if (media.protocol == "http" || media.protocol.empty()) return true;
+    if (media.protocol == "dash") return true; /* FFmpegFD is given the manifest. */
     return media.protocol == "hls" && !media.format_index;
 }
 
-void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &streams, const Value &info, const std::string &filename,
-                          bool live) {
+/* The downloaders MMRL has: its own (yt-dlp's HttpFD, HlsFD, DashSegmentsFD and IsmFD) and ffmpeg (FFmpegFD). */
+enum class Downloader { Native, FFmpeg };
+
+/* yt-dlp's shorten_protocol_name(protocol, simplify=True), the key --downloader is looked up by. */
+std::string short_protocol(const MediaCandidate &media) {
+    if (media.protocol == "hls") return "m3u8";
+    if (media.protocol == "dash" || media.protocol == "ism") return media.protocol;
+    return "http";
+}
+
+/* yt-dlp's _get_suitable_downloader, for one stream that is not cut to a section. */
+Downloader pick_downloader(const Options &o, const MediaCandidate &media, bool live, const std::function<bool()> &ffmpeg_ok) {
+    std::string ed;
+    auto it = o.downloaders.find(short_protocol(media));
+    if (it == o.downloaders.end()) it = o.downloaders.find("default");
+    if (it != o.downloaders.end()) ed = it->second;
+    const bool native = lower(ed) == "native";
+    /* aria2c, curl, wget, axel and httpie are passed over as if they were not installed. */
+    if (!ed.empty() && !native && external_downloader_name(ed) == "ffmpeg" && ffmpeg_supports(media) && ffmpeg_ok()) {
+        return Downloader::FFmpeg;
+    }
+    /* What ffmpeg cannot be given (DRM, or one part of an HLS playlist) stays with MMRL's own downloader. */
+    if (!ffmpeg_supports(media)) return Downloader::Native;
+    if (media.protocol == "dash" && live && !native) return Downloader::FFmpeg;
+    if (media.protocol == "hls") {
+        if (live) return Downloader::FFmpeg;
+        if (native || o.hls_prefer_native == 1) return Downloader::Native;
+        if (o.hls_prefer_native == 0) return Downloader::FFmpeg;
+    }
+    return Downloader::Native;
+}
+
+void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, const Value &info, const std::string &filename,
+                          bool live, std::size_t stream, std::size_t streams) {
     pp::Context c;
     c.log = [this](pp::Level level, const std::string &msg) {
         say(msg, level == pp::Level::Info ? MMRL_LOG_INFO : level == pp::Level::Warning ? MMRL_LOG_WARNING : MMRL_LOG_DEBUG);
     };
     c.run = [](const std::vector<std::string> &argv) { return run_process(argv); };
     c.tools = pp::find_tools(opt_.ffmpeg_location, c.run, c.log);
+    c.pp_args = opt_.downloader_args; /* --downloader-args, read as yt-dlp's ExternalFD reads them. */
 
-    begin(filename, 0, 1);
+    begin(filename, stream, streams);
+    progress_.external = 1;
     report(MMRL_PROGRESS_STARTED, true); /* report_destination */
     const bool no_part = (opt_.flags & MMRL_DOWNLOAD_NO_PART) != 0;
     const std::string tmpfilename = no_part ? filename : filename + ".part";
@@ -1539,8 +1630,9 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &streams, co
     const Value *requested = info.find("requested_formats");
     const bool multiple = requested && requested->is_array() && !requested->items().empty();
     std::string protocol;
-    for (std::size_t i = 0; i < streams.size(); ++i) {
-        const MediaCandidate &media = *streams[i];
+    pp::FFmpeg fd_args(c, "ffmpeg"); /* _configuration_args for FFmpegFD: main key and program are both "ffmpeg". */
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const MediaCandidate &media = *inputs[i];
         const Value *fmt = multiple && i < requested->items().size() ? &requested->items()[i] : &info;
         const std::string &url = media.url;
         const bool is_http = url.rfind("http://", 0) == 0 || url.rfind("https://", 0) == 0;
@@ -1566,11 +1658,15 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &streams, co
             args.insert(args.end(), {"-t", python_number(length)});
         }
         protocol = media.protocol;
+        /* ffmpeg could read past a live DASH manifest's newest segments without -re. */
+        if (protocol == "dash" && live) args.push_back("-re");
+        const std::vector<std::string> extra = fd_args.configuration_args("ffmpeg", {"_i" + std::to_string(i + 1), "_i"});
+        args.insert(args.end(), extra.begin(), extra.end());
         args.insert(args.end(), {"-i", url});
     }
     if (!(has_start || has_end) || !opt_.force_keyframes_at_cuts) args.insert(args.end(), {"-c", "copy"});
-    if (multiple) {
-        for (std::size_t i = 0; i < streams.size(); ++i) args.insert(args.end(), {"-map", std::to_string(i) + ":0"});
+    if (multiple || protocol == "dash") {
+        for (std::size_t i = 0; i < inputs.size(); ++i) args.insert(args.end(), {"-map", std::to_string(i) + ":0"});
     }
     if (opt_.flags & MMRL_DOWNLOAD_TEST) args.insert(args.end(), {"-fs", "10241"});
 
@@ -1604,11 +1700,27 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &streams, co
     } else {
         args.insert(args.end(), {"-f", ffmpeg_out_format(ext)});
     }
+    const std::vector<std::string> out_args = fd_args.configuration_args("ffmpeg", {"_o1", "_o", ""});
+    args.insert(args.end(), out_args.begin(), out_args.end());
     args.push_back(pp::ffmpeg_filename_argument(tmpfilename));
     say("ffmpeg command line: " + shell_quote(args), MMRL_LOG_DEBUG);
 
     real_download_ = true;
-    ProcessResult r = run_process(args);
+    const fs::path part_path = path_from_utf8(tmpfilename);
+    bool cancelled = false;
+    /* yt-dlp shows nothing while ffmpeg runs; the host still hears of the part file's size and can stop it. */
+    auto stop = [&]() {
+        progress_.downloaded_bytes = file_size_or_zero(part_path);
+        session_bytes_ = progress_.downloaded_bytes;
+        try {
+            report(MMRL_PROGRESS_DOWNLOADING, false);
+        } catch (const Cancelled &) {
+            cancelled = true;
+        }
+        return cancelled;
+    };
+    ProcessResult r = run_process(args, stop);
+    if (cancelled) throw Cancelled{};
     if (!r.started) throw Error(MMRL_ERR_DOWNLOAD, "ffmpeg could not be run");
     if (!r.err.empty()) say(r.err, MMRL_LOG_DEBUG); /* yt-dlp leaves ffmpeg's messages on the terminal. */
     if (r.exit_code != 0) throw Error(MMRL_ERR_DOWNLOAD, "ffmpeg exited with code " + std::to_string(r.exit_code));
@@ -1774,21 +1886,35 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
             return result;
         }
     }
-    if (wants_section(d.info)) {
-        /* get_suitable_downloader picks FFmpegFD for a section, and nothing else can cut one. */
-        std::vector<const MediaCandidate *> streams;
-        bool supported = true;
-        for (std::size_t i = 0; i < n; ++i) {
-            streams.push_back(&selection.candidates[d.streams[i]]);
-            if (!ffmpeg_supports(*streams.back())) supported = false;
+    std::vector<const MediaCandidate *> streams;
+    for (std::size_t i = 0; i < n; ++i) streams.push_back(&selection.candidates[d.streams[i]]);
+    std::optional<bool> ffmpeg_available;
+    auto ffmpeg_ok = [&]() {
+        if (!ffmpeg_available) {
+            pp::Runner run = [](const std::vector<std::string> &argv) { return run_process(argv); };
+            ffmpeg_available = pp::find_tools(options.ffmpeg_location, run, {}).available();
         }
-        pp::Runner run = [](const std::vector<std::string> &argv) { return run_process(argv); };
-        const bool available = pp::find_tools(options.ffmpeg_location, run, {}).available();
-        if (!supported || !available) {
+        return *ffmpeg_available;
+    };
+    auto all_supported = [&]() {
+        return std::all_of(streams.begin(), streams.end(), [](const MediaCandidate *m) { return ffmpeg_supports(*m); });
+    };
+    /* yt-dlp's get_suitable_downloader for the whole download: FFmpegFD when every stream picks it and one ffmpeg
+       run can read them all (can_merge_formats), else the one downloader they share, else none. */
+    std::vector<Downloader> picks;
+    for (const MediaCandidate *m : streams) picks.push_back(pick_downloader(options, *m, selection.live, ffmpeg_ok));
+    const bool one_ffmpeg_run = std::all_of(picks.begin(), picks.end(), [](Downloader p) { return p == Downloader::FFmpeg; }) &&
+                                all_supported() && ffmpeg_ok();
+    if (wants_section(d.info)) {
+        /* _get_suitable_downloader picks FFmpegFD for a section when it can, and nothing else can cut one. */
+        const bool available = ffmpeg_ok();
+        if (!all_supported() || !available) {
             throw Error(MMRL_ERR_UNSUPPORTED, std::string(available ? "This format cannot be partially downloaded"
                                                                     : "You have requested downloading the video partially, but ffmpeg is not installed") +
                                                   ". Aborting");
         }
+    }
+    if (wants_section(d.info) || one_ffmpeg_run) {
         result->needs_merge = false;
         std::error_code ec;
         if (!(options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES) && fs::exists(path_from_utf8(result->filename), ec)) {
@@ -1808,20 +1934,52 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
     }
     try {
         for (std::size_t i = 0; i < n; ++i) {
-            const MediaCandidate &media = selection.candidates[d.streams[i]];
+            const MediaCandidate &media = *streams[i];
             std::string name = result->filename;
+            const Value *requested = d.info.find("requested_formats");
+            const Value *format = requested && requested->type() == Value::Type::Array && i < requested->items().size()
+                                      ? &requested->items()[i]
+                                      : nullptr;
             if (n > 1) {
                 /* The stream's own ext and id, as the requested format lists them. */
                 std::string ext = media.ext ? *media.ext : d.ext, id = media.format_id;
-                const Value *requested = d.info.find("requested_formats");
-                if (requested && requested->type() == Value::Type::Array && i < requested->items().size()) {
-                    const Value &f = requested->items()[i];
-                    if (const Value *e = f.find("ext"); e && e->is_string()) ext = e->as_string();
-                    if (const Value *fid = f.find("format_id"); fid && fid->is_string()) id = fid->as_string();
+                if (format) {
+                    if (const Value *e = format->find("ext"); e && e->is_string()) ext = e->as_string();
+                    if (const Value *fid = format->find("format_id"); fid && fid->is_string()) id = fid->as_string();
                 }
                 name = stream_filename(result->filename, d.ext, ext, id);
             }
-            job.download_stream(media, name, i, n, selection.live, result->files);
+            Downloader use = picks[i];
+            if (use == Downloader::FFmpeg && !ffmpeg_ok() && selection.live) {
+                /* yt-dlp would fail here; MMRL's own downloader can still follow the stream. */
+                job.warn("Live streams are downloaded with ffmpeg, which is not installed. MMRL's own downloader will be used");
+                use = Downloader::Native;
+            }
+            if (use == Downloader::Native) {
+                job.download_stream(media, name, i, n, selection.live, result->files);
+                continue;
+            }
+            /* yt-dlp's dl() for one requested format: the download's info with that format's fields. */
+            Value info = d.info;
+            if (format) {
+                info.erase("requested_formats");
+                for (const auto &[k, v] : format->members()) info.set(k, v);
+            }
+            const fs::path path = path_from_utf8(name);
+            std::error_code ec;
+            if (fs::exists(path, ec)) {
+                if (options.flags & MMRL_DOWNLOAD_FORCE_OVERWRITES) {
+                    remove_quietly(path);
+                    remove_quietly(path_from_utf8(name + ".part"));
+                } else {
+                    job.begin(name, i, n);
+                    job.found(name);
+                    result->files.push_back(name);
+                    continue;
+                }
+            }
+            job.ffmpeg_download({&media}, info, name, selection.live, i, n);
+            result->files.push_back(name);
         }
     } catch (const Cancelled &) {
         throw Error(MMRL_ERR_CANCELLED, "the download was cancelled");
@@ -1907,6 +2065,7 @@ void mmrl_download_options_init(mmrl_download_options *options) {
     options->stall_timeout_ms = 20000;
     options->concurrent_fragments = 1;
     options->hls_use_mpegts = -1;
+    options->hls_prefer_native = -1;
 }
 
 mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selection *selection, size_t index,

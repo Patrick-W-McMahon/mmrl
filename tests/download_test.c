@@ -1594,7 +1594,7 @@ static buffer read_text(const char *path) {
 
 #ifndef _WIN32
 /* A stand-in for ffmpeg that writes its arguments to args.txt beside it and "cut" to its last argument. */
-static void write_fake_ffmpeg(const char *dir, int exit_code) {
+static void write_fake_ffmpeg(const char *dir, int exit_code, int delay) {
     char path[1024], script[1024];
     FILE *f;
     snprintf(path, sizeof path, "mkdir -p \"%s\"", dir);
@@ -1606,8 +1606,8 @@ static void write_fake_ffmpeg(const char *dir, int exit_code) {
              "printf '%%s\\n' \"$@\" > \"$(dirname \"$0\")/args.txt\"\n"
              "for last; do :; done\n"
              "printf cut > \"${last#file:}\"\n"
-             "exit %d\n",
-             exit_code);
+             "%s%d\n",
+             delay ? "exec sleep " : "exit ", delay ? delay : exit_code); /* exec: no child left holding ffmpeg's pipes. */
     f = fopen(path, "wb");
     CHECK(f != NULL);
     if (!f) return;
@@ -1636,17 +1636,28 @@ static void test_sections(void) {
         buffer got;
         snprintf(ok, sizeof ok, "%s/fake-ffmpeg-ok", MMRL_TEST_OUTPUT);
         snprintf(fail, sizeof fail, "%s/fake-ffmpeg-fail", MMRL_TEST_OUTPUT);
-        write_fake_ffmpeg(ok, 0);
-        write_fake_ffmpeg(fail, 3);
+        write_fake_ffmpeg(ok, 0, 0);
+        write_fake_ffmpeg(fail, 3, 0);
 
-        /* ffmpeg reads DASH manifests whole, so it can't cut one of MMRL's fragment lists. */
+        /* Smooth Streaming is not something ffmpeg is given, so it can't be cut. */
         o.ffmpeg_location = ok;
-        CHECK_STATUS(download("section-dash", &o, &d), MMRL_ERR_UNSUPPORTED);
+        CHECK_STATUS(download("section-ism", &o, &d), MMRL_ERR_UNSUPPORTED);
         CHECK(strcmp(mmrl_last_error(instance), "This format cannot be partially downloaded. Aborting") == 0);
         mmrl_download_free(d);
 
+        /* ffmpeg reads a DASH manifest itself, and takes its first stream. */
+        remove_outputs("Clip section-dash [section-dash].mp4");
+        CHECK_STATUS(download("section-dash", &o, &d), MMRL_OK);
+        mmrl_download_free(d);
+        snprintf(args, sizeof args, "%s/args.txt", ok);
+        got = read_text(args);
+        CHECK(got.data && strstr((const char *)got.data, "\n-ss\n1\n-i\nhttps://dl.example/dash/manifest.mpd\n-c\ncopy\n-map\n0:0\n") != NULL);
+        free(got.data);
+        remove_outputs("Clip section-dash [section-dash].mp4");
+
         remove_outputs("Clip section [section].mp4");
         reset_server();
+        memset(&log, 0, sizeof log);
         CHECK_STATUS(download("section", &o, &d), MMRL_OK);
         CHECK(srv.requests == 0); /* ffmpeg fetches the media itself. */
         CHECK(same_file("Clip section [section].mp4", (const unsigned char *)"cut", 3));
@@ -1685,6 +1696,132 @@ static void test_sections(void) {
 #endif
 }
 
+static void test_downloaders(void) {
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    mmrl_downloader_choice choice[2];
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+
+    /* A downloader yt-dlp has no name for is an error before anything runs. */
+    choice[0].protocol = "default";
+    choice[0].downloader = "nope";
+    o.downloaders = choice;
+    o.downloader_count = 1;
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strcmp(mmrl_last_error(instance), "No such external downloader \"nope\"") == 0);
+    choice[0].protocol = "ftps";
+    choice[0].downloader = "native";
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_INVALID_ARGUMENT);
+
+    /* aria2c and the others are passed over, as when they are not installed. */
+    choice[0].protocol = "default";
+    choice[0].downloader = "aria2c";
+    remove_outputs("Clip http [http].mp4");
+    reset_server();
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests > 0);
+    mmrl_download_free(d);
+    remove_outputs("Clip http [http].mp4");
+
+    /* Live HLS goes to ffmpeg; without it, MMRL's own downloader follows the stream. */
+    o.downloaders = NULL;
+    o.downloader_count = 0;
+    o.ffmpeg_location = MMRL_TEST_OUTPUT "/no-such-ffmpeg";
+    remove_outputs("Clip live-hls [live-hls].mp4");
+    reset_server();
+    CHECK_STATUS(download("live-hls", &o, &d), MMRL_OK);
+    CHECK(srv.requests > 0);
+    mmrl_download_free(d);
+    remove_outputs("Clip live-hls [live-hls].mp4");
+
+#ifndef _WIN32
+    {
+        char ok[1024], slow[1024], args[1100];
+        mmrl_downloader_args extra[2];
+        const char *in_args[] = {"-in-one"}, *out_args[] = {"-out", "x"};
+        buffer got;
+        snprintf(ok, sizeof ok, "%s/fake-ffmpeg-ok", MMRL_TEST_OUTPUT);
+        snprintf(slow, sizeof slow, "%s/fake-ffmpeg-slow", MMRL_TEST_OUTPUT);
+        snprintf(args, sizeof args, "%s/args.txt", ok);
+        write_fake_ffmpeg(ok, 0, 0);
+        write_fake_ffmpeg(slow, 0, 5);
+        o.ffmpeg_location = ok;
+
+        remove_outputs("Clip live-hls [live-hls].mp4");
+        reset_server();
+        CHECK_STATUS(download("live-hls", &o, &d), MMRL_OK);
+        CHECK(srv.requests == 0);
+        mmrl_download_free(d);
+        got = read_text(args);
+        CHECK(got.data && strstr((const char *)got.data, "\n-i\nhttps://dl.example/hls/media.m3u8\n") != NULL);
+        free(got.data);
+        remove_outputs("Clip live-hls [live-hls].mp4");
+
+        /* --hls-prefer-ffmpeg, with arguments for ffmpeg's first input and its output. */
+        extra[0].name = "ffmpeg_i1";
+        extra[0].args = in_args;
+        extra[0].arg_count = 1;
+        extra[1].name = "FFmpeg_o";
+        extra[1].args = out_args;
+        extra[1].arg_count = 2;
+        o.downloader_args = extra;
+        o.downloader_args_count = 2;
+        o.hls_prefer_native = 0;
+        remove_outputs("Clip hls [hls].mp4");
+        reset_server();
+        memset(&log, 0, sizeof log);
+        CHECK_STATUS(download("hls", &o, &d), MMRL_OK);
+        CHECK(srv.requests == 0 && log.finished == 1);
+        mmrl_download_free(d);
+        got = read_text(args);
+        CHECK(got.data && strstr((const char *)got.data, "\n-in-one\n-i\nhttps://dl.example/hls/media.m3u8\n") != NULL);
+        CHECK(got.data && strstr((const char *)got.data, "\n-out\nx\nfile:") != NULL);
+        free(got.data);
+        remove_outputs("Clip hls [hls].mp4");
+        o.downloader_args = NULL;
+        o.downloader_args_count = 0;
+
+        /* --downloader m3u8:native wins over --hls-prefer-ffmpeg. */
+        choice[0].protocol = "M3U8";
+        choice[0].downloader = "Native";
+        o.downloaders = choice;
+        o.downloader_count = 1;
+        reset_server();
+        CHECK_STATUS(download("hls", &o, &d), MMRL_OK);
+        CHECK(srv.requests > 0);
+        mmrl_download_free(d);
+        remove_outputs("Clip hls [hls].mp4");
+        o.hls_prefer_native = -1;
+
+        /* --downloader ffmpeg: one ffmpeg run reads both streams, so nothing is left to merge. */
+        choice[0].protocol = "default";
+        choice[0].downloader = "/usr/local/bin/ffmpeg.exe";
+        reset_server();
+        CHECK_STATUS(download("merge", &o, &d), MMRL_OK);
+        CHECK(srv.requests == 0);
+        CHECK(d && !mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 1);
+        if (d) remove_outputs(strrchr(mmrl_download_filename(d), '/') + 1);
+        mmrl_download_free(d);
+        got = read_text(args);
+        CHECK(got.data && strstr((const char *)got.data, "\n-i\nhttps://dl.example/files/video.bin\n") != NULL);
+        CHECK(got.data && strstr((const char *)got.data, "\n-i\nhttps://dl.example/files/audio.bin\n-c\ncopy\n-map\n0:0\n-map\n1:0\n") != NULL);
+        free(got.data);
+
+        /* The host hears of the part file while ffmpeg runs, and can stop it. */
+        o.ffmpeg_location = slow;
+        memset(&log, 0, sizeof log);
+        log.cancel_at = 2;
+        remove_outputs("Clip http [http].mp4");
+        CHECK_STATUS(download("http", &o, &d), MMRL_ERR_CANCELLED);
+        CHECK(log.calls == 2);
+        mmrl_download_free(d);
+        remove_outputs("Clip http [http].mp4");
+    }
+#endif
+}
+
 int main(void) {
     char dir[1024];
     mmrl_config config;
@@ -1719,6 +1856,7 @@ int main(void) {
     test_check_formats();
     test_extra_files();
     test_sections();
+    test_downloaders();
     make_real_media();
     if (have_ffmpeg) {
         test_postprocess_merge();
