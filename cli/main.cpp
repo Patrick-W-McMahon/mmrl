@@ -28,6 +28,11 @@
 #include <unistd.h>
 #endif
 
+#ifndef _WIN32
+// Declared at file scope so it names the C library's own variable.
+extern "C" char **environ;
+#endif
+
 namespace fs = std::filesystem;
 
 namespace {
@@ -108,7 +113,6 @@ struct EmptyDir {
 namespace {
 
 #ifndef _WIN32
-extern "C" char **environ;
 
 /*
  * --bidi-workaround as yt-dlp does it: bidiv, or else fribidi, reads each
