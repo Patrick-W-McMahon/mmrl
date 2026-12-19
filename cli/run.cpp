@@ -737,6 +737,13 @@ bool Runner::create_instance() {
     if (std::optional<double> t = num_of(param("socket_timeout")); t && *t > 0) {
         config.timeout_ms = static_cast<unsigned long>(*t * 1000);
     }
+    if (flag("nocheckcertificate")) config.no_check_certificate = 1;
+    for (auto [key, field] : {std::pair<const char *, const char **>{"source_address", &config.source_address},
+                              {"client_certificate", &config.client_certificate},
+                              {"client_certificate_key", &config.client_certificate_key},
+                              {"client_certificate_password", &config.client_certificate_password}}) {
+        if (const Value *v = param(key); v && v->is_string()) *field = keep(v->as_string());
+    }
     if (const Value *d = param("dynamic_mpd"); d && !d->is_null() && !truthy(d)) config.ignore_dynamic_mpd = 1;
     if (const Value *s = param("hls_split_discontinuity"); s && truthy(s)) config.hls_split_discontinuity = 1;
     config.keep_videos_without_media = 1; /* yt-dlp reports a video with no formats itself, or waits for it. */

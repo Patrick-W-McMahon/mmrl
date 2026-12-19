@@ -245,6 +245,21 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->keep_videos_without_media = config->keep_videos_without_media != 0;
         instance->transport.traffic = config->traffic;
         instance->transport.traffic_user_data = config->traffic_user_data;
+        instance->transport.verify_certificates = config->no_check_certificate == 0;
+        instance->transport.source_address = config_string(config->source_address, "source_address");
+        instance->transport.client_certificate = config_string(config->client_certificate, "client_certificate");
+        instance->transport.client_certificate_key =
+            config_string(config->client_certificate_key, "client_certificate_key");
+        instance->transport.client_certificate_password =
+            config_string(config->client_certificate_password, "client_certificate_password");
+        /* yt-dlp only loads a certificate when one is given; a key or a password alone does nothing. */
+        if (instance->transport.client_certificate && instance->transport.client_certificate->empty()) {
+            instance->transport.client_certificate.reset();
+        }
+        if (!instance->transport.client_certificate) {
+            instance->transport.client_certificate_key.reset();
+            instance->transport.client_certificate_password.reset();
+        }
         if (config->fetch) {
             instance->fetcher.fetch = config->fetch;
             instance->fetcher.user_data = config->fetch_user_data;
@@ -252,6 +267,10 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
             instance->fetcher.fetch = mmrl::builtin_fetch;
             instance->fetcher.user_data = &instance->transport;
             instance->fetcher.builtin = true;
+            if (instance->transport.source_address && !mmrl::builtin_transport_binds_source_address()) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT,
+                                  "the built-in WinHTTP transport cannot connect from a chosen source address");
+            }
         }
         instance->fetcher.cookies = std::make_shared<mmrl::CookieJar>();
         instance->fetcher.headers =

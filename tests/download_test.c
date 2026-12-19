@@ -1969,6 +1969,40 @@ static void test_external_downloaders(void) {
         o.update_time = -1;
     }
 
+    /* --source-address and --no-check-certificate reach curl, wget and aria2c as yt-dlp passes them. */
+    {
+        mmrl_instance *plain = instance;
+        mmrl_config config;
+        char adapters[1024];
+        static const char *const names[] = {"curl", "wget", "aria2c"};
+        static const char *const expected[] = {
+            "\n--interface\n10.0.0.5\n--insecure\n--\n",
+            "\n--bind-address\n10.0.0.5\n--no-check-certificate\n--\n",
+            "\n--interface\n10.0.0.5\n--check-certificate=false\n",
+        };
+        size_t k;
+        mmrl_config_init(&config);
+        snprintf(adapters, sizeof adapters, "%s/adapters/downloads", MMRL_TEST_FIXTURES);
+        config.adapter_dir = adapters;
+        config.disable_builtin_transport = 1;
+        config.disable_generic = 1;
+        config.fetch = fake_fetch;
+        config.source_address = "10.0.0.5";
+        config.no_check_certificate = 1;
+        CHECK_STATUS(mmrl_create(&config, &instance), MMRL_OK);
+        for (k = 0; instance && k < sizeof names / sizeof names[0]; ++k) {
+            snprintf(tool, sizeof tool, "%s/%s", dir, names[k]);
+            remove_outputs(file);
+            CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+            mmrl_download_free(d);
+            got = read_text(args);
+            CHECK(got.data && strstr((const char *)got.data, expected[k]) != NULL);
+            free(got.data);
+        }
+        mmrl_destroy(instance);
+        instance = plain;
+    }
+
     /* A failing program is an error with yt-dlp's message. */
     write_fake_tool(dir, "axel", "Axel 2.17.11", 4);
     snprintf(tool, sizeof tool, "%s/axel", dir);

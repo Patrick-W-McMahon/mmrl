@@ -104,6 +104,13 @@ struct TransportConfig {
     unsigned int max_redirects = 10;
     /* Downloads: give up when no data arrives for this long (and when connecting takes this long). 0: off. */
     unsigned long stall_timeout_ms = 0;
+    /* --no-check-certificate: false accepts any server certificate. */
+    bool verify_certificates = true;
+    /* --source-address, -4 and -6: the local address to connect from. Its family (IPv6 when it holds a
+       ":") also picks the server addresses tried, as yt-dlp's create_connection picks them. */
+    std::optional<std::string> source_address;
+    /* --client-certificate, --client-certificate-key and --client-certificate-password. */
+    std::optional<std::string> client_certificate, client_certificate_key, client_certificate_password;
     /* --print-traffic: each line of each request and response. */
     void (*traffic)(void *user_data, const char *line) = nullptr;
     void *traffic_user_data = nullptr;
@@ -142,6 +149,8 @@ void load_pending_cookies(const Fetcher &fetcher);
 
 /* True when this build has a built-in transport. */
 bool builtin_transport_available();
+/* Whether the built-in transport can connect from a chosen local address (WinHTTP cannot). */
+bool builtin_transport_binds_source_address();
 
 /* An mmrl_fetch_fn over the built-in transport. user_data is a TransportConfig. */
 mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sink);

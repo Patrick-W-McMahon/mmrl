@@ -1890,6 +1890,8 @@ void Job::external_download(const ExternalTool &tool, const MediaCandidate &medi
         opt_.rate_limit ? std::optional<std::string>(std::to_string(opt_.rate_limit)) : std::nullopt;
     const std::string retries = opt_.retries == UINT_MAX ? "inf" : std::to_string(opt_.retries);
     const std::optional<std::string> &proxy = inst_.transport.proxy;
+    const std::optional<std::string> &source_address = inst_.transport.source_address;
+    const bool nocheckcertificate = !inst_.transport.verify_certificates;
 
     std::vector<std::string> cmd;
     auto add = [&cmd](std::initializer_list<std::string> items) { cmd.insert(cmd.end(), items); };
@@ -1918,7 +1920,9 @@ void Job::external_download(const ExternalTool &tool, const MediaCandidate &medi
         if (ratelimit) add({"--limit-rate", *ratelimit});
         add({"--retry", retries == "inf" ? "2147483647" : retries});
         if (opt_.max_filesize) add({"--max-filesize", std::to_string(opt_.max_filesize)});
+        if (source_address) add({"--interface", *source_address});
         if (proxy) add({"--proxy", *proxy});
+        if (nocheckcertificate) add({"--insecure"});
     } else if (name == "axel") {
         add({tool.exe, "-o", tmpfilename});
         for (const auto &[k, v] : headers) add({"-H", k + ": " + v});
@@ -1929,7 +1933,9 @@ void Job::external_download(const ExternalTool &tool, const MediaCandidate &medi
         for (const auto &[k, v] : headers) add({"--header", k + ": " + v});
         if (ratelimit) add({"--limit-rate", *ratelimit});
         add({"--tries", retries == "inf" ? "0" : retries});
+        if (source_address) add({"--bind-address", *source_address});
         if (proxy && !proxy->empty()) add({"--execute", "http_proxy=" + *proxy, "--execute", "https_proxy=" + *proxy});
+        if (nocheckcertificate) add({"--no-check-certificate"});
     } else if (name == "aria2c") {
         add({tool.exe, "--no-conf", "--auto-save-interval=10", "--console-log-level=warn", "--summary-interval=0",
              "--download-result=hide", "--http-accept-gzip=true", "--file-allocation=none", "-x16", "-j16", "-s16",
@@ -1937,8 +1943,9 @@ void Job::external_download(const ExternalTool &tool, const MediaCandidate &medi
         add({"--load-cookies=" + write_cookies()});
         for (const auto &[k, v] : headers) add({"--header", k + ": " + v});
         if (ratelimit) add({"--max-overall-download-limit", *ratelimit});
+        if (source_address) add({"--interface", *source_address});
         if (proxy) add({"--all-proxy", *proxy});
-        add({"--check-certificate=true"}); /* --no-check-certificate is not acted on yet (milestone 8). */
+        add({std::string("--check-certificate=") + (nocheckcertificate ? "false" : "true")});
         if (opt_.update_time != -1) add({std::string("--remote-time=") + (opt_.update_time ? "true" : "false")});
         if (opt_.no_progress != -1) add({std::string("--show-console-readout=") + (opt_.no_progress ? "false" : "true")});
         add({std::string("--remove-control-file=") + (continuedl ? "false" : "true")});

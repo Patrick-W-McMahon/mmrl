@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <functional>
 #include <fstream>
 #include <iterator>
 #include <string>
@@ -121,6 +122,8 @@ std::string response(int status, const char *reason, const std::string &extra_he
            "Content-Length: " + std::to_string(body.size()) + "\r\nConnection: close\r\n\r\n" + body;
 }
 
+std::string g_peer; /* The address the request came from. The server takes one request at a time. */
+
 void handle(socket_t s) {
     Request req;
     if (!read_request(s, req)) return;
@@ -128,6 +131,8 @@ void handle(socket_t s) {
     std::string out;
     if (p == "/hello") {
         out = response(200, "OK", "Content-Type: text/html; charset=utf-8\r\nX-Multi: a\r\nX-Multi: b\r\n", "hello world");
+    } else if (p == "/peer") {
+        out = response(200, "OK", "Content-Type: text/plain\r\n", g_peer);
     } else if (p == "/redirect") {
         out = response(302, "Found", "Location: /hello\r\n", "");
     } else if (p == "/redirect-file") {
@@ -162,8 +167,12 @@ void handle(socket_t s) {
 
 void serve(socket_t listener) {
     while (!g_stop.load()) {
-        socket_t client = accept(listener, nullptr, nullptr);
+        sockaddr_in from;
+        socklen_t from_len = sizeof from;
+        socket_t client = accept(listener, reinterpret_cast<sockaddr *>(&from), &from_len);
         if (client == kBadSocket) continue;
+        char text[INET_ADDRSTRLEN] = {0};
+        g_peer = inet_ntop(AF_INET, &from.sin_addr, text, sizeof text) ? text : "?";
         if (!g_stop.load()) handle(client);
 #ifdef _WIN32
         shutdown(client, SD_SEND);
@@ -203,7 +212,8 @@ long find_line(const Traffic &t, std::size_t from, const std::string &prefix) {
 }
 
 mmrl_instance *create(const char *adapters, unsigned long timeout_ms, std::size_t max_response_bytes,
-                      Traffic *traffic = nullptr) {
+                      Traffic *traffic = nullptr, const std::function<void(mmrl_config &)> &tweak = nullptr,
+                      mmrl_status expected = MMRL_OK) {
     std::string dir = std::string(MMRL_TEST_FIXTURES) + "/" + adapters;
     mmrl_config config;
     mmrl_config_init(&config);
@@ -217,9 +227,10 @@ mmrl_instance *create(const char *adapters, unsigned long timeout_ms, std::size_
         config.traffic = on_traffic;
         config.traffic_user_data = traffic;
     }
+    if (tweak) tweak(config);
     mmrl_instance *instance = nullptr;
     mmrl_status status = mmrl_create(&config, &instance);
-    if (status != MMRL_OK) {
+    if (status != expected) {
         std::fprintf(stderr, "mmrl_create failed: %s: %s\n", mmrl_status_string(status), mmrl_last_create_error());
         ++failures;
     }
@@ -331,6 +342,42 @@ int main() {
             CHECK(find_line(traffic, 0, "reply: 'HTTP/1.1 302 Found\\r\\n'") > first);
             CHECK(find_line(traffic, 0, "send: b'GET /hello HTTP/1.1\\r\\n") > first);
             CHECK(find_line(traffic, 0, "reply: 'HTTP/1.1 200 OK\\r\\n'") >= 0);
+            mmrl_destroy(instance);
+        }
+    }
+
+    /* --source-address, -4 and -6: the request leaves from that address, and only server addresses of its
+       family are tried. WinHTTP cannot choose the address, so the instance is not made there. */
+    for (const char *source : {"127.0.0.1", "0.0.0.0", "::", "192.0.2.1"}) {
+        const std::string chosen = source;
+        auto bind_to = [&](mmrl_config &config) { config.source_address = chosen.c_str(); };
+#ifdef _WIN32
+        instance = create("adapters/transport", 10000, 64 * 1024, nullptr, bind_to, MMRL_ERR_INVALID_ARGUMENT);
+        CHECK(instance == nullptr);
+        CHECK(std::strstr(mmrl_last_create_error(), "cannot connect from a chosen source address") != nullptr);
+        mmrl_destroy(instance);
+#else
+        instance = create("adapters/transport", 10000, 64 * 1024, nullptr, bind_to);
+        if (!instance) continue;
+        if (chosen == "127.0.0.1" || chosen == "0.0.0.0") {
+            expect_title(instance, "/t/peer", "200|" + g_base + "/peer|text/plain|-|127.0.0.1");
+        } else {
+            /* No IPv6 address for 127.0.0.1, and 192.0.2.1 (a documentation address) is not this machine's. */
+            discover(instance, "/t/peer", MMRL_ERR_FETCH);
+        }
+        mmrl_destroy(instance);
+#endif
+    }
+    {
+        /* Not checking certificates, and a client certificate, change nothing for plain http. */
+        const std::string cert = std::string(MMRL_TEST_FIXTURES) + "/no-such-client.pem";
+        instance = create("adapters/transport", 10000, 64 * 1024, nullptr, [&](mmrl_config &config) {
+            config.no_check_certificate = 1;
+            config.client_certificate = "";
+            config.client_certificate_key = cert.c_str();
+        });
+        if (instance) {
+            expect_title(instance, "/t/hello", "200|" + g_base + "/hello|text/html|a, b|hello world");
             mmrl_destroy(instance);
         }
     }

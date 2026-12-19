@@ -349,9 +349,23 @@ Known differences from yt-dlp:
 - Profile folders are searched in name order, where yt-dlp follows the order the file system lists them in.
 - A `Local State` file that is not valid JSON fails with a different message.
 
+#### 8g. Certificates and the source address (done)
+
+- `--no-check-certificate` accepts any server certificate. As in yt-dlp, connections use TLS 1.2 or later.
+- `--client-certificate`, `--client-certificate-key` and `--client-certificate-password` give the server a client certificate: a PEM file with its key, or a key file of its own, encrypted or not. A certificate that cannot be loaded fails with yt-dlp's "Unable to load client certificate".
+- `--source-address`, `-4` and `-6` connect from that address, and only server addresses of its family are tried, as yt-dlp's `create_connection` tries them.
+- curl, wget and aria2c are given these settings with yt-dlp's arguments (`--interface`, `--bind-address`, `--insecure`, `--no-check-certificate`, `--check-certificate=false`).
+- In the C API (ABI 22): `no_check_certificate`, `source_address`, `client_certificate`, `client_certificate_key` and `client_certificate_password` in `mmrl_config`.
+- Checked against yt-dlp: 11 runs of both against local HTTPS servers with a self-signed certificate and with a required client certificate (each one succeeds or fails as yt-dlp does), and new transport and downloader checks for the source address and the arguments.
+
+Known differences from yt-dlp:
+
+- The Windows build (WinHTTP) cannot choose the source address, so `--source-address`, `-4` and `-6` stop with an error there. On Windows a client certificate is a PKCS#12 (`.pfx`) file, or a PEM certificate installed with its key in your Personal certificate store; a separate key file cannot be used.
+- A missing certificate file fails with "Unable to load client certificate", where yt-dlp reports an unexpected FileNotFoundError, and only on an https request. Connection errors keep libcurl's or Windows' wording.
+
 #### Still to come in milestone 8
 
-- Client certificates, `--no-check-certificate` and `--source-address`.
+- `--legacy-server-connect`, `--enable-file-urls` and `--geo-verification-proxy`.
 
 ### 9. Site coverage and updates
 

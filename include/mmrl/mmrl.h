@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 21u
+#define MMRL_ABI_VERSION 22u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -143,6 +143,18 @@ typedef struct mmrl_config {
        It may be called from several threads at once while fragments download. */
     void (*traffic)(void *user_data, const char *line);
     void *traffic_user_data;
+
+    /* Added in ABI 22. All for the built-in transport. */
+    int no_check_certificate;  /* Nonzero: accept any server certificate, as --no-check-certificate. */
+    const char *source_address; /* The local IP address to connect from, as --source-address ("0.0.0.0" for -4,
+                                   "::" for -6). Only server addresses of its family are tried. The WinHTTP
+                                   transport cannot do this: mmrl_create fails with MMRL_ERR_INVALID_ARGUMENT. */
+    const char *client_certificate;          /* A PEM file with the client certificate, and its key unless
+                                                client_certificate_key names another. On Windows (WinHTTP): a
+                                                PKCS#12 file, or a PEM certificate whose key is installed in the
+                                                user's Personal store; a separate key file cannot be used. */
+    const char *client_certificate_key;      /* Its private key file, when it is not in client_certificate. */
+    const char *client_certificate_password; /* The key's password, when it is encrypted. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

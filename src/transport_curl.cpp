@@ -133,6 +133,7 @@ bool global_init() {
 }  // namespace
 
 bool builtin_transport_available() { return true; }
+bool builtin_transport_binds_source_address() { return true; }
 
 mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sink) {
     const auto *config = static_cast<const TransportConfig *>(user_data);
@@ -193,6 +194,33 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     if (!own_encoding) curl_easy_setopt(h, CURLOPT_ACCEPT_ENCODING, "");
     curl_easy_setopt(h, CURLOPT_USERAGENT, config->user_agent.c_str());
     if (config->proxy) curl_easy_setopt(h, CURLOPT_PROXY, config->proxy->c_str()); /* "" turns proxies off. */
+    /* TLS as yt-dlp's make_ssl_context sets it up: TLS 1.2 or later, and only the server's name checked
+       against its certificate when certificates are checked at all. */
+    curl_easy_setopt(h, CURLOPT_SSLVERSION, static_cast<long>(CURL_SSLVERSION_TLSv1_2));
+    if (!config->verify_certificates) {
+        curl_easy_setopt(h, CURLOPT_SSL_VERIFYPEER, 0L);
+        curl_easy_setopt(h, CURLOPT_SSL_VERIFYHOST, 0L);
+    }
+    std::string bind_to;
+    if (config->source_address) {
+        const bool v6 = config->source_address->find(':') != std::string::npos;
+        curl_easy_setopt(h, CURLOPT_IPRESOLVE, v6 ? CURL_IPRESOLVE_V6 : CURL_IPRESOLVE_V4);
+        /* An empty address binds to any (IPv4) address, as Python's bind(("", 0)). */
+        if (!config->source_address->empty()) {
+            bind_to = "host!" + *config->source_address;
+            curl_easy_setopt(h, CURLOPT_INTERFACE, bind_to.c_str());
+        }
+    }
+    if (config->client_certificate) {
+        curl_easy_setopt(h, CURLOPT_SSLCERTTYPE, "PEM");
+        curl_easy_setopt(h, CURLOPT_SSLCERT, config->client_certificate->c_str());
+        /* With no key file, the key is read from the certificate file, as load_cert_chain reads it. */
+        curl_easy_setopt(h, CURLOPT_SSLKEY,
+                         (config->client_certificate_key ? *config->client_certificate_key : *config->client_certificate).c_str());
+        if (config->client_certificate_password) {
+            curl_easy_setopt(h, CURLOPT_KEYPASSWD, config->client_certificate_password->c_str());
+        }
+    }
     curl_easy_setopt(h, CURLOPT_HTTPHEADER, headers.get());
     curl_easy_setopt(h, CURLOPT_ERRORBUFFER, error);
     curl_easy_setopt(h, CURLOPT_WRITEFUNCTION, on_body);
@@ -217,6 +245,11 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     if (transfer.write_failed) {
         if (sink->writer) return sink->write_status != MMRL_OK ? sink->write_status : MMRL_ERR_FETCH;
         return sink->overflow ? MMRL_ERR_LIMIT : MMRL_ERR_OUT_OF_MEMORY;
+    }
+    if (rc == CURLE_SSL_CERTPROBLEM) {
+        /* yt-dlp's message when load_cert_chain fails. */
+        mmrl_fetch_sink_set_error(sink, "Unable to load client certificate");
+        return MMRL_ERR_FETCH;
     }
     if (rc != CURLE_OK) {
         mmrl_fetch_sink_set_error(sink, error[0] ? error : curl_easy_strerror(rc));

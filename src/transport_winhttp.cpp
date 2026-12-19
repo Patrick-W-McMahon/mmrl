@@ -14,11 +14,15 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <wincrypt.h>
 #include <winhttp.h>
 
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <memory>
 #include <mutex>
 #include <new>
@@ -26,6 +30,9 @@
 #include <thread>
 #include <vector>
 
+#ifndef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3
+#define WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3 0x00002000
+#endif
 #ifndef WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
 #define WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY 4
 #endif
@@ -160,7 +167,87 @@ void add_host_line(std::string &block, const std::string &host) {
 
 }  // namespace
 
+namespace {
+
+struct CertDeleter {
+    void operator()(PCCERT_CONTEXT c) const {
+        if (c) CertFreeCertificateContext(c);
+    }
+};
+struct StoreDeleter {
+    void operator()(HCERTSTORE s) const {
+        if (s) CertCloseStore(s, 0);
+    }
+};
+using CertPtr = std::unique_ptr<const CERT_CONTEXT, CertDeleter>;
+using StorePtr = std::unique_ptr<void, StoreDeleter>;
+
+/*
+ * The client certificate for --client-certificate. Windows keeps private keys in its own stores, so a PEM
+ * certificate is looked up in the user's Personal store, where its key must be installed, and a PKCS#12
+ * file (.pfx or .p12) is opened with the password. A separate key file cannot be used here.
+ */
+CertPtr load_client_certificate(const TransportConfig &config, StorePtr &keep_store) {
+    std::ifstream in(std::filesystem::path(widen(*config.client_certificate)), std::ios::binary);
+    if (!in) return nullptr;
+    const std::string data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const std::size_t begin = data.find("-----BEGIN CERTIFICATE-----");
+    if (begin != std::string::npos) {
+        if (config.client_certificate_key && *config.client_certificate_key != *config.client_certificate) return nullptr;
+        const std::size_t end_marker = data.find("-----END CERTIFICATE-----", begin);
+        if (end_marker == std::string::npos) return nullptr;
+        const std::string block = data.substr(begin, end_marker + 25 - begin);
+        DWORD size = 0;
+        if (!CryptStringToBinaryA(block.c_str(), static_cast<DWORD>(block.size()), CRYPT_STRING_BASE64HEADER, nullptr,
+                                  &size, nullptr, nullptr)) {
+            return nullptr;
+        }
+        std::vector<BYTE> der(size);
+        if (!CryptStringToBinaryA(block.c_str(), static_cast<DWORD>(block.size()), CRYPT_STRING_BASE64HEADER, der.data(),
+                                  &size, nullptr, nullptr)) {
+            return nullptr;
+        }
+        CertPtr given(CertCreateCertificateContext(X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, der.data(), size));
+        if (!given) return nullptr;
+        StorePtr store(CertOpenStore(CERT_STORE_PROV_SYSTEM_W, 0, 0,
+                                     CERT_SYSTEM_STORE_CURRENT_USER | CERT_STORE_READONLY_FLAG, L"MY"));
+        if (!store) return nullptr;
+        CertPtr installed(CertFindCertificateInStore(store.get(), X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, 0,
+                                                     CERT_FIND_EXISTING, given.get(), nullptr));
+        if (!installed) return nullptr;
+        DWORD key_size = 0;
+        if (!CertGetCertificateContextProperty(installed.get(), CERT_KEY_PROV_INFO_PROP_ID, nullptr, &key_size)) {
+            return nullptr;
+        }
+        keep_store = std::move(store);
+        return installed;
+    }
+    CRYPT_DATA_BLOB blob;
+    blob.cbData = static_cast<DWORD>(data.size());
+    blob.pbData = reinterpret_cast<BYTE *>(const_cast<char *>(data.data()));
+    if (!PFXIsPFXBlob(&blob)) return nullptr;
+    const std::wstring password = config.client_certificate_password ? widen(*config.client_certificate_password) : L"";
+    StorePtr store(PFXImportCertStore(&blob, password.c_str(), PKCS12_NO_PERSIST_KEY));
+    if (!store) return nullptr;
+    PCCERT_CONTEXT found = nullptr;
+    while ((found = CertEnumCertificatesInStore(store.get(), found)) != nullptr) {
+        DWORD key_size = 0;
+        if (CertGetCertificateContextProperty(found, CERT_KEY_CONTEXT_PROP_ID, nullptr, &key_size) ||
+            CertGetCertificateContextProperty(found, CERT_KEY_PROV_INFO_PROP_ID, nullptr, &key_size) ||
+            CertGetCertificateContextProperty(found, CERT_NCRYPT_KEY_HANDLE_PROP_ID, nullptr, &key_size)) {
+            CertPtr chosen(CertDuplicateCertificateContext(found));
+            CertFreeCertificateContext(found);
+            keep_store = std::move(store);
+            return chosen;
+        }
+    }
+    return nullptr;
+}
+
+}  // namespace
+
 bool builtin_transport_available() { return true; }
+bool builtin_transport_binds_source_address() { return false; }
 
 mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sink) {
     const auto *config = static_cast<const TransportConfig *>(user_data);
@@ -196,6 +283,12 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         if (!own_encoding) {
             DWORD decompression = WINHTTP_DECOMPRESSION_FLAG_ALL;
             WinHttpSetOption(session.get(), WINHTTP_OPTION_DECOMPRESSION, &decompression, sizeof decompression); /* Windows 8.1+. */
+        }
+        /* TLS 1.2 or later, as yt-dlp asks of Python's ssl module. Older Windows without TLS 1.3 takes 1.2 alone. */
+        DWORD protocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
+        if (!WinHttpSetOption(session.get(), WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols, sizeof protocols)) {
+            protocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;
+            WinHttpSetOption(session.get(), WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols, sizeof protocols);
         }
         DWORD redirects = config->max_redirects;
         WinHttpSetOption(session.get(), WINHTTP_OPTION_MAX_HTTP_AUTOMATIC_REDIRECTS, &redirects, sizeof redirects);
@@ -234,6 +327,23 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         DWORD response_timeout = static_cast<DWORD>(timeout);
         WinHttpSetOption(request.get(), WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &response_timeout, sizeof response_timeout);
         WinHttpSetTimeouts(request.get(), timeout, timeout, timeout, timeout);
+        /* Set on plain http requests too, for a redirect to https; there the call does nothing. */
+        if (!config->verify_certificates) {
+            DWORD ignore = SECURITY_FLAG_IGNORE_UNKNOWN_CA | SECURITY_FLAG_IGNORE_CERT_DATE_INVALID |
+                           SECURITY_FLAG_IGNORE_CERT_CN_INVALID | SECURITY_FLAG_IGNORE_CERT_WRONG_USAGE;
+            WinHttpSetOption(request.get(), WINHTTP_OPTION_SECURITY_FLAGS, &ignore, sizeof ignore);
+        }
+        StorePtr client_store;
+        CertPtr client_cert;
+        if (config->client_certificate) {
+            client_cert = load_client_certificate(*config, client_store);
+            if (!client_cert) {
+                mmrl_fetch_sink_set_error(sink, "Unable to load client certificate");
+                return MMRL_ERR_FETCH;
+            }
+            WinHttpSetOption(request.get(), WINHTTP_OPTION_CLIENT_CERT_CONTEXT, const_cast<CERT_CONTEXT *>(client_cert.get()),
+                             sizeof(CERT_CONTEXT));
+        }
         Watchdog watchdog(request, config->stall_timeout_ms ? 0 : config->timeout_ms);
         auto fail = [&](const char *step) {
             if (watchdog.fired()) {

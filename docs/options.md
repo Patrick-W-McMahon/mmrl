@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 225 same, 26 differ, 31 not yet, 10 not planned.
+Of 292 options: 227 same, 31 differ, 24 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -59,11 +59,11 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | --- | --- | --- |
 | `--proxy` | Same |  |
 | `--socket-timeout` | Same |  |
-| `--source-address` | Not yet | Read and checked; requests do not bind an address yet (milestone 8). |
+| `--source-address` | Differs | As yt-dlp with the libcurl transport, and passed to curl, wget and aria2c. The Windows (WinHTTP) build cannot choose the address and stops with an error. |
 | `--impersonate` | Not planned | Read and checked; mmrl does not imitate a browser's TLS (see the roadmap). |
 | `--list-impersonate-targets` | Not planned | Lists no targets: mmrl does not imitate a browser's TLS. |
-| `-4`, `--force-ipv4` | Not yet | Read and checked; requests do not bind an address yet (milestone 8). |
-| `-6`, `--force-ipv6` | Not yet | Read and checked; requests do not bind an address yet (milestone 8). |
+| `-4`, `--force-ipv4` | Differs | As yt-dlp with the libcurl transport, and passed to curl, wget and aria2c. The Windows (WinHTTP) build cannot choose the address and stops with an error. |
+| `-6`, `--force-ipv6` | Differs | As yt-dlp with the libcurl transport, and passed to curl, wget and aria2c. The Windows (WinHTTP) build cannot choose the address and stops with an error. |
 | `--enable-file-urls` | Not yet | Read and checked; file:// URLs are not opened yet (milestone 8). |
 
 ## Geo-restriction
@@ -250,7 +250,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | --- | --- | --- |
 | `--encoding` | Differs | UTF-8, ASCII, Latin-1 and Windows-1252, with their usual aliases; any other encoding is written as UTF-8. |
 | `--legacy-server-connect` | Not yet | Read and checked (milestone 8). |
-| `--no-check-certificates` | Not yet | Read and checked; certificates are always checked for now (milestone 8). |
+| `--no-check-certificates` | Same | Also passed to curl, wget and aria2c. |
 | `--prefer-insecure`, `--prefer-unsecure` | Not yet | Read and checked (milestone 9, with the adapters that offer it). |
 | `--user-agent` | Same |  |
 | `--referer` | Same |  |
@@ -315,9 +315,9 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--ap-username` | Not yet | Read and checked (milestone 8). |
 | `--ap-password` | Not yet | Read and checked (milestone 8). |
 | `--ap-list-mso` | Not yet | Lists no providers yet (milestone 8). |
-| `--client-certificate` | Not yet | Read and checked (milestone 8). |
-| `--client-certificate-key` | Not yet | Read and checked (milestone 8). |
-| `--client-certificate-password` | Not yet | Read and checked (milestone 8). |
+| `--client-certificate` | Differs | A PEM file, as yt-dlp. On Windows the certificate must be installed with its key in your Personal store, or be a PKCS#12 (.pfx) file. |
+| `--client-certificate-key` | Differs | As yt-dlp; on Windows a separate key file cannot be used. |
+| `--client-certificate-password` | Same | On Windows it opens a PKCS#12 file. |
 
 ## Post-Processing Options
 
