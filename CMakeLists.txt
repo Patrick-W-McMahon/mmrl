@@ -85,6 +85,7 @@ set(MMRL_SOURCES
     src/url.cpp
     src/cookies.cpp
     src/fetch.cpp
+    src/headers.cpp
     src/netrc.cpp
     src/login.cpp
     src/traffic.cpp

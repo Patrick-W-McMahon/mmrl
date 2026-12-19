@@ -125,6 +125,9 @@ Each entry in `media`:
 | `fragments` | list, optional | For `"dash"`, `"hls"` and `"ism"`: the pieces to download in order, each `{ url = ... }` or `{ path = ... }` with an optional `duration` in seconds. The manifest helpers fill this in for you. |
 | `fragment_base_url` | string, optional | What fragment `path`s are resolved against. Required when any fragment uses `path`. |
 | `container` | string, optional | yt-dlp's container hint, such as `"mp4_dash"` or `"webm_dash"` |
+| `http_headers` | table, optional | Headers this format's media needs, name to value, such as `{ Referer = page_url }`. They go over the host's headers for every download of the format. The same rules as `mmrl.fetch` headers apply, and `Cookie` is refused: the cookies a site sets are kept and sent by MMRL. |
+
+A video can have `http_headers` too, in the same form: a format with none of its own takes the video's, as in yt-dlp.
 
 These fields feed format sorting, which works like yt-dlp's `-S`. Leave out what the site does not say; MMRL ranks formats by resolution, codecs and bitrates without them.
 

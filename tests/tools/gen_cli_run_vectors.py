@@ -84,6 +84,27 @@ class Handler(BaseHTTPRequestHandler):
             if not head:
                 self.wfile.write(body)
             return
+        if self.path == '/need':
+            # Some of the request's headers, for --add-header, --referer and --user-agent.
+            ua = self.headers.get('User-Agent', '-')
+            body = '|'.join([self.headers.get('X-Need', '-'), self.headers.get('Referer', '-'),
+                             self.headers.get('Accept-Language', '-'),
+                             'browser' if ua.startswith('Mozilla/5.0 ') else ua]).encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/plain')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            if not head:
+                self.wfile.write(body)
+            return
+        if self.path.startswith('/hdrmedia/'):
+            # Served only with the format's header: X-Format for hd, the video's X-Video for sd.
+            want = ('X-Format', 'f1') if name == 'hd.mp4' else ('X-Video', 'v1')
+            if self.headers.get(want[0]) != want[1]:
+                self.send_response(403)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
         if self.path.startswith('/count/'):
             # How many times this path was asked for in the case running now, for --wait-for-video.
             FAILURES[self.path] = FAILURES.get(self.path, 0) + 1
@@ -121,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
                     pass
                 self.close_connection = True
                 return
-        if not self.path.startswith(('/media/', '/subs/', '/img/', '/flaky/', '/slow/')) or name == 'none.mp4':
+        if not self.path.startswith(('/media/', '/subs/', '/img/', '/flaky/', '/slow/', '/hdrmedia/')) or name == 'none.mp4':
             self.send_response(404)
             self.send_header('Content-Length', '0')
             self.end_headers()
@@ -189,6 +210,14 @@ CASES = [
     (['--cookies', 'c.txt', '-u', 'alice', '-p', 's3cret', '--no-progress', M + 'm1'], {'c.txt': MCOOKIES}),
     (['--cookies', 'c.txt', '-j', V + 'a'], {'c.txt': MCOOKIES}),
     (['--cookies', 'c.txt', '--print', '%(cookies)s', '-s', '-u', 'alice', '-p', 's3cret', M + 'm1'], {'c.txt': COOKIES}),
+    # Request headers (milestone 8d): the video's and a format's own, the defaults, and the options.
+    (['-j', V + 'hdr'], {}),
+    (['--no-progress', V + 'hdr'], {}),
+    (['--no-progress', '-f', 'sd', V + 'hdr'], {}),
+    (['--write-info-json', '--skip-download', V + 'hdr'], {}),
+    (['--print', 'title', V + 'needhdr'], {}),
+    (['--add-header', 'X-Need:yes', '--referer', 'http://localhost:18765/ref', '--print', 'title', V + 'needhdr'], {}),
+    (['--user-agent', 'Tester/1.0', '--add-header', 'accept-language: fr', '-j', V + 'needhdr'], {}),
     (['--no-progress', V + 'a'], {}),
     (['--newline', V + 'a'], {}),
     (['-q', V + 'a'], {}),
@@ -453,6 +482,19 @@ def normalize(text, d):
     return out
 
 
+def same_agent(v):
+    """Every User-Agent in http_headers, as the output's lines have it."""
+    if isinstance(v, dict):
+        h = v.get('http_headers')
+        if isinstance(h, dict) and 'User-Agent' in h:
+            h['User-Agent'] = 'UA'
+        for x in v.values():
+            same_agent(x)
+    elif isinstance(v, list):
+        for x in v:
+            same_agent(x)
+
+
 def run_case(args, setup):
     d = tempfile.mkdtemp(prefix='mmrl-vec-')
     FAILURES.clear()
@@ -490,11 +532,8 @@ def run_case(args, setup):
                     if isinstance(obj, dict):
                         obj.pop('epoch', None)
                         obj.pop('_version', None)
-                        # Request headers come with milestone 8 (yt-dlp's User-Agent is random per run).
-                        obj.pop('http_headers', None)
-                        for f in obj.get('formats') or []:
-                            if isinstance(f, dict):
-                                f.pop('http_headers', None)
+                        # yt-dlp's User-Agent is random per run.
+                        same_agent(obj)
                         # yt-dlp's geo bypass key in unclean entries; mmrl does no geo bypass.
                         for e in obj.get('entries') or []:
                             if isinstance(e, dict):

@@ -16,7 +16,9 @@ return {
       headers = { ["X-Two"] = "2", ["X-One"] = "1", ["Content-Type"] = "application/x-www-form-urlencoded" },
     })
     expect(r.status, 200, "status")
-    expect(r.body, "POST\nContent-Type: application/x-www-form-urlencoded\nX-One: 1\nX-Two: 2\n\na=1&b=2", "echoed request")
+    -- The instance's headers (mmrl_set_http_headers; a User-Agent by default) follow the request's own.
+    expect((r.body:gsub("User%-Agent: mmrl/[^\n]*\n", "User-Agent: UA\n")),
+           "POST\nContent-Type: application/x-www-form-urlencoded\nX-One: 1\nX-Two: 2\nUser-Agent: UA\n\na=1&b=2", "echoed request")
     expect(r.content_type, "text/html", "content_type")
     expect(r.headers["content-type"], "Text/HTML; charset=utf-8", "raw content-type")
     expect(r.headers["x-multi"], "a, b", "repeated headers")

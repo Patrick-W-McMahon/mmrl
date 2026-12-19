@@ -59,20 +59,26 @@ std::string string_field(const Value &format, const char *key) {
     return v && v->is_string() ? v->as_string() : std::string();
 }
 
-/* yt-dlp's _calc_headers gives each format a "cookies" field, when the jar has
-   any for its URL. It comes before the "format" field that is filled in later. */
-void add_format_cookies(mmrl_instance &instance, std::vector<FormatEntry> &formats) {
-    if (!instance.fetcher.cookies) return;
-    load_pending_cookies(instance.fetcher);
-    if (instance.fetcher.cookies->empty()) return;
+/* yt-dlp's _calc_headers gives each format a "cookies" field, when the jar has any for its
+   URL, and then its "http_headers". Both come before the "format" field that is filled in later. */
+void add_request_fields(mmrl_instance &instance, const mmrl_result &result, std::vector<FormatEntry> &formats) {
+    if (instance.fetcher.cookies) load_pending_cookies(instance.fetcher);
+    const bool any_cookies = instance.fetcher.cookies && !instance.fetcher.cookies->empty();
     for (FormatEntry &e : formats) {
-        const std::string url = string_field(e.format, "url");
-        if (url.empty()) continue;
-        const std::string field = cookies_field(instance.fetcher.cookies->cookies_for_url(url));
-        if (field.empty()) continue;
         auto &members = e.format.members();
-        auto at = std::find_if(members.begin(), members.end(), [](const auto &m) { return m.first == "format"; });
-        members.insert(at, {"cookies", Value::string(field)});
+        auto before_format = [&] {
+            return std::find_if(members.begin(), members.end(), [](const auto &m) { return m.first == "format"; });
+        };
+        const std::string url = string_field(e.format, "url");
+        if (any_cookies && !url.empty()) {
+            const std::string field = cookies_field(instance.fetcher.cookies->cookies_for_url(url));
+            if (!field.empty()) members.insert(before_format(), {"cookies", Value::string(field)});
+        }
+        Value headers = Value::object();
+        for (auto &[name, value] : format_request_headers(instance.fetcher, result.candidates[e.candidate])) {
+            headers.set(name, Value::string(value));
+        }
+        members.insert(before_format(), {"http_headers", std::move(headers)});
     }
 }
 
@@ -207,7 +213,7 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     sort.prefer_free = (options.flags & MMRL_SELECT_PREFER_FREE) != 0;
     sort.force = (options.flags & MMRL_SELECT_SORT_FORCE) != 0;
     std::vector<FormatEntry> sorted = sorted_format_entries(result, sort);
-    add_format_cookies(instance, sorted);
+    add_request_fields(instance, result, sorted);
     if (sorted.empty()) throw Error(MMRL_ERR_NO_FORMAT, "no video formats found");
 
     /* yt-dlp's _check_formats: each format is tested once, and a format already tested is not tested again. */
@@ -544,7 +550,7 @@ mmrl_status mmrl_sorted_formats_json(mmrl_instance *instance, const mmrl_result 
             sort.force = (options->flags & MMRL_SELECT_SORT_FORCE) != 0;
         }
         std::vector<mmrl::FormatEntry> sorted = mmrl::sorted_format_entries(*result, sort);
-        mmrl::add_format_cookies(*instance, sorted);
+        mmrl::add_request_fields(*instance, *result, sorted);
         mmrl::Value formats = mmrl::Value::array();
         for (const mmrl::FormatEntry &e : sorted) formats.push(e.format);
         std::string json;

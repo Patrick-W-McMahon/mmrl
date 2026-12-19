@@ -107,6 +107,28 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
         if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0) return mmrl_fetch_sink_write(sink, playlist.data(), playlist.size());
         return MMRL_OK;
     }
+    if (u == std::string(BASE) + "/need") {
+        /* As the generator's server: some of the request's headers. */
+        auto h = [&](const char *n) { const char *v = request_header(sink, n); return std::string(v ? v : "-"); };
+        const std::string ua = h("User-Agent");
+        const std::string body = h("X-Need") + "|" + h("Referer") + "|" + h("Accept-Language") + "|" +
+                                 (ua.rfind("Mozilla/5.0 ", 0) == 0 ? "browser" : ua);
+        mmrl_fetch_sink_set_status(sink, 200);
+        mmrl_fetch_sink_add_header(sink, "Content-Type", "text/plain");
+        mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(body.size()).c_str());
+        if (std::strcmp(mmrl_fetch_sink_method(sink), "HEAD") != 0) return mmrl_fetch_sink_write(sink, body.data(), body.size());
+        return MMRL_OK;
+    }
+    if (u.rfind(std::string(BASE) + "/hdrmedia/", 0) == 0) {
+        /* As the generator's server: served only with the format's header. */
+        const char *want = name == "hd.mp4" ? "X-Format" : "X-Video";
+        const char *got = request_header(sink, want);
+        if (!got || std::string(got) != (name == "hd.mp4" ? "f1" : "v1")) {
+            mmrl_fetch_sink_set_status(sink, 403);
+            mmrl_fetch_sink_add_header(sink, "Content-Length", "0");
+            return MMRL_OK;
+        }
+    }
     static const std::string count = std::string(BASE) + "/count/";
     if (u.compare(0, count.size(), count) == 0) {
         /* How many times this URL was asked for in the case running now, for --wait-for-video. */
@@ -156,7 +178,7 @@ mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
         }
     }
     bool served = false;
-    for (const char *dir : {"/media/", "/subs/", "/img/", "/flaky/", "/slow/"}) {
+    for (const char *dir : {"/media/", "/subs/", "/img/", "/flaky/", "/slow/", "/hdrmedia/"}) {
         for (const char *host : {BASE, "http://127.0.0.1:18765"}) {
             const std::string prefix = std::string(host) + dir;
             if (u.compare(0, prefix.size(), prefix) == 0) served = true;
@@ -242,6 +264,16 @@ int fake_shell(const std::string &cmd, std::string &out) {
 }
 
 /* json.dumps(sort_keys=True) sorts by code point, as UTF-8 bytes do. */
+/* Every User-Agent in http_headers, as the output's lines have it. */
+void same_agent(Value &v) {
+    if (v.is_object()) {
+        if (Value *h = v.find("http_headers"); h && h->is_object() && h->find("User-Agent")) h->set("User-Agent", Value::string("UA"));
+        for (auto &m : v.members()) same_agent(m.second);
+    } else if (v.is_array()) {
+        for (Value &x : v.items()) same_agent(x);
+    }
+}
+
 Value sorted_keys(const Value &v) {
     if (v.is_array()) {
         Value out = Value::array();
@@ -348,14 +380,14 @@ void fail(const std::string &args, const std::string &what) {
  * A JSON line in a form both sides can be compared in: keys sorted, numbers
  * compared by value (an adapter's 127 and an extractor's 127.0 are the
  * same), and without what mmrl leaves out on purpose: yt-dlp's private
- * "__" fields and http_headers (see the 7b notes in docs/roadmap.md).
+ * "__" fields (see the 7b notes in docs/roadmap.md).
  */
 void canonical(const Value &v, std::string &out) {
     switch (v.type()) {
     case Value::Type::Object: {
         std::vector<std::pair<std::string, const Value *>> members;
         for (const auto &m : v.members()) {
-            if (m.first.compare(0, 2, "__") == 0 || m.first == "http_headers") continue;
+            if (m.first.compare(0, 2, "__") == 0) continue;
             members.emplace_back(m.first, &m.second);
         }
         std::sort(members.begin(), members.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
@@ -551,13 +583,8 @@ int main() {
                     if (obj.is_object()) {
                         obj.erase("epoch");
                         obj.erase("_version");
-                        /* Request headers come with milestone 8, as in the generator. */
-                        obj.erase("http_headers");
-                        if (Value *formats = obj.find("formats"); formats && formats->is_array()) {
-                            for (Value &f : formats->items()) {
-                                if (f.is_object()) f.erase("http_headers");
-                            }
-                        }
+                        /* The User-Agent, as in the generator (yt-dlp's is random per run). */
+                        same_agent(obj);
                     }
                     text = mmrl::python_json(sorted_keys(obj));
                     for (const auto &d : dirs) text = replace_all(text, d, "{DIR}");

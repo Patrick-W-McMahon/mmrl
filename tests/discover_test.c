@@ -1016,6 +1016,39 @@ static mmrl_instance *login_instance(const char *username, const char *password,
     return instance;
 }
 
+/* mmrl_set_http_headers: checked, title-cased, and listed on each format of a selection. */
+static void test_http_headers(void) {
+    mmrl_instance *instance = create("adapters/catalog", NULL, NULL, NULL);
+    mmrl_result *result = NULL;
+    mmrl_selection *selection = NULL;
+    const char *good[] = {"x-api-key", "  1234 ", "accept-language", "fr", "X-API-KEY", "5678"};
+    const char *host[] = {"Host", "evil.example"};
+    const char *cookie[] = {"Cookie", "a=b"};
+    const char *broken[] = {"X-Bad", "a\r\nb"};
+    const char *badname[] = {"X Bad", "1"};
+    if (!instance) return;
+    CHECK_STATUS(mmrl_set_http_headers(instance, host, 1), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(strstr(mmrl_last_error(instance), "transport sets itself") != NULL);
+    CHECK_STATUS(mmrl_set_http_headers(instance, cookie, 1), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_set_http_headers(instance, broken, 1), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_set_http_headers(instance, badname, 1), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_set_http_headers(instance, NULL, 1), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_set_http_headers(instance, good, 3), MMRL_OK);
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/formats", &result), MMRL_OK);
+    if (result) {
+        CHECK_STATUS(mmrl_select_formats(instance, result, NULL, &selection), MMRL_OK);
+        if (selection) {
+            const char *json = mmrl_selection_json(selection);
+            /* The default User-Agent first, then the names title-cased; the later X-Api-Key wins. */
+            CHECK(json && strstr(json, "\"http_headers\": {\"User-Agent\": \"mmrl/") != NULL);
+            CHECK(json && strstr(json, "\"X-Api-Key\": \"5678\", \"Accept-Language\": \"fr\"}") != NULL);
+            mmrl_selection_free(selection);
+        }
+        mmrl_result_free(result);
+    }
+    mmrl_destroy(instance);
+}
+
 static void test_login(void) {
     mmrl_result *result = NULL;
     mmrl_login_options login;
@@ -1086,6 +1119,7 @@ int main(void) {
     test_format_selection();
     test_version();
     test_login();
+    test_http_headers();
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

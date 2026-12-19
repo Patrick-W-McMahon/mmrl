@@ -550,6 +550,7 @@ private:
     Clock::time_point last_report_{};
     unsigned long long session_bytes_ = 0; /* Fetched in this call, for speed and the rate limit. */
     std::optional<Clock::time_point> throttle_start_; /* --throttled-rate: since when the speed is below it. */
+    const HeaderList *stream_headers_ = nullptr;       /* The http_headers of the format being downloaded. */
 };
 
 mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::string, std::string>> &request_headers,
@@ -562,9 +563,13 @@ mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::
     parsed->has_fragment = false;
     parsed->fragment.clear();
     std::string target = wire_url(parsed->str());
-    sink.request_headers = request_headers;
-    sink.request_headers.emplace_back("Accept-Encoding", "identity");
-    std::sort(sink.request_headers.begin(), sink.request_headers.end());
+    /* HttpFD and the fragment downloaders: HTTPHeaderDict({'Accept-Encoding': 'identity'}, info['http_headers']),
+       then the request's own (a Range, say). */
+    HeaderList headers{{"Accept-Encoding", "identity"}};
+    if (stream_headers_) header_update(headers, *stream_headers_);
+    header_update(headers, request_headers);
+    std::sort(headers.begin(), headers.end());
+    sink.request_headers = std::move(headers);
     void *user_data = inst_.fetcher.builtin ? static_cast<void *>(&transport_) : inst_.fetcher.user_data;
     return perform_fetch(inst_.fetcher, user_data, target, sink);
 }
@@ -1556,6 +1561,12 @@ void Job::download_stream(const MediaCandidate &media, const std::string &filena
         }
     }
     real_download_ = true;
+    const HeaderList headers = format_request_headers(inst_.fetcher, media);
+    struct Reset {
+        const HeaderList *&p;
+        ~Reset() { p = nullptr; }
+    } reset{stream_headers_};
+    stream_headers_ = &headers;
     const std::string &protocol = media.protocol;
     if (protocol == "http" || protocol.empty()) {
         const bool before = aborted_;
@@ -1704,8 +1715,7 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, con
             if (!block.empty()) args.insert(args.end(), {"-cookies", block});
         }
         if (is_http) {
-            /* yt-dlp passes the format's http_headers. MMRL's info has none yet, so ffmpeg gets the
-               User-Agent the native downloader would send. */
+            /* The format's http_headers, as yt-dlp passes them. */
             std::string block;
             if (headers && headers->is_object()) {
                 for (const auto &[k, v] : headers->members()) {
@@ -1809,7 +1819,7 @@ void Job::external_download(const ExternalTool &tool, const MediaCandidate &medi
     const std::string &url = media.url;
     const std::string &name = tool.name;
 
-    /* info's http_headers. MMRL's info has none yet, so the program gets the User-Agent the native downloader sends. */
+    /* info's http_headers: the format's, as the selection gave them. */
     std::vector<std::pair<std::string, std::string>> headers;
     if (const Value *h = info.find("http_headers"); h && h->is_object()) {
         for (const auto &[k, v] : h->members()) {

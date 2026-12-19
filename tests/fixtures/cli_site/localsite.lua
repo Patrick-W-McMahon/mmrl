@@ -51,7 +51,15 @@ local function video(id)
     -- The server answers 503 to the first 2 requests for flaky and to every request for down.
     media[1].url = BASE .. "/flaky/" .. (id == "flaky" and 2 or 99) .. "/" .. id .. ".mp4"
   end
-  local thumbnails, subtitles
+  local thumbnails, subtitles, http_headers
+  if id == "hdr" then
+    -- Request headers: the video's, and the hd format's own; the server checks them (tests/cli_run_test.cpp).
+    media[1].url = BASE .. "/hdrmedia/sd.mp4"
+    media[2] = { kind = "video", url = BASE .. "/hdrmedia/hd.mp4", format_id = "hd", ext = "mp4",
+      vcodec = "avc1.64001F", acodec = "mp4a.40.2", width = 1280, height = 720, bitrate_kbps = 1500,
+      http_headers = { Referer = BASE .. "/site/v/hdr", ["X-Format"] = "f1" } }
+    http_headers = { ["X-Video"] = "v1" }
+  end
   if id == "half" then
     thumbnails = {
       { url = BASE .. "/img/half.jpg", width = 120, height = 90 },
@@ -78,6 +86,7 @@ local function video(id)
   return {
     thumbnails = thumbnails,
     subtitles = subtitles,
+    http_headers = http_headers,
     id = id,
     title = "Video " .. id,
     uploader = "Local Uploader",
@@ -119,6 +128,12 @@ return {
         if id == "past" then info.release_timestamp = 1600000000 end
         return info
       end
+    end
+    if id == "needhdr" then
+      -- The server echoes some of the request's headers.
+      local info = video(id)
+      info.title = "Video needhdr " .. mmrl.fetch(BASE .. "/need").body
+      return info
     end
     if id then return video(id) end
     local name = path:match("^/site/pl/([%w]+)$")

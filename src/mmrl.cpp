@@ -253,6 +253,8 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
             instance->fetcher.builtin = true;
         }
         instance->fetcher.cookies = std::make_shared<mmrl::CookieJar>();
+        instance->fetcher.headers =
+            std::make_shared<const mmrl::HeaderList>(mmrl::HeaderList{{"User-Agent", instance->transport.user_agent}});
 
         if (!config->disable_generic) {
             mmrl::SourceFile generic;
@@ -344,6 +346,28 @@ mmrl_status mmrl_set_log(mmrl_instance *instance, mmrl_log_fn log, void *log_use
     instance->log.fn = log;
     instance->log.user_data = log ? log_user_data : nullptr;
     return MMRL_OK;
+}
+
+mmrl_status mmrl_set_http_headers(mmrl_instance *instance, const char *const *headers, size_t count) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (count && !headers) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "headers is NULL but count is not 0");
+        if (count > mmrl::kMaxRequestHeaders) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "at most " + std::to_string(mmrl::kMaxRequestHeaders) + " headers can be set");
+        }
+        /* yt-dlp's HTTPHeaderDict(std_headers, http_headers): a User-Agent is always there. */
+        mmrl::HeaderList list{{"User-Agent", instance->transport.user_agent}};
+        for (size_t i = 0; i < count; ++i) {
+            const char *name = headers[2 * i];
+            const char *value = headers[2 * i + 1];
+            if (!name || !value) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "header " + std::to_string(i) + " has a NULL name or value");
+            if (std::optional<std::string> problem = mmrl::header_problem(name, value, false)) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, std::string("header \"") + name + "\" " + *problem);
+            }
+            mmrl::header_set(list, name, value);
+        }
+        instance->fetcher.headers = std::make_shared<const mmrl::HeaderList>(std::move(list));
+    });
 }
 
 void mmrl_login_options_init(mmrl_login_options *options) {

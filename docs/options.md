@@ -139,8 +139,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--hls-prefer-ffmpeg` | Same |  |
 | `--hls-use-mpegts` | Same |  |
 | `--no-hls-use-mpegts` | Same |  |
-| `--download-sections` | Differs | Cut with ffmpeg as yt-dlp; ffmpeg's messages show only with -v, Smooth Streaming and one part of an HLS playlist can't be cut, and ffmpeg gets no proxy and only the User-Agent header. |
-| `--downloader`, `--external-downloader` | Differs | As yt-dlp; the programs get only the User-Agent header and no cookies yet, and their messages show only with -v. |
+| `--download-sections` | Differs | Cut with ffmpeg as yt-dlp; ffmpeg's messages show only with -v, Smooth Streaming and one part of an HLS playlist can't be cut, and ffmpeg gets no proxy. |
+| `--downloader`, `--external-downloader` | Differs | As yt-dlp; their messages show only with -v. |
 | `--downloader-args`, `--external-downloader-args` | Same |  |
 
 ## Filesystem Options

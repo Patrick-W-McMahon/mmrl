@@ -54,6 +54,19 @@ void add_cookies(const Fetcher &fetcher, const std::string &url, Headers &header
     if (cookie) headers.emplace_back("Cookie", *cookie);
 }
 
+/* RequestHandler._merge_headers: the instance's headers, then the request's over them. */
+void add_default_headers(const Fetcher &fetcher, Headers &headers) {
+    if (!fetcher.headers) return;
+    for (const auto &h : *fetcher.headers) {
+        if (!has_header(headers, h.first)) headers.emplace_back(h.first, h.second);
+    }
+    if (has_header(headers, "Youtubedl-No-Compression")) {
+        remove_header(headers, "Youtubedl-No-Compression");
+        remove_header(headers, "Accept-Encoding");
+        headers.emplace_back("Accept-Encoding", "identity");
+    }
+}
+
 /* HTTPCookieProcessor.http_response. */
 void keep_cookies(const Fetcher &fetcher, const std::string &url, const Headers &headers) {
     if (!fetcher.cookies) return;
@@ -122,6 +135,13 @@ mmrl_status fail(mmrl_fetch_sink &sink, const std::string &message) {
 
 }  // namespace
 
+HeaderList format_request_headers(const Fetcher &fetcher, const MediaCandidate &media) {
+    HeaderList out = fetcher.headers ? *fetcher.headers : HeaderList{};
+    if (media.http_headers) header_update(out, *media.http_headers);
+    clean_headers(out);
+    return out;
+}
+
 void load_pending_cookies(const Fetcher &fetcher) {
     if (!fetcher.cookies) return;
     try {
@@ -142,6 +162,7 @@ mmrl_status perform_fetch(const Fetcher &fetcher, void *user_data, const std::st
     }
     if (!fetcher.builtin) {
         /* A host's transport follows redirects itself: cookies for the first URL, kept from the last response. */
+        add_default_headers(fetcher, sink.request_headers);
         add_cookies(fetcher, url, sink.request_headers);
         const mmrl_status status = fetcher.fetch(user_data, url.c_str(), &sink);
         keep_cookies(fetcher, sink.final_url.empty() ? url : sink.final_url, sink.headers);
@@ -179,6 +200,7 @@ mmrl_status perform_fetch(const Fetcher &fetcher, void *user_data, const std::st
             sink.follow_redirects = true;
         }
     } restore{sink, method, request_headers, request_body, has_request_body, writer};
+    add_default_headers(fetcher, sink.request_headers);
 
     std::string hop_url = url;
     std::map<std::string, unsigned int> visited; /* HTTPRedirectHandler's redirect_dict. */

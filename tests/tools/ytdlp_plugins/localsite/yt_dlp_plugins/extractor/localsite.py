@@ -50,6 +50,13 @@ def video(vid):
         # The server answers 503 to the first 2 requests for flaky and to every request for down.
         formats[0]['url'] = f'{BASE}/flaky/{2 if vid == "flaky" else 99}/{vid}.mp4'
     extra = {}
+    if vid == 'hdr':
+        # Request headers: the video's, and the hd format's own; the server checks them (tests/tools/gen_cli_run_vectors.py).
+        formats[0]['url'] = f'{BASE}/hdrmedia/sd.mp4'
+        formats.append({'url': f'{BASE}/hdrmedia/hd.mp4', 'format_id': 'hd', 'ext': 'mp4', 'vcodec': 'avc1.64001F',
+                        'acodec': 'mp4a.40.2', 'width': 1280, 'height': 720, 'tbr': 1500,
+                        'http_headers': {'Referer': f'{BASE}/site/v/hdr', 'X-Format': 'f1'}})
+        extra = {'http_headers': {'X-Video': 'v1'}}
     if vid == 'half':
         extra = {'thumbnails': [{'url': f'{BASE}/img/half.jpg', 'width': 120, 'height': 90},
                                 {'url': f'{BASE}/img/none.mp4', 'id': 'gone', 'width': 1280, 'height': 720}]}
@@ -95,6 +102,10 @@ class LocalsiteIE(InfoExtractor):
                 if name == 'past':
                     info['release_timestamp'] = 1600000000
                 return info
+        if kind == 'v' and name == 'needhdr':
+            # The server echoes some of the request's headers.
+            answer = self._download_webpage(f'{BASE}/need', name, note=False)
+            return {**video(name), 'title': f'Video needhdr {answer}'}
         if kind == 'v':
             return video(name)
         ids = PLAYLISTS[name]

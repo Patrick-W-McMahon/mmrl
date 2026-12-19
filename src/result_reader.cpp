@@ -556,6 +556,21 @@ void read_fragments(lua_State *L, const std::string &path, MediaCandidate &m) {
     m.fragments = std::move(list);
 }
 
+/* http_headers: a table of header names to values, as an extractor's http_headers dict. */
+HeaderList read_headers(lua_State *L, const std::string &path) {
+    HeaderList out;
+    int t = lua_gettop(L);
+    for_each_field(L, t, path, [&](const std::string &name) {
+        std::string p = join(path, name);
+        std::string value = expect_string(L, p);
+        if (out.size() >= kMaxRequestHeaders) bad(L, path, "has too many headers");
+        if (std::optional<std::string> problem = header_problem(name, value, false)) bad(L, p, problem->c_str());
+        if (!is_valid_utf8(value)) bad(L, p, "must be UTF-8 text");
+        header_set(out, name, value);
+    });
+    return out;
+}
+
 MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
     MediaCandidate m;
     bool has_kind = false, has_url = false;
@@ -662,6 +677,8 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.container = std::move(container);
         } else if (key == "fragments") {
             read_fragments(L, p, m);
+        } else if (key == "http_headers") {
+            m.http_headers = read_headers(L, p);
         } else {
             bad(L, p, "is not a media field");
         }
@@ -732,12 +749,25 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
         } else if (key == "playlist_count") {
             if (out.type != Extraction::Type::Playlist || level != Level::Top) bad(L, p, "is only allowed on a playlist");
             out.info.set("playlist_count", Value::integer(expect_integer(L, p, 0, kMaxCount)));
+        } else if (key == "http_headers") {
+            if (out.type != Extraction::Type::Video) bad(L, p, "is only allowed on a video");
+            Value headers = Value::object();
+            for (auto &[name, value] : read_headers(L, p)) headers.set(name, Value::string(value));
+            out.info.set("http_headers", std::move(headers));
         } else if (const FieldSpec *spec = metadata_spec(key)) {
             out.info.set(key, read_metadata_value(L, *spec, p));
         } else {
             bad(L, p, "is not a result field");
         }
     });
+    /* A format with no headers of its own takes the video's (ChainMap(format, info)). */
+    if (const Value *headers = out.info.find("http_headers"); headers && headers->is_object()) {
+        HeaderList video;
+        for (const auto &[name, value] : headers->members()) video.emplace_back(name, value.as_string());
+        for (MediaCandidate &m : out.media) {
+            if (!m.http_headers) m.http_headers = video;
+        }
+    }
 
     if (out.type == Extraction::Type::Url && !out.url) bad(L, join(path, "url"), "is required on a \"url\" result");
     if (level == Level::Entry && out.type == Extraction::Type::Video && out.media.empty()) {

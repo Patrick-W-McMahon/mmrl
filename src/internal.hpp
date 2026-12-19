@@ -2,6 +2,7 @@
 #define MMRL_INTERNAL_HPP
 
 #include "mmrl/mmrl.h"
+#include "headers.hpp"
 #include "format_select.hpp"
 #include "manifest.hpp"
 #include "metadata.hpp"
@@ -121,6 +122,8 @@ struct Fetcher {
     bool builtin = false;
     /* The instance's cookies: sent with every request and kept from every response, as yt-dlp's cookiejar. */
     std::shared_ptr<CookieJar> cookies;
+    /* yt-dlp's params['http_headers']: sent with every request that does not set the header itself. */
+    std::shared_ptr<const HeaderList> headers;
 };
 
 /*
@@ -248,7 +251,14 @@ struct MediaCandidate {
     std::optional<long long> format_index; /* HLS: the part of the playlist between discontinuities to download (from 0). */
     std::shared_ptr<const FragmentList> fragments;
     std::shared_ptr<const IsmParams> ism;
+    /* Milestone 8d: the format's http_headers, or the video's when the format has none (yt-dlp's
+       ChainMap(format, info)). Nothing when neither set any. */
+    std::optional<HeaderList> http_headers;
 };
+
+/* YoutubeDL._calc_headers without the cookies: the instance's headers with the format's over
+   them, cleaned and without a Cookie header (fetch.cpp). */
+HeaderList format_request_headers(const Fetcher &fetcher, const MediaCandidate &media);
 
 /* What an adapter function returned, checked (result_reader.cpp). */
 struct Extraction {

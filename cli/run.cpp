@@ -704,15 +704,35 @@ bool Runner::create_instance() {
     config.fetch_user_data = ctx_.fetch_user_data;
     config.disable_builtin_transport = ctx_.disable_builtin_transport ? 1 : 0;
     config.disable_generic = ctx_.disable_generic ? 1 : 0;
-    std::string user_agent;
-    if (const Value *headers = param("http_headers"); headers && headers->is_object()) {
-        for (const auto &[k, v] : headers->members()) {
-            std::string lower = k;
-            std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return std::tolower(c); });
-            if (lower == "user-agent" && v.is_string()) user_agent = v.as_string();
+    /* YoutubeDL.__init__: HTTPHeaderDict(std_headers, params['http_headers']). yt-dlp picks a recent Chrome
+       at random for its User-Agent; MMRL names one. */
+    std::vector<std::pair<std::string, std::string>> headers = {
+        {"User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"},
+        {"Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"},
+        {"Accept-Language", "en-us,en;q=0.5"},
+        {"Sec-Fetch-Mode", "navigate"},
+    };
+    auto same = [](const std::string &a, const std::string &b) {
+        return a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) {
+                   return std::tolower(static_cast<unsigned char>(x)) == std::tolower(static_cast<unsigned char>(y));
+               });
+    };
+    if (const Value *given = param("http_headers"); given && given->is_object()) {
+        for (const auto &member : given->members()) {
+            const std::string &k = member.first;
+            const Value &v = member.second;
+            if (!v.is_string()) continue;
+            if (same(k, "Cookie")) {
+                /* yt-dlp takes cookies given as a header into its jar (deprecated); MMRL takes them from --cookies. */
+                to_stderr("WARNING: MMRL does not take cookies as a header yet; use --cookies instead");
+                continue;
+            }
+            auto at = std::find_if(headers.begin(), headers.end(), [&](const auto &h) { return same(h.first, k); });
+            if (at != headers.end()) at->second = v.as_string();
+            else headers.emplace_back(k, v.as_string());
         }
     }
-    if (!user_agent.empty()) config.user_agent = keep(user_agent);
+    config.user_agent = keep(headers.front().second);
     if (const Value *proxy = param("proxy"); proxy && proxy->is_string()) config.proxy = keep(proxy->as_string());
     if (std::optional<double> t = num_of(param("socket_timeout")); t && *t > 0) {
         config.timeout_ms = static_cast<unsigned long>(*t * 1000);
@@ -730,6 +750,17 @@ bool Runner::create_instance() {
     }
     /* The adapters' messages, such as a sign-in's. */
     mmrl_set_log(instance_, log_cb, this);
+    {
+        std::vector<const char *> pairs;
+        for (const auto &[k, v] : headers) {
+            pairs.push_back(keep(k));
+            pairs.push_back(keep(v));
+        }
+        if (mmrl_set_http_headers(instance_, pairs.data(), headers.size()) != MMRL_OK) {
+            to_stderr(std::string("ERROR: ") + mmrl_last_error(instance_));
+            return false;
+        }
+    }
     /* Signing in: -u/-p, -2, --netrc, --netrc-location, --netrc-cmd and --video-password. */
     mmrl_login_options login;
     mmrl_login_options_init(&login);

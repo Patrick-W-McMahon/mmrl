@@ -282,6 +282,17 @@ Each field of `mmrl_config` left at 0 uses its default.
 | `timeout_ms` | 30000 | Per request, built-in transport. Downloads use `stall_timeout_ms` from their options instead, so a long file is not cut off. |
 | `max_redirects` | 10 | Built-in transport. Redirects only go to http and https URLs, and a chain stops when it would reach the same URL a fifth time, as in yt-dlp. |
 
+### Request headers
+
+Every request an instance makes carries its headers: by default a User-Agent (`config.user_agent`), or the list given to `mmrl_set_http_headers`, as yt-dlp's `--add-header`. A header the request sets itself, such as an adapter's `Referer`, wins. The `mmrl` command gives yt-dlp's default headers, with a browser User-Agent.
+
+```c
+const char *headers[] = { "Accept-Language", "fr", "X-Api-Key", "1234" };
+mmrl_set_http_headers(instance, headers, 2);
+```
+
+Each format in a selection's JSON lists the headers its download sends, as yt-dlp's `http_headers`: the instance's headers with the format's own (or the video's) over them. MMRL's downloader, ffmpeg and external downloaders send them.
+
 ### Cookies
 
 Each instance keeps the cookies that servers set and sends them back with later requests, following Python's cookiejar rules as yt-dlp does. With the built-in transport, each request of a redirect chain gets the cookies for its own URL. With your own fetch callback, the first request gets the cookies for its URL and the cookies of the last response are kept; your client should not keep cookies of its own.

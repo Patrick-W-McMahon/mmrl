@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 19u
+#define MMRL_ABI_VERSION 20u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -354,6 +354,23 @@ MMRL_API mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path
  * mmrl_discover_more.
  */
 MMRL_API mmrl_status mmrl_set_log(mmrl_instance *instance, mmrl_log_fn log, void *log_user_data);
+
+/*
+ * Request headers (ABI 20), as yt-dlp's http_headers option (--add-header,
+ * --user-agent, --referer, over yt-dlp's default headers). headers holds
+ * count pairs: name, value, name, value, ... Each request the instance
+ * makes (pages, manifests, media, subtitles and thumbnails) carries these
+ * headers unless it sets the same header itself, and each format's
+ * http_headers in the selection JSON starts from them, with the format's or
+ * the video's own headers over them (YoutubeDL._calc_headers). Names are
+ * kept in str.title() form ("x-api-key" becomes "X-Api-Key") and a later
+ * name wins over an earlier one. A User-Agent is always there: the one in
+ * headers, or else config.user_agent. Headers the transport sets itself
+ * (Host, Content-Length, Connection and the like) and Cookie cannot be set;
+ * cookies go in the instance's cookie jar. Each call replaces the headers of
+ * the call before. At most 64 headers.
+ */
+MMRL_API mmrl_status mmrl_set_http_headers(mmrl_instance *instance, const char *const *headers, size_t count);
 
 /*
  * Asks the person for a secret, such as a two-factor code, without showing

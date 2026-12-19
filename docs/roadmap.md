@@ -203,7 +203,7 @@ Known differences from yt-dlp:
 
 - Extractor messages such as `[generic] clip: Downloading webpage` are not printed, and an adapter's error is worded by MMRL.
 - The generic adapter makes one result for a page with several HTML5 videos, where yt-dlp makes a playlist (milestone 9).
-- `-j` and `-J` leave out `http_headers` (milestone 8) and yt-dlp's private `__` fields. Keys come in MMRL's order, since Lua tables keep none.
+- `-j` and `-J` leave out yt-dlp's private `__` fields. Keys come in MMRL's order, since Lua tables keep none.
 - With several `--match-filters`, the skip message lists them in the order given; yt-dlp keeps them in a set and lists them in no fixed order.
 - `--lazy-playlist` prints and numbers as yt-dlp does, but MMRL still reads the playlist's pages before it starts.
 - `--sleep-requests` is not applied (milestone 9, with the extractor messages).
@@ -220,7 +220,6 @@ Known differences from yt-dlp:
 Known differences from yt-dlp:
 
 - The `post_process` stage of `--exec` runs after MMRL has moved the file, and `before_dl` runs before the files beside the video are written; yt-dlp does both the other way round.
-- The info JSON leaves out `http_headers` until milestone 8.
 
 #### 7d. Retries, waits and file details (done)
 
@@ -269,9 +268,9 @@ Done, checked against yt-dlp's own output:
 Known differences from yt-dlp:
 
 - `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers.
-- When ffmpeg downloads, its own messages show only with `-v`. It gets the User-Agent header only, since mmrl's info has no `http_headers` yet (milestone 8), and `--proxy` is not passed to it.
+- When ffmpeg downloads, its own messages show only with `-v`. It gets the format's `http_headers` (milestone 8d), but `--proxy` is not passed to it.
 - `--download-sections` can't cut Smooth Streaming formats or one part of an HLS playlist, which give "This format cannot be partially downloaded". Such a stream also stays with mmrl's own downloader when ffmpeg would otherwise be picked.
-- An external downloader's own messages show only with `-v`. It gets the User-Agent header only (its cookies came with milestone 8c). aria2c is always told `--check-certificate=true` and curl never `--insecure`, and none of them is given `--source-address`, as mmrl doesn't act on those options yet.
+- An external downloader's own messages show only with `-v`. It gets the format's `http_headers` (milestone 8d) and its cookies (milestone 8c). aria2c is always told `--check-certificate=true` and curl never `--insecure`, and none of them is given `--source-address`, as mmrl doesn't act on those options yet.
 - A live stream that yt-dlp gives to ffmpeg is downloaded by mmrl's own downloader, with a warning, when ffmpeg is not installed; yt-dlp stops with an error. Ctrl+C during a live ffmpeg download stops mmrl, where yt-dlp keeps what was downloaded.
 - mmrl's HLS downloader refuses SAMPLE-AES streams, where yt-dlp hands them to ffmpeg. An adapter's `m3u8` formats are treated as `m3u8_native`, so they go to ffmpeg only when picked as above.
 - A host can stop an ffmpeg download from its progress callback, which hears of the part file's size while ffmpeg runs; the `mmrl` command shows nothing then, as yt-dlp.
@@ -313,6 +312,14 @@ Known differences from yt-dlp:
 - ffmpeg is given `-cookies` for each HTTP input. External downloaders get the cookies as yt-dlp gives them: curl reads the cookie lines on its input (or from `/dev/fd/0`), wget and aria2c load the `--cookies` file, written first, or a temporary file, and axel and httpie get the `Cookie` header (axel with `--max-redirect=0`).
 - As in yt-dlp, writing a cookie file gives session cookies an expiry of 0, after which they are no longer sent.
 - Checked against yt-dlp: the `cookies` field for every case of the cookie checks (114 in all), and 5 more runs of the command (229 in all) against the test site, whose sign-in now sets a session cookie.
+
+#### 8d. Request headers (done)
+
+- Every request carries yt-dlp's default headers (a browser User-Agent, `Accept`, `Accept-Language` and `Sec-Fetch-Mode`) with `--add-header`, `--user-agent` and `--referer` over them, unless the request sets the same header itself. Hosts set them with `mmrl_set_http_headers`.
+- Adapters can give a video or a single format its own `http_headers`. As in yt-dlp, a format with none takes the video's.
+- Each format gets yt-dlp's `http_headers` field: the default headers with its own over them, names title-cased, without a `Cookie` header. It shows in `-j`, `--print` and info JSON files, and the native downloader, ffmpeg and the external downloaders send it.
+- MMRL names one recent Chrome for its User-Agent, where yt-dlp picks one at random. A `Cookie` given with `--add-header` is not taken into the jar as yt-dlp does (deprecated there); MMRL warns and leaves it out.
+- Checked against yt-dlp: `http_headers` is now compared in every run's JSON, and 7 more runs against the test site, whose server checks a format's headers before it serves the file and echoes the headers a page request carries.
 
 #### Still to come in milestone 8
 
