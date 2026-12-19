@@ -264,7 +264,7 @@ CASES = [
     (['--throttled-rate', '100K', '--no-continue', V + 'slow'], {}),
     (['--no-progress', '--throttled-rate', '100K', '--no-continue', V + 'slow'], {}),
     # Without --no-continue: yt-dlp would add the second try to the first one's part file (see the roadmap).
-    (['--throttled-rate', '100K', V + 'hlsslow'], {}),
+    (['--fixup', 'never', '--throttled-rate', '100K', V + 'hlsslow'], {}),
     (['--retry-sleep', 'exp=0.01:0.02', '-R', '2', V + 'down'], {}),
     (['-R', '0', V + 'down'], {}),
     (['-R', '1', '--retry-sleep', 'fragment:0.01', V + 'down'], {}),
