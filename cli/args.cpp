@@ -1428,6 +1428,9 @@ ParsedOptions finish_options(Parser &parser, Value opts, std::vector<std::string
     }
     Value pps = get_postprocessors(c);
     out.ydl_opts = build_settings(c, pps);
+    if (const Value *file = out.ydl_opts.find("cookiefile"); file && file->is_string()) {
+        out.cookie_file = expand_path(file->as_string(), env);
+    }
     out.warnings = std::move(c.warnings);
     out.deprecations = std::move(c.deprecations);
     out.options = std::move(opts);

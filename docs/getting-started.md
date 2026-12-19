@@ -254,6 +254,7 @@ A target of the form `prefix:query` searches with the adapter whose `search_pref
 | `MMRL_ERR_LIMIT` | A memory, instruction, fetch-count or response-size limit was reached, url results led more than three pages deep, or a download was outside `min_filesize` or `max_filesize`. |
 | `MMRL_ERR_CANCELLED` | The progress callback stopped a download, or the post-processing hook stopped post-processing. |
 | `MMRL_ERR_POSTPROCESS` | ffmpeg or ffprobe failed, was missing for a merge, or was given an unsafe extension. The message says which. |
+| `MMRL_ERR_COOKIES` | The cookie file given to `mmrl_load_cookies` or `mmrl_set_cookie_file` is not a Netscape format cookie file. The message is yt-dlp's. |
 | `MMRL_ERR_INVALID_ARGUMENT`, `MMRL_ERR_IO`, `MMRL_ERR_OUT_OF_MEMORY`, `MMRL_ERR_INTERNAL` | Bad input (including a bad format selector or sort item), an unreadable adapter directory or a download file that cannot be written, or an internal failure. |
 
 `mmrl_last_error` gives a readable message for the instance's last failure, and `mmrl_last_create_error` does the same for `mmrl_create` on the calling thread.
@@ -279,7 +280,21 @@ Each field of `mmrl_config` left at 0 uses its default.
 | `user_agent` | `mmrl/<version>` | The built-in transport's User-Agent. Adapters can override it per request. |
 | `proxy` | the system setting | `host:port` or `http://host:port`. An empty string means no proxy. |
 | `timeout_ms` | 30000 | Per request, built-in transport. Downloads use `stall_timeout_ms` from their options instead, so a long file is not cut off. |
-| `max_redirects` | 10 | Built-in transport. Redirects only go to http and https URLs. |
+| `max_redirects` | 10 | Built-in transport. Redirects only go to http and https URLs, and a chain stops when it would reach the same URL a fifth time, as in yt-dlp. |
+
+### Cookies
+
+Each instance keeps the cookies that servers set and sends them back with later requests, following Python's cookiejar rules as yt-dlp does. With the built-in transport, each request of a redirect chain gets the cookies for its own URL. With your own fetch callback, the first request gets the cookies for its URL and the cookies of the last response are kept; your client should not keep cookies of its own.
+
+```c
+/* --cookies cookies.txt: read now, write back when done. */
+if (mmrl_load_cookies(instance, "cookies.txt", my_log, NULL) != MMRL_OK)
+    fprintf(stderr, "%s\n", mmrl_last_error(instance));
+/* ... discover and download ... */
+mmrl_save_cookies(instance, "cookies.txt");
+```
+
+A file that doesn't exist is not an error. `mmrl_set_cookie_file` names a file to read only when the cookies are first needed, as the `mmrl` command does.
 
 `mmrl_has_builtin_transport()` tells you whether this build has a transport. The built-in transport fetches whatever URL an adapter asks for, including addresses on your local network; adapters are trusted code, so ship only adapters you have reviewed.
 

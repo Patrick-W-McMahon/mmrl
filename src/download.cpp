@@ -565,7 +565,7 @@ mmrl_status Job::fetch(const std::string &url, const std::vector<std::pair<std::
     sink.request_headers.emplace_back("Accept-Encoding", "identity");
     std::sort(sink.request_headers.begin(), sink.request_headers.end());
     void *user_data = inst_.fetcher.builtin ? static_cast<void *>(&transport_) : inst_.fetcher.user_data;
-    return inst_.fetcher.fetch(user_data, target.c_str(), &sink);
+    return perform_fetch(inst_.fetcher, user_data, target, sink);
 }
 
 /* A small response held in memory: a playlist, a key or a fragment. Throws Error on failure. */
@@ -2316,6 +2316,7 @@ mmrl_status mmrl_download_selection(mmrl_instance *instance, const mmrl_selectio
         return MMRL_ERR_INVALID_ARGUMENT;
     }
     try {
+        mmrl::load_pending_cookies(instance->fetcher); /* Before any request, so no retry takes it for a failed fetch. */
         mmrl::Options o = mmrl::read_options(options);
         *out_download = mmrl::run(*instance, *selection, index, o).release();
         return MMRL_OK;

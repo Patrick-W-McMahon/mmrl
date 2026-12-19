@@ -280,6 +280,9 @@ struct DownloadError {
     std::string message;
 };
 
+/* CookieLoadError: the cookie file could not be loaded, and the run ends with status 1. The library has said why. */
+struct CookieLoadFailed {};
+
 /* DownloadCancelled and its kinds. */
 struct Cancelled {
     enum class Kind { MaxDownloads, Existing, Rejected } kind;
@@ -481,6 +484,7 @@ private:
     /* Setting up. */
     void set_up_output();
     bool create_instance();
+    int download_urls(const std::vector<std::string> &urls);
     void build_options();
     void load_archive();
     const char *keep(const std::string &s) { return store_.emplace_back(s).c_str(); }
@@ -711,6 +715,8 @@ bool Runner::create_instance() {
         to_stderr(std::string("ERROR: ") + mmrl_last_create_error());
         return false;
     }
+    /* yt-dlp reads the file when its cookiejar is first used. */
+    if (opts_.cookie_file) mmrl_set_cookie_file(instance_, opts_.cookie_file->c_str(), log_cb, this);
     return true;
 }
 
@@ -1620,13 +1626,17 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
     const std::string adapter = adapter_for(url);
     to_screen("[" + adapter + "] Extracting URL: " + url);
     mmrl_result *raw = nullptr;
-    if (mmrl_discover(instance_, url.c_str(), &raw) != MMRL_OK || !raw) {
+    const mmrl_status discovered = mmrl_discover(instance_, url.c_str(), &raw);
+    if (discovered == MMRL_ERR_COOKIES) throw CookieLoadFailed{};
+    if (discovered != MMRL_OK || !raw) {
         std::string msg = mmrl_last_error(instance_);
         if (msg.empty() || msg[0] != '[') msg = "[" + adapter + "] " + msg;
         report_error(msg);
         return std::nullopt;
     }
     ResultPtr result(raw);
+    /* process_video_result's _calc_headers asks the cookiejar for each format's cookies. */
+    if (mmrl_load_cookies(instance_, nullptr, nullptr, nullptr) == MMRL_ERR_COOKIES) throw CookieLoadFailed{};
     wait_for_video(*result);
     return process_result(*result, extra);
 }
@@ -2326,6 +2336,7 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     }
     mmrl_download *raw = nullptr;
     mmrl_status st = mmrl_download_selection(instance_, &selection, index, &download_, &raw);
+    if (st == MMRL_ERR_COOKIES) throw CookieLoadFailed{};
     std::string msg = st != MMRL_OK || !raw ? mmrl_last_error(instance_) : "";
     if (st == MMRL_ERR_IO && msg.rfind("unable to open for writing: ", 0) == 0 && !progress_open_) {
         /* HttpFD returned before its first progress line: FileDownloader still ends the status line. */
@@ -2476,6 +2487,20 @@ int Runner::run() {
         return 1;
     }
     if (!create_instance()) return 1;
+    const int code = download_urls(urls);
+    /* yt-dlp's close: the cookies go back to the --cookies file, through the cookiejar again. */
+    if (opts_.cookie_file) {
+        const mmrl_status saved = mmrl_save_cookies(instance_, opts_.cookie_file->c_str());
+        if (saved == MMRL_ERR_COOKIES) return 1;
+        if (saved != MMRL_OK) {
+            to_stderr(err_style_("ERROR:", styles::error) + " " + mmrl_last_error(instance_));
+            return 1;
+        }
+    }
+    return code;
+}
+
+int Runner::download_urls(const std::vector<std::string> &urls) {
     load_archive();
     try {
         for (const std::string &url : urls) {
@@ -2492,6 +2517,8 @@ int Runner::run() {
         to_screen("Aborting remaining downloads");
         return 101;
     } catch (const DownloadError &) {
+        return 1;
+    } catch (const CookieLoadFailed &) {
         return 1;
     }
     return retcode_;

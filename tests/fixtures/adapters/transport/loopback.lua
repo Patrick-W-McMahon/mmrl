@@ -12,6 +12,10 @@ return {
     local options
     if path == "/echo" then
       options = { method = "POST", body = "ping", headers = { ["X-Test"] = "yes", ["Content-Type"] = "text/plain" } }
+    elseif path == "/post-303" or path == "/post-307" then
+      options = { method = "POST", body = "ping", headers = { ["Content-Type"] = "text/plain" } }
+    elseif path == "/cookies/own" then
+      options = { headers = { Cookie = "mine=1" } }
     elseif path == "/redirect-file" or path == "/missing" then
       options = { require_ok = true }
     end

@@ -44,7 +44,7 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Done, with yt-dlp's filter language and messages | 7 |
 | Progress | Progress output and templates, quiet and verbose modes | Done: yt-dlp's progress lines, `--newline`, `--progress-template`, `-q`, `--verbose`. Colors are planned | 7 |
 | Authentication | `--username`/`--password`, `.netrc`, two-factor prompts, video passwords | Planned | 8 |
-| Cookies | Cookies kept across a discovery's requests, Netscape cookie files, cookies from a browser profile | Planned | 8 |
+| Cookies | Cookies kept across a discovery's requests, Netscape cookie files, cookies from a browser profile | In progress | 8 |
 | Site coverage | yt-dlp ships over a thousand extractors | Planned, adapter by adapter | 9 |
 | Updates | `-U` self-update, update channels | Planned: library releases plus signed adapter bundles | 9 |
 | Embedding API | yt-dlp's Python `YoutubeDL` class | Started: C API | 1 onward |
@@ -168,7 +168,7 @@ Known differences from yt-dlp:
 - SponsorBlock categories are sent in the order given, and an HTTP error from the SponsorBlock API is reported without its reason phrase.
 - `--xattrs` does not fall back to the `setfattr` or `xattr` programs on systems without the system call.
 
-### 7. The `mmrl` command (in progress)
+### 7. The `mmrl` command (done)
 
 Milestone 7 comes in five parts.
 
@@ -268,10 +268,10 @@ Done, checked against yt-dlp's own output:
 
 Known differences from yt-dlp:
 
-- `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers. With WinHTTP, only the last request of a redirect chain is shown.
+- `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers.
 - When ffmpeg downloads, its own messages show only with `-v`. It gets the User-Agent header only, since mmrl's info has no `http_headers` yet (milestone 8), and `--proxy` is not passed to it.
 - `--download-sections` can't cut Smooth Streaming formats or one part of an HLS playlist, which give "This format cannot be partially downloaded". Such a stream also stays with mmrl's own downloader when ffmpeg would otherwise be picked.
-- An external downloader's own messages show only with `-v`. It gets the User-Agent header only, and its cookies file is empty, since mmrl has no cookies yet (milestone 8). aria2c is always told `--check-certificate=true` and curl never `--insecure`, and none of them is given `--source-address`, as mmrl doesn't act on those options yet.
+- An external downloader's own messages show only with `-v`. It gets the User-Agent header only, and its cookies file is empty: passing the cookies to other programs comes in the next part of milestone 8. aria2c is always told `--check-certificate=true` and curl never `--insecure`, and none of them is given `--source-address`, as mmrl doesn't act on those options yet.
 - A live stream that yt-dlp gives to ffmpeg is downloaded by mmrl's own downloader, with a warning, when ffmpeg is not installed; yt-dlp stops with an error. Ctrl+C during a live ffmpeg download stops mmrl, where yt-dlp keeps what was downloaded.
 - mmrl's HLS downloader refuses SAMPLE-AES streams, where yt-dlp hands them to ffmpeg. An adapter's `m3u8` formats are treated as `m3u8_native`, so they go to ffmpeg only when picked as above.
 - A host can stop an ffmpeg download from its progress callback, which hears of the part file's size while ffmpeg runs; the `mmrl` command shows nothing then, as yt-dlp.
@@ -279,10 +279,27 @@ Known differences from yt-dlp:
 - With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
 
 
-### 8. Authentication and cookies
+### 8. Authentication and cookies (in progress)
 
-- Credentials, `.netrc`, two-factor prompts through a host callback.
-- Netscape cookie files, and cookies read from the user's own browser profile on request.
+#### 8a. Cookie jar and cookie files (done)
+
+- Every instance keeps the cookies servers set and sends them back, as yt-dlp's cookiejar does (Python's http.cookiejar rules for domains, paths, ports, secure cookies, expiry and the order of the Cookie header). A request that has its own Cookie header gets nothing from the jar.
+- Redirects are followed one request at a time, as yt-dlp's redirect handler follows them: the cookies are worked out again for each hop, 303 (and 301 or 302 after a POST) turns the request into a GET without its body, `Authorization` is dropped on a redirect to another site, and a redirect loop stops after the same limits as urllib. `--print-traffic` now shows every request of a redirect chain on both transports.
+- `--cookies FILE`: a Netscape cookie file is read when the cookies are first needed and written back when the run ends, as yt-dlp does, with its warnings for lines it skips and its errors for files that aren't cookie files (printed twice, as in yt-dlp, which reads the file again to save it). A file that doesn't exist yet is created.
+- In the C API (ABI 18): `mmrl_load_cookies`, `mmrl_set_cookie_file`, `mmrl_save_cookies` and the status `MMRL_ERR_COOKIES`.
+- Checked against yt-dlp: 78 cookie checks generated by Python's cookiejar (headers, Set-Cookie parsing, dates, loading and saving), and 4 `--cookies` runs of the command.
+
+Known differences from yt-dlp:
+
+- A cookie file says it was generated by MMRL.
+- A cookie file that breaks one of http.cookiejar's internal checks gives the same error message, without the Python traceback yt-dlp prints with it.
+
+#### Still to come in milestone 8
+
+- The `cookies` field of each format, and cookies for ffmpeg and external downloaders.
+- Credentials (`--username`, `--password`, `--netrc`, `--netrc-location`, `--netrc-cmd`, `--twofactor`, `--video-password`) through a host callback, for adapters that sign in.
+- Cookies read from the user's own browser profile on request (`--cookies-from-browser`).
+- Client certificates, `--no-check-certificate` and `--source-address`.
 
 ### 9. Site coverage and updates
 

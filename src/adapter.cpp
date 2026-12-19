@@ -468,7 +468,7 @@ int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
             mmrl_fetch_sink sink;
             sink.max_bytes = ctx->limits->max_response_bytes;
             ++ctx->fetch_count;
-            mmrl_status status = ctx->fetcher->fetch(ctx->fetcher->user_data, target.c_str(), &sink);
+            mmrl_status status = perform_fetch(*ctx->fetcher, ctx->fetcher->user_data, target, sink);
             if (sink.overflow) throw std::runtime_error(prefix + "response from " + target + " is larger than the size limit");
             if (status != MMRL_OK) {
                 throw std::runtime_error(prefix + "fetching " + target + " failed: " +
@@ -615,13 +615,15 @@ int host_fetch(lua_State *L) {
         std::string target = wire_url(parsed->str());
 
         ++ctx->fetch_count;
-        mmrl_status status = ctx->fetcher->fetch(ctx->fetcher->user_data, target.c_str(), &sink);
+        mmrl_status status = perform_fetch(*ctx->fetcher, ctx->fetcher->user_data, target, sink);
         bool truncated = false;
         if (sink.overflow) {
             if (!truncate) {
                 return fail(L, MMRL_ERR_LIMIT, ("response from " + target + " is larger than the size limit").c_str());
             }
             truncated = true;
+        } else if (status == MMRL_ERR_COOKIES) {
+            return fail(L, MMRL_ERR_COOKIES, sink.error.c_str()); /* yt-dlp's CookieLoadError ends the run. */
         } else if (status != MMRL_OK) {
             std::string message = "fetching " + target + " failed";
             message += sink.error.empty() ? std::string(": ") + mmrl_status_string(status) : ": " + sink.error;
