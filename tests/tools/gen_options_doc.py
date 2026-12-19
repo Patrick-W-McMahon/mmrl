@@ -55,8 +55,8 @@ STATUS = {
     'noresizebuffer': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
     'download_ranges': (DIFFERS, "Cut with ffmpeg as yt-dlp; ffmpeg's messages show only with -v, Smooth Streaming and one part of an HLS playlist can't be cut, and ffmpeg gets no proxy and only the User-Agent header."),
     'hls_prefer_native': (SAME, ''),
-    'external_downloader': (DIFFERS, 'native and ffmpeg as yt-dlp; aria2c, curl, wget, axel and httpie are passed over, as if not installed (later).'),
-    'external_downloader_args': (DIFFERS, "As yt-dlp for ffmpeg; the other downloaders' arguments are not used, as they are not."),
+    'external_downloader': (DIFFERS, "As yt-dlp; the programs get only the User-Agent header and no cookies yet, and their messages show only with -v."),
+    'external_downloader_args': (SAME, ''),
     # Filesystem
     'cachedir': (NOT_YET, 'Read and checked; mmrl keeps no cache yet (milestone 9).'),
     'rm_cachedir': (NOT_YET, 'Accepted; mmrl keeps no cache yet (milestone 9).'),

@@ -39,7 +39,7 @@ Status: **Done**, **Next** (the coming milestone), **Planned**, or **Not planned
 | Subtitles | List, download, automatic captions, convert formats | Done in the API: `--write-subs`, `--write-auto-subs`, `--sub-langs`, `--sub-format`, `--convert-subs` (TTML included), `--embed-subs`, and `--list-subs` in the CLI | 6b, 7 |
 | Files beside the video | Thumbnails, description, info JSON, internet shortcuts | Done in the API: `--write-thumbnail`, `--write-all-thumbnails`, `--convert-thumbnails`, `--embed-thumbnail`, `--write-description`, `--write-info-json`, `--write-link` and its kinds, `--skip-download` | 6b |
 | Comments and live chat | Download as JSON | Comments done, from an adapter's `comments` function. Live chat comes with the site adapters that need it | 6c, 9 |
-| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, yt-dlp's download loop, listing, `--exec` and playlist files. The [options table](options.md) shows each option's status; the downloader options still to act on come in 7e | 7, 7e |
+| CLI | An `mmrl` command with yt-dlp-compatible options where they make sense | In progress: every option, with yt-dlp's checks and settings, yt-dlp's download loop, listing, `--exec` and playlist files. The [options table](options.md) shows each option's status; the options still to act on come with milestones 8 and 9 | 7, 7e |
 | Config files | Global, user and portable config, `--config-locations`, aliases | Done: yt-dlp's search order under `mmrl.conf` names | 7 |
 | Filters and archive | `--match-filter`, date ranges, `--download-archive`, `--max-downloads`, `--break-on-existing` | Done, with yt-dlp's filter language and messages | 7 |
 | Progress | Progress output and templates, quiet and verbose modes | Done: yt-dlp's progress lines, `--newline`, `--progress-template`, `-q`, `--verbose`. Colors are planned | 7 |
@@ -239,7 +239,7 @@ Known differences from yt-dlp:
 - `--retry-sleep` for `extractor` is read and checked, but those retries come later.
 - `--sleep-requests` moves to milestone 9, with the extractor messages it goes with.
 
-#### 7e. The remaining downloader options (in progress)
+#### 7e. The remaining downloader options (done)
 
 Done, checked against yt-dlp's own output:
 
@@ -264,20 +264,20 @@ Done, checked against yt-dlp's own output:
 - `--print-traffic`: each request and response is printed as Python's http.client prints it for yt-dlp (`send: b'GET ...'`, `reply: 'HTTP/1.1 200 OK\r\n'`, `header: Name: value`). Also in the C API as `traffic` and `traffic_user_data` in `mmrl_config` (ABI 14), for the built-in transport.
 - `--download-sections`: chapters matching a regex and time ranges (with `*`, `inf` and negative times counted from the end) are each downloaded as their own file with ffmpeg, cut as yt-dlp's FFmpegFD cuts them (`-ss`, `-t` and `-c copy`, or re-encoded with `--force-keyframes-at-cuts`), with `section_start`, `section_end`, `section_title` and `section_number` for the output template and yt-dlp's messages. A video whose adapter sets `section_start` or `section_end`, such as a clip, is cut the same way. Also in the C API: `hls_use_mpegts`, `ffmpeg_log_level` and `force_keyframes_at_cuts` in `mmrl_download_options` (ABI 15).
 - `--downloader` and `--downloader-args`, `--hls-prefer-native` and `--hls-prefer-ffmpeg`: each stream gets the downloader yt-dlp would pick. ffmpeg downloads what it is named for (by protocol, or `default`), HLS with `--hls-prefer-ffmpeg`, and live HLS and live DASH streams. Streams that all go to ffmpeg are read in one ffmpeg run, so nothing is left to merge. Arguments for `ffmpeg`, `ffmpeg_i1`, `ffmpeg_i`, `ffmpeg_o1` and `ffmpeg_o` go where yt-dlp puts them. `--download-sections` can now cut DASH formats too. Also in the C API: `downloaders`, `downloader_args` and `hls_prefer_native` in `mmrl_download_options`, and `external` in `mmrl_progress`, set while ffmpeg runs (ABI 16).
+- External downloaders: `--downloader aria2c`, `curl`, `wget`, `axel` or `httpie` (or a path to one) downloads plain HTTP formats with that program, given the arguments yt-dlp gives it (rate limit, retries, `--no-continue`, `--no-progress`, `--mtime`, the proxy and `--downloader-args`), and with yt-dlp's "Writing temporary cookies file" message for wget and aria2c. A program that isn't installed is passed over, as in yt-dlp. Also in the C API: `no_progress` and `update_time` in `mmrl_download_options` (ABI 17).
 
 Known differences from yt-dlp:
 
 - `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers. With WinHTTP, only the last request of a redirect chain is shown.
 - When ffmpeg downloads, its own messages show only with `-v`. It gets the User-Agent header only, since mmrl's info has no `http_headers` yet (milestone 8), and `--proxy` is not passed to it.
 - `--download-sections` can't cut Smooth Streaming formats or one part of an HLS playlist, which give "This format cannot be partially downloaded". Such a stream also stays with mmrl's own downloader when ffmpeg would otherwise be picked.
-- `aria2c`, `curl`, `wget`, `axel` and `httpie` are accepted by `--downloader` but passed over, as yt-dlp passes over one that isn't installed, so mmrl downloads itself.
+- An external downloader's own messages show only with `-v`. It gets the User-Agent header only, and its cookies file is empty, since mmrl has no cookies yet (milestone 8). aria2c is always told `--check-certificate=true` and curl never `--insecure`, and none of them is given `--source-address`, as mmrl doesn't act on those options yet.
 - A live stream that yt-dlp gives to ffmpeg is downloaded by mmrl's own downloader, with a warning, when ffmpeg is not installed; yt-dlp stops with an error. Ctrl+C during a live ffmpeg download stops mmrl, where yt-dlp keeps what was downloaded.
 - mmrl's HLS downloader refuses SAMPLE-AES streams, where yt-dlp hands them to ffmpeg. An adapter's `m3u8` formats are treated as `m3u8_native`, so they go to ffmpeg only when picked as above.
 - A host can stop an ffmpeg download from its progress callback, which hears of the part file's size while ffmpeg runs; the `mmrl` command shows nothing then, as yt-dlp.
 - yt-dlp adds a request to report a bug to its "No video formats found!" error; mmrl leaves it out, since the adapter, not mmrl, found no formats.
 - With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
 
-Still to do: `aria2c`, `curl`, `wget`, `axel` and `httpie` as external downloaders.
 
 ### 8. Authentication and cookies
 

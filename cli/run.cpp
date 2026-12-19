@@ -116,6 +116,15 @@ std::string format_percent(std::optional<double> percent) {
 
 namespace {
 
+/* An ExternalFD's "NAME exited with code N" error, which yt-dlp prints after a blank line. */
+bool exited_with_code(const std::string &msg) {
+    static const char *const kNames[] = {"ffmpeg", "aria2c", "curl", "wget", "axel", "httpie"};
+    for (const char *n : kNames) {
+        if (msg.rfind(std::string(n) + " exited with code ", 0) == 0) return true;
+    }
+    return false;
+}
+
 /* ---- Small helpers on settings and info ---- */
 
 bool truthy(const Value *v) {
@@ -969,6 +978,8 @@ void Runner::build_options() {
     download_.ffmpeg_log_level = flag("quiet") ? 1 : flag("verbose") ? 2 : 0;
     download_.force_keyframes_at_cuts = flag("force_keyframes_at_cuts") ? 1 : 0;
     if (const Value *h = param("hls_prefer_native"); h && h->is_bool()) download_.hls_prefer_native = h->as_bool() ? 1 : 0;
+    if (const Value *np = param("noprogress"); np && np->is_bool()) download_.no_progress = np->as_bool() ? 1 : 0;
+    if (const Value *ut = param("updatetime"); ut && ut->is_bool()) download_.update_time = ut->as_bool() ? 1 : 0;
     if (const Value *eds = param("external_downloader"); eds && eds->is_object()) {
         for (const auto &[proto, path] : eds->members()) {
             if (path.is_string()) downloaders_.push_back({keep(proto), keep(path.as_string())});
@@ -2331,7 +2342,7 @@ Runner::Archive Runner::process_info(mmrl_selection &selection, std::size_t inde
     if (st != MMRL_OK || !raw) {
         if (st == MMRL_ERR_DOWNLOAD) {
             if (msg.rfind(MMRL_DOWNLOAD_GOT_ERROR, 0) == 0) msg = "\r" + msg; /* As the downloader's report_error. */
-            else if (msg.rfind("ffmpeg exited with code ", 0) == 0) to_stderr("\n"); /* As ExternalFD. */
+            else if (exited_with_code(msg)) to_stderr("\n"); /* As ExternalFD. */
         } else if (st == MMRL_ERR_FETCH || st == MMRL_ERR_LIMIT) msg = "unable to download video data: " + msg;
         report_error(msg);
         return Archive::No;

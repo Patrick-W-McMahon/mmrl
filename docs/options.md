@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 219 same, 21 differ, 42 not yet, 10 not planned.
+Of 292 options: 220 same, 20 differ, 42 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -140,8 +140,8 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--hls-use-mpegts` | Same |  |
 | `--no-hls-use-mpegts` | Same |  |
 | `--download-sections` | Differs | Cut with ffmpeg as yt-dlp; ffmpeg's messages show only with -v, Smooth Streaming and one part of an HLS playlist can't be cut, and ffmpeg gets no proxy and only the User-Agent header. |
-| `--downloader`, `--external-downloader` | Differs | native and ffmpeg as yt-dlp; aria2c, curl, wget, axel and httpie are passed over, as if not installed (later). |
-| `--downloader-args`, `--external-downloader-args` | Differs | As yt-dlp for ffmpeg; the other downloaders' arguments are not used, as they are not. |
+| `--downloader`, `--external-downloader` | Differs | As yt-dlp; the programs get only the User-Agent header and no cookies yet, and their messages show only with -v. |
+| `--downloader-args`, `--external-downloader-args` | Same |  |
 
 ## Filesystem Options
 

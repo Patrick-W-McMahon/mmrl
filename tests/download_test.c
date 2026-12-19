@@ -1617,6 +1617,36 @@ static void write_fake_ffmpeg(const char *dir, int exit_code, int delay) {
 }
 #endif
 
+#ifndef _WIN32
+/* A stand-in for curl, wget, aria2c or axel: answers its version check, writes its arguments to args.txt beside
+   it and "ext" to the file it is told to write, and exits with exit_code. */
+static void write_fake_tool(const char *dir, const char *name, const char *version, int exit_code) {
+    char path[1100], script[2048];
+    FILE *f;
+    snprintf(path, sizeof path, "mkdir -p \"%s\"", dir);
+    CHECK(system(path) == 0);
+    snprintf(path, sizeof path, "%s/%s", dir, name);
+    snprintf(script, sizeof script,
+             "#!/bin/sh\n"
+             "case \"$1\" in -V|-v|--version) echo '%s'; exit 0;; esac\n"
+             "printf '%%s\\n' \"$@\" > \"$(dirname \"$0\")/args.txt\"\n"
+             "prev= out= dir=\n"
+             "for a; do\n"
+             "  case \"$prev\" in -o|-O|--output|--out) out=$a;; --dir) dir=$a;; esac\n"
+             "  prev=$a\n"
+             "done\n"
+             "printf ext > \"$dir$out\"\n"
+             "exit %d\n",
+             version, exit_code);
+    f = fopen(path, "wb");
+    CHECK(f != NULL);
+    if (!f) return;
+    fputs(script, f);
+    fclose(f);
+    CHECK(chmod(path, 0755) == 0);
+}
+#endif
+
 static void test_sections(void) {
     mmrl_download_options o;
     progress_log log;
@@ -1822,6 +1852,138 @@ static void test_downloaders(void) {
 #endif
 }
 
+static void test_external_downloaders(void) {
+#ifndef _WIN32
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    mmrl_downloader_choice choice;
+    char dir[1024], tool[1100], args[1100], cookies[1100];
+    buffer got;
+    const char *file = "Clip http [http].mp4";
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    snprintf(dir, sizeof dir, "%s/fake-tools", MMRL_TEST_OUTPUT);
+    snprintf(args, sizeof args, "%s/args.txt", dir);
+    choice.protocol = "default";
+    choice.downloader = tool;
+    o.downloaders = &choice;
+    o.downloader_count = 1;
+
+    /* A program that isn't there is passed over. */
+    snprintf(tool, sizeof tool, "%s/no-such/curl", MMRL_TEST_OUTPUT);
+    remove_outputs(file);
+    reset_server();
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests > 0);
+    mmrl_download_free(d);
+
+    /* curl gets yt-dlp's arguments, and the host hears of its progress as of ffmpeg's. */
+    write_fake_tool(dir, "curl", "curl 8.5.0 (x86_64-pc-linux-gnu)", 0);
+    snprintf(tool, sizeof tool, "%s/curl", dir);
+    o.no_progress = 1;
+    o.rate_limit = 51200;
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 0 && log.finished == 1);
+    CHECK(same_file(file, (const unsigned char *)"ext", 3));
+    mmrl_download_free(d);
+    got = read_text(args);
+    CHECK(got.data && strstr((const char *)got.data, "--location\n-o\n") == (const char *)got.data);
+    CHECK(got.data && strstr((const char *)got.data, "Clip http [http].mp4.part\n--compressed\n--cookie\n-\n--header\nUser-Agent: mmrl/") != NULL);
+    CHECK(got.data && strstr((const char *)got.data, "\n--continue-at\n-\n--silent\n--limit-rate\n51200\n--retry\n10\n--\n"
+                                                     "https://dl.example/files/http.bin\n") != NULL);
+    free(got.data);
+    o.no_progress = -1;
+    o.rate_limit = 0;
+
+    /* An older curl reads cookies from a file it is named. */
+    write_fake_tool(dir, "curl", "curl 7.50.0 (x86_64-pc-linux-gnu)", 0);
+    remove_outputs(file);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    mmrl_download_free(d);
+    got = read_text(args);
+    CHECK(got.data && strstr((const char *)got.data, "\n--cookie\n/dev/fd/0\n") != NULL);
+    free(got.data);
+
+    /* wget is given a cookies file, which is gone afterwards. */
+    write_fake_tool(dir, "wget", "GNU Wget 1.21.4", 0);
+    snprintf(tool, sizeof tool, "%s/wget", dir);
+    o.flags |= MMRL_DOWNLOAD_NO_PART;
+    remove_outputs(file);
+    CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+    CHECK(same_file(file, (const unsigned char *)"ext", 3));
+    mmrl_download_free(d);
+    got = read_text(args);
+    CHECK(got.data && strstr((const char *)got.data, "-nv\n--compression=auto\n--load-cookies\n") != NULL);
+    cookies[0] = '\0';
+    if (got.data) {
+        const char *at = strstr((const char *)got.data, "--load-cookies\n");
+        if (at) sscanf(at + strlen("--load-cookies\n"), "%1023[^\n]", cookies);
+    }
+    CHECK(strstr(cookies, ".cookies") != NULL && !file_exists(cookies));
+    CHECK(got.data && strstr((const char *)got.data, "\n--tries\n10\n--\nhttps://dl.example/files/http.bin\n") != NULL);
+    free(got.data);
+    o.flags &= ~MMRL_DOWNLOAD_NO_PART;
+
+    /* aria2c is told the folder and the name apart, with its arguments from --downloader-args. */
+    {
+        mmrl_downloader_args extra;
+        const char *list[] = {"--quiet"};
+        char expect[1400];
+        extra.name = "aria2c";
+        extra.args = list;
+        extra.arg_count = 1;
+        o.downloader_args = &extra;
+        o.downloader_args_count = 1;
+        o.update_time = 1;
+        write_fake_tool(dir, "aria2c", "aria2 version 1.37.0", 0);
+        snprintf(tool, sizeof tool, "%s/aria2c", dir);
+        remove_outputs(file);
+        CHECK_STATUS(download("http", &o, &d), MMRL_OK);
+        CHECK(same_file(file, (const unsigned char *)"ext", 3));
+        mmrl_download_free(d);
+        got = read_text(args);
+        snprintf(expect, sizeof expect,
+                 "--check-certificate=true\n--remote-time=true\n--remove-control-file=false\n--quiet\n"
+                 "--allow-overwrite=true\n--always-resume=false\n--auto-file-renaming=false\n--force-save=false\n"
+                 "--dir\n%s/\n--out\n./Clip http [http].mp4.part\n--\nhttps://dl.example/files/http.bin\n",
+                 MMRL_TEST_OUTPUT);
+        CHECK(got.data && strstr((const char *)got.data, expect) != NULL);
+        free(got.data);
+        o.downloader_args = NULL;
+        o.downloader_args_count = 0;
+        o.update_time = -1;
+    }
+
+    /* A failing program is an error with yt-dlp's message. */
+    write_fake_tool(dir, "axel", "Axel 2.17.11", 4);
+    snprintf(tool, sizeof tool, "%s/axel", dir);
+    remove_outputs(file);
+    CHECK_STATUS(download("http", &o, &d), MMRL_ERR_DOWNLOAD);
+    CHECK(strcmp(mmrl_last_error(instance), "axel exited with code 4") == 0);
+    mmrl_download_free(d);
+    got = read_text(args);
+    CHECK(got.data && strstr((const char *)got.data, "-o\n") == (const char *)got.data);
+    free(got.data);
+
+    /* Each stream of a merged format is its own run, and is left for merging. */
+    snprintf(tool, sizeof tool, "%s/curl", dir);
+    reset_server();
+    CHECK_STATUS(download("merge", &o, &d), MMRL_OK);
+    CHECK(srv.requests == 0);
+    CHECK(d && mmrl_download_needs_merge(d) && mmrl_download_file_count(d) == 2);
+    if (d) {
+        size_t i;
+        for (i = 0; i < mmrl_download_file_count(d); ++i) remove_outputs(strrchr(mmrl_download_file(d, i), '/') + 1);
+    }
+    mmrl_download_free(d);
+    remove_outputs(file);
+#endif
+}
+
 int main(void) {
     char dir[1024];
     mmrl_config config;
@@ -1857,6 +2019,7 @@ int main(void) {
     test_extra_files();
     test_sections();
     test_downloaders();
+    test_external_downloaders();
     make_real_media();
     if (have_ffmpeg) {
         test_postprocess_merge();

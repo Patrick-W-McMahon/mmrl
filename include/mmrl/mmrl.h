@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 16u
+#define MMRL_ABI_VERSION 17u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -611,15 +611,24 @@ typedef struct mmrl_download_options {
      * for one ffmpeg run (which also merges a format of several streams).
      * Live HLS and live DASH go to ffmpeg unless "native" is chosen for
      * them; when ffmpeg can't be found, MMRL downloads them itself with a
-     * warning. MMRL does not run the other external downloaders (aria2c,
-     * curl, wget, axel, httpie) yet, so it passes over them, as yt-dlp
-     * passes over one that is not installed.
+     * warning. Since ABI 17, "aria2c", "curl", "wget", "axel" and "httpie"
+     * (or a path to one) download plain HTTP formats when the program is
+     * installed, and are passed over, as yt-dlp passes over them, when not.
      */
     const mmrl_downloader_choice *downloaders;    /* --downloader */
     size_t downloader_count;
     const mmrl_downloader_args *downloader_args;  /* --downloader-args */
     size_t downloader_args_count;
     int hls_prefer_native; /* 1: --hls-prefer-native, 0: --hls-prefer-ffmpeg, -1 (the default): neither. */
+    /*
+     * Added in ABI 17, for the external downloaders, which are passed these
+     * as yt-dlp passes them: 1 or 0 when --no-progress or --progress
+     * (no_progress), or --mtime or --no-mtime (update_time), was given; -1
+     * (the default) when neither was. MMRL's own downloader goes by the host's
+     * progress callback and MMRL_DOWNLOAD_UPDATE_TIME.
+     */
+    int no_progress;
+    int update_time;
 } mmrl_download_options;
 
 MMRL_API void mmrl_download_options_init(mmrl_download_options *options);
