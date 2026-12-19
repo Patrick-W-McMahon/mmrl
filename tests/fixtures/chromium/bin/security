@@ -1,0 +1,4 @@
+#!/bin/sh
+if [ -n "$MMRL_FAKE_LOG" ]; then { printf '%s' "${0##*/}"; for a in "$@"; do printf '|%s' "$a"; done; echo; } >> "$MMRL_FAKE_LOG"; fi
+if [ -n "$FAKE_SECURITY_EXIT" ]; then exit "$FAKE_SECURITY_EXIT"; fi
+printf '%s\n' "$FAKE_SECURITY_OUT"

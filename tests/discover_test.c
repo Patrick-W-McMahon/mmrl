@@ -1082,10 +1082,12 @@ static void test_browser_cookies(void) {
     CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_OK);
     CHECK(login_log[0] == 0);
 
-    /* The Chromium browsers come later. */
-    CHECK_STATUS(mmrl_set_browser_cookies(instance, "edge", NULL, NULL, NULL, collect_log, NULL), MMRL_OK);
+    /* A Chromium browser with a profile folder that holds no cookie database. */
+    fixture_path(profile, sizeof profile, "browser/no-such-edge-profile");
+    login_log[0] = 0;
+    CHECK_STATUS(mmrl_set_browser_cookies(instance, "edge", profile, NULL, NULL, collect_log, NULL), MMRL_OK);
     CHECK_STATUS(mmrl_load_cookies(instance, NULL, NULL, NULL), MMRL_ERR_COOKIES);
-    CHECK(str_eq(mmrl_last_error(instance), "MMRL cannot read cookies from edge yet"));
+    CHECK(strncmp(mmrl_last_error(instance), "could not find edge cookies database in \"", 41) == 0);
     mmrl_destroy(instance);
 }
 

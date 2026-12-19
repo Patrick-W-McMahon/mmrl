@@ -334,9 +334,23 @@ Known differences from yt-dlp:
 - No progress bar while the cookies load. Firefox profiles with the same change time are taken in name order.
 - A `containers.json` that is not valid JSON fails with a different message. Tables declared `WITHOUT ROWID` cannot be read; Firefox does not use them.
 
+#### 8f. Cookies from the Chromium browsers (done)
+
+- `--cookies-from-browser BROWSER[+KEYRING][:PROFILE]` now reads Chrome, Chromium, Edge, Brave, Opera, Vivaldi and Whale: from a profile folder, a profile name, or the browser's own folders on Linux, macOS and Windows, with yt-dlp's choice of the newest `Cookies` database and its messages.
+- The cookie values are decrypted as yt-dlp decrypts them: AES-CBC with the `v10` and `v11` keys on Linux, the keychain password from `security` on macOS, and on Windows the AES-GCM key in `Local State`, unwrapped with DPAPI (`CryptUnprotectData`), or DPAPI alone for old values. The 32-byte domain hash that newer databases put before each value is removed.
+- Linux keyrings: `KWALLET`, `KWALLET5` and `KWALLET6` through `dbus-send` and `kwallet-query`, `GNOMEKEYRING` through `secret-tool`, and `BASICTEXT`. With no keyring named, MMRL picks one from the desktop as yt-dlp does.
+- MMRL has its own SHA-1, HMAC, PBKDF2 and AES-GCM, so it needs no crypto library. Only the Windows build links the system's `crypt32` for DPAPI.
+- Checked against yt-dlp: 68 Chromium cookie stores read through yt-dlp's own functions on all three systems (keyrings, broken keys and values, bad `Local State` files, profile paths), with the same messages and counts, plus unit checks of the hashes and ciphers against Python, and a real DPAPI round trip on Windows.
+
+Known differences from yt-dlp:
+
+- The GNOME keyring is read with `secret-tool`, where yt-dlp uses the `secretstorage` Python module. The messages when it is missing name `secret-tool`.
+- On macOS, values that are neither encrypted nor `v10` are kept as text.
+- Profile folders are searched in name order, where yt-dlp follows the order the file system lists them in.
+- A `Local State` file that is not valid JSON fails with a different message.
+
 #### Still to come in milestone 8
 
-- Cookies from Chrome, Chromium, Edge, Brave, Opera, Vivaldi and Whale, with their cookie decryption (8f).
 - Client certificates, `--no-check-certificate` and `--source-address`.
 
 ### 9. Site coverage and updates

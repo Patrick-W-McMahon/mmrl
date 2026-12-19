@@ -1,0 +1,7213 @@
+{
+ "env_keys": [
+  "PATH",
+  "XDG_CURRENT_DESKTOP",
+  "DESKTOP_SESSION",
+  "KDE_SESSION_VERSION",
+  "GNOME_DESKTOP_SESSION_ID",
+  "KDE_FULL_SESSION",
+  "XDG_CONFIG_HOME",
+  "FAKE_DBUS_EXIT",
+  "FAKE_WALLET",
+  "FAKE_KWALLET_EXIT",
+  "FAKE_KWALLET_OUT",
+  "FAKE_SECURITY_EXIT",
+  "FAKE_SECURITY_OUT",
+  "FAKE_SECRET_SEARCH",
+  "FAKE_SECRET_LOOKUP",
+  "FAKE_SECRET_ITEMS"
+ ],
+ "mtimes": {
+  "winlist/User Data/Local State": 1700000000,
+  "winlist/User Data/Default/Cookies": 1700000000,
+  "winnokey/User Data/Local State": 1700000000,
+  "winnokey/User Data/Default/Cookies": 1700000000,
+  "mac/Default/Cookies": 1700000000,
+  "nocookies/Cookies": 1700000000,
+  "winbaddpapi/User Data/Local State": 1700000000,
+  "winbaddpapi/User Data/Default/Cookies": 1700000000,
+  "badmeta/Cookies": 1700000000,
+  "config/google-chrome/Profile 1/Cookies": 1700000000,
+  "config/opera/Cookies": 1700000000,
+  "winkeyint/User Data/Local State": 1700000000,
+  "winkeyint/User Data/Default/Cookies": 1700000000,
+  "winnocrypt/User Data/Local State": 1700000000,
+  "winnocrypt/User Data/Default/Cookies": 1700000000,
+  "winbadb64/User Data/Local State": 1700000000,
+  "winbadb64/User Data/Default/Cookies": 1700000000,
+  "novers/Cookies": 1700000000,
+  "nometa/Cookies": 1700000000,
+  "multi/Default/Cookies": 1700000000,
+  "multi/Profile 2/Cookies": 1700000100,
+  "multi/Profile 2/Sub/Other": 1700000100,
+  "oldsecure/Cookies": 1700000000,
+  "linux/Default/Cookies": 1700000000,
+  "win/User Data/Local State": 1700000000,
+  "win/User Data/Default/Cookies": 1700000000,
+  "spacemeta/Cookies": 1700000000,
+  "winnostate/User Data/Default/Cookies": 1700000000,
+  "linux24/Default/Cookies": 1700000000,
+  "winbadother/User Data/Local State": 1700000000,
+  "winbadother/User Data/Default/Cookies": 1700000000,
+  "mac24/Default/Cookies": 1700000000,
+  "winbadprefix/User Data/Local State": 1700000000,
+  "winbadprefix/User Data/Default/Cookies": 1700000000,
+  "notdb/Cookies": 1700000000,
+  "win24/User Data/Local State": 1700000000,
+  "win24/User Data/Default/Cookies": 1700000000
+ },
+ "cases": [
+  {
+   "name": "linux basictext",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux meta 24",
+   "browser": "chrome",
+   "profile": "linux24/Default/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": "",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux24/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-CBC) because UTF-8 decoding failed. Possibly the key is wrong?"
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux meta 24 kwallet6",
+   "browser": "chrome",
+   "profile": "linux24/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET6",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_WALLET": "mywallet",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd6|/modules/kwalletd6|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|mywallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": "",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux24/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-CBC) because UTF-8 decoding failed. Possibly the key is wrong?"
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET6"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET6"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"mywallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet5 brave",
+   "browser": "brave",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET5",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd5|/modules/kwalletd5|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Brave Safe Storage|--folder|Brave Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from brave"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET5"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET5"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from brave (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet vivaldi",
+   "browser": "vivaldi",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from vivaldi"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from vivaldi (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet edge",
+   "browser": "edge",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chromium Safe Storage|--folder|Chromium Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from edge"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from edge (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet no wallet",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET5",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_DBUS_EXIT": "1",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd5|/modules/kwalletd5|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET5"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET5"
+    ],
+    [
+     "warning",
+     "failed to read NetworkWallet"
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet-query fails",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET5",
+   "env": {
+    "FAKE_KWALLET_EXIT": "3",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd5|/modules/kwalletd5|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET5"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET5"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "error",
+     "kwallet-query failed with return code 3. Please consult the kwallet-query man page for details"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet failed to read",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET6",
+   "env": {
+    "FAKE_KWALLET_OUT": "Failed to read entry",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd6|/modules/kwalletd6|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET6"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET6"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "failed to read password from kwallet. Using empty string instead"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux kwallet empty password",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET6",
+   "env": {
+    "FAKE_KWALLET_OUT": "",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd6|/modules/kwalletd6|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET6"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET6"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux no kwallet-query",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "error",
+     "kwallet-query command not found. KWallet and kwallet-query must be installed to read from KWallet. kwallet-query should beincluded in the kwallet package for your distribution"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux no dbus-send",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "KWALLET",
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "PATH": "{ROOT}/bin_kq"
+   },
+   "tools": true,
+   "calls": [
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "warning",
+     "exception while obtaining NetworkWallet: [Errno 2] No such file or directory: 'dbus-send'"
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux gnome keyring",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "GNOMEKEYRING",
+   "env": {
+    "FAKE_SECRET_ITEMS": "[[\"Chromium Safe Storage\", \"nope\"], [\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chromium Safe Storage\nsecret = nope\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n[/org/freedesktop/secrets/collection/login/2]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux gnome keyring no item",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": "GNOMEKEYRING",
+   "env": {
+    "FAKE_SECRET_ITEMS": "[[\"Brave Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Brave Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "error",
+     "failed to read from keyring"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto kde5",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "KDE",
+    "KDE_SESSION_VERSION": "5",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd5|/modules/kwalletd5|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE5"
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET5"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET5"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto kde6",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "foo:KDE",
+    "KDE_SESSION_VERSION": "6",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd6|/modules/kwalletd6|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE6"
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET6"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET6"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto kde unknown",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "KDE",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "info",
+     "unknown KDE version: \"None\". Assuming KDE4"
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE4"
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto kde 3",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "KDE",
+    "KDE_SESSION_VERSION": "3",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "info",
+     "unknown KDE version: \"3\". Assuming KDE4"
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE4"
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto unity",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "Unity",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: UNITY"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto unity fallback",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "Unity",
+    "DESKTOP_SESSION": "gnome-fallback",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: GNOME"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto cinnamon",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": " X-Cinnamon ",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: CINNAMON"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto lxqt",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "LXQt",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: LXQT"
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto xfce",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "XFCE",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: XFCE"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto unknown desktop",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "XDG_CURRENT_DESKTOP": "Sway",
+    "DESKTOP_SESSION": "sway",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "XDG_CURRENT_DESKTOP is set to an unknown value: \"Sway\""
+    ],
+    [
+     "debug",
+     "DESKTOP_SESSION is set to an unknown value: \"sway\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: OTHER"
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto session gnome",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "DESKTOP_SESSION": "gnome",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: GNOME"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto session kde",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "DESKTOP_SESSION": "kde",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE3"
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto session kde4",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "DESKTOP_SESSION": "kde",
+    "KDE_SESSION_VERSION": "4",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE4"
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto session xubuntu",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "DESKTOP_SESSION": "xubuntu",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: XFCE"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto gnome session id",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "GNOME_DESKTOP_SESSION_ID": "this-is-deprecated",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "DESKTOP_SESSION is set to an unknown value: \"\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: GNOME"
+    ],
+    [
+     "debug",
+     "Chosen keyring: GNOMEKEYRING"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto kde full session",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "KDE_FULL_SESSION": "true",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "DESKTOP_SESSION is set to an unknown value: \"\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE3"
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto kde full session 4",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "KDE_FULL_SESSION": "true",
+    "KDE_SESSION_VERSION": "4",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "dbus-send|--session|--print-reply=literal|--dest=org.kde.kwalletd|/modules/kwalletd|org.kde.KWallet.networkWallet",
+    "kwallet-query|--read-password|Chrome Safe Storage|--folder|Chrome Keys|kdewallet"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw",
+     "value": "from the wallet",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "kw2",
+     "value": "second",
+     "path": "/a",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "DESKTOP_SESSION is set to an unknown value: \"\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: KDE4"
+    ],
+    [
+     "debug",
+     "Chosen keyring: KWALLET"
+    ],
+    [
+     "debug",
+     "using kwallet-query to obtain password from KWALLET"
+    ],
+    [
+     "debug",
+     "NetworkWallet = \"kdewallet\""
+    ],
+    [
+     "debug",
+     "password found"
+    ],
+    [
+     "info",
+     "Extracted 9 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "linux auto nothing set",
+   "browser": "chrome",
+   "profile": "linux/Default/",
+   "platform": "linux",
+   "keyring": null,
+   "env": {
+    "FAKE_KWALLET_OUT": "kwpass",
+    "FAKE_SECRET_ITEMS": "[[\"Chrome Safe Storage\", \"kwpass\"]]",
+    "FAKE_SECRET_SEARCH": "[/org/freedesktop/secrets/collection/login/1]\nlabel = Chrome Safe Storage\nsecret = kwpass\ncreated = 2026-01-01 00:00:00\nmodified = 2026-01-01 00:00:00\nschema = chrome_libsecret_os_crypt_password_v2\nattribute.application = chrome\n",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/linux/Default/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "DESKTOP_SESSION is set to an unknown value: \"\""
+    ],
+    [
+     "debug",
+     "detected desktop environment: OTHER"
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "profile name",
+   "browser": "chrome",
+   "profile": "Profile 1",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "XDG_CONFIG_HOME": "{ROOT}/config",
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/config/google-chrome/Profile 1/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "profile name missing",
+   "browser": "chrome",
+   "profile": "Profile 9",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "XDG_CONFIG_HOME": "{ROOT}/config",
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "could not find chrome cookies database in \"{ROOT}/config/google-chrome/Profile 9\"",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ]
+   ]
+  },
+  {
+   "name": "default folder",
+   "browser": "chrome",
+   "profile": null,
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "XDG_CONFIG_HOME": "{ROOT}/config",
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/config/google-chrome/Profile 1/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "opera default folder",
+   "browser": "opera",
+   "profile": null,
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "XDG_CONFIG_HOME": "{ROOT}/config",
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from opera"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/config/opera/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from opera (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "opera profile name",
+   "browser": "opera",
+   "profile": "Default",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "XDG_CONFIG_HOME": "{ROOT}/config",
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from opera"
+    ],
+    [
+     "error",
+     "opera does not support profiles"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/config/opera/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from opera (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "opera profile path",
+   "browser": "opera",
+   "profile": "config/opera/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "later",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong2",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "example.org",
+     "name": "none",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "",
+     "name": "nohost",
+     "value": "v",
+     "path": "",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": false,
+     "path_specified": false
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from opera"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/config/opera/Cookies\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v12'\""
+    ],
+    [
+     "warning",
+     "unknown cookie version: \"b'v9x'\""
+    ],
+    [
+     "debug",
+     "Chosen keyring: BASICTEXT"
+    ],
+    [
+     "warning",
+     "cannot decrypt v11 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 7 cookies from opera (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'v11': 2, 'other': 2, 'unencrypted': 3}"
+    ]
+   ]
+  },
+  {
+   "name": "newest of several",
+   "browser": "chrome",
+   "profile": "multi/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "wrong1",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/multi/Profile 2/Cookies\""
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'v11': 0, 'other': 0, 'unencrypted': 0}"
+    ]
+   ]
+  },
+  {
+   "name": "no database",
+   "browser": "chrome",
+   "profile": "empty/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "could not find chrome cookies database in \"{ROOT}/empty/\"",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ]
+   ]
+  },
+  {
+   "name": "no such folder",
+   "browser": "chromium",
+   "profile": "nowhere/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "could not find chromium cookies database in \"{ROOT}/nowhere/\"",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chromium"
+    ]
+   ]
+  },
+  {
+   "name": "secure column",
+   "browser": "whale",
+   "profile": "oldsecure/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "abc",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "emptykey",
+     "value": " ~",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from whale"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/oldsecure/Cookies\""
+    ],
+    [
+     "info",
+     "Extracted 3 cookies from whale"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'v11': 0, 'other': 0, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "no meta table",
+   "browser": "chrome",
+   "profile": "nometa/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "no such table: meta",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/nometa/Cookies\""
+    ]
+   ]
+  },
+  {
+   "name": "bad meta version",
+   "browser": "chrome",
+   "profile": "badmeta/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "invalid literal for int() with base 10: 'abc'",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/badmeta/Cookies\""
+    ]
+   ]
+  },
+  {
+   "name": "no meta version",
+   "browser": "chrome",
+   "profile": "novers/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "'NoneType' object is not subscriptable",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/novers/Cookies\""
+    ]
+   ]
+  },
+  {
+   "name": "meta version with space",
+   "browser": "chrome",
+   "profile": "spacemeta/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p1",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/spacemeta/Cookies\""
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 1, 'v11': 0, 'other': 0, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "no cookies table",
+   "browser": "chrome",
+   "profile": "nocookies/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "no such table: cookies",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/nocookies/Cookies\""
+    ]
+   ]
+  },
+  {
+   "name": "not a database",
+   "browser": "chrome",
+   "profile": "notdb/",
+   "platform": "linux",
+   "keyring": "BASICTEXT",
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "file is not a database",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/notdb/Cookies\""
+    ]
+   ]
+  },
+  {
+   "name": "mac",
+   "browser": "chrome",
+   "profile": "mac/Default/",
+   "platform": "darwin",
+   "keyring": null,
+   "env": {
+    "FAKE_SECURITY_OUT": "macpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "security|find-generic-password|-w|-a|Chrome|-s|Chrome Safe Storage"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "mac value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "old",
+     "value": "plain old data",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "peanut",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/mac/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "using find-generic-password to obtain password from OSX keychain"
+    ],
+    [
+     "info",
+     "Extracted 4 cookies from chrome"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "mac meta 24",
+   "browser": "chrome",
+   "profile": "mac24/Default/",
+   "platform": "darwin",
+   "keyring": null,
+   "env": {
+    "FAKE_SECURITY_OUT": "macpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "security|find-generic-password|-w|-a|Chrome|-s|Chrome Safe Storage"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "old",
+     "value": "plain old data",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "peanut",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/mac24/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "using find-generic-password to obtain password from OSX keychain"
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-CBC) because UTF-8 decoding failed. Possibly the key is wrong?"
+    ],
+    [
+     "info",
+     "Extracted 3 cookies from chrome (1 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "mac edge",
+   "browser": "edge",
+   "profile": "mac/Default/",
+   "platform": "darwin",
+   "keyring": null,
+   "env": {
+    "FAKE_SECURITY_OUT": "macpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "security|find-generic-password|-w|-a|Microsoft Edge|-s|Microsoft Edge Safe Storage"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "mac value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "old",
+     "value": "plain old data",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "peanut",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from edge"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/mac/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "using find-generic-password to obtain password from OSX keychain"
+    ],
+    [
+     "info",
+     "Extracted 4 cookies from edge"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "mac opera",
+   "browser": "opera",
+   "profile": "mac/Default/",
+   "platform": "darwin",
+   "keyring": null,
+   "env": {
+    "FAKE_SECURITY_OUT": "macpass",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "security|find-generic-password|-w|-a|Opera|-s|Opera Safe Storage"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "mac value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "old",
+     "value": "plain old data",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "peanut",
+     "value": "",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from opera"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/mac/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "using find-generic-password to obtain password from OSX keychain"
+    ],
+    [
+     "info",
+     "Extracted 4 cookies from opera"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "mac security fails",
+   "browser": "chrome",
+   "profile": "mac/Default/",
+   "platform": "darwin",
+   "keyring": null,
+   "env": {
+    "FAKE_SECURITY_EXIT": "44",
+    "PATH": "{ROOT}/bin"
+   },
+   "tools": true,
+   "calls": [
+    "security|find-generic-password|-w|-a|Chrome|-s|Chrome Safe Storage"
+   ],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "old",
+     "value": "plain old data",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/mac/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "using find-generic-password to obtain password from OSX keychain"
+    ],
+    [
+     "warning",
+     "find-generic-password failed"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "mac no security",
+   "browser": "chrome",
+   "profile": "mac/Default/",
+   "platform": "darwin",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": true,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "old",
+     "value": "plain old data",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/mac/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "using find-generic-password to obtain password from OSX keychain"
+    ],
+    [
+     "warning",
+     "exception running find-generic-password: FileNotFoundError: [Errno 2] No such file or directory: 'security'"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (2 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 2, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows",
+   "browser": "chrome",
+   "profile": "win/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "win value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/win/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/win/User Data/Local State\""
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-GCM) because the MAC check failed. Possibly the key is wrong?"
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-GCM) because UTF-8 decoding failed. Possibly the key is wrong?"
+    ],
+    [
+     "info",
+     "Extracted 3 cookies from chrome (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows meta 24",
+   "browser": "edge",
+   "profile": "win24/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from edge"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/win24/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/win24/User Data/Local State\""
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-GCM) because UTF-8 decoding failed. Possibly the key is wrong?"
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-GCM) because the MAC check failed. Possibly the key is wrong?"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from edge (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows profile with final slash",
+   "browser": "chrome",
+   "profile": "win/User Data/Default/",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/win/User Data/Default/Cookies\""
+    ],
+    [
+     "error",
+     "could not find local state file"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows opera",
+   "browser": "opera",
+   "profile": "win/User Data/",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": "127.0.0.1",
+     "name": "sid",
+     "value": "win value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": true,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from opera"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/win/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/win/User Data/Local State\""
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-GCM) because the MAC check failed. Possibly the key is wrong?"
+    ],
+    [
+     "warning",
+     "failed to decrypt cookie (AES-GCM) because UTF-8 decoding failed. Possibly the key is wrong?"
+    ],
+    [
+     "info",
+     "Extracted 3 cookies from opera (4 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows no local state",
+   "browser": "chrome",
+   "profile": "winnostate/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winnostate/User Data/Default/Cookies\""
+    ],
+    [
+     "error",
+     "could not find local state file"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows no encrypted key",
+   "browser": "chrome",
+   "profile": "winnokey/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winnokey/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winnokey/User Data/Local State\""
+    ],
+    [
+     "error",
+     "no encrypted key in Local State"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows no os_crypt",
+   "browser": "chrome",
+   "profile": "winnocrypt/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winnocrypt/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winnocrypt/User Data/Local State\""
+    ],
+    [
+     "error",
+     "no encrypted key in Local State"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows key without DPAPI",
+   "browser": "chrome",
+   "profile": "winbadprefix/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "cookies": [
+    {
+     "domain": ".example.com",
+     "name": "dpapi",
+     "value": "old dpapi value",
+     "path": "/",
+     "expires": 13400000000000000,
+     "secure": false,
+     "initial_dot": true,
+     "domain_specified": true,
+     "path_specified": true
+    },
+    {
+     "domain": "127.0.0.1",
+     "name": "plain",
+     "value": "p",
+     "path": "/",
+     "expires": null,
+     "secure": false,
+     "initial_dot": false,
+     "domain_specified": true,
+     "path_specified": true
+    }
+   ],
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winbadprefix/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winbadprefix/User Data/Local State\""
+    ],
+    [
+     "error",
+     "invalid key"
+    ],
+    [
+     "warning",
+     "cannot decrypt v10 cookies: no key found"
+    ],
+    [
+     "info",
+     "Extracted 2 cookies from chrome (5 could not be decrypted)"
+    ],
+    [
+     "debug",
+     "cookie version breakdown: {'v10': 5, 'other': 1, 'unencrypted': 1}"
+    ]
+   ]
+  },
+  {
+   "name": "windows key DPAPI fails",
+   "browser": "chrome",
+   "profile": "winbaddpapi/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "Failed to decrypt with DPAPI. See  https://github.com/yt-dlp/yt-dlp/issues/10927  for more info",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winbaddpapi/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winbaddpapi/User Data/Local State\""
+    ],
+    [
+     "error",
+     "Failed to decrypt with DPAPI. See  https://github.com/yt-dlp/yt-dlp/issues/10927  for more info"
+    ]
+   ]
+  },
+  {
+   "name": "windows key bad base64",
+   "browser": "chrome",
+   "profile": "winbadb64/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "Incorrect padding",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winbadb64/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winbadb64/User Data/Local State\""
+    ]
+   ]
+  },
+  {
+   "name": "windows cookie DPAPI fails",
+   "browser": "chrome",
+   "profile": "winbadother/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "Failed to decrypt with DPAPI. See  https://github.com/yt-dlp/yt-dlp/issues/10927  for more info",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winbadother/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winbadother/User Data/Local State\""
+    ],
+    [
+     "error",
+     "Failed to decrypt with DPAPI. See  https://github.com/yt-dlp/yt-dlp/issues/10927  for more info"
+    ]
+   ]
+  },
+  {
+   "name": "windows os_crypt list",
+   "browser": "chrome",
+   "profile": "winlist/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "list indices must be integers or slices, not str",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winlist/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winlist/User Data/Local State\""
+    ]
+   ]
+  },
+  {
+   "name": "windows key not text",
+   "browser": "chrome",
+   "profile": "winkeyint/User Data/Default",
+   "platform": "win32",
+   "keyring": null,
+   "env": {
+    "PATH": "{ROOT}/nobin"
+   },
+   "tools": false,
+   "calls": [],
+   "error": "argument should be a bytes-like object or ASCII string, not 'int'",
+   "log": [
+    [
+     "info",
+     "Extracting cookies from chrome"
+    ],
+    [
+     "debug",
+     "Extracting cookies from: \"{ROOT}/winkeyint/User Data/Default/Cookies\""
+    ],
+    [
+     "debug",
+     "Found local state file at \"{ROOT}/winkeyint/User Data/Local State\""
+    ]
+   ]
+  }
+ ]
+}

@@ -88,6 +88,7 @@ set(MMRL_SOURCES
     src/headers.cpp
     src/sqlite.cpp
     src/browser.cpp
+    src/crypto.cpp
     src/netrc.cpp
     src/login.cpp
     src/traffic.cpp
@@ -117,6 +118,10 @@ foreach(target mmrl_static mmrl_shared)
         target_link_libraries(${target} PRIVATE CURL::libcurl)
     elseif(mmrl_transport STREQUAL "WINHTTP")
         target_link_libraries(${target} PRIVATE winhttp)
+    endif()
+    # Chromium's cookie key on Windows is protected with DPAPI (CryptUnprotectData).
+    if(WIN32)
+        target_link_libraries(${target} PRIVATE crypt32)
     endif()
     # Fragments are fetched on threads with -N, and WinHTTP's request timeout runs on a timer thread.
     find_package(Threads REQUIRED)
@@ -232,14 +237,20 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME mmrl_sqlite_test COMMAND mmrl_sqlite_test)
 
-    # Firefox and Safari cookies are checked against what yt-dlp itself reads from the same files.
+    # Firefox, Safari and Chromium cookies are checked against what yt-dlp itself reads from the same files.
     add_executable(mmrl_browser_test tests/browser_test.cpp src/browser.cpp src/sqlite.cpp src/cookies.cpp src/oserror.cpp src/url.cpp
-        src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+        src/outtmpl.cpp src/json_write.cpp src/json_read.cpp src/crypto.cpp src/aes.cpp src/process.cpp src/shlex.cpp)
     target_include_directories(mmrl_browser_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_browser_test PRIVATE cxx_std_17)
     target_compile_definitions(mmrl_browser_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
     if(MSVC)
         target_compile_options(mmrl_browser_test PRIVATE /EHsc /utf-8)
+    endif()
+    if(WIN32)
+        target_link_libraries(mmrl_browser_test PRIVATE crypt32)
+    else()
+        find_package(Threads REQUIRED)
+        target_link_libraries(mmrl_browser_test PRIVATE Threads::Threads)
     endif()
     add_test(NAME mmrl_browser_test COMMAND mmrl_browser_test)
 
