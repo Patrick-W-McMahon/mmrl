@@ -546,6 +546,10 @@ static void test_create_failures(void) {
     expect_create_failure("adapters/does-not-exist", MMRL_ERR_IO);
     expect_create_failure("adapters/reserved-name", MMRL_ERR_ADAPTER);
     CHECK(strstr(mmrl_last_create_error(), "reserved") != NULL);
+    expect_create_failure("adapters/bad-netrc-machine", MMRL_ERR_ADAPTER);
+    CHECK(strstr(mmrl_last_create_error(), "netrc_machine") != NULL);
+    expect_create_failure("adapters/login-without-machine", MMRL_ERR_ADAPTER);
+    CHECK(strstr(mmrl_last_create_error(), "netrc_machine") != NULL);
 
     mmrl_config_init(&config);
     config.adapter_dir = "relative/adapters";
@@ -977,6 +981,93 @@ static void test_version(void) {
     CHECK(mmrl_version() && strlen(mmrl_version()) >= 5);
 }
 
+/* The messages the adapters log, one per line. */
+static char login_log[4096];
+
+static void collect_log(void *user_data, mmrl_log_level level, const char *message) {
+    (void)user_data;
+    (void)level;
+    if (strlen(login_log) + strlen(message) + 2 < sizeof login_log) {
+        strcat(login_log, message);
+        strcat(login_log, "\n");
+    }
+}
+
+static mmrl_status answer_777(void *user_data, const char *prompt, char *answer, size_t answer_size) {
+    ++*(int *)user_data;
+    CHECK(str_eq(prompt, "Type two-factor verification code and press [Return]: "));
+    if (answer_size < 4) return MMRL_ERR_INVALID_ARGUMENT;
+    strcpy(answer, "777");
+    return MMRL_OK;
+}
+
+static mmrl_instance *login_instance(const char *username, const char *password, mmrl_prompt_fn prompt, int *asked) {
+    mmrl_login_options login;
+    mmrl_instance *instance = create("adapters/login", NULL, NULL, NULL);
+    login_log[0] = '\0';
+    mmrl_set_log(instance, collect_log, NULL);
+    mmrl_login_options_init(&login);
+    login.username = username;
+    login.password = password;
+    login.video_password = "vp";
+    login.prompt = prompt;
+    login.prompt_user_data = asked;
+    CHECK_STATUS(mmrl_set_login(instance, &login), MMRL_OK);
+    return instance;
+}
+
+static void test_login(void) {
+    mmrl_result *result = NULL;
+    mmrl_login_options login;
+    int asked = 0;
+    mmrl_instance *instance = login_instance("alice", "pw", NULL, NULL);
+
+    /* Signed in once, before the first discovery. */
+    CHECK_STATUS(mmrl_initialize(instance, "https://login.example/v/1"), MMRL_OK);
+    CHECK_STATUS(mmrl_discover(instance, "https://login.example/v/1", &result), MMRL_OK);
+    CHECK(str_eq(mmrl_result_title(result), "alice:pw:-:vp:1"));
+    mmrl_result_free(result);
+    CHECK_STATUS(mmrl_discover(instance, "https://login.example/v/2", &result), MMRL_OK);
+    CHECK(str_eq(mmrl_result_title(result), "alice:pw:-:vp:1"));
+    mmrl_result_free(result);
+    CHECK(str_eq(login_log, "[login] Signing in as alice\n[login] 1: a warning\n[login] 2: a warning\n"));
+    /* A host no adapter handles is left to mmrl_discover. */
+    CHECK_STATUS(mmrl_initialize(instance, "https://nobody.example/"), MMRL_OK);
+    mmrl_login_options_init(&login);
+    login.struct_size = 0;
+    CHECK_STATUS(mmrl_set_login(instance, &login), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_set_login(instance, NULL), MMRL_ERR_INVALID_ARGUMENT);
+    mmrl_destroy(instance);
+
+    /* A sign-in that fails stops the discovery with the adapter's message, and is tried again. */
+    instance = login_instance("bad", "pw", NULL, NULL);
+    CHECK_STATUS(mmrl_discover(instance, "https://login.example/v/3", &result), MMRL_ERR_ADAPTER);
+    CHECK(str_eq(mmrl_last_error(instance), "[login] 3: Wrong password"));
+    CHECK_STATUS(mmrl_initialize(instance, "https://login.example/v/4"), MMRL_ERR_ADAPTER);
+    CHECK(str_eq(mmrl_last_error(instance), "[login] 4: Wrong password"));
+    CHECK(str_eq(login_log, "[login] Signing in as bad\n[login] Signing in as bad\n"));
+    mmrl_destroy(instance);
+
+    /* The two-factor code is asked for when it wasn't given. */
+    instance = login_instance("tfa", "pw", answer_777, &asked);
+    CHECK_STATUS(mmrl_discover(instance, "https://login.example/v/5", &result), MMRL_OK);
+    CHECK(str_eq(mmrl_result_title(result), "tfa:pw:777:vp:1"));
+    CHECK(asked == 1);
+    mmrl_result_free(result);
+    mmrl_destroy(instance);
+    instance = login_instance("tfa", "pw", NULL, NULL);
+    CHECK_STATUS(mmrl_discover(instance, "https://login.example/v/6", &result), MMRL_ERR_ADAPTER);
+    CHECK(strstr(mmrl_last_error(instance), "no prompt was given to mmrl_set_login") != NULL);
+    mmrl_destroy(instance);
+
+    /* With no login, the adapter is not asked to sign in. */
+    instance = login_instance(NULL, NULL, NULL, NULL);
+    CHECK_STATUS(mmrl_discover(instance, "https://login.example/v/7", &result), MMRL_OK);
+    CHECK(str_eq(mmrl_result_title(result), "not signed in:vp:0"));
+    mmrl_result_free(result);
+    mmrl_destroy(instance);
+}
+
 int main(void) {
     CHECK(mmrl_abi_version() == MMRL_ABI_VERSION);
     test_example_adapter();
@@ -994,6 +1085,7 @@ int main(void) {
     test_generic_embeds();
     test_format_selection();
     test_version();
+    test_login();
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;

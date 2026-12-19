@@ -66,6 +66,22 @@ std::mutex flaky_mutex;
 mmrl_status fetch(void *, const char *url, mmrl_fetch_sink *sink) {
     std::string u(url);
     std::string name = u.substr(u.rfind('/') + 1);
+    if (std::strcmp(mmrl_fetch_sink_method(sink), "POST") == 0) {
+        /* As the generator's server: /login answers each form ("code" asks for the two-factor code). */
+        std::size_t size = 0;
+        const char *data = static_cast<const char *>(mmrl_fetch_sink_request_body(sink, &size));
+        const std::string form(data ? data : "", size);
+        std::string body;
+        if (u == std::string(BASE) + "/login") {
+            body = form == "username=alice&password=s3cret" || form == "username=tfa&password=s3cret&code=123456" ? "ok"
+                   : form == "username=tfa&password=s3cret"                                                       ? "code"
+                                                                                                                  : "bad";
+        }
+        mmrl_fetch_sink_set_status(sink, u == std::string(BASE) + "/login" ? 200 : 404);
+        mmrl_fetch_sink_add_header(sink, "Content-Type", "text/plain");
+        mmrl_fetch_sink_add_header(sink, "Content-Length", std::to_string(body.size()).c_str());
+        return mmrl_fetch_sink_write(sink, body.data(), body.size());
+    }
     if (u == std::string(BASE) + "/hls/play.m3u8" || u == std::string(BASE) + "/hls/n.m3u8" || u == std::string(BASE) + "/hls/slow.m3u8" ||
         u == std::string(BASE) + "/hls/disc.m3u8") {
         /* As the generator's server: play.m3u8's first segment fails twice and its last always; n.m3u8's second fails once. */

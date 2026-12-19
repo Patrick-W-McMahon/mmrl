@@ -329,6 +329,7 @@ int run(const mmrl::cli::ParsedOptions &r, const mmrl::cli::Environment &env) {
         }
     }
     set_up_io(ctx.io, env);
+    ctx.io.get_password = env.get_password;
     return run_downloads(r, ctx);
 }
 

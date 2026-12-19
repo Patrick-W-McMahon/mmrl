@@ -29,6 +29,20 @@ using StopFn = std::function<bool()>;
 ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop = {},
                           std::size_t max_output = 64u * 1024 * 1024);
 
+/*
+ * Python's Popen(command, shell=True, text=True, stdout=PIPE): runs command
+ * through /bin/sh -c (on Windows, "%ComSpec% /c "command""), with standard
+ * input and standard error shared with this process, and collects standard
+ * output with universal newlines. returncode is Python's: -signal when a
+ * signal ended the program. started is false when the shell could not run.
+ */
+struct ShellResult {
+    bool started = false;
+    int returncode = -1;
+    std::string out;
+};
+ShellResult run_shell_capture(const std::string &command);
+
 /* The command line Windows passes to CreateProcess for argv (exposed for tests). */
 std::string windows_command_line(const std::vector<std::string> &argv);
 

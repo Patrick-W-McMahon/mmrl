@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 220 same, 22 differ, 40 not yet, 10 not planned.
+Of 292 options: 225 same, 24 differ, 33 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -304,13 +304,13 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 
 | Option | mmrl | Notes |
 | --- | --- | --- |
-| `-u`, `--username` | Not yet | Read and checked (milestone 8). |
-| `-p`, `--password` | Not yet | Read and checked (milestone 8). |
-| `-2`, `--twofactor` | Not yet | Read and checked (milestone 8). |
-| `-n`, `--netrc` | Not yet | Read and checked (milestone 8). |
-| `--netrc-location` | Not yet | Read and checked (milestone 8). |
-| `--netrc-cmd` | Not yet | Read and checked (milestone 8). |
-| `--video-password` | Not yet | Read and checked (milestone 8). |
+| `-u`, `--username` | Same |  |
+| `-p`, `--password` | Same |  |
+| `-2`, `--twofactor` | Same |  |
+| `-n`, `--netrc` | Differs | As yt-dlp, but a .netrc that is not UTF-8 is not read in the locale's encoding, and "~user" is not expanded. |
+| `--netrc-location` | Differs | As yt-dlp, but "~user" is not expanded. |
+| `--netrc-cmd` | Same |  |
+| `--video-password` | Same |  |
 | `--ap-mso` | Not yet | Refused for now: TV provider sign-in (milestone 8). |
 | `--ap-username` | Not yet | Read and checked (milestone 8). |
 | `--ap-password` | Not yet | Read and checked (milestone 8). |

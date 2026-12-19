@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 18u
+#define MMRL_ABI_VERSION 19u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -344,6 +344,66 @@ typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *m
 MMRL_API mmrl_status mmrl_load_cookies(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data);
 MMRL_API mmrl_status mmrl_set_cookie_file(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data);
 MMRL_API mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path);
+
+/*
+ * Adapter messages (ABI 19). Adapters print what yt-dlp's extractors print
+ * with mmrl.report ("[name] text" at MMRL_LOG_INFO), mmrl.warn
+ * (MMRL_LOG_WARNING) and mmrl.debug (MMRL_LOG_DEBUG), and the sign-in
+ * below prints yt-dlp's messages the same way. Without a log they are
+ * dropped. log may be called during mmrl_initialize, mmrl_discover and
+ * mmrl_discover_more.
+ */
+MMRL_API mmrl_status mmrl_set_log(mmrl_instance *instance, mmrl_log_fn log, void *log_user_data);
+
+/*
+ * Asks the person for a secret, such as a two-factor code, without showing
+ * what they type (yt-dlp uses getpass). Write a NUL-terminated answer of at
+ * most answer_size - 1 bytes and return MMRL_OK, or return any other status
+ * to give up.
+ */
+typedef mmrl_status (*mmrl_prompt_fn)(void *user_data, const char *prompt, char *answer, size_t answer_size);
+
+/*
+ * Sign-ins (ABI 19), as yt-dlp's account options. Strings are copied; NULL
+ * means not given.
+ */
+typedef struct mmrl_login_options {
+    size_t struct_size;         /* Set by mmrl_login_options_init. */
+    const char *username;       /* --username: used, with password, instead of any .netrc. */
+    const char *password;       /* --password. */
+    const char *twofactor;      /* --twofactor: the code mmrl.twofactor gives; NULL asks with prompt. */
+    const char *video_password; /* --video-password: what mmrl.video_password gives. */
+    int use_netrc;              /* --netrc: look the login up in a .netrc file. */
+    const char *netrc_location; /* --netrc-location: a .netrc file, or the folder that holds one. NULL: the home
+                                   folder (HOME, or USERPROFILE on Windows). Taken as it is: "~" is not expanded. */
+    const char *netrc_command;  /* --netrc-cmd: a shell command that prints .netrc text; "{}" stands for the machine. */
+    mmrl_prompt_fn prompt;      /* Asks for a two-factor code when twofactor is NULL. */
+    void *prompt_user_data;
+} mmrl_login_options;
+
+MMRL_API void mmrl_login_options_init(mmrl_login_options *options);
+
+/*
+ * Sets the login for the adapters of instance. An adapter that lists a
+ * netrc_machine and has a login function signs in the first time it is
+ * used, as yt-dlp's InfoExtractor.initialize does: with username and
+ * password when username is set, or else with the login netrc_command
+ * prints or the .netrc file holds for its machine (yt-dlp's messages, such
+ * as "No authenticators for <machine>", go to the log of mmrl_set_log).
+ * A username given to an adapter that cannot sign in gives yt-dlp's warning
+ * "Login with password is not supported for this website. ...". A sign-in
+ * that fails makes that discovery fail; the next one tries again.
+ * Adapters also read the login with mmrl.login_info, mmrl.twofactor and
+ * mmrl.video_password (docs/lua-adapters.md).
+ */
+MMRL_API mmrl_status mmrl_set_login(mmrl_instance *instance, const mmrl_login_options *options);
+
+/*
+ * Signs in with the adapter for target now, if it has not yet, so that its
+ * messages come before the caller's own, as yt-dlp's initialize runs before
+ * "Extracting URL". mmrl_discover does the same for every adapter it uses.
+ */
+MMRL_API mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target);
 
 #define MMRL_SELECT_NO_MERGE 0x01u          /* No merging: the default becomes "best/bestvideo+bestaudio". */
 #define MMRL_SELECT_PREFER_FREE 0x02u       /* --prefer-free-formats */

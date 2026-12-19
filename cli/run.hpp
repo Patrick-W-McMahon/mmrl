@@ -45,6 +45,8 @@ struct RunIo {
     std::function<long long()> now;
     /* --exec: runs a command through the system shell with the standard streams, returning its exit status. */
     std::function<int(const std::string &command)> shell;
+    /* -2 left out: reads a two-factor code without echoing it, after showing prompt. NULL: it can't be asked. */
+    std::function<std::string(const std::string &prompt)> get_password;
 };
 
 struct RunContext {

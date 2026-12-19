@@ -43,6 +43,21 @@ void keep_tail(std::string &buf, const char *data, std::size_t n, std::size_t ma
     if (buf.size() > max) buf.erase(0, buf.size() - max);
 }
 
+/* Python's text mode: "\r\n" and "\r" read as "\n". */
+std::string universal_newlines_text(const std::string &raw) {
+    std::string out;
+    out.reserve(raw.size());
+    for (std::size_t i = 0; i < raw.size(); ++i) {
+        if (raw[i] == '\r') {
+            out += '\n';
+            if (i + 1 < raw.size() && raw[i + 1] == '\n') ++i;
+        } else {
+            out += raw[i];
+        }
+    }
+    return out;
+}
+
 }  // namespace
 
 std::string windows_command_line(const std::vector<std::string> &argv) {
@@ -186,6 +201,57 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     return result;
 }
 
+
+ShellResult run_shell_capture(const std::string &command) {
+    ShellResult result;
+    std::wstring comspec = L"cmd.exe";
+    {
+        wchar_t buf[MAX_PATH * 2];
+        DWORD n = GetEnvironmentVariableW(L"ComSpec", buf, static_cast<DWORD>(sizeof buf / sizeof buf[0]));
+        if (n > 0 && n < sizeof buf / sizeof buf[0]) comspec.assign(buf, n);
+    }
+    int wn = MultiByteToWideChar(CP_UTF8, 0, command.data(), static_cast<int>(command.size()), nullptr, 0);
+    std::wstring wide(static_cast<std::size_t>(wn > 0 ? wn : 0), L'\0');
+    if (wn > 0) MultiByteToWideChar(CP_UTF8, 0, command.data(), static_cast<int>(command.size()), &wide[0], wn);
+    std::wstring line = comspec + L" /c \"" + wide + L"\"";
+
+    SECURITY_ATTRIBUTES sa{};
+    sa.nLength = sizeof sa;
+    sa.bInheritHandle = TRUE;
+    HANDLE out_read = nullptr, out_write = nullptr;
+    if (!CreatePipe(&out_read, &out_write, &sa, 0)) return result;
+    SetHandleInformation(out_read, HANDLE_FLAG_INHERIT, 0);
+    STARTUPINFOW si{};
+    si.cb = sizeof si;
+    si.dwFlags = STARTF_USESTDHANDLES;
+    si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    si.hStdOutput = out_write;
+    si.hStdError = GetStdHandle(STD_ERROR_HANDLE);
+    PROCESS_INFORMATION pi{};
+    std::vector<wchar_t> buffer(line.begin(), line.end());
+    buffer.push_back(L'\0');
+    BOOL ok = CreateProcessW(nullptr, buffer.data(), nullptr, nullptr, TRUE, 0, nullptr, nullptr, &si, &pi);
+    CloseHandle(out_write);
+    if (!ok) {
+        CloseHandle(out_read);
+        return result;
+    }
+    result.started = true;
+    char chunk[65536];
+    DWORD got = 0;
+    std::string raw;
+    while (ReadFile(out_read, chunk, sizeof chunk, &got, nullptr) && got > 0) raw.append(chunk, got);
+    WaitForSingleObject(pi.hProcess, INFINITE);
+    DWORD code = 1;
+    GetExitCodeProcess(pi.hProcess, &code);
+    result.returncode = static_cast<int>(code);
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    CloseHandle(out_read);
+    result.out = universal_newlines_text(raw);
+    return result;
+}
+
 #else
 
 ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &stop, std::size_t max_output) {
@@ -253,6 +319,43 @@ ProcessResult run_process(const std::vector<std::string> &argv, const StopFn &st
     result.started = true;
     if (WIFEXITED(status)) result.exit_code = WEXITSTATUS(status);
     else if (WIFSIGNALED(status)) result.exit_code = 128 + WTERMSIG(status);
+    return result;
+}
+
+
+ShellResult run_shell_capture(const std::string &command) {
+    ShellResult result;
+    int out_pipe[2];
+    if (pipe(out_pipe) != 0) return result;
+    fcntl(out_pipe[0], F_SETFD, FD_CLOEXEC);
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    posix_spawn_file_actions_adddup2(&actions, out_pipe[1], 1);
+    posix_spawn_file_actions_addclose(&actions, out_pipe[1]);
+    const char *args[] = {"/bin/sh", "-c", command.c_str(), nullptr};
+    pid_t pid = 0;
+    int rc = posix_spawn(&pid, "/bin/sh", &actions, nullptr, const_cast<char *const *>(args), environ);
+    posix_spawn_file_actions_destroy(&actions);
+    close(out_pipe[1]);
+    if (rc != 0) {
+        close(out_pipe[0]);
+        return result;
+    }
+    std::string raw;
+    char chunk[65536];
+    for (;;) {
+        ssize_t got = read(out_pipe[0], chunk, sizeof chunk);
+        if (got > 0) raw.append(chunk, static_cast<std::size_t>(got));
+        else if (got == 0 || errno != EINTR) break;
+    }
+    close(out_pipe[0]);
+    int status = 0;
+    while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {
+    }
+    result.started = true;
+    if (WIFEXITED(status)) result.returncode = WEXITSTATUS(status);
+    else if (WIFSIGNALED(status)) result.returncode = -WTERMSIG(status);
+    result.out = universal_newlines_text(raw);
     return result;
 }
 

@@ -169,6 +169,39 @@ comments = function(url, id)
 end,
 ```
 
+### Signing in
+
+An adapter for a site with accounts sets `netrc_machine` (yt-dlp's `_NETRC_MACHINE`: letters, digits, `.`, `-` and `_`, not starting with `-` or `_`) and a `login` function. Before the first discovery, MMRL works out the login as yt-dlp does: the host's username and password, or else the `.netrc` entry for `netrc_machine`, read from a file or from the output of the host's netrc command. When there is a username, MMRL calls `login(username, password, url)`, where `url` is the page about to be discovered. `login` signs in with `mmrl.fetch` and keeps what it needs, such as a flag that it signed in. The cookies the site sets are kept by the instance. If `login` raises an error, discovery stops with it and the next discovery tries again. An adapter with no `login` function is never given a username; when the host gives one anyway, MMRL warns, as yt-dlp does.
+
+```lua
+local signed_in = false
+
+return {
+  name = "example",
+  hosts = { "media.example" },
+  netrc_machine = "example",
+
+  login = function(username, password, url)
+    mmrl.report("Signing in as " .. username)
+    local r = mmrl.fetch("https://media.example/login",
+      { method = "POST", body = "user=" .. username .. "&pass=" .. password })
+    if r.status ~= 200 then mmrl.fail("Wrong username or password") end
+    signed_in = true
+  end,
+
+  extract = function(url)
+    local id = url:match("/watch/(%w+)$")
+    if not id then return nil end
+    if not signed_in then
+      mmrl.fail("This video is only available for registered users. " .. mmrl.login_hint(), id)
+    end
+    -- ...
+  end,
+}
+```
+
+`tests/fixtures/cli_site/localmembers.lua` is a complete example, with a two-factor code and a video password.
+
 ### Search
 
 An adapter that can search sets `search_prefix` (2 to 32 lowercase letters or `_`, unique across the directory, and not a prefix of another adapter's) and a `search` function. A host asks for `"<prefix>:<query>"` (one result), `"<prefix>10:<query>"` (ten) or `"<prefix>all:<query>"`, as with yt-dlp's `ytsearch`. MMRL calls `search(query, limit)`, where `limit` is the count asked for or `nil` for "all", and expects a playlist. For a count, MMRL keeps calling `page` until it has enough entries, then trims the list; for "all", the host pages with `mmrl_discover_more`. Searches return `"url"` entries in most adapters, so that each result is discovered only if the host wants it.
@@ -189,6 +222,14 @@ MMRL adds a global `mmrl` table:
 | `mmrl.m3u8_formats(text, url [, options])` | Two tables, `media` and `subtitles`, from an HLS playlist, ready to return; or `nil` and a message. `url` is where the playlist came from. |
 | `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. |
 | `mmrl.ism_formats(text, url [, options])` | The same for a Smooth Streaming manifest. |
+| `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
+| `mmrl.warn(text [, video_id])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. |
+| `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
+| `mmrl.fail(text [, video_id])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. |
+| `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
+| `mmrl.twofactor([note])` | The two-factor code: the host's (`--twofactor`), or else the host asks the user "Type `note` and press [Return]: ". The note is "two-factor verification code" by default. Raises an error if there is no way to ask. |
+| `mmrl.video_password()` | The host's video password (`--video-password`), or `nil`. |
+| `mmrl.login_hint([method])` | yt-dlp's hint on how to give an account, for error messages: `any`, `password`, `cookies`, `session_cookies` or `none`. The default is `any` for an adapter that can sign in and `cookies` for one that can't. |
 | `mmrl.null` | A value that stands for JSON `null`. |
 
 The manifest helpers follow yt-dlp's `_extract_m3u8_formats`, `_extract_mpd_formats` and `_extract_ism_formats` and are checked against them. They take an `options` table with `id` (yt-dlp's `m3u8_id`, `mpd_id` or `ism_id`, used as the start of each format id), `ext` (HLS only), `preference`, `quality` and `live` (HLS only). They can only be called from `extract`. You fetch the manifest yourself, so you choose its headers. When the host sets `hls_split_discontinuity` (`--hls-split-discontinuity`), `mmrl.m3u8_formats` fetches each media playlist a master playlist names, with no extra headers, and those fetches count toward the discovery's fetch limit. When the host sets `ignore_dynamic_mpd`, `mmrl.mpd_formats` finds no formats in a live DASH manifest.

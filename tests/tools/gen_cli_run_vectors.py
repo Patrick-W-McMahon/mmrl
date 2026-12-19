@@ -26,6 +26,11 @@ LAST_MODIFIED = 'Wed, 15 Mar 2023 10:00:00 GMT'
 # File times before this are ones --mtime gave, and are checked; later ones are the time of the run.
 OLD = 1600000000 + 100000000
 PL = 'http://localhost:18765/site/pl/'
+# The members' part of the site, where videos need signing in.
+M = 'http://127.0.0.1:18765/members/'
+# /login's answer to each form: "code" asks for the two-factor code.
+LOGINS = {'username=alice&password=s3cret': 'ok', 'username=tfa&password=s3cret': 'code',
+          'username=tfa&password=s3cret&code=123456': 'ok'}
 
 
 def media(name):
@@ -55,6 +60,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_HEAD(self):
         self.do_GET(head=True)
+
+    def do_POST(self):
+        form = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode()
+        body = (LOGINS.get(form, 'bad') if self.path == '/login' else '').encode()
+        self.send_response(200 if self.path == '/login' else 404)
+        self.send_header('Content-Type', 'text/plain')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def do_GET(self, head=False):
         name = self.path.rsplit('/', 1)[-1]
@@ -144,6 +158,24 @@ CASES = [
     (['--cookies', 'new.txt', '-s', V + 'a'], {}),
     (['--cookies', 'c.txt', '-s', V + 'a'], {'c.txt': 'not a cookie file\n'}),
     (['--cookies', 'c.txt', '-s', V + 'a'], {'c.txt': '[{"name": "a"}]\n'}),
+    # Signing in.
+    (['-u', 'alice', '-p', 's3cret', M + 'm1'], {}),
+    (['-u', 'alice', '-p', 's3cret', M + 'm1', M + 'm2'], {}),
+    (['-u', 'alice', '-p', 'wrong', M + 'm1', M + 'm2'], {}),
+    ([M + 'm1'], {}),
+    (['-u', 'alice', '-p', 's3cret', V + 'a'], {}),
+    (['-u', 'tfa', '-p', 's3cret', '-2', '123456', M + 'm1'], {}),
+    (['-u', 'tfa', '-p', 's3cret', '-2', '000000', M + 'm1'], {}),
+    (['-u', 'alice', '-p', 's3cret', M + 'locked'], {}),
+    (['-u', 'alice', '-p', 's3cret', '--video-password', 'nope', M + 'locked'], {}),
+    (['-u', 'alice', '-p', 's3cret', '--video-password', 'opensesame', M + 'locked'], {}),
+    (['--netrc', '--netrc-location', '.', M + 'm1'], {'.netrc': 'machine localmembers login alice password s3cret\n'}),
+    (['--netrc', '--netrc-location', 'nf', M + 'm1'], {'nf': 'default login alice password s3cret\n'}),
+    (['--netrc', '--netrc-location', 'nf', M + 'm1'], {'nf': 'machine other login bob password x\n'}),
+    (['--netrc', '--netrc-location', 'nf', M + 'm1'], {'nf': 'machine\n'}),
+    (['--netrc', '--netrc-location', 'nope', M + 'm1'], {}),
+    (['--netrc-cmd', 'echo machine {} login alice password s3cret', M + 'm1'], {}),
+    (['--netrc-cmd', 'exit 3', M + 'm1'], {}),
     (['--no-progress', V + 'a'], {}),
     (['--newline', V + 'a'], {}),
     (['-q', V + 'a'], {}),

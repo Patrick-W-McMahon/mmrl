@@ -1,6 +1,7 @@
 """The "localsite" site as a yt-dlp extractor, for generating the mmrl
 command's run vectors. It mirrors tests/fixtures/cli_site/localsite.lua."""
 from yt_dlp.extractor.common import InfoExtractor
+from yt_dlp.utils import ExtractorError
 
 BASE = 'http://localhost:18765'
 PLAYLISTS = {
@@ -97,3 +98,41 @@ class LocalsiteIE(InfoExtractor):
         ids = PLAYLISTS[name]
         entries = [self.url_result(f'{BASE}/site/v/{i}', LocalsiteIE, i, f'Video {i}') for i in ids]
         return self.playlist_result(entries, f'PL{name}', f'Playlist {name}', uploader='Local Uploader')
+
+
+class LocalmembersIE(InfoExtractor):
+    """The members' part of the site, for signing in. It mirrors
+    tests/fixtures/cli_site/localmembers.lua."""
+    IE_NAME = 'localmembers'
+    _NETRC_MACHINE = 'localmembers'
+    _VALID_URL = r'http://127\.0\.0\.1:18765/members/(?P<id>\w+)$'
+    _signed_in = False
+
+    def _perform_login(self, username, password):
+        self.to_screen(f'Signing in as {username}')
+        form = f'username={username}&password={password}'
+        answer = self._download_webpage(f'{BASE}/login', None, note=False, data=form.encode())
+        if answer == 'code':
+            code = self._get_tfa_info('the code from your app')
+            answer = self._download_webpage(f'{BASE}/login', None, note=False, data=f'{form}&code={code}'.encode())
+        if answer != 'ok':
+            raise ExtractorError('Wrong username, password or code', expected=True)
+        self._signed_in = True
+
+    def _real_extract(self, url):
+        vid = self._match_id(url)
+        if not self._signed_in:
+            self.raise_login_required()
+        if vid == 'locked':
+            password = self.get_param('videopassword')
+            if not password:
+                raise ExtractorError('This video is protected by a password, use the --video-password option',
+                                     expected=True)
+            if password != 'opensesame':
+                raise ExtractorError('Wrong video password', expected=True)
+        return {
+            'id': vid,
+            'title': f'Members video {vid}',
+            'formats': [{'url': f'{BASE}/media/{vid}.mp4', 'format_id': 'sd', 'ext': 'mp4', 'vcodec': 'avc1.42001E',
+                         'acodec': 'mp4a.40.2', 'width': 640, 'height': 360, 'tbr': 600}],
+        }

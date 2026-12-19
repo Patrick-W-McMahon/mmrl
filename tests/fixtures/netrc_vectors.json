@@ -1,0 +1,2244 @@
+{
+ "cases": [
+  {
+   "hosts": {},
+   "macros": {},
+   "text": ""
+  },
+  {
+   "hosts": {
+    "example.com": [
+     "alice",
+     "",
+     "secret"
+    ]
+   },
+   "macros": {},
+   "text": "machine example.com login alice password secret\n"
+  },
+  {
+   "hosts": {
+    "a": [
+     "u1",
+     "",
+     "p1"
+    ],
+    "b": [
+     "u2",
+     "acc",
+     "p2"
+    ],
+    "default": [
+     "anon",
+     "",
+     "x"
+    ]
+   },
+   "macros": {},
+   "text": "machine a login u1 password p1\nmachine b user u2 account acc password p2\ndefault login anon password x\n"
+  },
+  {
+   "hosts": {
+    "quoted host": [
+     "a b",
+     "",
+     "p\"q"
+    ]
+   },
+   "macros": {},
+   "text": "machine \"quoted host\" login \"a b\" password \"p\\\"q\"\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "back slash",
+     "",
+     "\\x"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login back\\ slash password \\\\x\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "# a comment\nmachine m login u password p\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "#comment-without-space machine m login u password p\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "#\nmachine m login u password p\n"
+  },
+  {
+   "error": "bad toplevel token 'late' (-, line 2)",
+   "text": "\n# late comment\nmachine m login u password p\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login u # trailing comment\n password p\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login u\n#x password nope\npassword p\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {
+    "init": [
+     "cd /pub\n",
+     "ls\n"
+    ]
+   },
+   "text": "macdef init\ncd /pub\nls\n\nmachine m login u password p\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 2)",
+   "text": "macdef init\ncd /pub\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {
+    "up": [
+     "put x\n"
+    ]
+   },
+   "text": "machine m login u password p\nmacdef up\nput x\n\n"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 1)",
+   "text": "bogus token\n"
+  },
+  {
+   "error": "missing 'machine' name (-, line 2)",
+   "text": "machine\n"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 3)",
+   "text": "machine m login u\nbogus\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine m password\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "unterminated\n"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login u password \"unterminated\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "tail"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login u password tail\\"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\n"
+  },
+  {
+   "error": "missing 'machine' name (-, line 1)",
+   "text": "machine \"\" login u\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "v",
+     "",
+     "q"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login u password p\nmachine m login v password q\n"
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "",
+     ""
+    ],
+    "m": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "default\nmachine m\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "machine m\tlogin\tu\r\npassword p\r\n"
+  },
+  {
+   "error": "bad follower token 'bad' (-, line 6)",
+   "text": "machine m login u password p\n\n\n\nbad\n"
+  },
+  {
+   "hosts": {
+    "été": [
+     "üser",
+     "",
+     "päss"
+    ]
+   },
+   "macros": {},
+   "text": "machine été login üser password päss\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "u",
+     "",
+     "p"
+    ]
+   },
+   "macros": {},
+   "text": "machine m login u password p account\n"
+  },
+  {
+   "hosts": {
+    "m": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine m account\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 3)",
+   "text": "macdef\n\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 3)",
+   "text": "machine hbogus  \\\n\np\n\naccount  bogus\npassword\ta\\ b\n\"\"\r\n\"\n\nlogin\t\\\n#c\tm\r\nu\t"
+  },
+  {
+   "hosts": {
+    "ha b": [
+     "",
+     "",
+     ""
+    ],
+    "q t": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine ha\\ b machine \"q t\"\n\nlogin\n"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 4)",
+   "text": "machine hmacdef\r\nmacdef\tbogus\n\np\n\n\"\n\n#\r\nmachine\n\" macdef  "
+  },
+  {
+   "hosts": {
+    "a b": [
+     "",
+     "",
+     ""
+    ],
+    "bogus": [
+     "",
+     "",
+     ""
+    ],
+    "default": [
+     "h.example",
+     "",
+     "a b"
+    ]
+   },
+   "macros": {},
+   "text": "machine  bogus default\r\npassword a\\ b\t#c #c\n\nuser  h.example\tmachine  a\\ b"
+  },
+  {
+   "error": "bad toplevel token 'login' (-, line 1)",
+   "text": "login  macdef account\tu\n\n#c\nx\"y\t\\"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 1)",
+   "text": "bogus\tbogus\tuser\r\nmachine\nbogus\tbogus a\\ b\n\n\"q t\" "
+  },
+  {
+   "error": "bad toplevel token '\\tpassword\\tm\\n\\np\\ndefault  u\\n' (-, line 5)",
+   "text": "\"\tpassword\tm\n\np\ndefault  u\n\"\n\np\r\n"
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 2)",
+   "text": "h.example\r\na\\ b"
+  },
+  {
+   "error": "bad follower token ' ' (-, line 2)",
+   "text": "machine hbogus\n\\  a\\ b\n\nlogin\n\na\\ b\n\\\n\npassword\nu\n\nbogus\r\nmacdef  \"q t\""
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine hx\"y\nx\"y\n\n\\  \"\"\tuser\r\nlogin\r\na\\ b\n\n\"q t\"  account\n#\n"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 4)",
+   "text": "machine h\"\"\n\nh.example\nu bogus\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 5)",
+   "text": "machine hmachine  #\t#c  \"q t\"  machine default\nuser  h.example\tuser\t\"\"\tuser\n\nh.example\r\n\"\r\n"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 4)",
+   "text": "machine hdefault\n\nh.example\nlogin\taccount "
+  },
+  {
+   "error": "bad toplevel token 'account' (-, line 1)",
+   "text": "account\t#\t# h.example\tu "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 5)",
+   "text": "machine huser\n\n#c\na\\ b\n\"\n\n#c\tu  u\n#  h.example macdef "
+  },
+  {
+   "error": "bad follower token 'p' (-, line 2)",
+   "text": "machine hmacdef\np\tdefault\n\n\\\n\npassword\r\nuser  \"q t\"\t"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hbogus  m\r\nbogus\tm  \"\"\n"
+  },
+  {
+   "hosts": {
+    "hu": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hu\r\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 4)",
+   "text": "machine\n\na\\ b\na\\ b  machine\tmachine\tmachine  account \"\"\n#\r\n\"\"\n\naccount\n#c\r\np\n\npassword"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine hm\r\nh.example macdef  x\"y\r\nm account "
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 3)",
+   "text": "machine hlogin\t\\\n\np # login\n\np  \" a\\ b\r\na\\ b\n\n"
+  },
+  {
+   "error": "bad follower token '\\n\\ndefault\\n\\na b\\n\\nuser\\n\\n' (-, line 9)",
+   "text": "machine h\"  \"\n\ndefault\n\na\\ b\n\nuser\n\n\" login\nlogin\nmacdef\r\n\"q t\"  login p  "
+  },
+  {
+   "error": "bad toplevel token 'user' (-, line 1)",
+   "text": "user\tmachine\t\"q t\"\n\n\"  \" "
+  },
+  {
+   "hosts": {
+    "hm": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hm\n"
+  },
+  {
+   "hosts": {
+    "h#c": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#c\n\n#"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\n\na\\ b p\tdefault h.example m\tmachine"
+  },
+  {
+   "error": "bad toplevel token 'user' (-, line 1)",
+   "text": "user  bogus\n\"\"\n\nm"
+  },
+  {
+   "hosts": {
+    "ha b": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine ha\\ b\n\n"
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 1)",
+   "text": "h.example  bogus\npassword\n#c\n\nx\"y\na\\ b\t\"q t\"  "
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 3)",
+   "text": "#c\nx\"y\r\nbogus  \"\" default\tbogus\n\npassword\nu\n\npassword  \"\"\r\nh.example  macdef\n\n\"q t\" "
+  },
+  {
+   "error": "bad follower token 'u' (-, line 2)",
+   "text": "machine h#\r\n#\tlogin\nu  \"\"\t\"\taccount\nmachine machine\n\nbogus\t\"\" \" "
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\" \"\"\n\nh.example account  password\t\\  login\t#c\tbogus\tbogus\r\nmachine  x\"y\n\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 7)",
+   "text": "machine hmacdef\r\n#c\tu\n\nmachine\n\nmachine\na\\ b\n\nlogin a\\ b\t\\\r\n#c\n\n\"\n\\\t"
+  },
+  {
+   "error": "missing 'machine' name (-, line 2)",
+   "text": "machine hh.example  machine\n\"\"  #c \\  login\r\nh.example\naccount  m\n\nuser  user a\\ b #c  "
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 1)",
+   "text": "#c  p \\\r\n\\\nlogin h.example\r\naccount\taccount\n\n\"\"  p  "
+  },
+  {
+   "error": "bad toplevel token '' (-, line 2)",
+   "text": "#c\r\n\"\" h.example\t\"\tdefault\r\n\"q t\"\r\nmacdef machine\n\"\"\t\\ u  \"\"\na\\ b\n\n\\ "
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine hdefault\r\n#  user u bogus\r\npassword  login\th.example\tp\r\nmacdef\r\n"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 1)",
+   "text": "p  m #"
+  },
+  {
+   "error": "missing 'machine' name (-, line 2)",
+   "text": "machine h#\r\nmachine\t\"\"\tmachine  m\n#"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hx\"y\tm\r\n\\\n\nh.example\t#c\n\nbogus\r\np macdef\n\nlogin"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine ha\\ b\ndefault\th.example\taccount\n\nx\"y\t#c #\n\n"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 3)",
+   "text": "machine user\tuser\ndefault u\r\nbogus\n\ndefault\n\"\"\naccount\r\np  \"\""
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 2)",
+   "text": "machine hbogus\n\"q t\"\n\n\"\"\r\n#c\n\np\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\r\nmacdef\n#\tlogin\npassword\nm\tp p u\t"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 2)",
+   "text": "machine hdefault  a\\ b\r\n#c  macdef  user\r\nh.example\n\nh.example\r\n\\\n\nmacdef\nu bogus bogus\r\nx\"y\tbogus\t"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 3)",
+   "text": "#  login x\"y\n\nx\"y\naccount\n\ndefault login\tlogin"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 3)",
+   "text": "machine h#c default\n\nu  "
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 1)",
+   "text": "h.example #c\ta\\ b  u  #c\r\n#c\t"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 2)",
+   "text": "machine hlogin macdef h.example  machine\n\nbogus\nbogus u  m\ndefault\tlogin\n\n\"\" p"
+  },
+  {
+   "error": "bad follower token 'y' (-, line 4)",
+   "text": "machine hdefault  login\n\n\"\nu\tx\"y  \\  #\tuser p\r\npassword\n\nbogus\r\nx\"y\tdefault\n\n"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 1)",
+   "text": "machine h#c  \"q t\"\n\ndefault\r\n\\\t\"\tbogus  default\ndefault  password\t\"q t\"  \"q t\"\n\n\"q t\"\taccount\t"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine hmachine\nx\"y\n\n\"\"\tlogin\n\ndefault\tlogin \" m\nx\"y\nm\nmachine\r\n#\r\n\""
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 1)",
+   "text": "macdef "
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hpassword  m\r\ndefault\tp\n\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 1)",
+   "text": "macdef\tm\t#\t\" login\tmacdef\na\\ b \"\n\"\t"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 2)",
+   "text": "x\"y\n\nh.example #c\r\naccount  a\\ b  m\r\n#  p \"q t\"\nlogin"
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "",
+     ""
+    ],
+    "h#c": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#c\n\ndefault"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 3)",
+   "text": "machine hu\n\nm login\r\n\"\n\n"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 5)",
+   "text": "machine hdefault\r\nmacdef\r\n#c\r\n#\n\np\r\naccount\nmacdef"
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 2)",
+   "text": "h.example\nh.example h.example a\\ b #  m\n\n#\t\"\"\nmacdef \\ "
+  },
+  {
+   "error": "bad follower token 'm' (-, line 3)",
+   "text": "machine h#c\t#c\tm\n\nm\n\nlogin\n\n\"q t\"\n\nx\"y p\r\nuser\n\nm\t"
+  },
+  {
+   "error": "bad follower token '' (-, line 1)",
+   "text": "machine hdefault\t\"\"\tlogin\n\n\\  \\\tmachine\ta\\ b\th.example\tmachine  \"\t"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 3)",
+   "text": "machine h\\\r\nx\"y\r\naccount h.example bogus \"q t\"\tp machine\t"
+  },
+  {
+   "error": "bad toplevel token 'password' (-, line 2)",
+   "text": "password\naccount\r\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hlogin\tuser\r\naccount\tx\"y\tp\n\ndefault\n\nx\"y machine\t"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 2)",
+   "text": "p\n\nbogus  u\r\nx\"y\n\nh.example\r\nmachine\r\nu\tu machine\t"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 2)",
+   "text": "x\"y\r\np  \"\"\n\n\"\"\n\nh.example\tu \\  "
+  },
+  {
+   "error": "bad toplevel token 'u' (-, line 2)",
+   "text": "u\n\ndefault\n\nh.example "
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\"  #\t"
+  },
+  {
+   "hosts": {
+    "h\"": [
+     "#",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h\"\nlogin\n#"
+  },
+  {
+   "error": "bad follower token ' m  h.example  ' (-, line 3)",
+   "text": "default\n\n\" m  h.example  \"q t\"\tpassword\r\n\\\n\n\"\" p\r\n\\ machine account"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\n\nm\n\nm\r\n\"q t\" m\n\n\\\r\n\"q t\"\r\nmacdef\n\"q t\"\r\nu\tuser "
+  },
+  {
+   "error": "bad follower token 'u' (-, line 3)",
+   "text": "machine hp\r\nu\r\n"
+  },
+  {
+   "error": "bad follower token '' (-, line 1)",
+   "text": "machine hdefault\t\"\"\r\nlogin\t#c\n\nuser  u\n\n\"q t\"\n\"q t\"\t#c\t#\naccount\n\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine haccount\nlogin machine\nx\"y \\ password\n\nmachine\n\nm\t"
+  },
+  {
+   "error": "bad follower token '\\n\\n' (-, line 5)",
+   "text": "machine hu\n\n\"\n\n\"q t\"\naccount\ta\\ b\t\\ #\t#c\naccount\tlogin macdef\tu\nmacdef h.example "
+  },
+  {
+   "error": "bad toplevel token 'user' (-, line 1)",
+   "text": "user  user\t\"\"  bogus\n\\\r\nmacdef\t\"q t\" # a\\ b\r\na\\ b #c\n\nlogin p\r\naccount"
+  },
+  {
+   "hosts": {
+    "hm": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hm "
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine h\\ u  m\n\nlogin\na\\ b\r\nbogus  bogus\th.example  a\\ b\n\n"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 1)",
+   "text": "machine hp  p  bogus"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\"\t#c\r\n#\r\n"
+  },
+  {
+   "hosts": {
+    "h\"\"": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h\"\"\n"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 1)",
+   "text": "machine h\"\" p  user\t\"\"\tlogin\n\naccount default\n\nbogus\n\nx\"y\t"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 2)",
+   "text": "machine hm\r\np\ta\\ b\n\nbogus\nlogin\tp \\\nbogus\n\nlogin\t"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine hm\nh.example\tu\r\nu\t#  password\nbogus\t\"\"\n\n"
+  },
+  {
+   "error": "bad toplevel token 'u' (-, line 2)",
+   "text": "u\r\naccount macdef\n\nbogus\tbogus  \"\""
+  },
+  {
+   "error": "bad follower token 'm' (-, line 1)",
+   "text": "machine haccount m \"  a\\ b\n\n\"  p\nuser default  m\n\nlogin  login\t#\n\n"
+  },
+  {
+   "error": "bad toplevel token 'account' (-, line 2)",
+   "text": "account\n\"q t\"  m m \"\"\n\"\r\nx\"y\naccount\n#c\n\nlogin\n\nu"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 4)",
+   "text": "machine hh.example  user\r\nmachine machine\r\na\\ b\tx\"y\r\n\"\"\tuser\n\"\r\n\"q t\"\tmacdef\t"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 2)",
+   "text": "machine h# a\\ b\n\nmachine\nuser\nuser\n\npassword\tp\n\n\"\"\n\ndefault p\naccount\n\n"
+  },
+  {
+   "error": "bad follower token '\\n#c' (-, line 8)",
+   "text": "machine hm\n\npassword\n\n\"\"\n\n\\\r\n#c "
+  },
+  {
+   "error": "bad follower token ' user macdef' (-, line 5)",
+   "text": "machine h\"\"\r\nlogin\np\nuser\nmacdef #c  p  \"\"\r\n#  m\t\"\r\n\" user macdef"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 2)",
+   "text": "machine hh.example\nu default\n\ndefault\nmacdef"
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "",
+     ""
+    ],
+    "h#": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#\ndefault\r\n"
+  },
+  {
+   "hosts": {
+    "h#c": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#c  "
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hbogus x\"y\r\n\"  p\n\n\\"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine h\\ #c\r\na\\ b\n#"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 3)",
+   "text": "machine hmacdef\r\nh.example\r\n\" #\tx\"y\tmacdef "
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "default\n\n"
+  },
+  {
+   "hosts": {
+    "hp": [
+     "#c",
+     "",
+     "  #  a b\n\n"
+    ]
+   },
+   "macros": {},
+   "text": "machine hp\n\nlogin\n#c  password \"  #  a\\ b\n\n"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 3)",
+   "text": "machine hp  default\n\np"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hmacdef\nm m\r\n\"q t\"  macdef bogus\r\naccount\n\npassword u machine\nbogus  default"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hm\r\nm x\"y\nlogin\n#  account\n\nm  \"\"\r\nh.example\taccount\n\nmacdef"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 1)",
+   "text": "bogus  \"q t\"  #c user \"  password\n\n\"q t\"  machine\r\na\\ b\n\n"
+  },
+  {
+   "hosts": {
+    "bogus": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine bogus"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 4)",
+   "text": "machine h\"\n\nh.example\n\np\n\nmachine"
+  },
+  {
+   "error": "bad toplevel token 'account' (-, line 1)",
+   "text": "account x\"y\n\nh.example\n\n"
+  },
+  {
+   "error": "missing 'machine' name (-, line 6)",
+   "text": "machine hmacdef\n\nmachine\nbogus  login\nlogin machine\r\n\"\"\n\n"
+  },
+  {
+   "error": "bad toplevel token 'm' (-, line 2)",
+   "text": "m\r\npassword\taccount a\\ b password"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 10)",
+   "text": "machine hp\tlogin\n\nm\taccount\r\nh.example\r\ndefault\r\npassword  #  default\n\npassword\r\nbogus\r\n\"q t\"\r\n"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine hp\r\nh.example  password  h.example\th.example  machine a\\ b\nuser\tdefault\t#c\r\naccount\nbogus\n\nx\"y "
+  },
+  {
+   "error": "bad toplevel token 'password' (-, line 4)",
+   "text": "#c\n\npassword\ndefault\na\\ b\nlogin\ta\\ b\ndefault\r\n\\\n\naccount\nuser  account\r\nmachine \"\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine h#\r\nx\"y\n\nbogus x\"y\r\nmacdef\r\nm \"\"\nmacdef "
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"\taccount  account\ta\\ b  "
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 1)",
+   "text": "machine haccount\th.example x\"y"
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "",
+     ""
+    ],
+    "hmachine": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hmachine  default  login"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\tbogus # x\"y\nmachine\ndefault\r\n\"\r\n\\ \"q t\"  default\r\n\"\""
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hmachine password  account\r\nm  \"\n\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 5)",
+   "text": "machine hpassword\n#c\r\n\\\n\n\"q t\"\n\nuser p\n\nm\n\nuser\r\na\\ b\n\"\n\npassword "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 2)",
+   "text": "machine hmachine  a\\ b\n\"q t\"\n\nlogin\n\np "
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 3)",
+   "text": "machine h\"\"\npassword\n\\  \"q t\" bogus\nu\tx\"y"
+  },
+  {
+   "error": "bad toplevel token 'user' (-, line 1)",
+   "text": "user user\n\n#\r\nuser\r\nm\n\n"
+  },
+  {
+   "error": "bad toplevel token 'm' (-, line 2)",
+   "text": "m\r\nuser\t\"  login\n\ndefault\r\n"
+  },
+  {
+   "hosts": {
+    "hu": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hu\n\nuser "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine ha\\ b\na\\ b\r\nmachine\th.example\nuser\r\nx\"y\r\nmacdef #"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 3)",
+   "text": "machine hm\r\nuser\r\np \"q t\" bogus\r\nx\"y\n\n"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 2)",
+   "text": "machine hu\r\n\"q t\"\r\n#c\r\n#\t\"\"\tmacdef\nm\r\n\""
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hm\tm\n#\n\na\\ b  u  login\t#c\npassword  password\t"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\nm "
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\r\n#  default\r\n\"\th.example\tx\"y\naccount  \\\n#\r\n\"q t\"\r\nu\n#"
+  },
+  {
+   "error": "bad toplevel token '  #  password\\n#c\\n#  account ' (-, line 3)",
+   "text": "\"  #  password\n#c\r\n#  account \"\tu\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 2)",
+   "text": "machine haccount a\\ b\r\npassword \"q t\"\nh.example u\n\n# \"q t\" machine\n\nm  #c\t\"\"  p\t\\  "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 2)",
+   "text": "machine h\"\"\r\na\\ b #c account  \\ login\n\nmachine\n\n"
+  },
+  {
+   "error": "bad follower token '' (-, line 3)",
+   "text": "machine hp\n\n\"\"\r\nbogus\n\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine hu\taccount password\r\na\\ b\r\nu\tmacdef  h.example  default\r\ndefault\r\nlogin\nmachine\n\nm  a\\ b\t"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 5)",
+   "text": "machine hp login\n\n\"\"\tuser u\r\nu\r\na\\ b\np\n\na\\ b u"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 1)",
+   "text": "machine ha\\ b  #c  a\\ b\r\n\"q t\"\n\nbogus\nu  \"\"\n\"\"\r\nlogin"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hlogin\r\nm\tmachine u\r\nbogus \"\"\t\"\"\tmachine\r\ndefault\n\n\"  password  password\r\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hdefault\r\nx\"y\taccount  \\\n\\\t\\\n\nm # password "
+  },
+  {
+   "hosts": {
+    "hp": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hp\r\n"
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 2)",
+   "text": "h.example\r\npassword  password user\n\nmachine\nmacdef\tpassword\na\\ b\t#\n\nx\"y login #\naccount\na\\ b\n\n"
+  },
+  {
+   "error": "bad toplevel token 'user' (-, line 2)",
+   "text": "user\n\nm\nlogin\n\n\"q t\" u\tmacdef bogus\nh.example\r\n\"\na\\ b\r\n"
+  },
+  {
+   "error": "bad follower token ' ' (-, line 1)",
+   "text": "machine h#c\t\\  \"q t\"\r\n#\n\nuser\n\n\"q t\"  \"\nuser\tuser\r\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hh.example\tx\"y\n#\nuser\nuser\nbogus\t\\ \" \"q t\"\t\"\"\ta\\ b"
+  },
+  {
+   "error": "bad toplevel token 'login' (-, line 1)",
+   "text": "login  account  macdef\n\nmacdef\n\ndefault\r\n\"\"\na\\ b\r\n\"q t\"\tbogus\r\n"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 2)",
+   "text": "machine hu\tu\n#\nmacdef user\t#\r\naccount a\\ b\nmacdef\t#\tmacdef\tm\n\n\"q t\"\t#c\n\n"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 2)",
+   "text": "p\np\tuser bogus\r\nm"
+  },
+  {
+   "error": "bad follower token '\\npassword' (-, line 2)",
+   "text": "machine haccount\t\\\r\npassword  user\r\nu\tuser\n\na\\ b user  x\"y\tmacdef\r\nu\na\\ b  "
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 4)",
+   "text": "machine huser\n\nlogin \\  machine\tdefault\nh.example \\\n\n\"\"\r\n"
+  },
+  {
+   "hosts": {
+    "h\"": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h\"\r\n"
+  },
+  {
+   "hosts": {
+    "hu": [
+     "",
+     "login",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hu\naccount login\r\n"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine h\"  m\r\n\"q t\"  "
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 2)",
+   "text": "x\"y\n\nu\r\nuser #c\tdefault\t\"\"\n\nu\r\np\r\np\t\"\nu\n\np\n\n"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 1)",
+   "text": "bogus u\tmachine\n\nmacdef\r\nu\r\na\\ b\r\ndefault\tlogin\r\nm\r\n\"q t\"  p \"\tpassword "
+  },
+  {
+   "error": "bad toplevel token '' (-, line 3)",
+   "text": "machine h# macdef\n\nh.example \\\nm\n\n\"\""
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 2)",
+   "text": "h.example\r\npassword\t"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 1)",
+   "text": "machine hu  \"q t\"\n\nmachine\n\nm  a\\ b  bogus\n\nuser\n\ndefault\tu\t\\  \"q t\"\n\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 1)",
+   "text": "machine hlogin  x\"y\t\\\n\na\\ b"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hm machine\th.example x\"y\r\ndefault\t"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 4)",
+   "text": "machine h#\n\ndefault  m\nm\r\n\\ a\\ b\n\npassword user  password\n#\r\na\\ b\nuser\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\n\n#\nmachine u  macdef\tp\n"
+  },
+  {
+   "error": "bad follower token '\\na b\\n\\n' (-, line 5)",
+   "text": "machine h\"\"\r\nmachine  login \"\na\\ b\n\n\" p\tpassword "
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\t"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 3)",
+   "text": "machine hh.example  \\\n\np a\\ b  machine\r\nx\"y  u\n\nbogus  h.example\r\nmacdef\r\np\n\nu"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"  \"\r\naccount  default  "
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 3)",
+   "text": "machine hh.example\n\nbogus\tmachine\n\n"
+  },
+  {
+   "error": "bad toplevel token '\\tbogus user  u\\n\\np  macdef ' (-, line 3)",
+   "text": "\"\tbogus user  u\n\np  macdef \"\"\n\nm  # account\np  "
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\n\nu\np a\\ b  password\n\npassword  \" user \"\"\naccount\t"
+  },
+  {
+   "error": "bad toplevel token 'login' (-, line 4)",
+   "text": "#\n\nlogin\r\nu\r\n\"\"\r\nbogus  \\\n\nlogin user  m  #\n\nmacdef\n\n\\\r\nmachine\tmacdef"
+  },
+  {
+   "error": "missing 'machine' name (-, line 2)",
+   "text": "machine\n\"\" macdef"
+  },
+  {
+   "error": "bad toplevel token 'login' (-, line 2)",
+   "text": "login\np\nmachine\n\n#c login password\r\nx\"y\n\ndefault\na\\ b\n\\\npassword\r\ndefault\tbogus  u  "
+  },
+  {
+   "error": "bad follower token 'u' (-, line 3)",
+   "text": "machine hm\r\nu\nx\"y\n\"\r\nm "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine h\\\r\nu password p\na\\ b "
+  },
+  {
+   "error": "bad follower token '\\nm' (-, line 4)",
+   "text": "machine hlogin\n\n\\\nm  a\\ b # user \"q t\"\n\nmachine\tm p\r\nx\"y\n\n"
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "h.example",
+     ""
+    ],
+    "h#c": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#c default  account\th.example"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine hmachine\n#c h.example\r\nh.example \"\"  login login\t"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 1)",
+   "text": "machine hpassword default\t\"q t\"\r\np  p\nh.example"
+  },
+  {
+   "error": "bad follower token '\\nmacdef' (-, line 4)",
+   "text": "machine hmachine\ndefault \\\r\nmacdef\ndefault\nbogus\r\n\"q t\"  "
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 3)",
+   "text": "machine h#\r\n\"\n\"q t\" p u\nlogin\n\nx\"y\n\n\"\r\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine ha\\ b\nx\"y #  h.example  \\\n\n\"q t\"  \\\r\nh.example default"
+  },
+  {
+   "error": "bad toplevel token 'm' (-, line 1)",
+   "text": "m #  m \"\"\npassword\tx\"y # x\"y \\  a\\ b\na\\ b  p\nh.example\n\nu\r\n"
+  },
+  {
+   "hosts": {
+    "hh.example": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hh.example\t#c a\\ b  u "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 1)",
+   "text": "machine hmacdef  a\\ b\tx\"y\n"
+  },
+  {
+   "error": "bad follower token '\\t\\n' (-, line 4)",
+   "text": "machine hpassword\taccount  \\ #c\n\n\"\t\\\n"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 1)",
+   "text": "machine h\"\"  h.example\tp p macdef\n\np\n\n\"\"\r\nmachine"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 4)",
+   "text": "macdef\n\nlogin\r\nbogus\n\n\"q t\"\t\"\"\n\"\t"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 4)",
+   "text": "machine hh.example\n\nx\"y\r\ndefault"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 4)",
+   "text": "machine hx\"y\n#\n\n\"q t\"\nh.example  \"\n\na\\ b\r\nmachine\nuser"
+  },
+  {
+   "error": "bad toplevel token '\\ndefault' (-, line 3)",
+   "text": "\\\r\ndefault\n\n#c\r\ndefault x\"y a\\ b\r\n\"\"\r\nmacdef \\ user\nlogin  a\\ b\r\na\\ b\t"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 1)",
+   "text": "machine hpassword  p # bogus m\tx\"y\t"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 1)",
+   "text": "machine hu h.example h.example\r\na\\ b\n\n#\r\npassword"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 1)",
+   "text": "machine hm\tu #\t"
+  },
+  {
+   "error": "bad follower token '\\nbogus\\n' (-, line 4)",
+   "text": "machine hpassword\n\"\nbogus\n\"q t\"\t"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\" macdef\tdefault\n\nmachine  \\  \"\"\tmacdef"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine h\" m\n\nh.example  machine #c\tx\"y\r\nm\n\nuser\n\\\n\nu\n\na\\ b\r\na\\ b \"q t\"\t#c"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 3)",
+   "text": "machine hbogus\n\np\tbogus  \"\"\t#c\nu\r\nmachine\r\nm\n\"\"\t\\  "
+  },
+  {
+   "error": "bad follower token 'u' (-, line 6)",
+   "text": "machine hu\n\naccount\t#c\tuser\nx\"y\n\nu a\\ b  p"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 5)",
+   "text": "machine huser\tlogin\tm\n\npassword m\n\nh.example\t\"q t\"\tlogin\n"
+  },
+  {
+   "error": "bad follower token '\\na b\\n' (-, line 4)",
+   "text": "machine h\\\tu\r\n\"\r\na\\ b\n\" account\n\n# bogus user  login\r\nlogin\ndefault\n"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "#c \"\"\n\nh.example\th.example  \"\t#\nlogin\n\\\tbogus"
+  },
+  {
+   "error": "missing 'machine' name (-, line 1)",
+   "text": "#\t\"q t\" \\\nmachine\t"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hu x\"y\n\nmachine\r\nmachine\np\tbogus  p  \\\t"
+  },
+  {
+   "error": "bad follower token '\\nm  user\\n\\nmachine  default' (-, line 8)",
+   "text": "machine h#c\taccount\r\n#\r\nmachine  machine\n\n\"\r\nm  user\n\nmachine  default"
+  },
+  {
+   "error": "bad follower token '  user password\\t\\th.example\\n\\n' (-, line 4)",
+   "text": "machine h\"\r\n\"  user password\t\\\th.example\n\n\"q t\"\tm\tdefault\tbogus"
+  },
+  {
+   "error": "bad follower token '' (-, line 2)",
+   "text": "machine hlogin\tpassword\t\"\" account\r\n\"q t\"\t\"\"  #\nmachine\r\n\"  \"\t\"\"  "
+  },
+  {
+   "error": "bad follower token '' (-, line 3)",
+   "text": "machine hmachine\n\n\"\"\nmachine\npassword\nh.example  machine\tp\n\n\" \"\t"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 4)",
+   "text": "machine hpassword\n\nu\n\nbogus\t\\ \"\"  \"\"\ndefault\tmachine\tbogus\r\nbogus #\nmachine\nmachine default\n"
+  },
+  {
+   "hosts": {
+    "default": [
+     "",
+     "",
+     ""
+    ],
+    "h\"": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h\"\r\n#  m\tp \"q t\"  \"q t\"  bogus\n\naccount\nmacdef\naccount  \"\"  default\n\nlogin\r\n"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 3)",
+   "text": "machine h\"\nh.example\r\nbogus\n\n\"q t\"\t\"q t\"\r\nlogin  a\\ b\n\"q t\"\r\ndefault\tbogus\r\npassword\r\nuser\n\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 1)",
+   "text": "machine h#c\tmachine #c  a\\ b  a\\ b\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 2)",
+   "text": "machine huser\t# \"\r\n\"\n\"\nu\n\ndefault\tu default\tu  "
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 1)",
+   "text": "machine h\"\"  bogus  p\tm  login\t\"q t\"\na\\ b\n\nlogin\ndefault macdef\ndefault\n\n#c\n\n\"q t\"\tmachine\t"
+  },
+  {
+   "error": "bad follower token '\\n\\npassword\\nu\\n\\nlogin\\n\\nh.example\\n\\n' (-, line 10)",
+   "text": "machine ha\\ b  password  password\t\"\n\npassword\r\nu\n\nlogin\n\nh.example\n\n\"\t"
+  },
+  {
+   "hosts": {
+    "hmacdef": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hmacdef\n"
+  },
+  {
+   "error": "bad follower token ' account\\n\\n' (-, line 4)",
+   "text": "machine hpassword\n\" account\n\n"
+  },
+  {
+   "error": "bad toplevel token '\\n' (-, line 3)",
+   "text": "\\\n\na\\ b  bogus\na\\ b\th.example\n\npassword login\tdefault  \"q t\"\taccount\na\\ b\n\nh.example"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"  \"q t\"\tpassword  \"\t\"q t\"\r\n\\ "
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 1)",
+   "text": "machine hbogus  macdef  u  m\r\n\\  a\\ b\r\n#\tp"
+  },
+  {
+   "error": "bad toplevel token 'account' (-, line 2)",
+   "text": "account\r\nuser password\r\n\"q t\"\r\nuser  machine\r\nmacdef\nuser\nh.example\r\np \"\"\n\nx\"y\nh.example "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 4)",
+   "text": "machine h\\\n\na\\ b\n\npassword\naccount login\ndefault #\nx\"y h.example  \"\"\tuser\t\"q t\"\n\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 2)",
+   "text": "machine hp\t\"\n\"  password\n\nmachine  h.example\r\nuser\n\nm  m\r\n\" "
+  },
+  {
+   "error": "bad follower token 'u' (-, line 1)",
+   "text": "machine ha\\ b  u  "
+  },
+  {
+   "error": "missing 'machine' name (-, line 3)",
+   "text": "machine hdefault\n\ndefault machine  "
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hdefault  x\"y\r\nx\"y\na\\ b\nuser\npassword\r\npassword\n\n\"\n\nm\n"
+  },
+  {
+   "hosts": {
+    "a b": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine a\\ b  "
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 1)",
+   "text": "h.example\tpassword\r\nmachine  \"q t\"  machine\r\npassword\n\nmacdef\r\n#\n\np\n\"\"\n\nmachine\n\np\r\nbogus"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 3)",
+   "text": "machine hmacdef\naccount password p\nlogin \"\r\ndefault  #c\r\nh.example\np  #\n\np u\n\"q t\"\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 2)",
+   "text": "macdef\tp\r\nlogin\r\nuser "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 2)",
+   "text": "machine hdefault #\r\na\\ b\t\"q t\"\ta\\ b\n\n#  h.example\n\nlogin\t\"\"\nmachine\n\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 5)",
+   "text": "machine hmachine\n\nmacdef\r\n#\n# x\"y\r\n#c  "
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hmacdef\nm macdef\n\nbogus\n\na\\ b  x\"y\r\n\\\r\nh.example\tp\np\nmacdef\nbogus"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 2)",
+   "text": "p\r\n"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 1)",
+   "text": "machine hu m  a\\ b\t\\ p\r\nm\n\nmachine\r\nm  x\"y machine\n\npassword"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 2)",
+   "text": "bogus\nbogus\r\nx\"y bogus\n\na\\ b  login\tbogus\r\nh.example\n\n\"q t\"\na\\ b\taccount\n\\\tmacdef"
+  },
+  {
+   "error": "bad toplevel token '\\n' (-, line 3)",
+   "text": "#\n\"\n\"q t\"  password\n\n#\n\ndefault\n\n#\t"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 4)",
+   "text": "machine hbogus\n\ndefault\r\n\"q t\"\t\"\" \"q t\"\n\nh.example\tp macdef\r\nx\"y"
+  },
+  {
+   "hosts": {
+    "ha b": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine ha\\ b"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 4)",
+   "text": "machine hu\n\n#c\nx\"y\tm\npassword\n\\  #c\r\n#  #\t#c\r\n"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 1)",
+   "text": "x\"y"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 2)",
+   "text": "machine h\"\nh.example  \"q t\"\nx\"y\n\n\"q t\"\tu  bogus\n\nu\np\ndefault\nbogus\t#\t\\ a\\ b\t"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 3)",
+   "text": "macdef\r\naccount\n\n\"\"\t#\t\"q t\"\t\"\" password\n\n\\  h.example\tdefault\r\n#c\r\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\"  account machine\nu\r\n#\n\nuser\npassword\n\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\"  \"\n\n\"\"\ta\\ b\n\ndefault\n\np\r\naccount"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hh.example default\r\n#c\t#c\r\nx\"y\tmachine\r\npassword a\\ b login  machine\n"
+  },
+  {
+   "error": "bad follower token ' ' (-, line 1)",
+   "text": "machine hmacdef \" \"q t\"  "
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\tp\r\n\\ machine  account bogus\n\ndefault macdef\r\n"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"\n\nlogin\nlogin\nm  login  password\n\np  m\tu\n\n"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hp x\"y\r\nm\n\nu\n#\tbogus"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 5)",
+   "text": "machine hmacdef\r\npassword\n\na\\ b\ta\\ b\np"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine h\"\r\nx\"y\nuser\t#  password\ndefault\r\n#c bogus\n\n"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 3)",
+   "text": "#\nbogus\n\nm\n\naccount\r\nx\"y\tlogin\r\nu\r\n\"q t\"\n\"\"\n\np x\"y  user\tx\"y "
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 2)",
+   "text": "h.example\r\naccount m\n\n#\nmachine\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 1)",
+   "text": "machine huser\tmacdef  macdef\t"
+  },
+  {
+   "error": "missing 'machine' name (-, line 2)",
+   "text": "machine hpassword\r\n#  m  macdef\r\nmachine"
+  },
+  {
+   "error": "bad follower token '' (-, line 2)",
+   "text": "machine hlogin\r\n\"\" x\"y\t\"\r\n#"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 2)",
+   "text": "machine h#c account\r\npassword\tbogus machine  \"\"  m\nmacdef\t"
+  },
+  {
+   "error": "bad follower token 'q' (-, line 5)",
+   "text": "machine hmacdef user\n\n\"\n\n\"q t\"\n#c\n\n\"q t\"\tuser\n\nu\r\nmacdef  p\nm"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hh.example\tm\na\\ b\r\nlogin a\\ b\r\nuser\r\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 5)",
+   "text": "machine h#c\tuser\r\n\\  user\r\npassword\n\na\\ b "
+  },
+  {
+   "hosts": {
+    "ha b": [
+     "p",
+     "",
+     ""
+    ],
+    "x\"y": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine ha\\ b user\tp\tmachine\tx\"y account"
+  },
+  {
+   "error": "bad toplevel token 'password' (-, line 2)",
+   "text": "#c password\n\ndefault h.example\r\n\"  macdef\n\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\nm\tpassword\na\\ b\n\n\\"
+  },
+  {
+   "error": "bad toplevel token 'password' (-, line 1)",
+   "text": "password #\tdefault account  #  machine\nh.example\tpassword login\r\nuser\tp\n\"\" bogus\na\\ b"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine h#\nm\tu macdef\nm\tlogin\r\nh.example\r\n\"q t\"\th.example\n\n\"\"  macdef\nuser \\"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 1)",
+   "text": "\"\"\nlogin\naccount\r\n#\n#c\tmachine"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 4)",
+   "text": "machine hx\"y\tmachine  login\r\nmacdef\naccount\r\n\"q t\"\r\nmacdef\naccount\r\nmachine\nx\"y"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 5)",
+   "text": "machine hmacdef\nlogin #c\n\ndefault\n\"q t\" u\r\n\"  x\"y machine  "
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 4)",
+   "text": "machine hpassword\r\nuser\nx\"y #c \"q t\"\n\n\"q t\"\nx\"y x\"y machine\tm\r\nmacdef\tpassword"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 3)",
+   "text": "machine ha\\ b\nmacdef\nm login\tpassword  password\na\\ b\r\nm\nu\na\\ b  \"q t\"\th.example x\"y\r\n#c\t"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"  #\t\\\t\"\nmachine \"  x\"y\tp a\\ b"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 3)",
+   "text": "machine hu\r\np\np #  bogus  \"q t\"\nx\"y  "
+  },
+  {
+   "error": "bad toplevel token 'a b' (-, line 2)",
+   "text": "a\\ b\r\nmachine a\\ b\tmachine\t#  machine\n\\\r\nbogus\n\nx\"y\n\n"
+  },
+  {
+   "error": "bad follower token '\\np  m\\n\\nuser\\tpassword\\th.example\\n\\nx' (-, line 6)",
+   "text": "machine h\\ #\t\"\np  m\n\nuser\tpassword\th.example\n\nx\"y\n\n"
+  },
+  {
+   "hosts": {
+    "hpassword": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hpassword  "
+  },
+  {
+   "error": "bad follower token 'm' (-, line 8)",
+   "text": "machine h#\n\naccount\r\n\"\"\nmachine\n\\  machine\n\n#c\tm\t"
+  },
+  {
+   "error": "bad toplevel token '' (-, line 2)",
+   "text": "#c\r\n\"\"\t\\\r\na\\ b"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"\nuser\n"
+  },
+  {
+   "error": "bad follower token '\\n\\nlogin\\nmacdef\\tx' (-, line 6)",
+   "text": "machine h\"\n\nuser \\\tmacdef \"\n\nlogin\nmacdef\tx\"y  p\n\n\"q t\"\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 2)",
+   "text": "machine hh.example macdef  \\\r\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 1)",
+   "text": "machine hmachine a\\ b u\t\" h.example\r\n\"\nm \"\r\ndefault \"q t\"\ndefault\n\np\tuser\n\n\"\"\r\n"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine hmachine\r\na\\ b\r\n\"q t\"  a\\ b  m "
+  },
+  {
+   "hosts": {
+    "account": [
+     "",
+     "",
+     ""
+    ],
+    "default": [
+     "account",
+     "",
+     ""
+    ],
+    "macdef": [
+     "",
+     "bogus",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine\tmacdef\n\naccount bogus\n\ndefault\tuser account  machine\r\naccount"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 5)",
+   "text": "machine h\"\"\n\nuser\r\nmachine\nmacdef\tbogus machine  password p "
+  },
+  {
+   "error": "bad toplevel token 'm' (-, line 2)",
+   "text": "m\n\np\r\n\"q t\"\tmachine  x\"y  u\t#c  a\\ b\t\"\t"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 1)",
+   "text": "machine haccount m  \\\nlogin  \\\npassword\r\nx\"y\r\nbogus\n\nbogus\t\"q t\"\ndefault\tp\r\nu\nu "
+  },
+  {
+   "error": "bad follower token '   ' (-, line 1)",
+   "text": "machine hu  \" \\  "
+  },
+  {
+   "hosts": {
+    "haccount": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine haccount\r\n"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 2)",
+   "text": "machine ha\\ b default\tdefault\n\"q t\"\nh.example  x\"y\tbogus\r\n\"q t\"\ta\\ b\r\np  u\n\\  h.example\n\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 1)",
+   "text": "macdef  #c  #c\t"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 2)",
+   "text": "machine huser\nu  password\r\nu\n\npassword\n\"\ta\\ b  m\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 2)",
+   "text": "machine h\"q t\"\n#c\r\nm\taccount  login machine  bogus  \\ default\n\"q t\"\naccount\n\npassword\n\npassword  "
+  },
+  {
+   "error": "bad toplevel token '\\n\\n' (-, line 5)",
+   "text": "machine huser macdef  #c\n\n\\\r\n\\\n\na\\ b\n\npassword\n#\t\"q t\"\n\n\"\r\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\" h.example\r\ndefault\n\ndefault  #\ndefault\tx\"y a\\ b\r\n\"\"\nmachine\n#c"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 8)",
+   "text": "machine hpassword\n\nmacdef\t\"\r\nmachine machine machine\n\ndefault\tm\n\n\"\"\nx\"y u\n"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 5)",
+   "text": "machine h\"\"\r\nlogin  machine\n\nu\n\nmacdef  user\r\npassword\t\\\t\\\n#c\r\n"
+  },
+  {
+   "hosts": {
+    "hu": [
+     "",
+     "",
+     "password"
+    ]
+   },
+   "macros": {},
+   "text": "machine hu\r\npassword\npassword\n\n"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 4)",
+   "text": "machine hh.example\n#  \"q t\"\t\"q t\"\ndefault\tmachine  #c account\nh.example\nu\tp #c \"q t\""
+  },
+  {
+   "hosts": {
+    "h\t": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h\\\t\\"
+  },
+  {
+   "error": "bad follower token '\\ndefault' (-, line 2)",
+   "text": "machine huser\t\\\ndefault\tuser\t\"q t\"\nuser\n\\\r\np\npassword\r\nbogus  password  \"\"\n\"q t\"\r\n"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 4)",
+   "text": "machine hpassword account\n\n#c\th.example\n#  u\n\np\tlogin\tdefault "
+  },
+  {
+   "hosts": {
+    "h#c": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#c\t"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 2)",
+   "text": "machine hm\r\n#c\tuser x\"y\r\np  #\n\n\\ \"q t\"\n\"\" a\\ b\t\"q t\"\n\"q t\""
+  },
+  {
+   "error": "bad follower token ' default' (-, line 5)",
+   "text": "machine h\\\n\npassword\tbogus\r\npassword\t\"q t\"\r\n\\ default\taccount  "
+  },
+  {
+   "hosts": {
+    "h#": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h#"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 3)",
+   "text": "machine hpassword\r\nh.example\r\n\"\"\nx\"y\r\n\"\""
+  },
+  {
+   "error": "bad follower token '\\ndefault macdef default  account u bogus  machine  ' (-, line 2)",
+   "text": "machine hpassword\t\"\ndefault macdef default  account u bogus  machine  \"\n"
+  },
+  {
+   "hosts": {
+    "hmacdef": [
+     "",
+     "",
+     ""
+    ],
+    "m": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hmacdef\nmachine\n\nm\n"
+  },
+  {
+   "error": "bad toplevel token '\\n#\\n\\na b\\nmachine ' (-, line 5)",
+   "text": "\"\n#\n\na\\ b\r\nmachine \"\tmacdef  #\ndefault\n\"\n\n\"\n\nx\"y\t"
+  },
+  {
+   "error": "bad toplevel token 'bogus' (-, line 1)",
+   "text": "bogus \"\r\na\\ b p\t"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\"  account\r\npassword x\"y\np\r\nx\"y  x\"y\n\nm"
+  },
+  {
+   "error": "bad follower token 'm' (-, line 1)",
+   "text": "machine h#c  m login\n\n\"\r\nuser\n\na\\ b\r\na\\ b m\n\nh.example\th.example\t"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine hh.example\tmachine\r\npassword\r\nx\"y"
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 1)",
+   "text": "p\t"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 4)",
+   "text": "machine hh.example\r\npassword\n\ndefault u  macdef\nu\nmachine\n\n\\  p\t\"\" account  \"\r\np\n\n"
+  },
+  {
+   "error": "bad follower token ' #c' (-, line 1)",
+   "text": "machine hlogin\t\\ #c p  machine  u  a\\ b  "
+  },
+  {
+   "error": "bad follower token 'p' (-, line 3)",
+   "text": "default\taccount\n\ndefault p user u\r\nuser  \"  macdef\r\n"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\"\t\"q t\" "
+  },
+  {
+   "error": "bad follower token 'u' (-, line 2)",
+   "text": "machine h#c machine\tbogus\tu\n\n#c  #\n\"\r\n\"q t\" \"q t\" user\t"
+  },
+  {
+   "error": "bad toplevel token 'a b' (-, line 1)",
+   "text": "a\\ b\t\" \"q t\"\r\n\"\" #\n\"\" a\\ b\n"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"\n\nu account\r\npassword\nh.example\n"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 3)",
+   "text": "machine h\\\n\"\"  p\r\nu\nlogin  \"q t\"\r\n"
+  },
+  {
+   "error": "bad toplevel token '\\tmachine' (-, line 2)",
+   "text": "\\\tmachine\r\nh.example \"\n"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 1)",
+   "text": "x\"y  #\tu  default\n\"q t\"\tp"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 4)",
+   "text": "machine hx\"y default\r\n\\\n\n"
+  },
+  {
+   "error": "bad follower token '\\nmacdef' (-, line 6)",
+   "text": "machine hh.example\n\n#\n\n\\\nmacdef password\r\n\""
+  },
+  {
+   "error": "bad toplevel token 'p' (-, line 6)",
+   "text": "machine h\\ #c\t#\r\ndefault  macdef\n\nm\n\np\r\nx\"y\r\n\"\r\n\"\nmacdef\r\n"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 4)",
+   "text": "machine ha\\ b\n\nu\r\nbogus\n\nm\n\\\ndefault\n\nlogin  macdef\nmachine\n\nh.example\n#c "
+  },
+  {
+   "error": "bad follower token ' macdef  ' (-, line 1)",
+   "text": "machine h\"  \" macdef  \"  machine\r\nmachine\th.example\r\nmacdef password\t\\\npassword\r\na\\ b\nmachine  "
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 1)",
+   "text": "machine haccount  h.example\tdefault #\nh.example  x\"y\n\n#\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 3)",
+   "text": "machine h#c \\\n\n\"q t\"\r\nh.example a\\ b  \\"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine hmachine\r\na\\ b\r\nx\"y  bogus\n\nx\"y\n\nx\"y p\n\"\t\"\r\nlogin\r\nlogin  #c machine\t"
+  },
+  {
+   "hosts": {
+    "h\n": [
+     "",
+     "a b",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine h\\\n\naccount  a\\ b\r\n"
+  },
+  {
+   "error": "bad follower token '\\n\\np\\n u\\n' (-, line 6)",
+   "text": "machine h#\r\n\"\n\np\n\\ u\n"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 7)",
+   "text": "machine hmacdef #c\tmacdef\n\nuser\n\nmacdef\taccount  \\\n\n#\nbogus default\r\nm  password\npassword  login"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 1)",
+   "text": "machine hmacdef\tbogus\tu\n\nuser\n\n\"\" p "
+  },
+  {
+   "hosts": {
+    "haccount": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine haccount\tlogin\n\n"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"\taccount\tmachine  login\n\"q t\"\r\nh.example\th.example\npassword account\t\\ h.example\n\nx\"y\t\"q t\"\r\n"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 5)",
+   "text": "machine hp\n\nlogin\n\n\"\" \"q t\" macdef p\r\naccount\tlogin\n\nbogus  \"\"\n\n#c\r\n\"\n\n"
+  },
+  {
+   "hosts": {
+    "hx\"y": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hx\"y  "
+  },
+  {
+   "error": "bad toplevel token 'm' (-, line 2)",
+   "text": "m\n\"q t\"\tx\"y\r\np x\"y\t\"\tp\r\nmacdef  default\r\n\\\r\nlogin"
+  },
+  {
+   "error": "bad follower token 'h.example' (-, line 1)",
+   "text": "machine h\\  h.example user\tmacdef \"q t\"\r\npassword\npassword  #\t\"\"\r\nm\npassword\tlogin\t\"\"\tmacdef"
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 4)",
+   "text": "machine hpassword\nmachine\r\n\"q t\"\na\\ b"
+  },
+  {
+   "error": "bad follower token '\\npassword\\tlogin\\n\\n#c bogus\\n\\np\\tlogin default\\n\\n#c\\nmacdef\\n' (-, line 10)",
+   "text": "machine hdefault\t\"\npassword\tlogin\n\n#c bogus\n\np\tlogin default\n\n#c\nmacdef\n\"q t\"\r\nu bogus "
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 1)",
+   "text": "x\"y p  "
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine hu  default # a\\ b  macdef\n\nx\"y\n\n#c\n\"q t\"\r\nx\"y\r\n\"\ndefault m\n\np"
+  },
+  {
+   "error": "bad follower token 't\"' (-, line 1)",
+   "text": "machine h\"q t\" #c\t#\n\n#  password login"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 1)",
+   "text": "machine hmacdef \"q t\"\n\nmachine bogus #c\tuser a\\ b\n\nu \"q t\"\tbogus\nx\"y"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 2)",
+   "text": "machine hlogin\r\nbogus macdef h.example p\n\nbogus\r\n\\\n\n\"q t\"\n\nbogus  account\n"
+  },
+  {
+   "error": "bad follower token '' (-, line 1)",
+   "text": "machine hmachine  \"\"\nbogus\tdefault\n\n"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 1)",
+   "text": "machine hm  bogus  macdef  m  default "
+  },
+  {
+   "error": "bad follower token '' (-, line 2)",
+   "text": "machine h\"\r\n\"\"\nmachine\tpassword\r\np\r\n\\  h.example\n\n#c\nuser\tbogus\ndefault\nuser\t\"\n\nbogus"
+  },
+  {
+   "error": "bad toplevel token '\\nh.example' (-, line 3)",
+   "text": "\\\nh.example\r\nmachine\n\"\"\n\nu\tlogin\r\n\"\nu  \"\"\n\nx\"y\r\n\"\"\tdefault "
+  },
+  {
+   "error": "bad toplevel token 'login' (-, line 1)",
+   "text": "login machine \\\nx\"y\r\ndefault\n\"\"\n\n#  u\na\\ b\n\nlogin\nuser  "
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 1)",
+   "text": "machine hx\"y x\"y u  macdef\r\n"
+  },
+  {
+   "error": "bad toplevel token 'h.example' (-, line 1)",
+   "text": "h.example login\r\n\"\"\n"
+  },
+  {
+   "error": "bad follower token '\\n' (-, line 2)",
+   "text": "machine haccount \"\r\n\"q t\"\r\nmacdef\na\\ b\r\naccount\t\\  "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 1)",
+   "text": "machine h#\ta\\ b a\\ b  #c\n\naccount\r\nu\th.example\n\"q t\"  m a\\ b  \"q t\"\n#\n\n"
+  },
+  {
+   "hosts": {
+    "hp": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hp login  "
+  },
+  {
+   "error": "bad follower token 'm' (-, line 2)",
+   "text": "machine hdefault  m\r\n\\\r\n#c\n\n\"\"\n\ndefault h.example\n\na\\ b\n\ndefault\r\na\\ b\np\t\"\r\n\\\n\"\""
+  },
+  {
+   "error": "bad follower token 'p' (-, line 1)",
+   "text": "machine hm  p\tlogin\r\np\r\n\" "
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 1)",
+   "text": "machine hpassword\tx\"y  default\tdefault"
+  },
+  {
+   "error": "bad follower token '\\n\\n#\\t' (-, line 4)",
+   "text": "machine hpassword\tpassword\r\n#c  \"\n\n#\t\"\"\r\npassword\nmachine\r\n\"q t\"\n\naccount\r\n\"\"\n"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 6)",
+   "text": "machine hmachine\r\nuser u login\npassword  machine\r\n\\ login\nu\r\n\"q t\"  #c x\"y\tm\t"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 2)",
+   "text": "machine hh.example\n\"q t\"\n#\n\nu\r\nm\tm\n\n"
+  },
+  {
+   "error": "bad toplevel token ' login ' (-, line 1)",
+   "text": "\" login \"q t\" default\n\n\"q t\"\n\"q t\"\r\naccount\r\nm\tu  "
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 3)",
+   "text": "machine hx\"y\n\n\"q t\" m\n\nuser  h.example\nx\"y user x\"y\r\nu\t"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 2)",
+   "text": "x\"y\n\\\n#"
+  },
+  {
+   "error": "bad follower token '' (-, line 1)",
+   "text": "machine hx\"y \"\"\nx\"y\nh.example\tx\"y\npassword  m\n\nmacdef  \\\n\n\"q t\"  m bogus "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 1)",
+   "text": "machine hmacdef  a\\ b #\r\naccount\tm\n\nlogin\n\na\\ b  \"q t\""
+  },
+  {
+   "hosts": {
+    "hmachine": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hmachine"
+  },
+  {
+   "error": "bad follower token 'bogus' (-, line 2)",
+   "text": "machine h\"  bogus\r\n#  \" a\\ b  account bogus\nu\tu"
+  },
+  {
+   "error": "bad follower token ' ' (-, line 1)",
+   "text": "machine hmacdef  \\  bogus  user  \"\r\nuser\r\nm\na\\ b\n\n\\\t"
+  },
+  {
+   "error": "bad toplevel token 'u' (-, line 1)",
+   "text": "u  macdef\n\n#\n\\ h.example default\t"
+  },
+  {
+   "error": "bad follower token 'u' (-, line 3)",
+   "text": "machine hh.example\n\nu  #\t\"\" p  \"\"\n\n#  login\n\n#c\n\np\nu\n\"q t\"\npassword"
+  },
+  {
+   "error": "bad follower token '  p  h.example  x' (-, line 1)",
+   "text": "machine haccount\t\"  p  h.example  x\"y\r\na\\ b\n\nuser\tpassword a\\ b\r\np #c\r\n"
+  },
+  {
+   "error": "bad follower token '' (-, line 2)",
+   "text": "machine h#\n\"\"\n\nbogus\n\np\n\n\"q t\"\tm "
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\" machine\n\nx\"y\nmachine\r\nu  login\tm\n\nu user "
+  },
+  {
+   "error": "bad follower token '' (-, line 3)",
+   "text": "machine huser\tlogin machine\n\ndefault\t\"\"  h.example\na\\ b user"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 2)",
+   "text": "machine hlogin\tuser\r\npassword\tx\"y\th.example  "
+  },
+  {
+   "error": "bad follower token 'a b' (-, line 3)",
+   "text": "machine hdefault\n\nuser  \"\"  a\\ b  macdef\n\nmacdef\t\"\r\n\"\"\tu\r\nuser\tlogin "
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 3)",
+   "text": "machine h\"\n\nx\"y\tp\n\"\nh.example  account\n\nuser\nmacdef  login\n\"\"\r\na\\ b\tmachine\n"
+  },
+  {
+   "error": "bad follower token ' ' (-, line 3)",
+   "text": "machine hmachine\n\n\\  \\ "
+  },
+  {
+   "error": "bad follower token '\\nu' (-, line 2)",
+   "text": "machine h#c\tpassword\tpassword  \\\r\nu\tu account\nu\n\n\\\n\"q t\"\n\nh.example "
+  },
+  {
+   "error": "bad follower token ' x' (-, line 4)",
+   "text": "machine hbogus\n\n#c\npassword  password \" x\"y\n\n"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 2)",
+   "text": "machine hmachine  password\nm \"q t\"\nbogus  #\r\nmachine  "
+  },
+  {
+   "error": "bad follower token 'p' (-, line 2)",
+   "text": "machine hh.example p\r\npassword\nmachine\n\nx\"y\r\ndefault  \\ \"q t\" p  login  "
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 2)",
+   "text": "macdef\n"
+  },
+  {
+   "error": "bad toplevel token 'account' (-, line 1)",
+   "text": "account\tm\r\n\"\npassword  h.example  #c\nlogin\tp\n\np\tmacdef\np\na\\ b\ndefault  x\"y"
+  },
+  {
+   "hosts": {
+    "hp": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hp"
+  },
+  {
+   "hosts": {
+    "hdefault": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "macros": {},
+   "text": "machine hdefault\r\naccount\n"
+  },
+  {
+   "error": "Macro definition missing null line terminator. (-, line 2)",
+   "text": "machine haccount\r\nmacdef m"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 1)",
+   "text": "machine hbogus\tx\"y  \"q t\" \"\n"
+  },
+  {
+   "error": "bad follower token 'q t' (-, line 3)",
+   "text": "machine hbogus\n\n\"q t\"  login default\t\\\r\nbogus\n\nm h.example"
+  },
+  {
+   "error": "bad follower token '\\t#' (-, line 1)",
+   "text": "machine h\"\"  \\\t# \"\n\np"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\" \"\tmachine\nlogin macdef\r\nu\t\\\n"
+  },
+  {
+   "error": "bad toplevel token 'q t' (-, line 1)",
+   "text": "\"q t\"\n#c\r\n\"\t#c  h.example\r\n#\tmacdef"
+  },
+  {
+   "error": "bad follower token 'p' (-, line 5)",
+   "text": "machine hu\nlogin\r\nmacdef\np\r\nmacdef\t"
+  },
+  {
+   "error": "bad toplevel token 'x\"y' (-, line 2)",
+   "text": "#c\tx\"y\r\n\"q t\"\n\nmacdef  default\r\np\r\nu password  \\\n"
+  },
+  {
+   "hosts": {},
+   "macros": {},
+   "text": "# h.example"
+  },
+  {
+   "error": "bad follower token 'x\"y' (-, line 4)",
+   "text": "machine hpassword\n\nx\"y\r\n\" #c\t#c account  \"q t\"\npassword  m  x\"y\n#c\r\nbogus"
+  }
+ ]
+}

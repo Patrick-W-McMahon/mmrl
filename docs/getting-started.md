@@ -296,6 +296,21 @@ mmrl_save_cookies(instance, "cookies.txt");
 
 A file that doesn't exist is not an error. `mmrl_set_cookie_file` names a file to read only when the cookies are first needed, as the `mmrl` command does.
 
+### Signing in
+
+Adapters for sites with accounts sign in once per instance, before their first discovery, as yt-dlp's extractors do. Give the login with `mmrl_set_login`: a username and password, `use_netrc` with an optional `netrc_location` (a `.netrc` file, or a folder that holds one; the home folder by default), or a `netrc_command` whose output is read as a `.netrc` file (`{}` in it becomes the site's machine name). `twofactor` and `video_password` are passed on to the adapter, and `prompt` asks the user for a two-factor code that wasn't given.
+
+```c
+mmrl_set_log(instance, my_log, NULL); /* "[site] Signing in as alice" and the like */
+mmrl_login_options login;
+mmrl_login_options_init(&login);
+login.username = "alice";
+login.password = password;
+mmrl_set_login(instance, &login);
+/* Optional: sign in now, so its messages come before your own. mmrl_discover does it otherwise. */
+if (mmrl_initialize(instance, url) != MMRL_OK) fprintf(stderr, "%s\n", mmrl_last_error(instance));
+```
+
 `mmrl_has_builtin_transport()` tells you whether this build has a transport. The built-in transport fetches whatever URL an adapter asks for, including addresses on your local network; adapters are trusted code, so ship only adapters you have reviewed.
 
 ### Threads

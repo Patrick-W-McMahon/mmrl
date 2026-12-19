@@ -85,6 +85,8 @@ set(MMRL_SOURCES
     src/url.cpp
     src/cookies.cpp
     src/fetch.cpp
+    src/netrc.cpp
+    src/login.cpp
     src/traffic.cpp
     src/fs.cpp
     src/lua_build.cpp
@@ -207,6 +209,15 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_cookies_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_cookies_test COMMAND mmrl_cookies_test)
+
+    add_executable(mmrl_netrc_test tests/netrc_test.cpp src/netrc.cpp src/url.cpp src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_netrc_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_netrc_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_netrc_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_netrc_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_netrc_test COMMAND mmrl_netrc_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
     add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/oserror.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp

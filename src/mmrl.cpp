@@ -116,6 +116,8 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.adapters = &instance.adapters;
     context.ignore_dynamic_mpd = instance.ignore_dynamic_mpd;
     context.hls_split_discontinuity = instance.hls_split_discontinuity;
+    context.login = &instance.login;
+    context.log = instance.log;
     return context;
 }
 
@@ -337,6 +339,58 @@ mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path) {
     });
 }
 
+mmrl_status mmrl_set_log(mmrl_instance *instance, mmrl_log_fn log, void *log_user_data) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    instance->log.fn = log;
+    instance->log.user_data = log ? log_user_data : nullptr;
+    return MMRL_OK;
+}
+
+void mmrl_login_options_init(mmrl_login_options *options) {
+    if (!options) return;
+    std::memset(options, 0, sizeof *options);
+    options->struct_size = sizeof *options;
+}
+
+mmrl_status mmrl_set_login(mmrl_instance *instance, const mmrl_login_options *options) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (!options || options->struct_size < sizeof(mmrl_login_options)) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "options must come from mmrl_login_options_init");
+        }
+        auto opt = [](const char *s) { return s ? std::optional<std::string>(s) : std::nullopt; };
+        mmrl::LoginSettings login;
+        login.username = opt(options->username);
+        login.password = opt(options->password);
+        login.twofactor = opt(options->twofactor);
+        login.video_password = opt(options->video_password);
+        login.use_netrc = options->use_netrc != 0;
+        login.netrc_location = opt(options->netrc_location);
+        login.netrc_command = opt(options->netrc_command);
+        login.prompt = options->prompt;
+        login.prompt_user_data = options->prompt_user_data;
+        instance->login = std::move(login);
+    });
+}
+
+mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (!target) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "target is required");
+        const std::string input(target);
+        mmrl::Adapter *adapter = nullptr;
+        if (std::optional<SearchTarget> search = parse_search(*instance, input)) {
+            adapter = const_cast<mmrl::Adapter *>(search->adapter);
+        } else if (std::optional<mmrl::Url> url = mmrl::parse_http_url(input)) {
+            adapter = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, url->host));
+            if (!adapter && instance->generic && instance->fetcher.fetch) adapter = instance->generic.get();
+        }
+        if (!adapter) return; /* mmrl_discover reports it. */
+        mmrl::DiscoverContext context = make_context(*instance);
+        adapter->initialize(context, input);
+    });
+}
+
 size_t mmrl_adapter_count(const mmrl_instance *instance) { return instance ? instance->adapters.size() : 0; }
 
 const char *mmrl_adapter_name(const mmrl_instance *instance, size_t index) {
@@ -361,6 +415,7 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
 
         if (std::optional<SearchTarget> search = parse_search(*instance, input)) {
             const mmrl::Adapter &adapter = *search->adapter;
+            const_cast<mmrl::Adapter &>(adapter).initialize(context, input);
             std::optional<mmrl::Extraction> ext = const_cast<mmrl::Adapter &>(adapter).search(search->query, search->limit, context);
             if (!ext) {
                 ext.emplace();
@@ -414,6 +469,7 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
                 generic = true;
             }
 
+            match->initialize(context, page);
             std::optional<mmrl::Extraction> ext = match->extract(page, context);
             bool empty = !ext ||
                          (ext->type == mmrl::Extraction::Type::Video && ext->media.empty() &&
@@ -469,6 +525,7 @@ mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playl
             throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "this instance has no adapter '" + playlist->adapter + "' that pages");
         }
         mmrl::DiscoverContext context = make_context(*instance);
+        adapter->initialize(context, playlist->url.value_or(std::string()));
         std::optional<mmrl::Extraction> ext = adapter->page(*playlist->next_page, context);
         if (!ext) {
             ext.emplace();

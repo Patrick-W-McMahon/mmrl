@@ -106,6 +106,371 @@
   },
   {
    "args": [
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] 100% of    7.47KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video m1 [m1].mp4": 7649
+   }
+  },
+  {
+   "args": [
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "http://127.0.0.1:18765/members/m1",
+    "http://127.0.0.1:18765/members/m2"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] 100% of    7.47KiB in T",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m2",
+    "[info] m2: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m2 [m2].mp4",
+    "[download] 100% of    7.51KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video m1 [m1].mp4": 7649,
+    "Members video m2 [m2].mp4": 7686
+   }
+  },
+  {
+   "args": [
+    "-u",
+    "alice",
+    "-p",
+    "wrong",
+    "http://127.0.0.1:18765/members/m1",
+    "http://127.0.0.1:18765/members/m2"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Signing in as alice"
+   ],
+   "stderr": [
+    "ERROR: [localmembers] m1: Wrong username, password or code",
+    "ERROR: [localmembers] m2: Wrong username, password or code"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1"
+   ],
+   "stderr": [
+    "ERROR: [localmembers] m1: This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (localmembers) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd",
+    "[download] Destination: Video a [a].mp4",
+    "[download] 100% of    5.27KiB in T"
+   ],
+   "stderr": [
+    "WARNING: [localsite] Login with password is not supported for this website. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ],
+   "files": {
+    "Video a [a].mp4": 5392
+   }
+  },
+  {
+   "args": [
+    "-u",
+    "tfa",
+    "-p",
+    "s3cret",
+    "-2",
+    "123456",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as tfa",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] 100% of    7.47KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video m1 [m1].mp4": 7649
+   }
+  },
+  {
+   "args": [
+    "-u",
+    "tfa",
+    "-p",
+    "s3cret",
+    "-2",
+    "000000",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Signing in as tfa"
+   ],
+   "stderr": [
+    "ERROR: [localmembers] m1: Wrong username, password or code"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "http://127.0.0.1:18765/members/locked"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/locked"
+   ],
+   "stderr": [
+    "ERROR: [localmembers] locked: This video is protected by a password, use the --video-password option"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "--video-password",
+    "nope",
+    "http://127.0.0.1:18765/members/locked"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/locked"
+   ],
+   "stderr": [
+    "ERROR: [localmembers] locked: Wrong video password"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "-u",
+    "alice",
+    "-p",
+    "s3cret",
+    "--video-password",
+    "opensesame",
+    "http://127.0.0.1:18765/members/locked"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/locked",
+    "[info] locked: Downloading 1 format(s): sd",
+    "[download] Destination: Members video locked [locked].mp4",
+    "[download] 100% of    6.80KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video locked [locked].mp4": 6965
+   }
+  },
+  {
+   "args": [
+    "--netrc",
+    "--netrc-location",
+    ".",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    ".netrc": "machine localmembers login alice password s3cret\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] 100% of    7.47KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    ".netrc": 49,
+    "Members video m1 [m1].mp4": 7649
+   }
+  },
+  {
+   "args": [
+    "--netrc",
+    "--netrc-location",
+    "nf",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    "nf": "default login alice password s3cret\n"
+   },
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] 100% of    7.47KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video m1 [m1].mp4": 7649,
+    "nf": 36
+   }
+  },
+  {
+   "args": [
+    "--netrc",
+    "--netrc-location",
+    "nf",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    "nf": "machine other login bob password x\n"
+   },
+   "exit": 1,
+   "stdout": [
+    "[localmembers] No authenticators for localmembers",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1"
+   ],
+   "stderr": [
+    "ERROR: [localmembers] m1: This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (localmembers) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ],
+   "files": {
+    "nf": 35
+   }
+  },
+  {
+   "args": [
+    "--netrc",
+    "--netrc-location",
+    "nf",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {
+    "nf": "machine\n"
+   },
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1"
+   ],
+   "stderr": [
+    "WARNING: [localmembers] Failed to parse .netrc: missing 'machine' name (nf, line 2)",
+    "ERROR: [localmembers] m1: This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (localmembers) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ],
+   "files": {
+    "nf": 8
+   }
+  },
+  {
+   "args": [
+    "--netrc",
+    "--netrc-location",
+    "nope",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1"
+   ],
+   "stderr": [
+    "WARNING: [localmembers] Failed to parse .netrc: [Errno 2] No such file or directory: 'nope'",
+    "ERROR: [localmembers] m1: This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (localmembers) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
+    "--netrc-cmd",
+    "echo machine {} login alice password s3cret",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "[localmembers] Executing command: echo machine localmembers login alice password s3cret",
+    "[localmembers] Signing in as alice",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1",
+    "[info] m1: Downloading 1 format(s): sd",
+    "[download] Destination: Members video m1 [m1].mp4",
+    "[download] 100% of    7.47KiB in T"
+   ],
+   "stderr": [],
+   "files": {
+    "Members video m1 [m1].mp4": 7649
+   }
+  },
+  {
+   "args": [
+    "--netrc-cmd",
+    "exit 3",
+    "http://127.0.0.1:18765/members/m1"
+   ],
+   "setup": {},
+   "exit": 1,
+   "stdout": [
+    "[localmembers] Executing command: exit 3",
+    "[localmembers] Extracting URL: http://127.0.0.1:18765/members/m1"
+   ],
+   "stderr": [
+    "WARNING: [localmembers] Failed to parse .netrc: Command returned error code 3",
+    "ERROR: [localmembers] m1: This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (localmembers) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ],
+   "files": {}
+  },
+  {
+   "args": [
     "--no-progress",
     "http://localhost:18765/site/v/a"
    ],

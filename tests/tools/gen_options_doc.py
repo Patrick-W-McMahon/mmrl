@@ -72,13 +72,8 @@ STATUS = {
     'allow_unplayable_formats': (NOT_PLANNED, 'Refused in spirit: these are DRM formats, which mmrl does not handle.'),
     # Subtitles: all the same.
     # Authentication
-    'username': (NOT_YET, 'Read and checked (milestone 8).'),
-    'password': (NOT_YET, 'Read and checked (milestone 8).'),
-    'twofactor': (NOT_YET, 'Read and checked (milestone 8).'),
-    'usenetrc': (NOT_YET, 'Read and checked (milestone 8).'),
-    'netrc_location': (NOT_YET, 'Read and checked (milestone 8).'),
-    'netrc_cmd': (NOT_YET, 'Read and checked (milestone 8).'),
-    'videopassword': (NOT_YET, 'Read and checked (milestone 8).'),
+    'usenetrc': (DIFFERS, 'As yt-dlp, but a .netrc that is not UTF-8 is not read in the locale\'s encoding, and "~user" is not expanded.'),
+    'netrc_location': (DIFFERS, 'As yt-dlp, but "~user" is not expanded.'),
     'ap_mso': (NOT_YET, 'Refused for now: TV provider sign-in (milestone 8).'),
     'ap_username': (NOT_YET, 'Read and checked (milestone 8).'),
     'ap_password': (NOT_YET, 'Read and checked (milestone 8).'),

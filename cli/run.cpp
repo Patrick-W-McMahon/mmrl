@@ -23,6 +23,7 @@
 #include <chrono>
 #include <climits>
 #include <cmath>
+#include <cstring>
 #include <cstdio>
 #include <ctime>
 #include <deque>
@@ -474,6 +475,18 @@ private:
         std::lock_guard<std::mutex> lock(self->output_mutex_);
         self->library_log(level, msg ? msg : "");
     }
+    /* getpass.getpass, for a two-factor code that -2 didn't give. */
+    static mmrl_status prompt_cb(void *user, const char *prompt, char *answer, size_t answer_size) {
+        auto *self = static_cast<Runner *>(user);
+        std::string typed;
+        {
+            std::lock_guard<std::mutex> lock(self->output_mutex_);
+            typed = self->ctx_.io.get_password(prompt ? prompt : "");
+        }
+        if (typed.size() >= answer_size) return MMRL_ERR_INVALID_ARGUMENT;
+        std::memcpy(answer, typed.c_str(), typed.size() + 1);
+        return MMRL_OK;
+    }
     /* --print-traffic: http.client prints straight to stdout. */
     static void traffic_cb(void *user, const char *line) {
         auto *self = static_cast<Runner *>(user);
@@ -713,6 +726,30 @@ bool Runner::create_instance() {
     }
     if (mmrl_create(&config, &instance_) != MMRL_OK) {
         to_stderr(std::string("ERROR: ") + mmrl_last_create_error());
+        return false;
+    }
+    /* The adapters' messages, such as a sign-in's. */
+    mmrl_set_log(instance_, log_cb, this);
+    /* Signing in: -u/-p, -2, --netrc, --netrc-location, --netrc-cmd and --video-password. */
+    mmrl_login_options login;
+    mmrl_login_options_init(&login);
+    auto text = [&](const char *key) -> const char * {
+        const Value *v = param(key);
+        return v && v->is_string() ? keep(v->as_string()) : nullptr;
+    };
+    login.username = text("username");
+    login.password = text("password");
+    login.twofactor = text("twofactor");
+    login.video_password = text("videopassword");
+    login.use_netrc = flag("usenetrc") ? 1 : 0;
+    login.netrc_location = text("netrc_location");
+    login.netrc_command = text("netrc_cmd");
+    if (ctx_.io.get_password) {
+        login.prompt = &Runner::prompt_cb;
+        login.prompt_user_data = this;
+    }
+    if (mmrl_set_login(instance_, &login) != MMRL_OK) {
+        to_stderr(std::string("ERROR: ") + mmrl_last_error(instance_));
         return false;
     }
     /* yt-dlp reads the file when its cookiejar is first used. */
@@ -1624,6 +1661,13 @@ std::optional<Value> Runner::extract_info(const std::string &url, const Value &e
 
 std::optional<Value> Runner::extract_info_once(const std::string &url, const Value &extra) {
     const std::string adapter = adapter_for(url);
+    /* InfoExtractor.extract: initialize (signing in) comes before "Extracting URL". */
+    if (mmrl_initialize(instance_, url.c_str()) != MMRL_OK) {
+        std::string msg = mmrl_last_error(instance_);
+        if (msg.empty() || msg[0] != '[') msg = "[" + adapter + "] " + msg;
+        report_error(msg);
+        return std::nullopt;
+    }
     to_screen("[" + adapter + "] Extracting URL: " + url);
     mmrl_result *raw = nullptr;
     const mmrl_status discovered = mmrl_discover(instance_, url.c_str(), &raw);

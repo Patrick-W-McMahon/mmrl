@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -149,6 +150,25 @@ extern const std::size_t kGenericLuaSize;
 
 class Adapter;
 
+/* mmrl_set_login: yt-dlp's credential options (ABI 19). */
+struct LoginSettings {
+    std::optional<std::string> username, password, twofactor, video_password;
+    bool use_netrc = false;
+    std::optional<std::string> netrc_location; /* Nothing: the home folder. */
+    std::optional<std::string> netrc_command;
+    mmrl_prompt_fn prompt = nullptr;
+    void *prompt_user_data = nullptr;
+};
+
+/* mmrl_set_log: where adapters' messages go. */
+struct LogSink {
+    mmrl_log_fn fn = nullptr;
+    void *user_data = nullptr;
+    void operator()(mmrl_log_level level, const std::string &message) const {
+        if (fn) fn(user_data, level, message.c_str());
+    }
+};
+
 /* Lives for one mmrl_discover call. */
 struct DiscoverContext {
     const Fetcher *fetcher = nullptr;
@@ -163,6 +183,8 @@ struct DiscoverContext {
     std::vector<FragmentSet> fragment_sets;
     bool ignore_dynamic_mpd = false;      /* mmrl_config.ignore_dynamic_mpd. */
     bool hls_split_discontinuity = false; /* mmrl_config.hls_split_discontinuity. */
+    const LoginSettings *login = nullptr;  /* mmrl_set_login. */
+    LogSink log;                           /* mmrl_set_log. */
 };
 
 constexpr std::size_t kMaxFragmentSets = 4096;
@@ -271,6 +293,16 @@ public:
     bool has_comments() const noexcept { return comments_ref_ != -2; }
     std::optional<Value> comments(const std::string &url, const std::string &id, DiscoverContext &context);
 
+    /*
+     * yt-dlp's InfoExtractor.initialize: the first time, signs in with the
+     * adapter's login function when it has a netrc_machine and login info is
+     * given, or warns that it cannot sign in when only a username is. Done
+     * once; a sign-in that fails is tried again next time. url is the page
+     * being discovered, passed to login. Throws Error.
+     */
+    void initialize(DiscoverContext &context, const std::string &url);
+    const std::optional<std::string> &netrc_machine() const noexcept { return netrc_machine_; }
+
     /* Used by the Lua allocator, hook and host functions. */
     struct Runtime {
         std::size_t memory_used = 0;
@@ -281,6 +313,8 @@ public:
         bool instructions_exceeded = false;
         DiscoverContext *context = nullptr;
         mmrl_status failure = MMRL_OK; /* Set by host code before it raises a Lua error. */
+        const Adapter *adapter = nullptr;
+        std::optional<std::string> expected_error; /* Set by mmrl.fail: the message as the host shows it. */
     };
 
 private:
@@ -301,6 +335,10 @@ private:
     int page_ref_ = -2;
     bool has_page_ = false;
     int comments_ref_ = -2; /* LUA_NOREF. */
+    std::optional<std::string> netrc_machine_;
+    int login_ref_ = -2; /* LUA_NOREF. */
+    std::mutex init_mu_;
+    bool ready_ = false;
 };
 
 /* The first adapter that lists host, or nullptr. */
@@ -318,6 +356,8 @@ struct mmrl_instance {
     bool ignore_dynamic_mpd = false;
     bool hls_split_discontinuity = false;
     bool keep_videos_without_media = false;
+    mmrl::LoginSettings login;
+    mmrl::LogSink log;
     std::string last_error;
 };
 

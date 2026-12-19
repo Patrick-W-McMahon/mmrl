@@ -8,6 +8,7 @@
  * Lua's panic handler.
  */
 #include "internal.hpp"
+#include "login.hpp"
 
 #include "lauxlib.h"
 #include "lua.h"
@@ -706,6 +707,156 @@ int host_adapter_for(lua_State *L) {
     return 1;
 }
 
+/* ---- Messages and sign-ins ---- */
+
+/* The context of the running call, or a Lua error when the adapter's file is still loading. */
+DiscoverContext &running_context(lua_State *L, const char *what) {
+    DiscoverContext *context = runtime_of(L)->context;
+    if (!context) luaL_error(L, "mmrl.%s can only be called from an adapter function", what);
+    return *context;
+}
+
+const std::string &adapter_name_of(lua_State *L) { return runtime_of(L)->adapter->name(); }
+
+std::optional<std::string> opt_arg(lua_State *L, int index) {
+    if (lua_isnoneornil(L, index)) return std::nullopt;
+    std::string_view v = check_sv(L, index);
+    return std::string(v);
+}
+
+/* mmrl.report(text): yt-dlp's to_screen, "[name] text". */
+int host_report(lua_State *L) {
+    DiscoverContext &context = running_context(L, "report");
+    std::string_view text = check_sv(L, 1);
+    try {
+        context.log(MMRL_LOG_INFO, "[" + adapter_name_of(L) + "] " + std::string(text));
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
+/* mmrl.warn(text [, video_id]): yt-dlp's report_warning, "[name] id: text". */
+int host_warn(lua_State *L) {
+    DiscoverContext &context = running_context(L, "warn");
+    std::string_view text = check_sv(L, 1);
+    std::optional<std::string> id = opt_arg(L, 2);
+    try {
+        context.log(MMRL_LOG_WARNING, "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text));
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
+/*
+ * mmrl.fail(text [, video_id]): yt-dlp's ExtractorError(expected=True), the
+ * site's own reason the URL can't be discovered, such as a sign-in that is
+ * needed or failed. Discovery stops with "[name] id: text" as its error.
+ */
+int host_fail(lua_State *L) {
+    running_context(L, "fail");
+    std::string_view text = check_sv(L, 1);
+    std::optional<std::string> id = opt_arg(L, 2);
+    Adapter::Runtime *rt = runtime_of(L);
+    try {
+        std::string message = "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text);
+        lua_pushlstring(L, message.data(), message.size());
+        rt->expected_error = std::move(message);
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    rt->failure = MMRL_ERR_ADAPTER;
+    return lua_error(L);
+}
+
+/* mmrl.debug(text): yt-dlp's write_debug, shown with --verbose. */
+int host_debug(lua_State *L) {
+    DiscoverContext &context = running_context(L, "debug");
+    std::string_view text = check_sv(L, 1);
+    try {
+        context.log(MMRL_LOG_DEBUG, "[" + adapter_name_of(L) + "] " + std::string(text));
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
+/* mmrl.login_info([netrc_machine]) -> username, password (each nil when not known). */
+int host_login_info(lua_State *L) {
+    DiscoverContext &context = running_context(L, "login_info");
+    std::optional<std::string> machine = opt_arg(L, 1);
+    LoginInfo info;
+    std::string error;
+    mmrl_status code = MMRL_OK;
+    try {
+        static const LoginSettings none;
+        info = login_info(context.login ? *context.login : none, machine ? machine : runtime_of(L)->adapter->netrc_machine(),
+                          adapter_name_of(L), context.log);
+    } catch (const Error &e) {
+        code = e.status();
+        error = e.what();
+    } catch (const std::bad_alloc &) {
+        code = MMRL_ERR_OUT_OF_MEMORY;
+        error = "out of memory";
+    }
+    if (code != MMRL_OK) return fail(L, code, error.c_str());
+    if (info.username) lua_pushlstring(L, info.username->data(), info.username->size());
+    else lua_pushnil(L);
+    if (info.password) lua_pushlstring(L, info.password->data(), info.password->size());
+    else lua_pushnil(L);
+    return 2;
+}
+
+/* mmrl.twofactor([note]) -> the two-factor code: the twofactor option, or else the person is asked. */
+int host_twofactor(lua_State *L) {
+    DiscoverContext &context = running_context(L, "twofactor");
+    std::optional<std::string> note = opt_arg(L, 1);
+    std::string code_text, error;
+    mmrl_status code = MMRL_OK;
+    try {
+        static const LoginSettings none;
+        code_text = twofactor_code(context.login ? *context.login : none, note.value_or("two-factor verification code"));
+    } catch (const Error &e) {
+        code = e.status();
+        error = e.what();
+    } catch (const std::bad_alloc &) {
+        code = MMRL_ERR_OUT_OF_MEMORY;
+        error = "out of memory";
+    }
+    if (code != MMRL_OK) return fail(L, code, error.c_str());
+    lua_pushlstring(L, code_text.data(), code_text.size());
+    return 1;
+}
+
+/* mmrl.video_password() -> the --video-password option, or nil. */
+int host_video_password(lua_State *L) {
+    DiscoverContext &context = running_context(L, "video_password");
+    if (context.login && context.login->video_password) {
+        lua_pushlstring(L, context.login->video_password->data(), context.login->video_password->size());
+    } else {
+        lua_pushnil(L);
+    }
+    return 1;
+}
+
+/* mmrl.login_hint([method]) -> yt-dlp's hint on how to sign in, for error messages. */
+int host_login_hint(lua_State *L) {
+    std::optional<std::string> method = opt_arg(L, 1);
+    static const char *const methods[] = {"any", "password", "cookies", "session_cookies", "none"};
+    if (method && std::find(std::begin(methods), std::end(methods), *method) == std::end(methods)) {
+        return luaL_error(L, "mmrl.login_hint: method must be any, password, cookies, session_cookies or none");
+    }
+    std::string hint;
+    try {
+        hint = login_hint(method.value_or(""), runtime_of(L)->adapter->netrc_machine());
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    lua_pushlstring(L, hint.data(), hint.size());
+    return 1;
+}
+
 /* ---- Result checks ---- */
 
 std::optional<std::string> opt_string_field(lua_State *L, int table, const char *field) {
@@ -735,6 +886,8 @@ struct LoadArgs {
     int search_ref = LUA_NOREF;
     int page_ref = LUA_NOREF;
     int comments_ref = LUA_NOREF;
+    std::optional<std::string> netrc_machine;
+    int login_ref = LUA_NOREF;
 };
 
 void open_sandbox(lua_State *L) {
@@ -768,6 +921,14 @@ void open_sandbox(lua_State *L) {
         {"m3u8_formats", host_m3u8_formats},
         {"mpd_formats", host_mpd_formats},
         {"ism_formats", host_ism_formats},
+        {"report", host_report},
+        {"warn", host_warn},
+        {"debug", host_debug},
+        {"fail", host_fail},
+        {"login_info", host_login_info},
+        {"twofactor", host_twofactor},
+        {"video_password", host_video_password},
+        {"login_hint", host_login_hint},
         {nullptr, nullptr},
     };
     luaL_newlib(L, host);
@@ -878,6 +1039,19 @@ int protected_load(lua_State *L) {
         } else {
             lua_pop(L, 1);
         }
+
+        args->netrc_machine = opt_string_field(L, t, "netrc_machine");
+        if (args->netrc_machine && !valid_netrc_machine(*args->netrc_machine)) {
+            return luaL_error(L, "'netrc_machine' must be letters, digits, '.', '-' and '_', not starting with '-' or '_'");
+        }
+        lua_getfield(L, t, "login");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_isfunction(L, -1)) return luaL_error(L, "'login' must be a function");
+            if (!args->netrc_machine) return luaL_error(L, "'login' needs a 'netrc_machine'");
+            args->login_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+        } else {
+            lua_pop(L, 1);
+        }
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
@@ -944,11 +1118,29 @@ int protected_comments(lua_State *L) {
     return 0;
 }
 
+/* Calls the adapter's login function with the username and password (nil when not known). */
+struct LoginArgs {
+    int function_ref;
+    std::optional<std::string> username, password, url;
+};
+
+int protected_login(lua_State *L) {
+    auto *args = static_cast<LoginArgs *>(lua_touserdata(L, 1));
+    lua_rawgeti(L, LUA_REGISTRYINDEX, args->function_ref);
+    for (const auto *s : {&args->username, &args->password, &args->url}) {
+        if (*s) lua_pushlstring(L, (*s)->data(), (*s)->size());
+        else lua_pushnil(L);
+    }
+    lua_call(L, 3, 0);
+    return 0;
+}
+
 }  // namespace
 
 Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_generic)
     : file_name_(file.name), limits_(limits) {
     runtime_.memory_limit = limits.memory_bytes;
+    runtime_.adapter = this;
     L_ = lua_newstate(limited_alloc, &runtime_);
     if (!L_) throw Error(MMRL_ERR_OUT_OF_MEMORY, "cannot create a Lua state for " + file.name);
     *static_cast<Runtime **>(lua_getextraspace(L_)) = &runtime_;
@@ -971,6 +1163,8 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     page_ref_ = args.page_ref;
     has_page_ = page_ref_ != LUA_NOREF;
     comments_ref_ = args.comments_ref;
+    netrc_machine_ = std::move(args.netrc_machine);
+    login_ref_ = args.login_ref;
 }
 
 Adapter::~Adapter() {
@@ -990,6 +1184,7 @@ void Adapter::call(int (*fn)(lua_State *), void *args) {
     runtime_.instructions_used = 0;
     runtime_.instruction_budget = limits_.instructions;
     runtime_.failure = MMRL_OK;
+    runtime_.expected_error.reset();
     lua_settop(L_, 0);
     lua_sethook(L_, count_hook, LUA_MASKCOUNT, kHookInterval);
 
@@ -1016,6 +1211,8 @@ void Adapter::call(int (*fn)(lua_State *), void *args) {
 
     mmrl_status code = runtime_.failure;
     if (code == MMRL_OK) code = status == LUA_ERRMEM ? MMRL_ERR_OUT_OF_MEMORY : MMRL_ERR_ADAPTER;
+    /* mmrl.fail: the site's own message, shown as is. */
+    if (runtime_.expected_error && message == *runtime_.expected_error) throw Error(code, message);
     throw Error(code, "adapter " + who + ": " + message);
 }
 
@@ -1063,6 +1260,32 @@ std::optional<Value> Adapter::comments(const std::string &url, const std::string
     args.id = id;
     call(protected_comments, &args);
     return std::move(args.comments);
+}
+
+void Adapter::initialize(DiscoverContext &context, const std::string &url) {
+    std::lock_guard<std::mutex> lock(init_mu_);
+    if (ready_) return;
+    static const LoginSettings none;
+    const LoginSettings &settings = context.login ? *context.login : none;
+    if (netrc_machine_) {
+        /* supports_login: sign in only if there is a login function to do it. */
+        if (login_ref_ != LUA_NOREF) {
+            LoginInfo info = login_info(settings, netrc_machine_, name_, context.log);
+            if (info.username && !info.username->empty()) {
+                struct ContextGuard {
+                    Runtime &rt;
+                    ~ContextGuard() { rt.context = nullptr; }
+                } guard{runtime_};
+                runtime_.context = &context;
+                LoginArgs args{login_ref_, info.username, info.password, url};
+                call(protected_login, &args);
+            }
+        }
+    } else if (settings.username && !settings.username->empty()) {
+        context.log(MMRL_LOG_WARNING, "[" + name_ + "] Login with password is not supported for this website. " +
+                                          login_hint("cookies", netrc_machine_));
+    }
+    ready_ = true;
 }
 
 const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view host) {
