@@ -231,14 +231,29 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
         }
         mmrl_fetch_sink_set_status(sink, static_cast<int>(code));
 
-        size = 0;
-        WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_RAW_HEADERS_CRLF, WINHTTP_HEADER_NAME_BY_INDEX, WINHTTP_NO_OUTPUT_BUFFER,
-                            &size, WINHTTP_NO_HEADER_INDEX);
-        if (GetLastError() == ERROR_INSUFFICIENT_BUFFER && size > 0) {
-            std::vector<wchar_t> raw(size / sizeof(wchar_t) + 1, L'\0');
-            if (WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_RAW_HEADERS_CRLF, WINHTTP_HEADER_NAME_BY_INDEX, raw.data(),
-                                    &size, WINHTTP_NO_HEADER_INDEX)) {
-                std::string text = narrow(raw.data(), size / sizeof(wchar_t));
+        /* The raw header block of the request (as sent) or of the response. */
+        auto raw_headers = [&](DWORD flags, std::string &text) {
+            DWORD raw_size = 0;
+            WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_RAW_HEADERS_CRLF | flags, WINHTTP_HEADER_NAME_BY_INDEX,
+                                WINHTTP_NO_OUTPUT_BUFFER, &raw_size, WINHTTP_NO_HEADER_INDEX);
+            if (GetLastError() != ERROR_INSUFFICIENT_BUFFER || raw_size == 0) return false;
+            std::vector<wchar_t> raw(raw_size / sizeof(wchar_t) + 1, L'\0');
+            if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_RAW_HEADERS_CRLF | flags, WINHTTP_HEADER_NAME_BY_INDEX,
+                                     raw.data(), &raw_size, WINHTTP_NO_HEADER_INDEX)) {
+                return false;
+            }
+            text = narrow(raw.data(), raw_size / sizeof(wchar_t));
+            while (!text.empty() && text.back() == '\0') text.pop_back();
+            return true;
+        };
+        if (config->traffic) {
+            std::string sent;
+            if (raw_headers(WINHTTP_QUERY_FLAG_REQUEST_HEADERS, sent)) trace_sent(*config, sent + sink->request_body);
+        }
+        {
+            std::string text;
+            if (raw_headers(0, text)) {
+                if (config->traffic) trace_reply(*config, text);
                 std::size_t pos = text.find("\r\n"); /* Skip the status line. */
                 while (pos != std::string::npos && pos + 2 < text.size()) {
                     std::size_t start = pos + 2;

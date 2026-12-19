@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 217 same, 17 differ, 48 not yet, 10 not planned.
+Of 292 options: 217 same, 18 differ, 47 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -242,7 +242,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--dump-pages` | Not yet | Read and checked (milestone 9). |
 | `--write-pages` | Not yet | Read and checked (milestone 9). |
 | `--load-pages` | Not yet | Read and checked (milestone 9). |
-| `--print-traffic` | Not yet | Read and checked (7e). |
+| `--print-traffic` | Differs | Prints each request and response in http.client's format, as yt-dlp; yt-dlp's own request-handler lines are left out, on Windows only the last request of a redirect chain is shown, and a host's own fetch callback prints nothing. |
 
 ## Workarounds
 

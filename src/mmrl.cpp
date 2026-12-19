@@ -228,6 +228,8 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->ignore_dynamic_mpd = config->ignore_dynamic_mpd != 0;
         instance->hls_split_discontinuity = config->hls_split_discontinuity != 0;
         instance->keep_videos_without_media = config->keep_videos_without_media != 0;
+        instance->transport.traffic = config->traffic;
+        instance->transport.traffic_user_data = config->traffic_user_data;
         if (config->fetch) {
             instance->fetcher.fetch = config->fetch;
             instance->fetcher.user_data = config->fetch_user_data;

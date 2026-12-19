@@ -462,6 +462,12 @@ private:
         std::lock_guard<std::mutex> lock(self->output_mutex_);
         self->library_log(level, msg ? msg : "");
     }
+    /* --print-traffic: http.client prints straight to stdout. */
+    static void traffic_cb(void *user, const char *line) {
+        auto *self = static_cast<Runner *>(user);
+        std::lock_guard<std::mutex> lock(self->output_mutex_);
+        self->raw_out(std::string(line ? line : "") + "\n");
+    }
 
     /* Setting up. */
     void set_up_output();
@@ -683,6 +689,10 @@ bool Runner::create_instance() {
     if (const Value *d = param("dynamic_mpd"); d && !d->is_null() && !truthy(d)) config.ignore_dynamic_mpd = 1;
     if (const Value *s = param("hls_split_discontinuity"); s && truthy(s)) config.hls_split_discontinuity = 1;
     config.keep_videos_without_media = 1; /* yt-dlp reports a video with no formats itself, or waits for it. */
+    if (flag("debug_printtraffic")) {
+        config.traffic = traffic_cb;
+        config.traffic_user_data = this;
+    }
     if (mmrl_create(&config, &instance_) != MMRL_OK) {
         to_stderr(std::string("ERROR: ") + mmrl_last_create_error());
         return false;

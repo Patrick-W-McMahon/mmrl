@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 13u
+#define MMRL_ABI_VERSION 14u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -134,6 +134,14 @@ typedef struct mmrl_config {
     int keep_videos_without_media; /* Nonzero: a video that an adapter returns with no media is still a result, as
                                       yt-dlp keeps a video with no formats (an upcoming live stream, for example),
                                       instead of failing with MMRL_ERR_NO_MEDIA. */
+
+    /* Added in ABI 14. */
+    /* Built-in transport: called with each line of each request and response, in the
+       format Python's http.client prints at debug level 1 ("send: b'GET ...'",
+       "reply: 'HTTP/1.1 200 OK\\r\\n'", "header: Name: value"), as --print-traffic.
+       It may be called from several threads at once while fragments download. */
+    void (*traffic)(void *user_data, const char *line);
+    void *traffic_user_data;
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

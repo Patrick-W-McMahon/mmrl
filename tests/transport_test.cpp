@@ -10,7 +10,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <mutex>
 #include <thread>
+#include <vector>
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -164,7 +166,34 @@ void serve(socket_t listener) {
 
 std::string g_base;
 
-mmrl_instance *create(const char *adapters, unsigned long timeout_ms, std::size_t max_response_bytes) {
+/* --print-traffic lines, as the transport writes them. */
+struct Traffic {
+    std::mutex mutex;
+    std::vector<std::string> lines;
+};
+
+void on_traffic(void *user, const char *line) {
+    auto *t = static_cast<Traffic *>(user);
+    std::lock_guard<std::mutex> lock(t->mutex);
+    t->lines.push_back(line ? line : "");
+}
+
+bool starts_with(const std::string &text, const std::string &prefix) { return text.compare(0, prefix.size(), prefix) == 0; }
+
+bool ends_with(const std::string &text, const std::string &suffix) {
+    return text.size() >= suffix.size() && text.compare(text.size() - suffix.size(), suffix.size(), suffix) == 0;
+}
+
+/* The index of the first line at or after from that starts with prefix, or -1. */
+long find_line(const Traffic &t, std::size_t from, const std::string &prefix) {
+    for (std::size_t i = from; i < t.lines.size(); ++i) {
+        if (starts_with(t.lines[i], prefix)) return static_cast<long>(i);
+    }
+    return -1;
+}
+
+mmrl_instance *create(const char *adapters, unsigned long timeout_ms, std::size_t max_response_bytes,
+                      Traffic *traffic = nullptr) {
     std::string dir = std::string(MMRL_TEST_FIXTURES) + "/" + adapters;
     mmrl_config config;
     mmrl_config_init(&config);
@@ -174,6 +203,10 @@ mmrl_instance *create(const char *adapters, unsigned long timeout_ms, std::size_
     config.timeout_ms = timeout_ms;
     config.max_redirects = 5;
     config.max_response_bytes = max_response_bytes;
+    if (traffic) {
+        config.traffic = on_traffic;
+        config.traffic_user_data = traffic;
+    }
     mmrl_instance *instance = nullptr;
     mmrl_status status = mmrl_create(&config, &instance);
     if (status != MMRL_OK) {
@@ -248,6 +281,44 @@ int main() {
         discover(instance, "/t/loop", MMRL_ERR_FETCH);
         discover(instance, "/t/big", MMRL_ERR_LIMIT);
         mmrl_destroy(instance);
+    }
+
+    {
+        Traffic traffic;
+        instance = create("adapters/transport", 10000, 64 * 1024, &traffic);
+        if (instance) {
+            expect_title(instance, "/t/hello", "200|" + g_base + "/hello|text/html|a, b|hello world");
+            CHECK(traffic.lines.size() >= 4);
+            long send = find_line(traffic, 0, "send: b'GET /hello HTTP/1.1\\r\\n");
+            CHECK(send == 0);
+            if (send >= 0) {
+                const std::string &line = traffic.lines[static_cast<std::size_t>(send)];
+                CHECK(line.find("\\r\\nHost: 127.0.0.1:") != std::string::npos);
+                CHECK(line.find("\\r\\nUser-Agent: mmrl-test/1\\r\\n") != std::string::npos);
+                CHECK(ends_with(line, "\\r\\n\\r\\n'"));
+            }
+            long reply = find_line(traffic, 0, "reply: ");
+            CHECK(reply > send);
+            if (reply >= 0) CHECK(traffic.lines[static_cast<std::size_t>(reply)] == "reply: 'HTTP/1.1 200 OK\\r\\n'");
+            long multi = find_line(traffic, 0, "header: X-Multi: a");
+            CHECK(multi > reply);
+            CHECK(find_line(traffic, 0, "header: X-Multi: b") > multi);
+            CHECK(find_line(traffic, 0, "header: Content-Type: text/html; charset=utf-8") > reply);
+
+            traffic.lines.clear();
+            expect_title(instance, "/t/echo", "200|" + g_base + "/echo|text/plain|-|POST,yes,mmrl-test/1,ping");
+            send = find_line(traffic, 0, "send: b'POST /echo HTTP/1.1\\r\\n");
+            CHECK(send == 0);
+            /* As http.client, the body goes out with the headers. */
+            if (send >= 0) CHECK(ends_with(traffic.lines[static_cast<std::size_t>(send)], "\\r\\n\\r\\nping'"));
+
+            traffic.lines.clear();
+            expect_title(instance, "/t/redirect", "200|" + g_base + "/hello|text/html|a, b|hello world");
+            /* The last request of a redirect chain is always shown; curl also shows the ones before. */
+            CHECK(find_line(traffic, 0, "send: b'GET /hello HTTP/1.1\\r\\n") >= 0);
+            CHECK(find_line(traffic, 0, "reply: 'HTTP/1.1 200 OK\\r\\n'") >= 0);
+            mmrl_destroy(instance);
+        }
     }
 
     instance = create("adapters/transport", 1000, 0);

@@ -261,13 +261,15 @@ Done, checked against yt-dlp's own output:
 - `--id` gives yt-dlp's warning to use `-o` instead. Old option names now give yt-dlp's "Deprecated Feature:" message, once each, and a usage error starts with a blank line, as in yt-dlp.
 - `--buffer-size` and `--no-resize-buffer` are read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.
 - `--wait-for-video`: a video with no formats yet, such as a live stream that hasn't started, is waited for (until its release time, within the limits given) and then discovered again, with yt-dlp's messages; Ctrl+C tries again at once. Also in the C API as `keep_videos_without_media` in `mmrl_config` (ABI 13), which keeps such a video as a result instead of failing with `MMRL_ERR_NO_MEDIA`. A video with no formats now gives yt-dlp's "No video formats found!" error.
+- `--print-traffic`: each request and response is printed as Python's http.client prints it for yt-dlp (`send: b'GET ...'`, `reply: 'HTTP/1.1 200 OK\r\n'`, `header: Name: value`). Also in the C API as `traffic` and `traffic_user_data` in `mmrl_config` (ABI 14), for the built-in transport.
 
 Known differences from yt-dlp:
 
+- `--print-traffic` leaves out yt-dlp's `director:` lines, which name its Python request handlers. With WinHTTP, only the last request of a redirect chain is shown.
 - yt-dlp adds a request to report a bug to its "No video formats found!" error; mmrl leaves it out, since the adapter, not mmrl, found no formats.
 - With `--no-continue`, yt-dlp adds a fragmented download to the end of a part file left from an earlier try, so the file holds the old fragments twice. mmrl starts the part file over.
 
-Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, `--hls-prefer-native` and `--hls-prefer-ffmpeg`, external downloaders and their arguments, and `--print-traffic`.
+Still to do, each marked "Not yet (7e)" in the [options table](options.md): `--download-sections`, `--hls-prefer-native` and `--hls-prefer-ffmpeg`, and external downloaders and their arguments.
 
 ### 8. Authentication and cookies
 

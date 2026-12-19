@@ -102,7 +102,15 @@ struct TransportConfig {
     unsigned int max_redirects = 10;
     /* Downloads: give up when no data arrives for this long (and when connecting takes this long). 0: off. */
     unsigned long stall_timeout_ms = 0;
+    /* --print-traffic: each line of each request and response. */
+    void (*traffic)(void *user_data, const char *line) = nullptr;
+    void *traffic_user_data = nullptr;
 };
+
+/* Write a request (headers and body as sent) or one response's status line and
+   headers (as received, ending with the blank line) to config.traffic. */
+void trace_sent(const TransportConfig &config, std::string_view data);
+void trace_reply(const TransportConfig &config, std::string_view block);
 
 struct Fetcher {
     mmrl_fetch_fn fetch = nullptr;

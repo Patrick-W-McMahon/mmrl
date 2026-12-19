@@ -13,16 +13,44 @@
 #include <cstring>
 #include <mutex>
 #include <new>
+#include <string>
+#include <string_view>
 
 namespace mmrl {
 namespace {
 
 struct Transfer {
-    mmrl_fetch_sink *sink;
-    CURL *easy;
+    mmrl_fetch_sink *sink = nullptr;
+    CURL *easy = nullptr;
+    const TransportConfig *config = nullptr;
     bool write_failed = false;
     bool body_started = false;
+    std::string sent;  /* --print-traffic: the request being sent, written when the reply starts. */
+    std::string reply; /* --print-traffic: the response's status line and headers so far. */
 };
+
+void flush_sent(Transfer &t) {
+    if (t.sent.empty()) return;
+    trace_sent(*t.config, t.sent);
+    t.sent.clear();
+}
+
+/* --print-traffic: curl hands over each request's header block, then its body. */
+int on_debug(CURL *, curl_infotype type, char *data, std::size_t size, void *user) {
+    auto *t = static_cast<Transfer *>(user);
+    try {
+        if (type == CURLINFO_HEADER_OUT) {
+            flush_sent(*t);
+            t->sent.assign(data, size);
+        } else if (type == CURLINFO_DATA_OUT) {
+            t->sent.append(data, size);
+        } else if (type == CURLINFO_HEADER_IN || type == CURLINFO_DATA_IN) {
+            flush_sent(*t);
+        }
+    } catch (const std::bad_alloc &) {
+    }
+    return 0;
+}
 
 std::size_t on_body(char *data, std::size_t size, std::size_t count, void *user) {
     auto *t = static_cast<Transfer *>(user);
@@ -47,6 +75,18 @@ std::size_t on_header(char *data, std::size_t size, std::size_t count, void *use
     auto *t = static_cast<Transfer *>(user);
     std::size_t bytes = size * count;
     std::string_view line(data, bytes);
+    if (t->config && t->config->traffic) {
+        try {
+            flush_sent(*t);
+            t->reply.append(data, bytes);
+            if (line == "\r\n" || line == "\n") {
+                trace_reply(*t->config, t->reply);
+                t->reply.clear();
+            }
+        } catch (const std::bad_alloc &) {
+            return 0;
+        }
+    }
     while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.remove_suffix(1);
     if (line.size() >= 5 && line.substr(0, 5) == "HTTP/") {
         t->sink->headers.clear(); /* A new response starts; keep only the last one's headers. */
@@ -114,7 +154,10 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     };
 
     char error[CURL_ERROR_SIZE] = {0};
-    Transfer transfer{sink, h};
+    Transfer transfer;
+    transfer.sink = sink;
+    transfer.easy = h;
+    transfer.config = config;
     try {
         for (const auto &header : sink->request_headers) add_header(header.first + ": " + header.second);
         add_header("Expect:"); /* No 100-continue round trip for POST bodies. */
@@ -156,6 +199,11 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     curl_easy_setopt(h, CURLOPT_WRITEDATA, &transfer);
     curl_easy_setopt(h, CURLOPT_HEADERFUNCTION, on_header);
     curl_easy_setopt(h, CURLOPT_HEADERDATA, &transfer);
+    if (config->traffic) {
+        curl_easy_setopt(h, CURLOPT_DEBUGFUNCTION, on_debug);
+        curl_easy_setopt(h, CURLOPT_DEBUGDATA, &transfer);
+        curl_easy_setopt(h, CURLOPT_VERBOSE, 1L);
+    }
     if (sink->method == "HEAD") {
         curl_easy_setopt(h, CURLOPT_NOBODY, 1L);
     } else if (sink->method == "POST") {
@@ -165,6 +213,7 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     }
 
     CURLcode rc = curl_easy_perform(h);
+    if (config->traffic) flush_sent(transfer);
     if (transfer.write_failed) {
         if (sink->writer) return sink->write_status != MMRL_OK ? sink->write_status : MMRL_ERR_FETCH;
         return sink->overflow ? MMRL_ERR_LIMIT : MMRL_ERR_OUT_OF_MEMORY;

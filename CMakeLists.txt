@@ -83,6 +83,7 @@ set(MMRL_SOURCES
     src/extras.cpp
     src/oserror.cpp
     src/url.cpp
+    src/traffic.cpp
     src/fs.cpp
     src/lua_build.cpp
     ${mmrl_transport_source}

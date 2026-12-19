@@ -64,7 +64,7 @@ STATUS = {
     'dump_intermediate_pages': (NOT_YET, 'Read and checked (milestone 9).'),
     'write_pages': (NOT_YET, 'Read and checked (milestone 9).'),
     'load_pages': (NOT_YET, 'Read and checked (milestone 9).'),
-    'debug_printtraffic': (NOT_YET, 'Read and checked (7e).'),
+    'debug_printtraffic': (DIFFERS, "Prints each request and response in http.client's format, as yt-dlp; yt-dlp's own request-handler lines are left out, on Windows only the last request of a redirect chain is shown, and a host's own fetch callback prints nothing."),
     # Workarounds
     'encoding': (DIFFERS, 'UTF-8, ASCII, Latin-1 and Windows-1252, with their usual aliases; any other encoding is written as UTF-8.'),
     'sleep_interval_requests': (NOT_YET, "Read and checked; requests are not spaced out yet (milestone 9, with the adapters' request messages)."),
