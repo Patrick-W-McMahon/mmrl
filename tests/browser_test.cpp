@@ -106,6 +106,8 @@ int main() {
             std::string native = profile;
             replace_all(native, "/", "\\");
             replace_all(s, native, "{PROFILE}");
+            /* The rest of the database's path has backslashes too, as os.path.abspath gives them there. */
+            if (s.rfind("debug: Extracting cookies from: ", 0) == 0) replace_all(s, "\\", "/");
 #endif
             replace_all(s, profile, "{PROFILE}");
             return s;
