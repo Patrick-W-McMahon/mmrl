@@ -173,7 +173,7 @@ mmrl_status builtin_fetch(void *user_data, const char *url, mmrl_fetch_sink *sin
     curl_easy_setopt(h, CURLOPT_PROTOCOLS, static_cast<long>(CURLPROTO_HTTP | CURLPROTO_HTTPS));
     curl_easy_setopt(h, CURLOPT_REDIR_PROTOCOLS, static_cast<long>(CURLPROTO_HTTP | CURLPROTO_HTTPS));
 #endif
-    curl_easy_setopt(h, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(h, CURLOPT_FOLLOWLOCATION, sink->follow_redirects ? 1L : 0L);
     curl_easy_setopt(h, CURLOPT_MAXREDIRS, static_cast<long>(config->max_redirects));
     curl_easy_setopt(h, CURLOPT_TIMEOUT_MS, static_cast<long>(config->timeout_ms));
     if (config->stall_timeout_ms) {

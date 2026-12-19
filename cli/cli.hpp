@@ -60,6 +60,8 @@ struct ParsedOptions {
     bool print_help = false;
     bool print_version = false;
     std::string debug_text; /* "[debug] Command-line config: ..." lines, when --verbose was given. */
+    /* --cookies, with ~ and $VARS expanded as load_cookies expands it. */
+    std::optional<std::string> cookie_file;
 };
 
 /*

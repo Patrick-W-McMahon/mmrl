@@ -112,11 +112,27 @@ struct TransportConfig {
 void trace_sent(const TransportConfig &config, std::string_view data);
 void trace_reply(const TransportConfig &config, std::string_view block);
 
+class CookieJar;
+
 struct Fetcher {
     mmrl_fetch_fn fetch = nullptr;
     void *user_data = nullptr;
     bool builtin = false;
+    /* The instance's cookies: sent with every request and kept from every response, as yt-dlp's cookiejar. */
+    std::shared_ptr<CookieJar> cookies;
 };
+
+/*
+ * Every request goes through here. The jar's Cookie header is added (unless the
+ * request has one) and Set-Cookie headers are kept. With the built-in transport
+ * the redirects are followed here, one request at a time, as yt-dlp's
+ * RedirectHandler follows them. user_data is what the callback is given.
+ */
+mmrl_status perform_fetch(const Fetcher &fetcher, void *user_data, const std::string &url, mmrl_fetch_sink &sink);
+
+/* Reads the cookie file mmrl_set_cookie_file named, if it has not been read yet.
+   Throws Error(MMRL_ERR_COOKIES) with yt-dlp's message when it cannot be loaded. */
+void load_pending_cookies(const Fetcher &fetcher);
 
 /* ---- Built-in transport (transport_*.cpp) ---- */
 
@@ -433,6 +449,9 @@ struct mmrl_fetch_sink {
        The status and headers are set before the first write. */
     std::function<mmrl_status(const void *, std::size_t)> writer;
     mmrl_status write_status = MMRL_OK;
+
+    /* Built-in transport: false makes it hand back a redirect as it came. */
+    bool follow_redirects = true;
 };
 
 namespace mmrl {

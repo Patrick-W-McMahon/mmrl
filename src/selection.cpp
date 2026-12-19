@@ -119,7 +119,7 @@ std::optional<Value> sponsorblock_json(mmrl_instance &instance, const std::strin
         }
         mmrl_fetch_sink sink;
         sink.max_bytes = 16u * 1024u * 1024u;
-        const mmrl_status st = instance.fetcher.fetch(instance.fetcher.user_data, target.c_str(), &sink);
+        const mmrl_status st = perform_fetch(instance.fetcher, instance.fetcher.user_data, target, sink);
         if (st == MMRL_OK && sink.status == 404) return std::nullopt;
         if (st == MMRL_OK && sink.status >= 200 && sink.status < 300) {
             Value answer;
@@ -127,6 +127,7 @@ std::optional<Value> sponsorblock_json(mmrl_instance &instance, const std::strin
             return answer;
         }
         if (st == MMRL_ERR_CANCELLED) throw Error(MMRL_ERR_CANCELLED, "cancelled");
+        if (st == MMRL_ERR_COOKIES) throw Error(MMRL_ERR_COOKIES, sink.error);
         const std::string why = st == MMRL_OK ? "HTTP Error " + std::to_string(sink.status)
                                               : (sink.error.empty() ? std::string("the fetch failed") : sink.error);
         error = "Unable to communicate with SponsorBlock API: " + why;

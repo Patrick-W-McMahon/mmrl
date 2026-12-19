@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 17u
+#define MMRL_ABI_VERSION 18u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -48,7 +48,8 @@ typedef enum mmrl_status {
     MMRL_ERR_CANCELLED = 12,       /* Added in ABI 6: the progress callback asked to stop. */
     MMRL_ERR_POSTPROCESS = 13,     /* Added in ABI 7: ffmpeg is missing, or a postprocessor failed. */
     MMRL_ERR_DOWNLOAD = 14,        /* Added in ABI 10: the download failed; the error reads as yt-dlp's downloader reports it. */
-    MMRL_ERR_THROTTLED = 15        /* Added in ABI 12: the download stayed below throttled_rate; discover the media again and retry. */
+    MMRL_ERR_THROTTLED = 15,       /* Added in ABI 12: the download stayed below throttled_rate; discover the media again and retry. */
+    MMRL_ERR_COOKIES = 16          /* Added in ABI 18: the cookie file could not be loaded; see mmrl_load_cookies. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */
@@ -313,6 +314,36 @@ typedef enum mmrl_log_level {
 } mmrl_log_level;
 
 typedef void (*mmrl_log_fn)(void *user_data, mmrl_log_level level, const char *message);
+
+/*
+ * Cookies (ABI 18). Every instance keeps the cookies that servers set and
+ * sends them back, as yt-dlp's cookiejar does: the Cookie header is added to
+ * each request that has none, and is worked out again for each redirect.
+ *
+ * mmrl_load_cookies reads a Netscape format cookie file (yt-dlp's --cookies)
+ * into the instance now, as YoutubeDLCookieJar.load does. A file that is
+ * missing or cannot be opened is not an error: the cookies stay as they are,
+ * as yt-dlp starts with an empty jar then. Lines it passes over go to log as
+ * warnings ("skipping cookie file entry due to ..."). A file that is not a
+ * cookie file gives MMRL_ERR_COOKIES, with yt-dlp's message in mmrl_last_error,
+ * such as "'cookies.txt' does not look like a Netscape format cookies file".
+ * With a NULL path it reads the file mmrl_set_cookie_file named, if that has
+ * not been read yet.
+ *
+ * mmrl_set_cookie_file names a cookie file to read when the cookies are first
+ * needed, as yt-dlp reads its cookie file: before the first request, before
+ * mmrl_download_selection, and by mmrl_save_cookies. Its warnings go to log,
+ * and so does yt-dlp's error (MMRL_LOG_ERROR), each time a read fails; the
+ * call that needed the cookies then fails with MMRL_ERR_COOKIES, and the next
+ * one tries again. Adapters cannot catch that failure.
+ *
+ * mmrl_save_cookies writes every cookie to path in the same format, as
+ * YoutubeDLCookieJar.save does when yt-dlp closes: session cookies with an
+ * expiry of 0, under a "# Netscape HTTP Cookie File" header.
+ */
+MMRL_API mmrl_status mmrl_load_cookies(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data);
+MMRL_API mmrl_status mmrl_set_cookie_file(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data);
+MMRL_API mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path);
 
 #define MMRL_SELECT_NO_MERGE 0x01u          /* No merging: the default becomes "best/bestvideo+bestaudio". */
 #define MMRL_SELECT_PREFER_FREE 0x02u       /* --prefer-free-formats */

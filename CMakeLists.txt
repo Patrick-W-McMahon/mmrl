@@ -83,6 +83,8 @@ set(MMRL_SOURCES
     src/extras.cpp
     src/oserror.cpp
     src/url.cpp
+    src/cookies.cpp
+    src/fetch.cpp
     src/traffic.cpp
     src/fs.cpp
     src/lua_build.cpp
@@ -146,6 +148,8 @@ if(BUILD_TESTING)
         target_link_libraries(mmrl_download_${flavor} PRIVATE Threads::Threads)
         add_executable(mmrl_transport_${flavor} tests/transport_test.cpp)
         target_compile_features(mmrl_transport_${flavor} PRIVATE cxx_std_17)
+        target_compile_definitions(mmrl_transport_${flavor} PRIVATE
+            MMRL_TEST_OUTPUT="${CMAKE_CURRENT_BINARY_DIR}/transport_out_${flavor}")
         if(WIN32)
             target_link_libraries(mmrl_transport_${flavor} PRIVATE ws2_32)
         else()
@@ -193,6 +197,16 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_manifest_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_manifest_test COMMAND mmrl_manifest_test)
+
+    # The cookie jar is checked against cases yt-dlp's own cookie jar wrote.
+    add_executable(mmrl_cookies_test tests/cookies_test.cpp src/cookies.cpp src/url.cpp src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
+    target_include_directories(mmrl_cookies_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_cookies_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_cookies_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_cookies_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_cookies_test COMMAND mmrl_cookies_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
     add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/oserror.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp

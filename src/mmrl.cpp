@@ -1,9 +1,13 @@
 /* The public C API. No C++ exception crosses this boundary. */
+#include "cookies.hpp"
+#include "fileutil.hpp"
 #include "internal.hpp"
 
 #include <algorithm>
 #include <cctype>
 #include <cstring>
+#include <fstream>
+#include <iterator>
 #include <new>
 #include <set>
 
@@ -168,6 +172,13 @@ CommentsAnswer get_comments(mmrl_instance &instance, const mmrl_result &result, 
 
 }  // namespace mmrl
 
+namespace {
+mmrl::CookieJar::Warn cookie_log(mmrl_log_fn log, void *user_data, mmrl_log_level level) {
+    if (!log) return nullptr;
+    return [log, user_data, level](const std::string &line) { log(user_data, level, line.c_str()); };
+}
+}  // namespace
+
 extern "C" {
 
 unsigned int mmrl_abi_version(void) { return MMRL_ABI_VERSION; }
@@ -192,6 +203,7 @@ const char *mmrl_status_string(mmrl_status status) {
         case MMRL_ERR_POSTPROCESS: return "post-processing failed";
         case MMRL_ERR_DOWNLOAD: return "the download failed";
         case MMRL_ERR_THROTTLED: return "the download speed is below throttle limit";
+        case MMRL_ERR_COOKIES: return "the cookie file could not be loaded";
     }
     return "unknown status";
 }
@@ -238,6 +250,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
             instance->fetcher.user_data = &instance->transport;
             instance->fetcher.builtin = true;
         }
+        instance->fetcher.cookies = std::make_shared<mmrl::CookieJar>();
 
         if (!config->disable_generic) {
             mmrl::SourceFile generic;
@@ -275,6 +288,54 @@ void mmrl_destroy(mmrl_instance *instance) { delete instance; }
 const char *mmrl_last_create_error(void) { return g_create_error.c_str(); }
 
 const char *mmrl_last_error(const mmrl_instance *instance) { return instance ? instance->last_error.c_str() : ""; }
+
+
+mmrl_status mmrl_load_cookies(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (!path) {
+            mmrl::load_pending_cookies(instance->fetcher);
+            return;
+        }
+        if (!*path) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "path must not be empty");
+        try {
+            instance->fetcher.cookies->load_file(path, cookie_log(log, log_user_data, MMRL_LOG_WARNING));
+        } catch (const mmrl::CookieLoadError &e) {
+            throw mmrl::Error(MMRL_ERR_COOKIES, e.what());
+        }
+    });
+}
+
+mmrl_status mmrl_set_cookie_file(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (!path || !*path) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "path is required");
+        instance->fetcher.cookies->set_pending_file(path, cookie_log(log, log_user_data, MMRL_LOG_WARNING),
+                                                    cookie_log(log, log_user_data, MMRL_LOG_ERROR));
+    });
+}
+
+mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, [&] {
+        if (!path || !*path) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "path is required");
+        mmrl::load_pending_cookies(instance->fetcher); /* YoutubeDLCookieJar.save goes through the cookiejar too. */
+        std::string text = instance->fetcher.cookies->netscape_text("MMRL");
+#ifdef _WIN32
+        /* Python writes the file in text mode. */
+        std::string crlf;
+        for (char c : text) {
+            if (c == '\n') crlf += '\r';
+            crlf += c;
+        }
+        text.swap(crlf);
+#endif
+        std::ofstream out(mmrl::path_from_utf8(path), std::ios::binary | std::ios::trunc);
+        if (out) out.write(text.data(), static_cast<std::streamsize>(text.size()));
+        if (out) out.close();
+        if (!out) throw mmrl::Error(MMRL_ERR_IO, std::string("cannot write the cookie file ") + path);
+    });
+}
 
 size_t mmrl_adapter_count(const mmrl_instance *instance) { return instance ? instance->adapters.size() : 0; }
 
