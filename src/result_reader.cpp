@@ -44,6 +44,7 @@ enum class Kind {
     Date,      /* YYYYMMDD. */
     Language,  /* Language tag such as "en" or "pt-BR". */
     LiveStatus,
+    Flag,      /* true or false. */
     Availability,
     Timestamp, /* Seconds since the Unix epoch; kept whole when the adapter gave a whole number. */
     Count,     /* Integer, 0 to 2^53-1. */
@@ -103,6 +104,8 @@ const FieldSpec kMetadata[] = {
     {"average_rating", Kind::Rating},
     {"age_limit", Kind::AgeLimit},
     {"live_status", Kind::LiveStatus},
+    {"is_live", Kind::Flag},
+    {"was_live", Kind::Flag},
     {"availability", Kind::Availability},
     {"tags", Kind::TextList},
     {"artists", Kind::TextList},
@@ -535,7 +538,11 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
             if (!parse_media_url(s)) bad(L, path, "must be an absolute http(s), file: or data: URL");
             return Value::string(std::move(s));
         }
-        case Kind::ThumbUrl: return Value::string(expect_sanitized_url(L, path));
+        case Kind::ThumbUrl:
+            /* An empty thumbnail is kept as yt-dlp keeps it (a playlist's format_field with no path gives ""); it
+               adds no entry to thumbnails. */
+            if (lua_type(L, -1) == LUA_TSTRING && lua_rawlen(L, -1) == 0) return Value::string("");
+            return Value::string(expect_sanitized_url(L, path));
         case Kind::Date: {
             std::string s = expect_string(L, path);
             if (!valid_date(s)) bad(L, path, "must be a date written YYYYMMDD");
@@ -552,6 +559,10 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
                 bad(L, path, "must be not_live, is_live, is_upcoming, was_live or post_live");
             }
             return Value::string(std::move(s));
+        }
+        case Kind::Flag: {
+            if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, path, "must be true or false");
+            return Value::boolean(lua_toboolean(L, -1) != 0);
         }
         case Kind::Availability: {
             std::string s = expect_string(L, path);
@@ -683,6 +694,7 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.width = static_cast<int>(expect_integer(L, p, 0, 1000000));
         } else if (key == "height") {
             m.height = static_cast<int>(expect_integer(L, p, 0, 1000000));
+            m.height_given = true;
         } else if (key == "bitrate_kbps") {
             m.bitrate_kbps = expect_number(L, p, 0, 1e9);
         } else if (key == "abr_kbps") {

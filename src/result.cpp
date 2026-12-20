@@ -165,10 +165,30 @@ void derive_common(Value &info) {
     if (const Value *duration = info.find("duration")) {
         set_if_absent(info, "duration_string", Value::string(duration_string(duration->as_double())));
     }
-    if (const Value *live = info.find("live_status")) {
-        const std::string status = live->as_string(); /* A copy: setting a field can move the one it came from. */
-        set_if_absent(info, "is_live", Value::boolean(status == "is_live"));
-        set_if_absent(info, "was_live", Value::boolean(status == "was_live" || status == "post_live"));
+    {
+        /* yt-dlp's live_status from is_live and was_live, and the two filled from it. */
+        auto flag = [&info](const char *key) -> int {
+            const Value *v = info.find(key);
+            if (!v || v->type() != Value::Type::Bool) return -1;
+            return v->as_bool() ? 1 : 0;
+        };
+        std::string status; /* A copy: setting a field can move the one it came from. */
+        if (const Value *live = info.find("live_status")) status = live->as_string();
+        if (status.empty()) {
+            for (const char *key : {"is_live", "was_live"}) {
+                const int f = flag(key);
+                if (f == 0) continue;
+                if (f == 1) status = key;
+                break;
+            }
+            if (flag("is_live") == 0 && flag("was_live") == 0) status = "not_live";
+        }
+        if (!status.empty()) {
+            info.set("live_status", Value::string(status));
+            set_if_absent(info, "is_live", Value::boolean(status == "is_live"));
+            set_if_absent(info, "was_live", Value::boolean(status == "was_live"));
+        }
+        if (status == "post_live") info.set("was_live", Value::boolean(true));
     }
     sanitize_thumbnails(info);
     /* yt-dlp's _deprecated_multivalue_fields: "artist" and "artists" are filled from each other. */
@@ -331,8 +351,13 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     std::optional<std::string> page;
     if (top) {
         result->url = origin.url;
-        page = origin.webpage_url;
-        if (page) info.set("webpage_url", Value::string(*page));
+        /* yt-dlp's add_default_extra_info: a page address the adapter gave stays. */
+        if (const Value *own = info.find("webpage_url"); own && own->is_string()) {
+            page = own->as_string();
+        } else {
+            page = origin.webpage_url;
+            if (page) info.set("webpage_url", Value::string(*page));
+        }
         info.set("original_url", Value::string(origin.original_url));
     } else if (const Value *own = info.find("webpage_url")) {
         result->url = own->as_string();
@@ -431,7 +456,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     f.set("ext", Value::string(ext));
     f.set("protocol", Value::string(ytdlp_protocol(m)));
     if (m.width) f.set("width", Value::integer(m.width));
-    if (m.height) f.set("height", Value::integer(m.height));
+    if (m.height || m.height_given) f.set("height", Value::integer(m.height));
     if (m.fps > 0) {
         /* A whole frame rate is an int, as extractors give it ("60fps", not "60.0fps"), unless the adapter gave a
            float, as yt-dlp's m3u8 parser does. */

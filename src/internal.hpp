@@ -206,6 +206,7 @@ struct DiscoverContext {
     const Fetcher *fetcher = nullptr;
     bool ignore_no_formats_error = false; /* yt-dlp's ignore_no_formats_error, for mmrl.raise_no_formats. */
     bool no_playlist = false;              /* yt-dlp's noplaylist, for mmrl.no_playlist. */
+    bool want_subtitles = false;           /* yt-dlp's writesubtitles or listsubtitles, for mmrl.want_subtitles. */
     std::optional<int> age_limit;          /* yt-dlp's age_limit, for mmrl.age_limit. */
     const Limits *limits = nullptr;
     const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
@@ -275,6 +276,7 @@ struct MediaCandidate {
     std::string protocol; /* "http", "hls", "dash" or "ism". Filled in if the adapter left it out. */
     std::optional<std::string> vcodec;
     std::optional<std::string> acodec;
+    bool height_given = false; /* The adapter gave a height, 0 included: yt-dlp keeps "height": 0 for an audio rendition. */
     double fps = 0.0;
     bool fps_float = false; /* The adapter gave fps as a float, as yt-dlp's m3u8 FRAME-RATE, so it is written as 60.0, not 60. */
     double abr_kbps = 0.0;
@@ -432,6 +434,7 @@ struct mmrl_instance {
     bool keep_videos_without_media = false;
     bool ignore_no_formats_error = false;
     bool no_playlist = false;
+    bool want_subtitles = false;
     std::optional<int> age_limit;
     mmrl::LoginSettings login;
     mmrl::LogSink log;

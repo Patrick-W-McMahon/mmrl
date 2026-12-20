@@ -121,6 +121,7 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.log = instance.log;
     context.ignore_no_formats_error = instance.ignore_no_formats_error;
     context.no_playlist = instance.no_playlist;
+    context.want_subtitles = instance.want_subtitles;
     context.age_limit = instance.age_limit;
     return context;
 }
@@ -249,6 +250,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->keep_videos_without_media = config->keep_videos_without_media != 0;
         instance->ignore_no_formats_error = config->ignore_no_formats_error != 0;
         instance->no_playlist = config->no_playlist != 0;
+        instance->want_subtitles = config->want_subtitles != 0;
         if (config->age_limit >= 0) instance->age_limit = config->age_limit;
         instance->transport.traffic = config->traffic;
         instance->transport.traffic_user_data = config->traffic_user_data;

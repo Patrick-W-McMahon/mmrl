@@ -753,6 +753,7 @@ bool Runner::create_instance() {
         config.ignore_no_formats_error = 1;
     }
     if (flag("noplaylist")) config.no_playlist = 1;
+    if (flag("writesubtitles") || flag("listsubtitles")) config.want_subtitles = 1;
     if (std::optional<double> age = num_of(param("age_limit")); age && *age >= 0 && *age < 1000) {
         config.age_limit = static_cast<int>(*age);
     }

@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 25u
+#define MMRL_ABI_VERSION 26u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -171,6 +171,10 @@ typedef struct mmrl_config {
                         yt-dlp's --no-playlist. Off, adapters give the playlist and say so. */
     int age_limit;   /* The viewer's age, for adapters that ask a site to hide what is not suitable for it, as
                         yt-dlp's --age-limit. -1, which mmrl_config_init sets, means no limit. */
+    /* Added in ABI 26. */
+    int want_subtitles; /* Nonzero: the host will write or list subtitles, so adapters also fetch subtitles that
+                           cost a request of their own, as yt-dlp's extract_subtitles does with --write-subs or
+                           --list-subs. Off, such adapters leave subtitles out. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

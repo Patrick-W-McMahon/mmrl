@@ -180,7 +180,7 @@ local function extract(url)
 
   local title = metadata.title
   local is_live = media.isOnAir
-  if is_live == mmrl.null then is_live = nil end
+  if type(is_live) ~= "boolean" then is_live = nil end
   local formats = {}
   local subtitles = mmrl.ordered()
   local expected_error
@@ -267,7 +267,7 @@ local function extract(url)
     like_count = count("like"),
     media = formats,
     subtitles = subtitles,
-    live_status = is_live == true and "is_live" or nil,
+    is_live = is_live,
   }
 end
 

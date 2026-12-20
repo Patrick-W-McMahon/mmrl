@@ -110,6 +110,120 @@
    ]
   },
   {
+   "name": "video not on air",
+   "url": "https://www.dailymotion.com/video/x5kesuj_office-christmas-party-review_news",
+   "args": [
+    "--print",
+    "%(is_live)s|%(was_live)s|%(live_status)s"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        },
+        "isOnAir": false
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
    "name": "video with mp4 files",
    "url": "https://www.dailymotion.com/video/x2iuewm",
    "args": [

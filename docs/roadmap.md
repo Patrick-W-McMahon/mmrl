@@ -498,8 +498,21 @@ Known differences from yt-dlp:
 
 - When Dailymotion refuses the HLS manifest, yt-dlp retries it with randomized headers and then by impersonating Chrome and Firefox. mmrl does not try to get around a site's blocking, so it reports the same error yt-dlp gives when no impersonation is available. Its first note reads "Downloading m3u8 information" without yt-dlp's "with randomized headers".
 - A geo-blocked video is reported as yt-dlp reports it with `--no-geo-bypass`. mmrl never sends a made-up address to get around the block.
-- A video whose metadata says it is not live shows `is_live` as unknown, where yt-dlp shows false.
 - Dailymotion's host list is a fixed set of its country domains, where yt-dlp matches any two- or three-letter one.
+- As with Rumble, playlist pages are read before the playlist is listed, so a page that fails ends the discovery.
+
+#### 9l. PeerTube adapters (done)
+
+- Adapters for PeerTube, written after yt-dlp's `peertube.py`: videos on the 1,290 PeerTube instances yt-dlp lists (watch, embed, API and `/w/` short links), read from PeerTube's API, with web and HLS formats, the long description, captions, the live state, counts and a video password; accounts, channels and playlists as paged playlists.
+- Results gain `is_live` and `was_live` as fields of their own, worked into `live_status` as yt-dlp does. Dailymotion's off-air videos now match yt-dlp.
+- Adapters gain `mmrl.want_subtitles`, so captions are fetched only when subtitles are asked for. In the C API (ABI 26): `want_subtitles` in `mmrl_config`, which the CLI sets for `--write-subs` and `--list-subs`.
+- An adapter's own `webpage_url` is kept, an audio rendition keeps `height` 0, and an empty `thumbnail` is kept, as yt-dlp does. An adapter may list up to 4,096 hosts.
+- Checked by replay against yt-dlp 2026.12.12 on 18 PeerTube cases (`tests/fixtures/sites/peertube.json`) and a new Dailymotion case. All 124 site cases match.
+
+Known differences from yt-dlp:
+
+- yt-dlp's `peertube:host:id` form and its detection of PeerTube players embedded in other pages are not supported yet.
+- One instance in yt-dlp's list has an uppercase host name, which mmrl's host rules refuse, so it is left out.
 - As with Rumble, playlist pages are read before the playlist is listed, so a page that fails ends the discovery.
 
 #### Still to come in milestone 9

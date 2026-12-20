@@ -33,7 +33,9 @@ namespace {
 
 constexpr int kHookInterval = 1000;
 constexpr std::size_t kMaxNameLength = 64;
-constexpr std::size_t kMaxHosts = 256;
+/* PeerTube lists about 1,300 instances, as yt-dlp does. */
+constexpr std::size_t kMaxHosts = 4096;
+constexpr std::size_t kMaxUrls = 256;
 constexpr std::size_t kMaxUrlPattern = 4096;
 /* yt-dlp's bug_reports_message(), pointing at mmrl's own tracker. */
 constexpr const char *kReportNote =
@@ -1337,6 +1339,14 @@ int host_no_playlist(lua_State *L) {
     return 1;
 }
 
+/* mmrl.want_subtitles() -> whether the host will write or list subtitles (yt-dlp's writesubtitles or
+   listsubtitles), as yt-dlp's extract_subtitles asks before it fetches them. */
+int host_want_subtitles(lua_State *L) {
+    DiscoverContext &context = running_context(L, "want_subtitles");
+    lua_pushboolean(L, context.want_subtitles ? 1 : 0);
+    return 1;
+}
+
 /* mmrl.age_limit() -> the viewer's age the host set (yt-dlp's age_limit), or nil for none. */
 int host_age_limit(lua_State *L) {
     DiscoverContext &context = running_context(L, "age_limit");
@@ -1448,6 +1458,7 @@ void open_sandbox(lua_State *L) {
         {"twofactor", host_twofactor},
         {"video_password", host_video_password},
         {"no_playlist", host_no_playlist},
+        {"want_subtitles", host_want_subtitles},
         {"age_limit", host_age_limit},
         {"login_hint", host_login_hint},
         {nullptr, nullptr},
@@ -1565,7 +1576,7 @@ int protected_load(lua_State *L) {
                     error = e.what();
                 }
                 if (!error.empty()) return luaL_error(L, "urls[%d]: %s", static_cast<int>(i), error.c_str());
-                if (args->urls.size() > kMaxHosts) return luaL_error(L, "more than %d urls", static_cast<int>(kMaxHosts));
+                if (args->urls.size() > kMaxUrls) return luaL_error(L, "more than %d urls", static_cast<int>(kMaxUrls));
                 lua_pop(L, 1);
             }
         }

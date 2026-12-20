@@ -24,6 +24,7 @@ return {
 
   -- Lowercase host names. "*.example.com" matches every subdomain of
   -- example.com, but not example.com itself.
+  -- At most 4096 hosts (PeerTube lists about 1,300 instances) and 256 urls.
   hosts = { "video.example.com", "*.video.example.com" },
 
   -- Optional: yt-dlp's _VALID_URL, as Python patterns. With them, the adapter
@@ -81,7 +82,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `title`, `alt_title` | Text, at most 4096 bytes |
 | `description` | Text with line breaks, at most 64 KiB |
 | `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `season`, `episode`, `episode_id`, `season_id`, `track`, `track_id`, `artist`, `album`, `album_artist`, `album_type`, `composer`, `genre` | Text, at most 1024 bytes |
-| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL, kept as written. `webpage_url` is for playlist entries; MMRL sets it on the top-level result. A `thumbnail` (and a thumbnail's or a format's `url`) goes through yt-dlp's `sanitize_url` first, so `//host/...` takes `http:`. |
+| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL, kept as written. MMRL sets `webpage_url` to the page URL when the adapter leaves it out, and keeps the adapter's own one, as yt-dlp does. A `thumbnail` of `""` is kept as it is and adds no thumbnail. A `thumbnail` (and a thumbnail's or a format's `url`) goes through yt-dlp's `sanitize_url` first, so `//host/...` takes `http:`. |
 | `language` | Language tag such as `"en"` or `"pt-BR"` |
 | `timestamp`, `release_timestamp`, `modified_timestamp` | Seconds since 1970-01-01 UTC, whole or not, as the site gives them. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
 | `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
@@ -92,6 +93,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `age_limit` | Whole number, 0 to 120 |
 | `average_rating` | Number, 0 to 100 |
 | `live_status` | `"not_live"`, `"is_live"`, `"is_upcoming"`, `"was_live"` or `"post_live"`. MMRL adds `is_live` and `was_live`. |
+| `is_live`, `was_live` | `true` or `false`, as yt-dlp's fields. Without `live_status`, MMRL works it out from them as yt-dlp does: `is_live` or `was_live` when one is true, `not_live` when both are false. |
 | `availability` | `"private"`, `"premium_only"`, `"subscriber_only"`, `"needs_auth"`, `"unlisted"` or `"public"` |
 | `tags`, `categories`, `cast` | List of text |
 | `artists`, `album_artists`, `composers`, `creators`, `genres` | List of text. As yt-dlp does, MMRL fills each from its one-value field (`artist = "A, B"` gives `artists = {"A", "B"}`) and the other way round, when only one is given. |
@@ -115,7 +117,7 @@ Each entry in `media`:
 | `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`, `@`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. Formats that end up with the same id, given or numbered, become `<id>-0`, `<id>-1` and so on, in that order, as in yt-dlp. An id that is a common extension, such as `mp4`, other than the format's own `ext` gets an `f` in front (`fmp4`), so `-f` does not read it as an extension. |
 | `ext` | string, optional | File extension without the dot, letters and digits only. MMRL lowercases it. |
 | `mime_type` | string, optional | For example `video/mp4` |
-| `width`, `height` | number, optional | Pixels |
+| `width`, `height` | number, optional | Pixels. A `height` of 0 is kept, as yt-dlp keeps it for an audio-only rendition. |
 | `bitrate_kbps` | number, optional | Kilobits per second |
 | `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest, `"ism"` for Smooth Streaming. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
 | `vcodec`, `acodec` | string, optional | Codec names such as `"avc1.64001F"` or `"mp4a.40.2"`, or `"none"` when the stream has no video or no audio |
@@ -256,6 +258,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.twofactor([note])` | The two-factor code: the host's (`--twofactor`), or else the host asks the user "Type `note` and press [Return]: ". The note is "two-factor verification code" by default. Raises an error if there is no way to ask. |
 | `mmrl.video_password()` | The host's video password (`--video-password`), or `nil`. |
 | `mmrl.no_playlist()` | True when the host asks for just the video of a URL that names both a video and its playlist (`--no-playlist`). |
+| `mmrl.want_subtitles()` | True when the host asks for subtitles (`--write-subs`, `--list-subs`). An adapter that needs extra requests for subtitles makes them only then, as yt-dlp does, and otherwise returns an empty `subtitles` table. |
 | `mmrl.yes_playlist(playlist_id, video_id [, options])` | yt-dlp's `_yes_playlist`: true when the adapter should give the playlist, false for just the video, and shows yt-dlp's note on which it does ("Downloading just the video ... because of --no-playlist" or "Downloading playlist ... - add --no-playlist to download just the video ..."). `options.playlist_label` and `options.video_label` change the words "playlist" and "video". Pass `true` for an id to leave it out of the note. |
 | `mmrl.age_limit()` | The viewer's age the host set (`--age-limit`), or `nil` for no limit. |
 | `mmrl.age_restricted(content_limit)` | yt-dlp's `_is_age_restricted`: true when content meant for `content_limit` and up is above the host's age limit. False with no limit or no `content_limit`. |

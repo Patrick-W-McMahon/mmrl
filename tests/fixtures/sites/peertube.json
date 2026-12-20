@@ -1,0 +1,2103 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "short link with long description",
+   "url": "https://framatube.org/w/kkGMgK9ZtnKfYAgnEtQxbv",
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/kkGMgK9ZtnKfYAgnEtQxbv/",
+     "json": {
+      "id": 1234,
+      "uuid": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "Sintel is an independently produced short film, initiated by the Blender Foundation as a means to further improve and validate the free/open source 3D creation suite Blender. With initial funding provided by 1000s of donations via the internet com...",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/kkGMgK9ZtnKfYAgnEtQxbv.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\nkkGMgK9ZtnKfYAgnEtQxbv-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\nkkGMgK9ZtnKfYAgnEtQxbv-720.m3u8\n"
+    },
+    {
+     "url": "https://framatube.org/api/v1/videos/kkGMgK9ZtnKfYAgnEtQxbv/description",
+     "json": {
+      "description": "Sintel is an independently produced short film, initiated by the Blender Foundation as a means to further improve and validate the free/open source 3D creation suite Blender. With initial funding provided by 1000s of donations via the internet community, it has again proven to be a viable development model for both open 3D technology as for independent animation film. Ünïcode…"
+     }
+    }
+   ]
+  },
+  {
+   "name": "long description refused",
+   "url": "https://framatube.org/w/kkGMgK9ZtnKfYAgnEtQxbv",
+   "args": [
+    "--print",
+    "%(description)s"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/kkGMgK9ZtnKfYAgnEtQxbv/",
+     "json": {
+      "id": 1234,
+      "uuid": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "Sintel is an independently produced short film, initiated by the Blender Foundation as a means to further improve and validate the free/open source 3D creation suite Blender. With initial funding provided by 1000s of donations via the internet com...",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/kkGMgK9ZtnKfYAgnEtQxbv.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\nkkGMgK9ZtnKfYAgnEtQxbv-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\nkkGMgK9ZtnKfYAgnEtQxbv-720.m3u8\n"
+    },
+    {
+     "url": "https://framatube.org/api/v1/videos/kkGMgK9ZtnKfYAgnEtQxbv/description",
+     "json": {
+      "error": "Video not found",
+      "status": 404
+     },
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "description just under the limit",
+   "url": "https://framatube.org/w/kkGMgK9ZtnKfYAgnEtQxbv",
+   "args": [
+    "--print",
+    "%(description)s"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/kkGMgK9ZtnKfYAgnEtQxbv/",
+     "json": {
+      "id": 1234,
+      "uuid": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/kkGMgK9ZtnKfYAgnEtQxbv.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/kkGMgK9ZtnKfYAgnEtQxbv-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/kkGMgK9ZtnKfYAgnEtQxbv-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/kkGMgK9ZtnKfYAgnEtQxbv/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\nkkGMgK9ZtnKfYAgnEtQxbv-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\nkkGMgK9ZtnKfYAgnEtQxbv-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "live stream",
+   "url": "https://peertube2.cpy.re/w/122d093a-1ede-43bd-bd34-59d2931ffc5e",
+   "args": [
+    "--print",
+    "%(id)s|%(is_live)s|%(live_status)s|%(formats.:.format_id)j"
+   ],
+   "responses": [
+    {
+     "url": "https://peertube2.cpy.re/api/v1/videos/122d093a-1ede-43bd-bd34-59d2931ffc5e/",
+     "json": {
+      "id": 1234,
+      "uuid": "122d093a-1ede-43bd-bd34-59d2931ffc5e",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "Live from the lab",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/122d093a-1ede-43bd-bd34-59d2931ffc5e.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [],
+      "streamingPlaylists": [
+       {
+        "id": 9,
+        "type": 1,
+        "files": [],
+        "playlistUrl": "https://peertube2.cpy.re/static/streaming-playlists/hls/122d093a-1ede-43bd-bd34-59d2931ffc5e/master.m3u8"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://peertube2.cpy.re/static/streaming-playlists/hls/122d093a-1ede-43bd-bd34-59d2931ffc5e/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n122d093a-1ede-43bd-bd34-59d2931ffc5e-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n122d093a-1ede-43bd-bd34-59d2931ffc5e-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "manifest refused",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "--print",
+    "%(formats.:.format_id)j|%(is_live)s"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "nope",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "name": "captions",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "--write-subs",
+    "--skip-download",
+    "--print",
+    "%(subtitles)j"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    },
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/captions",
+     "json": {
+      "total": 3,
+      "data": [
+       {
+        "language": {
+         "id": "fr",
+         "label": "French"
+        },
+        "captionPath": "/lazy-static/video-captions/9c9de5e8-0a1e-484a-b099-e80766180a6d-fr.vtt"
+       },
+       {
+        "language": {
+         "id": "en",
+         "label": "English"
+        },
+        "captionPath": "/lazy-static/video-captions/9c9de5e8-0a1e-484a-b099-e80766180a6d-en.vtt"
+       },
+       {
+        "language": {
+         "label": "Unknown"
+        },
+        "captionPath": "https://cdn.example.org/caps/9c9de5e8-0a1e-484a-b099-e80766180a6d-xx.vtt"
+       },
+       {
+        "language": {
+         "id": "de"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "captions listed",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "--list-subs"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    },
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/captions",
+     "json": {
+      "total": 3,
+      "data": [
+       {
+        "language": {
+         "id": "fr",
+         "label": "French"
+        },
+        "captionPath": "/lazy-static/video-captions/9c9de5e8-0a1e-484a-b099-e80766180a6d-fr.vtt"
+       },
+       {
+        "language": {
+         "id": "en",
+         "label": "English"
+        },
+        "captionPath": "/lazy-static/video-captions/9c9de5e8-0a1e-484a-b099-e80766180a6d-en.vtt"
+       },
+       {
+        "language": {
+         "label": "Unknown"
+        },
+        "captionPath": "https://cdn.example.org/caps/9c9de5e8-0a1e-484a-b099-e80766180a6d-xx.vtt"
+       },
+       {
+        "language": {
+         "id": "de"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "captions refused",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "--write-subs",
+    "--skip-download",
+    "--print",
+    "%(subtitles)j"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    },
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/captions",
+     "json": {
+      "error": "Video not found",
+      "status": 404
+     },
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "video password",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "missing video",
+   "url": "https://framatube.org/videos/watch/00000000-0000-0000-0000-000000000000",
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/00000000-0000-0000-0000-000000000000/",
+     "json": {
+      "error": "Video not found",
+      "status": 404
+     },
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "embed link",
+   "url": "https://framatube.org/videos/embed/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "--print",
+    "%(id)s|%(webpage_url)s|%(original_url)s"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "api link",
+   "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "args": [
+    "--print",
+    "%(id)s|%(webpage_url)s"
+   ],
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "id": 1234,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "name": "What is PeerTube?",
+      "category": {
+       "id": 15,
+       "label": "Science & Technology"
+      },
+      "licence": {
+       "id": 1,
+       "label": "Attribution"
+      },
+      "language": {
+       "id": "en",
+       "label": "English"
+      },
+      "privacy": {
+       "id": 1,
+       "label": "Public"
+      },
+      "nsfw": false,
+      "description": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**",
+      "duration": 113,
+      "views": 5521,
+      "likes": 31,
+      "dislikes": 2,
+      "thumbnailPath": "/lazy-static/thumbnails/9c9de5e8-0a1e-484a-b099-e80766180a6d.jpg",
+      "publishedAt": "2018-10-02T09:43:16.493Z",
+      "tags": [
+       "framaso",
+       "fediverse",
+       "peertube"
+      ],
+      "account": {
+       "id": 3,
+       "name": "framasoft",
+       "displayName": "Framasoft",
+       "url": "https://framatube.org/accounts/framasoft"
+      },
+      "channel": {
+       "id": 2,
+       "name": "framasoft_channel",
+       "displayName": "A propos de PeerTube",
+       "url": "https://framatube.org/video-channels/joinpeertube"
+      },
+      "files": [
+       {
+        "resolution": {
+         "id": 1080,
+         "label": "1080p"
+        },
+        "size": 22000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-1080.torrent"
+       },
+       {
+        "resolution": {
+         "id": 720,
+         "label": "720p"
+        },
+        "size": 11000000,
+        "fps": 30,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+       },
+       {
+        "resolution": {
+         "id": 0,
+         "label": "0p"
+        },
+        "size": 1500000,
+        "fps": -1,
+        "fileUrl": "https://framatube.org/static/web-videos/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.mp4",
+        "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-0.torrent"
+       }
+      ],
+      "streamingPlaylists": [
+       {
+        "id": 7,
+        "type": 1,
+        "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+        "files": [
+         {
+          "resolution": {
+           "id": 720,
+           "label": "720p"
+          },
+          "size": 10500000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-720.torrent"
+         },
+         {
+          "resolution": {
+           "id": 360,
+           "label": "360p"
+          },
+          "size": 4000000,
+          "fps": 30,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.mp4",
+          "torrentUrl": "https://framatube.org/lazy-static/torrents/9c9de5e8-0a1e-484a-b099-e80766180a6d-360.torrent"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://framatube.org/static/streaming-playlists/hls/9c9de5e8-0a1e-484a-b099-e80766180a6d/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=845000,RESOLUTION=640x360,FRAME-RATE=30,CODECS=\"avc1.64001e,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,FRAME-RATE=30,CODECS=\"avc1.64001f,mp4a.40.2\"\n9c9de5e8-0a1e-484a-b099-e80766180a6d-720.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "sparse video",
+   "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+   "responses": [
+    {
+     "url": "https://framatube.org/api/v1/videos/9c9de5e8-0a1e-484a-b099-e80766180a6d/",
+     "json": {
+      "name": "Bare",
+      "files": [
+       {
+        "fileUrl": "https://framatube.org/static/web-videos/bare.webm",
+        "resolution": {
+         "label": "Source"
+        }
+       },
+       {
+        "fileUrl": "not a url"
+       },
+       "junk",
+       {
+        "fileUrl": "https://framatube.org/static/web-videos/bare-480.mp4",
+        "resolution": {
+         "label": "854x480"
+        },
+        "size": "12"
+       }
+      ],
+      "tags": "not a list",
+      "account": {
+       "id": "3",
+       "displayName": 5
+      },
+      "channel": null,
+      "thumbnailPath": "https://cdn.example.org/t.jpg",
+      "duration": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "playlist two pages",
+   "url": "https://peertube.debian.social/w/p/hFdJoTuyhNJVa1cDWd1d12",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://peertube.debian.social/api/v1/video-playlists/hFdJoTuyhNJVa1cDWd1d12",
+     "json": {
+      "id": 77,
+      "displayName": "Richard Stallman no Brasil",
+      "description": "Diversas palestras do Richard Stallman no Brasil.",
+      "createdAt": "2020-09-09T18:30:22.000Z",
+      "thumbnailPath": "/lazy-static/thumbnails/pl.jpg",
+      "ownerAccount": {
+       "id": 1522,
+       "name": "debianbrazilteam"
+      }
+     }
+    },
+    {
+     "url": "https://peertube.debian.social/api/v1/video-playlists/hFdJoTuyhNJVa1cDWd1d12/videos?sort=-createdAt&start=0&count=30&nsfw=both",
+     "json": {
+      "total": 99,
+      "data": [
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000000",
+         "name": "Talk vid0000000000000000000"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000001",
+         "name": "Talk vid0000000000000000001"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000002",
+         "name": "Talk vid0000000000000000002"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000003",
+         "name": "Talk vid0000000000000000003"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000004",
+         "name": "Talk vid0000000000000000004"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000005",
+         "name": "Talk vid0000000000000000005"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000006",
+         "name": "Talk vid0000000000000000006"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000007",
+         "name": "Talk vid0000000000000000007"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000008",
+         "name": "Talk vid0000000000000000008"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000009",
+         "name": "Talk vid0000000000000000009"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000010",
+         "name": "Talk vid0000000000000000010"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000011",
+         "name": "Talk vid0000000000000000011"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000012",
+         "name": "Talk vid0000000000000000012"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000013",
+         "name": "Talk vid0000000000000000013"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000014",
+         "name": "Talk vid0000000000000000014"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000015",
+         "name": "Talk vid0000000000000000015"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000016",
+         "name": "Talk vid0000000000000000016"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000017",
+         "name": "Talk vid0000000000000000017"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000018",
+         "name": "Talk vid0000000000000000018"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000019",
+         "name": "Talk vid0000000000000000019"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000020",
+         "name": "Talk vid0000000000000000020"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000021",
+         "name": "Talk vid0000000000000000021"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000022",
+         "name": "Talk vid0000000000000000022"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000023",
+         "name": "Talk vid0000000000000000023"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000024",
+         "name": "Talk vid0000000000000000024"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000025",
+         "name": "Talk vid0000000000000000025"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000026",
+         "name": "Talk vid0000000000000000026"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000027",
+         "name": "Talk vid0000000000000000027"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000028",
+         "name": "Talk vid0000000000000000028"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000029",
+         "name": "Talk vid0000000000000000029"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://peertube.debian.social/api/v1/video-playlists/hFdJoTuyhNJVa1cDWd1d12/videos?sort=-createdAt&start=30&count=30&nsfw=both",
+     "json": {
+      "total": 99,
+      "data": [
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000030",
+         "name": "Talk vid0000000000000000030"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000031",
+         "name": "Talk vid0000000000000000031"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000032",
+         "name": "Talk vid0000000000000000032"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000033",
+         "name": "Talk vid0000000000000000033"
+        }
+       },
+       {
+        "id": 1,
+        "position": 1,
+        "video": {
+         "shortUUID": "vid0000000000000000034",
+         "name": "Talk vid0000000000000000034"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "account",
+   "url": "https://peertube2.cpy.re/a/chocobozzz/videos",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://peertube2.cpy.re/api/v1/accounts/chocobozzz",
+     "json": {
+      "id": 37855,
+      "displayName": "chocobozzz",
+      "createdAt": "2019-03-29T16:02:44.000Z",
+      "description": null
+     }
+    },
+    {
+     "url": "https://peertube2.cpy.re/api/v1/accounts/chocobozzz/videos?sort=-createdAt&start=0&count=30&nsfw=both",
+     "json": {
+      "total": 99,
+      "data": [
+       {
+        "shortUUID": "acc0000000000000000000",
+        "name": "Video acc0000000000000000000"
+       },
+       {
+        "shortUUID": "acc0000000000000000001",
+        "name": "Video acc0000000000000000001"
+       },
+       {
+        "shortUUID": "acc0000000000000000002",
+        "name": "Video acc0000000000000000002"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel",
+   "url": "https://peertube2.cpy.re/c/blender_open_movies@video.blender.org/videos",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://peertube2.cpy.re/api/v1/video-channels/blender_open_movies@video.blender.org",
+     "json": {
+      "id": 1926,
+      "displayName": "Blender Open Movies",
+      "description": "Open movies by the Blender Institute",
+      "createdAt": "2018-10-25T13:08:22.000Z",
+      "ownerAccount": {
+       "id": 0,
+       "name": ""
+      }
+     }
+    },
+    {
+     "url": "https://peertube2.cpy.re/api/v1/video-channels/blender_open_movies@video.blender.org/videos?sort=-createdAt&start=0&count=30&nsfw=both",
+     "json": {
+      "total": 99,
+      "data": []
+     }
+    }
+   ]
+  }
+ ]
+}
