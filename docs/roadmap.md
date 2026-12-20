@@ -571,7 +571,19 @@ Known differences from yt-dlp:
 
 - SoundCloud's "encrypted-hls" renditions are always skipped, even when `formats` asks for them, and count as DRM when asked for by name, since playing them means undoing SoundCloud's encryption. yt-dlp lists them. Formats marked as DRM (`ctr-` and `cbc-`) are skipped, as in yt-dlp.
 - Each SoundCloud adapter finds the client id itself, and yt-dlp's cache of it between runs is not kept. A token is checked by each adapter that signs in, where yt-dlp shares the headers of the first.
-- SoundCloud's user, station, related-tracks and search adapters (`scsearch`) are not included yet. Mixcloud is left out on purpose: its stream URLs are hidden with a key, a protection measure mmrl does not undo.
+- Mixcloud is left out on purpose: its stream URLs are hidden with a key, a protection measure mmrl does not undo.
+
+#### 9q. SoundCloud user pages, stations, related tracks and search (done)
+
+- Adapters for SoundCloud user pages (`soundcloud.com/<user>` and its tracks, albums, sets, reposts, likes, spotlight and comments tabs), user links on the API (`api.soundcloud.com/users/<id>`), track stations, a track's albums, sets and recommended tracks, and search (`scsearch:`, `scsearch10:`, `scsearchall:`). The lists come 200 entries a page, and a page the API answers with 502 is tried again, as `--extractor-retries` says.
+- A playlist's entries may include empty ones (`mmrl.null` from an adapter), which keep their place in the numbering, as yt-dlp's `None` entries do. In the C API (ABI 29): the result kind `MMRL_RESULT_EMPTY`.
+- An adapter can leave a list's first page to `page`, as yt-dlp reads the pages from a generator: the playlist is announced first, and a page that fails is reported without the `[adapter]` prefix, after which the CLI keeps what it has and ends the list. Messages printed once stay printed across a playlist's pages.
+- A search for a count now pages as the host asks, ending once it holds the count, so a page that fails is reported in its turn, as in yt-dlp; before ABI 29, the library gathered the pages itself. A search's `webpage_url` is the search itself, with yt-dlp's `webpage_url_basename`. A search-only adapter may list no hosts.
+- Checked by replay against yt-dlp 2026.12.12 on 32 more cases (88 in `tests/fixtures/sites/soundcloud.json`). All 260 site cases match.
+
+Known differences from yt-dlp:
+
+- When a user, station or related list cannot be read because SoundCloud's answer has no `username`, `title` or `id`, mmrl names the playlist with `None` or reports that it could not read the answer, where yt-dlp stops with a Python error.
 
 #### Still to come in milestone 9
 

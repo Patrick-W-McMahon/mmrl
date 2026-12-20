@@ -3,8 +3,8 @@
 
 -- The part every SoundCloud adapter shares, as yt-dlp's SoundcloudBaseIE: the client id the
 -- site's scripts carry, the API calls made with it, sign-in by token and the artwork sizes.
--- Each adapter runs in its own Lua state, so soundcloud.lua, soundcloud-set.lua and
--- soundcloud-playlist.lua each carry this same block; keep the three copies the same.
+-- Each adapter runs in its own Lua state, so every soundcloud*.lua file but
+-- soundcloud-embed.lua carries this same block; keep the copies the same.
 
 local API_V2_BASE = "https://api-v2.soundcloud.com/"
 local BASE_URL = "https://soundcloud.com/"
@@ -81,11 +81,12 @@ end
 
 -- _call_api: the JSON, or nil and the response the API refused. A 401 or 403 on the first
 -- try means the client id is stale: get a new one and ask again, as yt-dlp does.
-local function call_api(url, video_id, note, query)
+-- impersonate: the request would like a browser's TLS, which mmrl only warns about.
+local function call_api(url, video_id, note, query, impersonate)
   note = note or "Downloading JSON metadata"
   for attempt = 1, 2 do
     if video_id then mmrl.report(video_id .. ": " .. note) else mmrl.report(note) end
-    local r = mmrl.fetch(with_client_id(url, query), { headers = headers_copy() })
+    local r = mmrl.fetch(with_client_id(url, query), { headers = headers_copy(), impersonate = impersonate or nil })
     if r.status >= 200 and r.status < 300 then
       return mmrl.json_decode(r.body)
     end
@@ -101,8 +102,8 @@ local function api_error(r, video_id, fatal)
   return mmrl.http_error(r, { note = "Unable to download JSON metadata", video_id = video_id, fatal = fatal })
 end
 
-local function call_api_or_fail(url, video_id, note, query)
-  local data, r = call_api(url, video_id, note, query)
+local function call_api_or_fail(url, video_id, note, query, impersonate)
+  local data, r = call_api(url, video_id, note, query, impersonate)
   if r then api_error(r, video_id) end
   return data
 end

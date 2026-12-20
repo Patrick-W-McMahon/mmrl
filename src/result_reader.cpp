@@ -867,8 +867,14 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             if (out.type != Extraction::Type::Playlist) bad(L, p, "is only allowed on a playlist");
             for_each_item(L, value, p, kMaxEntries, [&](std::size_t i) {
                 int item = lua_gettop(L);
-                if (!lua_istable(L, item)) bad(L, index_path(p, i), "must be a table");
                 Extraction entry;
+                if (is_lua_null(L, item)) {
+                    /* mmrl.null: an entry the site lists with nothing in it, as yt-dlp's None. */
+                    entry.type = Extraction::Type::Empty;
+                    out.entries.push_back(std::move(entry));
+                    return;
+                }
+                if (!lua_istable(L, item)) bad(L, index_path(p, i), "must be a table or mmrl.null");
                 read_table(L, item, index_path(p, i), Level::Entry, entry);
                 out.entries.push_back(std::move(entry));
             });

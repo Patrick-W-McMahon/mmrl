@@ -869,19 +869,49 @@ static void test_search(void) {
         mmrl_result_free(result);
         result = NULL;
     }
-    /* Seven results take two pages of four; MMRL pages for you and stops at seven. */
+    /* Seven results take two pages of four: the second page stops at seven, and the list ends there. */
     CHECK_STATUS(mmrl_discover(instance, "catsearch7:tabby", &result), MMRL_OK);
     if (result) {
-        CHECK(mmrl_result_entry_count(result) == 7);
-        CHECK(str_eq(mmrl_result_title(mmrl_result_entry(result, 6)), "tabby 7"));
-        CHECK(!mmrl_result_has_more(result));
-        CHECK(number_is(result, "playlist_count", 7));
+        CHECK(mmrl_result_entry_count(result) == 4);
+        CHECK(mmrl_result_has_more(result));
+        CHECK_STATUS(mmrl_discover_more(instance, result, &more), MMRL_OK);
+        if (more) {
+            CHECK(mmrl_result_entry_count(more) == 3);
+            CHECK(str_eq(mmrl_result_title(mmrl_result_entry(more, 2)), "tabby 7"));
+            CHECK(!mmrl_result_has_more(more));
+            mmrl_result_free(more);
+            more = NULL;
+        }
         mmrl_result_free(result);
         result = NULL;
     }
+    /* A count larger than the list: the pages end with the list. */
     CHECK_STATUS(mmrl_discover(instance, "catsearch50:tabby", &result), MMRL_OK);
     if (result) {
-        CHECK(mmrl_result_entry_count(result) == 10); /* Only ten exist. */
+        size_t total = mmrl_result_entry_count(result);
+        mmrl_result *page = result;
+        int pages = 1;
+        while (mmrl_result_has_more(page) && pages < 10) {
+            mmrl_result *next = NULL;
+            CHECK_STATUS(mmrl_discover_more(instance, page, &next), MMRL_OK);
+            if (page != result) mmrl_result_free(page);
+            if (!next) break;
+            page = next;
+            total += mmrl_result_entry_count(page);
+            ++pages;
+        }
+        if (page != result) mmrl_result_free(page);
+        CHECK(total == 10); /* Only ten exist. */
+        CHECK(pages == 3);
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* A count that one page holds comes complete. */
+    CHECK_STATUS(mmrl_discover(instance, "catsearch3:tabby", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_entry_count(result) == 3);
+        CHECK(!mmrl_result_has_more(result));
+        CHECK(number_is(result, "playlist_count", 3));
         mmrl_result_free(result);
         result = NULL;
     }

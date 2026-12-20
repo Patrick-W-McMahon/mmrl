@@ -60,10 +60,8 @@ mmrl_status guarded(std::string &error_out, bool &bare_out, Fn &&fn) {
     }
 }
 
-
 constexpr int kMaxUrlHops = 3;
 constexpr long long kMaxSearchResults = 10000;
-constexpr int kMaxAutoPages = 1000;
 
 /* A parsed search target such as "exsearch10:cats". */
 struct SearchTarget {
@@ -558,21 +556,14 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
                 throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + adapter.name() + ": search must return a playlist");
             }
             check_paging(adapter, *ext);
+            /* A count: the pages stop once they hold that many entries, as yt-dlp's islice over the search's
+               generator. The pages come as the host asks for them, so a page that fails does so in its turn. */
+            std::optional<std::size_t> left;
             if (search->limit) {
-                /* Page until there are enough entries, then stop: the result is complete. */
                 std::size_t want = static_cast<std::size_t>(*search->limit);
-                for (int pages = 0; ext->entries.size() < want && ext->next_page && pages < kMaxAutoPages; ++pages) {
-                    std::optional<mmrl::Extraction> more = const_cast<mmrl::Adapter &>(adapter).page(*ext->next_page, context);
-                    if (!more || more->type != mmrl::Extraction::Type::Playlist) {
-                        if (more) throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + adapter.name() + ": page must return a playlist");
-                        break;
-                    }
-                    if (more->entries.empty()) break;
-                    for (auto &entry : more->entries) ext->entries.push_back(std::move(entry));
-                    ext->next_page = std::move(more->next_page);
-                }
                 if (ext->entries.size() > want) ext->entries.resize(want);
-                ext->next_page.reset();
+                left = want - ext->entries.size();
+                if (*left == 0) ext->next_page.reset();
             }
             if (!ext->info.find("id")) ext->info.set("id", mmrl::Value::string(search->query));
             if (!ext->info.find("title")) ext->info.set("title", mmrl::Value::string(search->query));
@@ -580,7 +571,9 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             origin.adapter = adapter.name();
             origin.url = input;
             origin.original_url = input;
+            origin.webpage_url = input; /* yt-dlp's webpage_url for a search is the search itself. */
             created = mmrl::build_result(std::move(*ext), origin, *instance);
+            if (created->next_page) created->entry_limit = left;
             return;
         }
 
@@ -702,7 +695,7 @@ mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playl
             throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "this instance has no adapter '" + playlist->adapter + "' that pages");
         }
         mmrl::DiscoverContext context = make_context(*instance);
-        adapter->initialize(context, playlist->url.value_or(std::string()));
+        adapter->initialize(context, playlist->url.value_or(std::string()), false);
         std::optional<mmrl::Extraction> ext = adapter->page(*playlist->next_page, context);
         if (!ext) {
             ext.emplace();
@@ -723,7 +716,14 @@ mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playl
         if (const mmrl::Value *page = playlist->info.find("webpage_url")) origin.webpage_url = page->as_string();
         const mmrl::Value *original = playlist->info.find("original_url");
         origin.original_url = original ? original->as_string() : origin.url;
+        std::optional<std::size_t> left = playlist->entry_limit;
+        if (left) {
+            if (ext->entries.size() > *left) ext->entries.resize(*left);
+            *left -= ext->entries.size();
+            if (*left == 0) ext->next_page.reset();
+        }
         created = mmrl::build_result(std::move(*ext), origin, *instance);
+        if (created->next_page) created->entry_limit = left;
     });
     if (status == MMRL_OK) *out_next = created.release();
     return status;

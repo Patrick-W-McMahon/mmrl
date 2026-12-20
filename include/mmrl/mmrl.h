@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 28u
+#define MMRL_ABI_VERSION 29u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -267,15 +267,20 @@ typedef struct mmrl_result mmrl_result;
 typedef enum mmrl_result_kind {
     MMRL_RESULT_VIDEO = 1,    /* One item with media candidates (audio-only items are "video" too, as in yt-dlp). */
     MMRL_RESULT_PLAYLIST = 2, /* A list of entries, possibly one page of many. */
-    MMRL_RESULT_URL = 3       /* A playlist entry that points to a page to discover. */
+    MMRL_RESULT_URL = 3,      /* A playlist entry that points to a page to discover. */
+    /* A playlist entry the site lists with nothing in it, yt-dlp's None entry: it keeps its place in the
+       numbering and has no fields. Added in ABI 29. */
+    MMRL_RESULT_EMPTY = 4
 } mmrl_result_kind;
 
 /*
  * Finds media at target, which is either an absolute http(s) URL or a
  * search: an adapter's search prefix, an optional count and a query, as
  * yt-dlp writes them: "exsearch:cats" (first result), "exsearch10:cats"
- * (first 10) or "exsearchall:cats" (the first page, with more to come
- * through mmrl_discover_more).
+ * (first 10) or "exsearchall:cats" (all of them). Either way the result is
+ * the first page, with more to come through mmrl_discover_more; for a count,
+ * the pages stop once they hold that many entries (since ABI 29; before, a
+ * count came back complete in one result).
  *
  * When an adapter answers with a pointer to another page (for example an
  * embedded player), MMRL follows it, up to three times.

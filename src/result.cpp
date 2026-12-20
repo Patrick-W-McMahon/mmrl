@@ -308,9 +308,43 @@ void images_to_thumbnails(const std::vector<MediaCandidate> &media, Value &info)
     }
 }
 
+/* yt-dlp's url_basename and get_domain for a page address that is not a URL, such as a search's
+   "scsearch10:cats": urlparse reads "scsearch10" as the scheme and the rest as the path. */
+static void add_target_page_fields(Value &info, const std::string &target) {
+    std::string rest = target;
+    std::size_t colon = rest.find(':');
+    if (colon != std::string::npos && colon > 0 && std::isalpha(static_cast<unsigned char>(rest[0])) &&
+        std::all_of(rest.begin(), rest.begin() + static_cast<std::ptrdiff_t>(colon), [](char c) {
+            return std::isalnum(static_cast<unsigned char>(c)) || c == '+' || c == '-' || c == '.';
+        })) {
+        rest = rest.substr(colon + 1);
+    }
+    std::string path = rest.substr(0, rest.find_first_of("?#"));
+    if (path.compare(0, 2, "//") == 0) {
+        std::size_t slash = path.find('/', 2);
+        path = slash == std::string::npos ? std::string() : path.substr(slash);
+    }
+    while (!path.empty() && path.front() == '/') path.erase(path.begin());
+    while (!path.empty() && path.back() == '/') path.pop_back();
+    std::size_t slash = path.rfind('/');
+    set_if_absent(info, "webpage_url_basename", Value::string(slash == std::string::npos ? path : path.substr(slash + 1)));
+    /* get_domain: (?:https?://)?(?:www\.)?(?P<domain>[^\n/]+\.[^\n/]+), matched at the start. */
+    std::string head = target;
+    if (head.compare(0, 7, "http://") == 0) head = head.substr(7);
+    else if (head.compare(0, 8, "https://") == 0) head = head.substr(8);
+    if (head.compare(0, 4, "www.") == 0) head = head.substr(4);
+    head = head.substr(0, head.find_first_of("\n/"));
+    std::size_t dot = head.find('.', 1);
+    bool domain = dot != std::string::npos && dot + 1 < head.size();
+    set_if_absent(info, "webpage_url_domain", domain ? Value::string(head) : Value());
+}
+
 void add_page_fields(Value &info, const std::string &webpage_url) {
     std::optional<Url> parsed = parse_media_url(webpage_url);
-    if (!parsed) return;
+    if (!parsed) {
+        add_target_page_fields(info, webpage_url);
+        return;
+    }
     std::string path = parsed->path;
     /* yt-dlp's url_basename: the last part of the path, with slashes at either end ignored. */
     while (!path.empty() && path.back() == '/') path.pop_back();
@@ -341,6 +375,11 @@ std::string adapter_key(const std::string &name, const mmrl_instance &instance) 
 
 std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin, const mmrl_instance &instance, bool top) {
     auto result = std::make_unique<mmrl_result>();
+    if (ext.type == Extraction::Type::Empty) {
+        result->kind = MMRL_RESULT_EMPTY;
+        result->adapter = origin.adapter;
+        return result;
+    }
     result->info = std::move(ext.info);
     Value &info = result->info;
 
@@ -554,6 +593,7 @@ std::optional<double> duration_of(const mmrl_result &r) {
 }
 
 Value to_json_value(const mmrl_result &r) {
+    if (r.kind == MMRL_RESULT_EMPTY) return Value();
     if (r.kind == MMRL_RESULT_URL) return result_info_json(r);
     Value out = ordered_info(r.info);
     if (r.kind == MMRL_RESULT_VIDEO) {
@@ -613,6 +653,7 @@ std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const 
 }
 
 Value result_info_json(const mmrl_result &result) {
+    if (result.kind == MMRL_RESULT_EMPTY) return Value();
     if (result.kind != MMRL_RESULT_URL) return ordered_info(result.info);
     /* A playlist entry still to be extracted, as yt-dlp's url_result makes it. */
     Value out = Value::object();

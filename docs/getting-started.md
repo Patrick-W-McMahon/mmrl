@@ -108,8 +108,9 @@ A non-2xx response is still `MMRL_OK` from the callback; return an error status 
 `mmrl_result_get_kind` says what came back:
 
 - `MMRL_RESULT_VIDEO`: one item. `mmrl_result_media` lists its candidates. Audio-only items count as videos, as in yt-dlp.
-- `MMRL_RESULT_PLAYLIST`: a playlist, channel or search. `mmrl_result_entry(result, i)` gives each entry, which is itself a result of kind video or url, owned by the playlist.
+- `MMRL_RESULT_PLAYLIST`: a playlist, channel or search. `mmrl_result_entry(result, i)` gives each entry, which is itself a result of kind video, url or empty, owned by the playlist.
 - `MMRL_RESULT_URL`: a playlist entry that points at another page. `mmrl_result_url` gives the page; call `mmrl_discover` on it when you want it. MMRL follows url results at the top level itself, so `mmrl_discover` never returns one.
+- `MMRL_RESULT_EMPTY` (ABI 29): a playlist entry the site lists with nothing in it, as yt-dlp's `None` entry. It has no fields; keep its place when you number the entries.
 
 Read metadata with `mmrl_result_string(result, "uploader")` and `mmrl_result_number(result, "duration", &value)`; both take the field names in [Lua adapters](lua-adapters.md#metadata), plus the ones MMRL adds, such as `upload_date`, `webpage_url` and `extractor`.
 
@@ -238,7 +239,7 @@ if (mmrl_postprocess(mmrl, download, &pp) == MMRL_OK) {
 
 A long playlist may come back with only its first page. `mmrl_result_has_more` says so, and `mmrl_discover_more(instance, result, &next)` fetches the next page as a new playlist result. An entry of kind `MMRL_RESULT_URL` is discovered with `mmrl_discover_entry(instance, entry, &video)`, which keeps the fields of an entry the adapter marked `transparent`, as yt-dlp does.
 
-A target of the form `prefix:query` searches with the adapter whose `search_prefix` is `prefix`, as yt-dlp's `ytsearch:` does. `prefix:query` returns one result, `prefixN:query` up to N (at most 10000, fetching as many pages as that takes), and `prefixall:query` the first page, to continue with `mmrl_discover_more`. `mmrl_adapter_search_prefix` lists an adapter's prefix.
+A target of the form `prefix:query` searches with the adapter whose `search_prefix` is `prefix`, as yt-dlp's `ytsearch:` does. `prefix:query` asks for one result, `prefixN:query` for up to N (at most 10000) and `prefixall:query` for all of them. Each returns the first page, to continue with `mmrl_discover_more`; for a count, the pages end once they hold N entries. (Before ABI 29, a count came back complete in one result.) `mmrl_adapter_search_prefix` lists an adapter's prefix.
 
 ### Status codes
 

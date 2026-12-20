@@ -96,6 +96,7 @@ const char *report_note() noexcept { return kReportNote; }
 DiscoverContext *discover_context_of(lua_State *L) { return runtime_of(L)->context; }
 int adapter_fail(lua_State *L, mmrl_status status, const char *message) { return fail(L, status, message); }
 void push_lua_null(lua_State *L) { lua_pushlightuserdata(L, &kNullSentinel); }
+bool is_lua_null(lua_State *L, int index) { return lua_touserdata(L, index) == &kNullSentinel; }
 
 bool is_valid_utf8(std::string_view s) {
     std::size_t i = 0;
@@ -1744,7 +1745,6 @@ int protected_load(lua_State *L) {
             lua_pop(L, 1);
         }
         lua_pop(L, 1);
-        if (args->hosts.empty() && !args->builtin_generic) return luaL_error(L, "'hosts' must list at least one host");
 
         /* urls: yt-dlp's _VALID_URL, Python patterns the URL must match from its start. */
         lua_getfield(L, t, "urls");
@@ -1784,6 +1784,8 @@ int protected_load(lua_State *L) {
         bool has_search = !lua_isnil(L, -1);
         if (has_search && !lua_isfunction(L, -1)) return luaL_error(L, "'search' must be a function");
         if (has_search != prefix.has_value()) return luaL_error(L, "'search_prefix' and 'search' go together");
+        /* An adapter that only searches, as yt-dlp's SearchInfoExtractors, takes no web pages. */
+        if (args->hosts.empty() && !args->builtin_generic && !prefix) return luaL_error(L, "'hosts' must list at least one host");
         if (prefix) {
             if (!valid_search_prefix(*prefix)) {
                 return luaL_error(L, "'search_prefix' must be 2 to %d lowercase letters or '_'", static_cast<int>(kMaxSearchPrefix));
@@ -2049,7 +2051,16 @@ std::optional<Extraction> Adapter::search(const std::string &query, std::optiona
 
 std::optional<Extraction> Adapter::page(const std::string &token, DiscoverContext &context) {
     if (page_ref_ == LUA_NOREF) throw Error(MMRL_ERR_INTERNAL, "adapter " + name_ + " has no page function");
-    return run(page_ref_, {token}, std::nullopt, context);
+    try {
+        return run(page_ref_, {token}, std::nullopt, context);
+    } catch (const Error &e) {
+        /* yt-dlp reads further pages from the extractor's generator, outside its extract(), which is what puts
+           "[name] " in front of an error: an error on a page reaches the user without it. */
+        const std::string prefix = "[" + name_ + "] ";
+        std::string message = e.what();
+        if (message.compare(0, prefix.size(), prefix) != 0) throw;
+        throw Error(e.status(), message.substr(prefix.size()), true);
+    }
 }
 
 std::optional<Value> Adapter::comments(const std::string &url, const std::string &id, DiscoverContext &context) {
@@ -2067,9 +2078,11 @@ std::optional<Value> Adapter::comments(const std::string &url, const std::string
     return std::move(args.comments);
 }
 
-void Adapter::initialize(DiscoverContext &context, const std::string &url) {
+void Adapter::initialize(DiscoverContext &context, const std::string &url, bool new_extraction) {
     std::lock_guard<std::mutex> lock(init_mu_);
-    runtime_.printed_once.clear(); /* yt-dlp's initialize starts each extraction with no messages printed. */
+    /* yt-dlp's initialize starts each extraction with no messages printed. A further page belongs to the same
+       extraction (yt-dlp reads it from the extractor's generator), so what was printed once stays printed. */
+    if (new_extraction) runtime_.printed_once.clear();
     if (ready_) return;
     static const LoginSettings none;
     const LoginSettings &settings = context.login ? *context.login : none;

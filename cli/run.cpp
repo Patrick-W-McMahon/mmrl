@@ -338,11 +338,19 @@ public:
         : instance_(instance), last_(&first), on_error_(std::move(on_error)) {
         take(first);
     }
-    /* Entry i (from 0), or nullptr past the end. */
-    const mmrl_result *get(std::size_t i) {
+    /* Entry i (from 0): its result, nullptr for an empty entry (yt-dlp's None), or nothing past the end. */
+    std::optional<const mmrl_result *> get(std::size_t i) {
+        const bool failed_before = failed_;
         while (entries_.size() <= i && more()) {
         }
-        return i < entries_.size() ? entries_[i] : nullptr;
+        if (i < entries_.size()) {
+            const mmrl_result *e = entries_[i];
+            return mmrl_result_get_kind(e) == MMRL_RESULT_EMPTY ? nullptr : e;
+        }
+        /* yt-dlp reports a page that fails and gives an empty entry in the place it was reading, once; the
+           list then ends, and that entry is not counted in its length. */
+        if (!failed_before && failed_ && i == entries_.size()) return nullptr;
+        return std::nullopt;
     }
     std::size_t size() {
         while (more()) {
@@ -361,6 +369,7 @@ private:
         mmrl_result *next = nullptr;
         if (mmrl_discover_more(instance_, last_, &next) != MMRL_OK || !next) {
             exhausted_ = true;
+            failed_ = true;
             on_error_(mmrl_last_error(instance_));
             return false;
         }
@@ -376,6 +385,7 @@ private:
     std::vector<const mmrl_result *> entries_;
     std::vector<ResultPtr> pages_;
     bool exhausted_ = false;
+    bool failed_ = false;
 };
 
 /* ---- The runner ---- */
@@ -1970,13 +1980,15 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
                 if (step < 0) break;
                 continue;
             }
-            const mmrl_result *e = pages.get(static_cast<std::size_t>(i));
-            if (!e) {
+            std::optional<const mmrl_result *> got = pages.get(static_cast<std::size_t>(i));
+            if (!got) {
                 if (step > 0) break;
                 continue;
             }
+            const mmrl_result *e = *got;
             if (!seen.insert(i + 1).second) continue;
             entries.emplace_back(i + 1, e);
+            if (!e) continue; /* An empty entry keeps its place, and nothing is matched against it. */
             try {
                 if (!flag("lazy_playlist")) match_entry(result_info_json(*e), Incomplete::all(), true);
             } catch (const Cancelled &c) {
@@ -2014,7 +2026,7 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
     if (write_playlist_files && !flag("simulate")) {
         Value written = ie;
         Value raw_entries = Value::array();
-        for (const auto &e : entries) raw_entries.push(result_info_json(*e.second));
+        for (const auto &e : entries) raw_entries.push(e.second ? result_info_json(*e.second) : Value());
         written.set("entries", lazy ? Value() : raw_entries);
         std::string json;
         write_json(written, json);
@@ -2053,6 +2065,12 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
     Value processed_index = Value::array();
     for (std::size_t i = 0; i < entries.size(); ++i) {
         const auto &[index, entry] = entries[i];
+        if (!entry) {
+            /* yt-dlp skips an empty entry, which stays in the playlist's entries as null. */
+            processed.push(Value());
+            processed_index.push(Value::integer(index));
+            continue;
+        }
         Value pos = Value::object();
         pos.set("n_entries", lazy ? Value() : Value::integer(n_entries));
         pos.set("playlist_index", Value::integer(index));

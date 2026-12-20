@@ -63,7 +63,7 @@ An adapter function returns `nil` for "nothing here", or a table whose `type` sa
 | `type` | Meaning | Required fields |
 | --- | --- | --- |
 | `"video"` (the default) | One item with media candidates. Audio-only items are videos too, as in yt-dlp. | `media`, a non-empty list; an empty one only for a video with no media yet, such as a live stream that hasn't started (`live_status = "is_upcoming"`), which a host keeps only with `keep_videos_without_media` |
-| `"playlist"` | A list of entries: a playlist, a channel, search results. | `entries`, a list of videos and `"url"` entries |
+| `"playlist"` | A list of entries: a playlist, a channel, search results. | `entries`, a list of videos and `"url"` entries; `mmrl.null` in it is an entry the site lists with nothing in it (yt-dlp's `None`), which keeps its place in the numbering and is `null` in the JSON |
 | `"url"` | "The media is over there": an embedded player, a short link, a playlist item. | `url` |
 
 At the top level, MMRL follows a `"url"` result: it discovers that page with the adapter that handles it (or generic discovery), up to three pages deep, and refuses a URL that points back to a page already visited. Inside a playlist, `"url"` entries stay as they are and the host discovers the ones it wants (`mmrl_discover_entry`); an entry with `transparent = true` then keeps its own fields over the video's, its `id` too unless it sets `section_start` or `section_end`, while the video keeps its own `webpage_url`, as yt-dlp's `url_transparent` entries do. As in yt-dlp, such an entry keeps only the fields the adapter set: MMRL derives no dates or `duration_string` for it until its page is discovered. A top-level `"url"` result with `transparent = true` is yt-dlp's `url_transparent`: the page it points to is discovered as usual, then the fields this result sets go over that page's, except `id` (kept unless the result sets `section_start` or `section_end`), and `webpage_url` stays this page's. A post on a forum that links to a video elsewhere uses it to keep its own title and counts. An entry's `ie_key` in the JSON is the adapter that would handle its URL; a `"url"` result may name one with `ie = "Bandcamp"` (an adapter's name), or set `ie = false` for none, as yt-dlp's `url_result` without an extractor.
@@ -172,6 +172,8 @@ end,
 
 Pages that leave out `id` and `title` take them from the playlist.
 
+yt-dlp often reads a list's pages from a generator, only once it has announced the playlist. An adapter that does the same returns the playlist with no `entries` and a `next_page` for the first page, as the SoundCloud adapters do: the first page's messages then come after the playlist's, and when a page fails, the host reports the error with no `[adapter]` in front (yt-dlp raises it outside the extractor), keeps what it already has and ends the list, as yt-dlp does. An error from `page` never has the `[adapter]` prefix, for that reason. Messages printed with `{ once = true }`, and the impersonation warning, stay printed across a playlist's pages.
+
 ### Comments
 
 Comments can take many requests, so, as in yt-dlp, they are fetched only when the host asks (`MMRL_SELECT_GET_COMMENTS`, yt-dlp's `--write-comments`). Give the adapter a `comments` function. MMRL calls `comments(url, id)` with the video's `webpage_url` and `id`, and expects a list of comments, or `nil` when the site has comments turned off for that video. MMRL logs `[name] Extracted N comments` and sets `comments` and `comment_count`.
@@ -227,7 +229,7 @@ An adapter may also have an `initialize(url)` function, yt-dlp's `_real_initiali
 
 ### Search
 
-An adapter that can search sets `search_prefix` (2 to 32 lowercase letters or `_`, unique across the directory, and not a prefix of another adapter's) and a `search` function. A host asks for `"<prefix>:<query>"` (one result), `"<prefix>10:<query>"` (ten) or `"<prefix>all:<query>"`, as with yt-dlp's `ytsearch`. MMRL calls `search(query, limit)`, where `limit` is the count asked for or `nil` for "all", and expects a playlist. For a count, MMRL keeps calling `page` until it has enough entries, then trims the list; for "all", the host pages with `mmrl_discover_more`. Searches return `"url"` entries in most adapters, so that each result is discovered only if the host wants it.
+An adapter that can search sets `search_prefix` (2 to 32 lowercase letters or `_`, unique across the directory, and not a prefix of another adapter's) and a `search` function. A host asks for `"<prefix>:<query>"` (one result), `"<prefix>10:<query>"` (ten) or `"<prefix>all:<query>"`, as with yt-dlp's `ytsearch`. MMRL calls `search(query, limit)`, where `limit` is the count asked for or `nil` for "all", and expects a playlist. Either way the host pages with `mmrl_discover_more`; for a count, MMRL trims the page that reaches it and ends the list there, as yt-dlp's `islice` over a search's results. An adapter that only searches may list no `hosts` (it still needs an `extract` function, which MMRL never calls). The result's `webpage_url` is the search itself, such as `"scsearch10:cats"`, as in yt-dlp. Searches return `"url"` entries in most adapters, so that each result is discovered only if the host wants it.
 
 ## What adapters can use
 

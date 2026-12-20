@@ -3,8 +3,8 @@
 
 -- The part every SoundCloud adapter shares, as yt-dlp's SoundcloudBaseIE: the client id the
 -- site's scripts carry, the API calls made with it, sign-in by token and the artwork sizes.
--- Each adapter runs in its own Lua state, so soundcloud.lua, soundcloud-set.lua and
--- soundcloud-playlist.lua each carry this same block; keep the three copies the same.
+-- Each adapter runs in its own Lua state, so every soundcloud*.lua file but
+-- soundcloud-embed.lua carries this same block; keep the copies the same.
 
 local API_V2_BASE = "https://api-v2.soundcloud.com/"
 local BASE_URL = "https://soundcloud.com/"
@@ -81,11 +81,12 @@ end
 
 -- _call_api: the JSON, or nil and the response the API refused. A 401 or 403 on the first
 -- try means the client id is stale: get a new one and ask again, as yt-dlp does.
-local function call_api(url, video_id, note, query)
+-- impersonate: the request would like a browser's TLS, which mmrl only warns about.
+local function call_api(url, video_id, note, query, impersonate)
   note = note or "Downloading JSON metadata"
   for attempt = 1, 2 do
     if video_id then mmrl.report(video_id .. ": " .. note) else mmrl.report(note) end
-    local r = mmrl.fetch(with_client_id(url, query), { headers = headers_copy() })
+    local r = mmrl.fetch(with_client_id(url, query), { headers = headers_copy(), impersonate = impersonate or nil })
     if r.status >= 200 and r.status < 300 then
       return mmrl.json_decode(r.body)
     end
@@ -101,8 +102,8 @@ local function api_error(r, video_id, fatal)
   return mmrl.http_error(r, { note = "Unable to download JSON metadata", video_id = video_id, fatal = fatal })
 end
 
-local function call_api_or_fail(url, video_id, note, query)
-  local data, r = call_api(url, video_id, note, query)
+local function call_api_or_fail(url, video_id, note, query, impersonate)
+  local data, r = call_api(url, video_id, note, query, impersonate)
   if r then api_error(r, video_id) end
   return data
 end
@@ -275,7 +276,7 @@ local function original_format(track_id, query, format_urls)
 end
 
 -- _extract_info_dict
-local function extract_info_dict(info, secret_token)
+local function extract_info_dict(info, secret_token, flat)
   local track_id = mmrl.str_or_none(info.id)
   local format_urls = {}
   local formats = {}
@@ -283,12 +284,14 @@ local function extract_info_dict(info, secret_token)
   local query = { { "client_id", client_id } }
   if secret_token then query[#query + 1] = { "secret_token", secret_token } end
 
-  if truthy(info.downloadable) and truthy(info.has_downloads_left) then
+  if not flat and truthy(info.downloadable) and truthy(info.has_downloads_left) then
     local f = original_format(track_id, query, format_urls)
     if f then formats[#formats + 1] = f end
   end
 
   local transcodings = tbl(tbl(info.media) and info.media.transcodings) or {}
+  -- A search lists tracks with what it knows of them, and no formats (extract_flat).
+  if flat then transcodings = {} end
   for _, t in ipairs(transcodings) do
     if tbl(t) and mmrl.url_or_none(nn(t.url)) and truthy(t.preset) then
       local format_url = t.url

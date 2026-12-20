@@ -249,6 +249,8 @@ DiscoverContext *discover_context_of(lua_State *L);
 int adapter_fail(lua_State *L, mmrl_status status, const char *message);
 /* Pushes mmrl.null (adapter.cpp). */
 void push_lua_null(lua_State *L);
+/* Whether the value at index is mmrl.null (adapter.cpp). */
+bool is_lua_null(lua_State *L, int index);
 /* Adds mmrl.re_search and the other regular expression functions to the table on top of L's stack (regex_lua.cpp). */
 void register_regex(lua_State *L);
 /* Adds the date and number readers to the table on top of L's stack, and runs src/helpers.lua (page_helpers.cpp). */
@@ -326,7 +328,7 @@ HeaderList format_request_headers(const Fetcher &fetcher, const MediaCandidate &
 
 /* What an adapter function returned, checked (result_reader.cpp). */
 struct Extraction {
-    enum class Type { Video, Playlist, Url };
+    enum class Type { Video, Playlist, Url, Empty }; /* Empty: a playlist entry with nothing in it. */
     Type type = Type::Video;
     Value info = Value::object();         /* Metadata fields, as yt-dlp names them. */
     std::vector<MediaCandidate> media;    /* Video only. */
@@ -381,7 +383,7 @@ public:
      * once; a sign-in that fails is tried again next time. url is the page
      * being discovered, passed to login. Throws Error.
      */
-    void initialize(DiscoverContext &context, const std::string &url);
+    void initialize(DiscoverContext &context, const std::string &url, bool new_extraction = true);
     const std::optional<std::string> &netrc_machine() const noexcept { return netrc_machine_; }
 
     /* Used by the Lua allocator, hook and host functions. */
@@ -469,6 +471,7 @@ struct mmrl_result {
     std::vector<mmrl_media> media;       /* Points into candidates. */
     std::vector<std::unique_ptr<mmrl_result>> entries;
     std::optional<std::string> next_page;
+    std::optional<std::size_t> entry_limit; /* A search for a count: how many entries the pages after this may hold. */
     mutable std::optional<std::string> json; /* Filled in by the first mmrl_result_json call. */
 };
 
