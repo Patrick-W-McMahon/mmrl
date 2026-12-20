@@ -130,9 +130,9 @@ enum class K { Empty, Lit, Any, Set, Seq, Alt, Group, Repeat, At, Look, Ref, Ato
 enum At : int { kBol, kBolM, kEol, kEolM, kBegin, kEnd, kBound, kNotBound };
 enum Greed : int { kGreedy, kLazy, kPossessive };
 
-constexpr long kInf = -1;
-constexpr long kMaxRepeat = 4294967295L;
-constexpr long kMaxCount = 100000;   /* MMRL expands counted repeats, so it takes fewer than Python's 4294967295. */
+constexpr long long kInf = -1;
+constexpr long long kMaxRepeat = 4294967295LL;
+constexpr long long kMaxCount = 100000;   /* MMRL expands counted repeats, so it takes fewer than Python's 4294967295. */
 constexpr std::size_t kMaxCode = 500000;
 constexpr int kMaxDepth = 200;
 
@@ -143,7 +143,7 @@ struct Node {
     int set = -1;
     std::vector<int> kids;
     int group = -1;
-    long min = 0, max = 0;
+    long long min = 0, max = 0;
     int greed = kGreedy;
     int at = 0;
     bool behind = false, negate = false;
@@ -199,7 +199,7 @@ struct Program {
     };
     struct Sub {
         int pc = 0;
-        long width = 0;
+        long long width = 0;
         bool behind = false;
         bool negate = false;
     };
@@ -220,7 +220,7 @@ class Parser {
 public:
     Parser(std::u32string pattern, unsigned flags, std::vector<Node> &nodes, std::vector<CharSet> &sets)
         : p_(std::move(pattern)), flags_(flags), nodes_(nodes), sets_(sets) {
-        widths_.emplace_back(std::make_pair(0L, 0L)); /* group 0 */
+        widths_.emplace_back(std::make_pair(0LL, 0LL)); /* group 0 */
     }
 
     int parse() {
@@ -345,7 +345,7 @@ private:
                 case '?':
                 case '{': {
                     std::size_t here = i_;
-                    long min = 0, max = kInf;
+                    long long min = 0, max = kInf;
                     if (c == '?') {
                         max = 1;
                     } else if (c == '+') {
@@ -368,9 +368,9 @@ private:
                             continue;
                         }
                         auto number = [&](const std::u32string &digits) {
-                            long v = 0;
+                            long long v = 0;
                             for (char32_t d : digits) {
-                                v = v * 10 + static_cast<long>(d - '0');
+                                v = v * 10 + static_cast<long long>(d - '0');
                                 if (v >= kMaxRepeat) throw PatternError("the repetition number is too large");
                             }
                             return v;
@@ -818,15 +818,15 @@ private:
 
 public:
     /* Python's getwidth: the shortest and longest text a node matches; kInf for no bound. */
-    std::pair<long, long> width(int id) const {
+    std::pair<long long, long long> width(int id) const {
         const Node &n = nodes_[id];
-        auto add_w = [](long a, long b) { return a == kInf || b == kInf ? kInf : std::min(a + b, kMaxRepeat); };
-        auto mul_w = [](long a, long b) {
-            if (a == 0 || b == 0) return 0L;
+        auto add_w = [](long long a, long long b) { return a == kInf || b == kInf ? kInf : std::min(a + b, kMaxRepeat); };
+        auto mul_w = [](long long a, long long b) {
+            if (a == 0 || b == 0) return 0LL;
             if (a == kInf || b == kInf) return kInf;
             return a > kMaxRepeat / b ? kMaxRepeat : a * b;
         };
-        auto max_w = [](long a, long b) { return a == kInf || b == kInf ? kInf : std::max(a, b); };
+        auto max_w = [](long long a, long long b) { return a == kInf || b == kInf ? kInf : std::max(a, b); };
         switch (n.k) {
             case K::Empty:
             case K::At:
@@ -836,7 +836,7 @@ public:
             case K::Any:
             case K::Set: return {1, 1};
             case K::Seq: {
-                long lo = 0, hi = 0;
+                long long lo = 0, hi = 0;
                 for (int kid : n.kids) {
                     auto w = width(kid);
                     lo = add_w(lo, w.first);
@@ -845,7 +845,7 @@ public:
                 return {lo, hi};
             }
             case K::Alt: {
-                long lo = kMaxRepeat, hi = 0;
+                long long lo = kMaxRepeat, hi = 0;
                 for (int kid : n.kids) {
                     auto w = width(kid);
                     lo = std::min(lo, w.first);
@@ -897,7 +897,7 @@ private:
     unsigned flags_;
     std::vector<Node> &nodes_;
     std::vector<CharSet> &sets_;
-    std::vector<std::optional<std::pair<long, long>>> widths_;
+    std::vector<std::optional<std::pair<long long, long long>>> widths_;
     std::vector<std::pair<std::string, std::size_t>> names_;
     std::optional<std::size_t> lookbehind_groups_;
     std::vector<std::pair<std::size_t, std::size_t>> cond_refs_; /* group number, where it was named */
@@ -971,10 +971,10 @@ public:
         }
     }
 
-    std::function<std::pair<long, long>(int)> widths;
+    std::function<std::pair<long long, long long>(int)> widths;
 
 private:
-    long width_of(int id) const { return widths(id).first; }
+    long long width_of(int id) const { return widths(id).first; }
 
     int here() const { return static_cast<int>(prog_.code.size()); }
 
@@ -1039,7 +1039,7 @@ private:
         }
         const int body = n.kids[0];
         const bool lazy = n.greed == kLazy;
-        for (long k = 0; k < n.min; ++k) emit(body);
+        for (long long k = 0; k < n.min; ++k) emit(body);
         if (n.max == kInf) {
             const bool guard = nullable(body);
             int loop = here();
@@ -1057,7 +1057,7 @@ private:
             return;
         }
         std::vector<std::size_t> splits;
-        for (long k = n.min; k < n.max; ++k) {
+        for (long long k = n.min; k < n.max; ++k) {
             std::size_t split = push({Program::kSplit});
             splits.push_back(split);
             int start = here();
