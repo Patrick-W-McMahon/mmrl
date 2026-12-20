@@ -3,8 +3,10 @@
  * unescape_html, the number readers, the date readers, and the Lua prelude
  * (src/helpers.lua) built on mmrl.re_search and these.
  */
+#include "cookies.hpp"
 #include "dates.hpp"
 #include "internal.hpp"
+#include "outtmpl.hpp"
 #include "pyconv.hpp"
 #include "regex.hpp"
 
@@ -426,6 +428,128 @@ int l_unescape_attr(lua_State *L) {
     });
 }
 
+
+/* Python's str() of a Lua value: numbers as Python writes them, booleans, None. */
+std::string py_str(lua_State *L, int i) {
+    switch (lua_type(L, i)) {
+        case LUA_TNUMBER:
+            if (lua_isinteger(L, i)) return std::to_string(static_cast<long long>(lua_tointeger(L, i)));
+            return python_float(lua_tonumber(L, i));
+        case LUA_TBOOLEAN: return lua_toboolean(L, i) ? "True" : "False";
+        case LUA_TSTRING: {
+            std::size_t len = 0;
+            const char *s = lua_tolstring(L, i, &len);
+            return std::string(s, len);
+        }
+        case LUA_TNIL: return "None";
+        default: break;
+    }
+    if (lua_type(L, i) == LUA_TLIGHTUSERDATA) {
+        push_lua_null(L);
+        bool null = lua_rawequal(L, i, -1);
+        lua_pop(L, 1);
+        if (null) return "None";
+    }
+    luaL_error(L, "mmrl: %s has no string form", luaL_typename(L, i));
+    return {};
+}
+
+/* mmrl._py_str(v): str(v). */
+int l_py_str(lua_State *L) {
+    luaL_checkany(L, 1);
+    std::string out = py_str(L, 1);
+    lua_pushlstring(L, out.data(), out.size());
+    return 1;
+}
+
+/* mmrl._py_repr(text): repr() of a str. */
+int l_py_repr(lua_State *L) {
+    std::size_t len = 0;
+    const char *s = luaL_checklstring(L, 1, &len);
+    std::string out = python_str_repr(std::string_view(s, len));
+    lua_pushlstring(L, out.data(), out.size());
+    return 1;
+}
+
+/* The length of the well-formed UTF-8 sequence at s[i], or the length of its longest
+ * valid start (0 for a byte that can't start one) with ok false. */
+std::size_t utf8_sequence(std::string_view s, std::size_t i, bool &ok) {
+    unsigned char c = static_cast<unsigned char>(s[i]);
+    ok = true;
+    if (c < 0x80) return 1;
+    std::size_t need;
+    unsigned char lo = 0x80, hi = 0xBF;
+    if (c >= 0xC2 && c <= 0xDF) need = 1;
+    else if (c >= 0xE0 && c <= 0xEF) {
+        need = 2;
+        if (c == 0xE0) lo = 0xA0;
+        if (c == 0xED) hi = 0x9F;
+    } else if (c >= 0xF0 && c <= 0xF4) {
+        need = 3;
+        if (c == 0xF0) lo = 0x90;
+        if (c == 0xF4) hi = 0x8F;
+    } else {
+        ok = false;
+        return 0;
+    }
+    std::size_t k = 1;
+    for (; k <= need; ++k) {
+        if (i + k >= s.size()) break;
+        unsigned char d = static_cast<unsigned char>(s[i + k]);
+        if (k == 1 ? (d < lo || d > hi) : (d < 0x80 || d > 0xBF)) break;
+    }
+    if (k > need) return need + 1;
+    ok = false;
+    return k;
+}
+
+/* mmrl._utf8_replace(bytes): bytes.decode('utf-8', 'replace'). */
+int l_utf8_replace(lua_State *L) {
+    std::size_t len = 0;
+    const char *p = luaL_checklstring(L, 1, &len);
+    std::string_view s(p, len);
+    return guarded(L, [&] {
+        std::string out;
+        out.reserve(len);
+        std::size_t i = 0;
+        while (i < s.size()) {
+            bool ok = false;
+            std::size_t n = utf8_sequence(s, i, ok);
+            if (ok) {
+                out.append(s.data() + i, n);
+                i += n;
+            } else {
+                out += "\xEF\xBF\xBD";
+                i += n ? n : 1;
+            }
+        }
+        lua_pushlstring(L, out.data(), out.size());
+        return 1;
+    });
+}
+
+/* mmrl.strftime_or_none(timestamp, format [, default]). */
+int l_strftime_or_none(lua_State *L) {
+    const char *format = luaL_optstring(L, 2, "%Y%m%d");
+    Value v;
+    switch (lua_type(L, 1)) {
+        case LUA_TNUMBER:
+            v = lua_isinteger(L, 1) ? Value::integer(lua_tointeger(L, 1)) : Value::number(lua_tonumber(L, 1));
+            break;
+        case LUA_TSTRING: v = Value::string(lua_tostring(L, 1)); break;
+        case LUA_TBOOLEAN: v = Value::boolean(lua_toboolean(L, 1)); break;
+        default: break;
+    }
+    std::optional<std::string> out;
+    if (v.type() != Value::Type::Null) out = strftime_or_none(v, format);
+    if (!out) {
+        lua_settop(L, 3);
+        return 1;
+    }
+    lua_pushlstring(L, out->data(), out->size());
+    return 1;
+}
+
 }  // namespace
 
 void register_page_helpers(lua_State *L) {
@@ -435,6 +559,10 @@ void register_page_helpers(lua_State *L) {
         {"_py_strip", l_py_strip},
         {"_py_lower", l_py_lower},
         {"_unescape_attr", l_unescape_attr},
+        {"_py_str", l_py_str},
+        {"_py_repr", l_py_repr},
+        {"_utf8_replace", l_utf8_replace},
+        {"strftime_or_none", l_strftime_or_none},
         {"unified_strdate", l_unified_strdate},
         {"unified_timestamp", l_unified_timestamp},
         {"parse_iso8601", l_parse_iso8601},

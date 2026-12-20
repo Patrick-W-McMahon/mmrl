@@ -437,6 +437,14 @@ Known differences from yt-dlp: TED's RTMP streams are left out, since mmrl reads
 
 Known differences from yt-dlp are listed under [Page helpers](lua-adapters.md#page-helpers).
 
+#### 9f. URL helpers for adapters (done)
+
+- Adapters get yt-dlp's URL helpers under the same names (`urljoin`, `parse_qs`, `update_url_query`, `update_url`, `url_basename`, `base_url`, `sanitize_url` and `proto_relative_url`), with `str_or_none`, `join_nonempty`, `format_field` and `strftime_or_none`. See [Page helpers](lua-adapters.md#page-helpers).
+- Under them, `mmrl.urllib` is Python's `urllib.parse`: `urlsplit`, `urlparse`, their inverses, `urljoin`, `quote`, `unquote` and their `_plus` forms, `parse_qsl`, `parse_qs` and `urlencode`, with Python's checks of bracketed hosts and its errors.
+- Checked against Python 3.13 and yt-dlp 2026.12.12 on 2,110 cases, handwritten and generated (`tests/tools/gen_url_vectors.py`). All match.
+
+Known differences are listed under [Page helpers](lua-adapters.md#page-helpers).
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

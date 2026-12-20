@@ -533,6 +533,10 @@ static void test_sandbox(void) {
     CHECK_STATUS(mmrl_discover(instance, "https://elements.example.com/", &result), MMRL_OK);
     if (!result) fprintf(stderr, "  %s\n", mmrl_last_error(instance));
     mmrl_result_free(result);
+    result = NULL;
+    CHECK_STATUS(mmrl_discover(instance, "https://urls.example.com/", &result), MMRL_OK);
+    if (!result) fprintf(stderr, "  %s\n", mmrl_last_error(instance));
+    mmrl_result_free(result);
     mmrl_destroy(instance);
 }
 

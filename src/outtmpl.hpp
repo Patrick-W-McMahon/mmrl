@@ -7,6 +7,7 @@
 
 #include "value.hpp"
 
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -50,6 +51,9 @@ std::string sanitize_path(std::string_view s, bool windows);
 /* Python's str() and repr() of a value, as yt-dlp's templates print them. */
 std::string python_str(const Value &v);
 std::string python_repr(const Value &v);
+
+/* yt-dlp's strftime_or_none: a timestamp, or a "YYYYMMDD" date, written with format; nothing where yt-dlp gives None. */
+std::optional<std::string> strftime_or_none(const Value &v, const std::string &format);
 
 /* Python's json.dumps(v, ensure_ascii=ensure_ascii, indent=indent or None). */
 std::string python_json(const Value &v, bool ensure_ascii = true, int indent = 0);

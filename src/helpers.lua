@@ -12,6 +12,8 @@ local py_int, py_float, strip = mmrl._py_int, mmrl._py_float, mmrl._py_strip
 local py_lower, unescape_attr = mmrl._py_lower, mmrl._unescape_attr
 mmrl._py_int, mmrl._py_float, mmrl._py_strip = nil, nil, nil
 mmrl._py_lower, mmrl._unescape_attr = nil, nil
+local py_str, py_repr, utf8_replace = mmrl._py_str, mmrl._py_repr, mmrl._utf8_replace
+mmrl._py_str, mmrl._py_repr, mmrl._utf8_replace = nil, nil, nil
 local null = mmrl.null
 -- yt-dlp raises these errors without expected=True, so they ask the user to report them.
 local UNEXPECTED = { expected = false }
@@ -716,4 +718,556 @@ end
 
 function mmrl.get_element_html_by_id(id, html, options)
   return mmrl.get_element_html_by_attribute("id", id, html, options)
+end
+
+-- URLs, as Python's urllib.parse handles them (mmrl.urllib), and yt-dlp's
+-- URL helpers built on it. A table that stands for a Python dict of query
+-- values is either a list of {name, value} pairs, which keeps their order,
+-- or a table keyed by name, read in order of name.
+
+local gsub, lower, char, byte, format = string.gsub, string.lower, string.char, string.byte, string.format
+local sort = table.sort
+
+local function set(list)
+  local t = {}
+  for _, v in ipairs(list) do t[v] = true end
+  return t
+end
+
+local USES_RELATIVE = set { "", "ftp", "http", "gopher", "nntp", "imap", "wais", "file", "https", "shttp", "mms",
+  "prospero", "rtsp", "rtsps", "rtspu", "sftp", "svn", "svn+ssh", "ws", "wss" }
+local USES_NETLOC = set { "", "ftp", "http", "gopher", "nntp", "telnet", "imap", "wais", "file", "mms", "https",
+  "shttp", "snews", "prospero", "rtsp", "rtsps", "rtspu", "rsync", "svn", "svn+ssh", "sftp", "nfs", "git", "git+ssh",
+  "ws", "wss", "itms-services" }
+local USES_PARAMS = set { "", "ftp", "hdl", "prospero", "http", "imap", "https", "shttp", "rtsp", "rtsps", "rtspu",
+  "sip", "sips", "mms", "sftp", "tel" }
+
+local function value_error(text)
+  error(text, 0)
+end
+
+-- str.split(sep, maxsplit) for a plain separator.
+local function split(s, sep, maxsplit)
+  local out, from = {}, 1
+  while true do
+    if maxsplit and #out >= maxsplit then break end
+    local i, j = find(s, sep, from, true)
+    if not i then break end
+    out[#out + 1] = ssub(s, from, i - 1)
+    from = j + 1
+  end
+  out[#out + 1] = ssub(s, from)
+  return out
+end
+
+-- str.partition(sep): before, true or false, after.
+local function partition(s, sep, last)
+  local i, j
+  if last then
+    local at = find(s, sep, 1, true)
+    while at do
+      i, j = at, at + #sep - 1
+      at = find(s, sep, at + 1, true)
+    end
+  else
+    i, j = find(s, sep, 1, true)
+  end
+  if not i then
+    if last then return "", false, s end
+    return s, false, ""
+  end
+  return ssub(s, 1, i - 1), true, ssub(s, j + 1)
+end
+
+local function last_index(s, c)
+  local at, found = find(s, c, 1, true), nil
+  while at do
+    found = at
+    at = find(s, c, at + 1, true)
+  end
+  return found
+end
+
+-- ipaddress.IPv4Address accepts it.
+local function is_ipv4(s)
+  if s == "" or find(s, "/", 1, true) then return false end
+  local octets = split(s, ".")
+  if #octets ~= 4 then return false end
+  for _, o in ipairs(octets) do
+    if o == "" or find(o, "[^0-9]") or #o > 3 then return false end
+    if o ~= "0" and ssub(o, 1, 1) == "0" then return false end
+    if tonumber(o) > 255 then return false end
+  end
+  return true
+end
+
+-- ipaddress.IPv6Address accepts it.
+local function is_ipv6(s)
+  if find(s, "/", 1, true) then return false end
+  local addr, has_scope, scope = partition(s, "%")
+  if has_scope and (scope == "" or find(scope, "%", 1, true)) then return false end
+  if addr == "" or length(addr) > 45 then return false end
+  local parts = split(addr, ":", 9)
+  if #parts < 3 then return false end
+  if find(parts[#parts], ".", 1, true) then
+    if not is_ipv4(table.remove(parts)) then return false end
+    parts[#parts + 1] = "0"
+    parts[#parts + 1] = "0"
+  end
+  if #parts > 9 then return false end
+  local skip
+  for i = 2, #parts - 1 do
+    if parts[i] == "" then
+      if skip then return false end
+      skip = i
+    end
+  end
+  local hi, lo
+  if skip then
+    hi, lo = skip - 1, #parts - skip
+    if parts[1] == "" then
+      hi = hi - 1
+      if hi ~= 0 then return false end
+    end
+    if parts[#parts] == "" then
+      lo = lo - 1
+      if lo ~= 0 then return false end
+    end
+    if 8 - (hi + lo) < 1 then return false end
+  else
+    if #parts ~= 8 or parts[1] == "" or parts[#parts] == "" then return false end
+    hi, lo = #parts, 0
+  end
+  local function hextet(h)
+    return h ~= "" and not find(h, "[^0-9a-fA-F]") and #h <= 4
+  end
+  for i = 1, hi do
+    if not hextet(parts[i]) then return false end
+  end
+  for i = #parts - lo + 1, #parts do
+    if not hextet(parts[i]) then return false end
+  end
+  return true
+end
+
+local function check_bracketed_host(host)
+  if find(host, "^[vV]") then
+    if not re_match([[\A[vV][a-fA-F0-9]+\..+\Z]], host) then value_error("IPvFuture address is invalid") end
+  elseif is_ipv4(host) then
+    value_error("An IPv4 address cannot be in brackets")
+  elseif not is_ipv6(host) then
+    value_error(py_repr(host) .. " does not appear to be an IPv4 or IPv6 address")
+  end
+end
+
+local function check_bracketed_netloc(netloc)
+  local _, _, host_and_port = partition(netloc, "@", true)
+  local before, open, bracketed = partition(host_and_port, "[")
+  local host
+  if open then
+    if before ~= "" then value_error("Invalid IPv6 URL") end
+    local port
+    host, _, port = partition(bracketed, "]")
+    if port ~= "" and ssub(port, 1, 1) ~= ":" then value_error("Invalid IPv6 URL") end
+  else
+    host = partition(host_and_port, ":")
+  end
+  check_bracketed_host(host)
+end
+
+local function urlsplit(url, scheme, allow_fragments)
+  scheme = scheme or ""
+  if allow_fragments == nil then allow_fragments = true end
+  url = gsub(url, "^[\0- ]+", "")
+  scheme = gsub(gsub(scheme, "^[\0- ]+", ""), "[\0- ]+$", "")
+  url = gsub(url, "[\t\r\n]", "")
+  scheme = gsub(scheme, "[\t\r\n]", "")
+  local netloc, query, fragment = "", "", ""
+  local i = find(url, ":", 1, true)
+  if i and i > 1 and find(url, "^[a-zA-Z]") and not find(ssub(url, 1, i - 1), "[^a-zA-Z0-9+.%-]") then
+    scheme, url = lower(ssub(url, 1, i - 1)), ssub(url, i + 1)
+  end
+  if ssub(url, 1, 2) == "//" then
+    local delim = #url + 1
+    for _, c in ipairs { "/", "?", "#" } do
+      local w = find(url, c, 3, true)
+      if w and w < delim then delim = w end
+    end
+    netloc, url = ssub(url, 3, delim - 1), ssub(url, delim)
+    local open, close = find(netloc, "[", 1, true), find(netloc, "]", 1, true)
+    if (open and not close) or (close and not open) then value_error("Invalid IPv6 URL") end
+    if open and close then check_bracketed_netloc(netloc) end
+  end
+  if allow_fragments and find(url, "#", 1, true) then
+    local _
+    url, _, fragment = partition(url, "#")
+  end
+  if find(url, "?", 1, true) then
+    local _
+    url, _, query = partition(url, "?")
+  end
+  return { scheme = scheme, netloc = netloc, path = url, query = query, fragment = fragment }
+end
+
+local function urlparse(url, scheme, allow_fragments)
+  local r = urlsplit(url, scheme, allow_fragments)
+  r.params = ""
+  local path = r.path
+  if USES_PARAMS[r.scheme] and find(path, ";", 1, true) then
+    local i
+    local slash = last_index(path, "/")
+    if slash then
+      i = find(path, ";", slash, true)
+    else
+      i = find(path, ";", 1, true)
+    end
+    if i then r.path, r.params = ssub(path, 1, i - 1), ssub(path, i + 1) end
+  end
+  return r
+end
+
+local function urlunsplit(t)
+  local scheme, netloc, url = t.scheme or "", t.netloc or "", t.path or ""
+  local query, fragment = t.query or "", t.fragment or ""
+  if netloc ~= "" then
+    if url ~= "" and ssub(url, 1, 1) ~= "/" then url = "/" .. url end
+    url = "//" .. netloc .. url
+  elseif ssub(url, 1, 2) == "//" then
+    url = "//" .. url
+  elseif scheme ~= "" and USES_NETLOC[scheme] and (url == "" or ssub(url, 1, 1) == "/") then
+    url = "//" .. url
+  end
+  if scheme ~= "" then url = scheme .. ":" .. url end
+  if query ~= "" then url = url .. "?" .. query end
+  if fragment ~= "" then url = url .. "#" .. fragment end
+  return url
+end
+
+local function urlunparse(t)
+  local path = t.path or ""
+  if t.params and t.params ~= "" then path = path .. ";" .. t.params end
+  return urlunsplit { scheme = t.scheme, netloc = t.netloc, path = path, query = t.query, fragment = t.fragment }
+end
+
+local function py_urljoin(base, url, allow_fragments)
+  if base == nil or base == "" then return url end
+  if url == nil or url == "" then return base end
+  if allow_fragments == nil then allow_fragments = true end
+  local b = urlparse(base, "", allow_fragments)
+  local u = urlparse(url, b.scheme, allow_fragments)
+  local scheme, netloc, path, params, query, fragment = u.scheme, u.netloc, u.path, u.params, u.query, u.fragment
+  if scheme ~= b.scheme or not USES_RELATIVE[scheme] then return url end
+  if USES_NETLOC[scheme] then
+    if netloc ~= "" then
+      return urlunparse { scheme = scheme, netloc = netloc, path = path, params = params, query = query,
+                          fragment = fragment }
+    end
+    netloc = b.netloc
+  end
+  if path == "" and params == "" then
+    path, params = b.path, b.params
+    if query == "" then query = b.query end
+    return urlunparse { scheme = scheme, netloc = netloc, path = path, params = params, query = query,
+                        fragment = fragment }
+  end
+  local base_parts = split(b.path, "/")
+  if base_parts[#base_parts] ~= "" then table.remove(base_parts) end
+  local segments
+  if ssub(path, 1, 1) == "/" then
+    segments = split(path, "/")
+  else
+    segments = base_parts
+    for _, seg in ipairs(split(path, "/")) do segments[#segments + 1] = seg end
+    if #segments >= 2 then
+      local kept = { segments[1] }
+      for k = 2, #segments - 1 do
+        if segments[k] ~= "" then kept[#kept + 1] = segments[k] end
+      end
+      kept[#kept + 1] = segments[#segments]
+      segments = kept
+    end
+  end
+  local resolved = {}
+  for _, seg in ipairs(segments) do
+    if seg == ".." then
+      if #resolved > 0 then table.remove(resolved) end
+    elseif seg ~= "." then
+      resolved[#resolved + 1] = seg
+    end
+  end
+  local tail = segments[#segments]
+  if tail == "." or tail == ".." then resolved[#resolved + 1] = "" end
+  local joined = concat(resolved, "/")
+  if joined == "" then joined = "/" end
+  return urlunparse { scheme = scheme, netloc = netloc, path = joined, params = params, query = query,
+                      fragment = fragment }
+end
+
+local ALWAYS_SAFE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-~"
+
+local function quote(s, safe)
+  if s == "" then return s end
+  if safe == nil then safe = "/" end
+  local keep = {}
+  for k = 1, #ALWAYS_SAFE do keep[byte(ALWAYS_SAFE, k)] = true end
+  for k = 1, #safe do
+    local b = byte(safe, k)
+    if b < 128 then keep[b] = true end
+  end
+  return (gsub(s, ".", function(c)
+    if keep[byte(c)] then return c end
+    return format("%%%02X", byte(c))
+  end))
+end
+
+local function quote_plus(s, safe)
+  safe = safe or ""
+  if not find(s, " ", 1, true) then return quote(s, safe) end
+  return (gsub(quote(s, safe .. " "), " ", "+"))
+end
+
+local function unquote(s)
+  if not find(s, "%", 1, true) then return s end
+  return (gsub(s, "[\0-\127]+", function(run)
+    return utf8_replace((gsub(run, "%%(%x%x)", function(h) return char(tonumber(h, 16)) end)))
+  end))
+end
+
+local function unquote_plus(s)
+  return unquote((gsub(s, "%+", " ")))
+end
+
+local function parse_qsl(qs, options)
+  local o = options or {}
+  local separator = o.separator
+  if separator == nil then separator = "&" end
+  if type(separator) ~= "string" or separator == "" then
+    value_error("Separator must be of type string or bytes.")
+  end
+  local out = {}
+  if qs == nil or qs == "" then return out end
+  local fields = split(qs, separator)
+  if o.max_num_fields and o.max_num_fields < #fields then value_error("Max number of fields exceeded") end
+  for _, nv in ipairs(fields) do
+    if nv ~= "" or o.strict_parsing then
+      local name, has_eq, value = partition(nv, "=")
+      if not has_eq and o.strict_parsing then value_error("bad query field: " .. py_repr(nv)) end
+      if value ~= "" or o.keep_blank_values then
+        out[#out + 1] = { unquote_plus(name), unquote_plus(value) }
+      end
+    end
+  end
+  return out
+end
+
+-- parse_qs as a list of {name, values} in the order the names first come.
+local function ordered_qs(qs, options)
+  local out, at = {}, {}
+  for _, pair in ipairs(parse_qsl(qs, options)) do
+    local k = at[pair[1]]
+    if k then
+      local values = out[k][2]
+      values[#values + 1] = pair[2]
+    else
+      out[#out + 1] = { pair[1], { pair[2] } }
+      at[pair[1]] = #out
+    end
+  end
+  return out
+end
+
+local function parse_qs(qs, options)
+  local out = {}
+  for _, pair in ipairs(ordered_qs(qs, options)) do out[pair[1]] = pair[2] end
+  return out
+end
+
+-- A dict of query values as a list of {name, value} pairs.
+local function query_pairs(query)
+  if query[1] ~= nil or next(query) == nil then return query end
+  local names = {}
+  for k in pairs(query) do names[#names + 1] = k end
+  sort(names, function(a, b) return py_str(a) < py_str(b) end)
+  local out = {}
+  for i, k in ipairs(names) do out[i] = { k, query[k] } end
+  return out
+end
+
+local function urlencode(query, doseq, safe)
+  safe = safe or ""
+  local out = {}
+  for _, pair in ipairs(query_pairs(query)) do
+    local k, v = quote_plus(py_str(pair[1]), safe), pair[2]
+    if doseq and type(v) == "table" and v ~= null then
+      for _, elt in ipairs(v) do out[#out + 1] = k .. "=" .. quote_plus(py_str(elt), safe) end
+    else
+      out[#out + 1] = k .. "=" .. quote_plus(py_str(v), safe)
+    end
+  end
+  return concat(out, "&")
+end
+
+mmrl.urllib = {
+  urlsplit = urlsplit,
+  urlparse = urlparse,
+  urlunsplit = urlunsplit,
+  urlunparse = urlunparse,
+  urljoin = py_urljoin,
+  quote = quote,
+  quote_plus = quote_plus,
+  unquote = unquote,
+  unquote_plus = unquote_plus,
+  parse_qsl = parse_qsl,
+  parse_qs = parse_qs,
+  urlencode = urlencode,
+}
+
+function mmrl.urljoin(base, path)
+  if type(path) ~= "string" or path == "" then return nil end
+  if re_match([[(?:[a-zA-Z][a-zA-Z0-9+-.]*:)?//]], path) then return path end
+  if type(base) ~= "string" or not re_match([[^(?:https?:)?//]], base) then return nil end
+  return py_urljoin(base, path)
+end
+
+function mmrl.parse_qs(url, options)
+  return parse_qs(urlparse(url).query, options)
+end
+
+local COMPONENTS = { "scheme", "netloc", "path", "params", "query", "fragment" }
+
+function mmrl.update_url(url, options)
+  local o = options or {}
+  local update = o.query_update
+  if update and next(update) == nil then update = nil end
+  local changes = false
+  for _, c in ipairs(COMPONENTS) do
+    if o[c] ~= nil then changes = true end
+  end
+  if not changes and not update then return url end
+  local parts = urlparse(url)
+  for _, c in ipairs(COMPONENTS) do
+    if o[c] ~= nil then parts[c] = o[c] end
+  end
+  if update then
+    local merged, at = ordered_qs(parts.query), {}
+    for i, pair in ipairs(merged) do at[pair[1]] = i end
+    for _, pair in ipairs(query_pairs(update)) do
+      local name = py_str(pair[1])
+      if at[name] then
+        merged[at[name]] = { name, pair[2] }
+      else
+        merged[#merged + 1] = { name, pair[2] }
+        at[name] = #merged
+      end
+    end
+    parts.query = urlencode(merged, true, o.safe)
+  end
+  return urlunparse(parts)
+end
+
+function mmrl.update_url_query(url, query, options)
+  return mmrl.update_url(url, { query_update = query, safe = options and options.safe })
+end
+
+function mmrl.url_basename(url)
+  local path = gsub(gsub(urlparse(url).path, "^/+", ""), "/+$", "")
+  local parts = split(path, "/")
+  return parts[#parts]
+end
+
+function mmrl.base_url(url)
+  local _, _, e = re_match([[https?://[^?#]+/]], url)
+  return e and ssub(url, 1, e) or nil
+end
+
+function mmrl.sanitize_url(url, options)
+  if url == nil or url == null then return nil end
+  local scheme = options and options.scheme or "http"
+  if ssub(url, 1, 2) == "//" then return scheme .. ":" .. url end
+  if re_match([[^httpss://]], url) then return sub([[^httpss://]], "https://", url) end
+  if re_match([[^rmtp([es]?)://]], url) then return sub([[^rmtp([es]?)://]], [[rtmp\1://]], url) end
+  return url
+end
+
+-- _proto_relative_url: scheme ends with ":", and is "https:" unless given.
+function mmrl.proto_relative_url(url, scheme)
+  scheme = scheme or "https:"
+  return mmrl.sanitize_url(url, { scheme = ssub(scheme, 1, -2) })
+end
+
+function mmrl.str_or_none(v, default)
+  if v == nil or v == null then return default end
+  return py_str(v)
+end
+
+local function truthy(v)
+  if v == nil or v == null or v == false or v == "" or v == 0 then return false end
+  if type(v) == "table" then return next(v) ~= nil end
+  return true
+end
+
+local function list_values(list)
+  local keys = {}
+  for k in pairs(list) do
+    if math_type(k) == "integer" and k >= 1 then keys[#keys + 1] = k end
+  end
+  sort(keys)
+  local out = {}
+  for i, k in ipairs(keys) do out[i] = list[k] end
+  return out
+end
+
+-- join_nonempty(*values, delim=...): values is a list, which may have holes where a value is nil.
+function mmrl.join_nonempty(values, options)
+  local delim = options and options.delim or "-"
+  local out = {}
+  for _, v in ipairs(list_values(values)) do
+    if truthy(v) then out[#out + 1] = py_str(v) end
+  end
+  return concat(out, delim)
+end
+
+-- The value at path in obj: a key, or a list of keys to follow.
+local function at_path(obj, path)
+  local val = obj
+  for _, key in ipairs(type(path) == "table" and path or { path }) do
+    if type(val) ~= "table" or val == null then return nil end
+    val = val[key]
+  end
+  if val == null then return nil end
+  return val
+end
+
+-- format_field(obj, field, template, ignore=..., default=..., func=...): field is a key, a list of keys, or a
+-- list of such paths, tried in turn as traverse_obj tries them.
+function mmrl.format_field(obj, field, template, options)
+  local o = options or {}
+  local val = obj
+  if field ~= nil then
+    val = nil
+    for _, path in ipairs(type(field) == "table" and field or { field }) do
+      val = at_path(obj, path)
+      if val ~= nil then break end
+    end
+  end
+  local skip
+  if o.ignore == nil then
+    skip = not truthy(val)
+  else
+    local ignore = type(o.ignore) == "table" and o.ignore ~= null and o.ignore or { o.ignore }
+    for _, x in ipairs(ignore) do
+      if x == val or (x == null and val == nil) then skip = true end
+    end
+  end
+  if skip then
+    if o.default == nil then return "" end
+    if o.default == null then return nil end
+    return o.default
+  end
+  if o.func then val = o.func(val) end
+  local text = py_str(val)
+  return (gsub(template or "%s", "%%([%%sd])", function(c)
+    if c == "%" then return "%" end
+    return text
+  end))
 end

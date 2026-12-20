@@ -318,6 +318,20 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.unified_timestamp(text [, day_first [, tz_offset]])` | `unified_timestamp`: seconds since 1970, with `tz_offset` in hours for a time with no zone. |
 | `mmrl.parse_iso8601(text [, delimiter [, timezone]])` | `parse_iso8601`, with `timezone` in seconds east of UTC for a time with no zone. |
 | `mmrl.url_or_none(v)`, `mmrl.strip_or_none(v [, default])`, `mmrl.determine_ext(url [, default_ext])` | The same names. |
+| `mmrl.urljoin(base, path)` | yt-dlp's `urljoin`: `path` as it is when it has a scheme or starts `//`, `nil` when `base` is not an http(s) or `//` URL, else Python's `urljoin`. |
+| `mmrl.parse_qs(url [, options])` | yt-dlp's `parse_qs`: the query of `url` as a table of lists, `{a = {"1", "3"}, b = {"2"}}`. `options` are those of `mmrl.urllib.parse_qs`. |
+| `mmrl.update_url_query(url, query [, options])` | `update_url_query`: `url` with `query` added to its query, replacing values of the same names. `query` is a list of `{name, value}` pairs, or a table keyed by name (added in order of name). A value can be a list, giving the name once for each. `options` takes `safe`. |
+| `mmrl.update_url(url, options)` | `update_url`: `options` takes `query_update` and `safe` as above, and `scheme`, `netloc`, `path`, `params`, `query` and `fragment` to replace. |
+| `mmrl.url_basename(url)`, `mmrl.base_url(url)` | The same names. `base_url` gives `nil` where yt-dlp's raises an error. |
+| `mmrl.sanitize_url(url [, options])`, `mmrl.proto_relative_url(url [, scheme])` | `sanitize_url` (with `scheme`, `"http"` by default) and `_proto_relative_url` (`scheme` with its colon, `"https:"` by default). |
+| `mmrl.str_or_none(v [, default])` | `str_or_none`: numbers and booleans as Python writes them. |
+| `mmrl.join_nonempty(values [, options])` | `join_nonempty(*values)`: `values` is a list, which may have holes where a value is `nil`. Empty text, 0, `false`, `nil`, `mmrl.null` and empty tables are left out. `options` takes `delim` (`"-"`). |
+| `mmrl.format_field(obj, field, template [, options])` | `format_field`: `field` is a key, or a list of keys or key paths tried in turn. `template` takes `%s`, `%d` and `%%`. `options` takes `ignore`, `default` and `func`. |
+| `mmrl.strftime_or_none(timestamp [, format [, default]])` | `strftime_or_none`: a timestamp, or a `"YYYYMMDD"` date, written with `format` (`"%Y%m%d"`), in UTC. |
+| `mmrl.urllib.urlsplit(url [, scheme [, allow_fragments]])`, `urlparse` | Python's `urllib.parse.urlsplit` and `urlparse`, as a table with `scheme`, `netloc`, `path`, (`params`,) `query` and `fragment`. A bad bracketed host raises Python's error. |
+| `mmrl.urllib.urlunsplit(parts)`, `urlunparse`, `urljoin(base, url [, allow_fragments])` | The same functions, taking the tables above. |
+| `mmrl.urllib.quote(text [, safe])`, `quote_plus`, `unquote`, `unquote_plus` | The same functions, with UTF-8 and `errors="replace"`. |
+| `mmrl.urllib.parse_qsl(qs [, options])`, `parse_qs`, `urlencode(query [, doseq [, safe]])` | The same functions. `options` takes `keep_blank_values`, `strict_parsing`, `max_num_fields` and `separator`. `parse_qsl` gives a list of `{name, value}` pairs; `urlencode` takes `query` as `update_url_query` does. |
 
 ```lua
 local title = mmrl.og_search_title(page) or mmrl.html_extract_title(page)
@@ -325,7 +339,7 @@ local data = mmrl.search_json([[window\.__INITIAL_STATE__\s*=]], page, "initial 
 local views = mmrl.parse_count(mmrl.html_search_regex([[<div class="views">([^<]+)</div>]], page, "views", { fatal = false }))
 ```
 
-The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`). All match. Where they differ:
+The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`), and the URL helpers on 2,110 against Python 3.13 and yt-dlp (`tests/tools/gen_url_vectors.py`). All match. Where they differ:
 
 - A fatal helper that finds nothing ends discovery with yt-dlp's note asking for a bug report, which points to mmrl's issue tracker in place of yt-dlp's.
 - When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.
@@ -333,6 +347,9 @@ The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten an
 - Text naming a whole number past 64 bits gives `nil` from `int_or_none`; a float past 64 bits stays a float, as `json_decode` keeps one.
 - Where Python raises an error for a bad value, such as an overflow, the helper gives `nil`.
 - Dates are read with English month and day names, as yt-dlp reads them in the C locale.
+- A Python dict keeps the order its keys were added in; a Lua table does not. So a query given as a table keyed by name is added in order of name, and `parse_qs` gives a table with no order. Give a list of pairs to choose the order.
+- `str_or_none`, `join_nonempty`, `format_field` and `urlencode` write numbers, booleans and `mmrl.null` (as `None`) as Python does, but raise an error for a table, which Python would write as a dict or list.
+- `urlsplit` does not make Python's check of a host that is not ASCII under NFKC normalization.
 - The element helpers read markup as Python 3.13's `html.parser` does, fed in the same pieces, whatever Python yt-dlp runs on. Where Python's parser gives up, they raise an error with its text, such as "closing div tag not found"; an element closed in its own opening tag, such as `<div/>`, raises "the element closed in its opening tag", where Python's error has no text.
 
 ### Fetch options

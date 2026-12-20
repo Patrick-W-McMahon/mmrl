@@ -1827,6 +1827,10 @@ private:
 
 }  // namespace
 
+std::optional<std::string> strftime_or_none(const Value &v, const std::string &format) {
+    return strftime_value(v, format);
+}
+
 std::string shell_quote_arg(const std::string &s) { return shell_quote_one(s); }
 
 bool template_has_fields(std::string_view t) {
