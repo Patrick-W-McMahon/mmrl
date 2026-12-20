@@ -271,7 +271,8 @@ local function not_found(name, o)
   if o.fatal == nil or o.fatal then
     mmrl.fail('Unable to extract ' .. tostring(name), o.video_id, UNEXPECTED)
   end
-  mmrl.warn('unable to extract ' .. tostring(name), o.video_id)
+  -- yt-dlp's warning names no video, though its error does.
+  mmrl.warn('unable to extract ' .. tostring(name), nil, { report = true })
   return nil
 end
 

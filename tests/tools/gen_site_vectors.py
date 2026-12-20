@@ -17,7 +17,7 @@ SITES = os.path.join(HERE, '..', 'fixtures', 'sites')
 
 # Runs inside yt-dlp's process: YoutubeDL.urlopen answers from the case.
 WRAPPER = r'''
-import io, json, sys
+import io, json, re, sys
 case = json.loads(sys.stdin.read())
 import yt_dlp
 from yt_dlp.YoutubeDL import YoutubeDL
@@ -35,6 +35,8 @@ def urlopen(self, req):
     if isinstance(req, str):
         req = Request(req)
     url = req.url.split('#', 1)[0]
+    # Bandcamp's stat URLs carry a random number: recorded as 0.
+    url = re.sub(r'([?&])\.rand=\d+', r'\1.rand=0', url)
     method = req.method
     data = req.data
     if isinstance(data, str):

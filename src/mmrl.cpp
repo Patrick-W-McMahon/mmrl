@@ -561,7 +561,8 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
             bool empty = !ext ||
                          (ext->type == mmrl::Extraction::Type::Video && ext->media.empty() &&
                           (generic || !instance->keep_videos_without_media)) ||
-                         (ext->type == mmrl::Extraction::Type::Playlist && ext->entries.empty() && !ext->next_page);
+                         /* An adapter's empty playlist is a result, as yt-dlp's is; generic discovery's is not. */
+                         (ext->type == mmrl::Extraction::Type::Playlist && ext->entries.empty() && !ext->next_page && generic);
             if (empty) {
                 if (generic) {
                     throw mmrl::Error(MMRL_ERR_UNSUPPORTED,

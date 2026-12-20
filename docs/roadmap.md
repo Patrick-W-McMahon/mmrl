@@ -445,6 +445,14 @@ Known differences from yt-dlp are listed under [Page helpers](lua-adapters.md#pa
 
 Known differences are listed under [Page helpers](lua-adapters.md#page-helpers).
 
+#### 9g. Bandcamp adapters (done)
+
+- Adapters for Bandcamp tracks (with the free downloads a track offers), albums, Bandcamp Weekly shows and artist pages, written after yt-dlp's `bandcamp.py`.
+- Adapters gain what those needed: non-fatal fetches (`fatal = false`), warnings that ask for a report, `mmrl.keys` for walking JSON objects in their order, and `ie` on `"url"` results. Results gain `track_id`, `episode_id`, `season_id`, `album_type` and the list fields `artists`, `album_artists`, `composers`, `creators` and `genres`, which MMRL fills from the one-value fields as yt-dlp does, and yt-dlp's generic title for an untitled video.
+- Checked by replay against yt-dlp 2026.12.12 on 19 Bandcamp cases (`tests/fixtures/sites/bandcamp.json`): JSON, printed fields, warnings, errors and the requests made. All 38 site cases match.
+
+A page that answers with a "Client Challenge" needs browser impersonation, which mmrl does not do; it fails with yt-dlp's own message for that case.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

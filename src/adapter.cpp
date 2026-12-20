@@ -153,6 +153,22 @@ std::string_view check_sv(lua_State *L, int index) {
 
 /* ---- mmrl.json_decode ---- */
 
+const char kKeyOrders[] = "mmrl.key_orders";
+
+/* The registry table that maps a decoded JSON object to the list of its keys in order. Its keys are weak. */
+void push_key_orders(lua_State *L) {
+    if (lua_getfield(L, LUA_REGISTRYINDEX, kKeyOrders) == LUA_TTABLE) return;
+    lua_pop(L, 1);
+    lua_newtable(L);
+    lua_createtable(L, 0, 1);
+    lua_pushliteral(L, "k");
+    lua_setfield(L, -2, "__mode");
+    lua_setmetatable(L, -2);
+    lua_pushvalue(L, -1);
+    lua_setfield(L, LUA_REGISTRYINDEX, kKeyOrders);
+}
+
+
 class JsonDecoder {
 public:
     JsonDecoder(lua_State *L, std::string_view text) : L_(L), begin_(text.data()), p_(text.data()), end_(text.data() + text.size()) {}
@@ -217,27 +233,45 @@ private:
         error("unexpected character");
     }
 
+    /* An object's keys go in the table too, in the order of the text, for mmrl.keys: Python's dict keeps
+       a key where it first came. The list sits in a registry table with weak keys, beside the object. */
     void object(int depth) {
         ++p_;
         lua_newtable(L_);
+        const int obj = lua_gettop(L_);
         skip_ws();
         if (p_ != end_ && *p_ == '}') { ++p_; return; }
+        luaL_checkstack(L_, 4, "JSON nesting is too deep");
+        lua_newtable(L_);
+        const int keys = obj + 1;
+        lua_Integer count = 0;
         for (;;) {
             skip_ws();
             if (p_ == end_ || *p_ != '"') error("expected a string key");
             std::string key = string();
             lua_pushlstring(L_, key.data(), key.size());
+            lua_pushvalue(L_, -1);
+            if (lua_rawget(L_, obj) == LUA_TNIL) {
+                lua_pushvalue(L_, -2);
+                lua_rawseti(L_, keys, ++count);
+            }
+            lua_pop(L_, 1);
             skip_ws();
             if (p_ == end_ || *p_ != ':') error("expected ':'");
             ++p_;
             skip_ws();
             value(depth + 1);
-            lua_rawset(L_, -3);
+            lua_rawset(L_, obj);
             skip_ws();
             if (p_ != end_ && *p_ == ',') { ++p_; continue; }
-            if (p_ != end_ && *p_ == '}') { ++p_; return; }
+            if (p_ != end_ && *p_ == '}') { ++p_; break; }
             error("expected ',' or '}'");
         }
+        push_key_orders(L_);
+        lua_pushvalue(L_, obj);
+        lua_pushvalue(L_, keys);
+        lua_rawset(L_, -3);
+        lua_settop(L_, obj);
     }
 
     void array(int depth) {
@@ -393,6 +427,89 @@ int host_json_decode(lua_State *L) {
         return luaL_error(L, "out of memory");
     }
     return 1;
+}
+
+/*
+ * mmrl.keys(t): the keys of t as a list, in the order a Python dict would give them. For a JSON object from
+ * mmrl.json_decode, that is the order of the text; keys added later, and every key of any other table,
+ * follow: numbers from smallest, then strings in byte order, then the rest.
+ */
+int keys_of(lua_State *L) {
+    luaL_checktype(L, 1, LUA_TTABLE);
+    lua_settop(L, 1);
+    lua_newtable(L); /* 2: the answer */
+    lua_newtable(L); /* 3: keys already given */
+    lua_Integer n = 0;
+    push_key_orders(L); /* 4 */
+    lua_pushvalue(L, 1);
+    if (lua_rawget(L, 4) == LUA_TTABLE) { /* 5 */
+        const lua_Integer len = static_cast<lua_Integer>(lua_rawlen(L, 5));
+        for (lua_Integer i = 1; i <= len; ++i) {
+            lua_rawgeti(L, 5, i);
+            lua_pushvalue(L, -1);
+            if (lua_rawget(L, 1) != LUA_TNIL) {
+                lua_pop(L, 1);
+                lua_pushvalue(L, -1);
+                lua_rawseti(L, 2, ++n);
+                lua_pushboolean(L, 1);
+                lua_rawset(L, 3);
+            } else {
+                lua_pop(L, 2);
+            }
+        }
+    }
+    lua_settop(L, 3);
+    /* The rest: numbers, then strings, then other keys as lua_next gives them. */
+    std::vector<lua_Number> numbers;
+    std::vector<std::string> strings;
+    int others = 0;
+    lua_newtable(L); /* 4: other keys */
+    lua_pushnil(L);
+    while (lua_next(L, 1) != 0) {
+        lua_pop(L, 1);
+        lua_pushvalue(L, -1);
+        if (lua_rawget(L, 3) != LUA_TNIL) {
+            lua_pop(L, 1);
+            continue;
+        }
+        lua_pop(L, 1);
+        if (lua_type(L, -1) == LUA_TNUMBER) {
+            numbers.push_back(lua_tonumber(L, -1));
+        } else if (lua_type(L, -1) == LUA_TSTRING) {
+            std::size_t len = 0;
+            const char *k = lua_tolstring(L, -1, &len);
+            strings.emplace_back(k, len);
+        } else {
+            lua_pushvalue(L, -1);
+            lua_rawseti(L, 4, ++others);
+        }
+    }
+    std::sort(numbers.begin(), numbers.end());
+    std::sort(strings.begin(), strings.end());
+    for (lua_Number x : numbers) {
+        lua_Integer i = 0;
+        if (lua_numbertointeger(x, &i) && static_cast<lua_Number>(i) == x) lua_pushinteger(L, i);
+        else lua_pushnumber(L, x);
+        lua_rawseti(L, 2, ++n);
+    }
+    for (const std::string &k : strings) {
+        lua_pushlstring(L, k.data(), k.size());
+        lua_rawseti(L, 2, ++n);
+    }
+    for (int i = 1; i <= others; ++i) {
+        lua_rawgeti(L, 4, i);
+        lua_rawseti(L, 2, ++n);
+    }
+    lua_settop(L, 2);
+    return 1;
+}
+
+int host_keys(lua_State *L) {
+    try {
+        return keys_of(L);
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
 }
 
 /* mmrl.parse_codecs(text): yt-dlp's parse_codecs as a table (vcodec, acodec, dynamic_range, scodec), empty when unknown. */
@@ -572,6 +689,7 @@ int host_fetch(lua_State *L) {
         bool require_ok = false;
         std::optional<std::string> note;
         std::optional<std::string> video_id;
+        bool nonfatal = false; /* fatal = false: warn and return nil, as yt-dlp's fatal=False downloads. */
 
         if (!lua_isnoneornil(L, 2)) {
             luaL_checktype(L, 2, LUA_TTABLE);
@@ -636,7 +754,21 @@ int host_fetch(lua_State *L) {
             require_ok = opt_bool_field(L, 2, "require_ok");
             note = opt_string_field(L, 2, "note");
             video_id = opt_string_field(L, 2, "video_id");
+            lua_getfield(L, 2, "fatal");
+            if (!lua_isnil(L, -1)) {
+                if (!lua_isboolean(L, -1)) return luaL_error(L, "mmrl.fetch option 'fatal' must be a boolean");
+                nonfatal = lua_toboolean(L, -1) == 0;
+            }
+            lua_pop(L, 1);
         }
+        /* yt-dlp's warning for a download that may fail: "[name] id: note: error". */
+        auto warn_and_skip = [&](const std::string &error) {
+            std::string message = "[" + runtime_of(L)->adapter->name() + "] " + (video_id ? *video_id + ": " : std::string()) +
+                                  (note ? *note : std::string("Unable to download webpage")) + ": " + error;
+            ctx->log(MMRL_LOG_WARNING, message);
+            lua_pushnil(L);
+            return 1;
+        };
 
         if (!ctx->fetcher->fetch) {
             return fail(L, MMRL_ERR_FETCH, "no fetch callback was given and this build has no built-in transport");
@@ -660,12 +792,15 @@ int host_fetch(lua_State *L) {
             truncated = true;
         } else if (status == MMRL_ERR_COOKIES) {
             return fail(L, MMRL_ERR_COOKIES, sink.error.c_str()); /* yt-dlp's CookieLoadError ends the run. */
+        } else if (status != MMRL_OK && nonfatal) {
+            return warn_and_skip(sink.error.empty() ? std::string(mmrl_status_string(status)) : sink.error);
         } else if (status != MMRL_OK) {
             std::string message = "fetching " + target + " failed";
             message += sink.error.empty() ? std::string(": ") + mmrl_status_string(status) : ": " + sink.error;
             return fail(L, MMRL_ERR_FETCH, message.c_str());
         }
         const std::string &final_url = sink.final_url.empty() ? target : sink.final_url;
+        if (nonfatal && (sink.status < 200 || sink.status > 299)) return warn_and_skip(http_error_text(sink.status));
         if (require_ok && (sink.status < 200 || sink.status > 299)) {
             if (note) {
                 /* ExtractorError with a network cause, which yt-dlp counts as expected. */
@@ -788,8 +923,15 @@ int host_warn(lua_State *L) {
     DiscoverContext &context = running_context(L, "warn");
     std::string_view text = check_sv(L, 1);
     std::optional<std::string> id = opt_arg(L, 2);
+    /* { report = true }: yt-dlp's warning with bug_reports_message(), for something the adapter expected to find. */
+    bool report = false;
+    if (!lua_isnoneornil(L, 3)) {
+        luaL_checktype(L, 3, LUA_TTABLE);
+        report = opt_bool_field(L, 3, "report");
+    }
     try {
-        context.log(MMRL_LOG_WARNING, "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text));
+        context.log(MMRL_LOG_WARNING, "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text) +
+                                          (report ? kReportNote : ""));
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
@@ -978,6 +1120,7 @@ void open_sandbox(lua_State *L) {
         {"fetch", host_fetch},
         {"resolve_url", host_resolve_url},
         {"json_decode", host_json_decode},
+        {"keys", host_keys},
         {"html_unescape", host_html_unescape},
         {"parse_codecs", host_parse_codecs},
         {"adapter_for", host_adapter_for},

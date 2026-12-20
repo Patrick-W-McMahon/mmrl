@@ -134,6 +134,9 @@ mmrl_status replay(void *user, const char *url_c, mmrl_fetch_sink *sink) {
     auto &r = *static_cast<Replay *>(user);
     std::string url = url_c;
     if (std::size_t hash = url.find('#'); hash != std::string::npos) url.resize(hash);
+    /* Bandcamp's stat URLs carry a random number: recorded as 0, as the generator records it. */
+    static const std::regex rand_param(R"(([?&])\.rand=\d+)");
+    url = std::regex_replace(url, rand_param, "$1.rand=0");
     const std::string method = mmrl_fetch_sink_method(sink);
     std::size_t size = 0;
     const void *data = mmrl_fetch_sink_request_body(sink, &size);

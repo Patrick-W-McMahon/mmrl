@@ -40,6 +40,7 @@ enum class Kind {
     LongText,  /* Newlines allowed, at most 64 KiB. */
     Id,        /* One line, at most 256 bytes. */
     Url,       /* Absolute http(s) URL. */
+    ThumbUrl,  /* The same, after yt-dlp's sanitize_url, as yt-dlp treats a thumbnail. */
     Date,      /* YYYYMMDD. */
     Language,  /* Language tag such as "en" or "pt-BR". */
     LiveStatus,
@@ -81,7 +82,7 @@ const FieldSpec kMetadata[] = {
     {"license", Kind::Text},
     {"language", Kind::Language},
     {"webpage_url", Kind::Url},
-    {"thumbnail", Kind::Url},
+    {"thumbnail", Kind::ThumbUrl},
     {"thumbnails", Kind::Thumbnails},
     {"timestamp", Kind::Timestamp},
     {"release_timestamp", Kind::Timestamp},
@@ -104,6 +105,11 @@ const FieldSpec kMetadata[] = {
     {"live_status", Kind::LiveStatus},
     {"availability", Kind::Availability},
     {"tags", Kind::TextList},
+    {"artists", Kind::TextList},
+    {"album_artists", Kind::TextList},
+    {"composers", Kind::TextList},
+    {"creators", Kind::TextList},
+    {"genres", Kind::TextList},
     {"categories", Kind::TextList},
     {"cast", Kind::TextList},
     {"chapters", Kind::Chapters},
@@ -115,12 +121,16 @@ const FieldSpec kMetadata[] = {
     {"season_number", Kind::SmallInt},
     {"episode", Kind::Text},
     {"episode_number", Kind::Count},
+    {"episode_id", Kind::Text},
+    {"season_id", Kind::Text},
     {"track", Kind::Text},
+    {"track_id", Kind::Text},
     {"track_number", Kind::SmallInt},
     {"disc_number", Kind::SmallInt},
     {"artist", Kind::Text},
     {"album", Kind::Text},
     {"album_artist", Kind::Text},
+    {"album_type", Kind::Text},
     {"composer", Kind::Text},
     {"genre", Kind::Text},
 };
@@ -225,6 +235,24 @@ std::string expect_url(lua_State *L, const std::string &path) {
     return url->str();
 }
 
+/* A thumbnail's or a format's URL, through yt-dlp's sanitize_url first: "//host/..." takes http, and the
+   typo "httpss://" is read as "https://". */
+std::string expect_sanitized_url(lua_State *L, const std::string &path) {
+    if (lua_type(L, -1) == LUA_TSTRING) {
+        std::size_t len = 0;
+        const char *p = lua_tolstring(L, -1, &len);
+        std::string_view s(p, len);
+        std::string fixed;
+        if (s.substr(0, 2) == "//") fixed = "http:" + std::string(s);
+        else if (s.substr(0, 9) == "httpss://") fixed = "https://" + std::string(s.substr(9));
+        if (!fixed.empty()) {
+            lua_pushlstring(L, fixed.data(), fixed.size());
+            lua_replace(L, -2);
+        }
+    }
+    return expect_url(L, path);
+}
+
 /* Visits a list's items 1..n, with each item at the top of the stack. */
 template <typename Fn>
 void for_each_item(lua_State *L, int list, const std::string &path, std::size_t max, Fn &&fn) {
@@ -298,7 +326,7 @@ Value read_thumbnails(lua_State *L, const std::string &path) {
         for_each_field(L, item, item_path, [&](const std::string &key) {
             std::string p = join(item_path, key);
             if (key == "url") {
-                thumb.set("url", Value::string(expect_url(L, p)));
+                thumb.set("url", Value::string(expect_sanitized_url(L, p)));
                 has_url = true;
             } else if (key == "id") {
                 std::string id = expect_string(L, p);
@@ -466,7 +494,13 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
             }
             return Value::string(std::move(s));
         }
-        case Kind::Url: return Value::string(expect_url(L, path));
+        case Kind::Url: {
+            /* Kept as written, as yt-dlp keeps "https://x.bandcamp.com" without adding a slash. */
+            std::string s = expect_string(L, path);
+            if (!parse_media_url(s)) bad(L, path, "must be an absolute http(s), file: or data: URL");
+            return Value::string(std::move(s));
+        }
+        case Kind::ThumbUrl: return Value::string(expect_sanitized_url(L, path));
         case Kind::Date: {
             std::string s = expect_string(L, path);
             if (!valid_date(s)) bad(L, path, "must be a date written YYYYMMDD");
@@ -589,7 +623,7 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             else bad(L, p, "must be \"video\", \"audio\" or \"image\"");
             has_kind = true;
         } else if (key == "url") {
-            m.url = expect_url(L, p);
+            m.url = expect_sanitized_url(L, p);
             has_url = true;
         } else if (key == "format_id") {
             std::string id = expect_string(L, p);
@@ -747,6 +781,18 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
         } else if (key == "url") {
             if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
             out.url = expect_url(L, p);
+        } else if (key == "ie") {
+            /* yt-dlp's url_result(url, ie): the adapter named, or false for none, so no ie_key. */
+            if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
+            if (lua_isboolean(L, value) && !lua_toboolean(L, value)) {
+                out.names_adapter = false;
+            } else if (lua_type(L, value) == LUA_TSTRING) {
+                std::string name = expect_string(L, p);
+                if (name.empty() || !valid_text(name, 64, false)) bad(L, p, "must be an adapter name or false");
+                out.ie = std::move(name);
+            } else {
+                bad(L, p, "must be an adapter name or false");
+            }
         } else if (key == "next_page") {
             if (out.type != Extraction::Type::Playlist || level != Level::Top) bad(L, p, "is only allowed on a playlist");
             std::string token = expect_string(L, p);

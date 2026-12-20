@@ -2,6 +2,601 @@
  "yt_dlp_version": "2026.12.12",
  "cases": [
   {
+   "site": "bandcamp",
+   "name": "track",
+   "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+   "responses": [
+    {
+     "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+     "body": "<!DOCTYPE html><html><head><title>Hail to Fire | Mastodon</title><meta property=\"og:image\" content=\"https://f4.bcbits.com/img/a2584466013_5.jpg\"></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 2584466013, &quot;artist&quot;: &quot;Mastodon&quot;, &quot;album_release_date&quot;: &quot;07 Feb 2004 00:00:00 GMT&quot;, &quot;current&quot;: {&quot;title&quot;: &quot;Hail to Fire&quot;, &quot;publish_date&quot;: &quot;22 Nov 2011 21:03:19 GMT&quot;, &quot;artist&quot;: null}, &quot;trackinfo&quot;: [{&quot;id&quot;: 2584466013, &quot;track_id&quot;: 2584466013, &quot;title&quot;: &quot;Hail to Fire&quot;, &quot;track_num&quot;: 5, &quot;duration&quot;: 120.79, &quot;file&quot;: {&quot;mp3-128&quot;: &quot;//t4.bcbits.com/stream/1f2e/mp3-128/2584466013?p=0&amp;ts=1766300000&amp;t=abc&amp;token=1766300000_def&quot;}}], &quot;freeDownloadPage&quot;: null}\" data-embed=\"{&quot;artist&quot;: &quot;Mastodon&quot;, &quot;album_title&quot;: &quot;Call of the Mastodon&quot;}\"></script>\n<h3 class=\"albumTitle\">\n  from <span><a href=\"/album/x\"><span class=\"fromAlbum\">Call of the Mastodon</span></a></span>\n  by\n  <span>\n    <a href=\"https://relapsealumni.bandcamp.com\">\n      Mastodon\n    </a>\n  </span>\n</h3>\n<div class=\"tralbumData tralbum-tags\"><a class=\"tag\" href=\"https://bandcamp.com/discover/metal\">metal</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/Philadelphia\">Philadelphia</a>\n</div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2584466013\", \"title\": \"Mastodon - Hail to Fire\", \"thumbnail\": \"https://f4.bcbits.com/img/a2584466013_5.jpg\", \"uploader\": \"Mastodon\", \"uploader_id\": \"relapsealumni\", \"uploader_url\": \"https://relapsealumni.bandcamp.com\", \"timestamp\": 1321995799, \"release_timestamp\": 1076112000, \"duration\": 120.79, \"track\": \"Hail to Fire\", \"track_number\": 5, \"track_id\": \"2584466013\", \"artist\": \"Mastodon\", \"album\": \"Call of the Mastodon\", \"album_artist\": \"Mastodon\", \"formats\": [{\"format_id\": \"mp3-128\", \"url\": \"http://t4.bcbits.com/stream/1f2e/mp3-128/2584466013?p=0&ts=1766300000&t=abc&token=1766300000_def\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"abr\": 128, \"protocol\": \"http\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 1932640, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\"}], \"tags\": [\"metal\", \"Philadelphia\"], \"webpage_url\": \"https://relapsealumni.bandcamp.com/track/hail-to-fire\", \"original_url\": \"https://relapsealumni.bandcamp.com/track/hail-to-fire\", \"webpage_url_basename\": \"hail-to-fire\", \"webpage_url_domain\": \"relapsealumni.bandcamp.com\", \"extractor\": \"Bandcamp\", \"extractor_key\": \"Bandcamp\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://f4.bcbits.com/img/a2584466013_5.jpg\", \"id\": \"0\"}], \"display_id\": \"2584466013\", \"fulltitle\": \"Mastodon - Hail to Fire\", \"duration_string\": \"2:00\", \"upload_date\": \"20111122\", \"release_date\": \"20040207\", \"release_year\": 2004, \"album_artists\": [\"Mastodon\"], \"artists\": [\"Mastodon\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp3-128\", \"url\": \"http://t4.bcbits.com/stream/1f2e/mp3-128/2584466013?p=0&ts=1766300000&t=abc&token=1766300000_def\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"abr\": 128, \"protocol\": \"http\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 1932640, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\", \"_filename\": \"Mastodon - Hail to Fire [2584466013].mp3\", \"filename\": \"Mastodon - Hail to Fire [2584466013].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "track formats",
+   "args": [
+    "-F"
+   ],
+   "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+   "responses": [
+    {
+     "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+     "body": "<!DOCTYPE html><html><head><title>Hail to Fire | Mastodon</title><meta property=\"og:image\" content=\"https://f4.bcbits.com/img/a2584466013_5.jpg\"></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 2584466013, &quot;artist&quot;: &quot;Mastodon&quot;, &quot;album_release_date&quot;: &quot;07 Feb 2004 00:00:00 GMT&quot;, &quot;current&quot;: {&quot;title&quot;: &quot;Hail to Fire&quot;, &quot;publish_date&quot;: &quot;22 Nov 2011 21:03:19 GMT&quot;, &quot;artist&quot;: null}, &quot;trackinfo&quot;: [{&quot;id&quot;: 2584466013, &quot;track_id&quot;: 2584466013, &quot;title&quot;: &quot;Hail to Fire&quot;, &quot;track_num&quot;: 5, &quot;duration&quot;: 120.79, &quot;file&quot;: {&quot;mp3-128&quot;: &quot;//t4.bcbits.com/stream/1f2e/mp3-128/2584466013?p=0&amp;ts=1766300000&amp;t=abc&amp;token=1766300000_def&quot;}}], &quot;freeDownloadPage&quot;: null}\" data-embed=\"{&quot;artist&quot;: &quot;Mastodon&quot;, &quot;album_title&quot;: &quot;Call of the Mastodon&quot;}\"></script>\n<h3 class=\"albumTitle\">\n  from <span><a href=\"/album/x\"><span class=\"fromAlbum\">Call of the Mastodon</span></a></span>\n  by\n  <span>\n    <a href=\"https://relapsealumni.bandcamp.com\">\n      Mastodon\n    </a>\n  </span>\n</h3>\n<div class=\"tralbumData tralbum-tags\"><a class=\"tag\" href=\"https://bandcamp.com/discover/metal\">metal</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/Philadelphia\">Philadelphia</a>\n</div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire"
+    }
+   ],
+   "stdout": [
+    "[Bandcamp] Extracting URL: https://relapsealumni.bandcamp.com/track/hail-to-fire",
+    "[Bandcamp] hail-to-fire: Downloading webpage",
+    "[info] Available formats for 2584466013:",
+    "ID      EXT RESOLUTION | FILESIZE  TBR PROTO | VCODEC     ACODEC  ABR",
+    "---------------------------------------------------------------------",
+    "mp3-128 mp3 audio only | ≈1.84MiB 128k http  | audio only mp3    128k"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "track print",
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(upload_date)s|%(release_date)s|%(track_number)s|%(artists)s|%(album)s|%(tags)s|%(format_id)s|%(abr)s"
+   ],
+   "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+   "responses": [
+    {
+     "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+     "body": "<!DOCTYPE html><html><head><title>Hail to Fire | Mastodon</title><meta property=\"og:image\" content=\"https://f4.bcbits.com/img/a2584466013_5.jpg\"></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 2584466013, &quot;artist&quot;: &quot;Mastodon&quot;, &quot;album_release_date&quot;: &quot;07 Feb 2004 00:00:00 GMT&quot;, &quot;current&quot;: {&quot;title&quot;: &quot;Hail to Fire&quot;, &quot;publish_date&quot;: &quot;22 Nov 2011 21:03:19 GMT&quot;, &quot;artist&quot;: null}, &quot;trackinfo&quot;: [{&quot;id&quot;: 2584466013, &quot;track_id&quot;: 2584466013, &quot;title&quot;: &quot;Hail to Fire&quot;, &quot;track_num&quot;: 5, &quot;duration&quot;: 120.79, &quot;file&quot;: {&quot;mp3-128&quot;: &quot;//t4.bcbits.com/stream/1f2e/mp3-128/2584466013?p=0&amp;ts=1766300000&amp;t=abc&amp;token=1766300000_def&quot;}}], &quot;freeDownloadPage&quot;: null}\" data-embed=\"{&quot;artist&quot;: &quot;Mastodon&quot;, &quot;album_title&quot;: &quot;Call of the Mastodon&quot;}\"></script>\n<h3 class=\"albumTitle\">\n  from <span><a href=\"/album/x\"><span class=\"fromAlbum\">Call of the Mastodon</span></a></span>\n  by\n  <span>\n    <a href=\"https://relapsealumni.bandcamp.com\">\n      Mastodon\n    </a>\n  </span>\n</h3>\n<div class=\"tralbumData tralbum-tags\"><a class=\"tag\" href=\"https://bandcamp.com/discover/metal\">metal</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/Philadelphia\">Philadelphia</a>\n</div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire"
+    }
+   ],
+   "stdout": [
+    "2584466013|Mastodon - Hail to Fire|20111122|20040207|5|['Mastodon']|Call of the Mastodon|['metal', 'Philadelphia']|mp3-128|128"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "free download",
+   "url": "https://benprunty.bandcamp.com/track/lanius-battle",
+   "responses": [
+    {
+     "url": "https://benprunty.bandcamp.com/track/lanius-battle",
+     "body": "<!DOCTYPE html><html><head><title>Lanius (Battle) | Ben Prunty</title><meta property=\"og:image\" content=\"https://f4.bcbits.com/img/a3809045440_5.jpg\"></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 2650410135, &quot;artist&quot;: &quot;Ben Prunty&quot;, &quot;album_release_date&quot;: &quot;03 Apr 2014 00:00:00 GMT&quot;, &quot;current&quot;: {&quot;title&quot;: &quot;Lanius (Battle)&quot;, &quot;publish_date&quot;: &quot;03 Apr 2014 07:01:31 GMT&quot;}, &quot;trackinfo&quot;: [{&quot;id&quot;: 2650410135, &quot;title&quot;: &quot;Lanius (Battle)&quot;, &quot;track_num&quot;: 1, &quot;duration&quot;: 260.877, &quot;file&quot;: {&quot;mp3-128&quot;: &quot;https://t4.bcbits.com/stream/9a8b/mp3-128/2650410135?p=0&amp;ts=1&amp;t=x&amp;token=y&quot;, &quot;opus-lo&quot;: null}}], &quot;freeDownloadPage&quot;: &quot;https://bandcamp.com/download?id=2650410135&amp;ts=1766300000.1&amp;tsig=0a1b&amp;type=track&quot;}\" data-embed=\"{&quot;album_title&quot;: &quot;FTL: Advanced Edition Soundtrack&quot;}\"></script>\n<h3 class=\"albumTitle\">\n  from <span><a href=\"/album/x\"><span class=\"fromAlbum\">FTL: Advanced Edition Soundtrack</span></a></span>\n  by\n  <span>\n    <a href=\"https://benprunty.bandcamp.com\">\n      Ben Prunty\n    </a>\n  </span>\n</h3>\n<div class=\"tralbumData tralbum-tags\"><a class=\"tag\" href=\"https://bandcamp.com/discover/soundtrack\">soundtrack</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/chiptunes\">chiptunes</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/video game music\">video game music</a>\n</div></body></html>"
+    },
+    {
+     "url": "https://bandcamp.com/download?id=2650410135&ts=1766300000.1&tsig=0a1b&type=track",
+     "body": "<!DOCTYPE html><html><head><title>Download</title></head><body><div id=\"pagedata\" data-blob=\"{&quot;digital_items&quot;: [{&quot;title&quot;: &quot;Lanius (Battle)&quot;, &quot;artist&quot;: &quot;Ben Prunty&quot;, &quot;thumb_url&quot;: &quot;https://f4.bcbits.com/img/a3809045440_9.jpg&quot;, &quot;downloads&quot;: {&quot;mp3-320&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=mp3-320&amp;fsig=f1&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;9.9MB&quot;, &quot;description&quot;: &quot;MP3 320&quot;, &quot;encoding_name&quot;: &quot;mp3-320&quot;}, &quot;flac&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=flac&amp;fsig=f2&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;31.4MB&quot;, &quot;description&quot;: &quot;FLAC&quot;}, &quot;vorbis&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=vorbis&amp;fsig=f3&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;7.2MB&quot;, &quot;description&quot;: &quot;Ogg Vorbis&quot;, &quot;encoding_name&quot;: &quot;vorbis&quot;}, &quot;alac&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=alac&amp;fsig=f4&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;30MB&quot;, &quot;description&quot;: &quot;ALAC&quot;}, &quot;wav&quot;: {&quot;size_mb&quot;: &quot;45MB&quot;, &quot;description&quot;: &quot;WAV&quot;}}}], &quot;download_formats&quot;: [{&quot;name&quot;: &quot;mp3-320&quot;, &quot;file_extension&quot;: &quot;.mp3&quot;}, {&quot;name&quot;: &quot;flac&quot;, &quot;file_extension&quot;: &quot;.flac&quot;}, {&quot;name&quot;: &quot;vorbis&quot;, &quot;file_extension&quot;: &quot;.ogg&quot;}, {&quot;name&quot;: &quot;aiff-lossless&quot;, &quot;file_extension&quot;: null}]}\"></div></body></html>"
+    },
+    {
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=mp3-320&fsig=f1&id=2650410135&ts=1766300000.1&.rand=0",
+     "body": "var _statDL_result = { \"result\" : \"ok\", \"retry_url\" : \"//p4.bcbits.com/download/track/aa11/mp3-320/2650410135?fsig=f1&id=2650410135&mod_date=1&ts=1&ext=.mp3\" };\n"
+    },
+    {
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=flac&fsig=f2&id=2650410135&ts=1766300000.1&.rand=0",
+     "body": "var _statDL_result = {\"result\":\"ok\",\"retry_url\":\"https://p4.bcbits.com/download/track/bb22/flac/2650410135?fsig=f2\",\"url\":\"x\"};"
+    },
+    {
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=vorbis&fsig=f3&id=2650410135&ts=1766300000.1&.rand=0",
+     "body": "var _statDL_result = {\"result\":\"err\",\"errortype\":\"ExpiredFreeDownloadError\",\"retry_url\":\"not a url\"};"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://benprunty.bandcamp.com/track/lanius-battle"
+    },
+    {
+     "method": "GET",
+     "url": "https://bandcamp.com/download?id=2650410135&ts=1766300000.1&tsig=0a1b&type=track"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=mp3-320&fsig=f1&id=2650410135&ts=1766300000.1&.rand=0"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=flac&fsig=f2&id=2650410135&ts=1766300000.1&.rand=0"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=vorbis&fsig=f3&id=2650410135&ts=1766300000.1&.rand=0"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=alac&fsig=f4&id=2650410135&ts=1766300000.1&.rand=0"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2650410135\", \"title\": \"Ben Prunty - Lanius (Battle)\", \"thumbnail\": \"https://f4.bcbits.com/img/a3809045440_5.jpg\", \"uploader\": \"Ben Prunty\", \"uploader_id\": \"benprunty\", \"uploader_url\": \"https://benprunty.bandcamp.com\", \"timestamp\": 1396508491, \"release_timestamp\": 1396483200, \"duration\": 260.877, \"track\": \"Lanius (Battle)\", \"track_number\": 1, \"track_id\": \"2650410135\", \"artist\": \"Ben Prunty\", \"album\": \"FTL: Advanced Edition Soundtrack\", \"album_artist\": \"Ben Prunty\", \"formats\": [{\"format_id\": \"mp3-128\", \"url\": \"https://t4.bcbits.com/stream/9a8b/mp3-128/2650410135?p=0&ts=1&t=x&token=y\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"abr\": 128, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 4174032, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\"}, {\"url\": \"http://p4.bcbits.com/download/track/aa11/mp3-320/2650410135?fsig=f1&id=2650410135&mod_date=1&ts=1&ext=.mp3\", \"ext\": \"mp3\", \"format_id\": \"mp3-320\", \"format_note\": \"MP3 320\", \"filesize\": 9900000, \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"http\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-320 - audio only (MP3 320)\"}, {\"url\": \"https://p4.bcbits.com/download/track/bb22/flac/2650410135?fsig=f2\", \"ext\": \"flac\", \"format_id\": \"flac\", \"format_note\": \"FLAC\", \"filesize\": 31400000, \"vcodec\": \"none\", \"acodec\": \"flac\", \"protocol\": \"https\", \"audio_ext\": \"flac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"flac - audio only (FLAC)\"}], \"tags\": [\"soundtrack\", \"chiptunes\", \"video game music\"], \"webpage_url\": \"https://benprunty.bandcamp.com/track/lanius-battle\", \"original_url\": \"https://benprunty.bandcamp.com/track/lanius-battle\", \"webpage_url_basename\": \"lanius-battle\", \"webpage_url_domain\": \"benprunty.bandcamp.com\", \"extractor\": \"Bandcamp\", \"extractor_key\": \"Bandcamp\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://f4.bcbits.com/img/a3809045440_5.jpg\", \"id\": \"0\"}], \"display_id\": \"2650410135\", \"fulltitle\": \"Ben Prunty - Lanius (Battle)\", \"duration_string\": \"4:20\", \"upload_date\": \"20140403\", \"release_date\": \"20140403\", \"release_year\": 2014, \"album_artists\": [\"Ben Prunty\"], \"artists\": [\"Ben Prunty\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://p4.bcbits.com/download/track/bb22/flac/2650410135?fsig=f2\", \"ext\": \"flac\", \"format_id\": \"flac\", \"format_note\": \"FLAC\", \"filesize\": 31400000, \"vcodec\": \"none\", \"acodec\": \"flac\", \"protocol\": \"https\", \"audio_ext\": \"flac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"flac - audio only (FLAC)\", \"_filename\": \"Ben Prunty - Lanius (Battle) [2650410135].flac\", \"filename\": \"Ben Prunty - Lanius (Battle) [2650410135].flac\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Bandcamp] 2650410135: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "free download formats",
+   "args": [
+    "-F"
+   ],
+   "url": "https://benprunty.bandcamp.com/track/lanius-battle",
+   "responses": [
+    {
+     "url": "https://benprunty.bandcamp.com/track/lanius-battle",
+     "body": "<!DOCTYPE html><html><head><title>Lanius (Battle) | Ben Prunty</title><meta property=\"og:image\" content=\"https://f4.bcbits.com/img/a3809045440_5.jpg\"></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 2650410135, &quot;artist&quot;: &quot;Ben Prunty&quot;, &quot;album_release_date&quot;: &quot;03 Apr 2014 00:00:00 GMT&quot;, &quot;current&quot;: {&quot;title&quot;: &quot;Lanius (Battle)&quot;, &quot;publish_date&quot;: &quot;03 Apr 2014 07:01:31 GMT&quot;}, &quot;trackinfo&quot;: [{&quot;id&quot;: 2650410135, &quot;title&quot;: &quot;Lanius (Battle)&quot;, &quot;track_num&quot;: 1, &quot;duration&quot;: 260.877, &quot;file&quot;: {&quot;mp3-128&quot;: &quot;https://t4.bcbits.com/stream/9a8b/mp3-128/2650410135?p=0&amp;ts=1&amp;t=x&amp;token=y&quot;, &quot;opus-lo&quot;: null}}], &quot;freeDownloadPage&quot;: &quot;https://bandcamp.com/download?id=2650410135&amp;ts=1766300000.1&amp;tsig=0a1b&amp;type=track&quot;}\" data-embed=\"{&quot;album_title&quot;: &quot;FTL: Advanced Edition Soundtrack&quot;}\"></script>\n<h3 class=\"albumTitle\">\n  from <span><a href=\"/album/x\"><span class=\"fromAlbum\">FTL: Advanced Edition Soundtrack</span></a></span>\n  by\n  <span>\n    <a href=\"https://benprunty.bandcamp.com\">\n      Ben Prunty\n    </a>\n  </span>\n</h3>\n<div class=\"tralbumData tralbum-tags\"><a class=\"tag\" href=\"https://bandcamp.com/discover/soundtrack\">soundtrack</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/chiptunes\">chiptunes</a>\n<a class=\"tag\" href=\"https://bandcamp.com/discover/video game music\">video game music</a>\n</div></body></html>"
+    },
+    {
+     "url": "https://bandcamp.com/download?id=2650410135&ts=1766300000.1&tsig=0a1b&type=track",
+     "body": "<!DOCTYPE html><html><head><title>Download</title></head><body><div id=\"pagedata\" data-blob=\"{&quot;digital_items&quot;: [{&quot;title&quot;: &quot;Lanius (Battle)&quot;, &quot;artist&quot;: &quot;Ben Prunty&quot;, &quot;thumb_url&quot;: &quot;https://f4.bcbits.com/img/a3809045440_9.jpg&quot;, &quot;downloads&quot;: {&quot;mp3-320&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=mp3-320&amp;fsig=f1&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;9.9MB&quot;, &quot;description&quot;: &quot;MP3 320&quot;, &quot;encoding_name&quot;: &quot;mp3-320&quot;}, &quot;flac&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=flac&amp;fsig=f2&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;31.4MB&quot;, &quot;description&quot;: &quot;FLAC&quot;}, &quot;vorbis&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=vorbis&amp;fsig=f3&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;7.2MB&quot;, &quot;description&quot;: &quot;Ogg Vorbis&quot;, &quot;encoding_name&quot;: &quot;vorbis&quot;}, &quot;alac&quot;: {&quot;url&quot;: &quot;https://popplers5.bandcamp.com/download/track?enc=alac&amp;fsig=f4&amp;id=2650410135&amp;ts=1766300000.1&quot;, &quot;size_mb&quot;: &quot;30MB&quot;, &quot;description&quot;: &quot;ALAC&quot;}, &quot;wav&quot;: {&quot;size_mb&quot;: &quot;45MB&quot;, &quot;description&quot;: &quot;WAV&quot;}}}], &quot;download_formats&quot;: [{&quot;name&quot;: &quot;mp3-320&quot;, &quot;file_extension&quot;: &quot;.mp3&quot;}, {&quot;name&quot;: &quot;flac&quot;, &quot;file_extension&quot;: &quot;.flac&quot;}, {&quot;name&quot;: &quot;vorbis&quot;, &quot;file_extension&quot;: &quot;.ogg&quot;}, {&quot;name&quot;: &quot;aiff-lossless&quot;, &quot;file_extension&quot;: null}]}\"></div></body></html>"
+    },
+    {
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=mp3-320&fsig=f1&id=2650410135&ts=1766300000.1&.rand=0",
+     "body": "var _statDL_result = { \"result\" : \"ok\", \"retry_url\" : \"//p4.bcbits.com/download/track/aa11/mp3-320/2650410135?fsig=f1&id=2650410135&mod_date=1&ts=1&ext=.mp3\" };\n"
+    },
+    {
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=flac&fsig=f2&id=2650410135&ts=1766300000.1&.rand=0",
+     "body": "var _statDL_result = {\"result\":\"ok\",\"retry_url\":\"https://p4.bcbits.com/download/track/bb22/flac/2650410135?fsig=f2\",\"url\":\"x\"};"
+    },
+    {
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=vorbis&fsig=f3&id=2650410135&ts=1766300000.1&.rand=0",
+     "body": "var _statDL_result = {\"result\":\"err\",\"errortype\":\"ExpiredFreeDownloadError\",\"retry_url\":\"not a url\"};"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://benprunty.bandcamp.com/track/lanius-battle"
+    },
+    {
+     "method": "GET",
+     "url": "https://bandcamp.com/download?id=2650410135&ts=1766300000.1&tsig=0a1b&type=track"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=mp3-320&fsig=f1&id=2650410135&ts=1766300000.1&.rand=0"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=flac&fsig=f2&id=2650410135&ts=1766300000.1&.rand=0"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=vorbis&fsig=f3&id=2650410135&ts=1766300000.1&.rand=0"
+    },
+    {
+     "method": "GET",
+     "url": "https://popplers5.bandcamp.com/statdownload/track?enc=alac&fsig=f4&id=2650410135&ts=1766300000.1&.rand=0"
+    }
+   ],
+   "stdout": [
+    "[Bandcamp] Extracting URL: https://benprunty.bandcamp.com/track/lanius-battle",
+    "[Bandcamp] lanius-battle: Downloading webpage",
+    "[Bandcamp] 2650410135: Downloading free downloads page",
+    "[Bandcamp] 2650410135: Downloading mp3-320 JSON",
+    "[Bandcamp] 2650410135: Downloading flac JSON",
+    "[Bandcamp] 2650410135: Downloading vorbis JSON",
+    "[Bandcamp] 2650410135: Downloading alac JSON",
+    "[info] Available formats for 2650410135:",
+    "ID      EXT  RESOLUTION |  FILESIZE  TBR PROTO | VCODEC     ACODEC  ABR MORE INFO",
+    "---------------------------------------------------------------------------------",
+    "mp3-128 mp3  audio only | ≈ 3.98MiB 128k https | audio only mp3    128k",
+    "mp3-320 mp3  audio only |   9.44MiB      http  | audio only mp3         MP3 320",
+    "flac    flac audio only |  29.95MiB      https | audio only flac        FLAC"
+   ],
+   "stderr": [
+    "WARNING: [Bandcamp] 2650410135: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "track with meta duration",
+   "url": "https://solo.bandcamp.com/track/untimed?from=search",
+   "responses": [
+    {
+     "url": "https://solo.bandcamp.com/track/untimed?from=search",
+     "body": "<!DOCTYPE html><html><head><title>Untimed | Solo</title><meta property=\"og:image\" content=\"//f4.bcbits.com/img/a77_5.jpg\"><meta itemprop=\"duration\" content=\"61.5\"></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 1, &quot;artist&quot;: &quot;Solo&quot;, &quot;current&quot;: {}, &quot;album_publish_date&quot;: &quot;01 Jan 2020 12:00:00 GMT&quot;, &quot;trackinfo&quot;: [{&quot;id&quot;: 77, &quot;title&quot;: &quot;Untimed&quot;, &quot;file&quot;: {&quot;mp3-v0&quot;: &quot;//t4.bcbits.com/stream/77/mp3-v0/77&quot;}}]}\" data-embed=\"{&quot;artist&quot;: null}\"></script>\n</body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://solo.bandcamp.com/track/untimed?from=search"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"77\", \"title\": \"Solo - Untimed\", \"thumbnail\": \"http://f4.bcbits.com/img/a77_5.jpg\", \"uploader\": \"Solo\", \"uploader_id\": \"solo\", \"uploader_url\": \"https://solo.bandcamp.com\", \"timestamp\": 1577880000, \"release_timestamp\": null, \"duration\": 61.5, \"track\": \"Untimed\", \"track_number\": null, \"track_id\": \"77\", \"artist\": \"Solo\", \"album\": null, \"album_artist\": null, \"formats\": [{\"format_id\": \"mp3-v0\", \"url\": \"http://t4.bcbits.com/stream/77/mp3-v0/77\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"abr\": null, \"protocol\": \"http\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-v0 - audio only\"}], \"tags\": [], \"webpage_url\": \"https://solo.bandcamp.com/track/untimed?from=search\", \"original_url\": \"https://solo.bandcamp.com/track/untimed?from=search\", \"webpage_url_basename\": \"untimed\", \"webpage_url_domain\": \"solo.bandcamp.com\", \"extractor\": \"Bandcamp\", \"extractor_key\": \"Bandcamp\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"http://f4.bcbits.com/img/a77_5.jpg\", \"id\": \"0\"}], \"display_id\": \"77\", \"fulltitle\": \"Solo - Untimed\", \"duration_string\": \"1:01\", \"upload_date\": \"20200101\", \"release_year\": null, \"artists\": [\"Solo\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp3-v0\", \"url\": \"http://t4.bcbits.com/stream/77/mp3-v0/77\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"abr\": null, \"protocol\": \"http\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-v0 - audio only\", \"_filename\": \"Solo - Untimed [77].mp3\", \"filename\": \"Solo - Untimed [77].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Bandcamp] unable to extract album artist; please report this issue"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "no embed data",
+   "url": "https://solo.bandcamp.com/track/no-embed",
+   "responses": [
+    {
+     "url": "https://solo.bandcamp.com/track/no-embed",
+     "body": "<!DOCTYPE html><html><head><title>Untimed | Solo</title></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;id&quot;: 1, &quot;artist&quot;: &quot;Solo&quot;, &quot;current&quot;: {}, &quot;album_publish_date&quot;: &quot;01 Jan 2020 12:00:00 GMT&quot;, &quot;trackinfo&quot;: [{&quot;id&quot;: 77, &quot;title&quot;: &quot;Untimed&quot;, &quot;file&quot;: {&quot;mp3-v0&quot;: &quot;//t4.bcbits.com/stream/77/mp3-v0/77&quot;}}]}\"></script>\n</body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://solo.bandcamp.com/track/no-embed"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Bandcamp] unable to extract thumbnail URL; please report this issue",
+    "ERROR: [Bandcamp] no-embed: Unable to extract embed data; please report this issue"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "no track data",
+   "url": "https://solo.bandcamp.com/track/broken",
+   "responses": [
+    {
+     "url": "https://solo.bandcamp.com/track/broken",
+     "body": "<html><head><title>Solo</title></head><body>nothing</body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://solo.bandcamp.com/track/broken"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bandcamp] broken: Unable to extract tralbum data; please report this issue"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "missing track",
+   "url": "https://solo.bandcamp.com/track/gone",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://solo.bandcamp.com/track/gone"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bandcamp] gone: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "album",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "url": "http://blazo.bandcamp.com/album/jazz-format-mixtape-vol-1",
+   "responses": [
+    {
+     "url": "http://blazo.bandcamp.com/album/jazz-format-mixtape-vol-1",
+     "body": "<!DOCTYPE html><html><head><title>Jazz Format Mixtape vol.1 | Blazo</title></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;current&quot;: {&quot;title&quot;: &quot;Jazz Format Mixtape vol.1&quot;, &quot;about&quot;: &quot;A mixtape.\\nTwo lines.&quot;}, &quot;trackinfo&quot;: [{&quot;id&quot;: 1353101989, &quot;track_id&quot;: 1353101989, &quot;title&quot;: &quot;Intro&quot;, &quot;title_link&quot;: &quot;/track/intro-152&quot;, &quot;duration&quot;: 19.335}, {&quot;id&quot;: 38097443, &quot;title&quot;: &quot;Kero One - Keep It Alive (Blazo remix)&quot;, &quot;title_link&quot;: &quot;/track/kero-one-keep-it-alive-blazo-remix&quot;, &quot;duration&quot;: 192.0}, {&quot;id&quot;: 99, &quot;title&quot;: &quot;Hidden&quot;, &quot;title_link&quot;: &quot;/track/hidden&quot;, &quot;duration&quot;: null}, {&quot;id&quot;: 100, &quot;title&quot;: &quot;Bonus&quot;, &quot;title_link&quot;: &quot;https://other.bandcamp.com/track/bonus&quot;, &quot;duration&quot;: 0}]}\"></script>\n</body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://blazo.bandcamp.com/album/jazz-format-mixtape-vol-1"
+    }
+   ],
+   "stdout": [
+    "{\"_type\": \"playlist\", \"uploader_id\": \"blazo\", \"id\": \"jazz-format-mixtape-vol-1\", \"title\": \"Jazz Format Mixtape vol.1\", \"description\": \"A mixtape.\\nTwo lines.\", \"entries\": [{\"ie_key\": \"Bandcamp\", \"id\": \"1353101989\", \"title\": \"Intro\", \"_type\": \"url\", \"url\": \"http://blazo.bandcamp.com/track/intro-152\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Bandcamp\", \"id\": \"38097443\", \"title\": \"Kero One - Keep It Alive (Blazo remix)\", \"_type\": \"url\", \"url\": \"http://blazo.bandcamp.com/track/kero-one-keep-it-alive-blazo-remix\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"http://blazo.bandcamp.com/album/jazz-format-mixtape-vol-1\", \"original_url\": \"http://blazo.bandcamp.com/album/jazz-format-mixtape-vol-1\", \"webpage_url_basename\": \"jazz-format-mixtape-vol-1\", \"webpage_url_domain\": \"blazo.bandcamp.com\", \"extractor\": \"Bandcamp:album\", \"extractor_key\": \"BandcampAlbum\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "album without tracks",
+   "url": "https://nightbringer.bandcamp.com/album/hidden",
+   "responses": [
+    {
+     "url": "https://nightbringer.bandcamp.com/album/hidden",
+     "body": "<!DOCTYPE html><html><head><title>Hidden</title></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;current&quot;: {&quot;title&quot;: &quot;Hidden&quot;}, &quot;trackinfo&quot;: []}\"></script>\n</body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://nightbringer.bandcamp.com/album/hidden"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bandcamp:album] hidden: The page doesn't contain any tracks; please report this issue"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "album without subdomain",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "url": "https://bandcamp.com/album/outerspace",
+   "responses": [
+    {
+     "url": "https://bandcamp.com/album/outerspace",
+     "body": "<!DOCTYPE html><html><head><title>Outer Space</title></head><body><script type=\"text/javascript\" src=\"https://s4.bcbits.com/bundle/x.js\" data-tralbum=\"{&quot;current&quot;: {}, &quot;trackinfo&quot;: [{&quot;track_id&quot;: &quot;5&quot;, &quot;title&quot;: &quot;One&quot;, &quot;title_link&quot;: &quot;/track/one&quot;, &quot;duration&quot;: 3}]}\"></script>\n</body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://bandcamp.com/album/outerspace"
+    }
+   ],
+   "stdout": [
+    "{\"_type\": \"playlist\", \"uploader_id\": null, \"id\": \"outerspace\", \"title\": null, \"description\": null, \"entries\": [{\"ie_key\": \"Bandcamp\", \"id\": \"5\", \"title\": \"One\", \"_type\": \"url\", \"url\": \"https://bandcamp.com/track/one\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://bandcamp.com/album/outerspace\", \"original_url\": \"https://bandcamp.com/album/outerspace\", \"webpage_url_basename\": \"outerspace\", \"webpage_url_domain\": \"bandcamp.com\", \"extractor\": \"Bandcamp:album\", \"extractor_key\": \"BandcampAlbum\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "weekly",
+   "url": "https://bandcamp.com/radio?show=224",
+   "responses": [
+    {
+     "url": "https://bandcamp.com/api/player/2/player_data_web",
+     "method": "POST",
+     "request_body": "{\"item_id\": 224, \"item_type\": \"radio\"}",
+     "json": {
+      "tracklist": {
+       "compiledTrack": {
+        "streamUrl": "https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=224&ts=1&t=abc",
+        "duration": 5829.77
+       },
+       "subtitle": "Bandcamp Weekly",
+       "date": "04 Apr 2017 00:00:00 GMT",
+       "title": "Magic Moments",
+       "imageId": 9982549,
+       "description": "Stephen Ensemble and more."
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://bandcamp.com/api/player/2/player_data_web",
+     "body": "{\"item_id\": 224, \"item_type\": \"radio\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"224\", \"episode_id\": \"224\", \"episode\": \"Magic Moments\", \"title\": \"Bandcamp Weekly, 2017-04-04\", \"series\": \"Bandcamp Weekly\", \"thumbnail\": \"https://f4.bcbits.com/img/9982549_0.jpg\", \"description\": \"Stephen Ensemble and more.\", \"duration\": 5829.77, \"release_timestamp\": 1491264000, \"formats\": [{\"url\": \"https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=224&ts=1&t=abc\", \"format_id\": \"mp3-128\", \"ext\": \"mp3\", \"acodec\": \"mp3\", \"vcodec\": \"none\", \"abr\": 128, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 93276320, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\"}], \"webpage_url\": \"https://bandcamp.com/radio?show=224\", \"original_url\": \"https://bandcamp.com/radio?show=224\", \"webpage_url_basename\": \"radio\", \"webpage_url_domain\": \"bandcamp.com\", \"extractor\": \"Bandcamp:weekly\", \"extractor_key\": \"BandcampWeekly\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://f4.bcbits.com/img/9982549_0.jpg\", \"id\": \"0\"}], \"display_id\": \"224\", \"fulltitle\": \"Bandcamp Weekly, 2017-04-04\", \"duration_string\": \"1:37:09\", \"release_date\": \"20170404\", \"release_year\": 2017, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=224&ts=1&t=abc\", \"format_id\": \"mp3-128\", \"ext\": \"mp3\", \"acodec\": \"mp3\", \"vcodec\": \"none\", \"abr\": 128, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 93276320, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\", \"_filename\": \"Bandcamp Weekly, 2017-04-04 [224].mp3\", \"filename\": \"Bandcamp Weekly, 2017-04-04 [224].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "weekly print",
+   "args": [
+    "--print",
+    "%(title)s|%(episode)s|%(series)s|%(release_date)s|%(format_id)s|%(abr)s|%(thumbnail)s"
+   ],
+   "url": "https://bandcamp.com/radio/?foo=bar&show=224",
+   "responses": [
+    {
+     "url": "https://bandcamp.com/api/player/2/player_data_web",
+     "method": "POST",
+     "request_body": "{\"item_id\": 224, \"item_type\": \"radio\"}",
+     "json": {
+      "tracklist": {
+       "compiledTrack": {
+        "streamUrl": "https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=224&ts=1&t=abc",
+        "duration": 5829.77
+       },
+       "subtitle": "Bandcamp Weekly",
+       "date": "04 Apr 2017 00:00:00 GMT",
+       "title": "Magic Moments",
+       "imageId": 9982549,
+       "description": "Stephen Ensemble and more."
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://bandcamp.com/api/player/2/player_data_web",
+     "body": "{\"item_id\": 224, \"item_type\": \"radio\"}"
+    }
+   ],
+   "stdout": [
+    "Bandcamp Weekly, 2017-04-04|Magic Moments|Bandcamp Weekly|20170404|mp3-128|128|https://f4.bcbits.com/img/9982549_0.jpg"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "weekly with little data",
+   "url": "https://bandcamp.com/radio?show=225",
+   "responses": [
+    {
+     "url": "https://bandcamp.com/api/player/2/player_data_web",
+     "method": "POST",
+     "request_body": "{\"item_id\": 225, \"item_type\": \"radio\"}",
+     "json": {
+      "tracklist": {
+       "compiledTrack": {
+        "streamUrl": "https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=225"
+       },
+       "title": "No Series",
+       "imageId": null
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://bandcamp.com/api/player/2/player_data_web",
+     "body": "{\"item_id\": 225, \"item_type\": \"radio\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"225\", \"episode_id\": \"225\", \"episode\": \"No Series\", \"title\": \"Bandcamp-weekly video #225\", \"series\": null, \"thumbnail\": null, \"description\": null, \"release_timestamp\": null, \"formats\": [{\"url\": \"https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=225\", \"format_id\": \"mp3-128\", \"ext\": \"mp3\", \"acodec\": \"mp3\", \"vcodec\": \"none\", \"abr\": 128, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\"}], \"webpage_url\": \"https://bandcamp.com/radio?show=225\", \"original_url\": \"https://bandcamp.com/radio?show=225\", \"webpage_url_basename\": \"radio\", \"webpage_url_domain\": \"bandcamp.com\", \"extractor\": \"Bandcamp:weekly\", \"extractor_key\": \"BandcampWeekly\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"225\", \"fulltitle\": \"\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=225\", \"format_id\": \"mp3-128\", \"ext\": \"mp3\", \"acodec\": \"mp3\", \"vcodec\": \"none\", \"abr\": 128, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"tbr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3-128 - audio only\", \"_filename\": \"Bandcamp-weekly video #225 [225].mp3\", \"filename\": \"Bandcamp-weekly video #225 [225].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "user",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "url": "https://adrianvonziegler.bandcamp.com/",
+   "responses": [
+    {
+     "url": "https://adrianvonziegler.bandcamp.com/",
+     "body": "<html><head><title>Music | Adrian von Ziegler</title></head><body><ol id=\"music-grid\" data-client-items=\"[{&quot;page_url&quot;: &quot;/album/later-one&quot;}, {&quot;page_url&quot;: &quot;/album/symphony-of-the-night&quot;}, {&quot;page_url&quot;: 7}]\">\n<li data-item-id=\"album-1\" class=\"music-grid-item\">\n  <a href=\"/album/symphony-of-the-night\">\n</li>\n<li data-item-id=\"merch-2\" class=\"music-grid-item\">\n  <a href=\"/merch/t-shirt\">\n</li>\n<li data-item-id=\"track-3\" class=\"music-grid-item\">\n  <a href=\"https://adrianvonziegler.bandcamp.com/track/wanderer\">\n</li>\n</ol></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://adrianvonziegler.bandcamp.com/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"adrianvonziegler\", \"title\": \"Discography of adrianvonziegler\", \"_type\": \"playlist\", \"entries\": [{\"_type\": \"url\", \"url\": \"https://adrianvonziegler.bandcamp.com/album/symphony-of-the-night\", \"__x_forwarded_for_ip\": null}, {\"_type\": \"url\", \"url\": \"https://adrianvonziegler.bandcamp.com/track/wanderer\", \"__x_forwarded_for_ip\": null}, {\"_type\": \"url\", \"url\": \"https://adrianvonziegler.bandcamp.com/album/later-one\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://adrianvonziegler.bandcamp.com/\", \"original_url\": \"https://adrianvonziegler.bandcamp.com/\", \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"adrianvonziegler.bandcamp.com\", \"extractor\": \"Bandcamp:user\", \"extractor_key\": \"BandcampUser\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "user second layout",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "url": "https://nightcallofficial.bandcamp.com/music",
+   "responses": [
+    {
+     "url": "https://nightcallofficial.bandcamp.com/music",
+     "body": "<html><head><title>Music</title></head><body><div class=\"trackTitle\" href=\"/album/nightcall\"></div><div id=\"x\" class='trackTitle' data-x=\"/track/first-light\">First Light</div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://nightcallofficial.bandcamp.com/music"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nightcallofficial\", \"title\": \"Discography of nightcallofficial\", \"_type\": \"playlist\", \"entries\": [{\"_type\": \"url\", \"url\": \"https://nightcallofficial.bandcamp.com/album/nightcall\", \"__x_forwarded_for_ip\": null}, {\"_type\": \"url\", \"url\": \"https://nightcallofficial.bandcamp.com/track/first-light\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://nightcallofficial.bandcamp.com/music\", \"original_url\": \"https://nightcallofficial.bandcamp.com/music\", \"webpage_url_basename\": \"music\", \"webpage_url_domain\": \"nightcallofficial.bandcamp.com\", \"extractor\": \"Bandcamp:user\", \"extractor_key\": \"BandcampUser\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bandcamp",
+   "name": "user with nothing",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "url": "https://dotscale.bandcamp.com/?from=menubar",
+   "responses": [
+    {
+     "url": "https://dotscale.bandcamp.com/?from=menubar",
+     "body": "<html><body>Coming soon</body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dotscale.bandcamp.com/?from=menubar"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"dotscale\", \"title\": \"Discography of dotscale\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://dotscale.bandcamp.com/?from=menubar\", \"original_url\": \"https://dotscale.bandcamp.com/?from=menubar\", \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"dotscale.bandcamp.com\", \"extractor\": \"Bandcamp:user\", \"extractor_key\": \"BandcampUser\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Bandcamp:user] unable to extract title; please report this issue"
+   ]
+  },
+  {
+   "site": "bandcamp",
+   "name": "client challenge",
+   "url": "https://solo.bandcamp.com/track/challenged",
+   "responses": [
+    {
+     "url": "https://solo.bandcamp.com/track/challenged",
+     "body": "<html><head><title>Client Challenge</title></head><body></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://solo.bandcamp.com/track/challenged"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bandcamp] challenged: The extractor is attempting impersonation, but no impersonate target is available. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
    "site": "streamable",
    "name": "video",
    "url": "https://streamable.com/dnd1",

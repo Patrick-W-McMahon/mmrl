@@ -306,6 +306,8 @@ struct Extraction {
     std::vector<MediaCandidate> media;    /* Video only. */
     std::vector<Extraction> entries;      /* Playlist only: videos and "url" entries. */
     std::optional<std::string> url;       /* Url only: where the media is. */
+    bool names_adapter = true;            /* Url only: false for ie = false, yt-dlp's url_result with no extractor. */
+    std::optional<std::string> ie;        /* Url only: the adapter named with ie = "name". */
     std::optional<std::string> next_page; /* Playlist only: token for the adapter's page function. */
 };
 
@@ -419,6 +421,8 @@ struct mmrl_result {
     mmrl_result_kind kind = MMRL_RESULT_VIDEO;
     std::string adapter;                 /* Empty when unknown (a "url" entry no adapter handles). */
     std::string adapter_key;             /* yt-dlp's extractor_key for adapter. */
+    bool names_adapter = true;           /* A "url" entry: whether its JSON gives ie_key. */
+    bool title_generated = false;        /* "title" is yt-dlp's generic "<adapter> video #<id>", not the adapter's. */
     std::optional<std::string> url;      /* See mmrl_result_url. */
     mmrl::Value info = mmrl::Value::object(); /* Every metadata field, derived ones included. */
     std::vector<mmrl::MediaCandidate> candidates;

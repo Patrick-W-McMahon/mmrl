@@ -197,6 +197,36 @@ void derive_common(Value &info) {
         set_if_absent(info, "was_live", Value::boolean(status == "was_live" || status == "post_live"));
     }
     sanitize_thumbnails(info);
+    /* yt-dlp's _deprecated_multivalue_fields: "artist" and "artists" are filled from each other. */
+    static const char *const multi[][2] = {{"album_artist", "album_artists"}, {"artist", "artists"},
+                                           {"composer", "composers"},       {"creator", "creators"},
+                                           {"genre", "genres"}};
+    for (const auto &pair : multi) {
+        const Value *one = info.find(pair[0]);
+        const Value *many = info.find(pair[1]);
+        if (one && many) continue;
+        if (one && one->is_string() && !one->as_string().empty()) {
+            Value list = Value::array();
+            const std::string &s = one->as_string();
+            std::size_t start = 0;
+            for (;;) {
+                std::size_t at = s.find(", ", start);
+                list.push(Value::string(s.substr(start, at == std::string::npos ? std::string::npos : at - start)));
+                if (at == std::string::npos) break;
+                start = at + 2;
+            }
+            info.set(pair[1], std::move(list));
+        } else if (many && many->is_array() && !many->items().empty()) {
+            std::string joined;
+            for (const Value &v : many->items()) {
+                if (!joined.empty()) joined += ", ";
+                std::string item = v.as_string();
+                for (std::size_t at; (at = item.find(',')) != std::string::npos;) item.replace(at, 1, "\xEF\xBC\x8C");
+                joined += item;
+            }
+            info.set(pair[0], Value::string(std::move(joined)));
+        }
+    }
 }
 
 /* Puts id and title first, as most yt-dlp extractors do. */
@@ -275,8 +305,9 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     if (ext.type == Extraction::Type::Url) {
         result->kind = MMRL_RESULT_URL;
         result->url = *ext.url;
-        result->adapter = entry_adapter(*ext.url, instance);
+        result->adapter = ext.ie ? *ext.ie : entry_adapter(*ext.url, instance);
         result->adapter_key = adapter_key(result->adapter, instance);
+        result->names_adapter = ext.names_adapter;
         derive_common(info);
         return result;
     }
@@ -327,8 +358,20 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
             info.set("release_year", Value());
     }
     if (result->kind == MMRL_RESULT_VIDEO) {
-        const Value *title = info.find("title");
-        info.set("fulltitle", title ? *title : Value());
+        const Value *found = info.find("title");
+        const Value title = found ? *found : Value(); /* A copy: setting fulltitle can move the members. */
+        info.set("fulltitle", title);
+        /* The generic adapter's untitled pages keep no title, as before (yt-dlp's takes the URL's file name). */
+        if ((!title.is_string() || title.as_string().empty()) && origin.adapter != "generic") {
+            /* yt-dlp's generic title, "Bandcamp-weekly video #225". It warns only when the title is missing. */
+            if (title.is_null())
+                instance.log(MMRL_LOG_WARNING, "Extractor failed to obtain \"title\". Creating a generic title instead");
+            std::string name = origin.adapter;
+            for (char &c : name) if (c == ':') c = '-';
+            const Value *id = info.find("id");
+            info.set("title", Value::string(name + " video #" + (id && id->is_string() ? id->as_string() : std::string())));
+            result->title_generated = true;
+        }
         if (const Value *id = info.find("id"); id && !info.find("display_id")) info.set("display_id", *id);
         bool drm = std::any_of(result->candidates.begin(), result->candidates.end(), [](const MediaCandidate &c) { return c.has_drm; });
         info.set("_has_drm", drm ? Value::boolean(true) : Value());
@@ -513,7 +556,7 @@ Value result_info_json(const mmrl_result &result) {
     Value out = Value::object();
     out.set("_type", Value::string("url"));
     out.set("url", Value::string(*result.url));
-    if (!result.adapter.empty()) out.set("ie_key", Value::string(result.adapter_key.empty() ? extractor_key(result.adapter) : result.adapter_key));
+    if (!result.adapter.empty() && result.names_adapter) out.set("ie_key", Value::string(result.adapter_key.empty() ? extractor_key(result.adapter) : result.adapter_key));
     Value info = ordered_info(result.info);
     for (const auto &member : info.members()) out.set(member.first, member.second);
     return out;
@@ -566,7 +609,9 @@ const char *mmrl_result_adapter(const mmrl_result *result) {
 
 const char *mmrl_result_url(const mmrl_result *result) { return result && result->url ? result->url->c_str() : nullptr; }
 
-const char *mmrl_result_title(const mmrl_result *result) { return mmrl_result_string(result, "title"); }
+const char *mmrl_result_title(const mmrl_result *result) {
+    return result && result->title_generated ? nullptr : mmrl_result_string(result, "title");
+}
 
 size_t mmrl_result_media_count(const mmrl_result *result) { return result ? result->media.size() : 0; }
 

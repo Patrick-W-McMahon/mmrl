@@ -65,7 +65,9 @@ An adapter function returns `nil` for "nothing here", or a table whose `type` sa
 | `"playlist"` | A list of entries: a playlist, a channel, search results. | `entries`, a list of videos and `"url"` entries |
 | `"url"` | "The media is over there": an embedded player, a short link, a playlist item. | `url` |
 
-At the top level, MMRL follows a `"url"` result: it discovers that page with the adapter that handles it (or generic discovery), up to three pages deep, and refuses a URL that points back to a page already visited. Inside a playlist, `"url"` entries stay as they are and the host discovers the ones it wants.
+At the top level, MMRL follows a `"url"` result: it discovers that page with the adapter that handles it (or generic discovery), up to three pages deep, and refuses a URL that points back to a page already visited. Inside a playlist, `"url"` entries stay as they are and the host discovers the ones it wants. An entry's `ie_key` in the JSON is the adapter that would handle its URL; a `"url"` result may name one with `ie = "Bandcamp"` (an adapter's name), or set `ie = false` for none, as yt-dlp's `url_result` without an extractor.
+
+An adapter's playlist with no entries is a result, as in yt-dlp; only generic discovery's empty playlist counts as finding no media.
 
 MMRL rejects a field it does not know, and any value that breaks the rules below, with `MMRL_ERR_INVALID_RESULT` and a message naming the field, such as `media[2].vcodec must be a codec name`.
 
@@ -78,8 +80,8 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `id`, `display_id` | Text, at most 256 bytes. When `id` is missing, MMRL uses the last part of the page URL without its extension, as yt-dlp does. |
 | `title`, `alt_title` | Text, at most 4096 bytes |
 | `description` | Text with line breaks, at most 64 KiB |
-| `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `season`, `episode`, `track`, `artist`, `album`, `album_artist`, `composer`, `genre` | Text, at most 1024 bytes |
-| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL. `webpage_url` is for playlist entries; MMRL sets it on the top-level result. |
+| `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `season`, `episode`, `episode_id`, `season_id`, `track`, `track_id`, `artist`, `album`, `album_artist`, `album_type`, `composer`, `genre` | Text, at most 1024 bytes |
+| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL, kept as written. `webpage_url` is for playlist entries; MMRL sets it on the top-level result. A `thumbnail` (and a thumbnail's or a format's `url`) goes through yt-dlp's `sanitize_url` first, so `//host/...` takes `http:`. |
 | `language` | Language tag such as `"en"` or `"pt-BR"` |
 | `timestamp`, `release_timestamp`, `modified_timestamp` | Seconds since 1970-01-01 UTC, whole or not, as the site gives them. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
 | `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
@@ -92,10 +94,13 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `live_status` | `"not_live"`, `"is_live"`, `"is_upcoming"`, `"was_live"` or `"post_live"`. MMRL adds `is_live` and `was_live`. |
 | `availability` | `"private"`, `"premium_only"`, `"subscriber_only"`, `"needs_auth"`, `"unlisted"` or `"public"` |
 | `tags`, `categories`, `cast` | List of text |
+| `artists`, `album_artists`, `composers`, `creators`, `genres` | List of text. As yt-dlp does, MMRL fills each from its one-value field (`artist = "A, B"` gives `artists = {"A", "B"}`) and the other way round, when only one is given. |
 | `thumbnails` | List of `{ url, id, width, height, preference }`; only `url` is required. MMRL sets `thumbnail` to the best one when it is missing. |
 | `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
 | `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required |
 | `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
+
+A video without a `title`, or with an empty one, gets yt-dlp's generic title in its JSON, `<adapter> video #<id>` with `:` written as `-`, and `fulltitle` keeps what the adapter gave; a missing title also warns, as yt-dlp does. `mmrl_result_title` still gives `NULL` then. Generic discovery keeps untitled pages untitled.
 
 A playlist may also set `playlist_count` (the total number of entries, when the site says) and `next_page` (below). MMRL adds `webpage_url`, `original_url`, `webpage_url_basename`, `webpage_url_domain`, `extractor` (the adapter name) and `extractor_key` to every top-level result.
 
@@ -234,7 +239,8 @@ MMRL adds a global `mmrl` table:
 | `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. |
 | `mmrl.ism_formats(text, url [, options])` | The same for a Smooth Streaming manifest. |
 | `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
-| `mmrl.warn(text [, video_id])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. |
+| `mmrl.warn(text [, video_id [, options]])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. With `{ report = true }`, the warning ends with the request to report the issue, as yt-dlp's warnings for something an extractor expected to find. |
+| `mmrl.keys(t)` | The keys of `t` in order: for a table from `json_decode`, the order of the JSON object, as a Python dict keeps it; then whole-number keys in order, then the other string keys sorted. For walking a decoded object as a yt-dlp extractor walks its dict. |
 | `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
 | `mmrl.fail(text [, video_id [, options]])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. With `{ expected = false }`, the error ends with yt-dlp's note asking for a bug report, pointing to mmrl's issue tracker: for a page the adapter cannot read. |
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
@@ -344,6 +350,9 @@ The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten an
 - A fatal helper that finds nothing ends discovery with yt-dlp's note asking for a bug report, which points to mmrl's issue tracker in place of yt-dlp's.
 - When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.
 - A numeric reference to a lone surrogate, such as `&#xD800;`, gives U+FFFD, since UTF-8 cannot hold a surrogate.
+- A format without a `format_id` is numbered `audio-1`, `video-1` and so on; yt-dlp numbers it by its place in the sorted list, `0`, `1`.
+- JSON that Python's `json` refuses gets mmrl's own error text, not Python's.
+- Pages that answer with a "Client Challenge", which yt-dlp gets past by impersonating a browser's TLS, fail with yt-dlp's message for when no impersonation target is available. mmrl does not impersonate browsers.
 - Text naming a whole number past 64 bits gives `nil` from `int_or_none`; a float past 64 bits stays a float, as `json_decode` keeps one.
 - Where Python raises an error for a bad value, such as an overflow, the helper gives `nil`.
 - Dates are read with English month and day names, as yt-dlp reads them in the C locale.
@@ -364,6 +373,7 @@ The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten an
 | `require_ok` | boolean | Fail with `MMRL_ERR_FETCH` ("HTTP 404 from ...") unless the status is 2xx. |
 | `note` | string | With `require_ok`, what yt-dlp's `_download_json` would say failed, such as "Unable to download JSON metadata". A refused status then ends discovery with yt-dlp's text: "[name] id: note: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)". |
 | `video_id` | string | The id that goes before `note` in that message. |
+| `fatal` | boolean | `false` is yt-dlp's `fatal=False`: a request that fails, or a status that is not 2xx, warns `[name] video_id: note: reason` (`note` is "Unable to download webpage" by default) and `mmrl.fetch` returns `nil`. |
 
 ### Response fields
 
