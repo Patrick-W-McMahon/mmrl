@@ -13,7 +13,7 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
+The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
 
 ```lua
 return {
@@ -25,6 +25,11 @@ return {
   -- Lowercase host names. "*.example.com" matches every subdomain of
   -- example.com, but not example.com itself.
   hosts = { "video.example.com", "*.video.example.com" },
+
+  -- Optional: yt-dlp's _VALID_URL, as Python patterns. With them, the adapter
+  -- takes a URL on its hosts only when one matches from the start, so two
+  -- adapters can share a host. Without them, it takes every URL on its hosts.
+  urls = { [[https?://video\.example\.com/watch/(?P<id>\d+)]] },
 
   -- Called with the page URL. Return a result table, or nil for "no media here".
   extract = function(url)
@@ -231,7 +236,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
 | `mmrl.warn(text [, video_id])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. |
 | `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
-| `mmrl.fail(text [, video_id])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. |
+| `mmrl.fail(text [, video_id [, options]])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. With `{ expected = false }`, the error ends with yt-dlp's note asking for a bug report, pointing to mmrl's issue tracker: for a page the adapter cannot read. |
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
 | `mmrl.twofactor([note])` | The two-factor code: the host's (`--twofactor`), or else the host asks the user "Type `note` and press [Return]: ". The note is "two-factor verification code" by default. Raises an error if there is no way to ask. |
 | `mmrl.video_password()` | The host's video password (`--video-password`), or `nil`. |
@@ -295,6 +300,7 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.html_extract_title(html [, options])` | `_html_extract_title`: the page's `<title>`. |
 | `mmrl.html_search_meta(name, html [, display_name [, options]])` | `_html_search_meta`: a `<meta>` tag's `content` by its `name`, `property`, `itemprop` or `http-equiv`. Not fatal unless asked. |
 | `mmrl.search_json(start_pattern, text, name [, options])` | `_search_json`: the JSON value that follows `start_pattern`, read up to its own end. `options` takes `end_pattern`, `contains_pattern`, `fatal`, `default`, `video_id` and `transform_source` (a function that gets the text before it is read). With no `default`, a value that is not found gives an empty table. |
+| `mmrl.search_nextjs_data(html, video_id [, options])` | `_search_nextjs_data`: the JSON in a page's `__NEXT_DATA__` script. `options` takes `fatal` and `default`. |
 | `mmrl.clean_html(html)` | `clean_html`: tags taken out, `<br>` and paragraph breaks as new lines, entities read, white space trimmed. |
 | `mmrl.int_or_none(v [, scale \| options])` | `int_or_none`, with `scale`, `invscale`, `default` and `base`. Reads text as Python's `int()` does: signs, spaces, `_` between digits and digits of any script. |
 | `mmrl.float_or_none(v [, scale \| options])` | `float_or_none`, with `scale`, `invscale` and `default`. |
@@ -315,7 +321,7 @@ local views = mmrl.parse_count(mmrl.html_search_regex([[<div class="views">([^<]
 
 The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. All match. Where they differ:
 
-- A fatal helper that finds nothing ends discovery as `mmrl.fail` does, without yt-dlp's note asking for a bug report.
+- A fatal helper that finds nothing ends discovery with yt-dlp's note asking for a bug report, which points to mmrl's issue tracker in place of yt-dlp's.
 - When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.
 - A numeric reference to a lone surrogate, such as `&#xD800;`, gives U+FFFD, since UTF-8 cannot hold a surrogate.
 - Text naming a whole number past 64 bits gives `nil` from `int_or_none`; a float past 64 bits stays a float, as `json_decode` keeps one.

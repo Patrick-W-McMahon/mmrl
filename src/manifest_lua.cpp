@@ -167,8 +167,8 @@ bool push_media(lua_State *L, const ManifestFormat &f, DiscoverContext *context)
         }
     }
     if (const Value *drm = field(fields, "has_drm")) {
-        if (drm->type() == Value::Type::Bool && drm->as_bool()) {
-            lua_pushboolean(L, 1);
+        if (drm->type() == Value::Type::Bool) {
+            lua_pushboolean(L, drm->as_bool() ? 1 : 0);
             lua_setfield(L, -2, "has_drm");
         }
     }

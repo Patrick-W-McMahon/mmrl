@@ -73,6 +73,8 @@ def normalize(text):
         line = re.sub(r'"epoch": \d+', '"epoch": 0', line)
         line = re.sub(r'"_version": \{[^{}]*\}', '"_version": {}', line)
         line = re.sub(r'"User-Agent": "[^"]*"', '"User-Agent": "UA"', line)
+        # yt-dlp asks for reports on its tracker, mmrl on its own.
+        line = re.sub(r'; please report this issue on .*$', '; please report this issue', line)
         out.append(line)
     while out and out[-1] == '':
         out.pop()

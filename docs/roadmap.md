@@ -419,6 +419,16 @@ Known differences from Python's `re`:
 
 Known differences from yt-dlp are listed under [Page helpers](lua-adapters.md#page-helpers).
 
+#### 9d. TED, and adapters that share a host (done)
+
+- An adapter can list `urls`, yt-dlp's `_VALID_URL` patterns, so several adapters can share one host and each takes only its own URLs. See [An adapter file](lua-adapters.md#an-adapter-file).
+- Adapters for ted.com: talks (`TedTalk`), embedded players (`TedEmbed`), playlists (`TedPlaylist`) and series, by season too (`TedSeries`). They read the page's Next.js data, as yt-dlp does, with `mmrl.search_nextjs_data`.
+- An error from a page an adapter cannot read now ends with yt-dlp's note asking for a bug report (`mmrl.fail` with `expected = false`), pointing to mmrl's issue tracker.
+- Formats now get yt-dlp's audio codec from the file type (`aac`, `opus`, `mp3`, `flac`, `vorbis`) when the site gives none, and formats from an HLS manifest say `has_drm: false`, as yt-dlp's do.
+- Checked by replay against yt-dlp 2026.12.12 on 11 TED cases. All match.
+
+Known differences from yt-dlp: TED's RTMP streams are left out, since mmrl reads only http(s) media.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

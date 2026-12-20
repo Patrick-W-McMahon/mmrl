@@ -469,7 +469,7 @@ mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target) {
         if (std::optional<SearchTarget> search = parse_search(*instance, input)) {
             adapter = const_cast<mmrl::Adapter *>(search->adapter);
         } else if (std::optional<mmrl::Url> url = mmrl::parse_media_url(input)) {
-            adapter = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, url->host));
+            adapter = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, input, url->host));
             if (!adapter && instance->generic && instance->fetcher.fetch) adapter = instance->generic.get();
         }
         if (!adapter) return; /* mmrl_discover reports it. */
@@ -546,7 +546,7 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
         for (int hop = 0;; ++hop) {
             visited.insert(page);
             std::optional<mmrl::Url> here = mmrl::parse_media_url(page);
-            mmrl::Adapter *match = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, here->host));
+            mmrl::Adapter *match = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, page, here->host));
             bool generic = false;
             if (!match) {
                 if (!instance->generic || !instance->fetcher.fetch) {

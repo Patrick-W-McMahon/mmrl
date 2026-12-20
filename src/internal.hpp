@@ -6,6 +6,7 @@
 #include "format_select.hpp"
 #include "manifest.hpp"
 #include "metadata.hpp"
+#include "regex.hpp"
 #include "value.hpp"
 
 #include <cstddef>
@@ -278,6 +279,7 @@ struct MediaCandidate {
     std::optional<double> source_preference;
     std::optional<std::string> dynamic_range; /* SDR, HDR10, HDR10+, HDR12, HLG or DV. */
     bool has_drm = false;
+    bool drm_known = false;      /* has_drm was given, false included (manifest formats always give it). */
     bool needs_testing = false;   /* yt-dlp's __needs_testing: --check-formats' default tests it before choosing it. */
     std::optional<bool> working;  /* yt-dlp's __working: what a test download (--check-formats) found. */
     /* Added for downloading (milestone 5). */
@@ -329,6 +331,8 @@ public:
     const std::string &file_name() const noexcept { return file_name_; }
     const std::vector<std::string> &hosts() const noexcept { return hosts_; }
     bool handles(std::string_view host) const;
+    /* Lists the host, and the URL matches one of its 'urls' patterns when it gives any. */
+    bool handles(std::string_view url, std::string_view host) const;
 
     const std::string &search_prefix() const noexcept { return search_prefix_; } /* Empty: no search. */
     bool has_page() const noexcept { return has_page_; }
@@ -375,6 +379,7 @@ private:
     std::string file_name_;
     std::string name_;
     std::vector<std::string> hosts_;
+    std::vector<regex::Pattern> urls_;
     Limits limits_;
     Runtime runtime_;
     lua_State *L_ = nullptr;
@@ -390,8 +395,8 @@ private:
     bool ready_ = false;
 };
 
-/* The first adapter that lists host, or nullptr. */
-const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view host);
+/* The first adapter that handles url, whose host is host, or nullptr. */
+const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view url, std::string_view host);
 
 }  // namespace mmrl
 

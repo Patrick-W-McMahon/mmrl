@@ -662,6 +662,7 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
         } else if (key == "has_drm") {
             if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
             m.has_drm = lua_toboolean(L, -1) != 0;
+            m.drm_known = true;
         } else if (key == "protocol") {
             std::string protocol = expect_string(L, p);
             if (protocol != "http" && protocol != "hls" && protocol != "dash" && protocol != "ism") {

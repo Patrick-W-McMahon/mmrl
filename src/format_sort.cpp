@@ -539,6 +539,11 @@ void prepare_format(Value &format) {
         return std::nullopt;
     };
     std::string ext = str("ext").value_or("");
+    /* process_video_result names the codec after an audio-only container when the site gave none. */
+    if (const Value *ac = format.find("acodec"); (!ac || ac->is_null()) &&
+        (ext == "aac" || ext == "opus" || ext == "mp3" || ext == "flac" || ext == "vorbis")) {
+        format.set("acodec", Value::string(ext));
+    }
     std::optional<std::string> vcodec = str("vcodec"), acodec = str("acodec");
     bool no_video = vcodec && *vcodec == "none";
     bool no_audio = acodec && *acodec == "none";

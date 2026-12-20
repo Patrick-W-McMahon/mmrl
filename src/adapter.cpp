@@ -32,6 +32,12 @@ namespace {
 constexpr int kHookInterval = 1000;
 constexpr std::size_t kMaxNameLength = 64;
 constexpr std::size_t kMaxHosts = 256;
+constexpr std::size_t kMaxUrlPattern = 4096;
+/* yt-dlp's bug_reports_message(), pointing at mmrl's own tracker. */
+constexpr const char *kReportNote =
+    "; please report this issue on  https://github.com/Patrick-W-McMahon/mmrl/issues , filling out the appropriate "
+    "issue template. Confirm you are on the latest version of mmrl";
+constexpr std::uint64_t kUrlMatchSteps = 200'000; /* A URL is short; a pattern that needs more is broken. */
 constexpr std::size_t kMaxSearchPrefix = 32;
 constexpr int kMaxJsonDepth = 512;
 char kNullSentinel = 0;
@@ -736,7 +742,7 @@ int host_adapter_for(lua_State *L) {
     if (!ctx) return fail(L, MMRL_ERR_ADAPTER, "mmrl.adapter_for can only be called while the adapter runs");
     try {
         std::optional<Url> parsed = parse_http_url(url);
-        const Adapter *adapter = parsed && ctx->adapters ? find_adapter(*ctx->adapters, parsed->host) : nullptr;
+        const Adapter *adapter = parsed && ctx->adapters ? find_adapter(*ctx->adapters, url, parsed->host) : nullptr;
         if (!adapter) {
             lua_pushnil(L);
         } else {
@@ -799,9 +805,22 @@ int host_fail(lua_State *L) {
     running_context(L, "fail");
     std::string_view text = check_sv(L, 1);
     std::optional<std::string> id = opt_arg(L, 2);
+    /* { expected = false }: a failure of the adapter itself, as yt-dlp's ExtractorError without expected=True,
+       which asks the user to report it. */
+    bool expected = true;
+    if (!lua_isnoneornil(L, 3)) {
+        luaL_checktype(L, 3, LUA_TTABLE);
+        lua_getfield(L, 3, "expected");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_isboolean(L, -1)) return luaL_argerror(L, 3, "'expected' must be a boolean");
+            expected = lua_toboolean(L, -1) != 0;
+        }
+        lua_pop(L, 1);
+    }
     Adapter::Runtime *rt = runtime_of(L);
     try {
         std::string message = "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text);
+        if (!expected) message += kReportNote;
         lua_pushlstring(L, message.data(), message.size());
         rt->expected_error = std::move(message);
     } catch (const std::bad_alloc &) {
@@ -923,6 +942,7 @@ struct LoadArgs {
     std::string name;
     std::string key;
     std::vector<std::string> hosts;
+    std::vector<regex::Pattern> urls;
     std::string search_prefix;
     int extract_ref = LUA_NOREF;
     int search_ref = LUA_NOREF;
@@ -1063,6 +1083,35 @@ int protected_load(lua_State *L) {
         }
         lua_pop(L, 1);
         if (args->hosts.empty() && !args->builtin_generic) return luaL_error(L, "'hosts' must list at least one host");
+
+        /* urls: yt-dlp's _VALID_URL, Python patterns the URL must match from its start. */
+        lua_getfield(L, t, "urls");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_istable(L, -1)) return luaL_error(L, "'urls' must be a list of patterns");
+            int urls = lua_gettop(L);
+            for (lua_Integer i = 1;; ++i) {
+                if (lua_rawgeti(L, urls, i) == LUA_TNIL) {
+                    lua_pop(L, 1);
+                    break;
+                }
+                if (lua_type(L, -1) != LUA_TSTRING) return luaL_error(L, "urls[%d] must be a string", static_cast<int>(i));
+                std::size_t len = 0;
+                const char *text = lua_tolstring(L, -1, &len);
+                if (len > kMaxUrlPattern) return luaL_error(L, "urls[%d] is longer than %d bytes", static_cast<int>(i), static_cast<int>(kMaxUrlPattern));
+                std::string error;
+                try {
+                    regex::Pattern pattern = regex::Pattern::compile(std::string_view(text, len));
+                    pattern.set_step_budget(kUrlMatchSteps);
+                    args->urls.push_back(std::move(pattern));
+                } catch (const regex::PatternError &e) {
+                    error = e.what();
+                }
+                if (!error.empty()) return luaL_error(L, "urls[%d]: %s", static_cast<int>(i), error.c_str());
+                if (args->urls.size() > kMaxHosts) return luaL_error(L, "more than %d urls", static_cast<int>(kMaxHosts));
+                lua_pop(L, 1);
+            }
+        }
+        lua_pop(L, 1);
 
         lua_getfield(L, t, "extract");
         if (!lua_isfunction(L, -1)) return luaL_error(L, "'extract' must be a function");
@@ -1217,6 +1266,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     name_ = std::move(args.name);
     key_ = std::move(args.key);
     hosts_ = std::move(args.hosts);
+    urls_ = std::move(args.urls);
     search_prefix_ = std::move(args.search_prefix);
     extract_ref_ = args.extract_ref;
     search_ref_ = args.search_ref;
@@ -1234,6 +1284,20 @@ Adapter::~Adapter() {
 bool Adapter::handles(std::string_view host) const {
     for (const std::string &pattern : hosts_) {
         if (host_matches(pattern, host)) return true;
+    }
+    return false;
+}
+
+bool Adapter::handles(std::string_view url, std::string_view host) const {
+    if (!handles(host)) return false;
+    if (urls_.empty()) return true;
+    regex::Text text = regex::Text::from_utf8(url);
+    for (const regex::Pattern &pattern : urls_) {
+        try {
+            if (pattern.exec(text, 0, regex::Pattern::Mode::kMatch)) return true;
+        } catch (const regex::TooSlow &) {
+            /* Counts as no match. */
+        }
     }
     return false;
 }
@@ -1348,9 +1412,9 @@ void Adapter::initialize(DiscoverContext &context, const std::string &url) {
     ready_ = true;
 }
 
-const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view host) {
+const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view url, std::string_view host) {
     for (const auto &adapter : adapters) {
-        if (adapter->handles(host)) return adapter.get();
+        if (adapter->handles(url, host)) return adapter.get();
     }
     return nullptr;
 }

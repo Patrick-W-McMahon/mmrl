@@ -143,7 +143,8 @@ void test_audio_exts() {
     CHECK(c.pick("best") == "aac-64");
     CHECK(c.pick("mp3") == "mp3-64");
     Case free(formats, sort_by("", true));
-    CHECK(free.pick("best") == "ogg-64");
+    /* yt-dlp 2026.12.12 picks aac-64 here too: the acodec it fills from ext ranks aac above an unknown codec. */
+    CHECK(free.pick("best") == "aac-64");
     CHECK(free.pick("mp3") == "mp3-64");
 }
 

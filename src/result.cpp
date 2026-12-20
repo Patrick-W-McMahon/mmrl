@@ -254,7 +254,7 @@ void add_page_fields(Value &info, const std::string &webpage_url) {
 std::string entry_adapter(const std::string &url, const mmrl_instance &instance) {
     std::optional<Url> parsed = parse_media_url(url);
     if (!parsed) return std::string();
-    if (const Adapter *a = find_adapter(instance.adapters, parsed->host)) return a->name();
+    if (const Adapter *a = find_adapter(instance.adapters, url, parsed->host)) return a->name();
     if (instance.generic && instance.fetcher.fetch) return "generic";
     return std::string();
 }
@@ -402,7 +402,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.source_preference) f.set("source_preference", Value::number(*m.source_preference));
     if (m.dynamic_range) f.set("dynamic_range", Value::string(*m.dynamic_range));
     else if (vcodec != "none" && m.kind == MMRL_MEDIA_VIDEO) f.set("dynamic_range", Value::string("SDR"));
-    if (m.has_drm) f.set("has_drm", Value::boolean(true));
+    if (m.has_drm || m.drm_known) f.set("has_drm", Value::boolean(m.has_drm));
     if (m.needs_testing && !m.working.value_or(false)) f.set("__needs_testing", Value::boolean(true));
     if (m.manifest_url) f.set("manifest_url", Value::string(*m.manifest_url));
     if (m.fragment_base_url) f.set("fragment_base_url", Value::string(*m.fragment_base_url));

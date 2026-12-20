@@ -11,6 +11,8 @@ local re_search, re_match, re_fullmatch, re_sub, re_escape =
 local py_int, py_float, strip = mmrl._py_int, mmrl._py_float, mmrl._py_strip
 mmrl._py_int, mmrl._py_float, mmrl._py_strip = nil, nil, nil
 local null = mmrl.null
+-- yt-dlp raises these errors without expected=True, so they ask the user to report them.
+local UNEXPECTED = { expected = false }
 local type, pairs, ipairs, error, pcall, tostring = type, pairs, ipairs, error, pcall, tostring
 local math_type, floor, tointeger = math.type, math.floor, math.tointeger
 local unpack, concat = table.unpack, table.concat
@@ -263,7 +265,7 @@ local function not_found(name, o)
     return o.default
   end
   if o.fatal == nil or o.fatal then
-    mmrl.fail('Unable to extract ' .. tostring(name), o.video_id)
+    mmrl.fail('Unable to extract ' .. tostring(name), o.video_id, UNEXPECTED)
   end
   mmrl.warn('unable to extract ' .. tostring(name), o.video_id)
   return nil
@@ -409,9 +411,18 @@ function mmrl.search_json(start_pattern, text, name, options)
   if o.transform_source then json_string = o.transform_source(json_string) end
   local ok, value = pcall(mmrl.json_decode, json_string, {ignore_extra = true, strict = false})
   if ok then return value end
-  if fatal then mmrl.fail('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON', o.video_id) end
+  if fatal then mmrl.fail('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON', o.video_id, UNEXPECTED) end
   if not has_default then
     mmrl.warn('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON: ' .. tostring(value), o.video_id)
   end
   return default()
+end
+
+-- _search_nextjs_data: the JSON a Next.js page keeps in its __NEXT_DATA__ script.
+function mmrl.search_nextjs_data(html, video_id, options)
+  local o = copy(options)
+  o.video_id = video_id
+  o.end_pattern = '</script>'
+  if o.default ~= nil then o.fatal = false end
+  return mmrl.search_json([[<script[^>]+id=['"]__NEXT_DATA__['"][^>]*>]], html, 'next.js data', o)
 end

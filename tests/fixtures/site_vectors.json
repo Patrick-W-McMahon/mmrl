@@ -407,6 +407,415 @@
     "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol|20160208|1:01|mp4"
    ],
    "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "talk",
+   "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+     "body": "<!DOCTYPE html><html><head><title>TED</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"videoData\": {\"id\": \"86532\", \"title\": \"How to break down barriers and not accept limits\", \"presenterDisplayName\": \"Candace Parker\", \"description\": \"What does it take to break down barriers? Candace Parker shares lessons.\", \"duration\": 679, \"viewedCount\": \"1,234,567\", \"publishedAt\": \"2022-01-14T15:59:00Z\", \"recordedOn\": \"2021-12-01\", \"audioDownload\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"videoPlayerData\": {\"thumb\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg?quality=89&w=600\", \"targeting\": {\"tag\": \"sports,women,leadership,gender,equality,TED Membership\"}, \"resources\": {\"hls\": {\"stream\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"metadata\": \"x\"}, \"h264\": [{\"bitrate\": 320, \"file\": \"https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-320k.mp4\"}]}}}}}, \"page\": \"/talks/[...slug]\"}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346",
+     "body": "#EXTM3U\n#EXT-X-VERSION:4\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"audio/64k.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=180000,AVERAGE-BANDWIDTH=160000,CODECS=\"avc1.42c00c,mp4a.40.2\",RESOLUTION=320x180,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n180k.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=1300000,AVERAGE-BANDWIDTH=1200000,CODECS=\"avc1.4d401f,mp4a.40.2\",RESOLUTION=1280x720,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n1200k.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-180k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-1200k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"86532\", \"title\": \"How to break down barriers and not accept limits\", \"uploader\": \"Candace Parker\", \"thumbnail\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg\", \"description\": \"What does it take to break down barriers? Candace Parker shares lessons.\", \"subtitles\": {\"en\": [{\"url\": \"https://hls.ted.com/project_masters/8165/subs/en.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"formats\": [{\"format_id\": \"hls-audio-Audio\", \"format_note\": \"Audio\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/audio/64k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"language\": \"en\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"vcodec\": \"none\", \"source_preference\": null, \"audio_ext\": \"mp4\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-audio-Audio - audio only (Audio)\"}, {\"url\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"format_id\": \"audio\", \"vcodec\": \"none\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"audio - audio only\"}, {\"url\": \"https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-320k.mp4\", \"format_id\": \"h264-320k\", \"tbr\": 320, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": 27160000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"h264-320k - unknown\"}, {\"format_id\": \"hls-160\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/180k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"tbr\": 160.0, \"ext\": \"mp4\", \"fps\": 24.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 320, \"height\": 180, \"vcodec\": \"avc1.42c00c\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 160.0, \"resolution\": \"320x180\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-160 - 320x180\"}, {\"format_id\": \"hls-1200\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/1200k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"tbr\": 1200.0, \"ext\": \"mp4\", \"fps\": 24.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.4d401f\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 1200.0, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1200 - 1280x720\"}], \"duration\": 679, \"view_count\": 1234567, \"upload_date\": \"20220114\", \"release_date\": \"20211201\", \"tags\": [\"sports\", \"women\", \"leadership\", \"gender\", \"equality\", \"TED Membership\"], \"webpage_url\": \"https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits\", \"original_url\": \"https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits\", \"webpage_url_basename\": \"candace_parker_how_to_break_down_barriers_and_not_accept_limits\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedTalk\", \"extractor_key\": \"TedTalk\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg\", \"id\": \"0\"}], \"display_id\": \"86532\", \"fulltitle\": \"How to break down barriers and not accept limits\", \"duration_string\": \"11:19\", \"release_year\": 2021, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_formats\": [{\"format_id\": \"hls-1200\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/1200k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"tbr\": 1200.0, \"ext\": \"mp4\", \"fps\": 24.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.4d401f\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 1200.0, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1200 - 1280x720\"}, {\"url\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"format_id\": \"audio\", \"vcodec\": \"none\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"audio - audio only\"}], \"format\": \"hls-1200 - 1280x720+audio - audio only\", \"format_id\": \"hls-1200+audio\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native+https\", \"language\": null, \"format_note\": null, \"filesize_approx\": null, \"tbr\": 1200.0, \"width\": 1280, \"height\": 720, \"resolution\": \"1280x720\", \"fps\": 24.0, \"dynamic_range\": \"SDR\", \"vcodec\": \"avc1.4d401f\", \"vbr\": 1200.0, \"stretched_ratio\": null, \"aspect_ratio\": 1.78, \"acodec\": \"mp3\", \"abr\": null, \"asr\": null, \"audio_channels\": null, \"_filename\": \"How to break down barriers and not accept limits [86532].mp4\", \"filename\": \"How to break down barriers and not accept limits [86532].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "talk formats",
+   "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+     "body": "<!DOCTYPE html><html><head><title>TED</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"videoData\": {\"id\": \"86532\", \"title\": \"How to break down barriers and not accept limits\", \"presenterDisplayName\": \"Candace Parker\", \"description\": \"What does it take to break down barriers? Candace Parker shares lessons.\", \"duration\": 679, \"viewedCount\": \"1,234,567\", \"publishedAt\": \"2022-01-14T15:59:00Z\", \"recordedOn\": \"2021-12-01\", \"audioDownload\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"videoPlayerData\": {\"thumb\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg?quality=89&w=600\", \"targeting\": {\"tag\": \"sports,women,leadership,gender,equality,TED Membership\"}, \"resources\": {\"hls\": {\"stream\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"metadata\": \"x\"}, \"h264\": [{\"bitrate\": 320, \"file\": \"https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-320k.mp4\"}]}}}}}, \"page\": \"/talks/[...slug]\"}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346",
+     "body": "#EXTM3U\n#EXT-X-VERSION:4\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"audio/64k.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=180000,AVERAGE-BANDWIDTH=160000,CODECS=\"avc1.42c00c,mp4a.40.2\",RESOLUTION=320x180,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n180k.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=1300000,AVERAGE-BANDWIDTH=1200000,CODECS=\"avc1.4d401f,mp4a.40.2\",RESOLUTION=1280x720,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n1200k.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-180k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-1200k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346"
+    }
+   ],
+   "stdout": [
+    "[TedTalk] Extracting URL: https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+    "[TedTalk] candace_parker_how_to_break_down_barriers_and_not_accept_limits: Downloading webpage",
+    "[TedTalk] 86532: Downloading m3u8 information",
+    "[info] Available formats for 86532:",
+    "ID              EXT RESOLUTION FPS |  FILESIZE   TBR PROTO | VCODEC        VBR ACODEC     MORE INFO",
+    "----------------------------------------------------------------------------------------------------",
+    "hls-audio-Audio mp4 audio only     |                 m3u8  | audio only        unknown    [en] Audio",
+    "audio           mp3 audio only     |                 https | audio only        mp3",
+    "h264-320k       mp4 unknown        | ≈25.90MiB  320k https | unknown           unknown",
+    "hls-160         mp4 320x180     24 | ~12.95MiB  160k m3u8  | avc1.42c00c  160k video only",
+    "hls-1200        mp4 1280x720    24 | ~97.13MiB 1200k m3u8  | avc1.4d401f 1200k video only"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "talk print",
+   "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(upload_date)s|%(release_date)s|%(view_count)s|%(tags)s|%(format_id)s"
+   ],
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+     "body": "<!DOCTYPE html><html><head><title>TED</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"videoData\": {\"id\": \"86532\", \"title\": \"How to break down barriers and not accept limits\", \"presenterDisplayName\": \"Candace Parker\", \"description\": \"What does it take to break down barriers? Candace Parker shares lessons.\", \"duration\": 679, \"viewedCount\": \"1,234,567\", \"publishedAt\": \"2022-01-14T15:59:00Z\", \"recordedOn\": \"2021-12-01\", \"audioDownload\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"videoPlayerData\": {\"thumb\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg?quality=89&w=600\", \"targeting\": {\"tag\": \"sports,women,leadership,gender,equality,TED Membership\"}, \"resources\": {\"hls\": {\"stream\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"metadata\": \"x\"}, \"h264\": [{\"bitrate\": 320, \"file\": \"https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-320k.mp4\"}]}}}}}, \"page\": \"/talks/[...slug]\"}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346",
+     "body": "#EXTM3U\n#EXT-X-VERSION:4\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"audio/64k.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=180000,AVERAGE-BANDWIDTH=160000,CODECS=\"avc1.42c00c,mp4a.40.2\",RESOLUTION=320x180,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n180k.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=1300000,AVERAGE-BANDWIDTH=1200000,CODECS=\"avc1.4d401f,mp4a.40.2\",RESOLUTION=1280x720,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n1200k.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-180k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-1200k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346"
+    }
+   ],
+   "stdout": [
+    "86532|How to break down barriers and not accept limits|20220114|20211201|1234567|['sports', 'women', 'leadership', 'gender', 'equality', 'TED Membership']|hls-1200+audio"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "embed",
+   "url": "https://embed.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits",
+     "body": "<!DOCTYPE html><html><head><title>TED</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"videoData\": {\"id\": \"86532\", \"title\": \"How to break down barriers and not accept limits\", \"presenterDisplayName\": \"Candace Parker\", \"description\": \"What does it take to break down barriers? Candace Parker shares lessons.\", \"duration\": 679, \"viewedCount\": \"1,234,567\", \"publishedAt\": \"2022-01-14T15:59:00Z\", \"recordedOn\": \"2021-12-01\", \"audioDownload\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"videoPlayerData\": {\"thumb\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg?quality=89&w=600\", \"targeting\": {\"tag\": \"sports,women,leadership,gender,equality,TED Membership\"}, \"resources\": {\"hls\": {\"stream\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"metadata\": \"x\"}, \"h264\": [{\"bitrate\": 320, \"file\": \"https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-320k.mp4\"}]}}}}}, \"page\": \"/talks/[...slug]\"}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346",
+     "body": "#EXTM3U\n#EXT-X-VERSION:4\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,LANGUAGE=\"en\",URI=\"audio/64k.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=180000,AVERAGE-BANDWIDTH=160000,CODECS=\"avc1.42c00c,mp4a.40.2\",RESOLUTION=320x180,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n180k.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=1300000,AVERAGE-BANDWIDTH=1200000,CODECS=\"avc1.4d401f,mp4a.40.2\",RESOLUTION=1280x720,FRAME-RATE=24.000,AUDIO=\"audio\",SUBTITLES=\"subs\"\n1200k.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-180k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-1200k.mp4",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"86532\", \"title\": \"How to break down barriers and not accept limits\", \"uploader\": \"Candace Parker\", \"thumbnail\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg\", \"description\": \"What does it take to break down barriers? Candace Parker shares lessons.\", \"subtitles\": {\"en\": [{\"url\": \"https://hls.ted.com/project_masters/8165/subs/en.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"formats\": [{\"format_id\": \"hls-audio-Audio\", \"format_note\": \"Audio\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/audio/64k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"language\": \"en\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"vcodec\": \"none\", \"source_preference\": null, \"audio_ext\": \"mp4\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-audio-Audio - audio only (Audio)\"}, {\"url\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"format_id\": \"audio\", \"vcodec\": \"none\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"audio - audio only\"}, {\"url\": \"https://py.tedcdn.com/consus/projects/00/40/00/000/products/2021w-candace-parker-001-fallback-c2ff1a6a11ca8d1fbd88b73bc0f4cbc2-320k.mp4\", \"format_id\": \"h264-320k\", \"tbr\": 320, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": 27160000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"h264-320k - unknown\"}, {\"format_id\": \"hls-160\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/180k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"tbr\": 160.0, \"ext\": \"mp4\", \"fps\": 24.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 320, \"height\": 180, \"vcodec\": \"avc1.42c00c\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 160.0, \"resolution\": \"320x180\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-160 - 320x180\"}, {\"format_id\": \"hls-1200\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/1200k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"tbr\": 1200.0, \"ext\": \"mp4\", \"fps\": 24.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.4d401f\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 1200.0, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1200 - 1280x720\"}], \"duration\": 679, \"view_count\": 1234567, \"upload_date\": \"20220114\", \"release_date\": \"20211201\", \"tags\": [\"sports\", \"women\", \"leadership\", \"gender\", \"equality\", \"TED Membership\"], \"original_url\": \"https://embed.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits\", \"webpage_url\": \"https://www.ted.com/talks/candace_parker_how_to_break_down_barriers_and_not_accept_limits\", \"webpage_url_basename\": \"candace_parker_how_to_break_down_barriers_and_not_accept_limits\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedTalk\", \"extractor_key\": \"TedTalk\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/abc/CandaceParker_2021W-embed.jpg\", \"id\": \"0\"}], \"display_id\": \"86532\", \"fulltitle\": \"How to break down barriers and not accept limits\", \"duration_string\": \"11:19\", \"release_year\": 2021, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_formats\": [{\"format_id\": \"hls-1200\", \"format_index\": null, \"url\": \"https://hls.ted.com/project_masters/8165/1200k.m3u8\", \"manifest_url\": \"https://hls.ted.com/project_masters/8165/manifest.m3u8?intro_master_id=2346\", \"tbr\": 1200.0, \"ext\": \"mp4\", \"fps\": 24.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.4d401f\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 1200.0, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1200 - 1280x720\"}, {\"url\": \"https://download.ted.com/talks/CandaceParker_2021W.mp3?apikey=x\", \"format_id\": \"audio\", \"vcodec\": \"none\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"audio - audio only\"}], \"format\": \"hls-1200 - 1280x720+audio - audio only\", \"format_id\": \"hls-1200+audio\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native+https\", \"language\": null, \"format_note\": null, \"filesize_approx\": null, \"tbr\": 1200.0, \"width\": 1280, \"height\": 720, \"resolution\": \"1280x720\", \"fps\": 24.0, \"dynamic_range\": \"SDR\", \"vcodec\": \"avc1.4d401f\", \"vbr\": 1200.0, \"stretched_ratio\": null, \"aspect_ratio\": 1.78, \"acodec\": \"mp3\", \"abr\": null, \"asr\": null, \"audio_channels\": null, \"_filename\": \"How to break down barriers and not accept limits [86532].mp4\", \"filename\": \"How to break down barriers and not accept limits [86532].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "talk with open graph fallbacks",
+   "url": "https://www.ted.com/talks/lang/fr/a_plain_talk",
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/lang/fr/a_plain_talk",
+     "body": "<!DOCTYPE html><html><head><title>TED</title><meta property=\"og:title\" content=\"A plain talk | TED Talk\"><meta property=\"og:description\" content=\"The description from Open Graph &amp; more\"><meta property=\"og:image\" content=\"https://pi.tedcdn.com/plain.jpg?w=1200\"><meta property=\"og:video:duration\" content=\"PT12M30S\"></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"videoData\": {\"id\": \"1001\", \"title\": \"\", \"presenterDisplayName\": \"Candace Parker\", \"description\": null, \"duration\": null, \"viewedCount\": 42, \"publishedAt\": \"Jan 5, 2015\", \"recordedOn\": null, \"videoPlayerData\": {\"resources\": {\"h264\": [{\"bitrate\": \"950\", \"file\": \"https://py.tedcdn.com/talks/plain.mp4\"}, {\"file\": \"\"}]}}}}}, \"page\": \"/talks/[...slug]\"}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/lang/fr/a_plain_talk"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1001\", \"title\": \"A plain talk | TED Talk\", \"uploader\": \"Candace Parker\", \"thumbnail\": \"https://pi.tedcdn.com/plain.jpg\", \"description\": \"The description from Open Graph & more\", \"subtitles\": {}, \"formats\": [{\"url\": \"https://py.tedcdn.com/talks/plain.mp4\", \"format_id\": \"h264-950k\", \"tbr\": 950, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": 89062500, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"h264-950k - unknown\"}], \"duration\": 750, \"view_count\": 42, \"upload_date\": \"20150105\", \"release_date\": null, \"tags\": null, \"webpage_url\": \"https://www.ted.com/talks/lang/fr/a_plain_talk\", \"original_url\": \"https://www.ted.com/talks/lang/fr/a_plain_talk\", \"webpage_url_basename\": \"a_plain_talk\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedTalk\", \"extractor_key\": \"TedTalk\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://pi.tedcdn.com/plain.jpg\", \"id\": \"0\"}], \"display_id\": \"1001\", \"fulltitle\": \"A plain talk | TED Talk\", \"duration_string\": \"12:30\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://py.tedcdn.com/talks/plain.mp4\", \"format_id\": \"h264-950k\", \"tbr\": 950, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": 89062500, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"h264-950k - unknown\", \"_filename\": \"A plain talk \\uff5c TED Talk [1001].mp4\", \"filename\": \"A plain talk \\uff5c TED Talk [1001].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "no next.js data",
+   "url": "https://www.ted.com/talks/broken",
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/broken",
+     "body": "<html><title>x</title></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/broken"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [TedTalk] broken: Unable to extract next.js data; please report this issue"
+   ]
+  },
+  {
+   "site": "ted",
+   "name": "missing talk",
+   "url": "https://www.ted.com/talks/gone",
+   "responses": [
+    {
+     "url": "https://www.ted.com/talks/gone",
+     "status": 404,
+     "body": "not found",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/talks/gone"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [TedTalk] gone: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "ted",
+   "name": "playlist",
+   "url": "https://www.ted.com/playlists/171/the_most_popular_talks_of_all",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://www.ted.com/playlists/171/the_most_popular_talks_of_all",
+     "body": "<!DOCTYPE html><html><head><title>TED</title><meta property=\"og:title\" content=\"Popular | TED Talks\"><meta property=\"og:description\" content=\"The 25 most popular talks.\"></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"playlist\": {\"id\": \"171\", \"title\": \"The most popular TED Talks of all time\", \"videos\": {\"nodes\": [{\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/ken_robinson_do_schools_kill_creativity\"}, {\"__typename\": \"Playlist\", \"canonicalUrl\": \"https://www.ted.com/playlists/1/x\"}, {\"__typename\": \"Video\", \"canonicalUrl\": \"\"}, {\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/amy_cuddy_your_body_language_may_shape_who_you_are\"}]}}}}}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/playlists/171/the_most_popular_talks_of_all"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"171\", \"title\": \"The most popular TED Talks of all time\", \"description\": \"The 25 most popular talks.\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/ken_robinson_do_schools_kill_creativity\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/amy_cuddy_your_body_language_may_shape_who_you_are\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.ted.com/playlists/171/the_most_popular_talks_of_all\", \"original_url\": \"https://www.ted.com/playlists/171/the_most_popular_talks_of_all\", \"webpage_url_basename\": \"the_most_popular_talks_of_all\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedPlaylist\", \"extractor_key\": \"TedPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "playlist title from open graph",
+   "url": "https://www.ted.com/playlists/172/untitled",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://www.ted.com/playlists/172/untitled",
+     "body": "<!DOCTYPE html><html><head><title>TED</title><meta property=\"og:title\" content=\"Popular | TED Talks\"><meta property=\"og:description\" content=\"The 25 most popular talks.\"></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"playlist\": {\"id\": \"171\", \"title\": \"\", \"videos\": {\"nodes\": [{\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/ken_robinson_do_schools_kill_creativity\"}, {\"__typename\": \"Playlist\", \"canonicalUrl\": \"https://www.ted.com/playlists/1/x\"}, {\"__typename\": \"Video\", \"canonicalUrl\": \"\"}, {\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/amy_cuddy_your_body_language_may_shape_who_you_are\"}]}}}}}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/playlists/172/untitled"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"171\", \"title\": \"Popular\", \"description\": \"The 25 most popular talks.\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/ken_robinson_do_schools_kill_creativity\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/amy_cuddy_your_body_language_may_shape_who_you_are\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.ted.com/playlists/172/untitled\", \"original_url\": \"https://www.ted.com/playlists/172/untitled\", \"webpage_url_basename\": \"untitled\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedPlaylist\", \"extractor_key\": \"TedPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "series",
+   "url": "https://www.ted.com/series/the_way_we_work",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://www.ted.com/series/the_way_we_work",
+     "body": "<!DOCTYPE html><html><head><title>TED</title><meta property=\"og:title\" content=\"The Way We Work\"><meta property=\"og:description\" content=\"A series about work.\"></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"series\": {\"id\": \"8\", \"name\": \"The Way We Work\"}, \"seasons\": [{\"seasonNumber\": \"1\", \"videos\": {\"nodes\": [{\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/s1_a\"}, {\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/s1_b\"}]}}, {\"seasonNumber\": \"2\", \"videos\": {\"nodes\": [{\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/s2_a\"}]}}]}}}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/series/the_way_we_work"
+    }
+   ],
+   "stdout": [
+    "{\"series\": \"The Way We Work\", \"season_number\": null, \"id\": \"8\", \"title\": \"The Way We Work\", \"description\": \"A series about work.\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/s1_a\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/s1_b\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/s2_a\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.ted.com/series/the_way_we_work\", \"original_url\": \"https://www.ted.com/series/the_way_we_work\", \"webpage_url_basename\": \"the_way_we_work\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedSeries\", \"extractor_key\": \"TedSeries\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ted",
+   "name": "series season",
+   "url": "https://www.ted.com/series/the_way_we_work#season_2",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://www.ted.com/series/the_way_we_work",
+     "body": "<!DOCTYPE html><html><head><title>TED</title><meta property=\"og:title\" content=\"The Way We Work\"><meta property=\"og:description\" content=\"A series about work.\"></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"series\": {\"id\": \"8\", \"name\": \"The Way We Work\"}, \"seasons\": [{\"seasonNumber\": \"1\", \"videos\": {\"nodes\": [{\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/s1_a\"}, {\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/s1_b\"}]}}, {\"seasonNumber\": \"2\", \"videos\": {\"nodes\": [{\"__typename\": \"Video\", \"canonicalUrl\": \"https://www.ted.com/talks/s2_a\"}]}}]}}}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ted.com/series/the_way_we_work"
+    }
+   ],
+   "stdout": [
+    "{\"series\": \"The Way We Work\", \"season_number\": 2, \"id\": \"8_2\", \"title\": \"The Way We Work Season 2\", \"description\": \"A series about work.\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"TedTalk\", \"_type\": \"url\", \"url\": \"https://www.ted.com/talks/s2_a\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.ted.com/series/the_way_we_work#season_2\", \"original_url\": \"https://www.ted.com/series/the_way_we_work#season_2\", \"webpage_url_basename\": \"the_way_we_work\", \"webpage_url_domain\": \"ted.com\", \"extractor\": \"TedSeries\", \"extractor_key\": \"TedSeries\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
   }
  ]
 }

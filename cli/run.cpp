@@ -682,7 +682,7 @@ void Runner::startup_messages() {
 
 std::string Runner::adapter_for(const std::string &url) const {
     if (std::optional<Url> u = parse_http_url(url)) {
-        if (const Adapter *a = find_adapter(instance_->adapters, u->host)) return a->name();
+        if (const Adapter *a = find_adapter(instance_->adapters, url, u->host)) return a->name();
         return "generic";
     }
     std::size_t colon = url.find(':');

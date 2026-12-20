@@ -92,6 +92,7 @@ std::vector<std::string> lines_of(const std::string &text) {
     static const std::regex epoch(R"("epoch": \d+)");
     static const std::regex version(R"("_version": \{[^{}]*\})");
     static const std::regex agent(R"("User-Agent": "[^"]*")");
+    static const std::regex report(R"(; please report this issue on .*$)");
     std::vector<std::string> out;
     std::size_t pos = 0;
     while (true) {
@@ -101,6 +102,7 @@ std::vector<std::string> lines_of(const std::string &text) {
         line = std::regex_replace(line, epoch, "\"epoch\": 0");
         line = std::regex_replace(line, version, "\"_version\": {}");
         line = std::regex_replace(line, agent, "\"User-Agent\": \"UA\"");
+        line = std::regex_replace(line, report, "; please report this issue");
         out.push_back(line);
         if (nl == std::string::npos) break;
         pos = nl + 1;
