@@ -752,6 +752,10 @@ bool Runner::create_instance() {
     if (const Value *w = param("wait_for_video"); flag("ignore_no_formats_error") || (w && truthy(w))) {
         config.ignore_no_formats_error = 1;
     }
+    if (flag("noplaylist")) config.no_playlist = 1;
+    if (std::optional<double> age = num_of(param("age_limit")); age && *age >= 0 && *age < 1000) {
+        config.age_limit = static_cast<int>(*age);
+    }
     if (flag("debug_printtraffic")) {
         config.traffic = traffic_cb;
         config.traffic_user_data = this;

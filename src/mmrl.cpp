@@ -120,6 +120,8 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.login = &instance.login;
     context.log = instance.log;
     context.ignore_no_formats_error = instance.ignore_no_formats_error;
+    context.no_playlist = instance.no_playlist;
+    context.age_limit = instance.age_limit;
     return context;
 }
 
@@ -216,6 +218,7 @@ void mmrl_config_init(mmrl_config *config) {
     if (!config) return;
     std::memset(config, 0, sizeof *config);
     config->struct_size = sizeof *config;
+    config->age_limit = -1;
 }
 
 mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance) {
@@ -245,6 +248,8 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->hls_split_discontinuity = config->hls_split_discontinuity != 0;
         instance->keep_videos_without_media = config->keep_videos_without_media != 0;
         instance->ignore_no_formats_error = config->ignore_no_formats_error != 0;
+        instance->no_playlist = config->no_playlist != 0;
+        if (config->age_limit >= 0) instance->age_limit = config->age_limit;
         instance->transport.traffic = config->traffic;
         instance->transport.traffic_user_data = config->traffic_user_data;
         instance->transport.verify_certificates = config->no_check_certificate == 0;

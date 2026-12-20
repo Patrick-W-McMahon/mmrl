@@ -433,8 +433,9 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.width) f.set("width", Value::integer(m.width));
     if (m.height) f.set("height", Value::integer(m.height));
     if (m.fps > 0) {
-        /* A whole frame rate is an int, as extractors give it ("60fps", not "60.0fps"). */
-        f.set("fps", m.fps == std::floor(m.fps) && m.fps < 1e9 ? Value::integer(static_cast<std::int64_t>(m.fps)) : Value::number(m.fps));
+        /* A whole frame rate is an int, as extractors give it ("60fps", not "60.0fps"), unless the adapter gave a
+           float, as yt-dlp's m3u8 parser does. */
+        f.set("fps", !m.fps_float && m.fps == std::floor(m.fps) && m.fps < 1e9 ? Value::integer(static_cast<std::int64_t>(m.fps)) : Value::number(m.fps));
     }
     if (!vcodec.empty()) f.set("vcodec", Value::string(vcodec));
     if (!acodec.empty()) f.set("acodec", Value::string(acodec));

@@ -205,6 +205,8 @@ struct LogSink {
 struct DiscoverContext {
     const Fetcher *fetcher = nullptr;
     bool ignore_no_formats_error = false; /* yt-dlp's ignore_no_formats_error, for mmrl.raise_no_formats. */
+    bool no_playlist = false;              /* yt-dlp's noplaylist, for mmrl.no_playlist. */
+    std::optional<int> age_limit;          /* yt-dlp's age_limit, for mmrl.age_limit. */
     const Limits *limits = nullptr;
     const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
     std::size_t fetch_count = 0;
@@ -274,6 +276,7 @@ struct MediaCandidate {
     std::optional<std::string> vcodec;
     std::optional<std::string> acodec;
     double fps = 0.0;
+    bool fps_float = false; /* The adapter gave fps as a float, as yt-dlp's m3u8 FRAME-RATE, so it is written as 60.0, not 60. */
     double abr_kbps = 0.0;
     double vbr_kbps = 0.0;
     int asr = 0;
@@ -428,6 +431,8 @@ struct mmrl_instance {
     bool hls_split_discontinuity = false;
     bool keep_videos_without_media = false;
     bool ignore_no_formats_error = false;
+    bool no_playlist = false;
+    std::optional<int> age_limit;
     mmrl::LoginSettings login;
     mmrl::LogSink log;
     std::string last_error;

@@ -145,7 +145,12 @@ bool push_media(lua_State *L, const ManifestFormat &f, DiscoverContext *context)
     if (acodec) set_string(L, "acodec", *acodec);
     if (auto v = integer_field(fields, "width", 0, 1000000)) set_integer(L, "width", *v);
     if (auto v = integer_field(fields, "height", 0, 1000000)) set_integer(L, "height", *v);
-    if (auto v = number_field(fields, "fps", 0, 10000)) set_number(L, "fps", *v);
+    if (auto v = number_field(fields, "fps", 0, 10000)) {
+        /* Keep the manifest's own kind: m3u8 FRAME-RATE is a float in yt-dlp, a DASH frameRate an int. */
+        const Value *raw = field(fields, "fps");
+        if (raw->is_int()) set_integer(L, "fps", static_cast<long long>(*v));
+        else set_number(L, "fps", *v);
+    }
     if (auto v = number_field(fields, "tbr", 0, 1e9)) set_number(L, "bitrate_kbps", *v);
     if (auto v = number_field(fields, "abr", 0, 1e9)) set_number(L, "abr_kbps", *v);
     if (auto v = number_field(fields, "vbr", 0, 1e9)) set_number(L, "vbr_kbps", *v);

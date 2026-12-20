@@ -182,7 +182,7 @@ bool valid_language(const std::string &s) {
 
 bool id_char(char c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' ||
-           c == '.' || c == '+';
+           c == '.' || c == '+' || c == '@';
 }
 
 bool valid_format_id(const std::string &s) {
@@ -360,7 +360,7 @@ Value read_thumbnails(lua_State *L, const std::string &path) {
                 has_url = true;
             } else if (key == "id") {
                 std::string id = expect_string(L, p);
-                if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . +");
+                if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . + @");
                 thumb.set("id", Value::string(std::move(id)));
             } else if (key == "width" || key == "height") {
                 thumb.set(key, Value::integer(expect_integer(L, p, 0, 1000000)));
@@ -662,7 +662,7 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             has_url = true;
         } else if (key == "format_id") {
             std::string id = expect_string(L, p);
-            if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . +");
+            if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . + @");
             m.format_id = std::move(id);
         } else if (key == "ext") {
             std::string ext = expect_string(L, p);
@@ -691,6 +691,7 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.vbr_kbps = expect_number(L, p, 0, 1e9);
         } else if (key == "fps") {
             m.fps = expect_number(L, p, 0, 10000);
+            m.fps_float = !lua_isinteger(L, -1);
         } else if (key == "asr") {
             m.asr = static_cast<int>(expect_integer(L, p, 0, 10000000));
         } else if (key == "audio_channels") {

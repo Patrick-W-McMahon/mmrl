@@ -1392,3 +1392,106 @@ function mmrl.truncate_string(s, left, right)
   local tail = right > 0 and s:sub(utf8.offset(s, n - right + 1)) or ""
   return head .. "..." .. tail
 end
+
+-- yt-dlp's _yes_playlist: for a URL that names both a playlist and a video in it, whether to
+-- give the playlist (true) or just the video (false), saying which as yt-dlp does. Either id
+-- may be true to name no id in the message; with only one of them, the answer needs no message.
+function mmrl.yes_playlist(playlist_id, video_id, options)
+  if not playlist_id or not video_id then return not video_id end
+  options = options or {}
+  local playlist_label = options.playlist_label or "playlist"
+  local video_label = options.video_label or "video"
+  local v = video_id == true and "" or (" " .. tostring(video_id))
+  local p = playlist_id == true and "" or (" " .. tostring(playlist_id))
+  if mmrl.no_playlist() then
+    mmrl.report("Downloading just the " .. video_label .. v .. " because of --no-playlist")
+    return false
+  end
+  mmrl.report("Downloading " .. playlist_label .. p .. " - add --no-playlist to download just the " .. video_label .. v)
+  return true
+end
+
+-- yt-dlp's age_restricted(content_limit, age_limit): whether content for `content_limit` and up
+-- should be kept from the viewer, by the age the host set (none: nothing is kept back).
+function mmrl.age_restricted(content_limit)
+  local age = mmrl.age_limit()
+  if age == nil or content_limit == nil then return false end
+  return age < content_limit
+end
+
+-- yt-dlp's ISO3166Utils: country names by their two-letter codes.
+local COUNTRIES = {
+  AF = "Afghanistan", AX = "Åland Islands", AL = "Albania", DZ = "Algeria", AS = "American Samoa",
+  AD = "Andorra", AO = "Angola", AI = "Anguilla", AQ = "Antarctica", AG = "Antigua and Barbuda",
+  AR = "Argentina", AM = "Armenia", AW = "Aruba", AU = "Australia", AT = "Austria", AZ = "Azerbaijan",
+  BS = "Bahamas", BH = "Bahrain", BD = "Bangladesh", BB = "Barbados", BY = "Belarus", BE = "Belgium",
+  BZ = "Belize", BJ = "Benin", BM = "Bermuda", BT = "Bhutan", BO = "Bolivia, Plurinational State of",
+  BQ = "Bonaire, Sint Eustatius and Saba", BA = "Bosnia and Herzegovina", BW = "Botswana",
+  BV = "Bouvet Island", BR = "Brazil", IO = "British Indian Ocean Territory", BN = "Brunei Darussalam",
+  BG = "Bulgaria", BF = "Burkina Faso", BI = "Burundi", KH = "Cambodia", CM = "Cameroon", CA = "Canada",
+  CV = "Cape Verde", KY = "Cayman Islands", CF = "Central African Republic", TD = "Chad", CL = "Chile",
+  CN = "China", CX = "Christmas Island", CC = "Cocos (Keeling) Islands", CO = "Colombia", KM = "Comoros",
+  CG = "Congo", CD = "Congo, the Democratic Republic of the", CK = "Cook Islands", CR = "Costa Rica",
+  CI = "Côte d'Ivoire", HR = "Croatia", CU = "Cuba", CW = "Curaçao", CY = "Cyprus", CZ = "Czech Republic",
+  DK = "Denmark", DJ = "Djibouti", DM = "Dominica", DO = "Dominican Republic", EC = "Ecuador", EG = "Egypt",
+  SV = "El Salvador", GQ = "Equatorial Guinea", ER = "Eritrea", EE = "Estonia", ET = "Ethiopia",
+  FK = "Falkland Islands (Malvinas)", FO = "Faroe Islands", FJ = "Fiji", FI = "Finland", FR = "France",
+  GF = "French Guiana", PF = "French Polynesia", TF = "French Southern Territories", GA = "Gabon",
+  GM = "Gambia", GE = "Georgia", DE = "Germany", GH = "Ghana", GI = "Gibraltar", GR = "Greece",
+  GL = "Greenland", GD = "Grenada", GP = "Guadeloupe", GU = "Guam", GT = "Guatemala", GG = "Guernsey",
+  GN = "Guinea", GW = "Guinea-Bissau", GY = "Guyana", HT = "Haiti", HM = "Heard Island and McDonald Islands",
+  VA = "Holy See (Vatican City State)", HN = "Honduras", HK = "Hong Kong", HU = "Hungary", IS = "Iceland",
+  IN = "India", ID = "Indonesia", IR = "Iran, Islamic Republic of", IQ = "Iraq", IE = "Ireland",
+  IM = "Isle of Man", IL = "Israel", IT = "Italy", JM = "Jamaica", JP = "Japan", JE = "Jersey", JO = "Jordan",
+  KZ = "Kazakhstan", KE = "Kenya", KI = "Kiribati", KP = "Korea, Democratic People's Republic of",
+  KR = "Korea, Republic of", KW = "Kuwait", KG = "Kyrgyzstan", LA = "Lao People's Democratic Republic",
+  LV = "Latvia", LB = "Lebanon", LS = "Lesotho", LR = "Liberia", LY = "Libya", LI = "Liechtenstein",
+  LT = "Lithuania", LU = "Luxembourg", MO = "Macao", MK = "Macedonia, the Former Yugoslav Republic of",
+  MG = "Madagascar", MW = "Malawi", MY = "Malaysia", MV = "Maldives", ML = "Mali", MT = "Malta",
+  MH = "Marshall Islands", MQ = "Martinique", MR = "Mauritania", MU = "Mauritius", YT = "Mayotte",
+  MX = "Mexico", FM = "Micronesia, Federated States of", MD = "Moldova, Republic of", MC = "Monaco",
+  MN = "Mongolia", ME = "Montenegro", MS = "Montserrat", MA = "Morocco", MZ = "Mozambique", MM = "Myanmar",
+  NA = "Namibia", NR = "Nauru", NP = "Nepal", NL = "Netherlands", NC = "New Caledonia", NZ = "New Zealand",
+  NI = "Nicaragua", NE = "Niger", NG = "Nigeria", NU = "Niue", NF = "Norfolk Island",
+  MP = "Northern Mariana Islands", NO = "Norway", OM = "Oman", PK = "Pakistan", PW = "Palau",
+  PS = "Palestine, State of", PA = "Panama", PG = "Papua New Guinea", PY = "Paraguay", PE = "Peru",
+  PH = "Philippines", PN = "Pitcairn", PL = "Poland", PT = "Portugal", PR = "Puerto Rico", QA = "Qatar",
+  RE = "Réunion", RO = "Romania", RU = "Russian Federation", RW = "Rwanda", BL = "Saint Barthélemy",
+  SH = "Saint Helena, Ascension and Tristan da Cunha", KN = "Saint Kitts and Nevis", LC = "Saint Lucia",
+  MF = "Saint Martin (French part)", PM = "Saint Pierre and Miquelon",
+  VC = "Saint Vincent and the Grenadines", WS = "Samoa", SM = "San Marino", ST = "Sao Tome and Principe",
+  SA = "Saudi Arabia", SN = "Senegal", RS = "Serbia", SC = "Seychelles", SL = "Sierra Leone",
+  SG = "Singapore", SX = "Sint Maarten (Dutch part)", SK = "Slovakia", SI = "Slovenia",
+  SB = "Solomon Islands", SO = "Somalia", ZA = "South Africa",
+  GS = "South Georgia and the South Sandwich Islands", SS = "South Sudan", ES = "Spain", LK = "Sri Lanka",
+  SD = "Sudan", SR = "Suriname", SJ = "Svalbard and Jan Mayen", SZ = "Swaziland", SE = "Sweden",
+  CH = "Switzerland", SY = "Syrian Arab Republic", TW = "Taiwan, Province of China", TJ = "Tajikistan",
+  TZ = "Tanzania, United Republic of", TH = "Thailand", TL = "Timor-Leste", TG = "Togo", TK = "Tokelau",
+  TO = "Tonga", TT = "Trinidad and Tobago", TN = "Tunisia", TR = "Turkey", TM = "Turkmenistan",
+  TC = "Turks and Caicos Islands", TV = "Tuvalu", UG = "Uganda", UA = "Ukraine", AE = "United Arab Emirates",
+  GB = "United Kingdom", US = "United States", UM = "United States Minor Outlying Islands", UY = "Uruguay",
+  UZ = "Uzbekistan", VU = "Vanuatu", VE = "Venezuela, Bolivarian Republic of", VN = "Viet Nam",
+  VG = "Virgin Islands, British", VI = "Virgin Islands, U.S.", WF = "Wallis and Futuna",
+  EH = "Western Sahara", YE = "Yemen", ZM = "Zambia", ZW = "Zimbabwe", AP = "Asia/Pacific Region",
+  EU = "Europe",
+}
+
+-- yt-dlp's ISO3166Utils.short2full: the country's name for its code, or nil.
+function mmrl.country_name(code)
+  if type(code) ~= "string" then return nil end
+  return COUNTRIES[code:upper()]
+end
+
+-- yt-dlp's raise_geo_restricted, as YoutubeDL reports the error: the reason, the countries
+-- where the video can be watched when the site says, and yt-dlp's advice. MMRL does not
+-- retry with an address from one of those countries, as yt-dlp does unless told not to.
+function mmrl.geo_restricted(text, video_id, options)
+  text = text or "This video is not available from your location due to geo restriction"
+  local countries = options and options.countries
+  if type(countries) == "table" and countries ~= null and #countries > 0 then
+    local names = {}
+    for i, c in ipairs(countries) do names[i] = mmrl.country_name(c) or tostring(c) end
+    text = text .. "\nThis video is available in " .. table.concat(names, ", ") .. "."
+  end
+  mmrl.fail(text .. "\nYou might want to use a VPN or a proxy server (with --proxy) to workaround.", video_id)
+end

@@ -597,6 +597,3504 @@
    ]
   },
   {
+   "site": "dailymotion",
+   "name": "video",
+   "url": "https://www.dailymotion.com/video/x5kesuj_office-christmas-party-review_news",
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x5kesuj\", \"title\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"description\": \"Office Christmas Party Review & more\", \"thumbnails\": [{\"height\": 60, \"id\": \"60\", \"url\": \"https://s1.dmcdn.net/v/AbC/x60\"}, {\"height\": 60, \"id\": \"60\", \"url\": \"https://s2.dmcdn.net/v/AbC/x60\"}, {\"height\": 120, \"id\": \"120\", \"url\": \"https://s1.dmcdn.net/v/AbC/x120\"}, {\"height\": 240, \"id\": \"240\", \"url\": \"https://s1.dmcdn.net/v/AbC/x240\"}, {\"height\": 720, \"id\": \"720\", \"url\": \"https://s2.dmcdn.net/v/AbC/x720\"}, {\"height\": 1080, \"id\": \"1080\", \"url\": \"https://s1.dmcdn.net/v/AbC/x1080\"}], \"duration\": 187, \"timestamp\": 1493651285, \"uploader\": \"Deadline\", \"uploader_id\": \"x1xm8ri\", \"age_limit\": 0, \"tags\": [\"review\", \"comedy\", \"deadline\"], \"view_count\": 12345, \"like_count\": 42, \"formats\": [{\"format_id\": \"hls-380\", \"format_index\": null, \"url\": \"https://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\", \"manifest_url\": \"https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-380 - 640x360\"}, {\"format_id\": \"hls-1080@60\", \"format_index\": null, \"url\": \"https://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\", \"manifest_url\": \"https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc\", \"tbr\": 4800.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.64002a\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080@60 - 1920x1080\"}], \"subtitles\": {\"en\": [{\"url\": \"https://static2.dmcdn.net/static/video/en.vtt\", \"ext\": \"vtt\"}, {\"url\": \"https://static2.dmcdn.net/static/video/en.srt\", \"ext\": \"srt\"}], \"fr\": [{\"url\": \"https://static2.dmcdn.net/static/video/fr.vtt\", \"ext\": \"vtt\"}]}, \"is_live\": null, \"webpage_url\": \"https://www.dailymotion.com/video/x5kesuj_office-christmas-party-review_news\", \"original_url\": \"https://www.dailymotion.com/video/x5kesuj_office-christmas-party-review_news\", \"webpage_url_basename\": \"x5kesuj_office-christmas-party-review_news\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion\", \"extractor_key\": \"Dailymotion\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://s1.dmcdn.net/v/AbC/x1080\", \"display_id\": \"x5kesuj\", \"fulltitle\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"duration_string\": \"3:07\", \"upload_date\": \"20170501\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-1080@60\", \"format_index\": null, \"url\": \"https://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\", \"manifest_url\": \"https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc\", \"tbr\": 4800.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.64002a\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080@60 - 1920x1080\", \"_filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x5kesuj].mp4\", \"filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x5kesuj].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "video with mp4 files",
+   "url": "https://www.dailymotion.com/video/x2iuewm",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x2iuewm\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x2iuewm",
+        "stats": {
+         "likes": {
+          "total": 0
+         },
+         "views": {
+          "total": 0
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x2iuewm?app=com.dailymotion.neon",
+     "json": {
+      "id": "x2iuewm",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": true,
+      "tags": null,
+      "owner": {},
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": false,
+       "data": []
+      },
+      "qualities": {
+       "380": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/H264-512x384/video/x2.mp4?auth=abc#cell=core"
+        }
+       ],
+       "1080@60": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/H264-1920x1080-60/video/x2.mp4?auth=abc"
+        }
+       ],
+       "720@60": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/video/x2-720.mp4"
+        }
+       ],
+       "x": [
+        {
+         "type": "video/mp4"
+        }
+       ]
+      },
+      "screenname": "ign"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x2iuewm\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x2iuewm?app=com.dailymotion.neon"
+    }
+   ],
+   "stdout": [
+    "[dailymotion] Extracting URL: https://www.dailymotion.com/video/x2iuewm",
+    "[dailymotion] Downloading Access Token",
+    "[dailymotion] x2iuewm: Downloading media JSON metadata",
+    "[dailymotion] x2iuewm: Downloading metadata JSON",
+    "[info] Available formats for x2iuewm:",
+    "ID           EXT RESOLUTION FPS | PROTO | VCODEC  ACODEC",
+    "---------------------------------------------------------",
+    "http-720@60  mp4 unknown     60 | https | unknown unknown",
+    "http-380     mp4 512x384        | https | unknown unknown",
+    "http-1080@60 mp4 1920x1080   60 | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "video with mp4 files json",
+   "url": "https://www.dailymotion.com/video/x2iuewm",
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x2iuewm\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": null,
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x2iuewm",
+        "stats": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x2iuewm?app=com.dailymotion.neon",
+     "json": {
+      "id": "x2iuewm",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 0,
+      "created_time": null,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": null,
+      "thumbnails": {},
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "380": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/H264-512x384/video/x2.mp4?auth=abc#cell=core"
+        }
+       ],
+       "1080@60": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/H264-1920x1080-60/video/x2.mp4?auth=abc"
+        }
+       ],
+       "720@60": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/video/x2-720.mp4"
+        }
+       ],
+       "x": [
+        {
+         "type": "video/mp4"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x2iuewm\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x2iuewm?app=com.dailymotion.neon"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x2iuewm\", \"title\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"description\": null, \"thumbnails\": [], \"timestamp\": null, \"uploader\": \"Deadline\", \"uploader_id\": \"x1xm8ri\", \"age_limit\": 0, \"tags\": [\"review\", \"comedy\", \"deadline\"], \"view_count\": null, \"like_count\": null, \"formats\": [{\"url\": \"https://www.dailymotion.com/cdn/video/x2-720.mp4\", \"format_id\": \"http-720@60\", \"fps\": 60, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"cookies\": \"ff=off; Domain=www.dailymotion.com; Path=/; client_token=tokABC123; Domain=www.dailymotion.com; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-720@60 - unknown\"}, {\"url\": \"https://www.dailymotion.com/cdn/H264-512x384/video/x2.mp4?auth=abc\", \"format_id\": \"http-380\", \"fps\": null, \"height\": 384, \"width\": 512, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"512x384\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"filesize_approx\": null, \"cookies\": \"ff=off; Domain=www.dailymotion.com; Path=/; client_token=tokABC123; Domain=www.dailymotion.com; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-380 - 512x384\"}, {\"url\": \"https://www.dailymotion.com/cdn/H264-1920x1080-60/video/x2.mp4?auth=abc\", \"format_id\": \"http-1080@60\", \"fps\": 60, \"height\": 1080, \"width\": 1920, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"cookies\": \"ff=off; Domain=www.dailymotion.com; Path=/; client_token=tokABC123; Domain=www.dailymotion.com; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1080@60 - 1920x1080\"}], \"subtitles\": {\"en\": [{\"url\": \"https://static2.dmcdn.net/static/video/en.vtt\", \"ext\": \"vtt\"}, {\"url\": \"https://static2.dmcdn.net/static/video/en.srt\", \"ext\": \"srt\"}], \"fr\": [{\"url\": \"https://static2.dmcdn.net/static/video/fr.vtt\", \"ext\": \"vtt\"}]}, \"is_live\": null, \"webpage_url\": \"https://www.dailymotion.com/video/x2iuewm\", \"original_url\": \"https://www.dailymotion.com/video/x2iuewm\", \"webpage_url_basename\": \"x2iuewm\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion\", \"extractor_key\": \"Dailymotion\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"x2iuewm\", \"fulltitle\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://www.dailymotion.com/cdn/H264-1920x1080-60/video/x2.mp4?auth=abc\", \"format_id\": \"http-1080@60\", \"fps\": 60, \"height\": 1080, \"width\": 1920, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"cookies\": \"ff=off; Domain=www.dailymotion.com; Path=/; client_token=tokABC123; Domain=www.dailymotion.com; Path=/\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1080@60 - 1920x1080\", \"_filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x2iuewm].mp4\", \"filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x2iuewm].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "video with manifest subtitles",
+   "url": "https://www.dailymotion.com/video/x5kesuj",
+   "args": [
+    "--print",
+    "%(subtitles)j"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"https://proxy-01.dailymotion.com/subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "{\"de\": [{\"url\": \"https://proxy-01.dailymotion.com/subs/de.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}], \"en\": [{\"url\": \"https://static2.dmcdn.net/static/video/en.vtt\", \"ext\": \"vtt\"}, {\"url\": \"https://static2.dmcdn.net/static/video/en.srt\", \"ext\": \"srt\"}], \"fr\": [{\"url\": \"https://static2.dmcdn.net/static/video/fr.vtt\", \"ext\": \"vtt\"}]}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "live stream",
+   "url": "https://www.dailymotion.com/video/x8live1",
+   "args": [
+    "--print",
+    "%(id)s|%(is_live)s|%(live_status)s|%(view_count)s|%(like_count)s|%(formats.:.format_id)j|%(formats.:.fps)j"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x8live1\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "Live news",
+        "geoblockedCountries": {
+         "allowed": [
+          "FR"
+         ]
+        },
+        "xid": "x8live1",
+        "audienceCount": 917,
+        "isOnAir": true
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x8live1?app=com.dailymotion.neon",
+     "json": {
+      "id": "x8live1",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x8live1.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x8live1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x8live1.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x8live1\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x8live1?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x8live1.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x8live1|True|is_live|917|NA|[\"hls-0\", \"hls-1\"]|[60.0]"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "manifest refused",
+   "url": "https://www.dailymotion.com/video/x9blocked",
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x9blocked\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x9blocked",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x9blocked?app=com.dailymotion.neon",
+     "json": {
+      "id": "x9blocked",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x9blocked"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "Forbidden",
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "status": 403
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x9blocked\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x9blocked?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [dailymotion] x9blocked: The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "dailymotion",
+   "name": "manifest refused ignored",
+   "url": "https://www.dailymotion.com/video/x9blocked",
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x9blocked\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x9blocked",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x9blocked?app=com.dailymotion.neon",
+     "json": {
+      "id": "x9blocked",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x9blocked"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "Forbidden",
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "status": 403
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x9blocked\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x9blocked?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x9blocked\", \"title\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"description\": \"Office Christmas Party Review & more\", \"thumbnails\": [{\"height\": 60, \"id\": \"60\", \"url\": \"https://s1.dmcdn.net/v/AbC/x60\"}, {\"height\": 60, \"id\": \"60\", \"url\": \"https://s2.dmcdn.net/v/AbC/x60\"}, {\"height\": 120, \"id\": \"120\", \"url\": \"https://s1.dmcdn.net/v/AbC/x120\"}, {\"height\": 240, \"id\": \"240\", \"url\": \"https://s1.dmcdn.net/v/AbC/x240\"}, {\"height\": 720, \"id\": \"720\", \"url\": \"https://s2.dmcdn.net/v/AbC/x720\"}, {\"height\": 1080, \"id\": \"1080\", \"url\": \"https://s1.dmcdn.net/v/AbC/x1080\"}], \"duration\": 187, \"timestamp\": 1493651285, \"uploader\": \"Deadline\", \"uploader_id\": \"x1xm8ri\", \"age_limit\": 0, \"tags\": [\"review\", \"comedy\", \"deadline\"], \"view_count\": 12345, \"like_count\": 42, \"formats\": [], \"subtitles\": {\"en\": [{\"url\": \"https://static2.dmcdn.net/static/video/en.vtt\", \"ext\": \"vtt\"}, {\"url\": \"https://static2.dmcdn.net/static/video/en.srt\", \"ext\": \"srt\"}], \"fr\": [{\"url\": \"https://static2.dmcdn.net/static/video/fr.vtt\", \"ext\": \"vtt\"}]}, \"is_live\": null, \"webpage_url\": \"https://www.dailymotion.com/video/x9blocked\", \"original_url\": \"https://www.dailymotion.com/video/x9blocked\", \"webpage_url_basename\": \"x9blocked\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion\", \"extractor_key\": \"Dailymotion\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://s1.dmcdn.net/v/AbC/x1080\", \"display_id\": \"x9blocked\", \"fulltitle\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"duration_string\": \"3:07\", \"upload_date\": \"20170501\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"_filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x9blocked].NA\", \"filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x9blocked].NA\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [dailymotion] The extractor is attempting impersonation, but none of these impersonate targets are available: firefox. See  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "dailymotion",
+   "name": "manifest refused with mp4 files",
+   "url": "https://www.dailymotion.com/video/x9blocked",
+   "args": [
+    "--print",
+    "%(formats.:.format_id)j"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x9blocked\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x9blocked",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x9blocked?app=com.dailymotion.neon",
+     "json": {
+      "id": "x9blocked",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x9blocked"
+        }
+       ],
+       "380": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/H264-512x384/video/x2.mp4?auth=abc#cell=core"
+        }
+       ],
+       "1080@60": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/H264-1920x1080-60/video/x2.mp4?auth=abc"
+        }
+       ],
+       "720@60": [
+        {
+         "type": "video/mp4",
+         "url": "https://www.dailymotion.com/cdn/video/x2-720.mp4"
+        }
+       ],
+       "x": [
+        {
+         "type": "video/mp4"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "Forbidden",
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "status": 403
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x9blocked\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x9blocked?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x9blocked.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "[\"http-720@60\", \"http-380\", \"http-1080@60\"]"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "geo restricted",
+   "url": "http://www.dailymotion.com/video/xhza0o",
+   "args": [
+    "-j",
+    "--no-geo-bypass"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"xhza0o\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": [
+          "FR",
+          "BE"
+         ]
+        },
+        "xid": "xhza0o",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/xhza0o?app=com.dailymotion.neon",
+     "json": {
+      "error": {
+       "code": "DM007",
+       "title": "This video is not available in your country.",
+       "raw_message": "Geo"
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"xhza0o\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/xhza0o?app=com.dailymotion.neon"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [dailymotion] xhza0o: This video is not available in your country.",
+    "This video is available in France, Belgium.",
+    "You might want to use a VPN or a proxy server (with --proxy) to workaround."
+   ]
+  },
+  {
+   "site": "dailymotion",
+   "name": "private video",
+   "url": "https://www.dailymotion.com/video/x7priv1",
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x7priv1\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x7priv1",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x7priv1?app=com.dailymotion.neon",
+     "json": {
+      "error": {
+       "code": "DM002",
+       "raw_message": "Content rejected."
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x7priv1\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x7priv1?app=com.dailymotion.neon"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [dailymotion] x7priv1: dailymotion said: Content rejected."
+   ]
+  },
+  {
+   "site": "dailymotion",
+   "name": "missing video",
+   "url": "https://www.dailymotion.com/video/x0gone1",
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x0gone1\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": null
+      },
+      "errors": [
+       {
+        "message": "Video not found",
+        "type": "not_found"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x0gone1\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [dailymotion] x0gone1: Video not found"
+   ]
+  },
+  {
+   "site": "dailymotion",
+   "name": "token refused",
+   "url": "https://www.dailymotion.com/video/x0gone1",
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "error": "invalid_client",
+      "error_description": "The client credentials are invalid"
+     },
+     "status": 400
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [dailymotion] x0gone1: The client credentials are invalid"
+   ]
+  },
+  {
+   "site": "dailymotion",
+   "name": "sign in",
+   "url": "https://www.dailymotion.com/video/x5kesuj",
+   "args": [
+    "-j",
+    "-u",
+    "me@example.com",
+    "-p",
+    "p&ss w"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=password&password=p%26ss+w&username=me%40example.com",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=password&password=p%26ss+w&username=me%40example.com"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x5kesuj\", \"title\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"description\": \"Office Christmas Party Review & more\", \"thumbnails\": [{\"height\": 60, \"id\": \"60\", \"url\": \"https://s1.dmcdn.net/v/AbC/x60\"}, {\"height\": 60, \"id\": \"60\", \"url\": \"https://s2.dmcdn.net/v/AbC/x60\"}, {\"height\": 120, \"id\": \"120\", \"url\": \"https://s1.dmcdn.net/v/AbC/x120\"}, {\"height\": 240, \"id\": \"240\", \"url\": \"https://s1.dmcdn.net/v/AbC/x240\"}, {\"height\": 720, \"id\": \"720\", \"url\": \"https://s2.dmcdn.net/v/AbC/x720\"}, {\"height\": 1080, \"id\": \"1080\", \"url\": \"https://s1.dmcdn.net/v/AbC/x1080\"}], \"duration\": 187, \"timestamp\": 1493651285, \"uploader\": \"Deadline\", \"uploader_id\": \"x1xm8ri\", \"age_limit\": 0, \"tags\": [\"review\", \"comedy\", \"deadline\"], \"view_count\": 12345, \"like_count\": 42, \"formats\": [{\"format_id\": \"hls-380\", \"format_index\": null, \"url\": \"https://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\", \"manifest_url\": \"https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-380 - 640x360\"}, {\"format_id\": \"hls-1080@60\", \"format_index\": null, \"url\": \"https://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\", \"manifest_url\": \"https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc\", \"tbr\": 4800.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.64002a\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080@60 - 1920x1080\"}], \"subtitles\": {\"en\": [{\"url\": \"https://static2.dmcdn.net/static/video/en.vtt\", \"ext\": \"vtt\"}, {\"url\": \"https://static2.dmcdn.net/static/video/en.srt\", \"ext\": \"srt\"}], \"fr\": [{\"url\": \"https://static2.dmcdn.net/static/video/fr.vtt\", \"ext\": \"vtt\"}]}, \"is_live\": null, \"webpage_url\": \"https://www.dailymotion.com/video/x5kesuj\", \"original_url\": \"https://www.dailymotion.com/video/x5kesuj\", \"webpage_url_basename\": \"x5kesuj\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion\", \"extractor_key\": \"Dailymotion\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://s1.dmcdn.net/v/AbC/x1080\", \"display_id\": \"x5kesuj\", \"fulltitle\": \"Office Christmas Party Review \\u2013 Jason Bateman\", \"duration_string\": \"3:07\", \"upload_date\": \"20170501\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-1080@60\", \"format_index\": null, \"url\": \"https://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\", \"manifest_url\": \"https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc\", \"tbr\": 4800.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.64002a\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080@60 - 1920x1080\", \"_filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x5kesuj].mp4\", \"filename\": \"Office Christmas Party Review \\u2013 Jason Bateman [x5kesuj].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "video password",
+   "url": "https://www.dailymotion.com/video/x5kesuj",
+   "args": [
+    "--print",
+    "id",
+    "--video-password",
+    "se\"cret"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\", password: \\\"se\\\"cret\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\", password: \\\"se\\\"cret\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x5kesuj"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "player url",
+   "url": "https://geo.dailymotion.com/player.html?video=x89eyek&mute=true",
+   "args": [
+    "--print",
+    "%(id)s|%(webpage_url)s|%(extractor)s"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x89eyek\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x89eyek",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x89eyek?app=com.dailymotion.neon",
+     "json": {
+      "id": "x89eyek",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x89eyek.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x89eyek"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x89eyek.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x89eyek\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x89eyek?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x89eyek.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x89eyek|https://geo.dailymotion.com/player.html?video=x89eyek&mute=true|dailymotion"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "short url",
+   "url": "https://dai.ly/x5kesuj",
+   "args": [
+    "--print",
+    "%(id)s|%(title)s"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x5kesuj|Office Christmas Party Review – Jason Bateman"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "embed url",
+   "url": "https://www.dailymotion.com/embed/video/x5kesuj?autoplay=1",
+   "args": [
+    "--print",
+    "id"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x5kesuj"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "lequipe url",
+   "url": "https://www.lequipe.fr/video/x791mem",
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x791mem\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x791mem",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x791mem?app=com.dailymotion.neon",
+     "json": {
+      "id": "x791mem",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x791mem.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x791mem"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x791mem.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x791mem\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x791mem?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x791mem.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x791mem|dailymotion"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "video in playlist",
+   "url": "https://www.dailymotion.com/video/x5kesuj?playlist=x6hynp",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "collection": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xv0000",
+            "url": "https://www.dailymotion.com/video/xv0000"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0001",
+            "url": "https://www.dailymotion.com/video/xv0001"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0002",
+            "url": "https://www.dailymotion.com/video/xv0002"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x6hynp\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Dailymotion\", \"id\": \"xv0000\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0000\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0001\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0001\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0002\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0002\", \"__x_forwarded_for_ip\": null}], \"original_url\": \"https://www.dailymotion.com/video/x5kesuj?playlist=x6hynp\", \"webpage_url\": \"http://www.dailymotion.com/playlist/x6hynp\", \"webpage_url_basename\": \"x6hynp\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:playlist\", \"extractor_key\": \"DailymotionPlaylist\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "video in playlist no playlist",
+   "url": "https://www.dailymotion.com/video/x5kesuj?playlist=x6hynp",
+   "args": [
+    "--no-playlist",
+    "--print",
+    "id"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "media": {
+        "description": "<p>Office Christmas Party Review &amp; more</p>",
+        "geoblockedCountries": {
+         "allowed": null
+        },
+        "xid": "x5kesuj",
+        "stats": {
+         "likes": {
+          "total": 42
+         },
+         "views": {
+          "total": 12345
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon",
+     "json": {
+      "id": "x5kesuj",
+      "title": "Office Christmas Party Review – Jason Bateman",
+      "duration": 187,
+      "created_time": 1493651285,
+      "explicit": false,
+      "tags": [
+       "review",
+       "comedy",
+       "deadline"
+      ],
+      "owner": {
+       "id": "x1xm8ri",
+       "screenname": "Deadline",
+       "username": "deadline"
+      },
+      "posters": {
+       "60": "https://s1.dmcdn.net/v/AbC/x60",
+       "120": "https://s1.dmcdn.net/v/AbC/x120",
+       "240": "https://s1.dmcdn.net/v/AbC/x240",
+       "1080": "https://s1.dmcdn.net/v/AbC/x1080",
+       "bad": "not a url"
+      },
+      "thumbnails": {
+       "60": "https://s2.dmcdn.net/v/AbC/x60",
+       "720": "https://s2.dmcdn.net/v/AbC/x720",
+       "x": null
+      },
+      "subtitles": {
+       "enable": true,
+       "data": {
+        "en": {
+         "label": "English",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/en.vtt",
+          "https://static2.dmcdn.net/static/video/en.srt"
+         ]
+        },
+        "fr": {
+         "label": "Français",
+         "urls": [
+          "https://static2.dmcdn.net/static/video/fr.vtt"
+         ]
+        }
+       }
+      },
+      "qualities": {
+       "auto": [
+        {
+         "type": "application/x-mpegURL",
+         "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+        },
+        {
+         "type": "application/vnd.lumberjack.manifest",
+         "url": "https://www.dailymotion.com/cdn/lumberjack/x5kesuj"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",NAME=\"380\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=4800000,RESOLUTION=1920x1080,FRAME-RATE=60.000,CODECS=\"avc1.64002a,mp4a.40.2\",NAME=\"1080@60\"\nhttps://proxy-01.dailymotion.com/sec(abc)/frag(1)/video/1080.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  media(xid: \\\"x5kesuj\\\") {\\n    ... on Video {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      stats {\\n        likes {\\n          total\\n        }\\n        views {\\n          total\\n        }\\n      }\\n    }\\n    ... on Live {\\n      description\\n      geoblockedCountries {\\n        allowed\\n      }\\n      xid\\n      audienceCount\\n      isOnAir\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/player/metadata/video/x5kesuj?app=com.dailymotion.neon"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.dailymotion.com/cdn/manifest/video/x5kesuj.m3u8?sec=SEC&dmTs=123&dmV1st=abc"
+    }
+   ],
+   "stdout": [
+    "x5kesuj"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "player playlist url",
+   "url": "https://www.dailymotion.com/player.html?playlist=x6hynp",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "collection": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xv0000",
+            "url": "https://www.dailymotion.com/video/xv0000"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0001",
+            "url": "https://www.dailymotion.com/video/xv0001"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x6hynp\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Dailymotion\", \"id\": \"xv0000\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0000\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0001\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0001\", \"__x_forwarded_for_ip\": null}], \"original_url\": \"https://www.dailymotion.com/player.html?playlist=x6hynp\", \"webpage_url\": \"http://www.dailymotion.com/playlist/x6hynp\", \"webpage_url_basename\": \"x6hynp\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:playlist\", \"extractor_key\": \"DailymotionPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "playlist two pages",
+   "url": "https://www.dailymotion.com/playlist/x6hynp_some-name",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "collection": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xv0000",
+            "url": "https://www.dailymotion.com/video/xv0000"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0001",
+            "url": "https://www.dailymotion.com/video/xv0001"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0002",
+            "url": "https://www.dailymotion.com/video/xv0002"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0003",
+            "url": "https://www.dailymotion.com/video/xv0003"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0004",
+            "url": "https://www.dailymotion.com/video/xv0004"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0005",
+            "url": "https://www.dailymotion.com/video/xv0005"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0006",
+            "url": "https://www.dailymotion.com/video/xv0006"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0007",
+            "url": "https://www.dailymotion.com/video/xv0007"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0008",
+            "url": "https://www.dailymotion.com/video/xv0008"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0009",
+            "url": "https://www.dailymotion.com/video/xv0009"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0010",
+            "url": "https://www.dailymotion.com/video/xv0010"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0011",
+            "url": "https://www.dailymotion.com/video/xv0011"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0012",
+            "url": "https://www.dailymotion.com/video/xv0012"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0013",
+            "url": "https://www.dailymotion.com/video/xv0013"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0014",
+            "url": "https://www.dailymotion.com/video/xv0014"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0015",
+            "url": "https://www.dailymotion.com/video/xv0015"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0016",
+            "url": "https://www.dailymotion.com/video/xv0016"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0017",
+            "url": "https://www.dailymotion.com/video/xv0017"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0018",
+            "url": "https://www.dailymotion.com/video/xv0018"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0019",
+            "url": "https://www.dailymotion.com/video/xv0019"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0020",
+            "url": "https://www.dailymotion.com/video/xv0020"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0021",
+            "url": "https://www.dailymotion.com/video/xv0021"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0022",
+            "url": "https://www.dailymotion.com/video/xv0022"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0023",
+            "url": "https://www.dailymotion.com/video/xv0023"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0024",
+            "url": "https://www.dailymotion.com/video/xv0024"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0025",
+            "url": "https://www.dailymotion.com/video/xv0025"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0026",
+            "url": "https://www.dailymotion.com/video/xv0026"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0027",
+            "url": "https://www.dailymotion.com/video/xv0027"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0028",
+            "url": "https://www.dailymotion.com/video/xv0028"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0029",
+            "url": "https://www.dailymotion.com/video/xv0029"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0030",
+            "url": "https://www.dailymotion.com/video/xv0030"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0031",
+            "url": "https://www.dailymotion.com/video/xv0031"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0032",
+            "url": "https://www.dailymotion.com/video/xv0032"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0033",
+            "url": "https://www.dailymotion.com/video/xv0033"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0034",
+            "url": "https://www.dailymotion.com/video/xv0034"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0035",
+            "url": "https://www.dailymotion.com/video/xv0035"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0036",
+            "url": "https://www.dailymotion.com/video/xv0036"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0037",
+            "url": "https://www.dailymotion.com/video/xv0037"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0038",
+            "url": "https://www.dailymotion.com/video/xv0038"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0039",
+            "url": "https://www.dailymotion.com/video/xv0039"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0040",
+            "url": "https://www.dailymotion.com/video/xv0040"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0041",
+            "url": "https://www.dailymotion.com/video/xv0041"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0042",
+            "url": "https://www.dailymotion.com/video/xv0042"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0043",
+            "url": "https://www.dailymotion.com/video/xv0043"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0044",
+            "url": "https://www.dailymotion.com/video/xv0044"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0045",
+            "url": "https://www.dailymotion.com/video/xv0045"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0046",
+            "url": "https://www.dailymotion.com/video/xv0046"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0047",
+            "url": "https://www.dailymotion.com/video/xv0047"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0048",
+            "url": "https://www.dailymotion.com/video/xv0048"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0049",
+            "url": "https://www.dailymotion.com/video/xv0049"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0050",
+            "url": "https://www.dailymotion.com/video/xv0050"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0051",
+            "url": "https://www.dailymotion.com/video/xv0051"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0052",
+            "url": "https://www.dailymotion.com/video/xv0052"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0053",
+            "url": "https://www.dailymotion.com/video/xv0053"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0054",
+            "url": "https://www.dailymotion.com/video/xv0054"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0055",
+            "url": "https://www.dailymotion.com/video/xv0055"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0056",
+            "url": "https://www.dailymotion.com/video/xv0056"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0057",
+            "url": "https://www.dailymotion.com/video/xv0057"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0058",
+            "url": "https://www.dailymotion.com/video/xv0058"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0059",
+            "url": "https://www.dailymotion.com/video/xv0059"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0060",
+            "url": "https://www.dailymotion.com/video/xv0060"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0061",
+            "url": "https://www.dailymotion.com/video/xv0061"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0062",
+            "url": "https://www.dailymotion.com/video/xv0062"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0063",
+            "url": "https://www.dailymotion.com/video/xv0063"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0064",
+            "url": "https://www.dailymotion.com/video/xv0064"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0065",
+            "url": "https://www.dailymotion.com/video/xv0065"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0066",
+            "url": "https://www.dailymotion.com/video/xv0066"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0067",
+            "url": "https://www.dailymotion.com/video/xv0067"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0068",
+            "url": "https://www.dailymotion.com/video/xv0068"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0069",
+            "url": "https://www.dailymotion.com/video/xv0069"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0070",
+            "url": "https://www.dailymotion.com/video/xv0070"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0071",
+            "url": "https://www.dailymotion.com/video/xv0071"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0072",
+            "url": "https://www.dailymotion.com/video/xv0072"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0073",
+            "url": "https://www.dailymotion.com/video/xv0073"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0074",
+            "url": "https://www.dailymotion.com/video/xv0074"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0075",
+            "url": "https://www.dailymotion.com/video/xv0075"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0076",
+            "url": "https://www.dailymotion.com/video/xv0076"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0077",
+            "url": "https://www.dailymotion.com/video/xv0077"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0078",
+            "url": "https://www.dailymotion.com/video/xv0078"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0079",
+            "url": "https://www.dailymotion.com/video/xv0079"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0080",
+            "url": "https://www.dailymotion.com/video/xv0080"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0081",
+            "url": "https://www.dailymotion.com/video/xv0081"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0082",
+            "url": "https://www.dailymotion.com/video/xv0082"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0083",
+            "url": "https://www.dailymotion.com/video/xv0083"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0084",
+            "url": "https://www.dailymotion.com/video/xv0084"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0085",
+            "url": "https://www.dailymotion.com/video/xv0085"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0086",
+            "url": "https://www.dailymotion.com/video/xv0086"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0087",
+            "url": "https://www.dailymotion.com/video/xv0087"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0088",
+            "url": "https://www.dailymotion.com/video/xv0088"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0089",
+            "url": "https://www.dailymotion.com/video/xv0089"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0090",
+            "url": "https://www.dailymotion.com/video/xv0090"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0091",
+            "url": "https://www.dailymotion.com/video/xv0091"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0092",
+            "url": "https://www.dailymotion.com/video/xv0092"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0093",
+            "url": "https://www.dailymotion.com/video/xv0093"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0094",
+            "url": "https://www.dailymotion.com/video/xv0094"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0095",
+            "url": "https://www.dailymotion.com/video/xv0095"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0096",
+            "url": "https://www.dailymotion.com/video/xv0096"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0097",
+            "url": "https://www.dailymotion.com/video/xv0097"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0098",
+            "url": "https://www.dailymotion.com/video/xv0098"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0099",
+            "url": "https://www.dailymotion.com/video/xv0099"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 2) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "collection": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xv0100",
+            "url": "https://www.dailymotion.com/video/xv0100"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0101",
+            "url": "https://www.dailymotion.com/video/xv0101"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0102",
+            "url": "https://www.dailymotion.com/video/xv0102"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  collection(xid: \\\"x6hynp\\\") {\\n    videos(allowExplicit: true, first: 100, page: 2) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x6hynp\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Dailymotion\", \"id\": \"xv0000\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0000\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0001\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0001\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0002\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0002\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0003\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0003\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0004\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0004\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0005\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0005\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0006\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0006\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0007\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0007\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0008\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0008\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0009\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0009\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0010\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0010\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0011\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0011\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0012\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0012\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0013\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0013\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0014\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0014\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0015\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0015\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0016\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0016\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0017\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0017\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0018\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0018\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0019\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0019\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0020\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0020\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0021\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0021\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0022\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0022\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0023\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0023\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0024\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0024\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0025\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0025\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0026\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0026\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0027\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0027\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0028\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0028\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0029\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0029\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0030\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0030\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0031\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0031\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0032\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0032\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0033\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0033\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0034\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0034\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0035\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0035\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0036\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0036\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0037\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0037\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0038\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0038\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0039\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0039\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0040\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0040\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0041\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0041\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0042\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0042\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0043\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0043\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0044\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0044\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0045\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0045\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0046\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0046\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0047\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0047\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0048\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0048\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0049\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0049\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0050\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0050\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0051\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0051\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0052\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0052\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0053\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0053\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0054\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0054\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0055\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0055\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0056\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0056\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0057\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0057\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0058\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0058\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0059\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0059\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0060\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0060\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0061\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0061\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0062\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0062\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0063\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0063\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0064\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0064\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0065\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0065\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0066\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0066\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0067\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0067\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0068\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0068\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0069\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0069\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0070\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0070\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0071\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0071\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0072\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0072\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0073\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0073\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0074\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0074\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0075\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0075\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0076\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0076\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0077\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0077\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0078\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0078\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0079\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0079\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0080\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0080\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0081\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0081\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0082\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0082\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0083\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0083\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0084\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0084\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0085\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0085\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0086\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0086\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0087\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0087\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0088\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0088\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0089\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0089\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0090\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0090\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0091\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0091\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0092\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0092\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0093\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0093\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0094\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0094\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0095\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0095\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0096\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0096\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0097\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0097\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0098\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0098\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0099\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0099\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0100\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0100\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0101\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0101\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0102\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0102\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.dailymotion.com/playlist/x6hynp_some-name\", \"original_url\": \"https://www.dailymotion.com/playlist/x6hynp_some-name\", \"webpage_url_basename\": \"x6hynp_some-name\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:playlist\", \"extractor_key\": \"DailymotionPlaylist\", \"release_year\": null, \"playlist_count\": 103, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "user",
+   "url": "https://www.dailymotion.com/user/nqtv",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  channel(xid: \\\"nqtv\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "channel": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xv0000",
+            "url": "https://www.dailymotion.com/video/xv0000"
+           }
+          },
+          {
+           "node": {
+            "xid": "xv0001",
+            "url": "https://www.dailymotion.com/video/xv0001"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  channel(xid: \\\"nqtv\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nqtv\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Dailymotion\", \"id\": \"xv0000\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0000\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xv0001\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0001\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.dailymotion.com/user/nqtv\", \"original_url\": \"https://www.dailymotion.com/user/nqtv\", \"webpage_url_basename\": \"nqtv\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:user\", \"extractor_key\": \"DailymotionUser\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "channel without videos",
+   "url": "https://www.dailymotion.com/emptychan",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  channel(xid: \\\"emptychan\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "channel": {
+        "videos": {
+         "edges": []
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  channel(xid: \\\"emptychan\\\") {\\n    videos(allowExplicit: true, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"emptychan\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://www.dailymotion.com/emptychan\", \"original_url\": \"https://www.dailymotion.com/emptychan\", \"webpage_url_basename\": \"emptychan\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:user\", \"extractor_key\": \"DailymotionUser\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "user under age limit",
+   "url": "https://www.dailymotion.com/user/nqtv",
+   "args": [
+    "--flat-playlist",
+    "-J",
+    "--age-limit",
+    "16"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n  channel(xid: \\\"nqtv\\\") {\\n    videos(allowExplicit: false, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}",
+     "json": {
+      "data": {
+       "channel": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xv0000",
+            "url": "https://www.dailymotion.com/video/xv0000"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"query\": \"{\\n  channel(xid: \\\"nqtv\\\") {\\n    videos(allowExplicit: false, first: 100, page: 1) {\\n      edges {\\n        node {\\n          xid\\n          url\\n        }\\n      }\\n    }\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nqtv\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Dailymotion\", \"id\": \"xv0000\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xv0000\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.dailymotion.com/user/nqtv\", \"original_url\": \"https://www.dailymotion.com/user/nqtv\", \"webpage_url_basename\": \"nqtv\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:user\", \"extractor_key\": \"DailymotionUser\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dailymotion",
+   "name": "search",
+   "url": "https://www.dailymotion.com/search/king%20of%20turtles/videos",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "method": "POST",
+     "request_body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials",
+     "json": {
+      "access_token": "tokABC123",
+      "token_type": "Bearer",
+      "expires_in": 36000
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"operationName\": \"SEARCH_QUERY\", \"query\": \"query SEARCH_QUERY( $query: String! $page: Int $limit: Int ) { search { videos( query: $query first: $limit page: $page ) { edges { node { xid } } } } } \", \"variables\": {\"limit\": 20, \"page\": 1, \"query\": \"king of turtles\"}}",
+     "json": {
+      "data": {
+       "search": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xs00"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs01"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs02"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs03"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs04"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs05"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs06"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs07"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs08"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs09"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs10"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs11"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs12"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs13"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs14"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs15"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs16"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs17"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs18"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs19"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://graphql.api.dailymotion.com/",
+     "method": "POST",
+     "request_body": "{\"operationName\": \"SEARCH_QUERY\", \"query\": \"query SEARCH_QUERY( $query: String! $page: Int $limit: Int ) { search { videos( query: $query first: $limit page: $page ) { edges { node { xid } } } } } \", \"variables\": {\"limit\": 20, \"page\": 2, \"query\": \"king of turtles\"}}",
+     "json": {
+      "data": {
+       "search": {
+        "videos": {
+         "edges": [
+          {
+           "node": {
+            "xid": "xs20"
+           }
+          },
+          {
+           "node": {
+            "xid": "xs21"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/oauth/token",
+     "body": "client_id=f1a362d288c1b98099c7&client_secret=eea605b96e01c796ff369935357eca920c5da4c5&grant_type=client_credentials"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"operationName\": \"SEARCH_QUERY\", \"query\": \"query SEARCH_QUERY( $query: String! $page: Int $limit: Int ) { search { videos( query: $query first: $limit page: $page ) { edges { node { xid } } } } } \", \"variables\": {\"limit\": 20, \"page\": 1, \"query\": \"king of turtles\"}}"
+    },
+    {
+     "method": "POST",
+     "url": "https://graphql.api.dailymotion.com/",
+     "body": "{\"operationName\": \"SEARCH_QUERY\", \"query\": \"query SEARCH_QUERY( $query: String! $page: Int $limit: Int ) { search { videos( query: $query first: $limit page: $page ) { edges { node { xid } } } } } \", \"variables\": {\"limit\": 20, \"page\": 2, \"query\": \"king of turtles\"}}"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"king of turtles\", \"title\": \"king of turtles\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Dailymotion\", \"id\": \"xs00\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs00\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs01\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs01\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs02\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs02\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs03\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs03\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs04\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs04\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs05\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs05\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs06\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs06\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs07\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs07\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs08\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs08\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs09\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs09\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs10\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs10\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs11\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs11\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs12\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs12\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs13\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs13\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs14\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs14\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs15\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs15\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs16\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs16\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs17\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs17\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs18\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs18\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs19\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs19\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs20\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs20\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Dailymotion\", \"id\": \"xs21\", \"_type\": \"url\", \"url\": \"https://www.dailymotion.com/video/xs21\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.dailymotion.com/search/king%20of%20turtles/videos\", \"original_url\": \"https://www.dailymotion.com/search/king%20of%20turtles/videos\", \"webpage_url_basename\": \"videos\", \"webpage_url_domain\": \"dailymotion.com\", \"extractor\": \"dailymotion:search\", \"extractor_key\": \"DailymotionSearch\", \"release_year\": null, \"playlist_count\": 22, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
    "site": "imgur",
    "name": "video with sound",
    "url": "https://imgur.com/A61SaA1",

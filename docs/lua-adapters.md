@@ -112,14 +112,14 @@ Each entry in `media`:
 | --- | --- | --- |
 | `kind` | string | `"video"`, `"audio"` or `"image"` |
 | `url` | string | Absolute `http` or `https` URL. Use `mmrl.resolve_url` for relative links. |
-| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. Formats that end up with the same id, given or numbered, become `<id>-0`, `<id>-1` and so on, in that order, as in yt-dlp. An id that is a common extension, such as `mp4`, other than the format's own `ext` gets an `f` in front (`fmp4`), so `-f` does not read it as an extension. |
+| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`, `@`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. Formats that end up with the same id, given or numbered, become `<id>-0`, `<id>-1` and so on, in that order, as in yt-dlp. An id that is a common extension, such as `mp4`, other than the format's own `ext` gets an `f` in front (`fmp4`), so `-f` does not read it as an extension. |
 | `ext` | string, optional | File extension without the dot, letters and digits only. MMRL lowercases it. |
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels |
 | `bitrate_kbps` | number, optional | Kilobits per second |
 | `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest, `"ism"` for Smooth Streaming. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
 | `vcodec`, `acodec` | string, optional | Codec names such as `"avc1.64001F"` or `"mp4a.40.2"`, or `"none"` when the stream has no video or no audio |
-| `fps` | number, optional | Frames per second |
+| `fps` | number, optional | Frames per second. A float, such as `60.0`, is kept a float in yt-dlp's output, as its m3u8 parser gives it; a whole number given as an integer is written as one. |
 | `abr_kbps`, `vbr_kbps` | number, optional | Audio and video bitrates; `bitrate_kbps` is the total |
 | `asr` | integer, optional | Audio sample rate in Hz |
 | `audio_channels` | integer, optional | |
@@ -255,6 +255,12 @@ MMRL adds a global `mmrl` table:
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
 | `mmrl.twofactor([note])` | The two-factor code: the host's (`--twofactor`), or else the host asks the user "Type `note` and press [Return]: ". The note is "two-factor verification code" by default. Raises an error if there is no way to ask. |
 | `mmrl.video_password()` | The host's video password (`--video-password`), or `nil`. |
+| `mmrl.no_playlist()` | True when the host asks for just the video of a URL that names both a video and its playlist (`--no-playlist`). |
+| `mmrl.yes_playlist(playlist_id, video_id [, options])` | yt-dlp's `_yes_playlist`: true when the adapter should give the playlist, false for just the video, and shows yt-dlp's note on which it does ("Downloading just the video ... because of --no-playlist" or "Downloading playlist ... - add --no-playlist to download just the video ..."). `options.playlist_label` and `options.video_label` change the words "playlist" and "video". Pass `true` for an id to leave it out of the note. |
+| `mmrl.age_limit()` | The viewer's age the host set (`--age-limit`), or `nil` for no limit. |
+| `mmrl.age_restricted(content_limit)` | yt-dlp's `_is_age_restricted`: true when content meant for `content_limit` and up is above the host's age limit. False with no limit or no `content_limit`. |
+| `mmrl.country_name(code)` | The English name of an ISO 3166 two-letter country code, from yt-dlp's table, or `nil`. |
+| `mmrl.geo_restricted(text [, video_id [, options]])` | Stops the discovery as yt-dlp's `raise_geo_restricted` does with `--no-geo-bypass`: `text`, then "This video is available in ..." for `options.countries` (two-letter codes) and the note to use a VPN or a proxy. mmrl never fakes the viewer's address to get around the block. |
 | `mmrl.login_hint([method])` | yt-dlp's hint on how to give an account, for error messages: `any`, `password`, `cookies`, `session_cookies` or `none`. The default is `any` for an adapter that can sign in and `cookies` for one that can't. |
 | `mmrl.null` | A value that stands for JSON `null`. |
 

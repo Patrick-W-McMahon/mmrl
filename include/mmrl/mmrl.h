@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 24u
+#define MMRL_ABI_VERSION 25u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -165,6 +165,12 @@ typedef struct mmrl_config {
                                     still processing, for example), it warns and returns the video instead of
                                     failing with MMRL_ERR_NO_MEDIA, as yt-dlp's --ignore-no-formats-error. Such a
                                     video is a result only with keep_videos_without_media. */
+
+    /* Added in ABI 25. */
+    int no_playlist; /* Nonzero: a URL that names both a video and the playlist it is in gives just the video, as
+                        yt-dlp's --no-playlist. Off, adapters give the playlist and say so. */
+    int age_limit;   /* The viewer's age, for adapters that ask a site to hide what is not suitable for it, as
+                        yt-dlp's --age-limit. -1, which mmrl_config_init sets, means no limit. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

@@ -1329,6 +1329,25 @@ int host_video_password(lua_State *L) {
     return 1;
 }
 
+/* mmrl.no_playlist() -> whether the host asked for just the video of a URL that also names a playlist (yt-dlp's
+   noplaylist). mmrl.yes_playlist builds on it. */
+int host_no_playlist(lua_State *L) {
+    DiscoverContext &context = running_context(L, "no_playlist");
+    lua_pushboolean(L, context.no_playlist ? 1 : 0);
+    return 1;
+}
+
+/* mmrl.age_limit() -> the viewer's age the host set (yt-dlp's age_limit), or nil for none. */
+int host_age_limit(lua_State *L) {
+    DiscoverContext &context = running_context(L, "age_limit");
+    if (context.age_limit) {
+        lua_pushinteger(L, *context.age_limit);
+    } else {
+        lua_pushnil(L);
+    }
+    return 1;
+}
+
 /* mmrl.login_hint([method]) -> yt-dlp's hint on how to sign in, for error messages. */
 int host_login_hint(lua_State *L) {
     std::optional<std::string> method = opt_arg(L, 1);
@@ -1428,6 +1447,8 @@ void open_sandbox(lua_State *L) {
         {"login_info", host_login_info},
         {"twofactor", host_twofactor},
         {"video_password", host_video_password},
+        {"no_playlist", host_no_playlist},
+        {"age_limit", host_age_limit},
         {"login_hint", host_login_hint},
         {nullptr, nullptr},
     };

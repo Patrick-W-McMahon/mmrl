@@ -486,6 +486,22 @@ Known differences from yt-dlp:
 - A Rumble thumbnail with no address is left out. yt-dlp keeps it with only its size.
 - Rumble players embedded on other sites are not found yet: that needs embed detection in the generic adapter.
 
+#### 9k. Dailymotion adapters (done)
+
+- Adapters for Dailymotion, written after yt-dlp's `dailymotion.py`: videos (including `dai.ly`, player, embed and lequipe.fr links) read from Dailymotion's GraphQL and player metadata APIs, with HLS and MP4 formats, subtitles, thumbnails, the live state, counts and the family filter; playlists, user channels and search results as paged playlists. Signing in uses the account's username and password, as yt-dlp does, and a video password is passed to the API.
+- A video link that also names a playlist gives the playlist, as yt-dlp does, and just the video with `--no-playlist`.
+- Adapters gain `mmrl.no_playlist`, `mmrl.yes_playlist`, `mmrl.age_limit`, `mmrl.age_restricted`, `mmrl.country_name` and `mmrl.geo_restricted`. In the C API (ABI 25): `no_playlist` and `age_limit` in `mmrl_config`, which the CLI sets for `--no-playlist` and `--age-limit`.
+- Format ids may now hold `@`, as Dailymotion's `hls-1080@60`. A frame rate an adapter gives as a float, as an HLS manifest's `FRAME-RATE`, is now written as `60.0`, as yt-dlp writes it.
+- Checked by replay against yt-dlp 2026.12.12 on 26 Dailymotion cases (`tests/fixtures/sites/dailymotion.json`). All 105 site cases match.
+
+Known differences from yt-dlp:
+
+- When Dailymotion refuses the HLS manifest, yt-dlp retries it with randomized headers and then by impersonating Chrome and Firefox. mmrl does not try to get around a site's blocking, so it reports the same error yt-dlp gives when no impersonation is available. Its first note reads "Downloading m3u8 information" without yt-dlp's "with randomized headers".
+- A geo-blocked video is reported as yt-dlp reports it with `--no-geo-bypass`. mmrl never sends a made-up address to get around the block.
+- A video whose metadata says it is not live shows `is_live` as unknown, where yt-dlp shows false.
+- Dailymotion's host list is a fixed set of its country domains, where yt-dlp matches any two- or three-letter one.
+- As with Rumble, playlist pages are read before the playlist is listed, so a page that fails ends the discovery.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
