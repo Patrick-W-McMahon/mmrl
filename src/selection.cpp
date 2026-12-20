@@ -373,6 +373,7 @@ std::unique_ptr<mmrl_result> check_all_formats(mmrl_instance &instance, const mm
     auto out = std::make_unique<mmrl_result>();
     out->kind = result.kind;
     out->adapter = result.adapter;
+    out->adapter_key = result.adapter_key;
     out->url = result.url;
     out->info = result.info;
     out->candidates = result.candidates;

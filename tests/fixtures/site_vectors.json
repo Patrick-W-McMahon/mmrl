@@ -1,0 +1,412 @@
+{
+ "yt_dlp_version": "2026.12.12",
+ "cases": [
+  {
+   "site": "streamable",
+   "name": "video",
+   "url": "https://streamable.com/dnd1",
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol",
+      "reddit_title": null,
+      "description": "",
+      "thumbnail_url": "//cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x",
+      "owner": {
+       "user_name": "teabaker"
+      },
+      "date_added": 1454964157.35115,
+      "duration": 61.516,
+      "plays": 98765,
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       },
+       "mp4-mobile": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b",
+        "width": 640,
+        "height": 360,
+        "size": 2371234,
+        "framerate": 30,
+        "bitrate": 301234.5,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"dnd1\", \"title\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol\", \"description\": \"\", \"thumbnail\": \"https://cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x\", \"uploader\": \"teabaker\", \"timestamp\": 1454964157.35115, \"duration\": 61.516, \"view_count\": 98765, \"formats\": [{\"format_id\": \"mp4-mobile\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b\", \"width\": 640, \"height\": 360, \"filesize\": 2371234, \"fps\": 30, \"vbr\": 301.2345, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-mobile - 640x360\"}, {\"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a\", \"width\": 1280, \"height\": 720, \"filesize\": 6871234, \"fps\": 30, \"vbr\": 880.432, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\"}], \"webpage_url\": \"https://streamable.com/dnd1\", \"original_url\": \"https://streamable.com/dnd1\", \"webpage_url_basename\": \"dnd1\", \"webpage_url_domain\": \"streamable.com\", \"extractor\": \"Streamable\", \"extractor_key\": \"Streamable\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x\", \"id\": \"0\"}], \"display_id\": \"dnd1\", \"fulltitle\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol\", \"duration_string\": \"1:01\", \"upload_date\": \"20160208\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a\", \"width\": 1280, \"height\": 720, \"filesize\": 6871234, \"fps\": 30, \"vbr\": 880.432, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\", \"_filename\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol [dnd1].mp4\", \"filename\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol [dnd1].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streamable",
+   "name": "older video",
+   "url": "https://streamable.com/moo",
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/moo",
+     "json": {
+      "status": 2,
+      "title": "Old title",
+      "reddit_title": "\"Please don't eat me!\"",
+      "thumbnail_url": "https://cdn-cf-east.streamable.com/image/moo.jpg",
+      "owner": {},
+      "date_added": 1426115495,
+      "duration": 12,
+      "plays": "431",
+      "files": {
+       "mp4": {
+        "url": "https://cdn-cf-east.streamable.com/video/mp4/moo.mp4",
+        "width": null,
+        "height": null,
+        "size": null,
+        "framerate": null,
+        "bitrate": null,
+        "input_metadata": null
+       },
+       "webm": {
+        "url": null
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/moo"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"moo\", \"title\": \"\\\"Please don't eat me!\\\"\", \"description\": null, \"thumbnail\": \"https://cdn-cf-east.streamable.com/image/moo.jpg\", \"uploader\": null, \"timestamp\": 1426115495.0, \"duration\": 12.0, \"view_count\": 431, \"formats\": [{\"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/moo.mp4\", \"width\": null, \"height\": null, \"filesize\": null, \"fps\": null, \"vbr\": null, \"vcodec\": null, \"acodec\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - unknown\"}], \"webpage_url\": \"https://streamable.com/moo\", \"original_url\": \"https://streamable.com/moo\", \"webpage_url_basename\": \"moo\", \"webpage_url_domain\": \"streamable.com\", \"extractor\": \"Streamable\", \"extractor_key\": \"Streamable\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn-cf-east.streamable.com/image/moo.jpg\", \"id\": \"0\"}], \"display_id\": \"moo\", \"fulltitle\": \"\\\"Please don't eat me!\\\"\", \"duration_string\": \"12\", \"upload_date\": \"20150311\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/moo.mp4\", \"width\": null, \"height\": null, \"filesize\": null, \"fps\": null, \"vbr\": null, \"vcodec\": null, \"acodec\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - unknown\", \"_filename\": \"\\uff02Please don't eat me!\\uff02 [moo].mp4\", \"filename\": \"\\uff02Please don't eat me!\\uff02 [moo].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streamable",
+   "name": "embed link",
+   "url": "https://streamable.com/e/dnd1",
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol",
+      "reddit_title": null,
+      "description": "",
+      "thumbnail_url": "//cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x",
+      "owner": {
+       "user_name": "teabaker"
+      },
+      "date_added": 1454964157.35115,
+      "duration": 61.516,
+      "plays": 98765,
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       },
+       "mp4-mobile": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b",
+        "width": 640,
+        "height": 360,
+        "size": 2371234,
+        "framerate": 30,
+        "bitrate": 301234.5,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"dnd1\", \"title\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol\", \"description\": \"\", \"thumbnail\": \"https://cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x\", \"uploader\": \"teabaker\", \"timestamp\": 1454964157.35115, \"duration\": 61.516, \"view_count\": 98765, \"formats\": [{\"format_id\": \"mp4-mobile\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b\", \"width\": 640, \"height\": 360, \"filesize\": 2371234, \"fps\": 30, \"vbr\": 301.2345, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-mobile - 640x360\"}, {\"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a\", \"width\": 1280, \"height\": 720, \"filesize\": 6871234, \"fps\": 30, \"vbr\": 880.432, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\"}], \"webpage_url\": \"https://streamable.com/e/dnd1\", \"original_url\": \"https://streamable.com/e/dnd1\", \"webpage_url_basename\": \"dnd1\", \"webpage_url_domain\": \"streamable.com\", \"extractor\": \"Streamable\", \"extractor_key\": \"Streamable\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x\", \"id\": \"0\"}], \"display_id\": \"dnd1\", \"fulltitle\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol\", \"duration_string\": \"1:01\", \"upload_date\": \"20160208\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a\", \"width\": 1280, \"height\": 720, \"filesize\": 6871234, \"fps\": 30, \"vbr\": 880.432, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\", \"_filename\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol [dnd1].mp4\", \"filename\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol [dnd1].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streamable",
+   "name": "share link",
+   "url": "https://streamable.com/s/okkqk/drxjds",
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/okkqk",
+     "json": {
+      "status": 2,
+      "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol",
+      "reddit_title": null,
+      "description": "",
+      "thumbnail_url": "//cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x",
+      "owner": {
+       "user_name": "teabaker"
+      },
+      "date_added": 1454964157.35115,
+      "duration": 61.516,
+      "plays": 98765,
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       },
+       "mp4-mobile": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b",
+        "width": 640,
+        "height": 360,
+        "size": 2371234,
+        "framerate": 30,
+        "bitrate": 301234.5,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/okkqk"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"okkqk\", \"title\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol\", \"description\": \"\", \"thumbnail\": \"https://cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x\", \"uploader\": \"teabaker\", \"timestamp\": 1454964157.35115, \"duration\": 61.516, \"view_count\": 98765, \"formats\": [{\"format_id\": \"mp4-mobile\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b\", \"width\": 640, \"height\": 360, \"filesize\": 2371234, \"fps\": 30, \"vbr\": 301.2345, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-mobile - 640x360\"}, {\"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a\", \"width\": 1280, \"height\": 720, \"filesize\": 6871234, \"fps\": 30, \"vbr\": 880.432, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\"}], \"webpage_url\": \"https://streamable.com/s/okkqk/drxjds\", \"original_url\": \"https://streamable.com/s/okkqk/drxjds\", \"webpage_url_basename\": \"drxjds\", \"webpage_url_domain\": \"streamable.com\", \"extractor\": \"Streamable\", \"extractor_key\": \"Streamable\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x\", \"id\": \"0\"}], \"display_id\": \"okkqk\", \"fulltitle\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol\", \"duration_string\": \"1:01\", \"upload_date\": \"20160208\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp4\", \"url\": \"https://cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a\", \"width\": 1280, \"height\": 720, \"filesize\": 6871234, \"fps\": 30, \"vbr\": 880.432, \"vcodec\": \"h264\", \"acodec\": \"aac\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\", \"_filename\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol [okkqk].mp4\", \"filename\": \"Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol [okkqk].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streamable",
+   "name": "still processing",
+   "url": "https://streamable.com/proc1",
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/proc1",
+     "json": {
+      "status": 1,
+      "title": "x",
+      "files": {}
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/proc1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Streamable] proc1: This video is currently unavailable. It may still be uploading or processing."
+   ]
+  },
+  {
+   "site": "streamable",
+   "name": "missing video",
+   "url": "https://streamable.com/gone1",
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/gone1",
+     "status": 404,
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/gone1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Streamable] gone1: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "streamable",
+   "name": "formats list",
+   "url": "https://streamable.com/dnd1",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol",
+      "reddit_title": null,
+      "description": "",
+      "thumbnail_url": "//cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x",
+      "owner": {
+       "user_name": "teabaker"
+      },
+      "date_added": 1454964157.35115,
+      "duration": 61.516,
+      "plays": 98765,
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       },
+       "mp4-mobile": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b",
+        "width": 640,
+        "height": 360,
+        "size": 2371234,
+        "framerate": 30,
+        "bitrate": 301234.5,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "[Streamable] Extracting URL: https://streamable.com/dnd1",
+    "[Streamable] dnd1: Downloading JSON metadata",
+    "[info] Available formats for dnd1:",
+    "ID         EXT RESOLUTION FPS | FILESIZE PROTO | VCODEC  VBR ACODEC",
+    "-------------------------------------------------------------------",
+    "mp4-mobile mp4 640x360     30 |  2.26MiB https | h264   301k aac",
+    "mp4        mp4 1280x720    30 |  6.55MiB https | h264   880k aac"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streamable",
+   "name": "title only",
+   "url": "https://streamable.com/dnd1",
+   "args": [
+    "--print",
+    "%(title)s|%(upload_date)s|%(duration_string)s|%(format_id)s"
+   ],
+   "responses": [
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol",
+      "reddit_title": null,
+      "description": "",
+      "thumbnail_url": "//cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x",
+      "owner": {
+       "user_name": "teabaker"
+      },
+      "date_added": 1454964157.35115,
+      "duration": 61.516,
+      "plays": 98765,
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       },
+       "mp4-mobile": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b",
+        "width": 640,
+        "height": 360,
+        "size": 2371234,
+        "framerate": 30,
+        "bitrate": 301234.5,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol|20160208|1:01|mp4"
+   ],
+   "stderr": []
+  }
+ ]
+}

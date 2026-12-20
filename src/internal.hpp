@@ -312,6 +312,8 @@ public:
     Adapter &operator=(const Adapter &) = delete;
 
     const std::string &name() const noexcept { return name_; }
+    /* yt-dlp's ie_key: the adapter's 'key', or its name with the first letter capitalized. */
+    const std::string &key() const noexcept { return key_; }
     const std::string &file_name() const noexcept { return file_name_; }
     const std::vector<std::string> &hosts() const noexcept { return hosts_; }
     bool handles(std::string_view host) const;
@@ -357,6 +359,7 @@ private:
     std::optional<Extraction> run(int function_ref, std::vector<std::optional<std::string>> strings,
                                   std::optional<long long> integer, DiscoverContext &context);
 
+    std::string key_;
     std::string file_name_;
     std::string name_;
     std::vector<std::string> hosts_;
@@ -398,6 +401,7 @@ struct mmrl_instance {
 struct mmrl_result {
     mmrl_result_kind kind = MMRL_RESULT_VIDEO;
     std::string adapter;                 /* Empty when unknown (a "url" entry no adapter handles). */
+    std::string adapter_key;             /* yt-dlp's extractor_key for adapter. */
     std::optional<std::string> url;      /* See mmrl_result_url. */
     mmrl::Value info = mmrl::Value::object(); /* Every metadata field, derived ones included. */
     std::vector<mmrl::MediaCandidate> candidates;
@@ -470,6 +474,11 @@ struct ResultOrigin {
 
 /* Assigns format ids and protocols, then builds the C result (result.cpp). Throws Error. */
 std::unique_ptr<mmrl_result> build_result(Extraction &&extraction, const ResultOrigin &origin, const mmrl_instance &instance);
+/* yt-dlp's default extractor_key for an adapter name: the first letter capitalized. */
+std::string extractor_key(const std::string &adapter);
+
+/* yt-dlp's HTTPError text, "HTTP Error 404: Not Found", with Python's reason phrases. */
+std::string http_error_text(int status);
 
 /* yt-dlp-compatible JSON for a result (result.cpp). */
 std::string result_json(const mmrl_result &result);

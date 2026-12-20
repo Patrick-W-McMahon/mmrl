@@ -1,0 +1,112 @@
+"""Runs yt-dlp on each site case in tests/fixtures/sites/*.json, answering
+its requests from the case's recorded responses instead of the network, and
+writes what yt-dlp printed and asked for to tests/fixtures/site_vectors.json.
+tests/site_test.cpp gives mmrl the same responses and expects the same.
+
+    python -I tests/tools/gen_site_vectors.py tests/fixtures/site_vectors.json
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITES = os.path.join(HERE, '..', 'fixtures', 'sites')
+
+# Runs inside yt-dlp's process: YoutubeDL.urlopen answers from the case.
+WRAPPER = r'''
+import io, json, sys
+case = json.loads(sys.stdin.read())
+import yt_dlp
+from yt_dlp.YoutubeDL import YoutubeDL
+from yt_dlp.networking import Request, Response
+from yt_dlp.networking.exceptions import HTTPError
+
+requests = []
+
+def body_of(r):
+    if 'json' in r:
+        return json.dumps(r['json']).encode()
+    return r.get('body', '').encode()
+
+def urlopen(self, req):
+    if isinstance(req, str):
+        req = Request(req)
+    url = req.url.split('#', 1)[0]
+    method = req.method
+    data = req.data
+    if isinstance(data, str):
+        data = data.encode()
+    entry = {'method': method, 'url': url}
+    if data:
+        entry['body'] = data.decode('utf-8', 'replace')
+    requests.append(entry)
+    for r in case['responses']:
+        if r['url'] == url and r.get('method', 'GET') == method and r.get('request_body', entry.get('body')) == entry.get('body'):
+            headers = dict(r.get('headers', {}))
+            if 'json' in r:
+                headers.setdefault('Content-Type', 'application/json')
+            resp = Response(io.BytesIO(body_of(r)), url=r.get('final_url', url), headers=headers, status=r.get('status', 200))
+            if not 200 <= resp.status < 300:
+                raise HTTPError(resp)
+            return resp
+    resp = Response(io.BytesIO(b'not recorded'), url=url, headers={'Content-Type': 'text/plain'}, status=404)
+    raise HTTPError(resp)
+
+YoutubeDL.urlopen = urlopen
+code = 0
+try:
+    yt_dlp.main(['--ignore-config', '--no-cache-dir', *case.get('args', ['-j']), case['url']])
+except SystemExit as e:
+    code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+sys.stdout.flush()
+sys.stderr.write('\n@@REQUESTS@@' + json.dumps(requests) + '\n@@EXIT@@' + str(code) + '\n')
+'''
+
+
+def normalize(text):
+    out = []
+    for line in text.split('\n'):
+        line = line.rstrip()
+        line = re.sub(r'"epoch": \d+', '"epoch": 0', line)
+        line = re.sub(r'"_version": \{[^{}]*\}', '"_version": {}', line)
+        line = re.sub(r'"User-Agent": "[^"]*"', '"User-Agent": "UA"', line)
+        out.append(line)
+    while out and out[-1] == '':
+        out.pop()
+    return out
+
+
+def run_case(site, case):
+    p = subprocess.run([sys.executable, '-I', '-c', WRAPPER], input=json.dumps(case).encode(),
+                       capture_output=True, timeout=120)
+    err = p.stderr.decode()
+    err, _, tail = err.rpartition('\n@@REQUESTS@@')
+    requests_text, _, exit_text = tail.partition('\n@@EXIT@@')
+    return {
+        'site': site,
+        **case,
+        'exit': int(exit_text.strip()),
+        'requests': json.loads(requests_text),
+        'stdout': normalize(p.stdout.decode()),
+        'stderr': normalize(err),
+    }
+
+
+def main():
+    cases = []
+    for path in sorted(glob.glob(os.path.join(SITES, '*.json'))):
+        site = os.path.splitext(os.path.basename(path))[0]
+        with open(path, encoding='utf-8') as f:
+            for case in json.load(f)['cases']:
+                cases.append(run_case(site, case))
+    import yt_dlp.version
+    with open(sys.argv[1], 'w', encoding='utf-8') as f:
+        json.dump({'yt_dlp_version': yt_dlp.version.__version__, 'cases': cases}, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+
+
+if __name__ == '__main__':
+    main()

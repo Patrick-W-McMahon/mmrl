@@ -14,6 +14,14 @@
 #include <tuple>
 
 namespace mmrl {
+
+/* yt-dlp's extractor_key: the adapter name with its first letter capitalized. */
+std::string extractor_key(const std::string &adapter) {
+    std::string key = adapter;
+    if (!key.empty()) key[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(key[0])));
+    return key;
+}
+
 namespace {
 
 const char *kind_name(mmrl_media_kind kind) {
@@ -121,16 +129,11 @@ std::string duration_string(double seconds) {
     long long total = static_cast<long long>(seconds);
     long long h = total / 3600, m = (total / 60) % 60, s = total % 60;
     char buf[48];
+    /* yt-dlp's formatSeconds: "1:02:03", "2:03", or just "3" under a minute. */
     if (h > 0) std::snprintf(buf, sizeof buf, "%lld:%02lld:%02lld", h, m, s);
-    else std::snprintf(buf, sizeof buf, "%lld:%02lld", m, s);
+    else if (m > 0) std::snprintf(buf, sizeof buf, "%lld:%02lld", m, s);
+    else std::snprintf(buf, sizeof buf, "%lld", s);
     return buf;
-}
-
-/* yt-dlp's extractor_key: the adapter name with its first letter capitalized. */
-std::string extractor_key(const std::string &adapter) {
-    std::string key = adapter;
-    if (!key.empty()) key[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(key[0])));
-    return key;
 }
 
 void set_if_absent(Value &info, const std::string &key, Value value) {
@@ -183,7 +186,7 @@ void derive_common(Value &info) {
         {"timestamp", "upload_date"}, {"release_timestamp", "release_date"}, {"modified_timestamp", "modified_date"}};
     for (const auto &pair : pairs) {
         const Value *ts = info.find(pair[0]);
-        if (ts && !info.find(pair[1])) info.set(pair[1], Value::string(date_from_timestamp(ts->as_int())));
+        if (ts && !info.find(pair[1])) info.set(pair[1], Value::string(date_from_timestamp(static_cast<std::int64_t>(std::floor(ts->as_double())))));
     }
     if (const Value *duration = info.find("duration")) {
         set_if_absent(info, "duration_string", Value::string(duration_string(duration->as_double())));
@@ -256,6 +259,14 @@ std::string entry_adapter(const std::string &url, const mmrl_instance &instance)
     return std::string();
 }
 
+/* The key of the adapter named name: its own 'key', or the name capitalized. */
+std::string adapter_key(const std::string &name, const mmrl_instance &instance) {
+    for (const auto &a : instance.adapters) {
+        if (a->name() == name) return a->key();
+    }
+    return extractor_key(name);
+}
+
 std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin, const mmrl_instance &instance, bool top) {
     auto result = std::make_unique<mmrl_result>();
     result->info = std::move(ext.info);
@@ -265,12 +276,14 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         result->kind = MMRL_RESULT_URL;
         result->url = *ext.url;
         result->adapter = entry_adapter(*ext.url, instance);
+        result->adapter_key = adapter_key(result->adapter, instance);
         derive_common(info);
         return result;
     }
 
     result->kind = ext.type == Extraction::Type::Playlist ? MMRL_RESULT_PLAYLIST : MMRL_RESULT_VIDEO;
     result->adapter = origin.adapter;
+    result->adapter_key = adapter_key(origin.adapter, instance);
 
     std::optional<std::string> page;
     if (top) {
@@ -291,7 +304,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     }
     if (page) add_page_fields(info, *page);
     info.set("extractor", Value::string(origin.adapter));
-    info.set("extractor_key", Value::string(extractor_key(origin.adapter)));
+    info.set("extractor_key", Value::string(result->adapter_key));
 
     if (ext.type == Extraction::Type::Video) {
         finish_format_ids(ext.media);
@@ -500,7 +513,7 @@ Value result_info_json(const mmrl_result &result) {
     Value out = Value::object();
     out.set("_type", Value::string("url"));
     out.set("url", Value::string(*result.url));
-    if (!result.adapter.empty()) out.set("ie_key", Value::string(extractor_key(result.adapter)));
+    if (!result.adapter.empty()) out.set("ie_key", Value::string(result.adapter_key.empty() ? extractor_key(result.adapter) : result.adapter_key));
     Value info = ordered_info(result.info);
     for (const auto &member : info.members()) out.set(member.first, member.second);
     return out;

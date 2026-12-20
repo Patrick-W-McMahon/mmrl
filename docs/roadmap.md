@@ -382,7 +382,23 @@ Known differences from yt-dlp:
 - `--legacy-server-connect`: libcurl and WinHTTP have no portable switch for it, so it waits for a way to reach OpenSSL's setting.
 - `--geo-verification-proxy` is used by site adapters, so it comes with milestone 9.
 
-### 9. Site coverage and updates
+### 9. Site coverage and updates (in progress)
+
+#### 9a. Site adapters ship with mmrl, checked by replay (done)
+
+- The `adapters` folder is copied beside the library and the `mmrl` command when they are built, and the command loads it by default, as before (`MMRL_ADAPTER_DIR` still points it elsewhere).
+- A replay check for sites: each case in `tests/fixtures/sites/` holds the site's recorded answers. `tests/tools/gen_site_vectors.py` gives them to yt-dlp, by replacing its `urlopen`, and records its output, exit status and requests; `mmrl_site_test` gives the same answers to the `mmrl` command through its fetch callback and compares the two. No test reaches a real site.
+- The first adapter: Streamable (videos, embed links, share links, a video still processing, a missing video), matching yt-dlp in 8 of 8 cases, including `-F` and `--print`.
+- For adapters: a name can use capitals and `:`, as yt-dlp's extractor names (`Streamable`, `youtube:tab`), and an optional `key` gives the `extractor_key`. Timestamps may have a fraction, as yt-dlp keeps them. `mmrl.parse_codecs` reads a codecs string, and `mmrl.fetch` takes a `note` and `video_id`, so a failed request ends with yt-dlp's message.
+- `duration_string` is now written as yt-dlp writes it: `12` under a minute, `1:05` under an hour.
+
+Known differences from yt-dlp:
+
+- yt-dlp writes `null` for the fields a site leaves empty; mmrl leaves those fields out. The replay check treats them as the same.
+- Lua tables do not keep the order of a JSON object, so an adapter that lists a site's files sorts them by name.
+- mmrl reads an unknown codec as yt-dlp does but does not print yt-dlp's "Unknown codec" warning.
+
+#### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
 - Release builds of the library and CLI, and a signed adapter bundle that can update without a new library release.

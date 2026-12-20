@@ -13,11 +13,13 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with `name`, `hosts` and `extract`, and optionally `search_prefix`, `search`, `page` and `comments`:
+The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
 
 ```lua
 return {
-  -- Unique within the directory: lowercase letters, digits, "-", "_" and ".".
+  -- Unique within the directory: letters, digits, "-", "_", "." and ":".
+  -- It is the "extractor" in results and starts the adapter's messages, as
+  -- yt-dlp's IE_NAME does.
   name = "example-video",
 
   -- Lowercase host names. "*.example.com" matches every subdomain of
@@ -74,7 +76,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `season`, `episode`, `track`, `artist`, `album`, `album_artist`, `composer`, `genre` | Text, at most 1024 bytes |
 | `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL. `webpage_url` is for playlist entries; MMRL sets it on the top-level result. |
 | `language` | Language tag such as `"en"` or `"pt-BR"` |
-| `timestamp`, `release_timestamp`, `modified_timestamp` | Whole seconds since 1970-01-01 UTC. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
+| `timestamp`, `release_timestamp`, `modified_timestamp` | Seconds since 1970-01-01 UTC, whole or not, as the site gives them. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
 | `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
 | `duration` | Seconds, a number. MMRL adds `duration_string`. |
 | `section_start`, `section_end` | Seconds, a number: the part of the media this video is, such as a clip of a longer stream. MMRL downloads that part with ffmpeg, as yt-dlp does. |
@@ -221,6 +223,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.resolve_url(base, ref)` | `ref` resolved against `base` as a browser would, or `nil` if the result is not a URL mmrl reads. Removes `.` and `..` segments. An http(s) base gives only http(s) URLs; a `file:` base also gives `file:` URLs; a `data:` base gives only an absolute `data:` ref. |
 | `mmrl.json_decode(text)` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. Raises an error on invalid JSON. |
 | `mmrl.html_unescape(text)` | Text with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric character references decoded. |
+| `mmrl.parse_codecs(text)` | yt-dlp's `parse_codecs`: a table with `vcodec`, `acodec`, `dynamic_range` and `scodec` for a codecs string such as `"avc1.64001F, mp4a.40.2"` or `"h264"`, each `"none"` where the string names no such stream. Empty when no codec is known. |
 | `mmrl.adapter_for(url)` | The name of the adapter that would handle `url`, or `nil` (generic discovery does not count). Useful to decide whether an embedded player is worth a `"url"` result. |
 | `mmrl.m3u8_formats(text, url [, options])` | Two tables, `media` and `subtitles`, from an HLS playlist, ready to return; or `nil` and a message. `url` is where the playlist came from. |
 | `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. |
@@ -258,6 +261,8 @@ Adapters never open network connections. `mmrl.fetch` checks the URL and the opt
 | `max_bytes` | integer | A smaller size limit for this response than the host's `max_response_bytes`. |
 | `truncate` | boolean | Past the size limit, keep the first bytes and set `truncated` instead of failing. |
 | `require_ok` | boolean | Fail with `MMRL_ERR_FETCH` ("HTTP 404 from ...") unless the status is 2xx. |
+| `note` | string | With `require_ok`, what yt-dlp's `_download_json` would say failed, such as "Unable to download JSON metadata". A refused status then ends discovery with yt-dlp's text: "[name] id: note: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)". |
+| `video_id` | string | The id that goes before `note` in that message. |
 
 ### Response fields
 

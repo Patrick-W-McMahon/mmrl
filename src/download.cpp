@@ -2370,6 +2370,8 @@ std::optional<std::string> head_request_error(mmrl_instance &instance, const std
     return job.head_error(url);
 }
 
+std::string http_error_text(int status) { return http_error(status); }
+
 }  // namespace mmrl
 
 extern "C" {

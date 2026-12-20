@@ -146,6 +146,9 @@ if(MSVC)
     target_compile_options(mmrl_cli PRIVATE /EHsc /utf-8)
     target_compile_options(mmrl PRIVATE /EHsc /utf-8)
 endif()
+# The site adapters go beside the mmrl command, where it looks for them.
+add_custom_command(TARGET mmrl POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/adapters" "$<TARGET_FILE_DIR:mmrl>/adapters")
 
 include(CTest)
 if(BUILD_TESTING)
@@ -343,6 +346,15 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_cli_run_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_cli_run_test COMMAND mmrl_cli_run_test)
+
+    add_executable(mmrl_site_test tests/site_test.cpp)
+    target_link_libraries(mmrl_site_test PRIVATE mmrl_cli)
+    target_compile_definitions(mmrl_site_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures"
+                               MMRL_ADAPTERS="${CMAKE_CURRENT_SOURCE_DIR}/adapters")
+    if(MSVC)
+        target_compile_options(mmrl_site_test PRIVATE /EHsc /utf-8)
+    endif()
+    add_test(NAME mmrl_site_test COMMAND mmrl_site_test)
 
     add_executable(mmrl_cli_style_test tests/cli_style_test.cpp)
     target_link_libraries(mmrl_cli_style_test PRIVATE mmrl_cli)

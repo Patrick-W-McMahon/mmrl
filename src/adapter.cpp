@@ -8,6 +8,7 @@
  * Lua's panic handler.
  */
 #include "internal.hpp"
+#include "manifest.hpp"
 #include "login.hpp"
 
 #include "lauxlib.h"
@@ -351,6 +352,23 @@ int host_json_decode(lua_State *L) {
     return 1;
 }
 
+/* mmrl.parse_codecs(text): yt-dlp's parse_codecs as a table (vcodec, acodec, dynamic_range, scodec), empty when unknown. */
+int host_parse_codecs(lua_State *L) {
+    std::string_view text = lua_isnoneornil(L, 1) ? std::string_view() : check_sv(L, 1);
+    try {
+        Value codecs = parse_codecs(text);
+        lua_createtable(L, 0, 4);
+        for (const auto &[key, value] : codecs.members()) {
+            if (!value.is_string()) continue;
+            lua_pushlstring(L, value.as_string().data(), value.as_string().size());
+            lua_setfield(L, -2, key.c_str());
+        }
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
+    return 1;
+}
+
 int host_html_unescape(lua_State *L) {
     std::string_view s = check_sv(L, 1);
     try {
@@ -526,8 +544,11 @@ std::string lower_ascii(std::string_view s) {
  * mmrl.fetch(url [, options]) -> { status, url, body, headers, content_type, truncated }
  *
  * options: method ("GET", "POST", "HEAD"), headers (name -> value), body,
- * max_bytes, truncate (keep the first max_bytes instead of failing) and
- * require_ok (fail unless the status is 2xx).
+ * max_bytes, truncate (keep the first max_bytes instead of failing),
+ * require_ok (fail unless the status is 2xx), and note and video_id: with a
+ * note, a status that require_ok refuses ends discovery as yt-dlp's
+ * _download_json does, "[name] id: note: HTTP Error 404: Not Found (caused by
+ * <HTTPError 404: Not Found>)".
  */
 int host_fetch(lua_State *L) {
     Adapter::Runtime *rt = runtime_of(L);
@@ -539,6 +560,8 @@ int host_fetch(lua_State *L) {
         sink.max_bytes = ctx->limits->max_response_bytes;
         bool truncate = false;
         bool require_ok = false;
+        std::optional<std::string> note;
+        std::optional<std::string> video_id;
 
         if (!lua_isnoneornil(L, 2)) {
             luaL_checktype(L, 2, LUA_TTABLE);
@@ -601,6 +624,8 @@ int host_fetch(lua_State *L) {
             lua_pop(L, 1);
             truncate = opt_bool_field(L, 2, "truncate");
             require_ok = opt_bool_field(L, 2, "require_ok");
+            note = opt_string_field(L, 2, "note");
+            video_id = opt_string_field(L, 2, "video_id");
         }
 
         if (!ctx->fetcher->fetch) {
@@ -632,6 +657,18 @@ int host_fetch(lua_State *L) {
         }
         const std::string &final_url = sink.final_url.empty() ? target : sink.final_url;
         if (require_ok && (sink.status < 200 || sink.status > 299)) {
+            if (note) {
+                /* ExtractorError with a network cause, which yt-dlp counts as expected. */
+                const std::string error = http_error_text(sink.status);
+                const std::string cause = "<HTTPError " + error.substr(std::string("HTTP Error ").size()) + ">";
+                std::string message = "[" + runtime_of(L)->adapter->name() + "] " + (video_id ? *video_id + ": " : std::string()) +
+                                      *note + ": " + error + " (caused by " + cause + ")";
+                lua_pushlstring(L, message.data(), message.size());
+                Adapter::Runtime *runtime = runtime_of(L);
+                runtime->expected_error = std::move(message);
+                runtime->failure = MMRL_ERR_FETCH;
+                return lua_error(L);
+            }
             std::string message = "HTTP " + std::to_string(sink.status) + " from " + final_url;
             return fail(L, MMRL_ERR_FETCH, message.c_str());
         }
@@ -880,6 +917,7 @@ struct LoadArgs {
     const SourceFile *file;
     bool builtin_generic = false;
     std::string name;
+    std::string key;
     std::vector<std::string> hosts;
     std::string search_prefix;
     int extract_ref = LUA_NOREF;
@@ -917,6 +955,7 @@ void open_sandbox(lua_State *L) {
         {"resolve_url", host_resolve_url},
         {"json_decode", host_json_decode},
         {"html_unescape", host_html_unescape},
+        {"parse_codecs", host_parse_codecs},
         {"adapter_for", host_adapter_for},
         {"m3u8_formats", host_m3u8_formats},
         {"mpd_formats", host_mpd_formats},
@@ -940,7 +979,10 @@ void open_sandbox(lua_State *L) {
 bool valid_adapter_name(std::string_view name) {
     if (name.empty() || name.size() > kMaxNameLength) return false;
     for (char c : name) {
-        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.')) return false;
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' ||
+              c == '.' || c == ':')) {
+            return false;
+        }
     }
     return true;
 }
@@ -977,9 +1019,19 @@ int protected_load(lua_State *L) {
 
         std::optional<std::string> name = opt_string_field(L, t, "name");
         if (!name || !valid_adapter_name(*name)) {
-            return luaL_error(L, "'name' must be 1 to 64 characters of a-z, 0-9, '-', '_' or '.'");
+            return luaL_error(L, "'name' must be 1 to 64 characters of a-z, A-Z, 0-9, '-', '_', '.' or ':'");
         }
         args->name = *name;
+        /* yt-dlp's ie_key, as "VimeoAlbum" for the extractor named "vimeo:album". */
+        std::optional<std::string> key = opt_string_field(L, t, "key");
+        if (key) {
+            bool ok = !key->empty() && key->size() <= kMaxNameLength;
+            for (char c : *key) ok = ok && ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_');
+            if (!ok) return luaL_error(L, "'key' must be 1 to 64 letters, digits or '_'");
+            args->key = *key;
+        } else {
+            args->key = extractor_key(*name);
+        }
 
         lua_getfield(L, t, "hosts");
         if (args->builtin_generic && lua_isnil(L, -1)) {
@@ -1156,6 +1208,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
         throw;
     }
     name_ = std::move(args.name);
+    key_ = std::move(args.key);
     hosts_ = std::move(args.hosts);
     search_prefix_ = std::move(args.search_prefix);
     extract_ref_ = args.extract_ref;

@@ -44,7 +44,7 @@ enum class Kind {
     Language,  /* Language tag such as "en" or "pt-BR". */
     LiveStatus,
     Availability,
-    Timestamp, /* Integer seconds since the Unix epoch. */
+    Timestamp, /* Seconds since the Unix epoch; kept whole when the adapter gave a whole number. */
     Count,     /* Integer, 0 to 2^53-1. */
     SmallInt,  /* Integer, 0 to 10000. */
     AgeLimit,  /* Integer, 0 to 120. */
@@ -491,7 +491,12 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
             }
             return Value::string(std::move(s));
         }
-        case Kind::Timestamp: return Value::integer(expect_integer(L, path, kMinTimestamp, kMaxTimestamp));
+        case Kind::Timestamp: {
+            /* yt-dlp keeps an extractor's float timestamp, such as 1454964157.35115. */
+            double v = expect_number(L, path, kMinTimestamp, kMaxTimestamp);
+            if (lua_isinteger(L, -1)) return Value::integer(static_cast<std::int64_t>(v));
+            return Value::number(v);
+        }
         case Kind::Count: return Value::integer(expect_integer(L, path, 0, kMaxCount));
         case Kind::SmallInt: return Value::integer(expect_integer(L, path, 0, 10000));
         case Kind::AgeLimit: return Value::integer(expect_integer(L, path, 0, 120));
