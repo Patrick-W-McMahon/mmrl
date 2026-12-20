@@ -1833,6 +1833,15 @@ std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value
     if (is_flat) {
         Value info = chain(result_info_json(entry), extra);
         run_metadata("pre_process", info, true);
+        fill_common_fields(info);
+        if (!truthy(info.find("release_year"))) {
+            const Value *date = info.find("release_date");
+            if (date && date->is_string() && date->as_string().size() >= 4 &&
+                std::all_of(date->as_string().begin(), date->as_string().begin() + 4, [](char c) { return c >= '0' && c <= '9'; }))
+                info.set("release_year", Value::integer(std::stoll(date->as_string().substr(0, 4))));
+            else
+                info.set("release_year", Value());
+        }
         forced_printings(info, "", true);
         if (flag("force_write_download_archive")) record_archive(info);
         return result_info_json(entry);

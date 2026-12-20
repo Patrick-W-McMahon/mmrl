@@ -529,6 +529,20 @@ Known differences from yt-dlp:
 - yt-dlp's Wayback Machine extractor for archived YouTube videos is not included.
 - Numbered format ids follow the default order and `_format_sort_fields`, but not `-S`, `--format-sort-force` or `--prefer-free-formats`, which yt-dlp also applies when numbering.
 
+#### 9n. Odysee (LBRY) adapters (done)
+
+- Adapters for Odysee and LBRY, written after yt-dlp's `lbry.py`: videos, audio and live streams on `odysee.com` and `lbry.tv` links (with `@channel/name`, `name:id`, `$/embed/` and `$/download/` forms), channels, and `$/playlist/` and `$/list/` playlists. They read Odysee's JSON-RPC API, so no site JavaScript runs. A video gets the original upload when Odysee serves one, and its HLS renditions; channels take the `order`, `content`, `duration`, `language` and `fee_amount` filters from the link, 50 entries a page.
+- A format's `ext` may be `unknown_video` or `unknown_audio`, yt-dlp's names for a file it cannot name.
+- A `"url"` entry in a playlist keeps only the fields the adapter gave, as yt-dlp returns it. Dates, `duration_string` and the other derived fields are added on a copy when a flat entry is printed, as yt-dlp's `_fill_common_fields` does.
+- Checked by replay against yt-dlp 2026.12.12 on 16 cases (`tests/fixtures/sites/lbry.json`). All 153 site cases match.
+
+Known differences from yt-dlp:
+
+- `lbry://` links are not taken, since adapters match web hosts.
+- A link whose `order` or `duration` is not one Odysee knows fails with mmrl's own error, and a claim the API does not return fails with "Unable to resolve"; yt-dlp stops with an unhandled `KeyError` in both.
+- `Content-Disposition` is read for a `filename*` or `filename` value without the full rules of Python's `email` parser.
+- A playlist's later pages, asked for in a new session, fetch the playlist's claims again.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

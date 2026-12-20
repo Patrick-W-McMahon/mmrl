@@ -150,17 +150,16 @@ void sanitize_thumbnails(Value &info) {
     set_if_absent(info, "thumbnail", *thumbs->items().back().find("url"));
 }
 
-/* Fields yt-dlp derives from others: dates from timestamps, duration_string, is_live, thumbnail. */
-void derive_common(Value &info) {
+}  // namespace
+
+/* yt-dlp's _fill_common_fields(info, final=False): dates from timestamps, duration_string,
+   release_year, live_status and the fields that go with it, and the multivalue fields. */
+void fill_common_fields(Value &info) {
     static const char *const pairs[][2] = {
         {"timestamp", "upload_date"}, {"release_timestamp", "release_date"}, {"modified_timestamp", "modified_date"}};
     for (const auto &pair : pairs) {
         const Value *ts = info.find(pair[0]);
         if (ts && !info.find(pair[1])) info.set(pair[1], Value::string(date_from_timestamp(static_cast<std::int64_t>(std::floor(ts->as_double())))));
-    }
-    /* yt-dlp drops a duration of 0 (adapters cannot give a negative one). */
-    if (const Value *duration = info.find("duration"); duration && duration->is_number() && duration->as_double() <= 0) {
-        info.erase("duration");
     }
     if (const Value *duration = info.find("duration")) {
         set_if_absent(info, "duration_string", Value::string(duration_string(duration->as_double())));
@@ -190,7 +189,6 @@ void derive_common(Value &info) {
         }
         if (status == "post_live") info.set("was_live", Value::boolean(true));
     }
-    sanitize_thumbnails(info);
     /* yt-dlp's _deprecated_multivalue_fields: "artist" and "artists" are filled from each other. */
     static const char *const multi[][2] = {{"album_artist", "album_artists"}, {"artist", "artists"},
                                            {"composer", "composers"},       {"creator", "creators"},
@@ -221,6 +219,18 @@ void derive_common(Value &info) {
             info.set(pair[0], Value::string(std::move(joined)));
         }
     }
+}
+
+namespace {
+
+/* Fields yt-dlp derives from others for a video or playlist: the common fields, and the thumbnails. */
+void derive_common(Value &info) {
+    /* yt-dlp drops a duration of 0 (adapters cannot give a negative one). */
+    if (const Value *duration = info.find("duration"); duration && duration->is_number() && duration->as_double() <= 0) {
+        info.erase("duration");
+    }
+    fill_common_fields(info);
+    sanitize_thumbnails(info);
 }
 
 /* Puts id and title first, as most yt-dlp extractors do. */
@@ -340,7 +350,8 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         result->adapter_key = adapter_key(result->adapter, instance);
         result->names_adapter = ext.names_adapter;
         result->transparent = ext.transparent;
-        derive_common(info);
+        /* A "url" entry keeps the fields the adapter gave, as yt-dlp returns it: nothing is derived
+           until the page is discovered (the CLI fills them in on a copy to print a flat entry). */
         return result;
     }
 

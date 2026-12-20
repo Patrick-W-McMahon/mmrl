@@ -701,6 +701,11 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.format_id = std::move(id);
         } else if (key == "ext") {
             std::string ext = expect_string(L, p);
+            /* yt-dlp's own names for a file it cannot name, as determine_ext gives them. */
+            if (ext == "unknown_video" || ext == "unknown_audio") {
+                m.ext = std::move(ext);
+                return;
+            }
             if (ext.empty() || ext.size() > 16 ||
                 !std::all_of(ext.begin(), ext.end(), [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; })) {
                 bad(L, p, "must be 1 to 16 letters or digits");

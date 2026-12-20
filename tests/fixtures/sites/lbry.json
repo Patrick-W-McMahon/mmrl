@@ -1,0 +1,1391 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://odysee.com/@MakerSpace:3/First-day-build:1",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/First-day-build#1\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3/First-day-build#1": {
+        "name": "First-day-build",
+        "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "First Day Build",
+         "description": "How we built the first day build.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/17f983b61f53.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "video",
+         "source": {
+          "media_type": "video/mp4",
+          "size": "48213004",
+          "hash": "abc",
+          "name": "build.mp4"
+         },
+         "video": {
+          "duration": 346,
+          "width": 1920,
+          "height": 1080
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://@MakerSpace#3/First-day-build#1\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3",
+       "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     },
+     "final_url": "https://player.odycdn.com/api/v4/streams/tc/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3/hls/master.m3u8"
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/tc/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    }
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://odysee.com/@MakerSpace:3/First-day-build:1",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/First-day-build#1\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3/First-day-build#1": {
+        "name": "First-day-build",
+        "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "First Day Build",
+         "description": "How we built the first day build.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/17f983b61f53.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "video",
+         "source": {
+          "media_type": "video/mp4",
+          "size": "48213004",
+          "hash": "abc",
+          "name": "build.mp4"
+         },
+         "video": {
+          "duration": 346,
+          "width": 1920,
+          "height": 1080
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://@MakerSpace#3/First-day-build#1\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3",
+       "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     },
+     "final_url": "https://player.odycdn.com/api/v4/streams/tc/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3/hls/master.m3u8"
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/tc/First-day-build/17f983b61f53091fb8ea58a9c56804e4ff8cff4d/a1b2c3/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    }
+   ]
+  },
+  {
+   "name": "audio",
+   "url": "https://lbry.tv/Episode-1:e",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://Episode-1:e\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://Episode-1:e": {
+        "name": "Episode-1",
+        "claim_id": "e7d93d772bd87e2b62d5ab993c1c3ced86ebb396",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "Episode 1: Introduction",
+         "description": "How we built the episode 1: introduction.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/e7d93d772bd8.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "audio",
+         "source": {
+          "media_type": "audio/mpeg",
+          "size": "48213004",
+          "hash": "abc",
+          "name": "episode-1.mp3"
+         },
+         "audio": {
+          "duration": 2570
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://Episode-1:e\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/Episode-1/e7d93d772bd87e2b62d5ab993c1c3ced86ebb396/a1b2c3",
+       "claim_id": "e7d93d772bd87e2b62d5ab993c1c3ced86ebb396"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/Episode-1/e7d93d772bd87e2b62d5ab993c1c3ced86ebb396/a1b2c3",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/Episode-1/e7d93d772bd87e2b62d5ab993c1c3ced86ebb396/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed link with signature",
+   "url": "https://odysee.com/$/embed/Garden-tour/e51671357333fe22ae88aad320bde2f6f96b1410?signature=c2ln&signature_ts=1700000000",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://Garden-tour:e51671357333fe22ae88aad320bde2f6f96b1410\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://Garden-tour:e51671357333fe22ae88aad320bde2f6f96b1410": {
+        "name": "Garden-tour",
+        "claim_id": "e51671357333fe22ae88aad320bde2f6f96b1410",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "Garden Tour",
+         "description": "How we built the garden tour.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/e51671357333.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "video",
+         "source": {
+          "media_type": "video/mp4",
+          "size": "48213004",
+          "hash": "abc",
+          "name": "garden tour"
+         },
+         "video": {
+          "duration": 346,
+          "width": 1920,
+          "height": 1080
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://Garden-tour:e51671357333fe22ae88aad320bde2f6f96b1410\", \"signature\": \"c2ln\", \"signature_ts\": \"1700000000\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/Garden-tour/e51671357333fe22ae88aad320bde2f6f96b1410/a1b2c3",
+       "claim_id": "e51671357333fe22ae88aad320bde2f6f96b1410"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/Garden-tour/e51671357333fe22ae88aad320bde2f6f96b1410/a1b2c3",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/Garden-tour/e51671357333fe22ae88aad320bde2f6f96b1410/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     },
+     "final_url": "https://player.odycdn.com/api/v4/streams/tc/Garden-tour/e51671357333fe22ae88aad320bde2f6f96b1410/a1b2c3/hls/master.m3u8"
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/tc/Garden-tour/e51671357333fe22ae88aad320bde2f6f96b1410/a1b2c3/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    }
+   ]
+  },
+  {
+   "name": "original refused",
+   "url": "https://odysee.com/Caf%C3%A9-repair:4",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://Caf\\u00e9-repair:4\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://Café-repair:4": {
+        "name": "Café-repair",
+        "claim_id": "41fbfe805eb73c8d3012c0c49faa0f563274f634",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "Café Repair",
+         "description": "How we built the café repair.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/41fbfe805eb7.webp"
+         },
+         "tags": [
+          "",
+          "repair",
+          ""
+         ],
+         "stream_type": "video",
+         "source": {
+          "media_type": "video/webm",
+          "size": "48213004",
+          "hash": "abc",
+          "name": "cafe.webm"
+         },
+         "video": {
+          "duration": 346,
+          "width": 1920,
+          "height": 1080
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://Caf\\u00e9-repair:4\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/Caf%C3%A9-repair/41fbfe805eb73c8d3012c0c49faa0f563274f634/a1b2c3",
+       "claim_id": "41fbfe805eb73c8d3012c0c49faa0f563274f634"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/Caf%C3%A9-repair/41fbfe805eb73c8d3012c0c49faa0f563274f634/a1b2c3",
+     "body": "",
+     "status": 403,
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/Caf%C3%A9-repair/41fbfe805eb73c8d3012c0c49faa0f563274f634/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     },
+     "final_url": "https://player.odycdn.com/api/v4/streams/tc/Caf%C3%A9-repair/41fbfe805eb73c8d3012c0c49faa0f563274f634/a1b2c3/hls/master.m3u8"
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/tc/Caf%C3%A9-repair/41fbfe805eb73c8d3012c0c49faa0f563274f634/a1b2c3/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    }
+   ]
+  },
+  {
+   "name": "content disposition",
+   "url": "https://odysee.com/@MakerSpace:3/Lathe",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/Lathe\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3/Lathe": {
+        "name": "Lathe",
+        "claim_id": "aa99999999999999999999999999999999999999",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "Lathe Basics",
+         "description": "How we built the lathe basics.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/aa9999999999.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "video",
+         "source": {
+          "media_type": "video/quicktime",
+          "size": "48213004",
+          "hash": "abc"
+         },
+         "video": {
+          "duration": 346,
+          "width": 1920,
+          "height": 1080
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://@MakerSpace#3/Lathe\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/Lathe/aa99999999999999999999999999999999999999/a1b2c3",
+       "claim_id": "aa99999999999999999999999999999999999999"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/Lathe/aa99999999999999999999999999999999999999/a1b2c3",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/octet-stream",
+      "Content-Disposition": "attachment; filename=\"lathe.mov\""
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/Lathe/aa99999999999999999999999999999999999999/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ]
+  },
+  {
+   "name": "api error",
+   "url": "https://odysee.com/@MakerSpace:3/Gone",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/Gone\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "error": {
+       "code": -32500,
+       "message": "Could not resolve the claim."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "live",
+   "url": "https://odysee.com/@MakerSpace:3/livestream:f",
+   "args": [
+    "--print",
+    "%(id)s|%(live_status)s|%(format_id)s|%(channel)s"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/livestream#f\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3/livestream#f": {
+        "name": "livestream",
+        "claim_id": "fdd11cb3ab75f95efb7b3bc2d726aa13ac915b66",
+        "timestamp": 1700000100,
+        "value_type": "stream",
+        "value": {
+         "title": "Workshop Live",
+         "description": "Live from the shop.",
+         "license": "None",
+         "release_time": 1700000000,
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/live.webp"
+         },
+         "tags": [
+          "live"
+         ]
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.odysee.live/livestream/is_live?channel_claim_id=3c9a777777777777777777777777777777777777",
+     "json": {
+      "success": true,
+      "data": {
+       "Live": true,
+       "VideoURL": "https://cloud.odysee.live/content/3c9a777777777777777777777777777777777777/master.m3u8"
+      }
+     }
+    },
+    {
+     "url": "https://cloud.odysee.live/content/3c9a777777777777777777777777777777777777/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    }
+   ]
+  },
+  {
+   "name": "not live",
+   "url": "https://odysee.com/@MakerSpace:3/livestream:f",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/livestream#f\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3/livestream#f": {
+        "name": "livestream",
+        "claim_id": "fdd11cb3ab75f95efb7b3bc2d726aa13ac915b66",
+        "timestamp": 1700000100,
+        "value_type": "stream",
+        "value": {
+         "title": "Workshop Live",
+         "description": "Live from the shop.",
+         "license": "None",
+         "release_time": 1700000000,
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/live.webp"
+         },
+         "tags": [
+          "live"
+         ]
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.odysee.live/livestream/is_live?channel_claim_id=3c9a777777777777777777777777777777777777",
+     "json": {
+      "success": true,
+      "data": {
+       "Live": false,
+       "VideoURL": "https://cloud.odysee.live/content/3c9a777777777777777777777777777777777777/master.m3u8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "binary",
+   "url": "https://odysee.com/@MakerSpace:3/plans",
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3/plans\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3/plans": {
+        "name": "plans",
+        "claim_id": "bb55555555555555555555555555555555555555",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "Workbench Plans",
+         "description": "How we built the workbench plans.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/bb5555555555.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "binary",
+         "source": {
+          "media_type": "application/pdf",
+          "size": "48213004",
+          "hash": "abc",
+          "name": "plans.pdf"
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel",
+   "url": "https://odysee.com/@MakerSpace:3",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3": {
+        "name": "@MakerSpace",
+        "claim_id": "3c9a777777777777777777777777777777777777",
+        "value": {
+         "title": "Maker Space Workshop",
+         "description": "Builds and repairs."
+        },
+        "value_type": "channel"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"no_totals\": true, \"page\": 1, \"page_size\": 50, \"fee_amount\": \">=0\", \"order_by\": [\"release_time\"], \"claim_type\": \"stream\", \"stream_types\": [\"video\", \"audio\"], \"channel_ids\": [\"3c9a777777777777777777777777777777777777\"]}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [
+        {
+         "name": "First-day-build",
+         "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "First Day Build",
+          "description": "How we built the first day build.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/17f983b61f53.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "video",
+          "source": {
+           "media_type": "video/mp4",
+           "size": "48213004",
+           "hash": "abc",
+           "name": "build.mp4"
+          },
+          "video": {
+           "duration": 346,
+           "width": 1920,
+           "height": 1080
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        },
+        {
+         "name": "Lathe",
+         "claim_id": "aa99999999999999999999999999999999999999",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "Lathe Basics",
+          "description": "How we built the lathe basics.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/aa9999999999.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "video",
+          "source": {
+           "media_type": "video/quicktime",
+           "size": "48213004",
+           "hash": "abc"
+          },
+          "video": {
+           "duration": 346,
+           "width": 1920,
+           "height": 1080
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        },
+        {
+         "name": "",
+         "claim_id": "cccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+         "name": "Episode-1",
+         "claim_id": "e7d93d772bd87e2b62d5ab993c1c3ced86ebb396",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "Episode 1: Introduction",
+          "description": "How we built the episode 1: introduction.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/e7d93d772bd8.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "audio",
+          "source": {
+           "media_type": "audio/mpeg",
+           "size": "48213004",
+           "hash": "abc",
+           "name": "episode-1.mp3"
+          },
+          "audio": {
+           "duration": 2570
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        }
+       ],
+       "page": 1,
+       "page_size": 50
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel filtered",
+   "url": "https://lbry.tv/@MakerSpace:3/?order=top&content=video&duration=long&language=en&fee_amount=0",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3": {
+        "name": "@MakerSpace",
+        "claim_id": "3c9a777777777777777777777777777777777777",
+        "value": {
+         "title": "Maker Space Workshop",
+         "description": "Builds and repairs."
+        },
+        "value_type": "channel"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"no_totals\": true, \"page\": 1, \"page_size\": 50, \"fee_amount\": \"0\", \"order_by\": [\"effective_amount\"], \"claim_type\": \"stream\", \"stream_types\": [\"video\"], \"channel_ids\": [\"3c9a777777777777777777777777777777777777\"], \"duration\": \">=1200\", \"any_languages\": [\"en\", \"none\"]}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [
+        {
+         "name": "First-day-build",
+         "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "First Day Build",
+          "description": "How we built the first day build.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/17f983b61f53.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "video",
+          "source": {
+           "media_type": "video/mp4",
+           "size": "48213004",
+           "hash": "abc",
+           "name": "build.mp4"
+          },
+          "video": {
+           "duration": 346,
+           "width": 1920,
+           "height": 1080
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        }
+       ],
+       "page": 1,
+       "page_size": 50
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel trending",
+   "url": "https://odysee.com/@MakerSpace:3?order=trending&duration=short&language=fr",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3": {
+        "name": "@MakerSpace",
+        "claim_id": "3c9a777777777777777777777777777777777777",
+        "value": {
+         "title": "Maker Space Workshop",
+         "description": "Builds and repairs."
+        },
+        "value_type": "channel"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"no_totals\": true, \"page\": 1, \"page_size\": 50, \"fee_amount\": \">=0\", \"order_by\": [\"trending_group\", \"trending_mixed\"], \"claim_type\": \"stream\", \"stream_types\": [\"video\", \"audio\"], \"channel_ids\": [\"3c9a777777777777777777777777777777777777\"], \"duration\": \"<=240\", \"any_languages\": [\"fr\"]}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [
+        {
+         "name": "Episode-1",
+         "claim_id": "e7d93d772bd87e2b62d5ab993c1c3ced86ebb396",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "Episode 1: Introduction",
+          "description": "How we built the episode 1: introduction.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/e7d93d772bd8.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "audio",
+          "source": {
+           "media_type": "audio/mpeg",
+           "size": "48213004",
+           "hash": "abc",
+           "name": "episode-1.mp3"
+          },
+          "audio": {
+           "duration": 2570
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        }
+       ],
+       "page": 1,
+       "page_size": 50
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel followed",
+   "url": "https://odysee.com/@MakerSpace:3",
+   "args": [
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://@MakerSpace#3\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://@MakerSpace#3": {
+        "name": "@MakerSpace",
+        "claim_id": "3c9a777777777777777777777777777777777777",
+        "value": {
+         "title": "Maker Space Workshop",
+         "description": "Builds and repairs."
+        },
+        "value_type": "channel"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"no_totals\": true, \"page\": 1, \"page_size\": 50, \"fee_amount\": \">=0\", \"order_by\": [\"release_time\"], \"claim_type\": \"stream\", \"stream_types\": [\"video\", \"audio\"], \"channel_ids\": [\"3c9a777777777777777777777777777777777777\"]}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [
+        {
+         "name": "Lathe",
+         "claim_id": "aa99999999999999999999999999999999999999",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "Lathe Basics",
+          "description": "How we built the lathe basics.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/aa9999999999.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "video",
+          "source": {
+           "media_type": "video/quicktime",
+           "size": "48213004",
+           "hash": "abc"
+          },
+          "video": {
+           "duration": 346,
+           "width": 1920,
+           "height": 1080
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        }
+       ],
+       "page": 1,
+       "page_size": 50
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"resolve\", \"params\": {\"urls\": \"lbry://Lathe:aa99999999999999999999999999999999999999\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "lbry://Lathe:aa99999999999999999999999999999999999999": {
+        "name": "Lathe",
+        "claim_id": "aa99999999999999999999999999999999999999",
+        "timestamp": 1695114347,
+        "value_type": "stream",
+        "value": {
+         "title": "Lathe Basics",
+         "description": "How we built the lathe basics.",
+         "license": "Creative Commons Attribution 4.0 International",
+         "release_time": "1690000000",
+         "thumbnail": {
+          "url": "https://thumbs.odycdn.com/aa9999999999.webp"
+         },
+         "tags": [
+          "workshop",
+          "diy"
+         ],
+         "stream_type": "video",
+         "source": {
+          "media_type": "video/quicktime",
+          "size": "48213004",
+          "hash": "abc"
+         },
+         "video": {
+          "duration": 346,
+          "width": 1920,
+          "height": 1080
+         }
+        },
+        "signing_channel": {
+         "name": "@MakerSpace",
+         "claim_id": "3c9a777777777777777777777777777777777777",
+         "value": {
+          "title": "Maker Space Workshop",
+          "description": "Builds and repairs."
+         },
+         "value_type": "channel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"get\", \"params\": {\"uri\": \"lbry://Lathe:aa99999999999999999999999999999999999999\"}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "streaming_url": "https://player.odycdn.com/api/v4/streams/free/Lathe/aa99999999999999999999999999999999999999/a1b2c3",
+       "claim_id": "aa99999999999999999999999999999999999999"
+      }
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v3/streams/free/Lathe/aa99999999999999999999999999999999999999/a1b2c3",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/quicktime"
+     }
+    },
+    {
+     "url": "https://player.odycdn.com/api/v4/streams/free/Lathe/aa99999999999999999999999999999999999999/a1b2c3",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ]
+  },
+  {
+   "name": "playlist",
+   "url": "https://odysee.com/$/playlist/ffef782f27486f0ac138bde8777f72ebdd0548c2",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"claim_ids\": [\"ffef782f27486f0ac138bde8777f72ebdd0548c2\"], \"no_totals\": true, \"page\": 1, \"page_size\": 50}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [
+        {
+         "name": "theatre",
+         "claim_id": "ffef782f27486f0ac138bde8777f72ebdd0548c2",
+         "value_type": "collection",
+         "value": {
+          "title": "Shop Projects",
+          "description": "Everything we built this year.",
+          "claims": [
+           "17f983b61f53091fb8ea58a9c56804e4ff8cff4d",
+           "e7d93d772bd87e2b62d5ab993c1c3ced86ebb396",
+           7
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"no_totals\": true, \"page\": 1, \"page_size\": 50, \"fee_amount\": \">=0\", \"order_by\": [\"release_time\"], \"claim_type\": \"stream\", \"stream_types\": [\"video\", \"audio\"], \"claim_ids\": [\"17f983b61f53091fb8ea58a9c56804e4ff8cff4d\", \"e7d93d772bd87e2b62d5ab993c1c3ced86ebb396\"]}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [
+        {
+         "name": "First-day-build",
+         "claim_id": "17f983b61f53091fb8ea58a9c56804e4ff8cff4d",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "First Day Build",
+          "description": "How we built the first day build.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/17f983b61f53.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "video",
+          "source": {
+           "media_type": "video/mp4",
+           "size": "48213004",
+           "hash": "abc",
+           "name": "build.mp4"
+          },
+          "video": {
+           "duration": 346,
+           "width": 1920,
+           "height": 1080
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        },
+        {
+         "name": "Episode-1",
+         "claim_id": "e7d93d772bd87e2b62d5ab993c1c3ced86ebb396",
+         "timestamp": 1695114347,
+         "value_type": "stream",
+         "value": {
+          "title": "Episode 1: Introduction",
+          "description": "How we built the episode 1: introduction.",
+          "license": "Creative Commons Attribution 4.0 International",
+          "release_time": "1690000000",
+          "thumbnail": {
+           "url": "https://thumbs.odycdn.com/e7d93d772bd8.webp"
+          },
+          "tags": [
+           "workshop",
+           "diy"
+          ],
+          "stream_type": "audio",
+          "source": {
+           "media_type": "audio/mpeg",
+           "size": "48213004",
+           "hash": "abc",
+           "name": "episode-1.mp3"
+          },
+          "audio": {
+           "duration": 2570
+          }
+         },
+         "signing_channel": {
+          "name": "@MakerSpace",
+          "claim_id": "3c9a777777777777777777777777777777777777",
+          "value": {
+           "title": "Maker Space Workshop",
+           "description": "Builds and repairs."
+          },
+          "value_type": "channel"
+         }
+        }
+       ],
+       "page": 1,
+       "page_size": 50
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "playlist missing",
+   "url": "https://odysee.com/$/list/938fb11d-215f-4d1c-ad64-723954df2184",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"claim_ids\": [\"938fb11d-215f-4d1c-ad64-723954df2184\"], \"no_totals\": true, \"page\": 1, \"page_size\": 50}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": []
+      }
+     }
+    },
+    {
+     "url": "https://api.lbry.tv/api/v1/proxy",
+     "method": "POST",
+     "request_body": "{\"method\": \"claim_search\", \"params\": {\"no_totals\": true, \"page\": 1, \"page_size\": 50, \"fee_amount\": \">=0\", \"order_by\": [\"release_time\"], \"claim_type\": \"stream\", \"stream_types\": [\"video\", \"audio\"], \"claim_ids\": []}}",
+     "json": {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": {
+       "items": [],
+       "page": 1,
+       "page_size": 50
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

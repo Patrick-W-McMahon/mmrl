@@ -599,6 +599,8 @@ using PrepareFilename = std::function<std::string(const Value &, const std::stri
    Throws pp::PostProcessingError and pp::Cancelled. */
 void concat_playlist(Value &playlist, const mmrl_postprocess_options *options, const PrepareFilename &prepare_filename,
                      bool only_multi_video);
+/* yt-dlp's _fill_common_fields(info, final=False), as for a flat entry before it is printed (result.cpp). */
+void fill_common_fields(Value &info);
 }  // namespace mmrl
 
 #endif
