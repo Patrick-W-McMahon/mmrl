@@ -12,6 +12,8 @@
 #include "lua.h"
 
 #include <algorithm>
+#include <iterator>
+#include <utility>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -258,6 +260,172 @@ int l_parse_iso8601(lua_State *L) {
     });
 }
 
+/* ---- What Python's html.parser does to names and attribute values. ---- */
+
+struct Lowered {
+    char32_t cp;
+    const char *text;
+};
+
+const Lowered kLower[] = {
+#include "py_lower.inc"
+};
+
+#include "html_attr_refs.inc"
+
+/* The next code point of valid UTF-8 at s[i], moving i past it; a stray byte is taken as itself. */
+char32_t next_code_point(std::string_view s, std::size_t &i) {
+    unsigned char c = static_cast<unsigned char>(s[i]);
+    int extra = c < 0x80 ? 0 : (c >> 5) == 6 ? 1 : (c >> 4) == 14 ? 2 : (c >> 3) == 30 ? 3 : -1;
+    bool whole = extra > 0 && i + static_cast<std::size_t>(extra) < s.size();
+    for (int k = 1; whole && k <= extra; ++k) whole = (static_cast<unsigned char>(s[i + k]) & 0xC0) == 0x80;
+    if (!whole) {
+        ++i;
+        return c;
+    }
+    char32_t cp = c & (0x3F >> extra);
+    for (int k = 1; k <= extra; ++k) cp = (cp << 6) | (static_cast<unsigned char>(s[i + k]) & 0x3F);
+    i += static_cast<std::size_t>(extra) + 1;
+    return cp;
+}
+
+/* str.lower(). */
+std::string py_lower(std::string_view s) {
+    std::string out;
+    out.reserve(s.size());
+    const Lowered *end = kLower + sizeof kLower / sizeof kLower[0];
+    for (std::size_t i = 0; i < s.size();) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (c < 0x80) {
+            out += static_cast<char>(c >= 'A' && c <= 'Z' ? c + 32 : c);
+            ++i;
+            continue;
+        }
+        std::size_t start = i;
+        char32_t cp = next_code_point(s, i);
+        const Lowered *it = std::lower_bound(kLower, end, cp, [](const Lowered &l, char32_t v) { return l.cp < v; });
+        if (it != end && it->cp == cp) out += it->text;
+        else out.append(s.data() + start, i - start);
+    }
+    return out;
+}
+
+bool is_ascii_alpha(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+bool is_ascii_digit(char c) { return c >= '0' && c <= '9'; }
+bool is_hex_digit(char c) { return is_ascii_digit(c) || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'); }
+
+/* html.unescape of "&#" digits: what the number stands for. */
+void append_numeric_ref(std::string &out, std::string_view digits, bool hex) {
+    char32_t num = 0;
+    bool big = false;
+    for (char c : digits) {
+        unsigned d = is_ascii_digit(c) ? static_cast<unsigned>(c - '0') : static_cast<unsigned>((c | 0x20) - 'a' + 10);
+        num = num * (hex ? 16 : 10) + d;
+        if (num > 0x10FFFF) {
+            big = true;
+            break;
+        }
+    }
+    if (big) {
+        regex::append_utf8(out, 0xFFFD);
+        return;
+    }
+    const auto *ic = std::find_if(std::begin(kInvalidCharrefs), std::end(kInvalidCharrefs),
+                                  [&](const auto &p) { return p.first == num; });
+    if (ic != std::end(kInvalidCharrefs)) {
+        regex::append_utf8(out, ic->second);
+        return;
+    }
+    if (num >= 0xD800 && num <= 0xDFFF) {
+        regex::append_utf8(out, 0xFFFD);
+        return;
+    }
+    if (std::binary_search(std::begin(kInvalidCodepoints), std::end(kInvalidCodepoints), static_cast<unsigned>(num))) return;
+    regex::append_utf8(out, num);
+}
+
+/* The html5 text for a name written with ";", or null when html5 has no such name. */
+const char *html5_text(std::string_view name) {
+    for (const Entity &e : kHtml5Differs) {
+        if (name == e.name) return e.text;
+    }
+    const Entity *end = kEntities + sizeof kEntities / sizeof kEntities[0];
+    const Entity *it = std::lower_bound(kEntities, end, name,
+                                        [](const Entity &e, std::string_view n) { return std::string_view(e.name) < n; });
+    return it != end && std::string_view(it->name) == name ? it->text : nullptr;
+}
+
+bool known_without_semicolon(std::string_view name) {
+    return std::binary_search(std::begin(kRefsWithoutSemicolon), std::end(kRefsWithoutSemicolon), name,
+                              [](auto a, auto b) { return std::string_view(a) < std::string_view(b); });
+}
+
+/* html.parser's reading of an attribute value: numeric references always, a named one only when
+ * html5 knows it exactly as written and no "=" follows it. */
+std::string unescape_attr(std::string_view s) {
+    std::string out;
+    out.reserve(s.size());
+    std::size_t i = 0;
+    while (i < s.size()) {
+        if (s[i] != '&') {
+            out += s[i++];
+            continue;
+        }
+        std::size_t j = i + 1;
+        if (j < s.size() && s[j] == '#') {
+            bool hex = j + 1 < s.size() && (s[j + 1] == 'x' || s[j + 1] == 'X');
+            std::size_t d = j + (hex ? 2 : 1), e = d;
+            while (e < s.size() && (hex ? is_hex_digit(s[e]) : is_ascii_digit(s[e]))) ++e;
+            if (e == d) {
+                out += s[i++];
+                continue;
+            }
+            append_numeric_ref(out, s.substr(d, e - d), hex);
+            /* A ";" is part of the reference; an "=" stays as text. */
+            i = e < s.size() && s[e] == ';' ? e + 1 : e;
+            continue;
+        }
+        if (j < s.size() && is_ascii_alpha(s[j])) {
+            std::size_t e = j + 1;
+            while (e < s.size() && (is_ascii_alpha(s[e]) || is_ascii_digit(s[e]))) ++e;
+            std::string_view name = s.substr(j, e - j);
+            char next = e < s.size() ? s[e] : '\0';
+            std::size_t ref_end = (next == ';' || next == '=') ? e + 1 : e;
+            const char *text = nullptr;
+            if (next == ';') text = html5_text(name);
+            else if (next != '=' && known_without_semicolon(name)) text = html5_text(name);
+            if (text) out += text;
+            else out.append(s.data() + i, ref_end - i);
+            i = ref_end;
+            continue;
+        }
+        out += s[i++];
+    }
+    return out;
+}
+
+/* mmrl._py_lower(text): str.lower(). */
+int l_py_lower(lua_State *L) {
+    std::size_t len = 0;
+    const char *s = luaL_checklstring(L, 1, &len);
+    return guarded(L, [&] {
+        std::string out = py_lower(std::string_view(s, len));
+        lua_pushlstring(L, out.data(), out.size());
+        return 1;
+    });
+}
+
+/* mmrl._unescape_attr(text): html.parser's reading of references in an attribute value. */
+int l_unescape_attr(lua_State *L) {
+    std::size_t len = 0;
+    const char *s = luaL_checklstring(L, 1, &len);
+    return guarded(L, [&] {
+        std::string out = unescape_attr(std::string_view(s, len));
+        lua_pushlstring(L, out.data(), out.size());
+        return 1;
+    });
+}
+
 }  // namespace
 
 void register_page_helpers(lua_State *L) {
@@ -265,6 +433,8 @@ void register_page_helpers(lua_State *L) {
         {"_py_int", l_py_int},
         {"_py_float", l_py_float},
         {"_py_strip", l_py_strip},
+        {"_py_lower", l_py_lower},
+        {"_unescape_attr", l_unescape_attr},
         {"unified_strdate", l_unified_strdate},
         {"unified_timestamp", l_unified_timestamp},
         {"parse_iso8601", l_parse_iso8601},

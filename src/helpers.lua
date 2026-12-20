@@ -9,7 +9,9 @@ local mmrl = mmrl
 local re_search, re_match, re_fullmatch, re_sub, re_escape =
     mmrl.re_search, mmrl.re_match, mmrl.re_fullmatch, mmrl.re_sub, mmrl.re_escape
 local py_int, py_float, strip = mmrl._py_int, mmrl._py_float, mmrl._py_strip
+local py_lower, unescape_attr = mmrl._py_lower, mmrl._unescape_attr
 mmrl._py_int, mmrl._py_float, mmrl._py_strip = nil, nil, nil
+mmrl._py_lower, mmrl._unescape_attr = nil, nil
 local null = mmrl.null
 -- yt-dlp raises these errors without expected=True, so they ask the user to report them.
 local UNEXPECTED = { expected = false }
@@ -425,4 +427,293 @@ function mmrl.search_nextjs_data(html, video_id, options)
   o.end_pattern = '</script>'
   if o.default ~= nil then o.fatal = false end
   return mmrl.search_json([[<script[^>]+id=['"]__NEXT_DATA__['"][^>]*>]], html, 'next.js data', o)
+end
+
+-- HTML elements, as yt-dlp's get_element_* helpers and extract_attributes
+-- find them. They drive Python's html.parser, so this is a tokenizer that
+-- reads markup the way that parser does, fed in the same pieces: what it
+-- leaves for later and where it gives up decide what yt-dlp returns.
+
+local find, ssub, utf8_len, utf8_offset = string.find, string.sub, utf8.len, utf8.offset
+
+local SPACE = "\t\n\r\f "
+local TAG_NAME = "[a-zA-Z][^\t\n\r\f />]*"
+local ATTR_NAME = "(?<=['\"\t\n\r\f /])[^\t\n\r\f />][^\t\n\r\f /=>]*"
+local ATTR_VALUE = "(?:'[^']*'|\"[^\"]*\"|(?!['\"])[^>\t\n\r\f ]*)"
+local VALUE_PART = "[" .. SPACE .. "]*=[" .. SPACE .. "]*"
+-- Where a tag ends: its name, then attributes, then ">" if it has come.
+local TAG_END = TAG_NAME .. "[" .. SPACE .. "/]*(?:" .. ATTR_NAME .. "(?:" .. VALUE_PART .. ATTR_VALUE ..
+    ")?[" .. SPACE .. "/]*)*>?"
+local TAG_START = "(" .. TAG_NAME .. ")(?:[" .. SPACE .. "]|/(?!>))*"
+local ATTRIBUTE = "(" .. ATTR_NAME .. ")(" .. VALUE_PART .. "(" .. ATTR_VALUE .. "))?(?:[" .. SPACE .. "]|/(?!>))*"
+-- Elements whose content is text up to their own end tag.
+local TEXT_ELEMENTS = {
+  script = true, style = true, xmp = true, iframe = true, noembed = true, noframes = true, plaintext = true,
+  textarea = true, title = true,
+}
+
+local function length(s)
+  return utf8_len(s) or #s
+end
+
+-- The last "&" in the final 34 characters from position i on, if a reference may be cut there.
+local function cut_reference(buf, i, n)
+  local from = i
+  local chars = utf8_len(buf, i)
+  if chars and chars > 34 then from = utf8_offset(buf, -34, n + 1) end
+  local amp
+  local at = find(buf, "&", from, true)
+  while at do
+    amp = at
+    at = find(buf, "&", at + 1, true)
+  end
+  return amp and not find(buf, "[\t\n\r\f ;]", amp)
+end
+
+-- The end of the markup at i ("<" followed by something), or nil when it has not all come.
+-- Start and end tags are passed to the parser's handlers; the first true they return stops it.
+local function markup(p, buf, i, n, at_end)
+  local c = ssub(buf, i + 1, i + 1)
+  if find(c, "^[a-zA-Z]") then
+    local _, _, e = re_match(TAG_END, buf, nil, i + 1)
+    if ssub(buf, e, e) ~= ">" then return nil end
+    local m, _, k = re_match(TAG_START, buf, nil, i + 1)
+    local tag = py_lower(m[1])
+    local attrs = {}
+    k = k + 1
+    while k <= e do
+      local a, _, ae = re_match(ATTRIBUTE, buf, nil, k)
+      if not a then break end
+      local value = a[3]
+      if not a[2] then
+        value = null
+      else
+        local q = ssub(value, 1, 1)
+        if (q == "'" or q == '"') and ssub(value, -1) == q then value = ssub(value, 2, -2) end
+        if value ~= "" then value = unescape_attr(value) end
+      end
+      attrs[#attrs + 1] = { py_lower(a[1]), value }
+      k = ae + 1
+    end
+    local close = re_fullmatch([[\s*(/?>)\s*]], ssub(buf, k, e))
+    if not close then return e + 1 end -- read as text
+    if close[1] == "/>" then
+      if p.on_start and p.on_start(tag, attrs) then return e + 1, true end
+      if p.on_end and p.on_end(tag) then return e + 1, true end
+    else
+      if p.on_start and p.on_start(tag, attrs) then return e + 1, true end
+      if TEXT_ELEMENTS[tag] then p.text_element = tag end
+    end
+    return e + 1
+  elseif c == "/" then
+    if not find(buf, ">", i + 2, true) then return nil end
+    if not find(ssub(buf, i + 2, i + 2), "^[a-zA-Z]") then
+      if ssub(buf, i + 2, i + 2) == ">" then return i + 3 end
+      return find(buf, ">", i + 2, true) + 1 -- a bogus comment
+    end
+    local _, _, e = re_match(TAG_END, buf, nil, i + 2)
+    if ssub(buf, e, e) ~= ">" then return nil end
+    local tag = py_lower(re_match(TAG_START, buf, nil, i + 2)[1])
+    local stop = p.on_end and p.on_end(tag)
+    p.text_element = nil
+    return e + 1, stop
+  elseif ssub(buf, i, i + 3) == "<!--" then
+    local after = ssub(buf, i + 4, i + 5)
+    if ssub(after, 1, 1) == ">" then return i + 5 end
+    if after == "->" then return i + 6 end
+    local _, e = find(buf, "%-%-!?>", i + 4)
+    return e and e + 1
+  elseif c == "?" then
+    local e = find(buf, ">", i + 2, true)
+    return e and e + 1
+  elseif c == "!" then
+    if ssub(buf, i, i + 8) == "<![CDATA[" then
+      local e = find(buf, "]]>", i + 9, true)
+      return e and e + 3
+    end
+    local e = find(buf, ">", ssub(buf, i, i + 8):lower() == "<!doctype" and i + 9 or i + 2, true)
+    return e and e + 1
+  elseif i < n or at_end then
+    return i + 1 -- a "<" that starts nothing
+  end
+  return nil
+end
+
+-- html.parser's goahead: reads what it can of the buffer. Returns true when a handler stopped it.
+local function goahead(p, at_end)
+  local buf = p.buf
+  local i, n = 1, #buf
+  while i <= n do
+    local j
+    local elem = p.text_element
+    if not elem then
+      j = find(buf, "<", i, true)
+      if not j then
+        if not at_end and cut_reference(buf, i, n) then break end
+        j = n + 1
+      end
+    elseif elem == "plaintext" then
+      j = n + 1
+    else
+      local _, s = re_search("</" .. elem .. "(?=[\t\n\r\f />])", buf, "ia", i)
+      if not s then break end
+      j = s
+    end
+    i = j
+    if i > n then break end
+    local k, stop = markup(p, buf, i, n, at_end)
+    if stop then return true end
+    if not k then
+      if not at_end then break end
+      k = n + 1
+    end
+    i = k
+  end
+  if at_end then i = n + 1 end
+  p.buf = ssub(buf, i)
+  return false
+end
+
+local function new_parser(on_start, on_end)
+  return { buf = "", pending = {}, pending_len = 0, threshold = 1, on_start = on_start, on_end = on_end }
+end
+
+-- HTMLParser.feed: text waits until enough has piled up, as Python's does.
+local function feed(p, data)
+  p.pending_len = p.pending_len + length(data)
+  if p.pending_len < p.threshold then
+    p.pending[#p.pending + 1] = data
+    return false
+  end
+  p.pending[#p.pending + 1] = data
+  p.buf = p.buf .. concat(p.pending)
+  p.pending, p.pending_len = {}, 0
+  local n = length(p.buf)
+  if goahead(p, false) then return true end
+  p.threshold = length(p.buf) < n and 1 or n
+  return false
+end
+
+local function close(p)
+  p.buf = p.buf .. concat(p.pending)
+  p.pending, p.pending_len = {}, 0
+  return goahead(p, true)
+end
+
+function mmrl.extract_attributes(html)
+  local attrs = {}
+  local p = new_parser(function(_, list)
+    for _, a in ipairs(list) do attrs[a[1]] = a[2] end
+    return true
+  end)
+  if not feed(p, html) then close(p) end
+  return attrs
+end
+
+local function parse_error(text)
+  error(text, 0)
+end
+
+function mmrl.get_element_text_and_html_by_tag(tag, html)
+  local whole_start = find(html, "<" .. tag, 1, true)
+  if not whole_start then parse_error("opening " .. tag .. " tag not found") end
+  local gt = find(html, ">", whole_start, true)
+  if not gt then parse_error("malformed opening " .. tag .. " tag") end
+  local content_start = gt + 1
+  local stack = {}
+  local p = new_parser(function(name)
+    stack[#stack + 1] = name
+  end, function(name)
+    if #stack == 0 then parse_error("no tags in the stack") end
+    while #stack > 0 do
+      local inner = table.remove(stack)
+      if inner == name then return #stack == 0 end
+    end
+    parse_error("matching opening tag for closing " .. name .. " tag not found")
+  end)
+  if feed(p, ssub(html, whole_start, gt)) then
+    -- Python's parser escapes here with its own exception, which has no text.
+    parse_error("the element closed in its opening tag")
+  end
+  if stack[1] ~= tag then parse_error("parser did not match opening " .. tag .. " tag") end
+  local closing = "</" .. tag .. ">"
+  local offset = content_start
+  while offset <= #html do
+    local cs, ce = find(html, closing, offset, true)
+    if not cs then parse_error("closing " .. tag .. " tag not found") end
+    if feed(p, ssub(html, offset, ce)) then
+      return ssub(html, content_start, cs - 1), ssub(html, whole_start, ce)
+    end
+    offset = ce + 1
+  end
+  parse_error("unexpected end of html")
+end
+
+local ANY_TAG = [[[\w:.-]+]]
+
+function mmrl.get_elements_text_and_html_by_attribute(attribute, value, html, options)
+  local out = {}
+  if value == nil or value == "" then return out end
+  local o = options or {}
+  local quote = re_match([=[[\s"'`=<>]]=], value) and "" or "?"
+  if o.escape_value ~= false then value = re_escape(value) end
+  local pattern = "(?x)\n<(?P<tag>" .. (o.tag or ANY_TAG) .. ")\n" ..
+      [[(?:\s(?:[^>"']|"[^"]*"|'[^']*')*)?]] .. "\n" ..
+      [[\s]] .. re_escape(attribute) .. [=[\s*=\s*(?P<_q>['"]]=] .. quote .. ")(?-x:" .. value .. ")(?P=_q)\n"
+  for m, s in mmrl.re_gmatch(pattern, html) do
+    local content, whole = mmrl.get_element_text_and_html_by_tag(m.tag, ssub(html, s))
+    content = sub([[^(?P<q>["'])(?P<content>.*)(?P=q)$]], [[\g<content>]], content, "s")
+    out[#out + 1] = { mmrl.html_unescape(content), whole }
+  end
+  return out
+end
+
+local function texts(list, index)
+  local out = {}
+  for i, pair in ipairs(list) do out[i] = pair[index] end
+  return out
+end
+
+local function class_value(class_name)
+  return [=[[^'"]*(?<=['"\s])]=] .. re_escape(class_name) .. [=[(?=['"\s])[^'"]*]=]
+end
+
+function mmrl.get_elements_by_attribute(attribute, value, html, options)
+  return texts(mmrl.get_elements_text_and_html_by_attribute(attribute, value, html, options), 1)
+end
+
+function mmrl.get_elements_html_by_attribute(attribute, value, html, options)
+  return texts(mmrl.get_elements_text_and_html_by_attribute(attribute, value, html, options), 2)
+end
+
+function mmrl.get_elements_by_class(class_name, html)
+  return mmrl.get_elements_by_attribute("class", class_value(class_name), html, { escape_value = false })
+end
+
+function mmrl.get_elements_html_by_class(class_name, html)
+  return mmrl.get_elements_html_by_attribute("class", class_value(class_name), html, { escape_value = false })
+end
+
+function mmrl.get_element_by_attribute(attribute, value, html, options)
+  return mmrl.get_elements_by_attribute(attribute, value, html, options)[1]
+end
+
+function mmrl.get_element_html_by_attribute(attribute, value, html, options)
+  return mmrl.get_elements_html_by_attribute(attribute, value, html, options)[1]
+end
+
+function mmrl.get_element_by_class(class_name, html)
+  return mmrl.get_elements_by_class(class_name, html)[1]
+end
+
+function mmrl.get_element_html_by_class(class_name, html)
+  return mmrl.get_elements_html_by_class(class_name, html)[1]
+end
+
+function mmrl.get_element_by_id(id, html, options)
+  return mmrl.get_element_by_attribute("id", id, html, options)
+end
+
+function mmrl.get_element_html_by_id(id, html, options)
+  return mmrl.get_element_html_by_attribute("id", id, html, options)
 end

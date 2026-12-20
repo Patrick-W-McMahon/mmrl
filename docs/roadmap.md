@@ -429,6 +429,14 @@ Known differences from yt-dlp are listed under [Page helpers](lua-adapters.md#pa
 
 Known differences from yt-dlp: TED's RTMP streams are left out, since mmrl reads only http(s) media.
 
+#### 9e. yt-dlp's HTML element helpers for adapters (done)
+
+- Adapters get `extract_attributes` and the `get_element_*` helpers (by tag, attribute, class and id), which many of yt-dlp's extractors use to pick parts out of a page. See [Page helpers](lua-adapters.md#page-helpers).
+- They read markup with a tokenizer of mmrl's own that follows Python 3.13's `html.parser`: how it reads tags, attributes, comments and the text inside `script`, `style` and their kin, how it reads character references in attribute values, which text it keeps back for the next piece, and Python's lowercase rules for names.
+- Checked against yt-dlp 2026.12.12 on 1,217 cases, handwritten and generated (`tests/tools/gen_element_vectors.py`): values and errors. All match.
+
+Known differences from yt-dlp are listed under [Page helpers](lua-adapters.md#page-helpers).
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

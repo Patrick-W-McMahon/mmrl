@@ -301,6 +301,12 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.html_search_meta(name, html [, display_name [, options]])` | `_html_search_meta`: a `<meta>` tag's `content` by its `name`, `property`, `itemprop` or `http-equiv`. Not fatal unless asked. |
 | `mmrl.search_json(start_pattern, text, name [, options])` | `_search_json`: the JSON value that follows `start_pattern`, read up to its own end. `options` takes `end_pattern`, `contains_pattern`, `fatal`, `default`, `video_id` and `transform_source` (a function that gets the text before it is read). With no `default`, a value that is not found gives an empty table. |
 | `mmrl.search_nextjs_data(html, video_id [, options])` | `_search_nextjs_data`: the JSON in a page's `__NEXT_DATA__` script. `options` takes `fatal` and `default`. |
+| `mmrl.extract_attributes(html)` | `extract_attributes`: the attributes of the first tag in `html`, as a table. Names are lowercase, entities in values are read, the last of a repeated name wins, and an attribute with no value is `mmrl.null`. |
+| `mmrl.get_element_text_and_html_by_tag(tag, html)` | `get_element_text_and_html_by_tag`: the content and the whole of the first `tag` element, as two values. |
+| `mmrl.get_elements_text_and_html_by_attribute(attribute, value, html [, options])` | `get_elements_text_and_html_by_attribute`: a list of `{content, whole}` pairs, one for each element whose `attribute` is `value`. `options` takes `tag` (a pattern for the tag name) and `escape_value` (false to read `value` as a pattern). |
+| `mmrl.get_element_by_attribute(attribute, value, html [, options])`, `get_element_html_by_attribute`, `get_elements_by_attribute`, `get_elements_html_by_attribute` | The same names: the content (entities read, surrounding quotes taken off) or the whole element, of the first match or of all. |
+| `mmrl.get_element_by_class(class, html)`, `get_element_html_by_class`, `get_elements_by_class`, `get_elements_html_by_class` | The same, for elements with `class` among their classes. |
+| `mmrl.get_element_by_id(id, html [, options])`, `get_element_html_by_id` | The same, for the element with that `id`. |
 | `mmrl.clean_html(html)` | `clean_html`: tags taken out, `<br>` and paragraph breaks as new lines, entities read, white space trimmed. |
 | `mmrl.int_or_none(v [, scale \| options])` | `int_or_none`, with `scale`, `invscale`, `default` and `base`. Reads text as Python's `int()` does: signs, spaces, `_` between digits and digits of any script. |
 | `mmrl.float_or_none(v [, scale \| options])` | `float_or_none`, with `scale`, `invscale` and `default`. |
@@ -319,7 +325,7 @@ local data = mmrl.search_json([[window\.__INITIAL_STATE__\s*=]], page, "initial 
 local views = mmrl.parse_count(mmrl.html_search_regex([[<div class="views">([^<]+)</div>]], page, "views", { fatal = false }))
 ```
 
-The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. All match. Where they differ:
+The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`). All match. Where they differ:
 
 - A fatal helper that finds nothing ends discovery with yt-dlp's note asking for a bug report, which points to mmrl's issue tracker in place of yt-dlp's.
 - When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.
@@ -327,6 +333,7 @@ The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten an
 - Text naming a whole number past 64 bits gives `nil` from `int_or_none`; a float past 64 bits stays a float, as `json_decode` keeps one.
 - Where Python raises an error for a bad value, such as an overflow, the helper gives `nil`.
 - Dates are read with English month and day names, as yt-dlp reads them in the C locale.
+- The element helpers read markup as Python 3.13's `html.parser` does, fed in the same pieces, whatever Python yt-dlp runs on. Where Python's parser gives up, they raise an error with its text, such as "closing div tag not found"; an element closed in its own opening tag, such as `<div/>`, raises "the element closed in its opening tag", where Python's error has no text.
 
 ### Fetch options
 
