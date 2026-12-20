@@ -112,7 +112,7 @@ Each entry in `media`:
 | --- | --- | --- |
 | `kind` | string | `"video"`, `"audio"` or `"image"` |
 | `url` | string | Absolute `http` or `https` URL. Use `mmrl.resolve_url` for relative links. |
-| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result; MMRL assigns `video-1`, `video-2`, `audio-1` and so on when it is missing. |
+| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. If a number is also another format's own id, both become `<id>-0` and `<id>-1`. |
 | `ext` | string, optional | File extension without the dot, letters and digits only. MMRL lowercases it. |
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels |
@@ -247,7 +247,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.json_encode(value)` | Python's `json.dumps(value)` with its defaults: `", "` and `": "` between items, ASCII only. A table from `json_decode` keeps its order and its kind (an empty object stays `{}`); other tables are arrays when their keys are exactly 1 to n, objects otherwise. `mmrl.null` is `null`. |
 | `mmrl.get_cookies(url)` | Cookie name to value for the cookies a request to `url` would send, as yt-dlp's `_get_cookies`: the host's cookies and the ones sites have set. |
 | `mmrl.set_cookie(domain, name, value [, options])` | yt-dlp's `_set_cookie`: a cookie for `domain` (a leading `.` for its subdomains too) that later requests send. `options` takes `path` (`"/"` by default), `secure` and `expire_time`. |
-| `mmrl.raise_no_formats(text [, video_id])` | yt-dlp's `raise_no_formats`: stops the discovery with `[name] video_id: text` as a video without media, unless the host ignores that error (`--ignore-no-formats-error`); then it only warns, and the adapter goes on to return the video with an empty `media` list. |
+| `mmrl.raise_no_formats(text [, video_id [, options]])` | yt-dlp's `raise_no_formats`: stops the discovery with `[name] video_id: text` as a video without media, unless the host ignores that error (`--ignore-no-formats-error`); then it only warns, and the adapter goes on to return the video with an empty `media` list. `options.temp_id` is the id the error names when no `video_id` is given, as yt-dlp's error takes the id it reads from the URL while its warning names none. |
 | `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
 | `mmrl.fail(text [, video_id [, options]])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. With `{ expected = false }`, the error ends with yt-dlp's note asking for a bug report, pointing to mmrl's issue tracker: for a page the adapter cannot read. |
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
@@ -314,6 +314,8 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.html_search_meta(name, html [, display_name [, options]])` | `_html_search_meta`: a `<meta>` tag's `content` by its `name`, `property`, `itemprop` or `http-equiv`. Not fatal unless asked. |
 | `mmrl.search_json(start_pattern, text, name [, options])` | `_search_json`: the JSON value that follows `start_pattern`, read up to its own end. `options` takes `end_pattern`, `contains_pattern`, `fatal`, `default`, `video_id` and `transform_source` (a function that gets the text before it is read). With no `default`, a value that is not found gives an empty table. |
 | `mmrl.search_nextjs_data(html, video_id [, options])` | `_search_nextjs_data`: the JSON in a page's `__NEXT_DATA__` script. `options` takes `fatal` and `default`. |
+| `mmrl.js_to_json(code [, vars [, options]])` | `js_to_json`: JavaScript object text, as pages carry it in `<script>` tags, turned into JSON for `json_decode`: unquoted keys, single-quoted and template strings, hex and octal numbers, comments, trailing commas, `undefined`, `!0`, `new Map(...)` and the like. `vars` maps names to the JSON text that stands in for them; `options.strict = true` raises an error for a name it does not know, as yt-dlp's `strict=True`. Pass it as `transform_source` to `search_json`. |
+| `mmrl.mimetype2ext(mt [, default])` | `mimetype2ext`: the file extension for a MIME type, such as `"mp4"` for `"video/mp4"` or `"m3u8"` for `"application/x-mpegURL"`, with yt-dlp's table. A type the table does not know gives `default` when one is given (`mmrl.null` for `nil`), and its subtype otherwise. A value that is not a string gives `default`, or `nil`. |
 | `mmrl.extract_attributes(html)` | `extract_attributes`: the attributes of the first tag in `html`, as a table. Names are lowercase, entities in values are read, the last of a repeated name wins, and an attribute with no value is `mmrl.null`. |
 | `mmrl.get_element_text_and_html_by_tag(tag, html)` | `get_element_text_and_html_by_tag`: the content and the whole of the first `tag` element, as two values. |
 | `mmrl.get_elements_text_and_html_by_attribute(attribute, value, html [, options])` | `get_elements_text_and_html_by_attribute`: a list of `{content, whole}` pairs, one for each element whose `attribute` is `value`. `options` takes `tag` (a pattern for the tag name) and `escape_value` (false to read `value` as a pattern). |
@@ -353,12 +355,12 @@ local data = mmrl.search_json([[window\.__INITIAL_STATE__\s*=]], page, "initial 
 local views = mmrl.parse_count(mmrl.html_search_regex([[<div class="views">([^<]+)</div>]], page, "views", { fatal = false }))
 ```
 
-The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`), and the URL helpers on 2,110 against Python 3.13 and yt-dlp (`tests/tools/gen_url_vectors.py`). All match. Where they differ:
+The helpers are checked against yt-dlp 2026.12.12 on 6,165 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`), and the URL helpers on 2,110 against Python 3.13 and yt-dlp (`tests/tools/gen_url_vectors.py`). All match. Where they differ:
 
 - A fatal helper that finds nothing ends discovery with yt-dlp's note asking for a bug report, which points to mmrl's issue tracker in place of yt-dlp's.
 - When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.
 - A numeric reference to a lone surrogate, such as `&#xD800;`, gives U+FFFD, since UTF-8 cannot hold a surrogate.
-- A format without a `format_id` is numbered `audio-1`, `video-1` and so on; yt-dlp numbers it by its place in the sorted list, `0`, `1`.
+- A format without a `format_id` is numbered by its place in the default sort order. yt-dlp sorts by the user's `-S` first, so with `-S` its numbers can differ.
 - JSON that Python's `json` refuses gets mmrl's own error text, not Python's.
 - Pages that answer with a "Client Challenge", which yt-dlp gets past by impersonating a browser's TLS, fail with yt-dlp's message for when no impersonation target is available. mmrl does not impersonate browsers.
 - Text naming a whole number past 64 bits gives `nil` from `int_or_none`; a float past 64 bits stays a float, as `json_decode` keeps one.

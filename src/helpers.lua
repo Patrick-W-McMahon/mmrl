@@ -432,6 +432,110 @@ function mmrl.search_nextjs_data(html, video_id, options)
   return mmrl.search_json([[<script[^>]+id=['"]__NEXT_DATA__['"][^>]*>]], html, 'next.js data', o)
 end
 
+-- mimetype2ext(mt [, default]): mmrl.null as the default stands for Python's None.
+local raw_mimetype2ext = mmrl.mimetype2ext
+function mmrl.mimetype2ext(mt, default)
+  local ext = raw_mimetype2ext(mt, default)
+  if ext == null then return nil end
+  return ext
+end
+
+-- js_to_json: JavaScript object text, as pages carry it, turned into JSON,
+-- with the same regular expressions yt-dlp uses. `vars` maps names to the
+-- JSON text that stands in for them.
+local JS_STRING_RE = [["(?:\\.|[^\\"])*"|'(?:\\.|[^\\'])*'|`(?:\\.|[^\\`])*`]]
+local JS_COMMENT_RE = [[/\*(?:(?!\*/).)*?\*/|//[^\r\n\u2028\u2029]*(?:\r\n|[\r\n\u2028\u2029]|$)]]
+local JS_SKIP_RE = [[\s*(?:]] .. JS_COMMENT_RE .. [[)?\s*]]
+local JS_INTEGER_TABLE = {
+  { '(?s)^(0[xX][0-9a-fA-F]+)' .. JS_SKIP_RE .. ':?$', 16 },
+  { '(?s)^(0+[0-7]+)' .. JS_SKIP_RE .. ':?$', 8 },
+}
+local JS_TOKEN_RE = '(?s)' .. JS_STRING_RE .. '|' .. JS_COMMENT_RE .. '|,(?=' .. JS_SKIP_RE .. [[[\]}])|]] ..
+    [[void\s0|(?:(?<![0-9])[eE]|[a-df-zA-DF-Z_$])[.a-zA-Z_$0-9]*|]] ..
+    [[\b(?:0[xX][0-9a-fA-F]+|(?<!\.)0+[0-7]+)(?:]] .. JS_SKIP_RE .. [[:)?|]] ..
+    '[0-9]+(?=' .. JS_SKIP_RE .. ':)|!+'
+local js_sub = string.sub
+local JS_PASSTHROUGH_ESCAPES = { ['"'] = true, ['\\'] = true, b = true, f = true, n = true, r = true, t = true, u = true }
+
+local function js_number_text(v)
+  if math_type(v) == 'integer' then return tostring(v) end
+  return py_repr(v)
+end
+
+function mmrl.js_to_json(code, vars, options)
+  vars = vars or {}
+  local strict = options and options.strict or false
+  local function process_escape(m)
+    local escape = m[1] or m[2]
+    if JS_PASSTHROUGH_ESCAPES[escape] then return '\\' .. escape end
+    if escape == 'x' then return '\\u00' end
+    if escape == '\n' then return '' end
+    return escape
+  end
+  local function template_substitute(m)
+    local evaluated = mmrl.js_to_json(m[1], vars, options)
+    if js_sub(evaluated, 1, 1) == '"' then
+      local ok, value = pcall(mmrl.json_decode, evaluated)
+      if ok and type(value) == 'string' then return value end
+      if ok then return tostring(value) end
+    end
+    return evaluated
+  end
+  local function fix_kv(m)
+    local v = m[0]
+    if v == 'true' or v == 'false' or v == 'null' then return v end
+    if v == 'undefined' or v == 'void 0' then return 'null' end
+    local first = js_sub(v, 1, 1)
+    if js_sub(v, 1, 2) == '/*' or js_sub(v, 1, 2) == '//' or first == '!' or v == ',' then return '' end
+    if first == '"' or first == "'" or first == '`' then
+      local body = js_sub(v, 2, -2)
+      if first == '`' then body = sub([[(?s)\${([^}]+)}]], template_substitute, body) end
+      return '"' .. sub([[(?s)(")|\\(.)]], process_escape, body) .. '"'
+    end
+    for _, entry in ipairs(JS_INTEGER_TABLE) do
+      local im = re_match(entry[1], v)
+      if im then
+        local digits = im[1]
+        if entry[2] == 16 then digits = js_sub(digits, 3) end
+        local i = tonumber(digits, entry[2])
+        if js_sub(v, -1) == ':' then return '"' .. tostring(i) .. '":' end
+        return tostring(i)
+      end
+    end
+    local value = vars[v]
+    if value ~= nil then
+      if not strict and not pcall(mmrl.json_decode, value) then return mmrl.json_encode(value) end
+      return value
+    end
+    if not strict then return '"' .. v .. '"' end
+    error('Unknown value: ' .. v, 0)
+  end
+  local function create_map(m)
+    local pairs_list = mmrl.json_decode(mmrl.js_to_json(m[1] or '[]', vars))
+    local parts, seen, order = {}, {}, {}
+    for _, pair in ipairs(pairs_list) do
+      local key = pair[1]
+      if type(key) == 'string' then key = mmrl.json_encode(key)
+      elseif key == null then key = '"null"'
+      elseif type(key) == 'boolean' then key = key and '"true"' or '"false"'
+      else key = '"' .. js_number_text(key) .. '"' end
+      if not seen[key] then order[#order + 1] = key end
+      seen[key] = mmrl.json_encode(pair[2])
+    end
+    for _, key in ipairs(order) do parts[#parts + 1] = key .. ': ' .. seen[key] end
+    return '{' .. concat(parts, ', ') .. '}'
+  end
+  code = sub([[(?:new\s+)?Array\((.*?)\)]], '[\\g<1>]', code)
+  code = sub([[new Map\((\[.*?\])?\)]], create_map, code)
+  if not strict then
+    code = sub([[new Date\((]] .. JS_STRING_RE .. [[)\)]], [[\g<1>]], code)
+    code = sub([[new \w+\((.*?)\)]], function(m) return mmrl.json_encode(m[0]) end, code)
+    code = sub([[parseInt\([^\d]+(\d+)[^\d]+\)]], [[\1]], code)
+    code = sub([[\(function\([^)]*\)\s*\{[^}]*\}\s*\)\s*\(\s*(["'][^)]*["'])\s*\)]], [[\1]], code)
+  end
+  return sub(JS_TOKEN_RE, fix_kv, code)
+end
+
 -- HTML elements, as yt-dlp's get_element_* helpers and extract_attributes
 -- find them. They drive Python's html.parser, so this is a tokenizer that
 -- reads markup the way that parser does, fed in the same pieces: what it

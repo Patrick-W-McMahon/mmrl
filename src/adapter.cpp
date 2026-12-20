@@ -679,11 +679,25 @@ int host_raise_no_formats(lua_State *L) {
     std::string_view text = check_sv(L, 1);
     std::optional<std::string> id;
     if (!lua_isnoneornil(L, 2)) id = std::string(check_sv(L, 2));
-    std::string message = "[" + runtime_of(L)->adapter->name() + "] " + (id ? *id + ": " : std::string()) + std::string(text);
+    /* { temp_id = ... }: the id the error names when no video id is given, as yt-dlp's extract()
+       gives an error the id it reads from the URL; the warning names none. */
+    std::optional<std::string> temp_id;
+    if (!lua_isnoneornil(L, 3)) {
+        luaL_checktype(L, 3, LUA_TTABLE);
+        lua_getfield(L, 3, "temp_id");
+        if (!lua_isnil(L, -1)) {
+            if (lua_type(L, -1) != LUA_TSTRING) return luaL_argerror(L, 3, "'temp_id' must be a string");
+            temp_id = std::string(lua_tostring(L, -1));
+        }
+        lua_pop(L, 1);
+    }
+    std::string prefix = "[" + runtime_of(L)->adapter->name() + "] ";
     if (context.ignore_no_formats_error) {
-        context.log(MMRL_LOG_WARNING, message);
+        context.log(MMRL_LOG_WARNING, prefix + (id ? *id + ": " : std::string()) + std::string(text));
         return 0;
     }
+    if (!id) id = temp_id;
+    std::string message = prefix + (id ? *id + ": " : std::string()) + std::string(text);
     lua_pushlstring(L, message.data(), message.size());
     Adapter::Runtime *runtime = runtime_of(L);
     runtime->expected_error = std::move(message);

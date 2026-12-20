@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstdio>
 #include <new>
+#include <map>
 #include <set>
 #include <string>
 #include <tuple>
@@ -23,15 +24,6 @@ std::string extractor_key(const std::string &adapter) {
 }
 
 namespace {
-
-const char *kind_name(mmrl_media_kind kind) {
-    switch (kind) {
-        case MMRL_MEDIA_VIDEO: return "video";
-        case MMRL_MEDIA_AUDIO: return "audio";
-        case MMRL_MEDIA_IMAGE: return "image";
-    }
-    return "media";
-}
 
 std::string lower(std::string s) {
     for (char &c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
@@ -54,25 +46,15 @@ std::string url_ext(const std::string &url) {
     return ext;
 }
 
-/* Assigns missing format ids and rejects duplicates. */
-void finish_format_ids(std::vector<MediaCandidate> &media) {
+/* Rejects format ids an adapter gave twice. The formats without one are numbered later, by
+   number_formats, once they are sorted. */
+void check_format_ids(const std::vector<MediaCandidate> &media) {
     std::set<std::string> used;
     for (const auto &m : media) {
         if (m.format_id.empty()) continue;
         if (!used.insert(m.format_id).second) {
             throw Error(MMRL_ERR_INVALID_RESULT, "format_id '" + m.format_id + "' is used more than once");
         }
-    }
-    std::size_t next[4] = {1, 1, 1, 1}; /* Numbered per kind: video-1, video-2, audio-1. */
-    for (auto &m : media) {
-        if (!m.format_id.empty()) continue;
-        std::size_t &counter = next[static_cast<int>(m.kind) & 3];
-        std::string id;
-        do {
-            id = std::string(kind_name(m.kind)) + "-" + std::to_string(counter++);
-        } while (used.count(id));
-        used.insert(id);
-        m.format_id = id;
     }
 }
 
@@ -188,6 +170,10 @@ void derive_common(Value &info) {
         const Value *ts = info.find(pair[0]);
         if (ts && !info.find(pair[1])) info.set(pair[1], Value::string(date_from_timestamp(static_cast<std::int64_t>(std::floor(ts->as_double())))));
     }
+    /* yt-dlp drops a duration of 0 (adapters cannot give a negative one). */
+    if (const Value *duration = info.find("duration"); duration && duration->is_number() && duration->as_double() <= 0) {
+        info.erase("duration");
+    }
     if (const Value *duration = info.find("duration")) {
         set_if_absent(info, "duration_string", Value::string(duration_string(duration->as_double())));
     }
@@ -239,6 +225,35 @@ Value ordered_info(const Value &info) {
         if (member.first != "id" && member.first != "title") out.set(member.first, member.second);
     }
     return out;
+}
+
+/* yt-dlp's numbering of formats the site left without an id: their place in the list sorted
+   worst first by the default order, "0", "1" and so on. An id that two formats then share is
+   told apart as yt-dlp does, "<id>-0", "<id>-1" in that order. A poster has no number. */
+void number_formats(mmrl_result &result) {
+    auto &c = result.candidates;
+    bool missing = std::any_of(c.begin(), c.end(), [](const MediaCandidate &m) { return m.format_id.empty(); });
+    if (!missing) return;
+    std::vector<FormatEntry> entries = sorted_format_entries(result, SortOptions{});
+    std::map<std::string, std::vector<std::size_t>> by_id;
+    std::vector<std::string> order;
+    for (std::size_t i = 0; i < entries.size(); ++i) {
+        MediaCandidate &m = c[entries[i].candidate];
+        if (m.format_id.empty()) m.format_id = std::to_string(i);
+        auto &group = by_id[m.format_id];
+        if (group.empty()) order.push_back(m.format_id);
+        group.push_back(entries[i].candidate);
+    }
+    for (const std::string &id : order) {
+        const auto &group = by_id[id];
+        if (group.size() < 2) continue;
+        for (std::size_t i = 0; i < group.size(); ++i) c[group[i]].format_id = id + "-" + std::to_string(i);
+    }
+    /* Posters (images beside playable media) keep a name of their own. */
+    std::size_t n = 1;
+    for (auto &m : c) {
+        if (m.format_id.empty()) m.format_id = "image-" + std::to_string(n++);
+    }
 }
 
 void fill_media(mmrl_result &result) {
@@ -341,10 +356,11 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     info.set("extractor_key", Value::string(result->adapter_key));
 
     if (ext.type == Extraction::Type::Video) {
-        finish_format_ids(ext.media);
+        check_format_ids(ext.media);
         finish_protocols(ext.media);
         images_to_thumbnails(ext.media, info);
         result->candidates = std::move(ext.media);
+        number_formats(*result);
         fill_media(*result);
     } else {
         result->next_page = std::move(ext.next_page);
@@ -415,7 +431,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     std::string ext = format_ext(m);
     std::string vcodec = m.vcodec ? *m.vcodec : (m.kind != MMRL_MEDIA_VIDEO ? "none" : "");
     std::string acodec = m.acodec ? *m.acodec : (m.kind == MMRL_MEDIA_IMAGE ? "none" : "");
-    f.set("format_id", Value::string(m.format_id));
+    if (!m.format_id.empty()) f.set("format_id", Value::string(m.format_id));
     if (m.format_index) f.set("format_index", Value::integer(*m.format_index));
     if (m.format_note) f.set("format_note", Value::string(*m.format_note));
     f.set("url", Value::string(m.url));

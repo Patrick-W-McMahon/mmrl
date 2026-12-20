@@ -79,6 +79,13 @@ local function call(fn, a)
   if fn:find("^og_") or fn == "html_extract_title" then
     return f(lua_value(a[1]), options(a[2]))
   end
+  if fn == "js_to_json" then
+    return f(a[1], lua_value(a[2]), a[3] and { strict = true } or nil)
+  end
+  if fn == "mimetype2ext" then
+    if #a < 2 then return f(lua_value(a[1])) end
+    return f(lua_value(a[1]), a[2] == null and null or a[2])
+  end
   local second = a[2]
   if type(second) == "table" then second = options(second) else second = lua_value(second) end
   return f(lua_value(a[1]), second)
@@ -118,7 +125,8 @@ return {
                    (ok and show(result[1]) or show(failed or result[1])))
         end
       elseif not ok then
-        mismatch(i, case, "raised " .. tostring(failed or result[1]))
+        -- Where yt-dlp raises, a helper may raise too (js_to_json does) or give nil.
+        if not case.raises then mismatch(i, case, "raised " .. tostring(failed or result[1])) end
       elseif case.raises then
         if result[1] ~= nil then mismatch(i, case, "expected nil, got " .. show(result[1])) end
       elseif case.values then

@@ -250,6 +250,11 @@ void push_manifest_media(lua_State *L, const ManifestResult &result, DiscoverCon
 /* True if s is well-formed UTF-8 (no overlongs, surrogates or values past U+10FFFF). */
 bool is_valid_utf8(std::string_view s);
 
+/* yt-dlp's mimetype2ext: the extension for a MIME type, or nullopt when its table has none (then
+   *subtype_out gets the subtype, which mimetype2ext turns into the extension). */
+std::optional<std::string> mimetype2ext_known(std::string_view mt, std::string *subtype_out = nullptr);
+std::string mimetype2ext(std::string_view mt);
+
 /* yt-dlp's determine_ext for a URL, with its default "unknown_video". */
 std::string url_determine_ext(std::string_view url, std::string_view default_ext = "unknown_video");
 

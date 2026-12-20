@@ -465,6 +465,13 @@ Known differences from yt-dlp:
 - yt-dlp sends its fallback session request with browser impersonation. mmrl shows the same warning and sends the request as usual.
 - When neither manifest has subtitles and the host asks for them, yt-dlp checks for `v.redd.it/<id>/wh_ben_en.vtt`. mmrl does not look for that file yet.
 
+#### 9i. Imgur adapters (done)
+
+- Adapters for Imgur posts, albums and galleries, written after yt-dlp's `imgur.py`: videos and animated images from Imgur's media API with the formats of their `.gifv` page (its `<source>` files, the original GIF and the Twitter card stream), albums as playlists of their videos and animated images, and a gallery of one video as that video with the gallery's title. A plain image, a post with no files and a missing post end with yt-dlp's messages.
+- Adapters gain `mmrl.js_to_json`, for the JavaScript objects pages keep in scripts, and `mmrl.mimetype2ext`, both checked against yt-dlp on 387 more helper cases, and a `temp_id` for `mmrl.raise_no_formats`.
+- A format without a `format_id` is now numbered as yt-dlp numbers it, by its place in the sorted list (`0`, `1` and so on), in place of `video-1` and `audio-1`. A duration of 0 is dropped, as yt-dlp drops it.
+- Checked by replay against yt-dlp 2026.12.12 on 14 Imgur cases (`tests/fixtures/sites/imgur.json`). All 65 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

@@ -1,0 +1,667 @@
+{
+ "cases": [
+  {
+   "name": "video with sound",
+   "url": "https://imgur.com/A61SaA1",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/A61SaA1?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "A61SaA1",
+      "account_id": 42,
+      "title": "Cats being cats",
+      "description": "",
+      "view_count": 10,
+      "upvote_count": 120,
+      "downvote_count": 3,
+      "comment_count": 15,
+      "is_mature": false,
+      "created_at": "2023-04-02T10:11:12Z",
+      "updated_at": null,
+      "account": {
+       "id": 42,
+       "username": "  catlover ",
+       "avatar_url": "https://i.imgur.com/avatar42_d.png",
+       "created_at": "2015-01-01T00:00:00Z"
+      },
+      "media": [
+       {
+        "id": "A61SaA1",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/A61SaA1.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "  My cat  ",
+         "description": "She jumps.",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/A61SaA1.gifv",
+     "body": "<!doctype html><html><head>\n<meta property=\"og:title\" content=\"Cats being cats - Imgur\">\n<meta property=\"og:description\" content=\"Discover the magic of the internet at Imgur, a community.\">\n<meta property=\"og:video:width\" content=\"1280\">\n<meta property=\"og:video:height\" content=\"720\">\n<meta property=\"og:image:width\" content=\"640\"><meta property=\"og:image:height\" content=\"360\">\n<meta name=\"twitter:image\" content=\"https://i.imgur.com/A61SaA1h.jpg\">\n<meta property=\"og:image\" content=\"https://i.imgur.com/A61SaA1_og.jpg\">\n<meta name=\"twitter:player:stream\" content=\"https://i.imgur.com/A61SaA1.mp4\">\n<meta name=\"twitter:player:stream:content_type\" content=\"video/mp4\">\n<meta name=\"twitter:width\" content=\"1280\"><meta name=\"twitter:height\" content=\"720\">\n</head><body>\n<div class=\"video-elements\">\n<source src=\"//i.imgur.com/A61SaA1.mp4\" type=\"video/mp4\">\n<source src=\"//i.imgur.com/A61SaA1.webm\" type=\"video/webm\">\n</div>\n<script>var videoItem = {gifUrl: '//i.imgur.com/A61SaA1.gif', size: 5123456, looping: !0, forceGif: false, title: undefined,};</script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "video formats list",
+   "url": "https://imgur.com/A61SaA1",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/A61SaA1?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "A61SaA1",
+      "account_id": 42,
+      "title": "Cats being cats",
+      "description": "",
+      "view_count": 10,
+      "upvote_count": 120,
+      "downvote_count": 3,
+      "comment_count": 15,
+      "is_mature": false,
+      "created_at": "2023-04-02T10:11:12Z",
+      "updated_at": null,
+      "account": {
+       "id": 42,
+       "username": "  catlover ",
+       "avatar_url": "https://i.imgur.com/avatar42_d.png",
+       "created_at": "2015-01-01T00:00:00Z"
+      },
+      "media": [
+       {
+        "id": "A61SaA1",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/A61SaA1.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "  My cat  ",
+         "description": "She jumps.",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/A61SaA1.gifv",
+     "body": "<!doctype html><html><head>\n<meta property=\"og:title\" content=\"Cats being cats - Imgur\">\n<meta property=\"og:description\" content=\"Discover the magic of the internet at Imgur, a community.\">\n<meta property=\"og:video:width\" content=\"1280\">\n<meta property=\"og:video:height\" content=\"720\">\n<meta property=\"og:image:width\" content=\"640\"><meta property=\"og:image:height\" content=\"360\">\n<meta name=\"twitter:image\" content=\"https://i.imgur.com/A61SaA1h.jpg\">\n<meta property=\"og:image\" content=\"https://i.imgur.com/A61SaA1_og.jpg\">\n<meta name=\"twitter:player:stream\" content=\"https://i.imgur.com/A61SaA1.mp4\">\n<meta name=\"twitter:player:stream:content_type\" content=\"video/mp4\">\n<meta name=\"twitter:width\" content=\"1280\"><meta name=\"twitter:height\" content=\"720\">\n</head><body>\n<div class=\"video-elements\">\n<source src=\"//i.imgur.com/A61SaA1.mp4\" type=\"video/mp4\">\n<source src=\"//i.imgur.com/A61SaA1.webm\" type=\"video/webm\">\n</div>\n<script>var videoItem = {gifUrl: '//i.imgur.com/A61SaA1.gif', size: 5123456, looping: !0, forceGif: false, title: undefined,};</script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "gifv link with a title slug",
+   "url": "https://i.imgur.com/funny-cat-ZQZSWrt.gifv",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/ZQZSWrt?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "ZQZSWrt",
+      "account_id": "0",
+      "title": "",
+      "description": "Loops forever",
+      "upvote_count": "7",
+      "is_mature": true,
+      "created_at": "2020-02-03T04:05:06Z",
+      "updated_at": "2021-02-03T04:05:06Z",
+      "account": null,
+      "media": [
+       {
+        "id": "ZQZSWrt",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/ZQZSWrt.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": null,
+         "description": null,
+         "is_animated": true,
+         "is_looping": true,
+         "duration": null,
+         "has_sound": false
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/ZQZSWrt.gifv",
+     "body": "<!doctype html><html><head>\n<meta property=\"og:title\" content=\"Funny cat\">\n<meta property=\"og:description\" content=\"A cat on a loop\">\n\n\n<meta property=\"og:image:width\" content=\"640\"><meta property=\"og:image:height\" content=\"360\">\n<meta name=\"twitter:image\" content=\"https://i.imgur.com/ZQZSWrth.jpg\">\n<meta property=\"og:image\" content=\"https://i.imgur.com/ZQZSWrt_og.jpg\">\n</head><body>\n<div class=\"video-elements\">\n<source src=\"//i.imgur.com/ZQZSWrt.mp4\" type=\"video/mp4\">\n<source src=\"//i.imgur.com/ZQZSWrt.webm\" type=\"video/webm\">\n</div>\n<script>var videoItem = {gifUrl: '//i.imgur.com/ZQZSWrt.gif', size: 5123456, looping: !0, forceGif: false, title: undefined,};</script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "animated image without a page",
+   "url": "https://imgur.com/GifOnly",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/GifOnly?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "GifOnly",
+      "account_id": 7,
+      "created_at": "2019-05-06T07:08:09Z",
+      "account": {
+       "username": "x"
+      },
+      "media": [
+       {
+        "id": "GifOnly",
+        "mime_type": "image/gif",
+        "type": "image",
+        "url": "https://i.imgur.com/GifOnly.gif",
+        "ext": "",
+        "width": 500,
+        "height": 281,
+        "size": 998877,
+        "metadata": {
+         "is_animated": true,
+         "has_sound": false,
+         "title": "Spinning",
+         "duration": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/GifOnly.gifv",
+     "body": "gone",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "plain image",
+   "url": "https://imgur.com/Still01",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/Still01?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "Still01",
+      "media": [
+       {
+        "id": "Still01",
+        "type": "image",
+        "mime_type": "image/jpeg",
+        "url": "https://i.imgur.com/Still01.jpg",
+        "metadata": {
+         "is_animated": false
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "video with no sources",
+   "url": "https://imgur.com/NoFile1",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/NoFile1?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "NoFile1",
+      "media": [
+       {
+        "id": "NoFile1",
+        "type": "video",
+        "metadata": {
+         "title": "Lost"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/NoFile1.gifv",
+     "body": "<html><head><meta property=\"og:title\" content=\"Lost one\"></head></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "video with no sources, kept",
+   "url": "https://imgur.com/NoFile1",
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/NoFile1?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "NoFile1",
+      "media": [
+       {
+        "id": "NoFile1",
+        "type": "video",
+        "metadata": {
+         "title": "Lost"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/NoFile1.gifv",
+     "body": "<html><head><meta property=\"og:title\" content=\"Lost one\"></head></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing post",
+   "url": "https://imgur.com/Gone404",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/media/Gone404?client_id=546c25a59c58ad7&include=media,account",
+     "status": 404,
+     "json": {
+      "errors": [
+       {
+        "code": "404",
+        "detail": "Not found"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "album",
+   "url": "https://imgur.com/a/my-album-Alb1234",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/albums/Alb1234?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "Alb1234",
+      "title": "  Road trip  ",
+      "description": "Discover the magic of the internet at Imgur",
+      "is_album": true,
+      "media": [
+       {
+        "id": "Ent1aaa",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/Ent1aaa.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       },
+       {
+        "id": "Img2bbb",
+        "type": "image",
+        "metadata": {
+         "is_animated": false
+        }
+       },
+       {
+        "id": "Gif3ccc",
+        "type": "image",
+        "metadata": {
+         "is_animated": true
+        }
+       },
+       {
+        "id": "Bad4ddd",
+        "type": "image"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "album of one video",
+   "url": "https://imgur.com/a/One1vid",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/albums/One1vid?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "One1vid",
+      "title": "Just one",
+      "description": "Only video",
+      "is_album": true,
+      "media": [
+       {
+        "id": "OnlyVid",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/OnlyVid.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "gallery of one video",
+   "url": "https://imgur.com/gallery/Gal1one",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/albums/Gal1one?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "Gal1one",
+      "title": "Gallery title",
+      "description": "Gallery text",
+      "is_album": true,
+      "media": [
+       {
+        "id": "InGal01",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/InGal01.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       },
+       {
+        "id": "Pic0001",
+        "type": "image",
+        "metadata": {
+         "is_animated": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://api.imgur.com/post/v1/media/InGal01?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "InGal01",
+      "account_id": 9,
+      "title": "Inner",
+      "media": [
+       {
+        "id": "InGal01",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/InGal01.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "Inner title",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ],
+      "created_at": "2022-01-01T00:00:00Z"
+     }
+    },
+    {
+     "url": "https://i.imgur.com/InGal01.gifv",
+     "body": "<!doctype html><html><head>\n<meta property=\"og:title\" content=\"Inner page\">\n<meta property=\"og:description\" content=\"Inner page text\">\n<meta property=\"og:video:width\" content=\"1280\">\n<meta property=\"og:video:height\" content=\"720\">\n<meta property=\"og:image:width\" content=\"640\"><meta property=\"og:image:height\" content=\"360\">\n<meta name=\"twitter:image\" content=\"https://i.imgur.com/InGal01h.jpg\">\n<meta property=\"og:image\" content=\"https://i.imgur.com/InGal01_og.jpg\">\n<meta name=\"twitter:player:stream\" content=\"https://i.imgur.com/InGal01.mp4\">\n<meta name=\"twitter:player:stream:content_type\" content=\"video/mp4\">\n<meta name=\"twitter:width\" content=\"1280\"><meta name=\"twitter:height\" content=\"720\">\n</head><body>\n<div class=\"video-elements\">\n<source src=\"//i.imgur.com/InGal01.mp4\" type=\"video/mp4\">\n<source src=\"//i.imgur.com/InGal01.webm\" type=\"video/webm\">\n</div>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "topic gallery playlist",
+   "url": "https://imgur.com/t/funny/Top2two",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/albums/Top2two?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "Top2two",
+      "title": "",
+      "is_album": true,
+      "media": [
+       {
+        "id": "TopV001",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/TopV001.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       },
+       {
+        "id": "TopV002",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/TopV002.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "gallery that is one post",
+   "url": "https://imgur.com/r/aww/Post123",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/albums/Post123?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "Post123",
+      "title": "Post title",
+      "description": "",
+      "is_album": false,
+      "media": []
+     }
+    },
+    {
+     "url": "https://api.imgur.com/post/v1/media/Post123?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "id": "Post123",
+      "account_id": 5,
+      "media": [
+       {
+        "id": "Post123",
+        "account_id": 42,
+        "mime_type": "video/mp4",
+        "type": "video",
+        "name": "",
+        "basename": "",
+        "url": "https://i.imgur.com/Post123.mp4",
+        "ext": "mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 2042351,
+        "metadata": {
+         "title": "",
+         "description": "",
+         "is_animated": true,
+         "is_looping": true,
+         "duration": 12.5,
+         "has_sound": true
+        },
+        "created_at": "2023-04-02T10:11:12Z",
+        "updated_at": null
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://i.imgur.com/Post123.gifv",
+     "body": "<!doctype html><html><head>\n<meta property=\"og:title\" content=\"Post page\">\n<meta property=\"og:description\" content=\"Post page text\">\n<meta property=\"og:video:width\" content=\"1280\">\n<meta property=\"og:video:height\" content=\"720\">\n<meta property=\"og:image:width\" content=\"640\"><meta property=\"og:image:height\" content=\"360\">\n<meta name=\"twitter:image\" content=\"https://i.imgur.com/Post123h.jpg\">\n<meta property=\"og:image\" content=\"https://i.imgur.com/Post123_og.jpg\">\n<meta name=\"twitter:player:stream\" content=\"https://i.imgur.com/Post123.mp4\">\n<meta name=\"twitter:player:stream:content_type\" content=\"video/mp4\">\n<meta name=\"twitter:width\" content=\"1280\"><meta name=\"twitter:height\" content=\"720\">\n</head><body>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing album",
+   "url": "https://imgur.com/a/Nope404",
+   "responses": [
+    {
+     "url": "https://api.imgur.com/post/v1/albums/Nope404?client_id=546c25a59c58ad7&include=media,account",
+     "json": {
+      "errors": [
+       {
+        "code": "404",
+        "detail": "Not found"
+       }
+      ]
+     },
+     "status": 404
+    },
+    {
+     "url": "https://api.imgur.com/post/v1/media/Nope404?client_id=546c25a59c58ad7&include=media,account",
+     "status": 404,
+     "json": {
+      "errors": [
+       {
+        "code": "404"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

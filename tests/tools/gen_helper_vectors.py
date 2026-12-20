@@ -22,6 +22,8 @@ from yt_dlp.utils import (
     clean_html,
     determine_ext,
     float_or_none,
+    js_to_json,
+    mimetype2ext,
     int_or_none,
     parse_count,
     parse_duration,
@@ -85,6 +87,10 @@ def call(fn, args):
         return strip_or_none(*args)
     if fn == 'determine_ext':
         return determine_ext(*args)
+    if fn == 'js_to_json':
+        return js_to_json(args[0], args[1] or {}, strict=bool(args[2]))
+    if fn == 'mimetype2ext':
+        return mimetype2ext(args[0]) if len(args) < 2 else mimetype2ext(args[0], args[1])
     if fn == 'parse_duration':
         return parse_duration(args[0])
     if fn == 'unified_strdate':
@@ -416,6 +422,41 @@ def page_cases(out, rng):
         out.append(record('html_search_meta', rng.choice(props + ['og:' + x for x in props]), page, None, {}))
 
 
+def js_cases(out, rng):
+    for code in [
+        '', '{}', '[]', "{a: 1, 'b': \"two\", c: true, d: null, e: undefined, f: void 0}",
+        "{abc_def:'1\\'2\\\\3\\'4'}", '{"x":[1,2,3,],}', "{ 'a' : 0x1F, b: 017, c: 0, d: 08 }",
+        "{0x1F: 'hex key', 017: 'oct key', 12: 'num key'}", '{ a: /* comment */ 1, // line\n b: 2 }',
+        "{a: 'line\\\nbreak', b: '\\x41\\u0042\\n\\t\\v\\''}", '{a: `tmpl ${1} and ${"s"} and ${x}`}',
+        "{a: !0, b: !1, c: !!0}", "{a: new Date('2020-01-01'), b: new Foo(1, 2)}", 'new Array(1, 2, 3)',
+        'Array()', "new Map([['k', 1], ['j', [2]]])", 'new Map()', "{a: parseInt('42', 10)}",
+        "{a: (function(x){return x})('arg')}", '{a: 1e5, b: -2.5E-3, c: .5, d: 5.}', '{gifUrl: "//i.imgur.com/x.gif", size: 1234}',
+        "{url:'https://e.x/a?b=1&c=2',title:\"Q \\\"quoted\\\"\"}", '{a: x, b: y.z, c: $v, d: _w}',
+        '{ "a": 1, }', '[1, 2, 3, ]', '{a: [ ,1 ]}', "{s: 'caf\u00e9 \u2028 sep'}", '{a: 1}\n/* end */',
+        "{ key: 'value' , other : \"v2\" }", '{a: "\\/slash"}', '{nested: {deep: {x: [1, {y: 2}]}}}',
+        '{"a":"b"//c\n}', "{a: true, b: false, c: nulls, d: trueish}", '{e: E5, f: e5}', '{0: 1, 00: 2}',
+    ]:
+        out.append(record('js_to_json', code, None, False))
+    out.append(record('js_to_json', '{a: x, b: y, c: z}', {'x': '1', 'y': 'not json', 'z': '{"k": 2}'}, False))
+    out.append(record('js_to_json', '{a: x}', {'x': 'raw'}, True))
+    out.append(record('js_to_json', '{a: q}', None, True))
+    out.append(record('js_to_json', "{a: 1, b: 'x'}", None, True))
+    pieces = ['{', '}', '[', ']', ',', ':', ' ', 'a', 'b1', '$c', '0x1A', '017', '42', "'s'", '"d"', '`t`',
+              'true', 'null', 'undefined', '/*c*/', '//l\n', '!', '1.5', 'e', '\n', "'q\\'x'"]
+    for _ in range(300):
+        code = ''.join(rng.choice(pieces) for _ in range(rng.randint(1, 14)))
+        out.append(record('js_to_json', code, None, False))
+    for mt in ['video/mp4', 'VIDEO/MP4; codecs="avc1"', 'image/gif', 'image/jpeg', 'application/x-mpegURL',
+               'application/dash+xml', 'video/x-unknown+thing', 'audio/mpeg', 'video/ogg', 'text/vtt', 'webm',
+               '', ' video/webm ', 'application/vnd.apple.mpegurl', 'foo/bar+baz+json']:
+        out.append(record('mimetype2ext', mt))
+        out.append(record('mimetype2ext', mt, 'dflt'))
+        out.append(record('mimetype2ext', mt, None))
+    out.append(record('mimetype2ext', None))
+    out.append(record('mimetype2ext', None, 'dflt'))
+    out.append(record('mimetype2ext', 5))
+
+
 def main():
     rng = random.Random(20261220)
     out = []
@@ -423,6 +464,7 @@ def main():
     number_cases(out, rng)
     date_cases(out, rng)
     page_cases(out, rng)
+    js_cases(out, rng)
     json.dump({'python': '%d.%d' % sys.version_info[:2], 'cases': out}, sys.stdout, ensure_ascii=False, indent=0)
     sys.stdout.write('\n')
 

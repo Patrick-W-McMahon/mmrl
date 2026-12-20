@@ -298,8 +298,10 @@ static void test_generic(void) {
         CHECK(media_is(r, 0, MMRL_MEDIA_VIDEO, "https://generic.example/media/clip.mp4", "http", "mp4", "video/mp4", 640, 360));
         CHECK(media_is(r, 1, MMRL_MEDIA_VIDEO, "https://generic.example/clip.webm", "http", "webm", "video/webm", 640, 360));
         CHECK(media_is(r, 2, MMRL_MEDIA_AUDIO, "https://generic.example/sound.mp3", "http", "mp3", NULL, 0, 0));
-        CHECK(str_eq(mmrl_result_media(r, 0)->format_id, "video-1"));
-        CHECK(str_eq(mmrl_result_media(r, 2)->format_id, "audio-1"));
+        /* Numbered by place in yt-dlp's default order, worst first: the audio, the webm, the mp4. */
+        CHECK(str_eq(mmrl_result_media(r, 0)->format_id, "2"));
+        CHECK(str_eq(mmrl_result_media(r, 1)->format_id, "1"));
+        CHECK(str_eq(mmrl_result_media(r, 2)->format_id, "0"));
     }
     mmrl_result_free(r);
 

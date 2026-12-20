@@ -550,6 +550,32 @@ int l_strftime_or_none(lua_State *L) {
     return 1;
 }
 
+/* mimetype2ext(mt [, default]): the extension for a MIME type, as yt-dlp's mimetype2ext. A value that
+   is not a string gives the default (nil when none is given); a type its table does not know gives the
+   default when one is given, and its subtype otherwise. */
+int l_mimetype2ext(lua_State *L) {
+    bool has_default = lua_gettop(L) >= 2 && !lua_isnil(L, 2);
+    if (lua_type(L, 1) != LUA_TSTRING) {
+        if (has_default) lua_pushvalue(L, 2);
+        else lua_pushnil(L);
+        return 1;
+    }
+    std::size_t n = 0;
+    const char *s = lua_tolstring(L, 1, &n);
+    std::string subtype;
+    if (auto ext = mimetype2ext_known(std::string_view(s, n), &subtype)) {
+        lua_pushlstring(L, ext->data(), ext->size());
+        return 1;
+    }
+    if (has_default) {
+        lua_pushvalue(L, 2);
+        return 1;
+    }
+    std::replace(subtype.begin(), subtype.end(), '+', '.');
+    lua_pushlstring(L, subtype.data(), subtype.size());
+    return 1;
+}
+
 }  // namespace
 
 void register_page_helpers(lua_State *L) {
@@ -566,6 +592,7 @@ void register_page_helpers(lua_State *L) {
         {"unified_strdate", l_unified_strdate},
         {"unified_timestamp", l_unified_timestamp},
         {"parse_iso8601", l_parse_iso8601},
+        {"mimetype2ext", l_mimetype2ext},
         {nullptr, nullptr},
     };
     luaL_setfuncs(L, fns, 0);

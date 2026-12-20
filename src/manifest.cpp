@@ -119,9 +119,11 @@ double round2(double x) {
     return std::strtod(buf, nullptr);
 }
 
+}  // namespace
+
 /* ---- mimetype2ext ---- */
 
-std::string mimetype2ext(std::string_view mt) {
+std::optional<std::string> mimetype2ext_known(std::string_view mt, std::string *subtype_out) {
     static const std::map<std::string, std::string, std::less<>> kMap = {
         {"3gpp", "3gp"},
         {"mp2t", "ts"},
@@ -195,10 +197,18 @@ std::string mimetype2ext(std::string_view mt) {
         auto it = kMap.find(key);
         if (it != kMap.end() && !it->second.empty()) return it->second;
     }
-    std::string out = subtype;
-    std::replace(out.begin(), out.end(), '+', '.');
-    return out;
+    if (subtype_out) *subtype_out = subtype;
+    return std::nullopt;
 }
+
+std::string mimetype2ext(std::string_view mt) {
+    std::string subtype;
+    if (auto ext = mimetype2ext_known(mt, &subtype)) return *ext;
+    std::replace(subtype.begin(), subtype.end(), '+', '.');
+    return subtype;
+}
+
+namespace {
 
 std::string determine_ext(std::string_view url) { return url_determine_ext(url); }
 
