@@ -809,6 +809,34 @@ static void test_playlists(void) {
     CHECK_STATUS(mmrl_discover_more(instance, NULL, &page2), MMRL_ERR_INVALID_ARGUMENT);
     mmrl_result_free(page1);
 
+    /* A "url" entry is discovered on its own; a url_transparent one keeps its fields, not its id. */
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/transparent", &page1), MMRL_OK);
+    if (page1) {
+        mmrl_result *video = NULL;
+        CHECK_STATUS(mmrl_discover_entry(instance, mmrl_result_entry(page1, 0), &video), MMRL_OK);
+        if (video) {
+            CHECK(mmrl_result_get_kind(video) == MMRL_RESULT_VIDEO);
+            CHECK(str_eq(mmrl_result_string(video, "id"), "7"));
+            CHECK(str_eq(mmrl_result_title(video), "Entry title"));
+            CHECK(number_is(video, "duration", 61));
+            CHECK(str_eq(mmrl_result_string(video, "duration_string"), "1:01"));
+            CHECK(str_eq(mmrl_result_string(video, "webpage_url"), "https://catalog.example/video/7"));
+            mmrl_result_free(video);
+            video = NULL;
+        }
+        CHECK_STATUS(mmrl_discover_entry(instance, mmrl_result_entry(page1, 1), &video), MMRL_OK);
+        if (video) {
+            CHECK(str_eq(mmrl_result_string(video, "id"), "8"));
+            CHECK(str_eq(mmrl_result_title(video), "Catalog video 8"));
+            mmrl_result_free(video);
+            video = NULL;
+        }
+        CHECK_STATUS(mmrl_discover_entry(instance, page1, &video), MMRL_ERR_INVALID_ARGUMENT);
+        CHECK(video == NULL);
+        CHECK_STATUS(mmrl_discover_entry(instance, NULL, &video), MMRL_ERR_INVALID_ARGUMENT);
+        mmrl_result_free(page1);
+    }
+
     /* Entries can be whole videos too. */
     CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/inline", &page1), MMRL_OK);
     if (page1) {

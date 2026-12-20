@@ -504,13 +504,13 @@ private:
     std::string adapter_for(const std::string &url) const;
 
     /* The steps of a run. */
-    std::optional<Value> extract_info(const std::string &url, const Value &extra);
+    std::optional<Value> extract_info(const std::string &url, const Value &extra, const mmrl_result *entry = nullptr);
     std::optional<Value> process_result(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_playlist(const mmrl_result &result, const Value &extra);
     std::optional<Value> process_entry(const mmrl_result &entry, const Value &extra);
     template <class F>
     auto reextracting(F &&step) -> decltype(step());
-    std::optional<Value> extract_info_once(const std::string &url, const Value &extra);
+    std::optional<Value> extract_info_once(const std::string &url, const Value &extra, const mmrl_result *entry);
     void wait_for_video(const mmrl_result &result);
     double clock_now() const;
     std::optional<Value> process_video(const mmrl_result &result, const Value &extra);
@@ -754,6 +754,7 @@ bool Runner::create_instance() {
     }
     if (flag("noplaylist")) config.no_playlist = 1;
     if (flag("writesubtitles") || flag("listsubtitles")) config.want_subtitles = 1;
+    if (const Value *check = param("check_formats"); check && check->is_bool() && !check->as_bool()) config.no_check_formats = 1;
     if (std::optional<double> age = num_of(param("age_limit")); age && *age >= 0 && *age < 1000) {
         config.age_limit = static_cast<int>(*age);
     }
@@ -1711,11 +1712,12 @@ auto Runner::reextracting(F &&step) -> decltype(step()) {
     }
 }
 
-std::optional<Value> Runner::extract_info(const std::string &url, const Value &extra) {
-    return reextracting([&] { return extract_info_once(url, extra); });
+/* entry: the playlist entry url came from, whose url_transparent fields go over the page's. */
+std::optional<Value> Runner::extract_info(const std::string &url, const Value &extra, const mmrl_result *entry) {
+    return reextracting([&] { return extract_info_once(url, extra, entry); });
 }
 
-std::optional<Value> Runner::extract_info_once(const std::string &url, const Value &extra) {
+std::optional<Value> Runner::extract_info_once(const std::string &url, const Value &extra, const mmrl_result *entry) {
     const std::string adapter = adapter_for(url);
     /* InfoExtractor.extract: initialize (signing in) comes before "Extracting URL". */
     if (mmrl_initialize(instance_, url.c_str()) != MMRL_OK) {
@@ -1726,7 +1728,7 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
     }
     to_screen("[" + adapter + "] Extracting URL: " + url);
     mmrl_result *raw = nullptr;
-    const mmrl_status discovered = mmrl_discover(instance_, url.c_str(), &raw);
+    const mmrl_status discovered = entry ? mmrl_discover_entry(instance_, entry, &raw) : mmrl_discover(instance_, url.c_str(), &raw);
     if (discovered == MMRL_ERR_COOKIES) throw CookieLoadFailed{};
     if (discovered != MMRL_OK || !raw) {
         std::string msg = mmrl_last_error(instance_);
@@ -1846,7 +1848,7 @@ std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value
         if (flag("force_write_download_archive")) record_archive(info);
         return result_info_json(entry);
     }
-    return extract_info(url, extra);
+    return extract_info(url, extra, &entry);
 }
 
 Value playlist_infodict(const Value &info, bool strict, const Value &more = Value::object()) {
@@ -2623,7 +2625,8 @@ int Runner::download_urls(const std::vector<std::string> &urls) {
         for (const std::string &url : urls) {
             try {
                 std::optional<Value> res = extract_info(url, Value::object());
-                if (res && flag("dump_single_json")) to_stdout(python_json(sanitize(*res)));
+                /* yt-dlp writes the result even when there is none, as "null". */
+                if (flag("dump_single_json")) to_stdout(res ? python_json(sanitize(*res)) : std::string("null"));
             } catch (const Cancelled &c) {
                 to_screen("[info] " + c.message);
                 if (!flag("break_per_url")) throw;

@@ -236,7 +236,7 @@ if (mmrl_postprocess(mmrl, download, &pp) == MMRL_OK) {
 
 ### Playlists, pages and search
 
-A long playlist may come back with only its first page. `mmrl_result_has_more` says so, and `mmrl_discover_more(instance, result, &next)` fetches the next page as a new playlist result.
+A long playlist may come back with only its first page. `mmrl_result_has_more` says so, and `mmrl_discover_more(instance, result, &next)` fetches the next page as a new playlist result. An entry of kind `MMRL_RESULT_URL` is discovered with `mmrl_discover_entry(instance, entry, &video)`, which keeps the fields of an entry the adapter marked `transparent`, as yt-dlp does.
 
 A target of the form `prefix:query` searches with the adapter whose `search_prefix` is `prefix`, as yt-dlp's `ytsearch:` does. `prefix:query` returns one result, `prefixN:query` up to N (at most 10000, fetching as many pages as that takes), and `prefixall:query` the first page, to continue with `mmrl_discover_more`. `mmrl_adapter_search_prefix` lists an adapter's prefix.
 

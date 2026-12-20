@@ -543,6 +543,21 @@ Known differences from yt-dlp:
 - `Content-Disposition` is read for a `filename*` or `filename` value without the full rules of Python's `email` parser.
 - A playlist's later pages, asked for in a new session, fetch the playlist's claims again.
 
+#### 9o. BitChute adapters (done)
+
+- Adapters for BitChute, written after yt-dlp's `bitchute.py`: videos on `bitchute.com` and `old.bitchute.com` (`/video/`, `/embed/` and `/torrent/` links), read from BitChute's API, and channels and playlists, listed 25 videos a page from the old site. A video's file is checked on BitChute's file servers in turn, as yt-dlp checks it, and a live stream gives its HLS renditions. A location block is reported as yt-dlp reports it with `--no-geo-bypass`.
+- Adapters gain `mmrl.check_formats`, false with `--no-check-formats`. In the C API (ABI 27): `no_check_formats` in `mmrl_config`.
+- `mmrl.fetch` takes `warn = false` with `fatal = false`, which gives the error text back with no warning, and `mmrl.http_error` raises or warns the error a refused response would give, for an adapter that reads the body of that response first.
+- A playlist entry that is yt-dlp's `url_transparent` keeps its own fields over the video's when it is discovered, as in yt-dlp. In the C API (ABI 27): `mmrl_discover_entry`, which the CLI now uses for every playlist entry.
+- With `-J`, a URL that fails prints `null`, as yt-dlp does.
+- Checked by replay against yt-dlp 2026.12.12 on 19 cases (`tests/fixtures/sites/bitchute.json`). All 172 site cases match.
+
+Known differences from yt-dlp:
+
+- yt-dlp's detection of BitChute players embedded in other pages is not supported yet.
+- A file server that cannot be reached at all, rather than one that refuses the file, is reported with mmrl's own text for the network error.
+- A channel or playlist reads its first page before the playlist is listed, so a first page that fails ends the discovery before yt-dlp's playlist messages would show.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

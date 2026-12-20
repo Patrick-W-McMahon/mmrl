@@ -207,6 +207,7 @@ struct DiscoverContext {
     bool ignore_no_formats_error = false; /* yt-dlp's ignore_no_formats_error, for mmrl.raise_no_formats. */
     bool no_playlist = false;              /* yt-dlp's noplaylist, for mmrl.no_playlist. */
     bool want_subtitles = false;           /* yt-dlp's writesubtitles or listsubtitles, for mmrl.want_subtitles. */
+    bool no_check_formats = false;         /* yt-dlp's check_formats False, for mmrl.check_formats. */
     std::optional<int> age_limit;          /* yt-dlp's age_limit, for mmrl.age_limit. */
     const Limits *limits = nullptr;
     const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
@@ -436,6 +437,7 @@ struct mmrl_instance {
     bool ignore_no_formats_error = false;
     bool no_playlist = false;
     bool want_subtitles = false;
+    bool no_check_formats = false;
     std::optional<int> age_limit;
     mmrl::LoginSettings login;
     mmrl::LogSink log;

@@ -109,6 +109,12 @@ return {
         next_page = "playlist:2",
       }
     end
+    if path == "/transparent" then
+      return { type = "playlist", title = "Transparent", entries = {
+        { type = "url", transparent = true, url = BASE .. "/video/7", id = "t7", title = "Entry title", duration = 61 },
+        { type = "url", url = BASE .. "/video/8", id = "t8", title = "Plain entry" },
+      } }
+    end
     if path == "/inline" then
       return { type = "playlist", title = "Inline", entries = { video("i1"), { type = "url", url = "https://elsewhere.example/v" } } }
     end

@@ -905,6 +905,26 @@ std::string lower_ascii(std::string_view s) {
 }
 
 /*
+ * yt-dlp's ExtractorError for a refused status, as _download_webpage raises it:
+ * "[name] id: note: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)".
+ */
+std::string http_error_message(lua_State *L, long status, const std::string &note, const std::optional<std::string> &video_id) {
+    const std::string error = http_error_text(static_cast<int>(status));
+    const std::string cause = "<HTTPError " + error.substr(std::string("HTTP Error ").size()) + ">";
+    return "[" + runtime_of(L)->adapter->name() + "] " + (video_id ? *video_id + ": " : std::string()) + note + ": " + error +
+           " (caused by " + cause + ")";
+}
+
+/* Ends discovery with that error, which yt-dlp counts as expected because its cause is a network error. */
+int raise_http_error(lua_State *L, std::string message) {
+    lua_pushlstring(L, message.data(), message.size());
+    Adapter::Runtime *runtime = runtime_of(L);
+    runtime->expected_error = std::move(message);
+    runtime->failure = MMRL_ERR_FETCH;
+    return lua_error(L);
+}
+
+/*
  * mmrl.fetch(url [, options]) -> { status, url, body, headers, content_type, truncated }
  *
  * options: method ("GET", "POST", "HEAD"), headers (name -> value), body,
@@ -912,7 +932,9 @@ std::string lower_ascii(std::string_view s) {
  * require_ok (fail unless the status is 2xx), and note and video_id: with a
  * note, a status that require_ok refuses ends discovery as yt-dlp's
  * _download_json does, "[name] id: note: HTTP Error 404: Not Found (caused by
- * <HTTPError 404: Not Found>)".
+ * <HTTPError 404: Not Found>)". With fatal = false, a failed request warns
+ * and gives nil; with warn = false too, it gives nil and the error text, such
+ * as "HTTP Error 404: Not Found", with no warning.
  */
 int host_fetch(lua_State *L) {
     Adapter::Runtime *rt = runtime_of(L);
@@ -927,6 +949,7 @@ int host_fetch(lua_State *L) {
         std::optional<std::string> note;
         std::optional<std::string> video_id;
         bool nonfatal = false; /* fatal = false: warn and return nil, as yt-dlp's fatal=False downloads. */
+        bool quiet = false;    /* With fatal = false and warn = false: no warning; nil and the error text. */
         std::vector<long long> expected_status; /* Statuses that count as success, as yt-dlp's expected_status. */
         bool impersonate = false;
 
@@ -999,6 +1022,13 @@ int host_fetch(lua_State *L) {
                 nonfatal = lua_toboolean(L, -1) == 0;
             }
             lua_pop(L, 1);
+            lua_getfield(L, 2, "warn");
+            if (!lua_isnil(L, -1)) {
+                if (!lua_isboolean(L, -1)) return luaL_error(L, "mmrl.fetch option 'warn' must be a boolean");
+                quiet = lua_toboolean(L, -1) == 0;
+                if (quiet && !nonfatal) return luaL_error(L, "mmrl.fetch option 'warn' needs fatal = false");
+            }
+            lua_pop(L, 1);
             lua_getfield(L, 2, "expected_status");
             if (lua_isinteger(L, -1)) {
                 expected_status.push_back(lua_tointeger(L, -1));
@@ -1026,6 +1056,12 @@ int host_fetch(lua_State *L) {
         }
         /* yt-dlp's warning for a download that may fail: "[name] id: note: error". */
         auto warn_and_skip = [&](const std::string &error) {
+            if (quiet) {
+                /* The caller reports the error itself, as an extractor that catches the ExtractorError. */
+                lua_pushnil(L);
+                lua_pushlstring(L, error.data(), error.size());
+                return 2;
+            }
             std::string message = "[" + runtime_of(L)->adapter->name() + "] " + (video_id ? *video_id + ": " : std::string()) +
                                   (note ? *note : std::string("Unable to download webpage")) + ": " + error;
             ctx->log(MMRL_LOG_WARNING, message);
@@ -1067,18 +1103,7 @@ int host_fetch(lua_State *L) {
                         std::find(expected_status.begin(), expected_status.end(), sink.status) != expected_status.end();
         if (nonfatal && !ok) return warn_and_skip(http_error_text(sink.status));
         if (require_ok && !ok) {
-            if (note) {
-                /* ExtractorError with a network cause, which yt-dlp counts as expected. */
-                const std::string error = http_error_text(sink.status);
-                const std::string cause = "<HTTPError " + error.substr(std::string("HTTP Error ").size()) + ">";
-                std::string message = "[" + runtime_of(L)->adapter->name() + "] " + (video_id ? *video_id + ": " : std::string()) +
-                                      *note + ": " + error + " (caused by " + cause + ")";
-                lua_pushlstring(L, message.data(), message.size());
-                Adapter::Runtime *runtime = runtime_of(L);
-                runtime->expected_error = std::move(message);
-                runtime->failure = MMRL_ERR_FETCH;
-                return lua_error(L);
-            }
+            if (note) return raise_http_error(L, http_error_message(L, sink.status, *note, video_id));
             std::string message = "HTTP " + std::to_string(sink.status) + " from " + final_url;
             return fail(L, MMRL_ERR_FETCH, message.c_str());
         }
@@ -1126,6 +1151,50 @@ int host_fetch(lua_State *L) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
     return 1;
+}
+
+/*
+ * mmrl.http_error(response [, options]): the error fetch's require_ok gives for
+ * a response it refuses, for an adapter that reads the body of a refused
+ * response first, as an extractor that catches the HTTPError does. options:
+ * note (default "Unable to download webpage"), video_id, and fatal: false
+ * shows the same text as a warning and returns nil, as yt-dlp's
+ * report_warning(e.msg) for a caught ExtractorError.
+ */
+int host_http_error(lua_State *L) {
+    Adapter::Runtime *rt = runtime_of(L);
+    if (!rt->context) return fail(L, MMRL_ERR_ADAPTER, "mmrl.http_error can only be called during extract");
+    luaL_checktype(L, 1, LUA_TTABLE);
+    lua_getfield(L, 1, "status");
+    if (!lua_isinteger(L, -1)) return luaL_error(L, "mmrl.http_error needs a response from mmrl.fetch");
+    const lua_Integer status = lua_tointeger(L, -1);
+    lua_pop(L, 1);
+    if (status < 100 || status > 999) return luaL_error(L, "mmrl.http_error needs a response from mmrl.fetch");
+    std::string note = "Unable to download webpage";
+    std::optional<std::string> video_id;
+    bool fatal = true;
+    if (!lua_isnoneornil(L, 2)) {
+        luaL_checktype(L, 2, LUA_TTABLE);
+        if (std::optional<std::string> n = opt_string_field(L, 2, "note")) note = *n;
+        video_id = opt_string_field(L, 2, "video_id");
+        lua_getfield(L, 2, "fatal");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_isboolean(L, -1)) return luaL_error(L, "mmrl.http_error option 'fatal' must be a boolean");
+            fatal = lua_toboolean(L, -1) != 0;
+        }
+        lua_pop(L, 1);
+    }
+    try {
+        std::string message = http_error_message(L, static_cast<long>(status), note, video_id);
+        if (!fatal) {
+            rt->context->log(MMRL_LOG_WARNING, message);
+            lua_pushnil(L);
+            return 1;
+        }
+        return raise_http_error(L, std::move(message));
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
 }
 
 /*
@@ -1339,8 +1408,18 @@ int host_no_playlist(lua_State *L) {
     return 1;
 }
 
+/* mmrl.check_formats() -> false when the host asks that media URLs go untested (yt-dlp's check_formats
+   is False), as extractors that test a URL before they offer it ask. */
+int host_check_formats(lua_State *L);
+
 /* mmrl.want_subtitles() -> whether the host will write or list subtitles (yt-dlp's writesubtitles or
    listsubtitles), as yt-dlp's extract_subtitles asks before it fetches them. */
+int host_check_formats(lua_State *L) {
+    DiscoverContext &context = running_context(L, "check_formats");
+    lua_pushboolean(L, context.no_check_formats ? 0 : 1);
+    return 1;
+}
+
 int host_want_subtitles(lua_State *L) {
     DiscoverContext &context = running_context(L, "want_subtitles");
     lua_pushboolean(L, context.want_subtitles ? 1 : 0);
@@ -1435,6 +1514,7 @@ void open_sandbox(lua_State *L) {
 
     static const luaL_Reg host[] = {
         {"fetch", host_fetch},
+        {"http_error", host_http_error},
         {"resolve_url", host_resolve_url},
         {"json_decode", host_json_decode},
         {"keys", host_keys},
@@ -1459,6 +1539,7 @@ void open_sandbox(lua_State *L) {
         {"video_password", host_video_password},
         {"no_playlist", host_no_playlist},
         {"want_subtitles", host_want_subtitles},
+        {"check_formats", host_check_formats},
         {"age_limit", host_age_limit},
         {"login_hint", host_login_hint},
         {nullptr, nullptr},

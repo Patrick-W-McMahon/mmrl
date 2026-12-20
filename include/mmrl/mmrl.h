@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 26u
+#define MMRL_ABI_VERSION 27u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -175,6 +175,9 @@ typedef struct mmrl_config {
     int want_subtitles; /* Nonzero: the host will write or list subtitles, so adapters also fetch subtitles that
                            cost a request of their own, as yt-dlp's extract_subtitles does with --write-subs or
                            --list-subs. Off, such adapters leave subtitles out. */
+    /* Added in ABI 27. */
+    int no_check_formats; /* Nonzero: adapters that test a media URL before they offer it, as some yt-dlp
+                             extractors do unless check_formats is False, offer it untested (--no-check-formats). */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */
@@ -266,7 +269,16 @@ MMRL_API mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, 
  */
 MMRL_API mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playlist, mmrl_result **out_next);
 
-/* Frees a result from mmrl_discover or mmrl_discover_more. Never pass a playlist entry. */
+/*
+ * Discovers a playlist entry of kind MMRL_RESULT_URL, as mmrl_discover does
+ * its URL. An entry that is yt-dlp's url_transparent keeps its own fields over
+ * what the page gives (its id too, unless it cuts a section), while the video
+ * keeps its own webpage_url, as yt-dlp's process_ie_result merges them. Free
+ * the result with mmrl_result_free. Added in ABI 27.
+ */
+MMRL_API mmrl_status mmrl_discover_entry(mmrl_instance *instance, const mmrl_result *entry, mmrl_result **out_result);
+
+/* Frees a result from mmrl_discover, mmrl_discover_more or mmrl_discover_entry. Never pass a playlist entry. */
 MMRL_API void mmrl_result_free(mmrl_result *result);
 
 /* Added in ABI 4. */

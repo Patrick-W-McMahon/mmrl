@@ -1,0 +1,908 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "48213004",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "48213004",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "old site embed",
+   "url": "https://old.bitchute.com/embed/UGlrF9o9b-Q",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "48213004",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "seed fallback",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "args": [
+    "-s"
+   ],
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 404
+    },
+    {
+     "url": "https://seed122.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 404
+    },
+    {
+     "url": "https://seed125.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 404
+    },
+    {
+     "url": "https://seed126.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "71537926",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no check formats",
+   "url": "https://www.bitchute.com/torrent/Zee5BE49045h/UGlrF9o9b-Q.webtorrent",
+   "args": [
+    "--no-check-formats",
+    "-j"
+   ],
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q.webtorrent\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q.webtorrent\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "unavailable",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed122.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed125.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed126.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed128.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed132.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed150.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed151.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed152.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed153.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed167.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed177.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed305.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seed307.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://seedp29xb.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    },
+    {
+     "url": "https://zb10-7gsop1v78.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "name": "other host refused",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "args": [
+    "-s"
+   ],
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://cdn.example.net/files/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.example.net/files/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "status": 410
+    }
+   ]
+  },
+  {
+   "name": "live",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "args": [
+    "--print",
+    "%(id)s|%(live_status)s|%(format_id)s|%(channel)s|%(tags)s"
+   ],
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://live.bitchute.com/hls/UGlrF9o9b-Q/index.m3u8"
+     }
+    },
+    {
+     "url": "https://live.bitchute.com/hls/UGlrF9o9b-Q/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/x-mpegURL"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "Live now",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [],
+      "view_count": 4621,
+      "state_id": "live"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "geo blocked",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "errors": [
+       {
+        "context": "reason",
+        "message": "This video is not available in your location"
+       },
+       {
+        "context": "other",
+        "message": "ignored"
+       }
+      ]
+     },
+     "status": 403
+    }
+   ]
+  },
+  {
+   "name": "forbidden",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "errors": [
+       {
+        "context": "reason",
+        "message": "Removed"
+       }
+      ]
+     },
+     "status": 403
+    }
+   ]
+  },
+  {
+   "name": "not found",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "errors": []
+     },
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "details refused",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "1000",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "body": "nope",
+     "status": 500
+    }
+   ]
+  },
+  {
+   "name": "channel refused",
+   "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/UGlrF9o9b-Q.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "1000",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"UGlrF9o9b-Q\"}",
+     "json": {
+      "video_id": "UGlrF9o9b-Q",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "errors": [
+       {
+        "context": "reason",
+        "message": "no location"
+       }
+      ]
+     },
+     "status": 403
+    }
+   ]
+  },
+  {
+   "name": "channel and uploader differ",
+   "url": "https://www.bitchute.com/video/Yti_j9A-UZ4/",
+   "responses": [
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"Yti_j9A-UZ4\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/Yti_j9A-UZ4.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/Yti_j9A-UZ4.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "5",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"Yti_j9A-UZ4\"}",
+     "json": {
+      "video_id": "Yti_j9A-UZ4",
+      "video_name": "Israel at War | Full Measure",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "NpdxoCRv3ZLb",
+       "channel_name": "Full Measure",
+       "channel_url": "/channel/sharylattkisson/"
+      },
+      "profile_id": "9K0kUWA9zmd9",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"NpdxoCRv3ZLb\"}",
+     "json": {
+      "channel_id": "NpdxoCRv3ZLb",
+      "channel_name": "Full Measure with Sharyl Attkisson",
+      "url_slug": "sharylattkisson",
+      "profile_name": "sharylattkisson",
+      "profile_id": "9K0kUWA9zmd9"
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel",
+   "url": "https://www.bitchute.com/channel/bitchute/",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://old.bitchute.com/channel/bitchute/",
+     "body": "<html><head><title>BitChute</title><meta name=\"description\" content=\"The official BitChute channel.\"></head><body><span>27 videos</span></body></html>"
+    },
+    {
+     "url": "https://old.bitchute.com/channel/bitchute/extend/",
+     "method": "POST",
+     "request_body": "csrfmiddlewaretoken=zyG6tQcGPE5swyAEFLqKUwMuMMuF6IO2DZ6ZDQjGfsL0e4dcTLwqkTTul05Jdve7&name=&offset=0",
+     "json": {
+      "success": true,
+      "html": "<div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0000/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 0</span><span class=\"video-duration\">12:00</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0000/\">Episode &amp; 0</a></div><div class=\"channel-videos-text\"><p>Notes for 0.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0001/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:01</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0001/\">Episode &amp; 1</a></div><div class=\"channel-videos-text\"><p>Notes for 1.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0002/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 6</span><span class=\"video-duration\">12:02</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0002/\">Episode &amp; 2</a></div><div class=\"channel-videos-text\"><p>Notes for 2.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0003/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:03</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0003/\">Episode &amp; 3</a></div><div class=\"channel-videos-text\"><p>Notes for 3.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0004/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 12</span><span class=\"video-duration\">12:04</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0004/\">Episode &amp; 4</a></div><div class=\"channel-videos-text\"><p>Notes for 4.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0005/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:05</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0005/\">Episode &amp; 5</a></div><div class=\"channel-videos-text\"><p>Notes for 5.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0006/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 18</span><span class=\"video-duration\">12:06</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0006/\">Episode &amp; 6</a></div><div class=\"channel-videos-text\"><p>Notes for 6.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0007/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:07</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0007/\">Episode &amp; 7</a></div><div class=\"channel-videos-text\"><p>Notes for 7.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0008/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 24</span><span class=\"video-duration\">12:08</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0008/\">Episode &amp; 8</a></div><div class=\"channel-videos-text\"><p>Notes for 8.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0009/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:09</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0009/\">Episode &amp; 9</a></div><div class=\"channel-videos-text\"><p>Notes for 9.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0010/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 30</span><span class=\"video-duration\">12:10</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0010/\">Episode &amp; 10</a></div><div class=\"channel-videos-text\"><p>Notes for 10.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0011/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:11</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0011/\">Episode &amp; 11</a></div><div class=\"channel-videos-text\"><p>Notes for 11.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0012/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 36</span><span class=\"video-duration\">12:12</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0012/\">Episode &amp; 12</a></div><div class=\"channel-videos-text\"><p>Notes for 12.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0013/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:13</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0013/\">Episode &amp; 13</a></div><div class=\"channel-videos-text\"><p>Notes for 13.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0014/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 42</span><span class=\"video-duration\">12:14</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0014/\">Episode &amp; 14</a></div><div class=\"channel-videos-text\"><p>Notes for 14.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0015/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:15</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0015/\">Episode &amp; 15</a></div><div class=\"channel-videos-text\"><p>Notes for 15.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0016/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 48</span><span class=\"video-duration\">12:16</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0016/\">Episode &amp; 16</a></div><div class=\"channel-videos-text\"><p>Notes for 16.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0017/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:17</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0017/\">Episode &amp; 17</a></div><div class=\"channel-videos-text\"><p>Notes for 17.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0018/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 54</span><span class=\"video-duration\">12:18</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0018/\">Episode &amp; 18</a></div><div class=\"channel-videos-text\"><p>Notes for 18.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0019/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:19</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0019/\">Episode &amp; 19</a></div><div class=\"channel-videos-text\"><p>Notes for 19.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0020/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 60</span><span class=\"video-duration\">12:20</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0020/\">Episode &amp; 20</a></div><div class=\"channel-videos-text\"><p>Notes for 20.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0021/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:21</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0021/\">Episode &amp; 21</a></div><div class=\"channel-videos-text\"><p>Notes for 21.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0022/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 66</span><span class=\"video-duration\">12:22</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0022/\">Episode &amp; 22</a></div><div class=\"channel-videos-text\"><p>Notes for 22.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0023/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:23</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0023/\">Episode &amp; 23</a></div><div class=\"channel-videos-text\"><p>Notes for 23.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0024/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 72</span><span class=\"video-duration\">12:24</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0024/\">Episode &amp; 24</a></div><div class=\"channel-videos-text\"><p>Notes for 24.</p></div></div>"
+     }
+    },
+    {
+     "url": "https://old.bitchute.com/channel/bitchute/extend/",
+     "method": "POST",
+     "request_body": "csrfmiddlewaretoken=zyG6tQcGPE5swyAEFLqKUwMuMMuF6IO2DZ6ZDQjGfsL0e4dcTLwqkTTul05Jdve7&name=&offset=25",
+     "json": {
+      "success": true,
+      "html": "<div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0025/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:25</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0025/\">Episode &amp; 25</a></div><div class=\"channel-videos-text\"><p>Notes for 25.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0026/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 78</span><span class=\"video-duration\">12:26</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0026/\">Episode &amp; 26</a></div><div class=\"channel-videos-text\"><p>Notes for 26.</p></div></div>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel last page empty",
+   "url": "https://www.bitchute.com/channel/bitchute",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://old.bitchute.com/channel/bitchute/",
+     "body": "<html><head><title>BitChute</title><meta name=\"description\" content=\"The official BitChute channel.\"></head><body><span>27 videos</span></body></html>"
+    },
+    {
+     "url": "https://old.bitchute.com/channel/bitchute/extend/",
+     "method": "POST",
+     "request_body": "csrfmiddlewaretoken=zyG6tQcGPE5swyAEFLqKUwMuMMuF6IO2DZ6ZDQjGfsL0e4dcTLwqkTTul05Jdve7&name=&offset=0",
+     "json": {
+      "success": true,
+      "html": "<div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0000/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 0</span><span class=\"video-duration\">12:00</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0000/\">Episode &amp; 0</a></div><div class=\"channel-videos-text\"><p>Notes for 0.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0001/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:01</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0001/\">Episode &amp; 1</a></div><div class=\"channel-videos-text\"><p>Notes for 1.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0002/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 6</span><span class=\"video-duration\">12:02</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0002/\">Episode &amp; 2</a></div><div class=\"channel-videos-text\"><p>Notes for 2.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0003/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:03</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0003/\">Episode &amp; 3</a></div><div class=\"channel-videos-text\"><p>Notes for 3.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0004/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 12</span><span class=\"video-duration\">12:04</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0004/\">Episode &amp; 4</a></div><div class=\"channel-videos-text\"><p>Notes for 4.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0005/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:05</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0005/\">Episode &amp; 5</a></div><div class=\"channel-videos-text\"><p>Notes for 5.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0006/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 18</span><span class=\"video-duration\">12:06</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0006/\">Episode &amp; 6</a></div><div class=\"channel-videos-text\"><p>Notes for 6.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0007/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:07</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0007/\">Episode &amp; 7</a></div><div class=\"channel-videos-text\"><p>Notes for 7.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0008/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 24</span><span class=\"video-duration\">12:08</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0008/\">Episode &amp; 8</a></div><div class=\"channel-videos-text\"><p>Notes for 8.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0009/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:09</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0009/\">Episode &amp; 9</a></div><div class=\"channel-videos-text\"><p>Notes for 9.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0010/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 30</span><span class=\"video-duration\">12:10</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0010/\">Episode &amp; 10</a></div><div class=\"channel-videos-text\"><p>Notes for 10.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0011/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:11</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0011/\">Episode &amp; 11</a></div><div class=\"channel-videos-text\"><p>Notes for 11.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0012/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 36</span><span class=\"video-duration\">12:12</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0012/\">Episode &amp; 12</a></div><div class=\"channel-videos-text\"><p>Notes for 12.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0013/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:13</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0013/\">Episode &amp; 13</a></div><div class=\"channel-videos-text\"><p>Notes for 13.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0014/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 42</span><span class=\"video-duration\">12:14</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0014/\">Episode &amp; 14</a></div><div class=\"channel-videos-text\"><p>Notes for 14.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0015/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:15</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0015/\">Episode &amp; 15</a></div><div class=\"channel-videos-text\"><p>Notes for 15.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0016/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 48</span><span class=\"video-duration\">12:16</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0016/\">Episode &amp; 16</a></div><div class=\"channel-videos-text\"><p>Notes for 16.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0017/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:17</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0017/\">Episode &amp; 17</a></div><div class=\"channel-videos-text\"><p>Notes for 17.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0018/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 54</span><span class=\"video-duration\">12:18</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0018/\">Episode &amp; 18</a></div><div class=\"channel-videos-text\"><p>Notes for 18.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0019/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:19</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0019/\">Episode &amp; 19</a></div><div class=\"channel-videos-text\"><p>Notes for 19.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0020/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 60</span><span class=\"video-duration\">12:20</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0020/\">Episode &amp; 20</a></div><div class=\"channel-videos-text\"><p>Notes for 20.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0021/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:21</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0021/\">Episode &amp; 21</a></div><div class=\"channel-videos-text\"><p>Notes for 21.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0022/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 66</span><span class=\"video-duration\">12:22</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0022/\">Episode &amp; 22</a></div><div class=\"channel-videos-text\"><p>Notes for 22.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0023/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 1.2K</span><span class=\"video-duration\">12:23</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0023/\">Episode &amp; 23</a></div><div class=\"channel-videos-text\"><p>Notes for 23.</p></div></div><div class=\"channel-videos-container\"><div class=\"channel-videos-image-container\"><a href=\"/video/vid0024/\"><img src=\"x.jpg\"></a><span class=\"video-views\"><i class=\"far fa-eye\"></i> 72</span><span class=\"video-duration\">12:24</span></div><div class=\"channel-videos-title\"><a href=\"/video/vid0024/\">Episode &amp; 24</a></div><div class=\"channel-videos-text\"><p>Notes for 24.</p></div></div>"
+     }
+    },
+    {
+     "url": "https://old.bitchute.com/channel/bitchute/extend/",
+     "method": "POST",
+     "request_body": "csrfmiddlewaretoken=zyG6tQcGPE5swyAEFLqKUwMuMMuF6IO2DZ6ZDQjGfsL0e4dcTLwqkTTul05Jdve7&name=&offset=25",
+     "json": {
+      "success": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "playlist",
+   "url": "https://old.bitchute.com/playlist/wV9Imujxasw9/",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://old.bitchute.com/playlist/wV9Imujxasw9/",
+     "body": "<html><head><title>Bruce MacDonald and &quot;The Light of Darkness&quot;</title><meta property=\"og:description\" content=\"A series.\"></head><body><span>1 video</span></body></html>"
+    },
+    {
+     "url": "https://old.bitchute.com/playlist/wV9Imujxasw9/extend/",
+     "method": "POST",
+     "request_body": "csrfmiddlewaretoken=zyG6tQcGPE5swyAEFLqKUwMuMMuF6IO2DZ6ZDQjGfsL0e4dcTLwqkTTul05Jdve7&name=&offset=0",
+     "json": {
+      "success": true,
+      "html": "<div class=\"playlist-video\"><a href=\"/video/vid0000/\"><span class=\"video-duration\">1:00</span></a><div class=\"title\"><a href=\"/video/vid0000/\">Part 0</a></div><div class=\"description\">About part 0</div><span class=\"video-views\">0</span></div><div class=\"playlist-video\"><a href=\"/video/vid0001/\"><span class=\"video-duration\">1:01</span></a><div class=\"title\"><a href=\"/video/vid0001/\">Part 1</a></div><div class=\"description\">About part 1</div><span class=\"video-views\">1</span></div><div class=\"playlist-video\"><a href=\"/video/vid0002/\"><span class=\"video-duration\">1:02</span></a><div class=\"title\"><a href=\"/video/vid0002/\">Part 2</a></div><div class=\"description\">About part 2</div><span class=\"video-views\">2</span></div><div class=\"playlist-video\">no link</div>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "playlist entry",
+   "url": "https://www.bitchute.com/playlist/wV9Imujxasw9/",
+   "args": [
+    "-j",
+    "-I",
+    "1"
+   ],
+   "responses": [
+    {
+     "url": "https://old.bitchute.com/playlist/wV9Imujxasw9/",
+     "body": "<html><head><title>Bruce MacDonald and &quot;The Light of Darkness&quot;</title><meta property=\"og:description\" content=\"A series.\"></head><body><span>1 video</span></body></html>"
+    },
+    {
+     "url": "https://old.bitchute.com/playlist/wV9Imujxasw9/extend/",
+     "method": "POST",
+     "request_body": "csrfmiddlewaretoken=zyG6tQcGPE5swyAEFLqKUwMuMMuF6IO2DZ6ZDQjGfsL0e4dcTLwqkTTul05Jdve7&name=&offset=0",
+     "json": {
+      "success": true,
+      "html": "<div class=\"playlist-video\"><a href=\"/video/vid0000/\"><span class=\"video-duration\">1:00</span></a><div class=\"title\"><a href=\"/video/vid0000/\">Part 0</a></div><div class=\"description\">About part 0</div><span class=\"video-views\">0</span></div><div class=\"playlist-video\"><a href=\"/video/vid0001/\"><span class=\"video-duration\">1:01</span></a><div class=\"title\"><a href=\"/video/vid0001/\">Part 1</a></div><div class=\"description\">About part 1</div><span class=\"video-views\">1</span></div><div class=\"playlist-video\"><a href=\"/video/vid0002/\"><span class=\"video-duration\">1:02</span></a><div class=\"title\"><a href=\"/video/vid0002/\">Part 2</a></div><div class=\"description\">About part 2</div><span class=\"video-views\">2</span></div><div class=\"playlist-video\">no link</div>"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video/media",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"vid0000\"}",
+     "json": {
+      "media_url": "https://seed171.bitchute.com/I5NgtHZn9vPj/vid0000.mp4"
+     }
+    },
+    {
+     "url": "https://seed171.bitchute.com/I5NgtHZn9vPj/vid0000.mp4",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Length": "77",
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/video",
+     "method": "POST",
+     "request_body": "{\"video_id\": \"vid0000\"}",
+     "json": {
+      "video_id": "vid0000",
+      "video_name": "This is the first video on #BitChute !",
+      "description": "<p>Welcome to BitChute.</p>",
+      "thumbnail_url": "https://static-3.bitchute.com/live/cover_images/I5NgtHZn9vPj/UGlrF9o9b-Q_640x360.jpg",
+      "channel": {
+       "channel_id": "1VBwRfyNcKdX",
+       "channel_name": "BitChute",
+       "channel_url": "/channel/bitchute/"
+      },
+      "profile_id": "I5NgtHZn9vPj",
+      "date_published": "2017-01-03T06:37:23.000Z",
+      "duration": "0:16",
+      "hashtags": [
+       "bitchute",
+       "",
+       "first"
+      ],
+      "view_count": 4621,
+      "state_id": "published"
+     }
+    },
+    {
+     "url": "https://api.bitchute.com/api/beta/channel",
+     "method": "POST",
+     "request_body": "{\"channel_id\": \"1VBwRfyNcKdX\"}",
+     "json": {
+      "channel_id": "1VBwRfyNcKdX",
+      "channel_name": "BitChute",
+      "url_slug": "bitchute",
+      "profile_name": "BitChute",
+      "profile_id": "I5NgtHZn9vPj"
+     }
+    }
+   ]
+  },
+  {
+   "name": "channel missing",
+   "url": "https://www.bitchute.com/channel/nobody/",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://old.bitchute.com/channel/nobody/",
+     "body": "gone",
+     "status": 404
+    }
+   ]
+  }
+ ]
+}

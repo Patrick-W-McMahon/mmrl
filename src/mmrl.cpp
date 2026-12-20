@@ -122,6 +122,7 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.ignore_no_formats_error = instance.ignore_no_formats_error;
     context.no_playlist = instance.no_playlist;
     context.want_subtitles = instance.want_subtitles;
+    context.no_check_formats = instance.no_check_formats;
     context.age_limit = instance.age_limit;
     return context;
 }
@@ -251,6 +252,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->ignore_no_formats_error = config->ignore_no_formats_error != 0;
         instance->no_playlist = config->no_playlist != 0;
         instance->want_subtitles = config->want_subtitles != 0;
+        instance->no_check_formats = config->no_check_formats != 0;
         if (config->age_limit >= 0) instance->age_limit = config->age_limit;
         instance->transport.traffic = config->traffic;
         instance->transport.traffic_user_data = config->traffic_user_data;
@@ -500,7 +502,10 @@ const char *mmrl_adapter_search_prefix(const mmrl_instance *instance, size_t ind
     return prefix.empty() ? nullptr : prefix.c_str();
 }
 
-mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_result **out_result) {
+namespace {
+/* mmrl_discover, and mmrl_discover_entry for a playlist entry: entry_fields are a url_transparent
+   entry's own fields, which go over what its page gives, as yt-dlp's process_ie_result merges them. */
+mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Value *entry_fields, mmrl_result **out_result) {
     if (out_result) *out_result = nullptr;
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
     std::unique_ptr<mmrl_result> created;
@@ -553,7 +558,8 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
         std::set<std::string> visited;
         /* After a url_transparent result: its fields, which go over what the page over there gives, and its page. */
         std::optional<mmrl::Value> overlay;
-        std::string overlay_page;
+        std::string overlay_page; /* Empty for an entry's fields: the video keeps its own page, as in yt-dlp. */
+        if (entry_fields) overlay = *entry_fields;
 
         for (int hop = 0;; ++hop) {
             visited.insert(page);
@@ -625,7 +631,7 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
                     if (!section && member.first == "id") continue;
                     ext->info.set(member.first, member.second);
                 }
-                origin.webpage_url = overlay_page;
+                if (!overlay_page.empty()) origin.webpage_url = overlay_page;
             }
             created = mmrl::build_result(std::move(*ext), origin, *instance);
             return;
@@ -633,6 +639,21 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
     });
     if (status == MMRL_OK) *out_result = created.release();
     return status;
+}
+}  // namespace
+
+mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_result **out_result) {
+    return discover(instance, target, nullptr, out_result);
+}
+
+mmrl_status mmrl_discover_entry(mmrl_instance *instance, const mmrl_result *entry, mmrl_result **out_result) {
+    if (out_result) *out_result = nullptr;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    if (!entry || entry->kind != MMRL_RESULT_URL || !entry->url) {
+        instance->last_error = "entry must be a \"url\" playlist entry";
+        return MMRL_ERR_INVALID_ARGUMENT;
+    }
+    return discover(instance, entry->url->c_str(), entry->transparent ? &entry->info : nullptr, out_result);
 }
 
 mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playlist, mmrl_result **out_next) {
