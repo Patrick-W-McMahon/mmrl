@@ -185,6 +185,12 @@ MCOOKIES = ('# Netscape HTTP Cookie File\n'
 
 CASES = [
     ([V + 'a'], {}),
+    # --rm-cache-dir: needs no URL; refused for a folder whose name doesn't look like a cache.
+    (['--rm-cache-dir', '--cache-dir', 'my-cache'], {'my-cache/a/b.json': '{}'}),
+    (['--rm-cache-dir', '--cache-dir', 'my-cache'], {}),
+    (['--rm-cache-dir', '--no-cache-dir'], {}),
+    (['-q', '--rm-cache-dir', '--cache-dir', 'tmp-c'], {'tmp-c/x.json': '{}'}),
+    (['--rm-cache-dir', '--cache-dir', 'my-cache', '-s', V + 'a'], {'my-cache/x.json': '{}'}),
     # --cookies: read when first needed, written back when the run ends.
     (['--cookies', 'c.txt', '-s', V + 'a'], {'c.txt': COOKIES}),
     (['--cookies', 'new.txt', '-s', V + 'a'], {}),

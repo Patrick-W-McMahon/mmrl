@@ -40,6 +40,11 @@ local function headers_copy()
   return h
 end
 
+-- _store_client_id: kept in the cache for the next run.
+local function store_client_id(id)
+  mmrl.cache_store("soundcloud", "client_id", id)
+end
+
 -- _update_client_id: the main page's scripts, last first, until one names the client id.
 local function update_client_id()
   mmrl.report("Downloading main page")
@@ -52,6 +57,7 @@ local function update_client_id()
       local id = mmrl.search_regex([=[client_id\s*:\s*"([0-9a-zA-Z]{32})"]=], r.body, "client id", { default = mmrl.null })
       if id ~= nil and id ~= mmrl.null then
         client_id = id
+        store_client_id(id)
         return
       end
     end
@@ -59,8 +65,16 @@ local function update_client_id()
   mmrl.fail("Unable to extract client id", nil, { expected = false })
 end
 
+-- _initialize_pre_login: the cached client id, or a new one.
 local function ensure_client_id()
-  if not client_id then update_client_id() end
+  if client_id then return end
+  local cached = mmrl.cache_load("soundcloud", "client_id")
+  if type(cached) == "number" and cached ~= 0 then cached = tostring(cached) end
+  if type(cached) == "string" and cached ~= "" then
+    client_id = cached
+    return
+  end
+  update_client_id()
 end
 
 -- yt-dlp's update_url_query with the client id: kept where the query already has it, else last.
@@ -90,6 +104,7 @@ local function call_api(url, video_id, note, query, impersonate)
       return mmrl.json_decode(r.body)
     end
     if attempt == 1 and (r.status == 401 or r.status == 403) then
+      store_client_id(nil)
       update_client_id()
     else
       return nil, r

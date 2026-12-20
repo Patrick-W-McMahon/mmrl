@@ -353,7 +353,7 @@ int main(int argc, char **argv) {
             std::cout << parser->format_help(terminal_width());
             return 0;
         }
-        if (r.urls.empty()) {
+        if (r.urls.empty() && !r.rm_cache_dir) {
             RunContext ctx;
             set_up_io(ctx.io, env);
             report_startup_messages(r, ctx);

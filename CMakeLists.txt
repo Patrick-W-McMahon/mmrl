@@ -98,6 +98,7 @@ set(MMRL_SOURCES
     src/oserror.cpp
     src/url.cpp
     src/cookies.cpp
+    src/cache.cpp
     src/fetch.cpp
     src/local_url.cpp
     src/headers.cpp

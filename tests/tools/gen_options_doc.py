@@ -58,8 +58,8 @@ STATUS = {
     'external_downloader': (DIFFERS, "As yt-dlp; their messages show only with -v."),
     'external_downloader_args': (SAME, ''),
     # Filesystem
-    'cachedir': (NOT_YET, 'Read and checked; mmrl keeps no cache yet (milestone 9).'),
-    'rm_cachedir': (NOT_YET, 'Accepted; mmrl keeps no cache yet (milestone 9).'),
+    'cachedir': (DIFFERS, "As yt-dlp; the default folder is ~/.cache/mmrl (under $XDG_CACHE_HOME when set), and files are marked with mmrl's version."),
+    'rm_cachedir': (DIFFERS, 'As yt-dlp; a folder that does not look like a cache folder is refused with one line, not a traceback.'),
     # Verbosity and simulation
     'dump_intermediate_pages': (NOT_YET, 'Read and checked (milestone 9).'),
     'write_pages': (NOT_YET, 'Read and checked (milestone 9).'),

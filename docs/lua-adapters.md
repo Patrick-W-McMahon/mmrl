@@ -261,6 +261,8 @@ MMRL adds a global `mmrl` table:
 | `mmrl.unsupported(url)` | yt-dlp's `UnsupportedError`: stops the discovery with `Unsupported URL: url` and `MMRL_ERR_UNSUPPORTED`, for a page the adapter matched but holds nothing it can read. As in yt-dlp, the message names neither the adapter nor an id. |
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
 | `mmrl.twofactor([note])` | The two-factor code: the host's (`--twofactor`), or else the host asks the user "Type `note` and press [Return]: ". The note is "two-factor verification code" by default. Raises an error if there is no way to ask. |
+| `mmrl.cache_load(section, key [, default [, options]])` | yt-dlp's `cache.load`: the data stored under `section` and `key`, or `default` (`nil` without one) when the host keeps no cache or holds nothing there. A file written by a version older than `options.min_ver` gives `nil`, as yt-dlp's does. `section` may hold only letters, digits, `_`, `.` and `-`. |
+| `mmrl.cache_store(section, key, data)` | yt-dlp's `cache.store`: keeps `data` (anything `json_encode` takes) for later runs. Does nothing when the host keeps no cache; a file that cannot be written is a warning. |
 | `mmrl.video_password()` | The host's video password (`--video-password`), or `nil`. |
 | `mmrl.no_playlist()` | True when the host asks for just the video of a URL that names both a video and its playlist (`--no-playlist`). |
 | `mmrl.ignore_no_formats_error()` | True when the host keeps a video without media and only warns (`--ignore-no-formats-error`), as yt-dlp's `ignore_no_formats_error` param. |

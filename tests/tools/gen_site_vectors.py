@@ -9,8 +9,10 @@ import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITES = os.path.join(HERE, '..', 'fixtures', 'sites')
@@ -72,7 +74,8 @@ def urlopen(self, req):
 YoutubeDL.urlopen = urlopen
 code = 0
 try:
-    yt_dlp.main(['--ignore-config', '--no-cache-dir', *case.get('args', ['-j']), case['url']])
+    cache = ['--cache-dir', case['__cache_dir']] if '__cache_dir' in case else []
+    yt_dlp.main(['--ignore-config', '--no-cache-dir', *cache, *case.get('args', ['-j']), case['url']])
 except SystemExit as e:
     code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
 sys.stdout.flush()
@@ -103,20 +106,67 @@ def normalize(text):
     return out
 
 
+# A case's "cache" seeds a cache folder: "<section>/<key>.json" to {"data": ...} (written as the
+# program's own cache file) or {"text": "..."} (written as is). "cache_after" is what the folder
+# then holds, read the same way; the folder's name is printed as <cache>.
+def seed_cache(directory, cache, version_key, version):
+    for name, spec in cache.items():
+        path = os.path.join(directory, *name.split('/'))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            if 'text' in spec:
+                f.write(spec['text'])
+            else:
+                json.dump({version_key: version, 'data': spec['data']}, f, ensure_ascii=False)
+
+
+def read_cache(directory, version_key):
+    out = {}
+    for root, _, files in os.walk(directory):
+        for fn in files:
+            path = os.path.join(root, fn)
+            name = os.path.relpath(path, directory).replace(os.sep, '/')
+            with open(path, encoding='utf-8') as f:
+                text = f.read()
+            try:
+                data = json.loads(text)
+                out[name] = {'data': data['data']} if isinstance(data, dict) and version_key in data and 'data' in data else {'text': text}
+            except ValueError:
+                out[name] = {'text': text}
+    return dict(sorted(out.items()))
+
+
 def run_case(site, case):
-    p = subprocess.run([sys.executable, '-I', '-c', WRAPPER], input=json.dumps(case).encode(),
-                       capture_output=True, timeout=120)
-    err = p.stderr.decode()
+    run = dict(case)
+    directory = None
+    if 'cache' in case:
+        directory = tempfile.mkdtemp(prefix='mmrl-site-cache-')
+        import yt_dlp.version
+        seed_cache(directory, case['cache'], 'yt-dlp_version', yt_dlp.version.__version__)
+        run['__cache_dir'] = directory
+    try:
+        p = subprocess.run([sys.executable, '-I', '-c', WRAPPER], input=json.dumps(run).encode(),
+                           capture_output=True, timeout=120)
+        cache_after = read_cache(directory, 'yt-dlp_version') if directory else None
+    finally:
+        if directory:
+            shutil.rmtree(directory)
+    out, err = p.stdout.decode(), p.stderr.decode()
+    if directory:
+        out, err = out.replace(directory, '<cache>'), err.replace(directory, '<cache>')
     err, _, tail = err.rpartition('\n@@REQUESTS@@')
     requests_text, _, exit_text = tail.partition('\n@@EXIT@@')
-    return {
+    result = {
         'site': site,
         **case,
         'exit': int(exit_text.strip()),
         'requests': json.loads(requests_text),
-        'stdout': normalize(p.stdout.decode()),
+        'stdout': normalize(out),
         'stderr': normalize(err),
     }
+    if directory:
+        result['cache_after'] = cache_after
+    return result
 
 
 def main():

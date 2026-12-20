@@ -327,6 +327,10 @@ if (mmrl_initialize(instance, url) != MMRL_OK) fprintf(stderr, "%s\n", mmrl_last
 
 `mmrl_has_builtin_transport()` tells you whether this build has a transport. The built-in transport fetches whatever URL an adapter asks for, including addresses on your local network; adapters are trusted code, so ship only adapters you have reviewed.
 
+### Cache
+
+Some adapters keep what they learn between runs, such as a site's API key, in yt-dlp's cache: one JSON file per entry. The cache is off until you name a folder with `mmrl_set_cache_dir(instance, dir)`; `NULL` turns it off again. The `mmrl` command uses `~/.cache/mmrl` (under `$XDG_CACHE_HOME` when set). `mmrl_remove_cache(instance, &existed)` removes the folder, and refuses one whose name holds neither `cache` nor `tmp`, as yt-dlp does.
+
 ### Threads
 
 An instance is not thread-safe. Use one instance per thread, or serialize calls to it. Separate instances share nothing, and the built-in transport can serve several instances on different threads at once.

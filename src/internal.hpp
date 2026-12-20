@@ -228,6 +228,7 @@ struct DiscoverContext {
     bool hls_split_discontinuity = false; /* mmrl_config.hls_split_discontinuity. */
     const LoginSettings *login = nullptr;  /* mmrl_set_login. */
     LogSink log;                           /* mmrl_set_log. */
+    const std::optional<std::string> *cache_dir = nullptr; /* mmrl_set_cache_dir: nullptr or nullopt when off. */
 };
 
 constexpr std::size_t kMaxFragmentSets = 4096;
@@ -453,6 +454,7 @@ struct mmrl_instance {
     int extractor_retries = 3;
     mmrl_retry_sleep retry_sleep_extractor{};
     mmrl::LoginSettings login;
+    std::optional<std::string> cache_dir; /* mmrl_set_cache_dir; nullopt: no cache. */
     mmrl::LogSink log;
     std::string last_error;
     bool last_error_bare = false; /* last_error came from mmrl.fail with { bare = true }. */

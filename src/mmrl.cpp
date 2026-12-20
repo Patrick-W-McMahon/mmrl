@@ -2,6 +2,7 @@
 #include "browser.hpp"
 #include "cookies.hpp"
 #include "fileutil.hpp"
+#include "cache.hpp"
 #include "internal.hpp"
 
 #include <algorithm>
@@ -118,6 +119,7 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.ignore_dynamic_mpd = instance.ignore_dynamic_mpd;
     context.hls_split_discontinuity = instance.hls_split_discontinuity;
     context.login = &instance.login;
+    context.cache_dir = &instance.cache_dir;
     context.log = instance.log;
     context.ignore_no_formats_error = instance.ignore_no_formats_error;
     context.no_playlist = instance.no_playlist;
@@ -498,6 +500,25 @@ mmrl_status mmrl_set_login(mmrl_instance *instance, const mmrl_login_options *op
         login.prompt = options->prompt;
         login.prompt_user_data = options->prompt_user_data;
         instance->login = std::move(login);
+    });
+}
+
+mmrl_status mmrl_set_cache_dir(mmrl_instance *instance, const char *dir) {
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
+        instance->cache_dir = dir ? std::optional<std::string>(dir) : std::nullopt;
+    });
+}
+
+mmrl_status mmrl_remove_cache(mmrl_instance *instance, int *existed) {
+    if (existed) *existed = 0;
+    if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
+        if (!instance->cache_dir) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "Cache is disabled (Did you combine --no-cache-dir and --rm-cache-dir?)");
+        }
+        bool was = mmrl::cache_remove(*instance->cache_dir);
+        if (existed) *existed = was ? 1 : 0;
     });
 }
 

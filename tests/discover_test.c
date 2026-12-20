@@ -8,6 +8,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <process.h>
+#define getpid _getpid
+#else
+#include <unistd.h>
+#endif
 
 #ifndef MMRL_TEST_FIXTURES
 #error "MMRL_TEST_FIXTURES must point at tests/fixtures"
@@ -1278,8 +1284,91 @@ static void test_login(void) {
     mmrl_destroy(instance);
 }
 
+static const char *cache_title(mmrl_instance *instance, const char *url, char *out, size_t size) {
+    mmrl_result *result = NULL;
+    out[0] = '\0';
+    if (mmrl_discover(instance, url, &result) == MMRL_OK) {
+        snprintf(out, size, "%s", mmrl_result_title(result) ? mmrl_result_title(result) : "(none)");
+        mmrl_result_free(result);
+    } else {
+        snprintf(out, size, "error: %s", mmrl_last_error(instance));
+    }
+    return out;
+}
+
+/* mmrl_set_cache_dir and mmrl_remove_cache, with mmrl.cache_load and mmrl.cache_store (ABI 30). */
+static void test_cache(void) {
+    char title[512];
+    int existed = -1;
+    char dir[64], path[160];
+    mmrl_instance *instance = create("adapters/cache", NULL, NULL, NULL);
+    if (!instance) return;
+    /* Its own folder, as the static and shared tests may run at once. */
+    snprintf(dir, sizeof dir, "mmrl-test-cache-%d", (int)getpid());
+    login_log[0] = '\0';
+    mmrl_set_log(instance, collect_log, NULL);
+    /* No cache by default: the default comes back and nothing is kept. */
+    CHECK(str_eq(cache_title(instance, "https://cache.example/count", title, sizeof title), "0"));
+    CHECK(str_eq(cache_title(instance, "https://cache.example/count", title, sizeof title), "0"));
+    CHECK_STATUS(mmrl_remove_cache(instance, &existed), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(str_eq(mmrl_last_error(instance), "Cache is disabled (Did you combine --no-cache-dir and --rm-cache-dir?)"));
+    CHECK(existed == 0);
+
+    CHECK_STATUS(mmrl_set_cache_dir(instance, dir), MMRL_OK);
+    CHECK_STATUS(mmrl_remove_cache(instance, NULL), MMRL_OK);
+    CHECK(str_eq(cache_title(instance, "https://cache.example/count", title, sizeof title), "0"));
+    CHECK(str_eq(cache_title(instance, "https://cache.example/count", title, sizeof title), "1"));
+    CHECK(str_eq(cache_title(instance, "https://cache.example/missing", title, sizeof title), "default"));
+    /* Older than min_ver: nil, not the default. */
+    CHECK(str_eq(cache_title(instance, "https://cache.example/old", title, sizeof title), "nil"));
+    CHECK(str_eq(cache_title(instance, "https://cache.example/table", title, sizeof title),
+                 "{\"list\": [1, \"two\", null], \"flag\": true}") ||
+          str_eq(title, "{\"flag\": true, \"list\": [1, \"two\", null]}"));
+    CHECK(strncmp(cache_title(instance, "https://cache.example/badsection", title, sizeof title), "error: ", 7) == 0);
+    CHECK(strstr(title, "invalid section 'bad/section'") != NULL);
+    {
+        /* The file: the version and the data, in Python's json.dump layout; the key %-quoted with commas. */
+        char text[256] = {0};
+        FILE *f;
+        snprintf(path, sizeof path, "%s/counter/runs.json", dir);
+        f = fopen(path, "rb");
+        CHECK(f != NULL);
+        if (f) {
+            size_t n = fread(text, 1, sizeof text - 1, f);
+            text[n] = '\0';
+            fclose(f);
+        }
+        CHECK(strstr(text, "{\"mmrl_version\": \"") == text);
+        CHECK(strstr(text, "\", \"data\": 2}") != NULL);
+        snprintf(path, sizeof path, "%s/things/a,20key,2Fwith,20,C3,BCnicode.json", dir);
+        f = fopen(path, "rb");
+        CHECK(f != NULL);
+        if (f) fclose(f);
+    }
+    CHECK(strstr(login_log, "Saving counter.runs to cache\n") != NULL);
+    CHECK(strstr(login_log, "Loading counter.runs from cache\n") != NULL);
+    CHECK(strstr(login_log, "Discarding old cache from version ") != NULL);
+
+    CHECK_STATUS(mmrl_remove_cache(instance, &existed), MMRL_OK);
+    CHECK(existed == 1);
+    CHECK_STATUS(mmrl_remove_cache(instance, &existed), MMRL_OK);
+    CHECK(existed == 0);
+    CHECK(str_eq(cache_title(instance, "https://cache.example/count", title, sizeof title), "0"));
+    CHECK_STATUS(mmrl_remove_cache(instance, NULL), MMRL_OK);
+
+    CHECK_STATUS(mmrl_set_cache_dir(instance, "somewhere-else"), MMRL_OK);
+    CHECK_STATUS(mmrl_remove_cache(instance, &existed), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK(str_eq(mmrl_last_error(instance), "Not removing directory somewhere-else - this does not look like a cache dir"));
+    CHECK_STATUS(mmrl_set_cache_dir(instance, NULL), MMRL_OK);
+    CHECK(str_eq(cache_title(instance, "https://cache.example/count", title, sizeof title), "0"));
+    CHECK_STATUS(mmrl_set_cache_dir(NULL, dir), MMRL_ERR_INVALID_ARGUMENT);
+    CHECK_STATUS(mmrl_remove_cache(NULL, &existed), MMRL_ERR_INVALID_ARGUMENT);
+    mmrl_destroy(instance);
+}
+
 int main(void) {
     CHECK(mmrl_abi_version() == MMRL_ABI_VERSION);
+    test_cache();
     test_example_adapter();
     test_without_fetch_callback();
     test_request_options();

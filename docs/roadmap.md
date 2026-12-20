@@ -585,6 +585,18 @@ Known differences from yt-dlp:
 
 - When a user, station or related list cannot be read because SoundCloud's answer has no `username`, `title` or `id`, mmrl names the playlist with `None` or reports that it could not read the answer, where yt-dlp stops with a Python error.
 
+#### 9r. yt-dlp's cache (done)
+
+- The library keeps yt-dlp's cache: one JSON file per section and key, under a folder the host names with `mmrl_set_cache_dir` (ABI 30). `mmrl_remove_cache` removes the folder, as `--rm-cache-dir` does. Adapters read and write it with `mmrl.cache_load` and `mmrl.cache_store`, with yt-dlp's file names, version check and messages.
+- The CLI takes `--cache-dir`, `--no-cache-dir` and `--rm-cache-dir` as yt-dlp does. `--rm-cache-dir` needs no URL.
+- SoundCloud keeps its client id in the cache, as yt-dlp does, and looks up a new one when the cached id is refused.
+- Checked by replay against yt-dlp 2026.12.12 on 7 more SoundCloud cases that start from a cache and compare it afterwards (95 in `tests/fixtures/sites/soundcloud.json`), and on 5 more command-line cases for `--rm-cache-dir`. All 267 site cases match.
+
+Known differences from yt-dlp:
+
+- The default folder is `~/.cache/mmrl` (under `$XDG_CACHE_HOME` when set), and files are marked `mmrl_version`. A file without a version counts as version 0.
+- A folder that does not look like a cache folder is refused with one `Exception:` line and exit status 1, where yt-dlp prints a traceback. A cache file that cannot be written is reported with the system's message for the error.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

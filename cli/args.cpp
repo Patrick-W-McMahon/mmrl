@@ -1428,6 +1428,17 @@ ParsedOptions finish_options(Parser &parser, Value opts, std::vector<std::string
     }
     Value pps = get_postprocessors(c);
     out.ydl_opts = build_settings(c, pps);
+    /* Cache._get_root_dir: --cache-dir, or ${XDG_CACHE_HOME}/mmrl (~/.cache/mmrl); --no-cache-dir keeps none. */
+    if (const Value *dir = out.ydl_opts.find("cachedir"); !(dir && dir->is_bool() && !dir->as_bool())) {
+        std::string root;
+        if (dir && dir->is_string()) {
+            root = dir->as_string();
+        } else {
+            root = join_path(env.getenv("XDG_CACHE_HOME").value_or("~/.cache"), "mmrl", env.windows);
+        }
+        out.cache_dir = expand_path(root, env);
+    }
+    if (const Value *rm = opts.find("rm_cachedir"); rm && rm->is_bool() && rm->as_bool()) out.rm_cache_dir = true;
     if (const Value *file = out.ydl_opts.find("cookiefile"); file && file->is_string()) {
         out.cookie_file = expand_path(file->as_string(), env);
     }

@@ -507,6 +507,7 @@ private:
     /* Setting up. */
     void set_up_output();
     bool create_instance();
+    bool remove_cache();
     int download_urls(const std::vector<std::string> &urls);
     void build_options();
     void load_archive();
@@ -842,6 +843,37 @@ bool Runner::create_instance() {
         }
     }
     if (opts_.cookie_file) mmrl_set_cookie_file(instance_, opts_.cookie_file->c_str(), log_cb, this);
+    if (opts_.cache_dir && mmrl_set_cache_dir(instance_, opts_.cache_dir->c_str()) != MMRL_OK) {
+        to_stderr(std::string("ERROR: ") + mmrl_last_error(instance_));
+        return false;
+    }
+    return true;
+}
+
+/* yt-dlp's Cache.remove, for --rm-cache-dir. False when it raised, as an uncaught exception ends yt-dlp. */
+bool Runner::remove_cache() {
+    if (!opts_.cache_dir) {
+        to_screen("Cache is disabled (Did you combine --no-cache-dir and --rm-cache-dir?)");
+        return true;
+    }
+    int existed = 0;
+    const mmrl_status status = mmrl_remove_cache(instance_, &existed);
+    if (status == MMRL_ERR_INVALID_ARGUMENT) {
+        to_stderr(std::string("Exception: ") + mmrl_last_error(instance_));
+        return false;
+    }
+    to_screen("Removing cache dir " + *opts_.cache_dir + " .", true);
+    if (existed) to_screen(".", true);
+    if (status != MMRL_OK) {
+        const std::string why = mmrl_last_error(instance_);
+        /* shutil.rmtree's OSError, by its class name. */
+        const char *kind = why.rfind("[Errno 13]", 0) == 0 || why.rfind("[Errno 1]", 0) == 0 ? "PermissionError"
+                           : why.rfind("[Errno 2]", 0) == 0                                  ? "FileNotFoundError"
+                                                                                             : "OSError";
+        to_stderr(std::string(kind) + ": " + why);
+        return false;
+    }
+    to_screen(".");
     return true;
 }
 
@@ -2659,6 +2691,9 @@ int Runner::run() {
         return 1;
     }
     if (!create_instance()) return 1;
+    if (opts_.rm_cache_dir && !remove_cache()) return 1;
+    /* yt-dlp's pre_process: --rm-cache-dir alone needs no URL. */
+    if (urls.empty()) return retcode_;
     const int code = download_urls(urls);
     /* yt-dlp's close: the cookies go back to the --cookies file, through the cookiejar again. */
     if (opts_.cookie_file) {

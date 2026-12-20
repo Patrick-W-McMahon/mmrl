@@ -13218,6 +13218,1500 @@
     "--flat-playlist",
     "-J"
    ]
+  },
+  {
+   "name": "cache saves client id",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {},
+   "args": [
+    "-v",
+    "-s"
+   ]
+  },
+  {
+   "name": "cache gives client id",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {
+    "soundcloud/client_id.json": {
+     "data": "iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX"
+    }
+   },
+   "args": [
+    "-v",
+    "-s"
+   ]
+  },
+  {
+   "name": "cached client id refused",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=staleStaleStaleStaleStaleStale00",
+     "status": 401,
+     "json": {
+      "error": "unauthorized"
+     }
+    },
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {
+    "soundcloud/client_id.json": {
+     "data": "staleStaleStaleStaleStaleStale00"
+    }
+   },
+   "args": [
+    "-v",
+    "-s"
+   ]
+  },
+  {
+   "name": "cache holds null",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {
+    "soundcloud/client_id.json": {
+     "data": null
+    }
+   },
+   "args": [
+    "-s"
+   ]
+  },
+  {
+   "name": "cache file broken",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {
+    "soundcloud/client_id.json": {
+     "text": "{\"yt-dlp_versi"
+    }
+   },
+   "args": [
+    "-v",
+    "-s"
+   ]
+  },
+  {
+   "name": "cache file without version",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {
+    "soundcloud/client_id.json": {
+     "text": "\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\""
+    }
+   },
+   "args": [
+    "-s"
+   ]
+  },
+  {
+   "name": "cache saves client id quietly",
+   "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "responses": [
+    {
+     "url": "https://soundcloud.com/",
+     "body": "<!DOCTYPE html><html><head><title>SoundCloud</title></head><body>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/50-aaaa1111.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/0-bbbb2222.js\"></script>\n<script crossorigin src=\"https://a-v2.sndcdn.com/assets/49-cccc3333.js\"></script>\n</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/49-cccc3333.js",
+     "body": "var x={a:1};function f(){return \"client_id\"}",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://a-v2.sndcdn.com/assets/0-bbbb2222.js",
+     "body": "(self.webpackChunk=[]).push([[0],{1:function(e,t,n){var o={client_id:\"iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX\",env:\"production\"}}}]);",
+     "headers": {
+      "Content-Type": "application/javascript"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/resolve?url=https%3A%2F%2Fsoundcloud.com%2Fethmusic%2Flostin-powers-she-so-heavy&client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "artwork_url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 7,
+      "created_at": "2012-10-11T02:16:38Z",
+      "description": "Lostin Powers.\nThe best track.",
+      "downloadable": false,
+      "download_count": 0,
+      "duration": 143206,
+      "full_duration": 143206,
+      "embeddable_by": "all",
+      "genre": "Deep House",
+      "has_downloads_left": true,
+      "id": 62986583,
+      "kind": "track",
+      "label_name": null,
+      "last_modified": "2012-10-14T03:14:28Z",
+      "license": "all-rights-reserved",
+      "likes_count": 160,
+      "permalink": "lostin-powers-she-so-heavy",
+      "permalink_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+      "playback_count": 12345,
+      "public": true,
+      "publisher_metadata": {
+       "id": 62986583,
+       "urn": "soundcloud:tracks:62986583",
+       "artist": "Lostin Powers",
+       "contains_music": true
+      },
+      "purchase_title": null,
+      "purchase_url": null,
+      "release_date": null,
+      "reposts_count": 12,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "Deep \"Tech House\" Lostin \"Adrian Ackers\"  Blueprint",
+      "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
+      "uri": "https://api.soundcloud.com/tracks/62986583",
+      "urn": "soundcloud:tracks:62986583",
+      "user_id": 1571244,
+      "visual": null,
+      "waveform_url": "https://wave.sndcdn.com/x.json",
+      "display_date": "2012-10-11T02:16:38Z",
+      "media": {
+       "transcodings": [
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive",
+         "preset": "mp3_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "progressive",
+          "mime_type": "audio/mpeg"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls",
+         "preset": "opus_0_0",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/ogg; codecs=\"opus\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "hq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/abr_sq/abc5/stream/hls",
+         "preset": "abr_sq",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "hls",
+          "mime_type": "audio/mpegurl"
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc6/stream/ctr-encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "ctr-encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        },
+        {
+         "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc7/stream/encrypted-hls",
+         "preset": "aac_160k",
+         "duration": 143206,
+         "snipped": false,
+         "format": {
+          "protocol": "encrypted-hls",
+          "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+         },
+         "quality": "sq"
+        }
+       ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:62986583",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+       "avatar_url": "https://i1.sndcdn.com/avatars-000025580040-aa11bb-large.jpg",
+       "first_name": "",
+       "full_name": "",
+       "id": 1571244,
+       "kind": "user",
+       "last_modified": "2020-01-01T00:00:00Z",
+       "permalink": "ethmusic",
+       "permalink_url": "https://soundcloud.com/ethmusic",
+       "uri": "https://api.soundcloud.com/users/1571244",
+       "urn": "soundcloud:users:1571244",
+       "username": "E.T. ExTerrestrial Music",
+       "verified": false
+      }
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc1/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xmp3_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/mp3_0_0/abc2/stream/progressive?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-media.sndcdn.com/xmp3_0_0.128.mp3?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/opus_0_0/abc3/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xopus_0_0/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:62986583/aac_160k/abc4/stream/hls?client_id=iZIs9mchVcX5lhVRyQGGAYlNPVldzAoX",
+     "json": {
+      "url": "https://cf-hls-media.sndcdn.com/playlist/xaac_160k/playlist.m3u8?Policy=abc"
+     }
+    },
+    {
+     "url": "https://i1.sndcdn.com/artworks-000031955188-rwb18x-original.jpg",
+     "method": "HEAD",
+     "body": "",
+     "status": 200
+    }
+   ],
+   "cache": {},
+   "args": [
+    "-s"
+   ]
   }
  ]
 }

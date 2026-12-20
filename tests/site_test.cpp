@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <regex>
@@ -180,6 +181,59 @@ mmrl_status replay(void *user, const char *url_c, mmrl_fetch_sink *sink) {
     return MMRL_OK;
 }
 
+namespace fs = std::filesystem;
+
+/* A case's "cache": files to put in a fresh cache folder, as gen_site_vectors.py's seed_cache. */
+void seed_cache(const fs::path &dir, const Value &cache) {
+    for (const auto &m : cache.members()) {
+        fs::path path = dir / fs::u8path(m.first);
+        fs::create_directories(path.parent_path());
+        std::ofstream out(path, std::ios::binary);
+        if (const Value *text = m.second.find("text")) {
+            out << text->as_string();
+        } else {
+            Value file = Value::object();
+            file.set("mmrl_version", Value::string("0.0.0"));
+            file.set("data", *m.second.find("data"));
+            out << json(file);
+        }
+    }
+}
+
+/* What the folder holds afterwards, as read_cache reads it. */
+Value read_cache(const fs::path &dir) {
+    std::vector<std::pair<std::string, Value>> found;
+    for (const auto &e : fs::recursive_directory_iterator(dir)) {
+        if (!e.is_regular_file()) continue;
+        std::string name = fs::relative(e.path(), dir).generic_u8string();
+        std::string text = read_all(e.path().u8string());
+        Value data, entry = Value::object();
+        const Value *d = nullptr;
+        if (mmrl::read_json(text, data) && data.is_object() && data.find("mmrl_version") && (d = data.find("data"))) {
+            entry.set("data", *d);
+        } else {
+            entry.set("text", Value::string(text));
+        }
+        found.emplace_back(name, entry);
+    }
+    std::sort(found.begin(), found.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
+    Value out = Value::object();
+    for (auto &f : found) out.set(f.first, f.second);
+    return out;
+}
+
+/* The cache folder's name as <cache>, with the rest of a path after it written with "/". */
+std::string hide_cache_dir(std::string text, const std::string &dir) {
+    for (std::size_t at = text.find(dir); at != std::string::npos; at = text.find(dir, at)) {
+        text.replace(at, dir.size(), "<cache>");
+        at += 7;
+        for (std::size_t i = at; i < text.size() && text[i] != ' ' && text[i] != '\n' && text[i] != '\''; ++i) {
+            if (text[i] == '\\') text[i] = '/';
+        }
+    }
+    return text;
+}
+
 }  // namespace
 
 int main() {
@@ -197,6 +251,16 @@ int main() {
             for (const Value &a : args->items()) argv.push_back(a.as_string());
         } else {
             argv.push_back("-j");
+        }
+        fs::path cache_dir;
+        const Value *cache = c.find("cache");
+        if (cache) {
+            static int n = 0;
+            cache_dir = fs::temp_directory_path() / ("mmrl-site-cache-" + std::to_string(++n));
+            fs::remove_all(cache_dir);
+            fs::create_directories(cache_dir);
+            seed_cache(cache_dir, *cache);
+            argv.insert(argv.begin() + 2, {"--cache-dir", cache_dir.u8string()});
         }
         argv.push_back(str_of(c.find("url")));
 
@@ -228,6 +292,19 @@ int main() {
         if (status != c.find("exit")->as_int()) {
             ++failures;
             std::cerr << "FAIL [" << name << "] exit " << status << ", want " << c.find("exit")->as_int() << "\n";
+        }
+        if (cache) {
+            out = hide_cache_dir(out, cache_dir.u8string());
+            err = hide_cache_dir(err, cache_dir.u8string());
+            std::string want_cache, got_cache;
+            canonical(*c.find("cache_after"), want_cache);
+            canonical(read_cache(cache_dir), got_cache);
+            if (want_cache != got_cache) {
+                ++failures;
+                std::cerr << "FAIL [" << name << "] cache\n  want: " << want_cache << "\n  got:  " << got_cache << "\n";
+            }
+            std::error_code ec;
+            fs::remove_all(cache_dir, ec);
         }
         compare_lines(name, "stdout", *c.find("stdout"), lines_of(out));
         compare_lines(name, "stderr", *c.find("stderr"), lines_of(err));

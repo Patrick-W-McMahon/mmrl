@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 29u
+#define MMRL_ABI_VERSION 30u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -511,6 +511,26 @@ MMRL_API void mmrl_login_options_init(mmrl_login_options *options);
  * mmrl.video_password (docs/lua-adapters.md).
  */
 MMRL_API mmrl_status mmrl_set_login(mmrl_instance *instance, const mmrl_login_options *options);
+
+/*
+ * yt-dlp's cache (ABI 30): folder where adapters keep what they found
+ * between runs, such as a site's client id or a sign-in token, as JSON
+ * files (dir/<section>/<key>.json), with mmrl.cache_load and
+ * mmrl.cache_store (docs/lua-adapters.md). dir is used as given: "~" and
+ * variables are not expanded. NULL, the default, keeps no cache, as
+ * yt-dlp's --no-cache-dir. The string is copied.
+ */
+MMRL_API mmrl_status mmrl_set_cache_dir(mmrl_instance *instance, const char *dir);
+
+/*
+ * yt-dlp's --rm-cache-dir: deletes the folder mmrl_set_cache_dir named and
+ * everything in it. *existed (may be NULL) is set to 1 when the folder was
+ * there and 0 when it was not. Fails with MMRL_ERR_INVALID_ARGUMENT, and
+ * yt-dlp's message in mmrl_last_error, when no cache is set or when the
+ * folder's name holds neither "cache" nor "tmp"; and with MMRL_ERR_IO when
+ * the folder could not be deleted (*existed is then 1).
+ */
+MMRL_API mmrl_status mmrl_remove_cache(mmrl_instance *instance, int *existed);
 
 /*
  * Signs in with the adapter for target now, if it has not yet, so that its

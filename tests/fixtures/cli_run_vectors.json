@@ -20,6 +20,84 @@
   },
   {
    "args": [
+    "--rm-cache-dir",
+    "--cache-dir",
+    "my-cache"
+   ],
+   "setup": {
+    "my-cache/a/b.json": "{}"
+   },
+   "exit": 0,
+   "stdout": [
+    "Removing cache dir my-cache ..."
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--rm-cache-dir",
+    "--cache-dir",
+    "my-cache"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Removing cache dir my-cache .."
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--rm-cache-dir",
+    "--no-cache-dir"
+   ],
+   "setup": {},
+   "exit": 0,
+   "stdout": [
+    "Cache is disabled (Did you combine --no-cache-dir and --rm-cache-dir?)"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "-q",
+    "--rm-cache-dir",
+    "--cache-dir",
+    "tmp-c"
+   ],
+   "setup": {
+    "tmp-c/x.json": "{}"
+   },
+   "exit": 0,
+   "stdout": [],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
+    "--rm-cache-dir",
+    "--cache-dir",
+    "my-cache",
+    "-s",
+    "http://localhost:18765/site/v/a"
+   ],
+   "setup": {
+    "my-cache/x.json": "{}"
+   },
+   "exit": 0,
+   "stdout": [
+    "Removing cache dir my-cache ...",
+    "[localsite] Extracting URL: http://localhost:18765/site/v/a",
+    "[info] a: Downloading 1 format(s): sd"
+   ],
+   "stderr": [],
+   "files": {}
+  },
+  {
+   "args": [
     "--cookies",
     "c.txt",
     "-s",

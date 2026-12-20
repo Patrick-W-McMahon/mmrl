@@ -13,6 +13,7 @@
 #include "manifest.hpp"
 #include "regex.hpp"
 #include "login.hpp"
+#include "cache.hpp"
 
 #include "lauxlib.h"
 #include "lua.h"
@@ -1400,6 +1401,67 @@ int host_twofactor(lua_State *L) {
     return 1;
 }
 
+/* mmrl.cache_load(section, key [, default [, {min_ver = "..."}]]): yt-dlp's self.cache.load. */
+int host_cache_load(lua_State *L) {
+    DiscoverContext &context = running_context(L, "cache_load");
+    const std::string section(check_sv(L, 1));
+    const std::string key(check_sv(L, 2));
+    std::optional<std::string> min_ver;
+    if (lua_istable(L, 4)) {
+        lua_getfield(L, 4, "min_ver");
+        if (lua_isstring(L, -1)) min_ver = lua_tostring(L, -1);
+        else if (!lua_isnil(L, -1)) return luaL_argerror(L, 4, "min_ver must be a string");
+        lua_pop(L, 1);
+    } else if (!lua_isnoneornil(L, 4)) {
+        return luaL_argerror(L, 4, "a table of options");
+    }
+    if (!valid_cache_section(section)) return luaL_error(L, "mmrl.cache_load: invalid section '%s'", section.c_str());
+    auto give_default = [&] {
+        if (lua_gettop(L) >= 3) lua_pushvalue(L, 3);
+        else lua_pushnil(L);
+        return 1;
+    };
+    if (!context.cache_dir || !*context.cache_dir) return give_default();
+    CacheLoad loaded;
+    try {
+        loaded = cache_load(**context.cache_dir, section, key, min_ver, context.log);
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    if (loaded.kind == CacheLoad::Kind::Missing) return give_default();
+    if (loaded.kind == CacheLoad::Kind::Discarded) {
+        lua_pushnil(L);
+        return 1;
+    }
+    try {
+        JsonDecoder(L, loaded.json).decode();
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
+    if (is_lua_null(L, -1)) {
+        lua_pop(L, 1);
+        lua_pushnil(L);
+    }
+    return 1;
+}
+
+/* mmrl.cache_store(section, key, data): yt-dlp's self.cache.store; data is written as mmrl.json_encode would. */
+int host_cache_store(lua_State *L) {
+    DiscoverContext &context = running_context(L, "cache_store");
+    const std::string section(check_sv(L, 1));
+    const std::string key(check_sv(L, 2));
+    if (!valid_cache_section(section)) return luaL_error(L, "mmrl.cache_store: invalid section '%s'", section.c_str());
+    lua_settop(L, 3);
+    Value data = lua_to_json_value(L, 3, 0);
+    if (!context.cache_dir || !*context.cache_dir) return 0;
+    try {
+        cache_store(**context.cache_dir, section, key, data, context.log);
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
 /* mmrl.video_password() -> the --video-password option, or nil. */
 int host_video_password(lua_State *L) {
     DiscoverContext &context = running_context(L, "video_password");
@@ -1646,6 +1708,8 @@ void open_sandbox(lua_State *L) {
         {"login_info", host_login_info},
         {"twofactor", host_twofactor},
         {"video_password", host_video_password},
+        {"cache_load", host_cache_load},
+        {"cache_store", host_cache_store},
         {"no_playlist", host_no_playlist},
         {"want_subtitles", host_want_subtitles},
         {"check_formats", host_check_formats},

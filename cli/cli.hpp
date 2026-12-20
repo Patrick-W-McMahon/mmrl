@@ -68,6 +68,9 @@ struct ParsedOptions {
         std::optional<std::string> profile, keyring, container;
     };
     std::optional<BrowserCookies> cookies_from_browser;
+    /* Where the cache is kept, expanded as yt-dlp's Cache expands it; nullopt with --no-cache-dir. */
+    std::optional<std::string> cache_dir;
+    bool rm_cache_dir = false; /* --rm-cache-dir. */
 };
 
 /*
