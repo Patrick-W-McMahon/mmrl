@@ -477,7 +477,8 @@ def normalize(text, d):
     # Progress lines that redraw in place clear the line first (ESC[K).
     text = text.replace('\033[K', '')
     # A message printed while a progress line is open lands on that line: give it its own.
-    text = re.sub(r'(?<=\S)\[download\] ', '\n[download] ', text)
+    # After the spaces that pad a progress line shorter than the one before it, too.
+    text = re.sub(r'(?<=\S) *\[download\] ', '\n[download] ', text)
     out = []
     for line in text.split('\n'):
         if '\r' in line:

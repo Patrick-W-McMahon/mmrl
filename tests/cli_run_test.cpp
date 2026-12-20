@@ -312,8 +312,10 @@ std::vector<std::string> normalize(std::string text, const std::vector<std::stri
     static const std::regex version(R"("_version": \{[^{}]*\})");
     static const std::regex agent(R"("User-Agent": "[^"]*")");
     static const std::regex sleeping(R"(\[download\] Sleeping \d+\.\d+ seconds)");
-    /* A message printed while a progress line is open lands on that line: give it its own. */
-    static const std::regex joined(R"((\S)\[download\] )");
+    /* A message printed while a progress line is open lands on that line, after the spaces that pad a progress
+       line shorter than the one before it: give it its own. Without this, a padded progress line swallowed the
+       message whenever the download was slow enough for the progress text to shrink. */
+    static const std::regex joined(R"((\S) *\[download\] )");
     text = std::regex_replace(text, joined, "$1\n[download] ");
     std::vector<std::string> out;
     std::size_t pos = 0;
