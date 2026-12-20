@@ -9,7 +9,7 @@ same names, with the same defaults, checks and error messages, and reads `mmrl.c
 - **Not yet**: read and checked, but nothing is done with it yet. The milestone in the note brings it.
 - **Not planned**: see the note.
 
-Of 292 options: 227 same, 32 differ, 23 not yet, 10 not planned.
+Of 292 options: 229 same, 32 differ, 21 not yet, 10 not planned.
 
 This page is written by `tests/tools/gen_options_doc.py`; change the table there.
 
@@ -120,7 +120,7 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `-R`, `--retries` | Same |  |
 | `--file-access-retries` | Same |  |
 | `--fragment-retries` | Same |  |
-| `--retry-sleep` | Differs | Waits between http, fragment and file_access retries as yt-dlp; extractor retries come later. |
+| `--retry-sleep` | Same |  |
 | `--skip-unavailable-fragments`, `--no-abort-on-unavailable-fragments` | Same |  |
 | `--abort-on-unavailable-fragments`, `--no-skip-unavailable-fragments` | Same |  |
 | `--keep-fragments` | Same |  |
@@ -378,9 +378,9 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 
 | Option | mmrl | Notes |
 | --- | --- | --- |
-| `--extractor-retries` | Not yet | Read and checked (milestone 9). |
+| `--extractor-retries` | Same | Used by the adapters that retry a request the site refused for now, SoundCloud so far. |
 | `--allow-dynamic-mpd`, `--no-ignore-dynamic-mpd` | Same |  |
 | `--ignore-dynamic-mpd`, `--no-allow-dynamic-mpd` | Same |  |
 | `--hls-split-discontinuity` | Same |  |
 | `--no-hls-split-discontinuity` | Same |  |
-| `--extractor-args` | Not yet | Read and checked; adapters do not read them yet (milestone 9). |
+| `--extractor-args` | Differs | Passed to adapters, which read the arguments of their own sites (SoundCloud's `formats` so far). Arguments for sites mmrl has no adapter for yet do nothing. |

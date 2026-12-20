@@ -80,10 +80,18 @@ sys.stderr.write('\n@@REQUESTS@@' + json.dumps(requests) + '\n@@EXIT@@' + str(co
 '''
 
 
+# yt-dlp's --verbose header describes the Python program and this machine; mmrl prints none.
+VERBOSE_HEADER = re.compile(r'\[debug\] (?:Override config|Command-line config|Encodings|yt-dlp version|Python |'
+                            r'exe versions|Optional libraries|JS runtimes|Proxy map|Request Handlers|'
+                            r'Plugin directories|Loaded \d+ extractors)')
+
+
 def normalize(text):
     out = []
     for line in text.split('\n'):
         line = line.rstrip()
+        if VERBOSE_HEADER.match(line):
+            continue
         line = re.sub(r'"epoch": \d+', '"epoch": 0', line)
         line = re.sub(r'"_version": \{[^{}]*\}', '"_version": {}', line)
         line = re.sub(r'"User-Agent": "[^"]*"', '"User-Agent": "UA"', line)

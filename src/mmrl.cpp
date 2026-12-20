@@ -38,13 +38,15 @@ std::optional<std::string> config_string(const char *value, const char *what) {
 }
 
 template <typename Fn>
-mmrl_status guarded(std::string &error_out, Fn &&fn) {
+mmrl_status guarded(std::string &error_out, bool &bare_out, Fn &&fn) {
     try {
         error_out.clear();
+        bare_out = false;
         fn();
         return MMRL_OK;
     } catch (const mmrl::Error &e) {
         error_out = e.what();
+        bare_out = e.bare();
         return e.status();
     } catch (const std::bad_alloc &) {
         error_out = "out of memory";
@@ -124,6 +126,9 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.want_subtitles = instance.want_subtitles;
     context.no_check_formats = instance.no_check_formats;
     context.age_limit = instance.age_limit;
+    context.extractor_args = instance.extractor_args;
+    context.extractor_retries = instance.extractor_retries;
+    context.retry_sleep_extractor = instance.retry_sleep_extractor;
     return context;
 }
 
@@ -221,12 +226,15 @@ void mmrl_config_init(mmrl_config *config) {
     std::memset(config, 0, sizeof *config);
     config->struct_size = sizeof *config;
     config->age_limit = -1;
+    config->extractor_retries = 3;
+    config->retry_sleep_extractor.limit = -1;
 }
 
 mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance) {
     if (out_instance) *out_instance = nullptr;
     mmrl_instance *created = nullptr;
-    mmrl_status status = guarded(g_create_error, [&] {
+    bool create_bare = false;
+    mmrl_status status = guarded(g_create_error, create_bare, [&] {
         if (!config || !out_instance) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "config and out_instance are required");
         if (config->struct_size < sizeof(mmrl_config)) {
             throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "config was not set up with mmrl_config_init");
@@ -254,6 +262,30 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->want_subtitles = config->want_subtitles != 0;
         instance->no_check_formats = config->no_check_formats != 0;
         if (config->age_limit >= 0) instance->age_limit = config->age_limit;
+        if (config->extractor_args) {
+            /* {"ie_key": {"name": ["value", ...]}}, as yt-dlp keeps --extractor-args. */
+            auto args = std::make_shared<mmrl::Value>();
+            bool ok = mmrl::read_json(config->extractor_args, *args) && args->is_object();
+            if (ok) {
+                for (const auto &ie : args->members()) {
+                    if (!ie.second.is_object()) ok = false;
+                    else for (const auto &arg : ie.second.members()) {
+                        if (!arg.second.is_array()) ok = false;
+                        else for (const mmrl::Value &v : arg.second.items()) if (!v.is_string()) ok = false;
+                    }
+                }
+            }
+            if (!ok) {
+                throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT,
+                                  "config.extractor_args must be a JSON object of objects of lists of strings");
+            }
+            instance->extractor_args = std::move(args);
+        }
+        instance->extractor_retries = config->extractor_retries;
+        if (config->retry_sleep_extractor.kind > MMRL_RETRY_SLEEP_EXP) {
+            throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "config.retry_sleep_extractor.kind is not a mmrl_retry_sleep_kind value");
+        }
+        instance->retry_sleep_extractor = config->retry_sleep_extractor;
         instance->transport.traffic = config->traffic;
         instance->transport.traffic_user_data = config->traffic_user_data;
         instance->transport.verify_certificates = config->no_check_certificate == 0;
@@ -328,7 +360,7 @@ const char *mmrl_last_error(const mmrl_instance *instance) { return instance ? i
 
 mmrl_status mmrl_load_cookies(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!path) {
             mmrl::load_pending_cookies(instance->fetcher);
             return;
@@ -344,7 +376,7 @@ mmrl_status mmrl_load_cookies(mmrl_instance *instance, const char *path, mmrl_lo
 
 mmrl_status mmrl_set_cookie_file(mmrl_instance *instance, const char *path, mmrl_log_fn log, void *log_user_data) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!path || !*path) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "path is required");
         instance->fetcher.cookies->set_pending_file(path, cookie_log(log, log_user_data, MMRL_LOG_WARNING),
                                                     cookie_log(log, log_user_data, MMRL_LOG_ERROR));
@@ -353,7 +385,7 @@ mmrl_status mmrl_set_cookie_file(mmrl_instance *instance, const char *path, mmrl
 
 mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!path || !*path) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "path is required");
         mmrl::load_pending_cookies(instance->fetcher); /* YoutubeDLCookieJar.save goes through the cookiejar too. */
         std::string text = instance->fetcher.cookies->save_text("MMRL");
@@ -376,7 +408,7 @@ mmrl_status mmrl_save_cookies(mmrl_instance *instance, const char *path) {
 mmrl_status mmrl_set_browser_cookies(mmrl_instance *instance, const char *browser, const char *profile,
                                      const char *keyring, const char *container, mmrl_log_fn log, void *log_user_data) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!browser || !*browser) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "browser is required");
         mmrl::BrowserSpec spec;
         spec.browser = browser;
@@ -424,7 +456,7 @@ mmrl_status mmrl_set_log(mmrl_instance *instance, mmrl_log_fn log, void *log_use
 
 mmrl_status mmrl_set_http_headers(mmrl_instance *instance, const char *const *headers, size_t count) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (count && !headers) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "headers is NULL but count is not 0");
         if (count > mmrl::kMaxRequestHeaders) {
             throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "at most " + std::to_string(mmrl::kMaxRequestHeaders) + " headers can be set");
@@ -452,7 +484,7 @@ void mmrl_login_options_init(mmrl_login_options *options) {
 
 mmrl_status mmrl_set_login(mmrl_instance *instance, const mmrl_login_options *options) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!options || options->struct_size < sizeof(mmrl_login_options)) {
             throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "options must come from mmrl_login_options_init");
         }
@@ -473,7 +505,7 @@ mmrl_status mmrl_set_login(mmrl_instance *instance, const mmrl_login_options *op
 
 mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
-    return guarded(instance->last_error, [&] {
+    return guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!target) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "target is required");
         const std::string input(target);
         mmrl::Adapter *adapter = nullptr;
@@ -509,7 +541,7 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
     if (out_result) *out_result = nullptr;
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
     std::unique_ptr<mmrl_result> created;
-    mmrl_status status = guarded(instance->last_error, [&] {
+    mmrl_status status = guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!target || !out_result) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "target and out_result are required");
         std::string input(target);
         mmrl::DiscoverContext context = make_context(*instance);
@@ -660,7 +692,7 @@ mmrl_status mmrl_discover_more(mmrl_instance *instance, const mmrl_result *playl
     if (out_next) *out_next = nullptr;
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
     std::unique_ptr<mmrl_result> created;
-    mmrl_status status = guarded(instance->last_error, [&] {
+    mmrl_status status = guarded(instance->last_error, instance->last_error_bare, [&] {
         if (!playlist || !out_next) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "playlist and out_next are required");
         if (playlist->kind != MMRL_RESULT_PLAYLIST || !playlist->next_page) {
             throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "the result is not a playlist with more pages");

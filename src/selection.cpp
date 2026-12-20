@@ -268,6 +268,7 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     } else {
         bool prefer_best = (options.flags & MMRL_SELECT_NO_MERGE) || (is_live(result) && !(options.flags & MMRL_SELECT_LIVE_FROM_START));
         spec = prefer_best ? "best/bestvideo+bestaudio" : "bestvideo*+bestaudio/best";
+        log_to(options, MMRL_LOG_DEBUG, "Default format spec: " + spec);
     }
     std::vector<Selected> picks = select_formats(sorted, spec, select);
     if (picks.empty()) throw Error(MMRL_ERR_NO_FORMAT, "requested format is not available");

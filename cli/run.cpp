@@ -755,6 +755,27 @@ bool Runner::create_instance() {
     if (flag("noplaylist")) config.no_playlist = 1;
     if (flag("writesubtitles") || flag("listsubtitles")) config.want_subtitles = 1;
     if (const Value *check = param("check_formats"); check && check->is_bool() && !check->as_bool()) config.no_check_formats = 1;
+    if (const Value *ea = param("extractor_args"); ea && ea->is_object() && !ea->members().empty()) {
+        std::string json;
+        write_json(*ea, json);
+        config.extractor_args = keep(json);
+    }
+    if (std::optional<double> r = num_of(param("extractor_retries"))) {
+        config.extractor_retries = std::isinf(*r) ? -1 : static_cast<int>(std::min(*r, 1e9));
+    }
+    {
+        /* --retry-sleep extractor:EXPR, as args.cpp parsed it. */
+        const Value *all = param("retry_sleep_functions");
+        const Value *f = all && all->type() == Value::Type::Object ? all->find("extractor") : nullptr;
+        if (f && f->type() == Value::Type::Object) {
+            mmrl_retry_sleep &out = config.retry_sleep_extractor;
+            out.kind = str_of(f->find("kind")) == "exp" ? MMRL_RETRY_SLEEP_EXP : MMRL_RETRY_SLEEP_LINEAR;
+            out.start = num_of(f->find("start")).value_or(0);
+            out.step = num_of(f->find("step")).value_or(0);
+            double limit = num_of(f->find("limit")).value_or(-1);
+            out.limit = std::isinf(limit) ? -1 : limit;
+        }
+    }
     if (std::optional<double> age = num_of(param("age_limit")); age && *age >= 0 && *age < 1000) {
         config.age_limit = static_cast<int>(*age);
     }
@@ -1722,7 +1743,7 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
     /* InfoExtractor.extract: initialize (signing in) comes before "Extracting URL". */
     if (mmrl_initialize(instance_, url.c_str()) != MMRL_OK) {
         std::string msg = mmrl_last_error(instance_);
-        if (msg.empty() || msg[0] != '[') msg = "[" + adapter + "] " + msg;
+        if (!instance_->last_error_bare && (msg.empty() || msg[0] != '[')) msg = "[" + adapter + "] " + msg;
         report_error(msg);
         return std::nullopt;
     }
@@ -1734,7 +1755,7 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
         std::string msg = mmrl_last_error(instance_);
         /* yt-dlp's UnsupportedError, raised by an extractor, names no extractor. */
         const bool unsupported = discovered == MMRL_ERR_UNSUPPORTED && msg.rfind("Unsupported URL: ", 0) == 0;
-        if (!unsupported && (msg.empty() || msg[0] != '[')) msg = "[" + adapter + "] " + msg;
+        if (!unsupported && !instance_->last_error_bare && (msg.empty() || msg[0] != '[')) msg = "[" + adapter + "] " + msg;
         report_error(msg);
         return std::nullopt;
     }
@@ -2134,10 +2155,24 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
             const Value raw = result_info_json(result);
             const char *adapter = mmrl_result_adapter(&result);
             report_error("[" + str_of(raw.find("extractor"), adapter ? adapter : "generic") + "] " +
-                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": No video formats found!");
+                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": No video formats found!" + report_note());
             return std::nullopt;
         }
         report_warning("No video formats found!");
+    } else if (flag("verbose")) {
+        /* sort_formats: yt-dlp's FormatSorter prints its order when it is made. */
+        SortOptions sort;
+        if (select_.format_sort && *select_.format_sort) sort.fields = split_sort_string(select_.format_sort);
+        sort.prefer_free = (select_.flags & MMRL_SELECT_PREFER_FREE) != 0;
+        sort.force = (select_.flags & MMRL_SELECT_SORT_FORCE) != 0;
+        if (const Value *fields = result.info.find("_format_sort_fields"); fields && fields->is_array())
+            for (const Value &f : fields->items())
+                if (f.is_string()) sort.extractor_fields.push_back(f.as_string());
+        try {
+            for (const std::string &line : sort_debug_lines(sort)) write_debug(line);
+        } catch (const Error &) {
+            /* A bad -S item is reported when the formats are sorted. */
+        }
     }
     /* process_video_result: a video outside any playlist says so. */
     Value extra = extra_in;

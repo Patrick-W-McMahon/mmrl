@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 27u
+#define MMRL_ABI_VERSION 28u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -107,6 +107,20 @@ typedef mmrl_status (*mmrl_fetch_fn)(void *user_data, const char *url, mmrl_fetc
 /* Returns 1 if this build has a built-in transport, 0 if hosts must supply a fetch callback. */
 MMRL_API int mmrl_has_builtin_transport(void);
 
+/* Added in ABI 10: how long to wait before a retry, as yt-dlp's --retry-sleep. */
+typedef enum mmrl_retry_sleep_kind {
+    MMRL_RETRY_SLEEP_NONE = 0,   /* Retry at once. */
+    MMRL_RETRY_SLEEP_LINEAR = 1, /* start + step * n seconds before retry n + 1. */
+    MMRL_RETRY_SLEEP_EXP = 2     /* start * step ^ n seconds before retry n + 1. */
+} mmrl_retry_sleep_kind;
+
+typedef struct mmrl_retry_sleep {
+    mmrl_retry_sleep_kind kind;
+    double start;
+    double step;
+    double limit; /* The longest wait. Negative: no limit. */
+} mmrl_retry_sleep;
+
 typedef struct mmrl_config {
     size_t struct_size;          /* Set by mmrl_config_init. */
     const char *adapter_dir;     /* Required. Trusted directory of *.lua adapters. */
@@ -178,6 +192,15 @@ typedef struct mmrl_config {
     /* Added in ABI 27. */
     int no_check_formats; /* Nonzero: adapters that test a media URL before they offer it, as some yt-dlp
                              extractors do unless check_formats is False, offer it untested (--no-check-formats). */
+    /* Added in ABI 28. */
+    const char *extractor_args; /* yt-dlp's --extractor-args, as JSON: an object of lowercase adapter keys, each an
+                                   object of argument names to lists of strings, such as
+                                   {"soundcloud": {"formats": ["http_*", "hls_opus"]}}. NULL: none. */
+    int extractor_retries; /* How many times an adapter retries a request the site refused for now (HTTP 429 from
+                              SoundCloud, for example), as --extractor-retries. mmrl_config_init sets 3. Negative:
+                              no limit. */
+    mmrl_retry_sleep retry_sleep_extractor; /* How long to wait before each of those retries, as --retry-sleep
+                                               extractor:EXPR. mmrl_config_init sets none. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */
@@ -647,7 +670,6 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
 #define MMRL_DOWNLOAD_KEEP_FRAGMENTS 0x100000u     /* --keep-fragments: leave each fragment as NAME.part-FragN. */
 #define MMRL_DOWNLOAD_TEST 0x200000u              /* --test: only the start of each file (10241 bytes), or its first fragment. Added in ABI 11. */
 
-/* Added in ABI 10: how long to wait before a retry, as yt-dlp's --retry-sleep. */
 /*
  * Added in ABI 10: an mmrl_download_selection error that starts with this
  * is yt-dlp's last word on a request that failed every retry, such as
@@ -655,18 +677,6 @@ MMRL_API const char *mmrl_selection_json(const mmrl_selection *selection);
  */
 #define MMRL_DOWNLOAD_GOT_ERROR "[download] Got error: "
 
-typedef enum mmrl_retry_sleep_kind {
-    MMRL_RETRY_SLEEP_NONE = 0,   /* Retry at once. */
-    MMRL_RETRY_SLEEP_LINEAR = 1, /* start + step * n seconds before retry n + 1. */
-    MMRL_RETRY_SLEEP_EXP = 2     /* start * step ^ n seconds before retry n + 1. */
-} mmrl_retry_sleep_kind;
-
-typedef struct mmrl_retry_sleep {
-    mmrl_retry_sleep_kind kind;
-    double start;
-    double step;
-    double limit; /* The longest wait. Negative: no limit. */
-} mmrl_retry_sleep;
 
 typedef enum mmrl_progress_status {
     MMRL_PROGRESS_DOWNLOADING = 0,

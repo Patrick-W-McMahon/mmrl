@@ -125,6 +125,7 @@ struct Setting {
     /* Set by a sort item. */
     bool reverse = false, closest = false;
     Val limit;
+    std::optional<std::string> limit_text;
 };
 
 std::vector<OrderItem> make_order(std::initializer_list<const char *> items, bool regex) {
@@ -307,6 +308,23 @@ public:
         for (const std::string &item : items) add(item);
     }
 
+    /* yt-dlp's print_verbose_info, for the "Formats sorted by: ..." line. */
+    std::string describe() const {
+        std::string out;
+        for (const std::string &name : order_) {
+            if (name == "hidden" || name == "aud_or_vid") continue; /* yt-dlp's visible=False fields. */
+            const Setting &s = settings_.at(name);
+            if (!out.empty()) out += ", ";
+            if (s.reverse) out += '+';
+            out += name;
+            if (s.limit_text) {
+                out += s.closest ? '~' : ':';
+                out += *s.limit_text + "(" + limit_repr(s) + ")";
+            }
+        }
+        return out;
+    }
+
     std::vector<KeyPart> key(const Value &format) {
         std::vector<KeyPart> out;
         out.reserve(order_.size());
@@ -315,6 +333,20 @@ public:
     }
 
 private:
+    /* The limit as Python's str() shows it: order positions and byte counts are ints, other numbers floats. */
+    static std::string limit_repr(const Setting &s) {
+        switch (s.limit.kind) {
+            case Val::None: return "None";
+            case Val::Str: return s.limit.str;
+            case Val::Num:
+                if (s.convert == Convert::Order || s.convert == Convert::Bytes) {
+                    return std::to_string(static_cast<long long>(std::llround(s.limit.num)));
+                }
+                return python_float(s.limit.num);
+        }
+        return "None";
+    }
+
     Setting &setting(const std::string &name) {
         auto it = settings_.find(name);
         if (it == settings_.end()) it = settings_.emplace(name, field(name)).first;
@@ -374,6 +406,7 @@ private:
         s.reverse = reverse;
         s.closest = limit.kind != Val::None && closest;
         s.limit = limit;
+        s.limit_text = limit_text;
     }
 
     double order_position(const Setting &s, const Val &value) const {
@@ -584,6 +617,19 @@ void prepare_format(Value &format) {
         auto vbr = num("vbr"), abr = num("abr");
         set_or_erase("tbr", vbr && abr ? std::optional<double>(*vbr + *abr) : std::nullopt);
     }
+}
+
+std::vector<std::string> sort_debug_lines(const SortOptions &options) {
+    std::vector<std::string> out;
+    auto joined = [](const std::vector<std::string> &items) {
+        std::string text;
+        for (const std::string &item : items) text += (text.empty() ? "" : ", ") + item;
+        return text;
+    };
+    if (!options.fields.empty()) out.push_back("Sort order given by user: " + joined(options.fields));
+    if (!options.extractor_fields.empty()) out.push_back("Sort order given by extractor: " + joined(options.extractor_fields));
+    out.push_back("Formats sorted by: " + Sorter(options).describe());
+    return out;
 }
 
 void sort_formats(std::vector<FormatEntry> &formats, const SortOptions &options) {

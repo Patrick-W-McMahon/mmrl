@@ -110,8 +110,9 @@ void set_if_absent(Value &info, const std::string &key, Value value) {
     if (!info.find(key)) info.set(key, std::move(value));
 }
 
-/* yt-dlp's _sanitize_thumbnails: sorted worst first, ids and resolutions filled in, then thumbnail from the best. */
-void sanitize_thumbnails(Value &info) {
+/* yt-dlp's _sanitize_thumbnails: sorted worst first, ids and resolutions filled in, then thumbnail from the best,
+   which process_video_result adds for a video but not for a playlist. */
+void sanitize_thumbnails(Value &info, bool set_thumbnail) {
     Value *thumbs = info.find("thumbnails");
     if (!thumbs) {
         const Value *thumbnail = info.find("thumbnail");
@@ -147,7 +148,7 @@ void sanitize_thumbnails(Value &info) {
         }
         ++i;
     }
-    set_if_absent(info, "thumbnail", *thumbs->items().back().find("url"));
+    if (set_thumbnail) set_if_absent(info, "thumbnail", *thumbs->items().back().find("url"));
 }
 
 }  // namespace
@@ -224,13 +225,13 @@ void fill_common_fields(Value &info) {
 namespace {
 
 /* Fields yt-dlp derives from others for a video or playlist: the common fields, and the thumbnails. */
-void derive_common(Value &info) {
+void derive_common(Value &info, bool playlist) {
     /* yt-dlp drops a duration of 0 (adapters cannot give a negative one). */
     if (const Value *duration = info.find("duration"); duration && duration->is_number() && duration->as_double() <= 0) {
         info.erase("duration");
     }
     fill_common_fields(info);
-    sanitize_thumbnails(info);
+    sanitize_thumbnails(info, !playlist);
 }
 
 /* Puts id and title first, as most yt-dlp extractors do. */
@@ -396,7 +397,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         for (Extraction &entry : ext.entries) result->entries.push_back(build(std::move(entry), origin, instance, false));
         if (!result->next_page) set_if_absent(info, "playlist_count", Value::integer(static_cast<std::int64_t>(result->entries.size())));
     }
-    derive_common(info);
+    derive_common(info, ext.type == Extraction::Type::Playlist);
     /* yt-dlp's _fill_common_fields and the start of process_video_result. */
     if (!info.find("release_year") || !info.find("release_year")->is_int()) {
         const Value *date = info.find("release_date");
@@ -432,6 +433,7 @@ std::string ytdlp_protocol(const MediaCandidate &m) {
     if (m.protocol == "hls") return "m3u8_native";
     if (m.protocol == "dash") return "http_dash_segments";
     if (m.protocol == "ism") return "ism";
+    if (m.protocol_name) return *m.protocol_name; /* The extractor's own name, as yt-dlp keeps it. */
     if (is_local_url(m.url)) return lower(m.url.substr(0, 4)); /* determine_protocol: the URL's scheme. */
     return m.url.compare(0, 6, "https:") == 0 ? "https" : "http";
 }

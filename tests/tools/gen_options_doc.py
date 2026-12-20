@@ -49,7 +49,7 @@ STATUS = {
     # Video selection
     'noplaylist': (NOT_YET, 'Read and checked; adapters are not told yet (milestone 9).'),
     # Download
-    'retry_sleep': (DIFFERS, 'Waits between http, fragment and file_access retries as yt-dlp; extractor retries come later.'),
+    'retry_sleep': (SAME, ''),
     'skip_unavailable_fragments': (SAME, ''),
     'buffersize': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
     'noresizebuffer': (DIFFERS, 'Read and checked; mmrl reads in blocks of its own size, which changes nothing you can see.'),
@@ -84,8 +84,8 @@ STATUS = {
     'exec_cmd': (DIFFERS, 'Same commands and stages. post_process runs after mmrl has moved the file, and before_dl runs '
                           'before the files beside the video are written; yt-dlp does both the other way round.'),
     # Extractor
-    'extractor_retries': (NOT_YET, 'Read and checked (milestone 9).'),
-    'extractor_args': (NOT_YET, 'Read and checked; adapters do not read them yet (milestone 9).'),
+    'extractor_retries': (SAME, 'Used by the adapters that retry a request the site refused for now, SoundCloud so far.'),
+    'extractor_args': (DIFFERS, 'Passed to adapters, which read the arguments of their own sites (SoundCloud\'s `formats` so far). Arguments for sites mmrl has no adapter for yet do nothing.'),
     'mark_watched': (NOT_YET, 'Read and checked (milestone 9).'),
     'wait_for_video': (DIFFERS, 'Waits for a video that has no formats yet, then looks again, as yt-dlp. Adapters cannot yet say that a channel is not live now, which yt-dlp also waits for.'),
 }

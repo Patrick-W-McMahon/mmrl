@@ -26,6 +26,8 @@
 #include <cstring>
 #include <limits>
 #include <new>
+#include <thread>
+#include <chrono>
 
 namespace mmrl {
 
@@ -88,6 +90,8 @@ int fail(lua_State *L, mmrl_status status, const char *message) {
 }
 
 }  // namespace
+
+const char *report_note() noexcept { return kReportNote; }
 
 DiscoverContext *discover_context_of(lua_State *L) { return runtime_of(L)->context; }
 int adapter_fail(lua_State *L, mmrl_status status, const char *message) { return fail(L, status, message); }
@@ -1287,6 +1291,9 @@ int host_fail(lua_State *L) {
     /* { expected = false }: a failure of the adapter itself, as yt-dlp's ExtractorError without expected=True,
        which asks the user to report it. */
     bool expected = true;
+    /* { bare = true }: the text alone, as an error that is not an ExtractorError reaches yt-dlp's report
+       (an HTTPError that a RetryManager gives up on, say). */
+    bool bare = false;
     if (!lua_isnoneornil(L, 3)) {
         luaL_checktype(L, 3, LUA_TTABLE);
         lua_getfield(L, 3, "expected");
@@ -1295,13 +1302,16 @@ int host_fail(lua_State *L) {
             expected = lua_toboolean(L, -1) != 0;
         }
         lua_pop(L, 1);
+        bare = opt_bool_field(L, 3, "bare");
     }
     Adapter::Runtime *rt = runtime_of(L);
     try {
-        std::string message = "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text);
+        std::string message = bare ? std::string(text)
+                                   : "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text);
         if (!expected) message += kReportNote;
         lua_pushlstring(L, message.data(), message.size());
         rt->expected_error = std::move(message);
+        rt->expected_bare = bare;
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
@@ -1410,14 +1420,112 @@ int host_no_playlist(lua_State *L) {
 
 /* mmrl.check_formats() -> false when the host asks that media URLs go untested (yt-dlp's check_formats
    is False), as extractors that test a URL before they offer it ask. */
-int host_check_formats(lua_State *L);
-
-/* mmrl.want_subtitles() -> whether the host will write or list subtitles (yt-dlp's writesubtitles or
-   listsubtitles), as yt-dlp's extract_subtitles asks before it fetches them. */
 int host_check_formats(lua_State *L) {
     DiscoverContext &context = running_context(L, "check_formats");
     lua_pushboolean(L, context.no_check_formats ? 0 : 1);
     return 1;
+}
+
+/* mmrl.ignore_no_formats_error() -> whether the host keeps a video without media and only warns (yt-dlp's
+   ignore_no_formats_error), for an adapter that warns in place of failing then, as raise_geo_restricted
+   does with metadata_available. */
+int host_ignore_no_formats_error(lua_State *L) {
+    DiscoverContext &context = running_context(L, "ignore_no_formats_error");
+    lua_pushboolean(L, context.ignore_no_formats_error ? 1 : 0);
+    return 1;
+}
+
+/* mmrl.configuration_arg(key [, default [, { ie_key = ..., casesense = ... }]]) -> yt-dlp's
+   _configuration_arg: the values the host gave for key in its extractor arguments for ie_key (the adapter's
+   key by default), lowercased unless casesense; default, or an empty list, when it gave none. */
+int host_configuration_arg(lua_State *L) {
+    DiscoverContext &context = running_context(L, "configuration_arg");
+    std::string key(check_sv(L, 1));
+    lua_settop(L, 3);
+    std::string ie_key = runtime_of(L)->adapter->key();
+    bool casesense = false;
+    if (!lua_isnil(L, 3)) {
+        luaL_checktype(L, 3, LUA_TTABLE);
+        lua_getfield(L, 3, "ie_key");
+        if (!lua_isnil(L, -1)) {
+            if (lua_type(L, -1) != LUA_TSTRING) return luaL_argerror(L, 3, "'ie_key' must be a string");
+            ie_key = lua_tostring(L, -1);
+        }
+        lua_pop(L, 1);
+        casesense = opt_bool_field(L, 3, "casesense");
+    }
+    try {
+        ie_key = python_lower(ie_key);
+        const Value *ie = context.extractor_args ? context.extractor_args->find(ie_key) : nullptr;
+        const Value *values = ie && ie->is_object() ? ie->find(key) : nullptr;
+        if (!values || !values->is_array()) {
+            if (lua_isnil(L, 2)) {
+                lua_newtable(L);
+            } else {
+                lua_pushvalue(L, 2);
+            }
+            return 1;
+        }
+        lua_createtable(L, static_cast<int>(values->items().size()), 0);
+        lua_Integer i = 0;
+        for (const Value &v : values->items()) {
+            std::string text = v.is_string() ? v.as_string() : std::string();
+            if (!casesense) text = python_lower(text);
+            lua_pushlstring(L, text.data(), text.size());
+            lua_rawseti(L, -2, ++i);
+        }
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 1;
+}
+
+/* mmrl.extractor_retries() -> how many times to retry a request the site refused for now (yt-dlp's
+   extractor_retries), math.huge for no limit. */
+int host_extractor_retries(lua_State *L) {
+    DiscoverContext &context = running_context(L, "extractor_retries");
+    if (context.extractor_retries < 0) {
+        lua_pushnumber(L, HUGE_VAL);
+    } else {
+        lua_pushinteger(L, context.extractor_retries);
+    }
+    return 1;
+}
+
+/* mmrl.report_retry(text, count, retries): yt-dlp's RetryManager.report_retry for an extractor, before retry
+   count of retries: warns "[name] text. Retrying (count/retries)..." and waits as the host's --retry-sleep
+   extractor:EXPR says, saying "[name] Sleeping N.NN seconds ...". */
+int host_report_retry(lua_State *L) {
+    DiscoverContext &context = running_context(L, "report_retry");
+    std::string_view text = check_sv(L, 1);
+    lua_Integer count = luaL_checkinteger(L, 2);
+    lua_Number retries = luaL_checknumber(L, 3);
+    if (count < 1) return luaL_argerror(L, 2, "the count starts at 1");
+    try {
+        std::string of;
+        if (std::isinf(retries) || retries < 0) {
+            of = "inf";
+        } else {
+            of = std::to_string(static_cast<long long>(retries));
+        }
+        const std::string prefix = "[" + adapter_name_of(L) + "] ";
+        context.log(MMRL_LOG_WARNING, prefix + std::string(text) + ". Retrying (" + std::to_string(count) + "/" + of + ")...");
+        const mmrl_retry_sleep &s = context.retry_sleep_extractor;
+        const double n = static_cast<double>(count - 1);
+        double delay = 0;
+        if (s.kind == MMRL_RETRY_SLEEP_LINEAR) delay = s.start + s.step * n;
+        else if (s.kind == MMRL_RETRY_SLEEP_EXP) delay = s.start * std::pow(s.step, n);
+        if (s.kind != MMRL_RETRY_SLEEP_NONE && s.limit >= 0) delay = std::min(delay, s.limit);
+        if (delay != 0) {
+            char buf[64];
+            std::snprintf(buf, sizeof buf, "%.2f", delay);
+            context.log(MMRL_LOG_INFO, prefix + "Sleeping " + buf + " seconds ...");
+            if (delay > 0) std::this_thread::sleep_for(std::chrono::duration<double>(delay));
+        }
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
 }
 
 int host_want_subtitles(lua_State *L) {
@@ -1540,6 +1648,10 @@ void open_sandbox(lua_State *L) {
         {"no_playlist", host_no_playlist},
         {"want_subtitles", host_want_subtitles},
         {"check_formats", host_check_formats},
+        {"ignore_no_formats_error", host_ignore_no_formats_error},
+        {"configuration_arg", host_configuration_arg},
+        {"extractor_retries", host_extractor_retries},
+        {"report_retry", host_report_retry},
         {"age_limit", host_age_limit},
         {"login_hint", host_login_hint},
         {nullptr, nullptr},
@@ -1877,6 +1989,7 @@ void Adapter::call(int (*fn)(lua_State *), void *args) {
     runtime_.instruction_budget = limits_.instructions;
     runtime_.failure = MMRL_OK;
     runtime_.expected_error.reset();
+    runtime_.expected_bare = false;
     lua_settop(L_, 0);
     lua_sethook(L_, count_hook, LUA_MASKCOUNT, kHookInterval);
 
@@ -1904,7 +2017,7 @@ void Adapter::call(int (*fn)(lua_State *), void *args) {
     mmrl_status code = runtime_.failure;
     if (code == MMRL_OK) code = status == LUA_ERRMEM ? MMRL_ERR_OUT_OF_MEMORY : MMRL_ERR_ADAPTER;
     /* mmrl.fail: the site's own message, shown as is. */
-    if (runtime_.expected_error && message == *runtime_.expected_error) throw Error(code, message);
+    if (runtime_.expected_error && message == *runtime_.expected_error) throw Error(code, message, runtime_.expected_bare);
     throw Error(code, "adapter " + who + ": " + message);
 }
 

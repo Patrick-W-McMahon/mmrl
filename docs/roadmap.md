@@ -558,6 +558,21 @@ Known differences from yt-dlp:
 - A file server that cannot be reached at all, rather than one that refuses the file, is reported with mmrl's own text for the network error.
 - A channel or playlist reads its first page before the playlist is listed, so a first page that fails ends the discovery before yt-dlp's playlist messages would show.
 
+#### 9p. SoundCloud adapters (done)
+
+- Adapters for SoundCloud, written after yt-dlp's `soundcloud.py`: tracks (with a secret token for private links), sets and the API's playlist links, and `w.soundcloud.com` player embeds. They read SoundCloud's public API with the client id its web player uses, found in the site's scripts, so no site JavaScript runs. A track gets the original upload when SoundCloud offers it, and its HLS and progressive renditions; `--write-comments` reads its comments page by page. Signing in takes an OAuth token as the password (`-u oauth -p TOKEN`) or the `oauth_token` cookie; a plain password is refused with yt-dlp's message.
+- `--extractor-args` reach adapters: `mmrl.configuration_arg` reads them, as SoundCloud's `formats` argument picks which renditions to list. `--extractor-retries` and `--retry-sleep extractor:...` apply to adapters that retry a request the site refused for now, through `mmrl.extractor_retries` and `mmrl.report_retry`. In the C API (ABI 28): `extractor_args`, `extractor_retries` and `retry_sleep_extractor` in `mmrl_config`.
+- Adapters also gain `mmrl.ignore_no_formats_error`, `mmrl.urlhandle_detect_ext`, `metadata_available` for `mmrl.geo_restricted`, `{ bare = true }` for `mmrl.fail`, and the media field `protocol_name`.
+- With `--verbose`, the CLI prints yt-dlp's "Formats sorted by" line (after the user's and the extractor's sort orders, when given) and "Default format spec". A video with no formats ends with yt-dlp's note asking for a bug report, pointing to mmrl's tracker.
+- A playlist no longer gets a `thumbnail` field picked from its thumbnails, as yt-dlp gives one only to videos.
+- Checked by replay against yt-dlp 2026.12.12 on 56 cases (`tests/fixtures/sites/soundcloud.json`). All 228 site cases match. The site vectors leave out yt-dlp's `--verbose` header about Python and the machine, which mmrl does not print.
+
+Known differences from yt-dlp:
+
+- SoundCloud's "encrypted-hls" renditions are always skipped, even when `formats` asks for them, and count as DRM when asked for by name, since playing them means undoing SoundCloud's encryption. yt-dlp lists them. Formats marked as DRM (`ctr-` and `cbc-`) are skipped, as in yt-dlp.
+- Each SoundCloud adapter finds the client id itself, and yt-dlp's cache of it between runs is not kept. A token is checked by each adapter that signs in, where yt-dlp shares the headers of the first.
+- SoundCloud's user, station, related-tracks and search adapters (`scsearch`) are not included yet. Mixcloud is left out on purpose: its stream URLs are hidden with a key, a protection measure mmrl does not undo.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

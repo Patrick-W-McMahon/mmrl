@@ -784,6 +784,10 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
                 bad(L, p, "must be \"http\", \"hls\", \"dash\" or \"ism\"");
             }
             m.protocol = std::move(protocol);
+        } else if (key == "protocol_name") {
+            std::string name = expect_string(L, p);
+            if (name != "http" && name != "https") bad(L, p, "must be \"http\" or \"https\"");
+            m.protocol_name = std::move(name);
         } else if (key == "format_index") {
             m.format_index = expect_integer(L, p, 0, kMaxCount);
         } else if (key == "manifest_stream_number") {
@@ -821,6 +825,10 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             bad(L, join(path, "protocol"), "must be \"dash\", \"hls\" or \"ism\" when fragments are given");
         }
     }
+    if (m.protocol_name && !m.protocol.empty() && m.protocol != "http") {
+        bad(L, join(path, "protocol_name"), "is only for protocol \"http\"");
+    }
+    if (m.protocol_name && m.protocol.empty()) m.protocol = "http";
     if (m.protocol == "ism" && !m.ism) {
         bad(L, join(path, "fragments"), "must come from mmrl.ism_formats for an \"ism\" format");
     }

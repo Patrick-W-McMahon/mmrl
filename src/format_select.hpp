@@ -43,6 +43,13 @@ void prepare_format(Value &format);
  */
 void sort_formats(std::vector<FormatEntry> &formats, const SortOptions &options);
 
+/*
+ * yt-dlp's FormatSorter.print_verbose_info, without "[debug] ": the user's and
+ * the extractor's sort orders, when given, then "Formats sorted by: ...".
+ * Throws as sort_formats does.
+ */
+std::vector<std::string> sort_debug_lines(const SortOptions &options);
+
 struct SelectOptions {
     bool allow_multiple_video = false; /* --video-multistreams */
     bool allow_multiple_audio = false; /* --audio-multistreams */

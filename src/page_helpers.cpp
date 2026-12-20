@@ -605,4 +605,6 @@ void run_helpers_prelude(lua_State *L) {
     lua_call(L, 0, 0);
 }
 
+std::string python_lower(std::string_view s) { return py_lower(s); }
+
 }  // namespace mmrl

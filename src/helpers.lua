@@ -1487,6 +1487,12 @@ end
 -- retry with an address from one of those countries, as yt-dlp does unless told not to.
 function mmrl.geo_restricted(text, video_id, options)
   text = text or "This video is not available from your location due to geo restriction"
+  -- metadata_available: the page's details are still worth having, so with the host's
+  -- --ignore-no-formats-error this only warns, and the adapter goes on without media.
+  if options and options.metadata_available and mmrl.ignore_no_formats_error() then
+    mmrl.warn(text)
+    return
+  end
   local countries = options and options.countries
   if type(countries) == "table" and countries ~= null and #countries > 0 then
     local names = {}
@@ -1494,4 +1500,81 @@ function mmrl.geo_restricted(text, video_id, options)
     text = text .. "\nThis video is available in " .. table.concat(names, ", ") .. "."
   end
   mmrl.fail(text .. "\nYou might want to use a VPN or a proxy server (with --proxy) to workaround.", video_id)
+end
+
+-- ---- Responses ----
+
+-- The parameters of a header such as Content-Disposition, as Python's email package reads
+-- them: name (lowercased, without RFC 2231's "*") to value, in order, with "filename*"
+-- values decoded and marked as RFC 2231 ones.
+local function header_params(value)
+  local out, parts, cur, quoted, i = {}, {}, {}, false, 1
+  while i <= #value do
+    local c = ssub(value, i, i)
+    if c == '\\' and quoted then
+      cur[#cur + 1] = ssub(value, i, i + 1)
+      i = i + 1
+    elseif c == '"' then
+      quoted = not quoted
+      cur[#cur + 1] = c
+    elseif c == ';' and not quoted then
+      parts[#parts + 1] = concat(cur)
+      cur = {}
+    else
+      cur[#cur + 1] = c
+    end
+    i = i + 1
+  end
+  parts[#parts + 1] = concat(cur)
+  for n = 2, #parts do
+    local p = parts[n]
+    local eq = p:find('=', 1, true)
+    if eq then
+      local name = p:sub(1, eq - 1):match('^%s*(.-)%s*$'):lower()
+      local v = p:sub(eq + 1):match('^%s*(.-)%s*$')
+      if #v >= 2 and ssub(v, 1, 1) == '"' and ssub(v, -1) == '"' then
+        v = gsub(ssub(v, 2, -2), '\\(.)', '%1')
+      end
+      local rfc2231 = false
+      if ssub(name, -1) == '*' then
+        name = ssub(name, 1, -2)
+        local charset, rest = v:match("^([^']*)'[^']*'(.*)$")
+        if charset then
+          v = mmrl.urllib.unquote(rest)
+          rfc2231 = true
+        end
+      end
+      out[#out + 1] = { name = name, value = v, rfc2231 = rfc2231 }
+    end
+  end
+  return out
+end
+
+-- yt-dlp's urlhandle_detect_ext: the extension of the file a response holds, from the file
+-- name in Content-Disposition (RFC 2231's filename* first), then x-amz-meta-name, then
+-- x-amz-meta-file-type, then the content type.
+function mmrl.urlhandle_detect_ext(response, default)
+  local headers = type(response) == 'table' and response.headers or {}
+  local cd = headers['content-disposition']
+  if type(cd) == 'string' then
+    local filename
+    for _, p in ipairs(header_params(cd)) do
+      if p.name == 'filename' then
+        filename = p.value
+        if p.rfc2231 then break end
+      end
+    end
+    if filename then
+      local e = mmrl.determine_ext(filename:match('^%s*(.-)%s*$'), false)
+      if e then return e end
+    end
+  end
+  local amz = headers['x-amz-meta-name']
+  if type(amz) == 'string' then
+    local e = mmrl.determine_ext(amz, false)
+    if e then return e end
+  end
+  local ft = headers['x-amz-meta-file-type']
+  if type(ft) == 'string' and ft ~= '' then return ft end
+  return mmrl.mimetype2ext(headers['content-type'], default)
 end

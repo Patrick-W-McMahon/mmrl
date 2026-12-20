@@ -31,12 +31,15 @@ int lua_keys_in_order(lua_State *L);
 /* Thrown inside MMRL and turned into a status at the C boundary. */
 class Error : public std::runtime_error {
 public:
-    Error(mmrl_status status, const std::string &message)
-        : std::runtime_error(message), status_(status) {}
+    Error(mmrl_status status, const std::string &message, bool bare = false)
+        : std::runtime_error(message), status_(status), bare_(bare) {}
     mmrl_status status() const noexcept { return status_; }
+    /* mmrl.fail with { bare = true }: the message is shown as is, with no "[adapter]" in front. */
+    bool bare() const noexcept { return bare_; }
 
 private:
     mmrl_status status_;
+    bool bare_;
 };
 
 /* ---- URLs (url.cpp) ---- */
@@ -209,6 +212,9 @@ struct DiscoverContext {
     bool want_subtitles = false;           /* yt-dlp's writesubtitles or listsubtitles, for mmrl.want_subtitles. */
     bool no_check_formats = false;         /* yt-dlp's check_formats False, for mmrl.check_formats. */
     std::optional<int> age_limit;          /* yt-dlp's age_limit, for mmrl.age_limit. */
+    std::shared_ptr<const Value> extractor_args; /* yt-dlp's extractor_args, for mmrl.configuration_arg. */
+    int extractor_retries = 3;                   /* yt-dlp's extractor_retries; negative: no limit. */
+    mmrl_retry_sleep retry_sleep_extractor{};    /* --retry-sleep extractor:EXPR, for mmrl.report_retry. */
     const Limits *limits = nullptr;
     const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
     std::size_t fetch_count = 0;
@@ -275,6 +281,7 @@ struct MediaCandidate {
     int height = 0;
     double bitrate_kbps = 0.0;
     std::string protocol; /* "http", "hls", "dash" or "ism". Filled in if the adapter left it out. */
+    std::optional<std::string> protocol_name; /* yt-dlp's "http" or "https" as the adapter named it, over the URL's scheme. */
     std::optional<std::string> vcodec;
     std::optional<std::string> acodec;
     bool height_given = false; /* The adapter gave a height, 0 included: yt-dlp keeps "height": 0 for an audio rendition. */
@@ -389,6 +396,7 @@ public:
         mmrl_status failure = MMRL_OK; /* Set by host code before it raises a Lua error. */
         const Adapter *adapter = nullptr;
         std::optional<std::string> expected_error; /* Set by mmrl.fail: the message as the host shows it. */
+        bool expected_bare = false; /* mmrl.fail was given { bare = true }. */
         std::set<std::string> printed_once; /* Warnings shown with { once = true }: yt-dlp's _printed_messages. */
     };
 
@@ -439,9 +447,13 @@ struct mmrl_instance {
     bool want_subtitles = false;
     bool no_check_formats = false;
     std::optional<int> age_limit;
+    std::shared_ptr<const mmrl::Value> extractor_args;
+    int extractor_retries = 3;
+    mmrl_retry_sleep retry_sleep_extractor{};
     mmrl::LoginSettings login;
     mmrl::LogSink log;
     std::string last_error;
+    bool last_error_bare = false; /* last_error came from mmrl.fail with { bare = true }. */
 };
 
 struct mmrl_result {
@@ -537,6 +549,10 @@ std::string result_json(const mmrl_result &result);
 
 /* A result's info dictionary without formats, in yt-dlp's key order (result.cpp). */
 Value result_info_json(const mmrl_result &result);
+/* Python's str.lower(). */
+std::string python_lower(std::string_view s);
+/* yt-dlp's bug_reports_message(), pointing at mmrl's own tracker, with its leading "; ". */
+const char *report_note() noexcept;
 
 /* A video result's formats, sorted worst first (result.cpp). Throws Error for a bad sort item. */
 std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const SortOptions &options);
