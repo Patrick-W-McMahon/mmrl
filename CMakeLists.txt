@@ -46,7 +46,16 @@ add_custom_command(
     DEPENDS src/generic.lua cmake/embed.cmake
     COMMENT "Embedding the generic adapter"
     VERBATIM)
-add_custom_target(mmrl_generic_lua DEPENDS "${mmrl_generic_cpp}")
+# So are the page helpers every adapter gets.
+set(mmrl_helpers_cpp "${CMAKE_CURRENT_BINARY_DIR}/helpers_lua.cpp")
+add_custom_command(
+    OUTPUT "${mmrl_helpers_cpp}"
+    COMMAND "${CMAKE_COMMAND}" -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/src/helpers.lua
+            -DOUTPUT=${mmrl_helpers_cpp} -DNAME=kHelpersLua -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed.cmake"
+    DEPENDS src/helpers.lua cmake/embed.cmake
+    COMMENT "Embedding the adapter page helpers"
+    VERBATIM)
+add_custom_target(mmrl_generic_lua DEPENDS "${mmrl_generic_cpp}" "${mmrl_helpers_cpp}")
 
 # Keep floating-point results the same as Python's (no fused multiply-add).
 if(NOT MSVC)
@@ -79,6 +88,9 @@ set(MMRL_SOURCES
     src/pyregex.cpp
     src/regex.cpp
     src/regex_lua.cpp
+    src/pyconv.cpp
+    src/dates.cpp
+    src/page_helpers.cpp
     src/metadata.cpp
     src/chapters.cpp
     src/postprocess.cpp
@@ -99,6 +111,7 @@ set(MMRL_SOURCES
     src/lua_build.cpp
     ${mmrl_transport_source}
     "${mmrl_generic_cpp}"
+    "${mmrl_helpers_cpp}"
 )
 
 add_library(mmrl_static STATIC ${MMRL_SOURCES})
@@ -283,7 +296,7 @@ if(BUILD_TESTING)
     add_test(NAME mmrl_browser_test COMMAND mmrl_browser_test)
 
     # Subtitle choice and the files written beside a video are checked against cases yt-dlp itself wrote.
-    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/oserror.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp
+    add_executable(mmrl_extras_test tests/extras_test.cpp src/extras.cpp src/dates.cpp src/pyconv.cpp src/regex.cpp src/oserror.cpp src/url.cpp src/ffmpeg.cpp src/shlex.cpp src/process.cpp
         src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
     target_include_directories(mmrl_extras_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_features(mmrl_extras_test PRIVATE cxx_std_17)

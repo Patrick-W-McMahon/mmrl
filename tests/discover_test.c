@@ -525,6 +525,10 @@ static void test_sandbox(void) {
     CHECK_STATUS(mmrl_discover(instance, "https://regex.example.com/", &result), MMRL_OK);
     if (!result) fprintf(stderr, "  %s\n", mmrl_last_error(instance));
     mmrl_result_free(result);
+    result = NULL;
+    CHECK_STATUS(mmrl_discover(instance, "https://pagehelpers.example.com/", &result), MMRL_OK);
+    if (!result) fprintf(stderr, "  %s\n", mmrl_last_error(instance));
+    mmrl_result_free(result);
     mmrl_destroy(instance);
 }
 

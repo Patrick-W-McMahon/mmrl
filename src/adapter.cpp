@@ -9,6 +9,7 @@
  */
 #include "internal.hpp"
 #include "manifest.hpp"
+#include "regex.hpp"
 #include "login.hpp"
 
 #include "lauxlib.h"
@@ -21,6 +22,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <limits>
 #include <new>
 
 namespace mmrl {
@@ -149,9 +151,12 @@ class JsonDecoder {
 public:
     JsonDecoder(lua_State *L, std::string_view text) : L_(L), begin_(text.data()), p_(text.data()), end_(text.data() + text.size()) {}
 
-    void decode() {
+    /* ignore_extra: json.JSONDecoder.raw_decode, the first value only. strict = false: control characters in strings. */
+    void decode(bool ignore_extra = false, bool strict = true) {
+        strict_ = strict;
         skip_ws();
         value(0);
+        if (ignore_extra) return;
         skip_ws();
         if (p_ != end_) error("unexpected trailing data");
     }
@@ -189,6 +194,17 @@ private:
             case 't': if (consume("true")) { lua_pushboolean(L_, 1); return; } break;
             case 'f': if (consume("false")) { lua_pushboolean(L_, 0); return; } break;
             case 'n': if (consume("null")) { lua_pushlightuserdata(L_, &kNullSentinel); return; } break;
+            /* Python's json reads these too. */
+            case 'N': if (consume("NaN")) { lua_pushnumber(L_, std::numeric_limits<lua_Number>::quiet_NaN()); return; } break;
+            case 'I': if (consume("Infinity")) { lua_pushnumber(L_, HUGE_VAL); return; } break;
+            case '-':
+                if (end_ - p_ >= 9 && std::memcmp(p_, "-Infinity", 9) == 0) {
+                    p_ += 9;
+                    lua_pushnumber(L_, -HUGE_VAL);
+                    return;
+                }
+                number();
+                return;
             default:
                 if (*p_ == '-' || (*p_ >= '0' && *p_ <= '9')) { number(); return; }
         }
@@ -254,7 +270,7 @@ private:
         std::string out;
         while (p_ != end_ && *p_ != '"') {
             unsigned char c = static_cast<unsigned char>(*p_);
-            if (c < 0x20) error("control character in string");
+            if (c < 0x20 && strict_) error("control character in string");
             if (c != '\\') { out += static_cast<char>(c); ++p_; continue; }
             if (++p_ == end_) break;
             char e = *p_++;
@@ -340,14 +356,33 @@ private:
     const char *begin_;
     const char *p_;
     const char *end_;
+    bool strict_ = true;
 };
 
 /* ---- Host functions ---- */
 
+/* mmrl.json_decode(text [, {ignore_extra = true, strict = false}]). */
 int host_json_decode(lua_State *L) {
     std::string_view text = check_sv(L, 1);
+    bool ignore_extra = false, strict = true;
+    if (lua_istable(L, 2)) {
+        lua_getfield(L, 2, "ignore_extra");
+        ignore_extra = lua_toboolean(L, -1) != 0;
+        lua_getfield(L, 2, "strict");
+        strict = lua_isnil(L, -1) || lua_toboolean(L, -1) != 0;
+        lua_pop(L, 2);
+    } else if (!lua_isnoneornil(L, 2)) {
+        return luaL_argerror(L, 2, "a table of options");
+    }
+    if (ignore_extra) {
+        /* raw_decode(s.lstrip()): whitespace of any script first. */
+        regex::Text t = regex::Text::from_utf8(text);
+        std::size_t i = 0;
+        while (i < t.size() && regex::is_unicode_space(t.chars[i])) ++i;
+        text.remove_prefix(t.offsets[i]);
+    }
     try {
-        JsonDecoder(L, text).decode();
+        JsonDecoder(L, text).decode(ignore_extra, strict);
     } catch (const std::bad_alloc &) {
         return luaL_error(L, "out of memory");
     }
@@ -374,40 +409,7 @@ int host_parse_codecs(lua_State *L) {
 int host_html_unescape(lua_State *L) {
     std::string_view s = check_sv(L, 1);
     try {
-        std::string out;
-        out.reserve(s.size());
-        std::size_t i = 0;
-        while (i < s.size()) {
-            std::size_t semi;
-            if (s[i] != '&' || (semi = s.find(';', i + 1)) == std::string_view::npos || semi - i > 12) {
-                out += s[i++];
-                continue;
-            }
-            std::string_view name = s.substr(i + 1, semi - i - 1);
-            char32_t cp = 0;
-            if (name == "amp") cp = '&';
-            else if (name == "lt") cp = '<';
-            else if (name == "gt") cp = '>';
-            else if (name == "quot") cp = '"';
-            else if (name == "apos") cp = '\'';
-            else if (name == "nbsp") cp = 0xA0;
-            else if (name.size() > 1 && name[0] == '#') {
-                bool hex = name[1] == 'x' || name[1] == 'X';
-                std::string_view digits = name.substr(hex ? 2 : 1);
-                unsigned long v = 0;
-                auto r = std::from_chars(digits.data(), digits.data() + digits.size(), v, hex ? 16 : 10);
-                if (!digits.empty() && r.ec == std::errc() && r.ptr == digits.data() + digits.size() &&
-                    v > 0 && v <= 0x10FFFF && !(v >= 0xD800 && v <= 0xDFFF)) {
-                    cp = static_cast<char32_t>(v);
-                }
-            }
-            if (cp == 0) {
-                out += s[i++];
-                continue;
-            }
-            append_utf8(out, cp);
-            i = semi + 1;
-        }
+        std::string out = unescape_html(s);
         lua_pushlstring(L, out.data(), out.size());
     } catch (const std::bad_alloc &) {
         return luaL_error(L, "out of memory");
@@ -974,9 +976,11 @@ void open_sandbox(lua_State *L) {
     };
     luaL_newlib(L, host);
     register_regex(L);
+    register_page_helpers(L);
     lua_pushlightuserdata(L, &kNullSentinel);
     lua_setfield(L, -2, "null");
     lua_setglobal(L, "mmrl");
+    run_helpers_prelude(L);
 }
 
 bool valid_adapter_name(std::string_view name) {

@@ -235,6 +235,11 @@ int adapter_fail(lua_State *L, mmrl_status status, const char *message);
 void push_lua_null(lua_State *L);
 /* Adds mmrl.re_search and the other regular expression functions to the table on top of L's stack (regex_lua.cpp). */
 void register_regex(lua_State *L);
+/* Adds the date and number readers to the table on top of L's stack, and runs src/helpers.lua (page_helpers.cpp). */
+void register_page_helpers(lua_State *L);
+void run_helpers_prelude(lua_State *L);
+/* yt-dlp's unescapeHTML (page_helpers.cpp). */
+std::string unescape_html(std::string_view text);
 
 /* The manifest helpers: push a list of media tables and a subtitles table (manifest_lua.cpp). */
 void push_manifest_media(lua_State *L, const ManifestResult &result, DiscoverContext *context);

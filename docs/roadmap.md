@@ -410,9 +410,16 @@ Known differences from Python's `re`:
 - A match past 50 million steps, or 8 million saved places to go back to, ends with `MMRL_ERR_LIMIT`; a repeat count above 100,000 is refused.
 - The Unicode tables are those of Python 3.13 whatever Python yt-dlp runs on.
 
-#### Still to come in milestone 9
+#### 9c. yt-dlp's page helpers for adapters (done)
 
-- Give adapters yt-dlp's page helpers built on these regular expressions: Open Graph and meta tags, JSON in pages, dates and counts.
+- Adapters get the helpers yt-dlp's extractors use to read pages, under the same names: `search_regex`, `html_search_regex`, the Open Graph readers, `html_search_meta`, `html_extract_title` and `search_json`, and the readers for numbers, counts, sizes, durations and dates (`int_or_none`, `parse_count`, `parse_filesize`, `parse_duration`, `unified_strdate`, `unified_timestamp`, `parse_iso8601` and the rest). See [Page helpers](lua-adapters.md#page-helpers).
+- Dates are read with yt-dlp's own list of formats and its time zone rules, with an `strptime` and an RFC 2822 reader of mmrl's own; numbers as Python's `int()` and `float()` read them.
+- `mmrl.html_unescape` now knows all 2,125 HTML5 named references, and `mmrl.json_decode` takes `ignore_extra` and `strict` as yt-dlp's `_search_json` reads JSON.
+- Checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`). All match.
+
+Known differences from yt-dlp are listed under [Page helpers](lua-adapters.md#page-helpers).
+
+#### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
 - Release builds of the library and CLI, and a signed adapter bundle that can update without a new library release.

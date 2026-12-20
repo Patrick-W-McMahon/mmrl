@@ -24,7 +24,7 @@ return {
     expect(mmrl.resolve_url(base, "data:video/mp4;base64,AAAA"), nil, "data URL")
     expect(mmrl.resolve_url("not a url", "x"), nil, "bad base")
 
-    expect(mmrl.html_unescape("&#x41;&#66;&amp;&lt;&gt;&quot;&apos;&bogus;&#0;"), "AB&<>\"'&bogus;&#0;", "entities")
+    expect(mmrl.html_unescape("&#x41;&#66;&amp;&lt;&gt;&quot;&apos;&bogus;&#0;&#X41;&#65z;"), "AB&<>\"'&bogus;\0&#X41;A", "entities")
 
     local v = mmrl.json_decode('{"s":"Caf\\u00e9 \\ud83c\\udf05","n":-12,"f":1.5e2,"big":12345678901234567890,' ..
                                '"t":true,"z":null,"a":[1,[2,{}]],"lone":"\\ud800"}')

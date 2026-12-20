@@ -1,0 +1,283 @@
+/*
+ * The page helpers adapters get from yt-dlp's utils and InfoExtractor:
+ * unescape_html, the number readers, the date readers, and the Lua prelude
+ * (src/helpers.lua) built on mmrl.re_search and these.
+ */
+#include "dates.hpp"
+#include "internal.hpp"
+#include "pyconv.hpp"
+#include "regex.hpp"
+
+#include "lauxlib.h"
+#include "lua.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <limits>
+#include <new>
+#include <string>
+
+namespace mmrl {
+
+extern const unsigned char kHelpersLua[];
+extern const std::size_t kHelpersLuaSize;
+
+namespace {
+
+struct Entity {
+    const char *name;
+    const char *text;
+};
+
+const Entity kEntities[] = {
+#include "html_entities.inc"
+};
+
+/* yt-dlp's _htmlentity_transform, for "&" + entity + ";". */
+void transform_entity(std::string &out, std::string_view entity) {
+    const Entity *end = kEntities + sizeof kEntities / sizeof kEntities[0];
+    const Entity *it = std::lower_bound(kEntities, end, entity,
+                                        [](const Entity &e, std::string_view n) { return std::string_view(e.name) < n; });
+    if (it != end && std::string_view(it->name) == entity) {
+        out += it->text;
+        return;
+    }
+    /* re.match(r'#(x[0-9a-fA-F]+|[0-9]+)', entity): only the digits that start it count. */
+    if (entity.size() >= 2 && entity[0] == '#') {
+        bool hex = entity[1] == 'x';
+        std::size_t i = hex ? 2 : 1, start = i;
+        auto is_digit = [&](char c) {
+            return (c >= '0' && c <= '9') || (hex && ((c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')));
+        };
+        while (i < entity.size() && is_digit(entity[i])) ++i;
+        if (i == start && hex) {
+            /* "x" with no hex digit after it: the decimal branch can't match either. */
+        } else if (i > start) {
+            unsigned long long v = 0;
+            bool big = false;
+            for (std::size_t k = start; k < i; ++k) {
+                char c = entity[k];
+                unsigned d = c <= '9' ? static_cast<unsigned>(c - '0') : static_cast<unsigned>((c | 0x20) - 'a' + 10);
+                if (v > 0x10FFFF) {
+                    big = true;
+                    break;
+                }
+                v = v * (hex ? 16 : 10) + d;
+            }
+            if (!big && v <= 0x10FFFF) {
+                /* A lone surrogate has no UTF-8 form: U+FFFD stands for it. */
+                regex::append_utf8(out, v >= 0xD800 && v <= 0xDFFF ? 0xFFFD : static_cast<char32_t>(v));
+                return;
+            }
+        }
+    }
+    out += '&';
+    out.append(entity.data(), entity.size());
+    out += ';';
+}
+
+}  // namespace
+
+/* yt-dlp's unescapeHTML: re.sub(r'&([^&;]+;)', ...) with Python's entity tables. */
+std::string unescape_html(std::string_view s) {
+    std::string out;
+    out.reserve(s.size());
+    std::size_t i = 0;
+    while (i < s.size()) {
+        if (s[i] != '&') {
+            out += s[i++];
+            continue;
+        }
+        std::size_t j = s.find_first_of("&;", i + 1);
+        if (j == std::string_view::npos || s[j] != ';' || j == i + 1) {
+            out += s[i++];
+            continue;
+        }
+        transform_entity(out, s.substr(i + 1, j - i - 1));
+        i = j + 1;
+    }
+    return out;
+}
+
+namespace {
+
+/* int(v [, base]) as yt-dlp's int_or_none calls it; nil where Python raises. */
+int l_py_int(lua_State *L) {
+    try {
+        bool has_base = !lua_isnoneornil(L, 2);
+        int base = has_base ? static_cast<int>(luaL_checkinteger(L, 2)) : 10;
+        switch (lua_type(L, 1)) {
+            case LUA_TSTRING: {
+                std::size_t len = 0;
+                const char *s = lua_tolstring(L, 1, &len);
+                std::optional<long long> v = py::to_int(std::string_view(s, len), base);
+                if (v) lua_pushinteger(L, static_cast<lua_Integer>(*v));
+                else lua_pushnil(L);
+                return 1;
+            }
+            case LUA_TNUMBER: {
+                if (has_base) break; /* int(5, base=10) is a TypeError */
+                if (lua_isinteger(L, 1)) {
+                    lua_pushvalue(L, 1);
+                    return 1;
+                }
+                double d = lua_tonumber(L, 1);
+                if (!std::isfinite(d)) break;
+                double t = std::trunc(d);
+                /* Python's int is unbounded; past 64 bits the whole number stays a float, as json_decode keeps one. */
+                if (t < -9223372036854775808.0 || t >= 9223372036854775808.0) {
+                    lua_pushnumber(L, t);
+                    return 1;
+                }
+                lua_pushinteger(L, static_cast<lua_Integer>(t));
+                return 1;
+            }
+            case LUA_TBOOLEAN:
+                if (has_base) break;
+                lua_pushinteger(L, lua_toboolean(L, 1) ? 1 : 0);
+                return 1;
+            default: break;
+        }
+    } catch (const std::bad_alloc &) {
+        return adapter_fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    lua_pushnil(L);
+    return 1;
+}
+
+/* float(v); nil where Python raises. */
+int l_py_float(lua_State *L) {
+    try {
+        switch (lua_type(L, 1)) {
+            case LUA_TSTRING: {
+                std::size_t len = 0;
+                const char *s = lua_tolstring(L, 1, &len);
+                std::optional<double> v = py::to_float(std::string_view(s, len));
+                if (v) lua_pushnumber(L, static_cast<lua_Number>(*v));
+                else lua_pushnil(L);
+                return 1;
+            }
+            case LUA_TNUMBER: lua_pushnumber(L, lua_tonumber(L, 1)); return 1;
+            case LUA_TBOOLEAN: lua_pushnumber(L, lua_toboolean(L, 1) ? 1.0 : 0.0); return 1;
+            default: break;
+        }
+    } catch (const std::bad_alloc &) {
+        return adapter_fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    lua_pushnil(L);
+    return 1;
+}
+
+/* str.strip(), for the Lua helpers. */
+int l_py_strip(lua_State *L) {
+    std::size_t len = 0;
+    const char *s = luaL_checklstring(L, 1, &len);
+    try {
+        regex::Text t = regex::Text::from_utf8(std::string_view(s, len));
+        std::u32string_view all(t.chars);
+        std::u32string_view v = py::strip(all);
+        std::size_t from = static_cast<std::size_t>(v.data() - all.data());
+        lua_pushlstring(L, s + t.offsets[from], t.offsets[from + v.size()] - t.offsets[from]);
+    } catch (const std::bad_alloc &) {
+        return adapter_fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 1;
+}
+
+bool opt_bool(lua_State *L, int index, bool fallback) {
+    if (lua_isnoneornil(L, index)) return fallback;
+    return lua_toboolean(L, index) != 0;
+}
+
+template <typename F>
+int guarded(lua_State *L, F &&f) {
+    try {
+        return f();
+    } catch (const std::bad_alloc &) {
+        return adapter_fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    } catch (const regex::TooSlow &) {
+        return adapter_fail(L, MMRL_ERR_LIMIT, "a date took too long to read");
+    }
+}
+
+/* mmrl.unified_strdate(text [, day_first]) -> "YYYYMMDD" or nil. */
+int l_unified_strdate(lua_State *L) {
+    if (lua_type(L, 1) != LUA_TSTRING) {
+        lua_pushnil(L);
+        return 1;
+    }
+    return guarded(L, [&] {
+        std::size_t len = 0;
+        const char *s = lua_tolstring(L, 1, &len);
+        std::optional<std::string> d = dates::unified_strdate(std::string(s, len), opt_bool(L, 2, true));
+        if (d) lua_pushlstring(L, d->data(), d->size());
+        else lua_pushnil(L);
+        return 1;
+    });
+}
+
+/* mmrl.unified_timestamp(text [, day_first [, tz_offset_hours]]) -> seconds or nil. */
+int l_unified_timestamp(lua_State *L) {
+    if (lua_type(L, 1) != LUA_TSTRING) {
+        lua_pushnil(L);
+        return 1;
+    }
+    double tz = lua_isnoneornil(L, 3) ? 0.0 : static_cast<double>(luaL_checknumber(L, 3));
+    return guarded(L, [&] {
+        std::size_t len = 0;
+        const char *s = lua_tolstring(L, 1, &len);
+        std::optional<long long> t = dates::unified_timestamp(std::string(s, len), opt_bool(L, 2, true), tz);
+        if (t) lua_pushinteger(L, static_cast<lua_Integer>(*t));
+        else lua_pushnil(L);
+        return 1;
+    });
+}
+
+/* mmrl.parse_iso8601(text [, delimiter [, timezone_seconds]]) -> seconds or nil. */
+int l_parse_iso8601(lua_State *L) {
+    if (lua_type(L, 1) != LUA_TSTRING) {
+        lua_pushnil(L);
+        return 1;
+    }
+    std::string delimiter = "T";
+    if (!lua_isnoneornil(L, 2)) {
+        std::size_t dl = 0;
+        const char *d = luaL_checklstring(L, 2, &dl);
+        delimiter.assign(d, dl);
+    }
+    std::optional<double> tz;
+    if (!lua_isnoneornil(L, 3)) tz = static_cast<double>(luaL_checknumber(L, 3));
+    return guarded(L, [&] {
+        std::size_t len = 0;
+        const char *s = lua_tolstring(L, 1, &len);
+        std::optional<long long> t = dates::parse_iso8601(std::string(s, len), delimiter, tz);
+        if (t) lua_pushinteger(L, static_cast<lua_Integer>(*t));
+        else lua_pushnil(L);
+        return 1;
+    });
+}
+
+}  // namespace
+
+void register_page_helpers(lua_State *L) {
+    static const luaL_Reg fns[] = {
+        {"_py_int", l_py_int},
+        {"_py_float", l_py_float},
+        {"_py_strip", l_py_strip},
+        {"unified_strdate", l_unified_strdate},
+        {"unified_timestamp", l_unified_timestamp},
+        {"parse_iso8601", l_parse_iso8601},
+        {nullptr, nullptr},
+    };
+    luaL_setfuncs(L, fns, 0);
+}
+
+void run_helpers_prelude(lua_State *L) {
+    if (luaL_loadbufferx(L, reinterpret_cast<const char *>(kHelpersLua), kHelpersLuaSize, "=mmrl helpers", "t") != LUA_OK) {
+        lua_error(L);
+    }
+    lua_call(L, 0, 0);
+}
+
+}  // namespace mmrl

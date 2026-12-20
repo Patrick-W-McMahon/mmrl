@@ -221,8 +221,8 @@ MMRL adds a global `mmrl` table:
 | --- | --- |
 | `mmrl.fetch(url [, options])` | A response table (below). Raises an error if the request fails or a limit is reached. A non-2xx status is not an error unless you ask for `require_ok`; check `status`. `url` is http(s), a `data:` URL, or a `file:` URL when the caller turned on file URLs. |
 | `mmrl.resolve_url(base, ref)` | `ref` resolved against `base` as a browser would, or `nil` if the result is not a URL mmrl reads. Removes `.` and `..` segments. An http(s) base gives only http(s) URLs; a `file:` base also gives `file:` URLs; a `data:` base gives only an absolute `data:` ref. |
-| `mmrl.json_decode(text)` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. Raises an error on invalid JSON. |
-| `mmrl.html_unescape(text)` | Text with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;`, `&nbsp;` and numeric character references decoded. |
+| `mmrl.json_decode(text [, options])` | The decoded value. Objects and arrays become tables, JSON `null` becomes `mmrl.null`, whole numbers become Lua integers when they fit. `NaN`, `Infinity` and `-Infinity` are read, as Python's `json` reads them. Raises an error on invalid JSON. `options` takes `ignore_extra` (read the first value and ignore what follows it, as yt-dlp's `_search_json` does) and `strict = false` (allow control characters inside strings). |
+| `mmrl.html_unescape(text)` | Text with every HTML5 named character reference and every numeric one decoded, as yt-dlp's `unescapeHTML`. A reference it does not know stays as it is. |
 | `mmrl.parse_codecs(text)` | yt-dlp's `parse_codecs`: a table with `vcodec`, `acodec`, `dynamic_range` and `scodec` for a codecs string such as `"avc1.64001F, mp4a.40.2"` or `"h264"`, each `"none"` where the string names no such stream. Empty when no codec is known. |
 | `mmrl.adapter_for(url)` | The name of the adapter that would handle `url`, or `nil` (generic discovery does not count). Useful to decide whether an embedded player is worth a `"url"` result. |
 | `mmrl.m3u8_formats(text, url [, options])` | Two tables, `media` and `subtitles`, from an HLS playlist, ready to return; or `nil` and a message. `url` is where the playlist came from. |
@@ -280,6 +280,47 @@ A pattern Python refuses raises an error with Python's own reason, such as `mmrl
 - A match that takes more than 50 million steps, or has to remember more than 8 million places to go back to, ends the call with `MMRL_ERR_LIMIT` instead of running on. Python would keep going.
 - A repeat count above 100,000, such as `a{200000}`, or a pattern that grows past half a million instructions once its counted repeats are written out, is refused. Python allows counts up to about four billion.
 - Case-insensitive matching and `\d`, `\w` and `\s` follow the Unicode data of Python 3.13 (Unicode 15.1), whatever Python yt-dlp runs on.
+
+### Page helpers
+
+yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.utils` to read pages. Adapters get the same helpers in the `mmrl` table, with the same names, built on the regular expressions above, so code copied from an extractor needs only Lua's syntax. Python's keyword arguments become an `options` table, and `default=None` is written `default = mmrl.null`.
+
+| Function | As yt-dlp's |
+| --- | --- |
+| `mmrl.search_regex(pattern, text, name [, options])` | `_search_regex`. `pattern` is a pattern or a list of them, tried in turn. Returns the first group that took part, or the `group` you name (a number, a name, or a list, which gives several values). Not found: `default` if given; otherwise, with `fatal` (the default), discovery ends with "Unable to extract `name`"; with `fatal = false`, a warning and `nil`. `options` also takes `flags`. |
+| `mmrl.html_search_regex(pattern, text, name [, options])` | `_html_search_regex`: the same, with the result passed through `clean_html`. |
+| `mmrl.og_search_property(prop, html [, name [, options]])` | `_og_search_property`. `prop` may be a list. |
+| `mmrl.og_search_title(html [, options])`, `og_search_description`, `og_search_thumbnail`, `og_search_url` | `_og_search_title` and the rest. The title is not fatal unless asked, the URL is fatal unless told otherwise, and the description and thumbnail never are. |
+| `mmrl.og_search_video_url(html [, options])` | `_og_search_video_url`, with `name` and `secure` (true by default, which tries `og:video:secure_url` first). Fatal unless told otherwise. |
+| `mmrl.html_extract_title(html [, options])` | `_html_extract_title`: the page's `<title>`. |
+| `mmrl.html_search_meta(name, html [, display_name [, options]])` | `_html_search_meta`: a `<meta>` tag's `content` by its `name`, `property`, `itemprop` or `http-equiv`. Not fatal unless asked. |
+| `mmrl.search_json(start_pattern, text, name [, options])` | `_search_json`: the JSON value that follows `start_pattern`, read up to its own end. `options` takes `end_pattern`, `contains_pattern`, `fatal`, `default`, `video_id` and `transform_source` (a function that gets the text before it is read). With no `default`, a value that is not found gives an empty table. |
+| `mmrl.clean_html(html)` | `clean_html`: tags taken out, `<br>` and paragraph breaks as new lines, entities read, white space trimmed. |
+| `mmrl.int_or_none(v [, scale \| options])` | `int_or_none`, with `scale`, `invscale`, `default` and `base`. Reads text as Python's `int()` does: signs, spaces, `_` between digits and digits of any script. |
+| `mmrl.float_or_none(v [, scale \| options])` | `float_or_none`, with `scale`, `invscale` and `default`. |
+| `mmrl.str_to_int(v)` | `str_to_int`: `"1,234"` gives 1234. |
+| `mmrl.parse_count(text)` | `parse_count`: `"1.5M views"` gives 1500000. |
+| `mmrl.parse_filesize(text)` | `parse_filesize`: `"1.5 MiB"` gives 1572864. |
+| `mmrl.parse_duration(text)` | `parse_duration`: seconds from `"1:02:03"`, `"PT1H2M3S"`, `"3 min"` and the other forms yt-dlp reads. |
+| `mmrl.unified_strdate(text [, day_first])` | `unified_strdate`: `"YYYYMMDD"`. `day_first` is true by default. |
+| `mmrl.unified_timestamp(text [, day_first [, tz_offset]])` | `unified_timestamp`: seconds since 1970, with `tz_offset` in hours for a time with no zone. |
+| `mmrl.parse_iso8601(text [, delimiter [, timezone]])` | `parse_iso8601`, with `timezone` in seconds east of UTC for a time with no zone. |
+| `mmrl.url_or_none(v)`, `mmrl.strip_or_none(v [, default])`, `mmrl.determine_ext(url [, default_ext])` | The same names. |
+
+```lua
+local title = mmrl.og_search_title(page) or mmrl.html_extract_title(page)
+local data = mmrl.search_json([[window\.__INITIAL_STATE__\s*=]], page, "initial state", { video_id = id })
+local views = mmrl.parse_count(mmrl.html_search_regex([[<div class="views">([^<]+)</div>]], page, "views", { fatal = false }))
+```
+
+The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. All match. Where they differ:
+
+- A fatal helper that finds nothing ends discovery as `mmrl.fail` does, without yt-dlp's note asking for a bug report.
+- When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.
+- A numeric reference to a lone surrogate, such as `&#xD800;`, gives U+FFFD, since UTF-8 cannot hold a surrogate.
+- Text naming a whole number past 64 bits gives `nil` from `int_or_none`; a float past 64 bits stays a float, as `json_decode` keeps one.
+- Where Python raises an error for a bad value, such as an overflow, the helper gives `nil`.
+- Dates are read with English month and day names, as yt-dlp reads them in the C locale.
 
 ### Fetch options
 
