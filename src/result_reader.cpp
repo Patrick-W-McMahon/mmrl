@@ -290,6 +290,34 @@ void for_each_field(lua_State *L, int table, const std::string &path, Fn &&fn) {
     }
 }
 
+/* As for_each_field, in the order mmrl.keys gives: a decoded JSON object's or an mmrl.ordered table's own
+   order, then the rest sorted, as a Python dict keeps the keys it was given. */
+template <typename Fn>
+void for_each_field_in_order(lua_State *L, int table, const std::string &path, Fn &&fn) {
+    if (!lua_istable(L, table)) bad(L, path, "must be a table");
+    lua_pushcfunction(L, lua_keys_in_order);
+    lua_pushvalue(L, table);
+    lua_call(L, 1, 1);
+    const int list = lua_gettop(L);
+    std::vector<std::string> keys;
+    const lua_Integer n = static_cast<lua_Integer>(lua_rawlen(L, list));
+    for (lua_Integer i = 1; i <= n; ++i) {
+        lua_rawgeti(L, list, i);
+        if (lua_type(L, -1) != LUA_TSTRING) bad(L, path, "has a key that is not a string");
+        keys.push_back(read_lua_string(L, -1));
+        lua_pop(L, 1);
+        if (keys.size() > 4096) bad(L, path, "has too many fields");
+    }
+    lua_settop(L, list - 1);
+    int top = lua_gettop(L);
+    for (const std::string &key : keys) {
+        lua_pushlstring(L, key.data(), key.size());
+        lua_rawget(L, table);
+        fn(key);
+        lua_settop(L, top);
+    }
+}
+
 Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string &path);
 
 Value read_text_list(lua_State *L, const std::string &path) {
@@ -394,7 +422,7 @@ Value read_subtitles(lua_State *L, const std::string &path) {
     Value languages = Value::object();
     int t = lua_gettop(L);
     std::size_t count = 0;
-    for_each_field(L, t, path, [&](const std::string &lang) {
+    for_each_field_in_order(L, t, path, [&](const std::string &lang) {
         std::string lang_path = join(path, lang);
         if (!valid_language(lang)) bad(L, lang_path, "is not a language tag");
         if (++count > kMaxLanguages) bad(L, path, "has too many languages");

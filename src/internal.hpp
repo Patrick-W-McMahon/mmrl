@@ -25,6 +25,9 @@ struct lua_State;
 
 namespace mmrl {
 
+/* mmrl.keys(t) for the table at the top of the stack: pops it, pushes the list of its keys in order. */
+int lua_keys_in_order(lua_State *L);
+
 /* Thrown inside MMRL and turned into a status at the C boundary. */
 class Error : public std::runtime_error {
 public:

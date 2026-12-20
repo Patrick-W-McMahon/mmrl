@@ -1725,7 +1725,9 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
     if (discovered == MMRL_ERR_COOKIES) throw CookieLoadFailed{};
     if (discovered != MMRL_OK || !raw) {
         std::string msg = mmrl_last_error(instance_);
-        if (msg.empty() || msg[0] != '[') msg = "[" + adapter + "] " + msg;
+        /* yt-dlp's UnsupportedError, raised by an extractor, names no extractor. */
+        const bool unsupported = discovered == MMRL_ERR_UNSUPPORTED && msg.rfind("Unsupported URL: ", 0) == 0;
+        if (!unsupported && (msg.empty() || msg[0] != '[')) msg = "[" + adapter + "] " + msg;
         report_error(msg);
         return std::nullopt;
     }

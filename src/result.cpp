@@ -46,18 +46,6 @@ std::string url_ext(const std::string &url) {
     return ext;
 }
 
-/* Rejects format ids an adapter gave twice. The formats without one are numbered later, by
-   number_formats, once they are sorted. */
-void check_format_ids(const std::vector<MediaCandidate> &media) {
-    std::set<std::string> used;
-    for (const auto &m : media) {
-        if (m.format_id.empty()) continue;
-        if (!used.insert(m.format_id).second) {
-            throw Error(MMRL_ERR_INVALID_RESULT, "format_id '" + m.format_id + "' is used more than once");
-        }
-    }
-}
-
 /* Fills in protocol from the extension or media type when the adapter left it out. */
 void finish_protocols(std::vector<MediaCandidate> &media) {
     for (auto &m : media) {
@@ -178,7 +166,7 @@ void derive_common(Value &info) {
         set_if_absent(info, "duration_string", Value::string(duration_string(duration->as_double())));
     }
     if (const Value *live = info.find("live_status")) {
-        const std::string &status = live->as_string();
+        const std::string status = live->as_string(); /* A copy: setting a field can move the one it came from. */
         set_if_absent(info, "is_live", Value::boolean(status == "is_live"));
         set_if_absent(info, "was_live", Value::boolean(status == "was_live" || status == "post_live"));
     }
@@ -227,13 +215,15 @@ Value ordered_info(const Value &info) {
     return out;
 }
 
-/* yt-dlp's numbering of formats the site left without an id: their place in the list sorted
-   worst first by the default order, "0", "1" and so on. An id that two formats then share is
-   told apart as yt-dlp does, "<id>-0", "<id>-1" in that order. A poster has no number. */
+/* yt-dlp's process_video_result, on format ids: a format the site left without one takes its
+   place in the list sorted worst first by the default order, "0", "1" and so on. An id that two
+   formats then share is told apart, "<id>-0", "<id>-1" in that order, and an id that reads as a
+   common extension other than the format's own gets an "f" in front, so -f does not take it for
+   an extension. A poster has no number. */
 void number_formats(mmrl_result &result) {
+    static const std::set<std::string> common_exts = {"3gp", "aiff", "alac", "avi", "flac", "flv", "m4a", "mhtml", "mka",
+                                                      "mkv", "mov", "mp3", "mp4", "ogg", "opus", "wav", "webm"};
     auto &c = result.candidates;
-    bool missing = std::any_of(c.begin(), c.end(), [](const MediaCandidate &m) { return m.format_id.empty(); });
-    if (!missing) return;
     std::vector<FormatEntry> entries = sorted_format_entries(result, SortOptions{});
     std::map<std::string, std::vector<std::size_t>> by_id;
     std::vector<std::string> order;
@@ -246,8 +236,12 @@ void number_formats(mmrl_result &result) {
     }
     for (const std::string &id : order) {
         const auto &group = by_id[id];
-        if (group.size() < 2) continue;
-        for (std::size_t i = 0; i < group.size(); ++i) c[group[i]].format_id = id + "-" + std::to_string(i);
+        for (std::size_t i = 0; i < group.size(); ++i) {
+            MediaCandidate &m = c[group[i]];
+            if (group.size() > 1) m.format_id = id + "-" + std::to_string(i);
+            std::string ext = m.ext ? *m.ext : url_ext(m.url);
+            if (m.format_id != ext && common_exts.count(m.format_id)) m.format_id = "f" + m.format_id;
+        }
     }
     /* Posters (images beside playable media) keep a name of their own. */
     std::size_t n = 1;
@@ -356,7 +350,6 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     info.set("extractor_key", Value::string(result->adapter_key));
 
     if (ext.type == Extraction::Type::Video) {
-        check_format_ids(ext.media);
         finish_protocols(ext.media);
         images_to_thumbnails(ext.media, info);
         result->candidates = std::move(ext.media);

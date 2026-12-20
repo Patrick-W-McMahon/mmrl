@@ -472,6 +472,20 @@ Known differences from yt-dlp:
 - A format without a `format_id` is now numbered as yt-dlp numbers it, by its place in the sorted list (`0`, `1` and so on), in place of `video-1` and `audio-1`. A duration of 0 is dropped, as yt-dlp drops it.
 - Checked by replay against yt-dlp 2026.12.12 on 14 Imgur cases (`tests/fixtures/sites/imgur.json`). All 65 site cases match.
 
+#### 9j. Rumble adapters (done)
+
+- Adapters for Rumble, written after yt-dlp's `rumble.py`: embed links read from Rumble's embedJS API (MP4, WebM, audio-only and timeline files, HLS playlists, captions, thumbnails and the live state: live, upcoming, just ended or past), video pages handed to the embed adapter with the page's views, votes, description and start time, and channels and users as playlists of every page of videos.
+- Adapters gain `mmrl.ordered`, a table that keeps its keys in the order they are set, and `mmrl.unsupported`, yt-dlp's `UnsupportedError`. Subtitle languages now keep the adapter's order, as yt-dlp keeps the order of its dict.
+- Two formats with the same `format_id` are now told apart as yt-dlp does, `<id>-0` and `<id>-1`, in place of an error, and an id that reads as a common extension other than the format's own gets an `f` in front. A live HLS playlist's variants, which have no bitrate in their ids, depend on this.
+- Fixed: a `post_live` video showed `was_live` as false. The live status was read through a reference that setting `is_live` could move.
+- Checked by replay against yt-dlp 2026.12.12 on 14 Rumble cases (`tests/fixtures/sites/rumble.json`). All 79 site cases match.
+
+Known differences from yt-dlp:
+
+- yt-dlp reads a channel's pages one at a time while it goes through the playlist, so a page that fails partway leaves the videos already listed. mmrl reads every page first, and a failed page ends the discovery.
+- A Rumble thumbnail with no address is left out. yt-dlp keeps it with only its size.
+- Rumble players embedded on other sites are not found yet: that needs embed detection in the generic adapter.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

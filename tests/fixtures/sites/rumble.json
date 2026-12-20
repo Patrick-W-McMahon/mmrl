@@ -1,0 +1,933 @@
+{
+ "cases": [
+  {
+   "name": "embed video",
+   "url": "https://rumble.com/embed/v6pezdb",
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v6pezdb",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 0,
+      "livestream_has_dvr": null,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v6pezdb/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v6pezdb/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "mp4": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.caa.mp4",
+         "meta": {
+          "bitrate": 650,
+          "size": 25000000,
+          "w": 640,
+          "h": 360
+         }
+        },
+        "720": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.gaa.mp4",
+         "meta": {
+          "bitrate": 2100,
+          "size": 81000000,
+          "w": 1280
+         }
+        },
+        "480": {
+         "meta": {
+          "bitrate": 1000
+         }
+        }
+       },
+       "webm": {
+        "480": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.faa.webm",
+         "meta": {
+          "bitrate": 900,
+          "w": 854,
+          "h": 480
+         }
+        }
+       },
+       "audio": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.aaa.m4a",
+         "meta": {
+          "bitrate": 128,
+          "size": 4900000
+         }
+        }
+       ],
+       "timeline": {
+        "180": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.taa.mp4",
+         "meta": {
+          "bitrate": 90,
+          "w": 320,
+          "h": 180
+         }
+        }
+       },
+       "tar": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.tar",
+         "meta": {}
+        }
+       },
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+         "meta": {}
+        }
+       }
+      },
+      "sys": {
+       "msg": "Video is age restricted in some regions"
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed video formats",
+   "url": "https://rumble.com/embed/v6pezdb",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v6pezdb",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 0,
+      "livestream_has_dvr": null,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v6pezdb/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v6pezdb/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "mp4": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.caa.mp4",
+         "meta": {
+          "bitrate": 650,
+          "size": 25000000,
+          "w": 640,
+          "h": 360
+         }
+        },
+        "720": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.gaa.mp4",
+         "meta": {
+          "bitrate": 2100,
+          "size": 81000000,
+          "w": 1280
+         }
+        },
+        "480": {
+         "meta": {
+          "bitrate": 1000
+         }
+        }
+       },
+       "webm": {
+        "480": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.faa.webm",
+         "meta": {
+          "bitrate": 900,
+          "w": 854,
+          "h": 480
+         }
+        }
+       },
+       "audio": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.aaa.m4a",
+         "meta": {
+          "bitrate": 128,
+          "size": 4900000
+         }
+        }
+       ],
+       "timeline": {
+        "180": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.taa.mp4",
+         "meta": {
+          "bitrate": 90,
+          "w": 320,
+          "h": 180
+         }
+        }
+       },
+       "tar": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.tar",
+         "meta": {}
+        }
+       },
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+         "meta": {}
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed video subtitles",
+   "url": "https://rumble.com/embed/ufe9n.v6pezdb",
+   "args": [
+    "--list-subs"
+   ],
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v6pezdb",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 0,
+      "livestream_has_dvr": null,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v6pezdb/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v6pezdb/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "mp4": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.caa.mp4",
+         "meta": {
+          "bitrate": 650,
+          "size": 25000000,
+          "w": 640,
+          "h": 360
+         }
+        },
+        "720": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.gaa.mp4",
+         "meta": {
+          "bitrate": 2100,
+          "size": 81000000,
+          "w": 1280
+         }
+        },
+        "480": {
+         "meta": {
+          "bitrate": 1000
+         }
+        }
+       },
+       "webm": {
+        "480": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.faa.webm",
+         "meta": {
+          "bitrate": 900,
+          "w": 854,
+          "h": 480
+         }
+        }
+       },
+       "audio": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.aaa.m4a",
+         "meta": {
+          "bitrate": 128,
+          "size": 4900000
+         }
+        }
+       ],
+       "timeline": {
+        "180": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.taa.mp4",
+         "meta": {
+          "bitrate": 90,
+          "w": 320,
+          "h": 180
+         }
+        }
+       },
+       "tar": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.tar",
+         "meta": {}
+        }
+       },
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+         "meta": {}
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed live stream",
+   "url": "https://rumble.com/embed/v5livex",
+   "args": [
+    "--print",
+    "%(id)s|%(live_status)s|%(is_live)s|%(was_live)s|%(duration)s|%(formats.:.format_id)j|%(formats.:.is_from_start)j"
+   ],
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v5livex",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 2,
+      "livestream_has_dvr": true,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v5livex/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v5livex/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v5livex/playlist.m3u8",
+         "meta": {
+          "live": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v5livex/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed stream just ended",
+   "url": "https://rumble.com/embed/v4post1",
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v4post1",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 1,
+      "livestream_has_dvr": false,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v4post1/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v4post1/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v4post1/playlist.m3u8",
+         "meta": {
+          "live": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v4post1/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed upcoming stream",
+   "url": "https://rumble.com/embed/v3upco1",
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v3upco1",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 1,
+      "livestream_has_dvr": true,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {},
+      "ua": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed old stream with few fields",
+   "url": "https://rumble.com/embed/v2old11",
+   "responses": [
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v2old11",
+     "json": {
+      "title": "Old stream",
+      "live": false,
+      "livestream_has_dvr": false,
+      "i": "https://1a-1791.com/video/s8/1/y/big.jpg",
+      "duration": "600",
+      "ua": {
+       "mp4": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/y/old.mp4",
+         "meta": {
+          "h": 480,
+          "w": 854
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed missing video",
+   "url": "https://rumble.com/embed/v1gone1",
+   "responses": []
+  },
+  {
+   "name": "video page",
+   "url": "https://rumble.com/v6pezde-rocket-launch.html",
+   "responses": [
+    {
+     "url": "https://rumble.com/v6pezde-rocket-launch.html",
+     "body": "<html><head><script type=\"application/ld+json\">{\"@type\":\"VideoObject\",\"embedUrl\":\"https://rumble.com/embed/v6pezdb/\",\"interactionStatistic\":{\"userInteractionCount\":12345}}</script></head><body><div class=\"media-description\">A rocket <b>launch</b>.<br>Second line &amp; more.</div><p>Streamed on: <time datetime=\"2025-04-03T18:00:00-04:00\">April 3</time></p><span data-js=\"rumbles_up_votes\">1.2K</span><span data-js=\"rumbles_down_votes\">\n 34</span></body></html>"
+    },
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v6pezdb",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 0,
+      "livestream_has_dvr": null,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v6pezdb/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v6pezdb/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "mp4": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.caa.mp4",
+         "meta": {
+          "bitrate": 650,
+          "size": 25000000,
+          "w": 640,
+          "h": 360
+         }
+        },
+        "720": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.gaa.mp4",
+         "meta": {
+          "bitrate": 2100,
+          "size": 81000000,
+          "w": 1280
+         }
+        },
+        "480": {
+         "meta": {
+          "bitrate": 1000
+         }
+        }
+       },
+       "webm": {
+        "480": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.faa.webm",
+         "meta": {
+          "bitrate": 900,
+          "w": 854,
+          "h": 480
+         }
+        }
+       },
+       "audio": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.aaa.m4a",
+         "meta": {
+          "bitrate": 128,
+          "size": 4900000
+         }
+        }
+       ],
+       "timeline": {
+        "180": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.taa.mp4",
+         "meta": {
+          "bitrate": 90,
+          "w": 320,
+          "h": 180
+         }
+        }
+       },
+       "tar": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.tar",
+         "meta": {}
+        }
+       },
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+         "meta": {}
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "video page print",
+   "url": "https://rumble.com/v6pezde-rocket-launch.html",
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(view_count)s|%(like_count)s|%(dislike_count)s|%(release_timestamp)s|%(timestamp)s|%(description)j|%(extractor)s|%(webpage_url)s|%(format_id)s"
+   ],
+   "responses": [
+    {
+     "url": "https://rumble.com/v6pezde-rocket-launch.html",
+     "body": "<html><head><script type=\"application/ld+json\">{\"@type\":\"VideoObject\",\"embedUrl\":\"https://rumble.com/embed/v6pezdb/\",\"interactionStatistic\":{\"userInteractionCount\":12345}}</script></head><body><div class=\"media-description\">A rocket <b>launch</b>.<br>Second line &amp; more.</div><p>Streamed on: <time datetime=\"2025-04-03T18:00:00-04:00\">April 3</time></p><span data-js=\"rumbles_up_votes\">1.2K</span><span data-js=\"rumbles_down_votes\">\n 34</span></body></html>"
+    },
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v6pezdb",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 0,
+      "livestream_has_dvr": null,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v6pezdb/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v6pezdb/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "mp4": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.caa.mp4",
+         "meta": {
+          "bitrate": 650,
+          "size": 25000000,
+          "w": 640,
+          "h": 360
+         }
+        },
+        "720": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.gaa.mp4",
+         "meta": {
+          "bitrate": 2100,
+          "size": 81000000,
+          "w": 1280
+         }
+        },
+        "480": {
+         "meta": {
+          "bitrate": 1000
+         }
+        }
+       },
+       "webm": {
+        "480": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.faa.webm",
+         "meta": {
+          "bitrate": 900,
+          "w": 854,
+          "h": 480
+         }
+        }
+       },
+       "audio": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.aaa.m4a",
+         "meta": {
+          "bitrate": 128,
+          "size": 4900000
+         }
+        }
+       ],
+       "timeline": {
+        "180": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.taa.mp4",
+         "meta": {
+          "bitrate": 90,
+          "w": 320,
+          "h": 180
+         }
+        }
+       },
+       "tar": {
+        "360": {
+         "url": "https://1a-1791.com/video/s8/2/x/v6pezdb.tar",
+         "meta": {}
+        }
+       },
+       "hls": {
+        "auto": {
+         "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+         "meta": {}
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://rumble.com/hls-vod/v6pezdb/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\n720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "video page with player script",
+   "url": "https://www.rumble.com/v4playz-old-player.html",
+   "responses": [
+    {
+     "url": "https://www.rumble.com/v4playz-old-player.html",
+     "body": "<html><body><iframe src=\"https://example.com/embed/x\"></iframe><script>Rumble(\"play\", {\"video\":\"v4playz\",\"div\":\"player\"});</script></body></html>"
+    },
+    {
+     "url": "https://rumble.com/embedJS/u3/?request=video&ver=2&v=v4playz",
+     "json": {
+      "fps": 30,
+      "w": 1280,
+      "h": 720,
+      "title": "Rocket &amp; Launch",
+      "pubDate": "2025-04-03T18:05:00+00:00",
+      "duration": 309,
+      "author": {
+       "name": "Space Channel",
+       "url": "https://rumble.com/c/SpaceChannel"
+      },
+      "live": 0,
+      "livestream_has_dvr": null,
+      "i": "https://1a-1791.com/video/s8/1/x/thumb-big.jpg",
+      "t": [
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-small.jpg",
+        "w": 640,
+        "h": 360
+       },
+       {
+        "i": "https://1a-1791.com/video/s8/1/x/thumb-mid.jpg",
+        "w": 1280
+       }
+      ],
+      "cc": {
+       "en": {
+        "path": "https://rumble.com/cc/v4playz/en.vtt",
+        "language": "English"
+       },
+       "de": {
+        "path": "https://rumble.com/cc/v4playz/de.vtt"
+       },
+       "fr": {
+        "language": "French"
+       }
+      },
+      "ua": {
+       "mp4": [
+        {
+         "url": "https://1a-1791.com/video/s8/2/z/a.mp4",
+         "meta": {
+          "h": 720
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "video page without a player",
+   "url": "https://rumble.com/v1nothing.html",
+   "responses": [
+    {
+     "url": "https://rumble.com/v1nothing.html",
+     "body": "<html><body>No video here</body></html>"
+    }
+   ]
+  },
+  {
+   "name": "channel",
+   "url": "https://rumble.com/c/SpaceChannel",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://rumble.com/c/SpaceChannel?page=1",
+     "body": "<html><body><a class=\"videostream__link link\" draggable=\"false\" href=\"/v6pezde-rocket-launch.html\"></a><a class=\"videostream__link link\" draggable=\"false\" href=\"/v5abcde-second.html?e9s=src\"></a></body></html>"
+    },
+    {
+     "url": "https://rumble.com/c/SpaceChannel?page=2",
+     "body": "<html><body><a class=\"videostream__link link\" draggable=\"false\" href=\"/v4abcde-third.html\"></a></body></html>"
+    }
+   ]
+  },
+  {
+   "name": "user with no videos",
+   "url": "https://rumble.com/user/nobody",
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "responses": []
+  }
+ ]
+}

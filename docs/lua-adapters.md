@@ -97,7 +97,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `artists`, `album_artists`, `composers`, `creators`, `genres` | List of text. As yt-dlp does, MMRL fills each from its one-value field (`artist = "A, B"` gives `artists = {"A", "B"}`) and the other way round, when only one is given. |
 | `thumbnails` | List of `{ url, id, width, height, preference, http_headers }`; only `url` is required. `http_headers` are the headers a request for the picture needs, as for a format. MMRL sets `thumbnail` to the best one when it is missing. |
 | `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
-| `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required |
+| `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required. Languages come out in the table's order as `mmrl.keys` gives it, so build the table with `mmrl.ordered()` to keep the site's order. |
 | `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
 
 A video without a `title`, or with an empty one, gets yt-dlp's generic title in its JSON, `<adapter> video #<id>` with `:` written as `-`, and `fulltitle` keeps what the adapter gave; a missing title also warns, as yt-dlp does. `mmrl_result_title` still gives `NULL` then. Generic discovery keeps untitled pages untitled.
@@ -112,7 +112,7 @@ Each entry in `media`:
 | --- | --- | --- |
 | `kind` | string | `"video"`, `"audio"` or `"image"` |
 | `url` | string | Absolute `http` or `https` URL. Use `mmrl.resolve_url` for relative links. |
-| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. If a number is also another format's own id, both become `<id>-0` and `<id>-1`. |
+| `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. Formats that end up with the same id, given or numbered, become `<id>-0`, `<id>-1` and so on, in that order, as in yt-dlp. An id that is a common extension, such as `mp4`, other than the format's own `ext` gets an `f` in front (`fmp4`), so `-f` does not read it as an extension. |
 | `ext` | string, optional | File extension without the dot, letters and digits only. MMRL lowercases it. |
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels |
@@ -244,12 +244,14 @@ MMRL adds a global `mmrl` table:
 | `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
 | `mmrl.warn(text [, video_id [, options]])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. With `{ report = true }`, the warning ends with the request to report the issue, as yt-dlp's warnings for something an extractor expected to find. With `{ once = true }`, the same warning shows only once in a discovery, as yt-dlp's `only_once`. |
 | `mmrl.keys(t)` | The keys of `t` in order: for a table from `json_decode`, the order of the JSON object, as a Python dict keeps it; then whole-number keys in order, then the other string keys sorted. For walking a decoded object as a yt-dlp extractor walks its dict. |
+| `mmrl.ordered()` | An empty table that keeps its keys in the order they are first set, as a Python dict does: `mmrl.keys`, `mmrl.json_encode` and the result's subtitle languages follow that order. |
 | `mmrl.json_encode(value)` | Python's `json.dumps(value)` with its defaults: `", "` and `": "` between items, ASCII only. A table from `json_decode` keeps its order and its kind (an empty object stays `{}`); other tables are arrays when their keys are exactly 1 to n, objects otherwise. `mmrl.null` is `null`. |
 | `mmrl.get_cookies(url)` | Cookie name to value for the cookies a request to `url` would send, as yt-dlp's `_get_cookies`: the host's cookies and the ones sites have set. |
 | `mmrl.set_cookie(domain, name, value [, options])` | yt-dlp's `_set_cookie`: a cookie for `domain` (a leading `.` for its subdomains too) that later requests send. `options` takes `path` (`"/"` by default), `secure` and `expire_time`. |
 | `mmrl.raise_no_formats(text [, video_id [, options]])` | yt-dlp's `raise_no_formats`: stops the discovery with `[name] video_id: text` as a video without media, unless the host ignores that error (`--ignore-no-formats-error`); then it only warns, and the adapter goes on to return the video with an empty `media` list. `options.temp_id` is the id the error names when no `video_id` is given, as yt-dlp's error takes the id it reads from the URL while its warning names none. |
 | `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
 | `mmrl.fail(text [, video_id [, options]])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. With `{ expected = false }`, the error ends with yt-dlp's note asking for a bug report, pointing to mmrl's issue tracker: for a page the adapter cannot read. |
+| `mmrl.unsupported(url)` | yt-dlp's `UnsupportedError`: stops the discovery with `Unsupported URL: url` and `MMRL_ERR_UNSUPPORTED`, for a page the adapter matched but holds nothing it can read. As in yt-dlp, the message names neither the adapter nor an id. |
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
 | `mmrl.twofactor([note])` | The two-factor code: the host's (`--twofactor`), or else the host asks the user "Type `note` and press [Return]: ". The note is "two-factor verification code" by default. Raises an error if there is no way to ask. |
 | `mmrl.video_password()` | The host's video password (`--video-password`), or `nil`. |

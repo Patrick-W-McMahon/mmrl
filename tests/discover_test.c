@@ -563,7 +563,18 @@ static void test_limits_and_bad_results(void) {
     CHECK_STATUS(mmrl_discover(instance, "https://loop.example.com/", &result), MMRL_ERR_LIMIT);
     CHECK(calls == 5);
     CHECK_STATUS(mmrl_discover(instance, "https://bad-url.example.com/", &result), MMRL_ERR_INVALID_RESULT);
-    CHECK_STATUS(mmrl_discover(instance, "https://dup.example.com/", &result), MMRL_ERR_INVALID_RESULT);
+    /* Two formats with one id are told apart as yt-dlp does: <id>-0 and <id>-1, worst first. */
+    CHECK_STATUS(mmrl_discover(instance, "https://dup.example.com/", &result), MMRL_OK);
+    if (result) {
+        CHECK(mmrl_result_media_count(result) == 2);
+        if (mmrl_result_media_count(result) == 2) {
+            CHECK(strcmp(mmrl_result_media(result, 0)->format_id, "same-1") == 0 ||
+                  strcmp(mmrl_result_media(result, 0)->format_id, "same-0") == 0);
+            CHECK(strcmp(mmrl_result_media(result, 0)->format_id, mmrl_result_media(result, 1)->format_id) != 0);
+        }
+        mmrl_result_free(result);
+        result = NULL;
+    }
     CHECK_STATUS(mmrl_discover(instance, "https://fails.example.com/", &result), MMRL_ERR_ADAPTER);
     CHECK(strstr(mmrl_last_error(instance), "the site changed its layout") != NULL);
 

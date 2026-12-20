@@ -705,6 +705,40 @@ int host_raise_no_formats(lua_State *L) {
     return lua_error(L);
 }
 
+/*
+ * mmrl.ordered(): an empty table that keeps its keys in the order they are
+ * first set, as a Python dict does, for mmrl.keys, mmrl.json_encode and the
+ * result fields that keep order, such as subtitle languages.
+ */
+int ordered_newindex(lua_State *L) {
+    lua_settop(L, 3);
+    if (!lua_isnil(L, 3)) {
+        push_key_orders(L); /* 4 */
+        lua_pushvalue(L, 1);
+        if (lua_rawget(L, 4) == LUA_TTABLE) { /* 5 */
+            lua_pushvalue(L, 2);
+            lua_rawseti(L, 5, static_cast<lua_Integer>(lua_rawlen(L, 5)) + 1);
+        }
+        lua_settop(L, 3);
+    }
+    lua_rawset(L, 1);
+    return 0;
+}
+
+int host_ordered(lua_State *L) {
+    lua_newtable(L);
+    push_key_orders(L);
+    lua_pushvalue(L, -2);
+    lua_newtable(L);
+    lua_rawset(L, -3);
+    lua_pop(L, 1);
+    lua_createtable(L, 0, 1);
+    lua_pushcfunction(L, ordered_newindex);
+    lua_setfield(L, -2, "__newindex");
+    lua_setmetatable(L, -2);
+    return 1;
+}
+
 int host_keys(lua_State *L) {
     try {
         return keys_of(L);
@@ -1204,6 +1238,27 @@ int host_fail(lua_State *L) {
     return lua_error(L);
 }
 
+/*
+ * mmrl.unsupported(url): yt-dlp's UnsupportedError, for a page the adapter
+ * matched but finds nothing on that it can read. Discovery stops with
+ * MMRL_ERR_UNSUPPORTED and "Unsupported URL: url", which, as in yt-dlp,
+ * names neither the adapter nor an id.
+ */
+int host_unsupported(lua_State *L) {
+    running_context(L, "unsupported");
+    std::string_view url = check_sv(L, 1);
+    Adapter::Runtime *rt = runtime_of(L);
+    try {
+        std::string message = "Unsupported URL: " + std::string(url);
+        lua_pushlstring(L, message.data(), message.size());
+        rt->expected_error = std::move(message);
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    rt->failure = MMRL_ERR_UNSUPPORTED;
+    return lua_error(L);
+}
+
 /* mmrl.debug(text): yt-dlp's write_debug, shown with --verbose. */
 int host_debug(lua_State *L) {
     DiscoverContext &context = running_context(L, "debug");
@@ -1354,6 +1409,7 @@ void open_sandbox(lua_State *L) {
         {"resolve_url", host_resolve_url},
         {"json_decode", host_json_decode},
         {"keys", host_keys},
+        {"ordered", host_ordered},
         {"json_encode", host_json_encode},
         {"raise_no_formats", host_raise_no_formats},
         {"get_cookies", host_get_cookies},
@@ -1368,6 +1424,7 @@ void open_sandbox(lua_State *L) {
         {"warn", host_warn},
         {"debug", host_debug},
         {"fail", host_fail},
+        {"unsupported", host_unsupported},
         {"login_info", host_login_info},
         {"twofactor", host_twofactor},
         {"video_password", host_video_password},
@@ -1828,5 +1885,8 @@ const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapter
     }
     return nullptr;
 }
+
+
+int lua_keys_in_order(lua_State *L) { return keys_of(L); }
 
 }  // namespace mmrl
