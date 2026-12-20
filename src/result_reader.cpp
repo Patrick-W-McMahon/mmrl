@@ -41,6 +41,7 @@ enum class Kind {
     Id,        /* One line, at most 256 bytes. */
     Url,       /* Absolute http(s) URL. */
     ThumbUrl,  /* The same, after yt-dlp's sanitize_url, as yt-dlp treats a thumbnail. */
+    SortFields, /* yt-dlp's _format_sort_fields: -S items the formats are sorted by after the user's. */
     Date,      /* YYYYMMDD. */
     Language,  /* Language tag such as "en" or "pt-BR". */
     LiveStatus,
@@ -117,6 +118,7 @@ const FieldSpec kMetadata[] = {
     {"cast", Kind::TextList},
     {"chapters", Kind::Chapters},
     {"comments", Kind::Comments},
+    {"_format_sort_fields", Kind::SortFields},
     {"subtitles", Kind::Subtitles},
     {"automatic_captions", Kind::Subtitles},
     {"series", Kind::Text},
@@ -362,13 +364,17 @@ Value read_thumbnails(lua_State *L, const std::string &path) {
                 thumb.set("url", Value::string(expect_sanitized_url(L, p)));
                 has_url = true;
             } else if (key == "id") {
+                /* Any one line, as yt-dlp's thumbnail ids are (archive.org names them after files in folders). It
+                   goes into a file name only with its slashes replaced (see write_thumbnails). */
                 std::string id = expect_string(L, p);
-                if (!valid_format_id(id)) bad(L, p, "may use only letters, digits and - _ . + @");
+                if (id.empty() || !valid_text(id, 256, false)) bad(L, p, "must be one line of UTF-8 text");
                 thumb.set("id", Value::string(std::move(id)));
             } else if (key == "width" || key == "height") {
                 thumb.set(key, Value::integer(expect_integer(L, p, 0, 1000000)));
             } else if (key == "preference") {
                 thumb.set(key, Value::integer(expect_integer(L, p, -1000, 1000)));
+            } else if (key == "filesize") {
+                thumb.set(key, Value::integer(expect_integer(L, p, 0, 1LL << 53)));
             } else if (key == "ext") {
                 thumb.set("ext", Value::string(expect_ext(L, p)));
             } else if (key == "http_headers") {
@@ -493,7 +499,8 @@ Value read_comments(lua_State *L, const std::string &path) {
         int item = lua_gettop(L);
         if (!lua_istable(L, item)) bad(L, item_path, "must be a table");
         Value comment = Value::object();
-        for_each_field(L, item, item_path, [&](const std::string &key) {
+        /* In the adapter's order when it uses mmrl.ordered(), as yt-dlp keeps an extractor's comment dicts. */
+        for_each_field_in_order(L, item, item_path, [&](const std::string &key) {
             std::string p = join(item_path, key);
             for (const FieldSpec &f : kFields) {
                 if (key == f.name) {
@@ -588,6 +595,23 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
         }
         case Kind::Rating: return Value::number(expect_number(L, path, 0, 100));
         case Kind::TextList: return read_text_list(L, path);
+        case Kind::SortFields: {
+            Value list = Value::array();
+            int t = lua_gettop(L);
+            for_each_item(L, t, path, 16, [&](std::size_t i) {
+                std::string p = index_path(path, i);
+                std::string s = expect_string(L, p);
+                /* As a -S item: an optional "+", a field name, and an optional ":" or "~" limit. */
+                std::size_t k = s.size() > 0 && s[0] == '+' ? 1 : 0, start = k;
+                while (k < s.size() && (std::isalnum(static_cast<unsigned char>(s[k])) || s[k] == '_')) ++k;
+                if (k == start || s.size() > 64 || (k < s.size() && s[k] != ':' && s[k] != '~') ||
+                    !std::all_of(s.begin(), s.end(), [](char c) { return c > 0x20 && c < 0x7f && c != ','; })) {
+                    bad(L, p, "must be a format sort item, such as \"res\" or \"+size\"");
+                }
+                list.push(Value::string(std::move(s)));
+            });
+            return list;
+        }
         case Kind::Thumbnails: return read_thumbnails(L, path);
         case Kind::Chapters: return read_chapters(L, path);
         case Kind::Subtitles: return read_subtitles(L, path);
@@ -722,6 +746,10 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             std::string note = expect_string(L, p);
             if (!valid_text(note, 256, false)) bad(L, p, "must be one line of UTF-8 text");
             m.format_note = std::move(note);
+        } else if (key == "format") {
+            std::string text = expect_string(L, p);
+            if (!valid_text(text, 256, false)) bad(L, p, "must be one line of UTF-8 text");
+            m.format_text = std::move(text);
         } else if (key == "language") {
             std::string lang = expect_string(L, p);
             if (!valid_language(lang)) bad(L, p, "is not a language tag");

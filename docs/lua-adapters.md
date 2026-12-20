@@ -97,10 +97,11 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `availability` | `"private"`, `"premium_only"`, `"subscriber_only"`, `"needs_auth"`, `"unlisted"` or `"public"` |
 | `tags`, `categories`, `cast` | List of text |
 | `artists`, `album_artists`, `composers`, `creators`, `genres` | List of text. As yt-dlp does, MMRL fills each from its one-value field (`artist = "A, B"` gives `artists = {"A", "B"}`) and the other way round, when only one is given. |
-| `thumbnails` | List of `{ url, id, width, height, preference, http_headers }`; only `url` is required. `http_headers` are the headers a request for the picture needs, as for a format. MMRL sets `thumbnail` to the best one when it is missing. |
+| `thumbnails` | List of `{ url, id, width, height, filesize, preference, http_headers }`; only `url` is required. An `id` is one line of text; when it goes into a file name, its slashes become `_`. `http_headers` are the headers a request for the picture needs, as for a format. MMRL sets `thumbnail` to the best one when it is missing. |
 | `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
 | `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required. Languages come out in the table's order as `mmrl.keys` gives it, so build the table with `mmrl.ordered()` to keep the site's order. |
 | `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
+| `_format_sort_fields` | yt-dlp's `_format_sort_fields`: a list of `-S` items, such as `{ "source" }`, that sort this video's formats after the user's `-S` and before the default order. Numbered format ids follow it too. |
 
 A video without a `title`, or with an empty one, gets yt-dlp's generic title in its JSON, `<adapter> video #<id>` with `:` written as `-`, and `fulltitle` keeps what the adapter gave; a missing title also warns, as yt-dlp does. `mmrl_result_title` still gives `NULL` then. Generic discovery keeps untitled pages untitled.
 
@@ -127,6 +128,7 @@ Each entry in `media`:
 | `audio_channels` | integer, optional | |
 | `filesize`, `filesize_approx` | integer, optional | Bytes, exact or estimated |
 | `format_note` | string, optional | Free text such as `"720p"` or `"DASH audio"` |
+| `format` | string, optional | yt-dlp's `format`, shown as given, such as `"VBR MP3"`. Without it, MMRL writes `"<format_id> - <resolution> (<format_note>)"`. |
 | `language` | string, optional | Language tag |
 | `preference` | number, optional | How the site ranks this format, higher is better. Below -1000 hides it from automatic picks, though `-f` can still name it. |
 | `quality` | number, optional | The site's own quality score, higher is better |

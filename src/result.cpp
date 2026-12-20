@@ -517,7 +517,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     f.set("audio_ext", Value::string(vcodec != "none" || acodec == "none" ? "none" : ext));
     std::string format = m.format_id + " - " + (resolution.empty() ? "unknown" : resolution);
     if (m.format_note) format += " (" + *m.format_note + ")";
-    f.set("format", Value::string(format));
+    f.set("format", Value::string(m.format_text ? *m.format_text : format));
     if (m.working) f.set("__working", Value::boolean(*m.working));
     return f;
 }
@@ -588,7 +588,14 @@ std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const 
     std::optional<double> duration = duration_of(result);
     std::vector<FormatEntry> entries;
     for (std::size_t i : format_candidates(result)) entries.push_back(FormatEntry{format_json(result.candidates[i], duration), i});
-    sort_formats(entries, options);
+    /* yt-dlp's sort_formats takes the extractor's _format_sort_fields after the user's -S. */
+    SortOptions with_extractor = options;
+    if (const Value *fields = result.info.find("_format_sort_fields"); fields && fields->is_array()) {
+        for (const Value &f : fields->items()) {
+            if (f.is_string()) with_extractor.extractor_fields.push_back(f.as_string());
+        }
+    }
+    sort_formats(entries, with_extractor);
     return entries;
 }
 

@@ -302,6 +302,7 @@ public:
             }
         }
         for (const std::string &item : options.fields) items.push_back(item);
+        for (const std::string &item : options.extractor_fields) items.push_back(item);
         for (const char *name : kDefaultOrder) items.push_back(name);
         for (const std::string &item : items) add(item);
     }

@@ -23,6 +23,7 @@ struct FormatEntry {
 
 struct SortOptions {
     std::vector<std::string> fields; /* -S items, in order. */
+    std::vector<std::string> extractor_fields; /* The result's _format_sort_fields, after the -S items. */
     bool prefer_free = false;        /* --prefer-free-formats */
     bool force = false;              /* --format-sort-force */
 };

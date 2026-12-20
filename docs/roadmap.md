@@ -515,6 +515,20 @@ Known differences from yt-dlp:
 - One instance in yt-dlp's list has an uppercase host name, which mmrl's host rules refuse, so it is left out.
 - As with Rumble, playlist pages are read before the playlist is listed, so a page that fails ends the discovery.
 
+#### 9m. Internet Archive adapter (done)
+
+- An adapter for the Internet Archive, written after yt-dlp's `archiveorg.py`: items on `archive.org/details/...` and `/embed/...` links, with the item's tracks taken from its player and their files and details from the metadata API. One track is a video; several are a playlist, and a link that names a file gives just that track. Formats are sorted with original files first, as yt-dlp sorts them, and reviews become comments.
+- Adapters gain `_format_sort_fields`, a format's own `format` text and a thumbnail's `filesize`. A thumbnail id may be any one line of text.
+- With `-J`, a playlist's video entries no longer carry `"_type": "video"`, as in yt-dlp.
+- Checked by replay against yt-dlp 2026.12.12 on 13 cases (`tests/fixtures/sites/archiveorg.json`). All 137 site cases match.
+
+Known differences from yt-dlp:
+
+- yt-dlp files a track's captions under a field named after the caption's label, not under `subtitles`, and keeps an album file's `disc` as a `discnumber` field. mmrl leaves both out.
+- An embed page without a player fails with mmrl's own error; yt-dlp stops with an unhandled parse error.
+- yt-dlp's Wayback Machine extractor for archived YouTube videos is not included.
+- Numbered format ids follow the default order and `_format_sort_fields`, but not `-S`, `--format-sort-force` or `--prefer-free-formats`, which yt-dlp also applies when numbering.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

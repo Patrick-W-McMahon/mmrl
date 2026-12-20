@@ -2041,6 +2041,10 @@ std::optional<Value> Runner::process_playlist(const mmrl_result &result, const V
                          " items failed extraction");
             break;
         }
+        /* yt-dlp gives "_type": "video" only to the info it prints (sanitize_info), not to a playlist's entries. */
+        if (r) {
+            if (const Value *t = r->find("_type"); t && t->is_string() && t->as_string() == "video") r->erase("_type");
+        }
         processed.push(r ? *r : Value());
         processed_index.push(Value::integer(index));
     }

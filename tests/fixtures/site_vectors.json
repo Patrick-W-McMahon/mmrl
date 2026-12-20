@@ -2,6 +2,1196 @@
  "yt_dlp_version": "2026.12.12",
  "cases": [
   {
+   "site": "archiveorg",
+   "name": "video",
+   "url": "https://archive.org/details/Cops1922",
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "Cops1922",
+       "title": "Buster Keaton's \"Cops\" (1922)",
+       "description": "<p>Silent short film.</p><br />Directed by <b>Buster Keaton</b> &amp; Edward F. Cline.",
+       "creator": "Buster Keaton",
+       "uploader": "yorkmba99@hotmail.com",
+       "publicdate": "2004-05-18 23:51:41",
+       "addeddate": "2004-05-18 23:51:41",
+       "date": "1922-03-11",
+       "year": "1922",
+       "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+       "venue": "Hollywood"
+      },
+      "files": [
+       {
+        "name": "Cops1922.mp4",
+        "source": "original",
+        "format": "MPEG4",
+        "size": "206286080",
+        "length": "1084.27",
+        "width": "640",
+        "height": "480",
+        "title": "Cops"
+       },
+       {
+        "name": "Cops1922.ogv",
+        "source": "derivative",
+        "format": "Ogg Video",
+        "original": "Cops1922.mp4",
+        "size": "63553536",
+        "width": "400",
+        "height": "300"
+       },
+       {
+        "name": "Cops1922_512kb.mp4",
+        "source": "derivative",
+        "format": "512Kb MPEG4",
+        "original": "Cops1922.mp4",
+        "size": "69853376",
+        "width": "320",
+        "height": "240"
+       },
+       {
+        "name": "__ia_thumb.jpg",
+        "source": "original",
+        "format": "Item Tile",
+        "size": "9200"
+       },
+       {
+        "name": "Cops1922.thumbs/Cops1922_000001.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4100",
+        "width": "160",
+        "height": "120"
+       },
+       {
+        "name": "Cops1922_000060.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4300",
+        "width": "180",
+        "height": "135"
+       },
+       {
+        "name": "Cops1922.gif",
+        "source": "derivative",
+        "format": "Animated GIF",
+        "original": "Cops1922.mp4",
+        "size": "300000"
+       },
+       {
+        "name": "Cops1922_meta.xml",
+        "source": "metadata",
+        "format": "Metadata"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"Buster Keaton's \\\"Cops\\\" (1922)\", \"description\": \"Silent short film.\\nDirected by Buster Keaton & Edward F. Cline.\", \"uploader\": \"yorkmba99@hotmail.com\", \"creators\": [\"Buster Keaton\"], \"license\": \"http://creativecommons.org/publicdomain/mark/1.0/\", \"release_date\": \"19220311\", \"timestamp\": 1084924301, \"location\": \"Hollywood\", \"release_year\": 1922, \"id\": \"Cops1922\", \"webpage_url\": \"https://archive.org/details/Cops1922\", \"formats\": [{\"url\": \"https://archive.org/download/Cops1922/Cops1922_512kb.mp4\", \"format\": \"512Kb MPEG4\", \"width\": 320, \"height\": 240, \"filesize\": 69853376, \"protocol\": \"https\", \"source_preference\": -1, \"format_note\": \"derivative\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"320x240\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}, {\"url\": \"https://archive.org/download/Cops1922/Cops1922.ogv\", \"format\": \"Ogg Video\", \"width\": 400, \"height\": 300, \"filesize\": 63553536, \"protocol\": \"https\", \"source_preference\": -1, \"format_note\": \"derivative\", \"ext\": \"ogv\", \"video_ext\": \"ogv\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"400x300\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\"}, {\"url\": \"https://archive.org/download/Cops1922/Cops1922.mp4\", \"format\": \"MPEG4\", \"width\": 640, \"height\": 480, \"filesize\": 206286080, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"640x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"2\"}], \"thumbnails\": [{\"id\": \"Cops1922.thumbs/Cops1922_000001.jpg\", \"url\": \"https://archive.org/download/Cops1922/Cops1922.thumbs/Cops1922_000001.jpg\", \"width\": 160, \"height\": 160, \"filesize\": 4100, \"resolution\": \"160x160\"}, {\"id\": \"Cops1922_000060.jpg\", \"url\": \"https://archive.org/download/Cops1922/Cops1922_000060.jpg\", \"width\": 180, \"height\": 180, \"filesize\": 4300, \"resolution\": \"180x180\"}], \"track\": \"Cops\", \"subtitles\": {}, \"display_id\": \"Cops1922.mp4\", \"duration\": 1084.27, \"_format_sort_fields\": [\"source\"], \"original_url\": \"https://archive.org/details/Cops1922\", \"webpage_url_basename\": \"Cops1922\", \"webpage_url_domain\": \"archive.org\", \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://archive.org/download/Cops1922/Cops1922_000060.jpg\", \"fulltitle\": \"Buster Keaton's \\\"Cops\\\" (1922)\", \"duration_string\": \"18:04\", \"upload_date\": \"20040518\", \"creator\": \"Buster Keaton\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://archive.org/download/Cops1922/Cops1922.mp4\", \"format\": \"MPEG4\", \"width\": 640, \"height\": 480, \"filesize\": 206286080, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"640x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"2\", \"_filename\": \"Buster Keaton's \\uff02Cops\\uff02 (1922) [Cops1922].mp4\", \"filename\": \"Buster Keaton's \\uff02Cops\\uff02 (1922) [Cops1922].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "video formats",
+   "url": "https://archive.org/details/Cops1922",
+   "args": [
+    "-F"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "Cops1922",
+       "title": "Buster Keaton's \"Cops\" (1922)",
+       "description": "<p>Silent short film.</p><br />Directed by <b>Buster Keaton</b> &amp; Edward F. Cline.",
+       "creator": "Buster Keaton",
+       "uploader": "yorkmba99@hotmail.com",
+       "publicdate": "2004-05-18 23:51:41",
+       "addeddate": "2004-05-18 23:51:41",
+       "date": "1922-03-11",
+       "year": "1922",
+       "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+       "venue": "Hollywood"
+      },
+      "files": [
+       {
+        "name": "Cops1922.mp4",
+        "source": "original",
+        "format": "MPEG4",
+        "size": "206286080",
+        "length": "1084.27",
+        "width": "640",
+        "height": "480",
+        "title": "Cops"
+       },
+       {
+        "name": "Cops1922.ogv",
+        "source": "derivative",
+        "format": "Ogg Video",
+        "original": "Cops1922.mp4",
+        "size": "63553536",
+        "width": "400",
+        "height": "300"
+       },
+       {
+        "name": "Cops1922_512kb.mp4",
+        "source": "derivative",
+        "format": "512Kb MPEG4",
+        "original": "Cops1922.mp4",
+        "size": "69853376",
+        "width": "320",
+        "height": "240"
+       },
+       {
+        "name": "__ia_thumb.jpg",
+        "source": "original",
+        "format": "Item Tile",
+        "size": "9200"
+       },
+       {
+        "name": "Cops1922.thumbs/Cops1922_000001.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4100",
+        "width": "160",
+        "height": "120"
+       },
+       {
+        "name": "Cops1922_000060.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4300",
+        "width": "180",
+        "height": "135"
+       },
+       {
+        "name": "Cops1922.gif",
+        "source": "derivative",
+        "format": "Animated GIF",
+        "original": "Cops1922.mp4",
+        "size": "300000"
+       },
+       {
+        "name": "Cops1922_meta.xml",
+        "source": "metadata",
+        "format": "Metadata"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [
+    "[archive.org] Extracting URL: https://archive.org/details/Cops1922",
+    "[archive.org] Cops1922: Downloading webpage",
+    "[archive.org] Cops1922: Downloading JSON metadata",
+    "[info] Available formats for Cops1922:",
+    "ID EXT RESOLUTION |   FILESIZE PROTO | VCODEC  ACODEC  MORE INFO",
+    "-----------------------------------------------------------------",
+    "0  mp4 320x240    |   66.62MiB https | unknown unknown derivative",
+    "1  ogv 400x300    |   60.61MiB https | unknown unknown derivative",
+    "2  mp4 640x480    |  196.73MiB https | unknown unknown original"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "embed link",
+   "url": "https://www.archive.org/embed/Cops1922?autoplay=1",
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "Cops1922",
+       "title": "Buster Keaton's \"Cops\" (1922)",
+       "description": "<p>Silent short film.</p><br />Directed by <b>Buster Keaton</b> &amp; Edward F. Cline.",
+       "creator": "Buster Keaton",
+       "uploader": "yorkmba99@hotmail.com",
+       "publicdate": "2004-05-18 23:51:41",
+       "addeddate": "2004-05-18 23:51:41",
+       "date": "1922-03-11",
+       "year": "1922",
+       "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+       "venue": "Hollywood"
+      },
+      "files": [
+       {
+        "name": "Cops1922.mp4",
+        "source": "original",
+        "format": "MPEG4",
+        "size": "206286080",
+        "length": "1084.27",
+        "width": "640",
+        "height": "480",
+        "title": "Cops"
+       },
+       {
+        "name": "Cops1922.ogv",
+        "source": "derivative",
+        "format": "Ogg Video",
+        "original": "Cops1922.mp4",
+        "size": "63553536",
+        "width": "400",
+        "height": "300"
+       },
+       {
+        "name": "Cops1922_512kb.mp4",
+        "source": "derivative",
+        "format": "512Kb MPEG4",
+        "original": "Cops1922.mp4",
+        "size": "69853376",
+        "width": "320",
+        "height": "240"
+       },
+       {
+        "name": "__ia_thumb.jpg",
+        "source": "original",
+        "format": "Item Tile",
+        "size": "9200"
+       },
+       {
+        "name": "Cops1922.thumbs/Cops1922_000001.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4100",
+        "width": "160",
+        "height": "120"
+       },
+       {
+        "name": "Cops1922_000060.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4300",
+        "width": "180",
+        "height": "135"
+       },
+       {
+        "name": "Cops1922.gif",
+        "source": "derivative",
+        "format": "Animated GIF",
+        "original": "Cops1922.mp4",
+        "size": "300000"
+       },
+       {
+        "name": "Cops1922_meta.xml",
+        "source": "metadata",
+        "format": "Metadata"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"Buster Keaton's \\\"Cops\\\" (1922)\", \"description\": \"Silent short film.\\nDirected by Buster Keaton & Edward F. Cline.\", \"uploader\": \"yorkmba99@hotmail.com\", \"creators\": [\"Buster Keaton\"], \"license\": \"http://creativecommons.org/publicdomain/mark/1.0/\", \"release_date\": \"19220311\", \"timestamp\": 1084924301, \"location\": \"Hollywood\", \"release_year\": 1922, \"id\": \"Cops1922\", \"webpage_url\": \"https://archive.org/details/Cops1922\", \"formats\": [{\"url\": \"https://archive.org/download/Cops1922/Cops1922_512kb.mp4\", \"format\": \"512Kb MPEG4\", \"width\": 320, \"height\": 240, \"filesize\": 69853376, \"protocol\": \"https\", \"source_preference\": -1, \"format_note\": \"derivative\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"320x240\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}, {\"url\": \"https://archive.org/download/Cops1922/Cops1922.ogv\", \"format\": \"Ogg Video\", \"width\": 400, \"height\": 300, \"filesize\": 63553536, \"protocol\": \"https\", \"source_preference\": -1, \"format_note\": \"derivative\", \"ext\": \"ogv\", \"video_ext\": \"ogv\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"400x300\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\"}, {\"url\": \"https://archive.org/download/Cops1922/Cops1922.mp4\", \"format\": \"MPEG4\", \"width\": 640, \"height\": 480, \"filesize\": 206286080, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"640x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"2\"}], \"thumbnails\": [{\"id\": \"Cops1922.thumbs/Cops1922_000001.jpg\", \"url\": \"https://archive.org/download/Cops1922/Cops1922.thumbs/Cops1922_000001.jpg\", \"width\": 160, \"height\": 160, \"filesize\": 4100, \"resolution\": \"160x160\"}, {\"id\": \"Cops1922_000060.jpg\", \"url\": \"https://archive.org/download/Cops1922/Cops1922_000060.jpg\", \"width\": 180, \"height\": 180, \"filesize\": 4300, \"resolution\": \"180x180\"}], \"track\": \"Cops\", \"subtitles\": {}, \"display_id\": \"Cops1922.mp4\", \"duration\": 1084.27, \"_format_sort_fields\": [\"source\"], \"original_url\": \"https://www.archive.org/embed/Cops1922?autoplay=1\", \"webpage_url_basename\": \"Cops1922\", \"webpage_url_domain\": \"archive.org\", \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://archive.org/download/Cops1922/Cops1922_000060.jpg\", \"fulltitle\": \"Buster Keaton's \\\"Cops\\\" (1922)\", \"duration_string\": \"18:04\", \"upload_date\": \"20040518\", \"creator\": \"Buster Keaton\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://archive.org/download/Cops1922/Cops1922.mp4\", \"format\": \"MPEG4\", \"width\": 640, \"height\": 480, \"filesize\": 206286080, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"640x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.33, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"2\", \"_filename\": \"Buster Keaton's \\uff02Cops\\uff02 (1922) [Cops1922].mp4\", \"filename\": \"Buster Keaton's \\uff02Cops\\uff02 (1922) [Cops1922].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "best format sorted by source",
+   "url": "https://archive.org/details/Cops1922",
+   "args": [
+    "--print",
+    "%(format_id)s|%(format)s|%(format_note)s"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "Cops1922",
+       "title": "Buster Keaton's \"Cops\" (1922)",
+       "description": "<p>Silent short film.</p><br />Directed by <b>Buster Keaton</b> &amp; Edward F. Cline.",
+       "creator": "Buster Keaton",
+       "uploader": "yorkmba99@hotmail.com",
+       "publicdate": "2004-05-18 23:51:41",
+       "addeddate": "2004-05-18 23:51:41",
+       "date": "1922-03-11",
+       "year": "1922",
+       "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+       "venue": "Hollywood"
+      },
+      "files": [
+       {
+        "name": "Cops1922.mp4",
+        "source": "original",
+        "format": "MPEG4",
+        "size": "206286080",
+        "length": "1084.27",
+        "width": "640",
+        "height": "480",
+        "title": "Cops"
+       },
+       {
+        "name": "Cops1922.ogv",
+        "source": "derivative",
+        "format": "Ogg Video",
+        "original": "Cops1922.mp4",
+        "size": "63553536",
+        "width": "400",
+        "height": "300"
+       },
+       {
+        "name": "Cops1922_512kb.mp4",
+        "source": "derivative",
+        "format": "512Kb MPEG4",
+        "original": "Cops1922.mp4",
+        "size": "69853376",
+        "width": "320",
+        "height": "240"
+       },
+       {
+        "name": "__ia_thumb.jpg",
+        "source": "original",
+        "format": "Item Tile",
+        "size": "9200"
+       },
+       {
+        "name": "Cops1922.thumbs/Cops1922_000001.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4100",
+        "width": "160",
+        "height": "120"
+       },
+       {
+        "name": "Cops1922_000060.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4300",
+        "width": "180",
+        "height": "135"
+       },
+       {
+        "name": "Cops1922.gif",
+        "source": "derivative",
+        "format": "Animated GIF",
+        "original": "Cops1922.mp4",
+        "size": "300000"
+       },
+       {
+        "name": "Cops1922_meta.xml",
+        "source": "metadata",
+        "format": "Metadata"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [
+    "2|MPEG4|original"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "format sort from the command line first",
+   "url": "https://archive.org/details/Cops1922",
+   "args": [
+    "-S",
+    "+size",
+    "--print",
+    "%(format)s|%(filesize)s"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "Cops1922",
+       "title": "Buster Keaton's \"Cops\" (1922)",
+       "description": "<p>Silent short film.</p><br />Directed by <b>Buster Keaton</b> &amp; Edward F. Cline.",
+       "creator": "Buster Keaton",
+       "uploader": "yorkmba99@hotmail.com",
+       "publicdate": "2004-05-18 23:51:41",
+       "addeddate": "2004-05-18 23:51:41",
+       "date": "1922-03-11",
+       "year": "1922",
+       "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+       "venue": "Hollywood"
+      },
+      "files": [
+       {
+        "name": "Cops1922.mp4",
+        "source": "original",
+        "format": "MPEG4",
+        "size": "206286080",
+        "length": "1084.27",
+        "width": "640",
+        "height": "480",
+        "title": "Cops"
+       },
+       {
+        "name": "Cops1922.ogv",
+        "source": "derivative",
+        "format": "Ogg Video",
+        "original": "Cops1922.mp4",
+        "size": "63553536",
+        "width": "400",
+        "height": "300"
+       },
+       {
+        "name": "Cops1922_512kb.mp4",
+        "source": "derivative",
+        "format": "512Kb MPEG4",
+        "original": "Cops1922.mp4",
+        "size": "69853376",
+        "width": "320",
+        "height": "240"
+       },
+       {
+        "name": "__ia_thumb.jpg",
+        "source": "original",
+        "format": "Item Tile",
+        "size": "9200"
+       },
+       {
+        "name": "Cops1922.thumbs/Cops1922_000001.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4100",
+        "width": "160",
+        "height": "120"
+       },
+       {
+        "name": "Cops1922_000060.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4300",
+        "width": "180",
+        "height": "135"
+       },
+       {
+        "name": "Cops1922.gif",
+        "source": "derivative",
+        "format": "Animated GIF",
+        "original": "Cops1922.mp4",
+        "size": "300000"
+       },
+       {
+        "name": "Cops1922_meta.xml",
+        "source": "metadata",
+        "format": "Metadata"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [
+    "Ogg Video|63553536"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "reviews",
+   "url": "https://archive.org/details/Cops1922",
+   "args": [
+    "--print",
+    "%(comments)j|%(comment_count)s"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "Cops1922",
+       "title": "Buster Keaton's \"Cops\" (1922)",
+       "description": "<p>Silent short film.</p><br />Directed by <b>Buster Keaton</b> &amp; Edward F. Cline.",
+       "creator": "Buster Keaton",
+       "uploader": "yorkmba99@hotmail.com",
+       "publicdate": "2004-05-18 23:51:41",
+       "addeddate": "2004-05-18 23:51:41",
+       "date": "1922-03-11",
+       "year": "1922",
+       "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+       "venue": "Hollywood"
+      },
+      "files": [
+       {
+        "name": "Cops1922.mp4",
+        "source": "original",
+        "format": "MPEG4",
+        "size": "206286080",
+        "length": "1084.27",
+        "width": "640",
+        "height": "480",
+        "title": "Cops"
+       },
+       {
+        "name": "Cops1922.ogv",
+        "source": "derivative",
+        "format": "Ogg Video",
+        "original": "Cops1922.mp4",
+        "size": "63553536",
+        "width": "400",
+        "height": "300"
+       },
+       {
+        "name": "Cops1922_512kb.mp4",
+        "source": "derivative",
+        "format": "512Kb MPEG4",
+        "original": "Cops1922.mp4",
+        "size": "69853376",
+        "width": "320",
+        "height": "240"
+       },
+       {
+        "name": "__ia_thumb.jpg",
+        "source": "original",
+        "format": "Item Tile",
+        "size": "9200"
+       },
+       {
+        "name": "Cops1922.thumbs/Cops1922_000001.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4100",
+        "width": "160",
+        "height": "120"
+       },
+       {
+        "name": "Cops1922_000060.jpg",
+        "source": "derivative",
+        "format": "Thumbnail",
+        "original": "Cops1922.mp4",
+        "size": "4300",
+        "width": "180",
+        "height": "135"
+       },
+       {
+        "name": "Cops1922.gif",
+        "source": "derivative",
+        "format": "Animated GIF",
+        "original": "Cops1922.mp4",
+        "size": "300000"
+       },
+       {
+        "name": "Cops1922_meta.xml",
+        "source": "metadata",
+        "format": "Metadata"
+       }
+      ],
+      "reviews": [
+       {
+        "review_id": "501",
+        "reviewer": "filmfan",
+        "reviewtitle": "Great",
+        "reviewbody": "A classic chase.",
+        "createdate": "2010-02-03 04:05:06",
+        "stars": "5"
+       },
+       {
+        "review_id": "502",
+        "reviewer": "critic",
+        "reviewbody": "Fine.",
+        "createdate": "2011-07-08 09:10:11"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [
+    "[{\"id\": \"501\", \"author\": \"filmfan\", \"text\": \"Great\\n\\nA classic chase.\", \"timestamp\": 1265169906, \"parent\": \"root\"}, {\"id\": \"502\", \"author\": \"critic\", \"text\": \"Fine.\", \"timestamp\": 1310116211, \"parent\": \"root\"}]|NA"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "album",
+   "url": "https://archive.org/details/gd1977-05-08.sbd.miller",
+   "args": [
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/gd1977-05-08.sbd.miller",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;New Minglewood Blues&quot;, &quot;orig&quot;: &quot;gd77-05-08d1t01.flac&quot;, &quot;artist&quot;: &quot;Grateful Dead&quot;, &quot;tracks&quot;: []}, {&quot;title&quot;: &quot;Loser&quot;, &quot;orig&quot;: &quot;gd77-05-08d1t02.flac&quot;, &quot;artist&quot;: &quot;Grateful Dead&quot;, &quot;tracks&quot;: []}]\" item-identifier=\"gd1977-05-08.sbd.miller\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/gd1977-05-08.sbd.miller",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "gd1977-05-08.sbd.miller",
+       "title": "Grateful Dead Live at Barton Hall on 1977-05-08",
+       "description": [
+        "Set 1:",
+        "New Minglewood Blues",
+        "<i>Loser</i>"
+       ],
+       "creator": [
+        "Grateful Dead",
+        "",
+        "Jerry Garcia"
+       ],
+       "adder": "ia-uploader",
+       "addeddate": "2005-05-08 12:00:00",
+       "date": "1977-05-08",
+       "venue": "Barton Hall, Cornell University"
+      },
+      "files": [
+       {
+        "name": "gd77-05-08d1t01.flac",
+        "source": "original",
+        "format": "Flac",
+        "size": "41000000",
+        "length": "05:31",
+        "title": "New Minglewood Blues",
+        "track": "01",
+        "album": "1977-05-08 - Barton Hall",
+        "creator": "Grateful Dead"
+       },
+       {
+        "name": "gd77-05-08d1t01.mp3",
+        "source": "derivative",
+        "format": "VBR MP3",
+        "original": "gd77-05-08d1t01.flac",
+        "size": "7000000",
+        "length": "331.2",
+        "title": "New Minglewood Blues",
+        "track": "1"
+       },
+       {
+        "name": "gd77-05-08d1t02.flac",
+        "source": "original",
+        "format": "Flac",
+        "size": "42000000",
+        "length": "6:43.5",
+        "title": "Loser",
+        "track": "2/12",
+        "year": "1977",
+        "description": [
+         "Second",
+         "song"
+        ]
+       },
+       {
+        "name": "gd77-05-08d1t02.ogg",
+        "source": "derivative",
+        "format": "Ogg Vorbis",
+        "original": "gd77-05-08d1t02.flac",
+        "size": "6000000",
+        "private": "true"
+       },
+       {
+        "name": "gd77-05-08d1t03.shn",
+        "source": "original",
+        "format": "Shorten",
+        "size": "30000000",
+        "title": "Unplayable"
+       },
+       {
+        "name": "notes.txt",
+        "source": "original",
+        "format": "Text"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/gd1977-05-08.sbd.miller"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/gd1977-05-08.sbd.miller"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"Grateful Dead Live at Barton Hall on 1977-05-08\", \"description\": \"Set 1: New Minglewood Blues Loser\", \"uploader\": \"ia-uploader\", \"creators\": [\"Grateful Dead\", \"Jerry Garcia\"], \"release_date\": \"19770508\", \"timestamp\": 1115553600, \"location\": \"Barton Hall, Cornell University\", \"id\": \"gd1977-05-08.sbd.miller\", \"webpage_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"_type\": \"playlist\", \"entries\": [{\"formats\": [{\"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t01.mp3\", \"format\": \"VBR MP3\", \"width\": null, \"height\": null, \"filesize\": 7000000, \"protocol\": \"https\", \"source_preference\": -1, \"format_note\": \"derivative\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}, {\"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t01.flac\", \"format\": \"Flac\", \"width\": null, \"height\": null, \"filesize\": 41000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\"}], \"thumbnails\": [], \"artist\": \"Grateful Dead\", \"track\": \"New Minglewood Blues\", \"subtitles\": {}, \"id\": \"gd1977-05-08.sbd.miller/gd77-05-08d1t01.flac\", \"title\": \"New Minglewood Blues\", \"display_id\": \"gd77-05-08d1t01.flac\", \"creators\": [\"Grateful Dead\"], \"duration\": 331, \"track_number\": 1, \"album\": \"1977-05-08 - Barton Hall\", \"_format_sort_fields\": [\"source\"], \"playlist_count\": 2, \"playlist\": \"Grateful Dead Live at Barton Hall on 1977-05-08\", \"playlist_id\": \"gd1977-05-08.sbd.miller\", \"playlist_title\": \"Grateful Dead Live at Barton Hall on 1977-05-08\", \"playlist_uploader\": \"ia-uploader\", \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"n_entries\": 2, \"webpage_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"webpage_url_basename\": \"gd1977-05-08.sbd.miller\", \"webpage_url_domain\": \"archive.org\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"playlist_autonumber\": 1, \"fulltitle\": \"New Minglewood Blues\", \"duration_string\": \"5:31\", \"release_year\": null, \"artists\": [\"Grateful Dead\"], \"creator\": \"Grateful Dead\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t01.flac\", \"format\": \"Flac\", \"filesize\": 41000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"acodec\": \"flac\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"_filename\": \"New Minglewood Blues [gd1977-05-08.sbd.miller\\u29f8gd77-05-08d1t01.flac].flac\", \"filename\": \"New Minglewood Blues [gd1977-05-08.sbd.miller\\u29f8gd77-05-08d1t01.flac].flac\", \"__write_download_archive\": false}], \"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t01.flac\", \"format\": \"Flac\", \"width\": null, \"height\": null, \"filesize\": 41000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\"}, {\"formats\": [{\"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"format\": \"Flac\", \"width\": null, \"height\": null, \"filesize\": 42000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}], \"thumbnails\": [], \"artist\": \"Grateful Dead\", \"track\": \"Loser\", \"subtitles\": {}, \"id\": \"gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"title\": \"Loser\", \"display_id\": \"gd77-05-08d1t02.flac\", \"description\": \"Second song\", \"duration\": 403.5, \"release_year\": 1977, \"_format_sort_fields\": [\"source\"], \"playlist_count\": 2, \"playlist\": \"Grateful Dead Live at Barton Hall on 1977-05-08\", \"playlist_id\": \"gd1977-05-08.sbd.miller\", \"playlist_title\": \"Grateful Dead Live at Barton Hall on 1977-05-08\", \"playlist_uploader\": \"ia-uploader\", \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"n_entries\": 2, \"webpage_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"webpage_url_basename\": \"gd1977-05-08.sbd.miller\", \"webpage_url_domain\": \"archive.org\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"playlist_autonumber\": 2, \"fulltitle\": \"Loser\", \"duration_string\": \"6:43\", \"artists\": [\"Grateful Dead\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"format\": \"Flac\", \"filesize\": 42000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"acodec\": \"flac\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"_filename\": \"Loser [gd1977-05-08.sbd.miller\\u29f8gd77-05-08d1t02.flac].flac\", \"filename\": \"Loser [gd1977-05-08.sbd.miller\\u29f8gd77-05-08d1t02.flac].flac\", \"__write_download_archive\": false}], \"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"format\": \"Flac\", \"width\": null, \"height\": null, \"filesize\": 42000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}], \"original_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"webpage_url_basename\": \"gd1977-05-08.sbd.miller\", \"webpage_url_domain\": \"archive.org\", \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"upload_date\": \"20050508\", \"release_year\": 1977, \"creator\": \"Grateful Dead, Jerry Garcia\", \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "album track",
+   "url": "https://archive.org/details/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac",
+   "responses": [
+    {
+     "url": "https://archive.org/embed/gd1977-05-08.sbd.miller",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;New Minglewood Blues&quot;, &quot;orig&quot;: &quot;gd77-05-08d1t01.flac&quot;, &quot;artist&quot;: &quot;Grateful Dead&quot;, &quot;tracks&quot;: []}, {&quot;title&quot;: &quot;Loser&quot;, &quot;orig&quot;: &quot;gd77-05-08d1t02.flac&quot;, &quot;artist&quot;: &quot;Grateful Dead&quot;, &quot;tracks&quot;: []}]\" item-identifier=\"gd1977-05-08.sbd.miller\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/gd1977-05-08.sbd.miller",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "gd1977-05-08.sbd.miller",
+       "title": "Grateful Dead Live at Barton Hall on 1977-05-08",
+       "description": [
+        "Set 1:",
+        "New Minglewood Blues",
+        "<i>Loser</i>"
+       ],
+       "creator": [
+        "Grateful Dead",
+        "",
+        "Jerry Garcia"
+       ],
+       "adder": "ia-uploader",
+       "addeddate": "2005-05-08 12:00:00",
+       "date": "1977-05-08",
+       "venue": "Barton Hall, Cornell University"
+      },
+      "files": [
+       {
+        "name": "gd77-05-08d1t01.flac",
+        "source": "original",
+        "format": "Flac",
+        "size": "41000000",
+        "length": "05:31",
+        "title": "New Minglewood Blues",
+        "track": "01",
+        "album": "1977-05-08 - Barton Hall",
+        "creator": "Grateful Dead"
+       },
+       {
+        "name": "gd77-05-08d1t01.mp3",
+        "source": "derivative",
+        "format": "VBR MP3",
+        "original": "gd77-05-08d1t01.flac",
+        "size": "7000000",
+        "length": "331.2",
+        "title": "New Minglewood Blues",
+        "track": "1"
+       },
+       {
+        "name": "gd77-05-08d1t02.flac",
+        "source": "original",
+        "format": "Flac",
+        "size": "42000000",
+        "length": "6:43.5",
+        "title": "Loser",
+        "track": "2/12",
+        "year": "1977",
+        "description": [
+         "Second",
+         "song"
+        ]
+       },
+       {
+        "name": "gd77-05-08d1t02.ogg",
+        "source": "derivative",
+        "format": "Ogg Vorbis",
+        "original": "gd77-05-08d1t02.flac",
+        "size": "6000000",
+        "private": "true"
+       },
+       {
+        "name": "gd77-05-08d1t03.shn",
+        "source": "original",
+        "format": "Shorten",
+        "size": "30000000",
+        "title": "Unplayable"
+       },
+       {
+        "name": "notes.txt",
+        "source": "original",
+        "format": "Text"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/gd1977-05-08.sbd.miller"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/gd1977-05-08.sbd.miller"
+    }
+   ],
+   "stdout": [
+    "{\"formats\": [{\"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"format\": \"Flac\", \"width\": null, \"height\": null, \"filesize\": 42000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}], \"thumbnails\": [], \"artist\": \"Grateful Dead\", \"track\": \"Loser\", \"subtitles\": {}, \"id\": \"gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"title\": \"Loser\", \"display_id\": \"gd77-05-08d1t02.flac\", \"description\": \"Second song\", \"duration\": 403.5, \"release_year\": 1977, \"_format_sort_fields\": [\"source\"], \"uploader\": \"ia-uploader\", \"creators\": [\"Grateful Dead\", \"Jerry Garcia\"], \"release_date\": \"19770508\", \"timestamp\": 1115553600, \"location\": \"Barton Hall, Cornell University\", \"webpage_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller\", \"original_url\": \"https://archive.org/details/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"webpage_url_basename\": \"gd1977-05-08.sbd.miller\", \"webpage_url_domain\": \"archive.org\", \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Loser\", \"duration_string\": \"6:43\", \"upload_date\": \"20050508\", \"artists\": [\"Grateful Dead\"], \"creator\": \"Grateful Dead, Jerry Garcia\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://archive.org/download/gd1977-05-08.sbd.miller/gd77-05-08d1t02.flac\", \"format\": \"Flac\", \"width\": null, \"height\": null, \"filesize\": 42000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"flac\", \"video_ext\": \"flac\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"_filename\": \"Loser [gd1977-05-08.sbd.miller\\u29f8gd77-05-08d1t02.flac].flac\", \"filename\": \"Loser [gd1977-05-08.sbd.miller\\u29f8gd77-05-08d1t02.flac].flac\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "album track quoted",
+   "url": "https://archive.org/details/gd1977-05-08.sbd.miller%2Fgd77-05-08d1t01.flac",
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(track)s|%(track_number)s|%(artists)j|%(creator)s"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/gd1977-05-08.sbd.miller",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;New Minglewood Blues&quot;, &quot;orig&quot;: &quot;gd77-05-08d1t01.flac&quot;, &quot;artist&quot;: &quot;Grateful Dead&quot;, &quot;tracks&quot;: []}, {&quot;title&quot;: &quot;Loser&quot;, &quot;orig&quot;: &quot;gd77-05-08d1t02.flac&quot;, &quot;artist&quot;: &quot;Grateful Dead&quot;, &quot;tracks&quot;: []}]\" item-identifier=\"gd1977-05-08.sbd.miller\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/gd1977-05-08.sbd.miller",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "gd1977-05-08.sbd.miller",
+       "title": "Grateful Dead Live at Barton Hall on 1977-05-08",
+       "description": [
+        "Set 1:",
+        "New Minglewood Blues",
+        "<i>Loser</i>"
+       ],
+       "creator": [
+        "Grateful Dead",
+        "",
+        "Jerry Garcia"
+       ],
+       "adder": "ia-uploader",
+       "addeddate": "2005-05-08 12:00:00",
+       "date": "1977-05-08",
+       "venue": "Barton Hall, Cornell University"
+      },
+      "files": [
+       {
+        "name": "gd77-05-08d1t01.flac",
+        "source": "original",
+        "format": "Flac",
+        "size": "41000000",
+        "length": "05:31",
+        "title": "New Minglewood Blues",
+        "track": "01",
+        "album": "1977-05-08 - Barton Hall",
+        "creator": "Grateful Dead"
+       },
+       {
+        "name": "gd77-05-08d1t01.mp3",
+        "source": "derivative",
+        "format": "VBR MP3",
+        "original": "gd77-05-08d1t01.flac",
+        "size": "7000000",
+        "length": "331.2",
+        "title": "New Minglewood Blues",
+        "track": "1"
+       },
+       {
+        "name": "gd77-05-08d1t02.flac",
+        "source": "original",
+        "format": "Flac",
+        "size": "42000000",
+        "length": "6:43.5",
+        "title": "Loser",
+        "track": "2/12",
+        "year": "1977",
+        "description": [
+         "Second",
+         "song"
+        ]
+       },
+       {
+        "name": "gd77-05-08d1t02.ogg",
+        "source": "derivative",
+        "format": "Ogg Vorbis",
+        "original": "gd77-05-08d1t02.flac",
+        "size": "6000000",
+        "private": "true"
+       },
+       {
+        "name": "gd77-05-08d1t03.shn",
+        "source": "original",
+        "format": "Shorten",
+        "size": "30000000",
+        "title": "Unplayable"
+       },
+       {
+        "name": "notes.txt",
+        "source": "original",
+        "format": "Text"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/gd1977-05-08.sbd.miller"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/gd1977-05-08.sbd.miller"
+    }
+   ],
+   "stdout": [
+    "gd1977-05-08.sbd.miller/gd77-05-08d1t01.flac|New Minglewood Blues|New Minglewood Blues|1|[\"Grateful Dead\"]|Grateful Dead"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "untitled item",
+   "url": "https://archive.org/details/one-track-item",
+   "responses": [
+    {
+     "url": "https://archive.org/embed/one-track-item",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Song Title&quot;, &quot;orig&quot;: &quot;Song Title.mp3&quot;, &quot;tracks&quot;: []}]\" item-identifier=\"one-track-item\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/one-track-item",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "one-track-item",
+       "title": "",
+       "mediatype": "audio",
+       "publicdate": "2019-01-02T03:04:05Z"
+      },
+      "files": [
+       {
+        "name": "Song Title.mp3",
+        "source": "original",
+        "format": "VBR MP3",
+        "size": "3000000",
+        "length": "2:05"
+       },
+       {
+        "name": "Song Title_spectrogram.png",
+        "source": "derivative",
+        "format": "Spectrogram",
+        "original": "Song Title.mp3"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/one-track-item"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/one-track-item"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"Song Title.mp3\", \"timestamp\": 1546398245, \"id\": \"one-track-item\", \"webpage_url\": \"https://archive.org/details/one-track-item\", \"formats\": [{\"url\": \"https://archive.org/download/one-track-item/Song%20Title.mp3\", \"format\": \"VBR MP3\", \"width\": null, \"height\": null, \"filesize\": 3000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\"}], \"thumbnails\": [], \"track\": \"Song Title\", \"subtitles\": {}, \"display_id\": \"Song Title.mp3\", \"duration\": 125, \"_format_sort_fields\": [\"source\"], \"original_url\": \"https://archive.org/details/one-track-item\", \"webpage_url_basename\": \"one-track-item\", \"webpage_url_domain\": \"archive.org\", \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Song Title.mp3\", \"duration_string\": \"2:05\", \"upload_date\": \"20190102\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://archive.org/download/one-track-item/Song%20Title.mp3\", \"format\": \"VBR MP3\", \"width\": null, \"height\": null, \"filesize\": 3000000, \"protocol\": \"https\", \"source_preference\": 0, \"format_note\": \"original\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"_filename\": \"Song Title.mp3 [one-track-item].mp3\", \"filename\": \"Song Title.mp3 [one-track-item].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "no tracks",
+   "url": "https://archive.org/details/texts-item",
+   "args": [
+    "-J"
+   ],
+   "responses": [
+    {
+     "url": "https://archive.org/embed/texts-item",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[]\" item-identifier=\"texts-item\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/texts-item",
+     "json": {
+      "created": 1700000000,
+      "metadata": {
+       "identifier": "texts-item",
+       "title": "A book",
+       "mediatype": "texts"
+      },
+      "files": [
+       {
+        "name": "book.pdf",
+        "format": "Text PDF"
+       }
+      ]
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/texts-item"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/texts-item"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"A book\", \"id\": \"texts-item\", \"webpage_url\": \"https://archive.org/details/texts-item\", \"_type\": \"playlist\", \"entries\": [], \"original_url\": \"https://archive.org/details/texts-item\", \"webpage_url_basename\": \"texts-item\", \"webpage_url_domain\": \"archive.org\", \"extractor\": \"archive.org\", \"extractor_key\": \"ArchiveOrg\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "archiveorg",
+   "name": "missing item",
+   "url": "https://archive.org/details/no-such-item",
+   "responses": [
+    {
+     "url": "https://archive.org/embed/no-such-item",
+     "body": "<html>Item not found</html>",
+     "status": 404
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/no-such-item"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [archive.org] no-such-item: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "archiveorg",
+   "name": "metadata refused",
+   "url": "https://archive.org/details/Cops1922",
+   "responses": [
+    {
+     "url": "https://archive.org/embed/Cops1922",
+     "body": "<!DOCTYPE html><html><head><title>Internet Archive</title></head><body><div id=\"theatre\"><play-av class=\"js-play-av\" playlist=\"[{&quot;title&quot;: &quot;Cops&quot;, &quot;orig&quot;: &quot;Cops1922.mp4&quot;, &quot;image&quot;: &quot;/download/Cops1922/__ia_thumb.jpg&quot;, &quot;duration&quot;: &quot;1084.27&quot;, &quot;sources&quot;: [{&quot;file&quot;: &quot;/download/Cops1922/Cops1922.mp4&quot;, &quot;type&quot;: &quot;mp4&quot;}], &quot;tracks&quot;: []}]\" item-identifier=\"Cops1922\"></play-av></div></body></html>"
+    },
+    {
+     "url": "https://archive.org/metadata/Cops1922",
+     "json": {
+      "error": "nope"
+     },
+     "status": 503
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://archive.org/embed/Cops1922"
+    },
+    {
+     "method": "GET",
+     "url": "https://archive.org/metadata/Cops1922"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [archive.org] Cops1922: Unable to download JSON metadata: HTTP Error 503: Service Unavailable (caused by <HTTPError 503: Service Unavailable>)"
+   ]
+  },
+  {
    "site": "bandcamp",
    "name": "track",
    "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",

@@ -463,7 +463,13 @@ void write_thumbnails(Value &info, const std::string &filename, const ExtraFiles
         if (thumb_ext.empty()) thumb_ext = url_determine_ext(url, "jpg");
         std::string id = string_of(t.find("id"));
         if (const Value *idv = t.find("id"); idv && idv->type() == Value::Type::Null) id = "None";
-        if (multiple) thumb_ext = id + "." + thumb_ext;
+        /* yt-dlp puts the id into the file name as it is; a slash in it would name another folder. */
+        std::string id_part = id;
+        for (char &ch : id_part) {
+            if (ch == '/' || ch == '\\') ch = '_';
+        }
+        if (id_part == "." || id_part == "..") id_part = "_";
+        if (multiple) thumb_ext = id_part + "." + thumb_ext;
         std::string display = label + " thumbnail " + id;
         std::string thumb_filename = replace_ext(filename, thumb_ext, ext);
         std::string thumb_final = replace_ext(base, thumb_ext, ext);

@@ -286,6 +286,7 @@ struct MediaCandidate {
     unsigned long long filesize = 0;
     unsigned long long filesize_approx = 0;
     std::optional<std::string> format_note;
+    std::optional<std::string> format_text; /* yt-dlp's "format", when the adapter gives one; otherwise "<id> - <resolution>". */
     std::optional<std::string> language;
     /* Added for format sorting (yt-dlp's names). */
     std::optional<double> preference;
