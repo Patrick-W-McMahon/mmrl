@@ -78,6 +78,8 @@ int fail(lua_State *L, mmrl_status status, const char *message) {
 }  // namespace
 
 DiscoverContext *discover_context_of(lua_State *L) { return runtime_of(L)->context; }
+int adapter_fail(lua_State *L, mmrl_status status, const char *message) { return fail(L, status, message); }
+void push_lua_null(lua_State *L) { lua_pushlightuserdata(L, &kNullSentinel); }
 
 bool is_valid_utf8(std::string_view s) {
     std::size_t i = 0;
@@ -971,6 +973,7 @@ void open_sandbox(lua_State *L) {
         {nullptr, nullptr},
     };
     luaL_newlib(L, host);
+    register_regex(L);
     lua_pushlightuserdata(L, &kNullSentinel);
     lua_setfield(L, -2, "null");
     lua_setglobal(L, "mmrl");

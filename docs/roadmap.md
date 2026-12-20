@@ -398,7 +398,21 @@ Known differences from yt-dlp:
 - Lua tables do not keep the order of a JSON object, so an adapter that lists a site's files sorts them by name.
 - mmrl reads an unknown codec as yt-dlp does but does not print yt-dlp's "Unknown codec" warning.
 
+#### 9b. Python's regular expressions for adapters (done)
+
+- yt-dlp's extractors find what they need in pages with Python's `re`. Adapters now get the same language through `mmrl.re_search`, `re_match`, `re_fullmatch`, `re_findall`, `re_gmatch`, `re_sub`, `re_split` and `re_escape`, so a pattern can be copied from an extractor as it is. See [Regular expressions](lua-adapters.md#regular-expressions).
+- The engine is mmrl's own (`src/regex.cpp`): Python's syntax and error messages, lookbehind, backreferences, atomic groups, possessive repeats, conditionals and inline flags, matched a code point at a time with Python's Unicode classes and case matching. It keeps its own stack, so a long page cannot overflow the program's stack, and a step limit ends a pattern that would take too long.
+- Checked against Python 3.13's `re` on 6,178 cases, handwritten and generated (`tests/tools/gen_regex_vectors.py`): which patterns are refused and why, every match `finditer` finds with all its groups, `match`, `fullmatch` and `sub`. All match.
+
+Known differences from Python's `re`:
+
+- `\N{name}` escapes are refused.
+- A match past 50 million steps, or 8 million saved places to go back to, ends with `MMRL_ERR_LIMIT`; a repeat count above 100,000 is refused.
+- The Unicode tables are those of Python 3.13 whatever Python yt-dlp runs on.
+
 #### Still to come in milestone 9
+
+- Give adapters yt-dlp's page helpers built on these regular expressions: Open Graph and meta tags, JSON in pages, dates and counts.
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
 - Release builds of the library and CLI, and a signed adapter bundle that can update without a new library release.

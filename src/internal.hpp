@@ -229,6 +229,13 @@ bool codec_char(char c);
 /* The DiscoverContext of the adapter call running in L, or nullptr (adapter.cpp). */
 DiscoverContext *discover_context_of(lua_State *L);
 
+/* Raises a Lua error that the adapter call reports with status (adapter.cpp). */
+int adapter_fail(lua_State *L, mmrl_status status, const char *message);
+/* Pushes mmrl.null (adapter.cpp). */
+void push_lua_null(lua_State *L);
+/* Adds mmrl.re_search and the other regular expression functions to the table on top of L's stack (regex_lua.cpp). */
+void register_regex(lua_State *L);
+
 /* The manifest helpers: push a list of media tables and a subtitles table (manifest_lua.cpp). */
 void push_manifest_media(lua_State *L, const ManifestResult &result, DiscoverContext *context);
 

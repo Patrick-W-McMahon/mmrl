@@ -251,6 +251,36 @@ DRM-protected formats come back with `has_drm = true`. They are listed but never
 
 Adapters never open network connections. `mmrl.fetch` checks the URL and the options, then asks the host's fetch callback, or the built-in transport, to make the request. URLs with credentials (`user:password@`) are refused, the fragment is never sent, and bytes outside printable ASCII are percent-encoded.
 
+### Regular expressions
+
+yt-dlp's site code finds what it needs in pages with Python's `re`, so adapters get the same language: named groups, backreferences, lookahead and lookbehind, atomic groups, possessive repeats, conditionals and inline flags, matched a character at a time as Python matches `str` patterns. A pattern and its matches can be copied from a yt-dlp extractor as they are. Lua's own `string.find` patterns still work too.
+
+| Function | Returns |
+| --- | --- |
+| `mmrl.re_search(pattern, text [, flags [, init]])` | A match table, then where the match starts and ends in `text`, as `string.find` gives them; or `nil`. As `re.search`. |
+| `mmrl.re_match(pattern, text [, flags [, init]])` | The same, for a match that starts at `init` (`re.match`). |
+| `mmrl.re_fullmatch(pattern, text [, flags [, init]])` | The same, for a match from `init` to the end of the text (`re.fullmatch`). |
+| `mmrl.re_findall(pattern, text [, flags])` | A list as `re.findall` gives it: the whole matches, the text of the one group, or a list of the groups' texts, with `""` for a group that took no part. |
+| `mmrl.re_gmatch(pattern, text [, flags])` | An iterator over the matches, as `re.finditer`, for `for m, s, e in mmrl.re_gmatch(...)`. |
+| `mmrl.re_sub(pattern, repl, text [, count [, flags]])` | The new text and the number of replacements, as `re.subn`. `repl` is a template with `\1`, `\g<1>` and `\g<name>`, or a function that takes a match table and returns a string. A `count` of 0 replaces every match. |
+| `mmrl.re_split(pattern, text [, maxsplit [, flags]])` | A list as `re.split` gives it, with `mmrl.null` for a group that took no part. |
+| `mmrl.re_escape(text)` | `text` with every character that means something in a pattern escaped, as `re.escape`. |
+
+A match table holds the whole match at `[0]`, each group at its number and each named group under its name. A group that took no part in the match is left out, so it reads as `nil`, where Python gives `None`. `flags` is a string of letters: `a` (`re.ASCII`), `i` (`re.IGNORECASE`), `m` (`re.MULTILINE`), `s` (`re.DOTALL`), `u` (`re.UNICODE`) and `x` (`re.VERBOSE`); inline flags such as `(?i)` work too. Positions are byte positions, as everywhere in Lua, so `init` and the start and end count from 1 and the end is inclusive; a match never starts or ends inside a UTF-8 character.
+
+```lua
+local m = mmrl.re_search([[<meta[^>]+property=(["'])og:title\1[^>]+content=(["'])(?P<content>.+?)\2]], page)
+local title = m and mmrl.html_unescape(m.content)
+local data = mmrl.json_decode(mmrl.re_search([[(?s)window\.__DATA__\s*=\s*({.+?})\s*;?\s*</script>]], page)[1])
+```
+
+A pattern Python refuses raises an error with Python's own reason, such as `mmrl.re_search: multiple repeat at position 2`. Matching is checked against Python 3.13's `re` (`tests/tools/gen_regex_vectors.py`). Where it differs:
+
+- `\N{name}` escapes are refused, as mmrl carries no table of Unicode character names. Write the character itself, or `\u` and `\U` escapes.
+- A match that takes more than 50 million steps, or has to remember more than 8 million places to go back to, ends the call with `MMRL_ERR_LIMIT` instead of running on. Python would keep going.
+- A repeat count above 100,000, such as `a{200000}`, or a pattern that grows past half a million instructions once its counted repeats are written out, is refused. Python allows counts up to about four billion.
+- Case-insensitive matching and `\d`, `\w` and `\s` follow the Unicode data of Python 3.13 (Unicode 15.1), whatever Python yt-dlp runs on.
+
 ### Fetch options
 
 | Option | Type | Meaning |
@@ -286,6 +316,7 @@ Each adapter runs in its own Lua state. These limits are set by the host (see [G
 - Memory per adapter state.
 - Lua VM instructions per call. Once the limit is reached, every further instruction raises an error, so wrapping a loop in `pcall` does not get around it.
 - Fetches per discovery, and bytes per response.
+- Steps per regular expression match (see [Regular expressions](#regular-expressions)).
 
 Reaching any of them ends the call with `MMRL_ERR_LIMIT`. The limits protect the host from an adapter bug or an unexpectedly large page; they are not a reason to load adapters you do not trust.
 

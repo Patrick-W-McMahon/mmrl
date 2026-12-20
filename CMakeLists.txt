@@ -77,6 +77,8 @@ set(MMRL_SOURCES
     src/postprocessors.cpp
     src/dfxp.cpp
     src/pyregex.cpp
+    src/regex.cpp
+    src/regex_lua.cpp
     src/metadata.cpp
     src/chapters.cpp
     src/postprocess.cpp
@@ -242,6 +244,16 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_netrc_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_netrc_test COMMAND mmrl_netrc_test)
+
+    # Regular expressions are checked against what Python's re does with the same patterns.
+    add_executable(mmrl_regex_test tests/regex_test.cpp src/regex.cpp src/json_read.cpp src/json_write.cpp)
+    target_include_directories(mmrl_regex_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_features(mmrl_regex_test PRIVATE cxx_std_17)
+    target_compile_definitions(mmrl_regex_test PRIVATE MMRL_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+    if(MSVC)
+        target_compile_options(mmrl_regex_test PRIVATE /EHsc /utf-8 /bigobj)
+    endif()
+    add_test(NAME mmrl_regex_test COMMAND mmrl_regex_test)
 
     # The SQLite reader is checked against files Python's sqlite3 wrote and what it reads back.
     add_executable(mmrl_sqlite_test tests/sqlite_test.cpp src/sqlite.cpp src/url.cpp src/outtmpl.cpp src/json_write.cpp src/json_read.cpp)
