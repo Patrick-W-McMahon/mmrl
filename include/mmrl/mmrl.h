@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 23u
+#define MMRL_ABI_VERSION 24u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -159,6 +159,12 @@ typedef struct mmrl_config {
     /* Added in ABI 23. */
     int enable_file_urls; /* Nonzero: file: URLs are read from local files, as --enable-file-urls. Off, they fail.
                              data: URLs are always read, with any transport or fetch callback. */
+
+    /* Added in ABI 24. */
+    int ignore_no_formats_error; /* Nonzero: when an adapter finds a video without media (a post whose video is
+                                    still processing, for example), it warns and returns the video instead of
+                                    failing with MMRL_ERR_NO_MEDIA, as yt-dlp's --ignore-no-formats-error. Such a
+                                    video is a result only with keep_videos_without_media. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

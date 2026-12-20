@@ -13,7 +13,7 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
+The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `initialize`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
 
 ```lua
 return {
@@ -65,7 +65,7 @@ An adapter function returns `nil` for "nothing here", or a table whose `type` sa
 | `"playlist"` | A list of entries: a playlist, a channel, search results. | `entries`, a list of videos and `"url"` entries |
 | `"url"` | "The media is over there": an embedded player, a short link, a playlist item. | `url` |
 
-At the top level, MMRL follows a `"url"` result: it discovers that page with the adapter that handles it (or generic discovery), up to three pages deep, and refuses a URL that points back to a page already visited. Inside a playlist, `"url"` entries stay as they are and the host discovers the ones it wants. An entry's `ie_key` in the JSON is the adapter that would handle its URL; a `"url"` result may name one with `ie = "Bandcamp"` (an adapter's name), or set `ie = false` for none, as yt-dlp's `url_result` without an extractor.
+At the top level, MMRL follows a `"url"` result: it discovers that page with the adapter that handles it (or generic discovery), up to three pages deep, and refuses a URL that points back to a page already visited. Inside a playlist, `"url"` entries stay as they are and the host discovers the ones it wants. A top-level `"url"` result with `transparent = true` is yt-dlp's `url_transparent`: the page it points to is discovered as usual, then the fields this result sets go over that page's, except `id` (kept unless the result sets `section_start` or `section_end`), and `webpage_url` stays this page's. A post on a forum that links to a video elsewhere uses it to keep its own title and counts. An entry's `ie_key` in the JSON is the adapter that would handle its URL; a `"url"` result may name one with `ie = "Bandcamp"` (an adapter's name), or set `ie = false` for none, as yt-dlp's `url_result` without an extractor.
 
 An adapter's playlist with no entries is a result, as in yt-dlp; only generic discovery's empty playlist counts as finding no media.
 
@@ -95,7 +95,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `availability` | `"private"`, `"premium_only"`, `"subscriber_only"`, `"needs_auth"`, `"unlisted"` or `"public"` |
 | `tags`, `categories`, `cast` | List of text |
 | `artists`, `album_artists`, `composers`, `creators`, `genres` | List of text. As yt-dlp does, MMRL fills each from its one-value field (`artist = "A, B"` gives `artists = {"A", "B"}`) and the other way round, when only one is given. |
-| `thumbnails` | List of `{ url, id, width, height, preference }`; only `url` is required. MMRL sets `thumbnail` to the best one when it is missing. |
+| `thumbnails` | List of `{ url, id, width, height, preference, http_headers }`; only `url` is required. `http_headers` are the headers a request for the picture needs, as for a format. MMRL sets `thumbnail` to the best one when it is missing. |
 | `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
 | `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required |
 | `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
@@ -137,6 +137,7 @@ Each entry in `media`:
 | `fragments` | list, optional | For `"dash"`, `"hls"` and `"ism"`: the pieces to download in order, each `{ url = ... }` or `{ path = ... }` with an optional `duration` in seconds. The manifest helpers fill this in for you. |
 | `fragment_base_url` | string, optional | What fragment `path`s are resolved against. Required when any fragment uses `path`. |
 | `container` | string, optional | yt-dlp's container hint, such as `"mp4_dash"` or `"webm_dash"` |
+| `manifest_stream_number`, `is_dash_periods` | integer, boolean, optional | As yt-dlp's DASH formats have them; `mmrl.mpd_formats` sets both. |
 | `http_headers` | table, optional | Headers this format's media needs, name to value, such as `{ Referer = page_url }`. They go over the host's headers for every download of the format. The same rules as `mmrl.fetch` headers apply, and `Cookie` is refused: the cookies a site sets are kept and sent by MMRL. |
 
 A video can have `http_headers` too, in the same form: a format with none of its own takes the video's, as in yt-dlp.
@@ -217,6 +218,8 @@ return {
 
 `tests/fixtures/cli_site/localmembers.lua` is a complete example, with a two-factor code and a video password.
 
+An adapter may also have an `initialize(url)` function, yt-dlp's `_real_initialize`, for setting up a session that needs no account: MMRL calls it once per instance, after the login, before the adapter's first discovery, with that discovery's URL. It can fetch, read and set cookies and warn; an error in it ends that discovery, and the next one calls it again. `adapters/reddit.lua` uses it to get the cookie Reddit's API asks for.
+
 ### Search
 
 An adapter that can search sets `search_prefix` (2 to 32 lowercase letters or `_`, unique across the directory, and not a prefix of another adapter's) and a `search` function. A host asks for `"<prefix>:<query>"` (one result), `"<prefix>10:<query>"` (ten) or `"<prefix>all:<query>"`, as with yt-dlp's `ytsearch`. MMRL calls `search(query, limit)`, where `limit` is the count asked for or `nil` for "all", and expects a playlist. For a count, MMRL keeps calling `page` until it has enough entries, then trims the list; for "all", the host pages with `mmrl_discover_more`. Searches return `"url"` entries in most adapters, so that each result is discovered only if the host wants it.
@@ -239,8 +242,12 @@ MMRL adds a global `mmrl` table:
 | `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. |
 | `mmrl.ism_formats(text, url [, options])` | The same for a Smooth Streaming manifest. |
 | `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
-| `mmrl.warn(text [, video_id [, options]])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. With `{ report = true }`, the warning ends with the request to report the issue, as yt-dlp's warnings for something an extractor expected to find. |
+| `mmrl.warn(text [, video_id [, options]])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. With `{ report = true }`, the warning ends with the request to report the issue, as yt-dlp's warnings for something an extractor expected to find. With `{ once = true }`, the same warning shows only once in a discovery, as yt-dlp's `only_once`. |
 | `mmrl.keys(t)` | The keys of `t` in order: for a table from `json_decode`, the order of the JSON object, as a Python dict keeps it; then whole-number keys in order, then the other string keys sorted. For walking a decoded object as a yt-dlp extractor walks its dict. |
+| `mmrl.json_encode(value)` | Python's `json.dumps(value)` with its defaults: `", "` and `": "` between items, ASCII only. A table from `json_decode` keeps its order and its kind (an empty object stays `{}`); other tables are arrays when their keys are exactly 1 to n, objects otherwise. `mmrl.null` is `null`. |
+| `mmrl.get_cookies(url)` | Cookie name to value for the cookies a request to `url` would send, as yt-dlp's `_get_cookies`: the host's cookies and the ones sites have set. |
+| `mmrl.set_cookie(domain, name, value [, options])` | yt-dlp's `_set_cookie`: a cookie for `domain` (a leading `.` for its subdomains too) that later requests send. `options` takes `path` (`"/"` by default), `secure` and `expire_time`. |
+| `mmrl.raise_no_formats(text [, video_id])` | yt-dlp's `raise_no_formats`: stops the discovery with `[name] video_id: text` as a video without media, unless the host ignores that error (`--ignore-no-formats-error`); then it only warns, and the adapter goes on to return the video with an empty `media` list. |
 | `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
 | `mmrl.fail(text [, video_id [, options]])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. With `{ expected = false }`, the error ends with yt-dlp's note asking for a bug report, pointing to mmrl's issue tracker: for a page the adapter cannot read. |
 | `mmrl.login_info([machine])` | The username and password for `machine` (the adapter's `netrc_machine` by default), worked out as for `login`, or `nil`. |
@@ -330,6 +337,7 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.update_url(url, options)` | `update_url`: `options` takes `query_update` and `safe` as above, and `scheme`, `netloc`, `path`, `params`, `query` and `fragment` to replace. |
 | `mmrl.url_basename(url)`, `mmrl.base_url(url)` | The same names. `base_url` gives `nil` where yt-dlp's raises an error. |
 | `mmrl.sanitize_url(url [, options])`, `mmrl.proto_relative_url(url [, scheme])` | `sanitize_url` (with `scheme`, `"http"` by default) and `_proto_relative_url` (`scheme` with its colon, `"https:"` by default). |
+| `mmrl.truncate_string(s, left [, right])` | `truncate_string`: `s` cut to `left` characters, ending in `...`, with the last `right` characters kept. Counts characters, not bytes. |
 | `mmrl.str_or_none(v [, default])` | `str_or_none`: numbers and booleans as Python writes them. |
 | `mmrl.join_nonempty(values [, options])` | `join_nonempty(*values)`: `values` is a list, which may have holes where a value is `nil`. Empty text, 0, `false`, `nil`, `mmrl.null` and empty tables are left out. `options` takes `delim` (`"-"`). |
 | `mmrl.format_field(obj, field, template [, options])` | `format_field`: `field` is a key, or a list of keys or key paths tried in turn. `template` takes `%s`, `%d` and `%%`. `options` takes `ignore`, `default` and `func`. |
@@ -373,6 +381,8 @@ The helpers are checked against yt-dlp 2026.12.12 on 5,778 cases, handwritten an
 | `require_ok` | boolean | Fail with `MMRL_ERR_FETCH` ("HTTP 404 from ...") unless the status is 2xx. |
 | `note` | string | With `require_ok`, what yt-dlp's `_download_json` would say failed, such as "Unable to download JSON metadata". A refused status then ends discovery with yt-dlp's text: "[name] id: note: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)". |
 | `video_id` | string | The id that goes before `note` in that message. |
+| `expected_status` | integer or list | Statuses that count as success for `require_ok` and `fatal`, as yt-dlp's `expected_status`, for an API that answers an error as JSON. |
+| `impersonate` | boolean | The request would like browser impersonation. mmrl does not impersonate a browser: it shows yt-dlp's warning for a missing impersonation target (once) and sends the request as usual. |
 | `fatal` | boolean | `false` is yt-dlp's `fatal=False`: a request that fails, or a status that is not 2xx, warns `[name] video_id: note: reason` (`note` is "Unable to download webpage" by default) and `mmrl.fetch` returns `nil`. |
 
 ### Response fields

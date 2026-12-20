@@ -272,6 +272,8 @@ void add_page_fields(Value &info, const std::string &webpage_url) {
     std::optional<Url> parsed = parse_media_url(webpage_url);
     if (!parsed) return;
     std::string path = parsed->path;
+    /* yt-dlp's url_basename: the last part of the path, with slashes at either end ignored. */
+    while (!path.empty() && path.back() == '/') path.pop_back();
     std::size_t slash = path.rfind('/');
     set_if_absent(info, "webpage_url_basename", Value::string(slash == std::string::npos ? path : path.substr(slash + 1)));
     /* yt-dlp's get_domain: the network location, port included, without a leading "www.". */
@@ -308,6 +310,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         result->adapter = ext.ie ? *ext.ie : entry_adapter(*ext.url, instance);
         result->adapter_key = adapter_key(result->adapter, instance);
         result->names_adapter = ext.names_adapter;
+        result->transparent = ext.transparent;
         derive_common(info);
         return result;
     }
@@ -450,6 +453,8 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.manifest_url) f.set("manifest_url", Value::string(*m.manifest_url));
     if (m.fragment_base_url) f.set("fragment_base_url", Value::string(*m.fragment_base_url));
     if (m.container) f.set("container", Value::string(*m.container));
+    if (m.manifest_stream_number) f.set("manifest_stream_number", Value::integer(*m.manifest_stream_number));
+    if (m.is_dash_periods) f.set("is_dash_periods", Value::boolean(true));
 
     /* yt-dlp estimates from tbr after its sorter fills tbr in from vbr and abr (a stream that is not there counts 0). */
     double tbr = m.bitrate_kbps;
@@ -525,6 +530,8 @@ Value to_json_value(const mmrl_result &r) {
 
 }  // namespace
 
+std::string default_id(const std::string &url) { return id_from_url(url); }
+
 std::unique_ptr<mmrl_result> build_result(Extraction &&extraction, const ResultOrigin &origin, const mmrl_instance &instance) {
     return build(std::move(extraction), origin, instance, true);
 }
@@ -554,7 +561,7 @@ Value result_info_json(const mmrl_result &result) {
     if (result.kind != MMRL_RESULT_URL) return ordered_info(result.info);
     /* A playlist entry still to be extracted, as yt-dlp's url_result makes it. */
     Value out = Value::object();
-    out.set("_type", Value::string("url"));
+    out.set("_type", Value::string(result.transparent ? "url_transparent" : "url"));
     out.set("url", Value::string(*result.url));
     if (!result.adapter.empty() && result.names_adapter) out.set("ie_key", Value::string(result.adapter_key.empty() ? extractor_key(result.adapter) : result.adapter_key));
     Value info = ordered_info(result.info);

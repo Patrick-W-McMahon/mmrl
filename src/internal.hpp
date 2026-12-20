@@ -14,6 +14,7 @@
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -200,6 +201,7 @@ struct LogSink {
 /* Lives for one mmrl_discover call. */
 struct DiscoverContext {
     const Fetcher *fetcher = nullptr;
+    bool ignore_no_formats_error = false; /* yt-dlp's ignore_no_formats_error, for mmrl.raise_no_formats. */
     const Limits *limits = nullptr;
     const std::vector<std::unique_ptr<Adapter>> *adapters = nullptr; /* For mmrl.adapter_for. */
     std::size_t fetch_count = 0;
@@ -287,6 +289,8 @@ struct MediaCandidate {
     std::optional<std::string> fragment_base_url;
     std::optional<std::string> container;
     std::optional<long long> format_index; /* HLS: the part of the playlist between discontinuities to download (from 0). */
+    std::optional<long long> manifest_stream_number; /* DASH: which stream of its URL in the manifest (from 0). */
+    bool is_dash_periods = false; /* DASH: the format joins the manifest's periods (yt-dlp's is_dash_periods). */
     std::shared_ptr<const FragmentList> fragments;
     std::shared_ptr<const IsmParams> ism;
     /* Milestone 8d: the format's http_headers, or the video's when the format has none (yt-dlp's
@@ -308,6 +312,7 @@ struct Extraction {
     std::optional<std::string> url;       /* Url only: where the media is. */
     bool names_adapter = true;            /* Url only: false for ie = false, yt-dlp's url_result with no extractor. */
     std::optional<std::string> ie;        /* Url only: the adapter named with ie = "name". */
+    bool transparent = false;             /* Url only: yt-dlp's url_transparent, whose fields go over the page's. */
     std::optional<std::string> next_page; /* Playlist only: token for the adapter's page function. */
 };
 
@@ -369,6 +374,7 @@ public:
         mmrl_status failure = MMRL_OK; /* Set by host code before it raises a Lua error. */
         const Adapter *adapter = nullptr;
         std::optional<std::string> expected_error; /* Set by mmrl.fail: the message as the host shows it. */
+        std::set<std::string> printed_once; /* Warnings shown with { once = true }: yt-dlp's _printed_messages. */
     };
 
 private:
@@ -393,6 +399,7 @@ private:
     int comments_ref_ = -2; /* LUA_NOREF. */
     std::optional<std::string> netrc_machine_;
     int login_ref_ = -2; /* LUA_NOREF. */
+    int initialize_ref_ = -2; /* LUA_NOREF. yt-dlp's _real_initialize. */
     std::mutex init_mu_;
     bool ready_ = false;
 };
@@ -412,6 +419,7 @@ struct mmrl_instance {
     bool ignore_dynamic_mpd = false;
     bool hls_split_discontinuity = false;
     bool keep_videos_without_media = false;
+    bool ignore_no_formats_error = false;
     mmrl::LoginSettings login;
     mmrl::LogSink log;
     std::string last_error;
@@ -422,6 +430,7 @@ struct mmrl_result {
     std::string adapter;                 /* Empty when unknown (a "url" entry no adapter handles). */
     std::string adapter_key;             /* yt-dlp's extractor_key for adapter. */
     bool names_adapter = true;           /* A "url" entry: whether its JSON gives ie_key. */
+    bool transparent = false;            /* A "url" entry that is yt-dlp's url_transparent. */
     bool title_generated = false;        /* "title" is yt-dlp's generic "<adapter> video #<id>", not the adapter's. */
     std::optional<std::string> url;      /* See mmrl_result_url. */
     mmrl::Value info = mmrl::Value::object(); /* Every metadata field, derived ones included. */
@@ -486,6 +495,9 @@ struct mmrl_download {
 namespace mmrl {
 
 /* Where a result came from, for the fields MMRL works out itself. */
+/* yt-dlp's id fallback for a page: the last path segment without its extension, else the host. */
+std::string default_id(const std::string &url);
+
 struct ResultOrigin {
     std::string adapter;                    /* Adapter that returned it. */
     std::string url;                        /* What mmrl_result_url returns at the top level. */

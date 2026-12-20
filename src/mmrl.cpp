@@ -119,6 +119,7 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.hls_split_discontinuity = instance.hls_split_discontinuity;
     context.login = &instance.login;
     context.log = instance.log;
+    context.ignore_no_formats_error = instance.ignore_no_formats_error;
     return context;
 }
 
@@ -243,6 +244,7 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->ignore_dynamic_mpd = config->ignore_dynamic_mpd != 0;
         instance->hls_split_discontinuity = config->hls_split_discontinuity != 0;
         instance->keep_videos_without_media = config->keep_videos_without_media != 0;
+        instance->ignore_no_formats_error = config->ignore_no_formats_error != 0;
         instance->transport.traffic = config->traffic;
         instance->transport.traffic_user_data = config->traffic_user_data;
         instance->transport.verify_certificates = config->no_check_certificate == 0;
@@ -542,6 +544,9 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
         if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s), file: or data: URL or a search");
         std::string page = parsed->str();
         std::set<std::string> visited;
+        /* After a url_transparent result: its fields, which go over what the page over there gives, and its page. */
+        std::optional<mmrl::Value> overlay;
+        std::string overlay_page;
 
         for (int hop = 0;; ++hop) {
             visited.insert(page);
@@ -574,6 +579,18 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
 
             if (ext->type == mmrl::Extraction::Type::Url) {
                 /* An embed or a redirect to another page: discover that page instead. */
+                if (ext->transparent || overlay) {
+                    /* yt-dlp merges the fields: what the earlier transparent result gave wins over this one's. */
+                    mmrl::Value merged = std::move(ext->info);
+                    if (overlay) {
+                        for (const auto &member : overlay->members()) {
+                            if (!member.second.is_null()) merged.set(member.first, member.second);
+                        }
+                    } else {
+                        overlay_page = page;
+                    }
+                    overlay = std::move(merged);
+                }
                 const std::string &next = *ext->url;
                 if (visited.count(next)) {
                     throw mmrl::Error(MMRL_ERR_INVALID_RESULT, "adapter " + match->name() + " points back to " + next);
@@ -591,6 +608,18 @@ mmrl_status mmrl_discover(mmrl_instance *instance, const char *target, mmrl_resu
             origin.url = parsed->str();
             origin.webpage_url = page;
             origin.original_url = parsed->str();
+            if (overlay) {
+                /* yt-dlp's url_transparent: the result keeps its id and extractor unless the transparent result
+                   cut a section, and takes every other field the transparent result gave, its page included. */
+                if (!ext->info.find("id")) ext->info.set("id", mmrl::Value::string(mmrl::default_id(page)));
+                const bool section = overlay->find("section_start") || overlay->find("section_end");
+                for (const auto &member : overlay->members()) {
+                    if (member.second.is_null()) continue;
+                    if (!section && member.first == "id") continue;
+                    ext->info.set(member.first, member.second);
+                }
+                origin.webpage_url = overlay_page;
+            }
             created = mmrl::build_result(std::move(*ext), origin, *instance);
             return;
         }

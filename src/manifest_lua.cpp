@@ -173,6 +173,11 @@ bool push_media(lua_State *L, const ManifestFormat &f, DiscoverContext *context)
         }
     }
     if (auto v = integer_field(fields, "format_index", 0, 1e15)) set_integer(L, "format_index", *v);
+    if (auto v = integer_field(fields, "manifest_stream_number", 0, 1e15)) set_integer(L, "manifest_stream_number", *v);
+    if (const Value *periods = field(fields, "is_dash_periods"); periods && periods->type() == Value::Type::Bool) {
+        lua_pushboolean(L, periods->as_bool() ? 1 : 0);
+        lua_setfield(L, -2, "is_dash_periods");
+    }
     if (auto v = url_field(fields, "manifest_url")) set_string(L, "manifest_url", *v);
     if (auto v = url_field(fields, "fragment_base_url")) set_string(L, "fragment_base_url", *v);
     if (auto container = string_field(fields, "container")) {

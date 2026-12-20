@@ -376,6 +376,7 @@ std::unique_ptr<mmrl_result> check_all_formats(mmrl_instance &instance, const mm
     out->adapter_key = result.adapter_key;
     out->names_adapter = result.names_adapter;
     out->title_generated = result.title_generated;
+    out->transparent = result.transparent;
     out->url = result.url;
     out->info = result.info;
     out->candidates = result.candidates;

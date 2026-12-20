@@ -1272,3 +1272,19 @@ function mmrl.format_field(obj, field, template, options)
     return text
   end))
 end
+
+-- yt-dlp's truncate_string: s cut to `left` characters with "..." at the cut, and the last `right` kept.
+function mmrl.truncate_string(s, left, right)
+  right = right or 0
+  if s == nil or s == null then return s end
+  if type(s) ~= "string" then error("mmrl.truncate_string: s must be text", 2) end
+  if math.type(left) ~= "integer" or left <= 3 or math.type(right) ~= "integer" or right < 0 then
+    error("mmrl.truncate_string: left must be a whole number above 3 and right one of 0 or more", 2)
+  end
+  local n = utf8.len(s)
+  if not n then error("mmrl.truncate_string: s is not UTF-8", 2) end
+  if n <= left + right then return s end
+  local head = s:sub(1, utf8.offset(s, left - 2) - 1)
+  local tail = right > 0 and s:sub(utf8.offset(s, n - right + 1)) or ""
+  return head .. "..." .. tail
+end

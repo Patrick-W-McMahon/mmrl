@@ -17,7 +17,7 @@ SITES = os.path.join(HERE, '..', 'fixtures', 'sites')
 
 # Runs inside yt-dlp's process: YoutubeDL.urlopen answers from the case.
 WRAPPER = r'''
-import io, json, re, sys
+import email.message, io, json, re, sys, urllib.request
 case = json.loads(sys.stdin.read())
 import yt_dlp
 from yt_dlp.YoutubeDL import YoutubeDL
@@ -30,6 +30,16 @@ def body_of(r):
     if 'json' in r:
         return json.dumps(r['json']).encode()
     return r.get('body', '').encode()
+
+class SetCookies:
+    # What CookieJar.extract_cookies reads of a response.
+    def __init__(self, headers):
+        self.message = email.message.Message()
+        for name, value in headers.items():
+            self.message[name] = value
+
+    def info(self):
+        return self.message
 
 def urlopen(self, req):
     if isinstance(req, str):
@@ -51,6 +61,8 @@ def urlopen(self, req):
             if 'json' in r:
                 headers.setdefault('Content-Type', 'application/json')
             resp = Response(io.BytesIO(body_of(r)), url=r.get('final_url', url), headers=headers, status=r.get('status', 200))
+            # Cookies the response sets go into the jar, as yt-dlp's request handlers store them.
+            self.cookiejar.extract_cookies(SetCookies(headers), urllib.request.Request(req.url))
             if not 200 <= resp.status < 300:
                 raise HTTPError(resp)
             return resp

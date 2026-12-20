@@ -453,6 +453,18 @@ Known differences are listed under [Page helpers](lua-adapters.md#page-helpers).
 
 A page that answers with a "Client Challenge" needs browser impersonation, which mmrl does not do; it fails with yt-dlp's own message for that case.
 
+#### 9h. Reddit adapter (done)
+
+- An adapter for Reddit posts, written after yt-dlp's `reddit.py`: video hosted on Reddit with its HLS and DASH formats and subtitles, crossposts, galleries of videos in a text post, and posts that link to another site, which that site's adapter reads with the post's title, counts and thumbnails over it. Private and quarantined subreddits, and an API that will not answer, end with yt-dlp's messages.
+- Adapters gain what Reddit needed: an `initialize` function, cookies (`mmrl.get_cookies`, `mmrl.set_cookie`), `mmrl.json_encode`, `mmrl.raise_no_formats`, `mmrl.truncate_string`, warnings shown once, `expected_status` and `impersonate` for fetches, `transparent` `"url"` results (yt-dlp's `url_transparent`) and thumbnail headers. DASH formats keep yt-dlp's `manifest_stream_number` and `is_dash_periods`, and `webpage_url_basename` ignores a slash at the end of the path, as yt-dlp's does.
+- In the C API (ABI 24): `ignore_no_formats_error` in `mmrl_config`, which the CLI sets for `--ignore-no-formats-error` and `--wait-for-video`. With it, `mmrl.raise_no_formats` warns; without it, the discovery fails.
+- Checked by replay against yt-dlp 2026.12.12 on 14 Reddit cases (`tests/fixtures/sites/reddit.json`). All 51 site cases match. The replay generator now keeps the cookies a recorded response sets, as yt-dlp's request handlers do.
+
+Known differences from yt-dlp:
+
+- yt-dlp sends its fallback session request with browser impersonation. mmrl shows the same warning and sends the request as usual.
+- When neither manifest has subtitles and the host asks for them, yt-dlp checks for `v.redd.it/<id>/wh_ben_en.vtt`. mmrl does not look for that file yet.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

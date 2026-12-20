@@ -1,0 +1,697 @@
+{
+ "cases": [
+  {
+   "name": "video hosted on reddit",
+   "url": "https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/videos/comments/6rrwyj/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "That small heart attack.",
+           "selftext": "",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://v.redd.it/zv89llsvexdz",
+           "preview": {
+            "images": [
+             {
+              "source": {
+               "url": "https://preview.redd.it/zv89llsvexdz.jpg?width=1280&amp;format=pjpg&amp;s=1a",
+               "width": 1280,
+               "height": 720
+              },
+              "resolutions": [
+               {
+                "url": "https://preview.redd.it/zv89llsvexdz.jpg?width=108&amp;crop=smart&amp;s=2b",
+                "width": 108,
+                "height": 60
+               },
+               {
+                "url": "https://preview.redd.it/zv89llsvexdz.jpg?width=216&amp;crop=smart&amp;s=3c",
+                "width": 216,
+                "height": 121
+               }
+              ]
+             }
+            ],
+            "enabled": false
+           },
+           "secure_media": {
+            "reddit_video": {
+             "fallback_url": "https://v.redd.it/zv89llsvexdz/DASH_600_K?source=fallback",
+             "height": 720,
+             "width": 1280,
+             "bitrate_kbps": 2400,
+             "duration": 12,
+             "dash_url": "https://v.redd.it/zv89llsvexdz/DASHPlaylist.mpd?a=1&amp;v=1",
+             "hls_url": "https://v.redd.it/zv89llsvexdz/HLSPlaylist.m3u8?a=1&amp;f=sd&amp;v=1"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://v.redd.it/zv89llsvexdz/HLSPlaylist.m3u8?a=1&f=sd%2CsubsAll&v=1",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1200000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\nHLS_360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\",SUBTITLES=\"subs\"\nHLS_720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://v.redd.it/zv89llsvexdz/DASHPlaylist.mpd?a=1&v=1",
+     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" mediaPresentationDuration=\"PT12.5S\" minBufferTime=\"PT1.5S\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\" type=\"static\">\n <Period duration=\"PT12.5S\">\n  <AdaptationSet segmentAlignment=\"true\" mimeType=\"video/mp4\">\n   <Representation id=\"VIDEO-1\" bandwidth=\"1000000\" codecs=\"avc1.4d401f\" frameRate=\"30\" width=\"1280\" height=\"720\" startWithSAP=\"1\">\n    <BaseURL>DASH_720.mp4</BaseURL>\n   </Representation>\n  </AdaptationSet>\n  <AdaptationSet mimeType=\"audio/mp4\" lang=\"und\">\n   <Representation id=\"AUDIO-1\" bandwidth=\"128000\" codecs=\"mp4a.40.2\" audioSamplingRate=\"48000\">\n    <BaseURL>DASH_AUDIO_128.mp4</BaseURL>\n   </Representation>\n  </AdaptationSet>\n </Period>\n</MPD>\n",
+     "headers": {
+      "Content-Type": "application/dash+xml"
+     }
+    }
+   ]
+  },
+  {
+   "name": "crosspost with fallback manifests",
+   "url": "https://old.reddit.com/r/aww/comments/zz1abc/crossposted/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/aww/comments/zz1abc/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Crossposted from somewhere else",
+           "selftext": "Some **text** here",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": true,
+           "url": "https://v.redd.it/x2s7n5t1fk9a",
+           "preview": null,
+           "crosspost_parent_list": [
+            {
+             "secure_media": null,
+             "media": {
+              "reddit_video": {
+               "fallback_url": "https://v.redd.it/x2s7n5t1fk9a/DASH_480.mp4?source=fallback",
+               "height": 480,
+               "width": 854,
+               "bitrate_kbps": 1200,
+               "duration": 30
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://v.redd.it/x2s7n5t1fk9a/DASHPlaylist.mpd",
+     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" mediaPresentationDuration=\"PT12.5S\" minBufferTime=\"PT1.5S\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\" type=\"static\">\n <Period duration=\"PT12.5S\">\n  <AdaptationSet segmentAlignment=\"true\" mimeType=\"video/mp4\">\n   <Representation id=\"VIDEO-1\" bandwidth=\"1000000\" codecs=\"avc1.4d401f\" frameRate=\"30\" width=\"1280\" height=\"720\" startWithSAP=\"1\">\n    <BaseURL>DASH_720.mp4</BaseURL>\n   </Representation>\n  </AdaptationSet>\n  <AdaptationSet mimeType=\"audio/mp4\" lang=\"und\">\n   <Representation id=\"AUDIO-1\" bandwidth=\"128000\" codecs=\"mp4a.40.2\" audioSamplingRate=\"48000\">\n    <BaseURL>DASH_AUDIO_128.mp4</BaseURL>\n   </Representation>\n  </AdaptationSet>\n </Period>\n</MPD>\n",
+     "headers": {
+      "Content-Type": "application/dash+xml"
+     }
+    }
+   ]
+  },
+  {
+   "name": "link to another site",
+   "url": "https://www.reddit.com/r/soccer/comments/a1b2c3/mikel_oiarzabal/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/soccer/comments/a1b2c3/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol in a game nobody will forget soon",
+           "selftext": "",
+           "created_utc": 1501941939.0,
+           "author": "reddit_user",
+           "subreddit": "soccer",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://streamable.com/dnd1",
+           "preview": {
+            "images": [
+             {
+              "source": {
+               "url": "https://preview.redd.it/streamthumb.jpg?width=1280&amp;format=pjpg&amp;s=1a",
+               "width": 1280,
+               "height": 720
+              },
+              "resolutions": [
+               {
+                "url": "https://preview.redd.it/streamthumb.jpg?width=108&amp;crop=smart&amp;s=2b",
+                "width": 108,
+                "height": 60
+               },
+               {
+                "url": "https://preview.redd.it/streamthumb.jpg?width=216&amp;crop=smart&amp;s=3c",
+                "width": 216,
+                "height": 121
+               }
+              ]
+             }
+            ],
+            "enabled": false
+           },
+           "media": {
+            "type": "streamable.com",
+            "oembed": {}
+           },
+           "secure_media": null
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol",
+      "reddit_title": null,
+      "description": "",
+      "thumbnail_url": "//cdn-cf-east.streamable.com/image/dnd1.jpg?Expires=1&Signature=x",
+      "owner": {
+       "user_name": "teabaker"
+      },
+      "date_added": 1454964157.35115,
+      "duration": 61.516,
+      "plays": 98765,
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4?Expires=1&Signature=a",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       },
+       "mp4-mobile": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4-mobile/dnd1.mp4?Expires=1&Signature=b",
+        "width": 640,
+        "height": 360,
+        "size": 2371234,
+        "framerate": 30,
+        "bitrate": 301234.5,
+        "input_metadata": {
+         "video_codec_name": "h264",
+         "audio_codec_name": "aac"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gallery of videos",
+   "url": "https://www.reddit.com/r/clips/comments/g4ll3r/two_clips/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "_options=%7B%22pref_quarantine_optin%22%3A%20true%7D; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/svc/shreddit/r/clips/comments/g4ll3r?seeker-session=false&render-mode=partial&referer=https%3A%2F%2Fwww.reddit.com%2Fr%2Fclips%2Fcomments%2Fg4ll3r%2Ftwo_clips%2F",
+     "body": "<html></html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000b2; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/clips/comments/g4ll3r/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Two clips",
+           "selftext": "",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://www.reddit.com/r/clips/comments/g4ll3r/two_clips/",
+           "is_gallery": true,
+           "media_metadata": {
+            "abc111": {
+             "status": "valid",
+             "e": "RedditVideo",
+             "id": "abc111",
+             "x": 1280,
+             "y": 720,
+             "hlsUrl": "https://www.reddit.com/media/abc111/HLSPlaylist.m3u8?a=1&amp;v=1",
+             "dashUrl": "https://v.redd.it/link/g4ll3r/asset/abc111/DASHPlaylist.mpd?a=1&amp;v=1"
+            },
+            "img222": {
+             "status": "valid",
+             "e": "Image",
+             "id": "img222",
+             "m": "image/jpg"
+            },
+            "abc333": {
+             "status": "valid",
+             "e": "RedditVideo",
+             "id": "abc333",
+             "x": 640,
+             "y": 360,
+             "hlsUrl": "https://v.redd.it/link/g4ll3r/asset/abc333/HLSPlaylist.m3u8"
+            },
+            "abc444": {
+             "status": "valid",
+             "e": "RedditVideo",
+             "id": "abc444",
+             "dashUrl": "https://v.redd.it/link/g4ll3r/asset/abc444/missing.mpd"
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://www.reddit.com/media/abc111/HLSPlaylist.m3u8?a=1&v=1",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1200000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\nHLS_360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\nHLS_720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://v.redd.it/link/g4ll3r/asset/abc111/DASHPlaylist.mpd?a=1&v=1",
+     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" mediaPresentationDuration=\"PT12.5S\" minBufferTime=\"PT1.5S\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\" type=\"static\">\n <Period duration=\"PT12.5S\">\n  <AdaptationSet segmentAlignment=\"true\" mimeType=\"video/mp4\">\n   <Representation id=\"VIDEO-1\" bandwidth=\"1000000\" codecs=\"avc1.4d401f\" frameRate=\"30\" width=\"1280\" height=\"720\" startWithSAP=\"1\">\n    <BaseURL>DASH_720.mp4</BaseURL>\n   </Representation>\n  </AdaptationSet>\n  <AdaptationSet mimeType=\"audio/mp4\" lang=\"und\">\n   <Representation id=\"AUDIO-1\" bandwidth=\"128000\" codecs=\"mp4a.40.2\" audioSamplingRate=\"48000\">\n    <BaseURL>DASH_AUDIO_128.mp4</BaseURL>\n   </Representation>\n  </AdaptationSet>\n </Period>\n</MPD>\n",
+     "headers": {
+      "Content-Type": "application/dash+xml"
+     }
+    },
+    {
+     "url": "https://v.redd.it/link/g4ll3r/asset/abc333/HLSPlaylist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1200000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\nHLS_360.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2400000,RESOLUTION=1280x720,CODECS=\"avc1.4d401f,mp4a.40.2\"\nHLS_720.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "text post without media",
+   "url": "https://www.reddit.com/r/self/comments/t3xt00/just_words/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/self/comments/t3xt00/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Just words",
+           "selftext": "Nothing to watch.",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://www.reddit.com/r/self/comments/t3xt00/just_words/"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "text post without media, kept",
+   "url": "https://www.reddit.com/r/self/comments/t3xt00/just_words/",
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/self/comments/t3xt00/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Just words",
+           "selftext": "Nothing to watch.",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://www.reddit.com/r/self/comments/t3xt00/just_words/"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "video still processing",
+   "url": "https://www.reddit.com/comments/pr0c01/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/comments/pr0c01/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Still uploading",
+           "selftext": "",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://v.redd.it/pr0c3ss1ng",
+           "preview": null
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "video still processing, kept",
+   "url": "https://www.reddit.com/comments/pr0c01/",
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/comments/pr0c01/.json",
+     "json": [
+      {
+       "kind": "Listing",
+       "data": {
+        "children": [
+         {
+          "kind": "t3",
+          "data": {
+           "title": "Still uploading",
+           "selftext": "",
+           "created_utc": 1501941939.0,
+           "author": "simbestia",
+           "subreddit": "videos",
+           "ups": 10234,
+           "downs": 0,
+           "num_comments": 412,
+           "over_18": false,
+           "url": "https://v.redd.it/pr0c3ss1ng",
+           "preview": null
+          }
+         }
+        ]
+       }
+      },
+      {
+       "kind": "Listing",
+       "data": {
+        "children": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "private subreddit",
+   "url": "https://www.reddit.com/r/privatesub/comments/f0rb1d/x/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/privatesub/comments/f0rb1d/.json",
+     "status": 403,
+     "json": {
+      "reason": "private",
+      "message": "Forbidden",
+      "error": 403
+     }
+    }
+   ]
+  },
+  {
+   "name": "quarantined subreddit",
+   "url": "https://www.reddit.com/r/quarantinedsub/comments/f0rb1d/x/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/quarantinedsub/comments/f0rb1d/.json",
+     "status": 403,
+     "json": {
+      "reason": "quarantined",
+      "message": "Forbidden",
+      "error": 403
+     }
+    }
+   ]
+  },
+  {
+   "name": "banned subreddit",
+   "url": "https://www.reddit.com/r/bannedsub/comments/f0rb1d/x/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/bannedsub/comments/f0rb1d/.json",
+     "status": 403,
+     "json": {
+      "reason": "banned",
+      "message": "Forbidden",
+      "error": 403
+     }
+    }
+   ]
+  },
+  {
+   "name": "api answers with a web page",
+   "url": "https://www.reddit.com/r/videos/comments/h7ml00/x/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    },
+    {
+     "url": "https://www.reddit.com/r/videos/comments/h7ml00/.json",
+     "body": "<html>blocked</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ]
+  },
+  {
+   "name": "api not found",
+   "url": "https://www.reddit.com/r/videos/comments/n0tf0d/x/",
+   "responses": [
+    {
+     "url": "https://old.reddit.com/",
+     "body": "<html>old reddit</html>",
+     "headers": {
+      "Content-Type": "text/html",
+      "Set-Cookie": "loid=0000000000000000a1; Domain=.reddit.com; Path=/"
+     }
+    }
+   ]
+  }
+ ]
+}

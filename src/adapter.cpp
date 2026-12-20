@@ -8,6 +8,8 @@
  * Lua's panic handler.
  */
 #include "internal.hpp"
+#include "cookies.hpp"
+#include "outtmpl.hpp"
 #include "manifest.hpp"
 #include "regex.hpp"
 #include "login.hpp"
@@ -240,7 +242,11 @@ private:
         lua_newtable(L_);
         const int obj = lua_gettop(L_);
         skip_ws();
-        if (p_ != end_ && *p_ == '}') { ++p_; return; }
+        if (p_ != end_ && *p_ == '}') {
+            ++p_;
+            mark(obj, true); /* So mmrl.json_encode writes it back as {}. */
+            return;
+        }
         luaL_checkstack(L_, 4, "JSON nesting is too deep");
         lua_newtable(L_);
         const int keys = obj + 1;
@@ -274,11 +280,25 @@ private:
         lua_settop(L_, obj);
     }
 
+    /* An empty object's entry is an empty list, an empty array's is false. */
+    void mark(int table, bool object) {
+        push_key_orders(L_);
+        lua_pushvalue(L_, table);
+        if (object) lua_newtable(L_);
+        else lua_pushboolean(L_, 0);
+        lua_rawset(L_, -3);
+        lua_pop(L_, 1);
+    }
+
     void array(int depth) {
         ++p_;
         lua_newtable(L_);
         skip_ws();
-        if (p_ != end_ && *p_ == ']') { ++p_; return; }
+        if (p_ != end_ && *p_ == ']') {
+            ++p_;
+            mark(lua_gettop(L_), false);
+            return;
+        }
         lua_Integer index = 1;
         for (;;) {
             skip_ws();
@@ -504,6 +524,173 @@ int keys_of(lua_State *L) {
     return 1;
 }
 
+DiscoverContext &running_context(lua_State *L, const char *what);
+bool opt_bool_field(lua_State *L, int table, const char *field);
+std::string lower_ascii(std::string_view s);
+
+/* A Lua value as a Value, for mmrl.json_encode. Objects keep the order mmrl.keys gives. */
+Value lua_to_json_value(lua_State *L, int index, int depth) {
+    index = lua_absindex(L, index);
+    if (depth > 100) luaL_error(L, "mmrl.json_encode: nested too deep");
+    switch (lua_type(L, index)) {
+        case LUA_TNIL: return Value();
+        case LUA_TBOOLEAN: return Value::boolean(lua_toboolean(L, index) != 0);
+        case LUA_TNUMBER:
+            if (lua_isinteger(L, index)) return Value::integer(static_cast<std::int64_t>(lua_tointeger(L, index)));
+            return Value::number(static_cast<double>(lua_tonumber(L, index)));
+        case LUA_TSTRING: {
+            std::size_t len = 0;
+            const char *s = lua_tolstring(L, index, &len);
+            if (!is_valid_utf8(std::string_view(s, len))) luaL_error(L, "mmrl.json_encode: text is not UTF-8");
+            return Value::string(std::string(s, len));
+        }
+        case LUA_TLIGHTUSERDATA:
+        case LUA_TUSERDATA:
+            if (lua_touserdata(L, index) == &kNullSentinel) return Value();
+            break;
+        case LUA_TTABLE: {
+            luaL_checkstack(L, 8, "mmrl.json_encode: nested too deep");
+            push_key_orders(L);
+            lua_pushvalue(L, index);
+            const int entry = lua_rawget(L, -2);
+            lua_pop(L, 2);
+            const lua_Integer n = static_cast<lua_Integer>(lua_rawlen(L, index));
+            bool array = entry == LUA_TBOOLEAN;
+            if (entry == LUA_TNIL && n > 0) {
+                lua_Integer count = 0;
+                lua_pushnil(L);
+                while (lua_next(L, index) != 0) {
+                    lua_pop(L, 1);
+                    ++count;
+                }
+                array = count == n;
+            }
+            if (array) {
+                Value out = Value::array();
+                for (lua_Integer i = 1; i <= n; ++i) {
+                    lua_rawgeti(L, index, i);
+                    out.push(lua_to_json_value(L, -1, depth + 1));
+                    lua_pop(L, 1);
+                }
+                return out;
+            }
+            Value out = Value::object();
+            lua_pushcfunction(L, keys_of);
+            lua_pushvalue(L, index);
+            lua_call(L, 1, 1);
+            const int keys = lua_gettop(L);
+            const lua_Integer count = static_cast<lua_Integer>(lua_rawlen(L, keys));
+            for (lua_Integer i = 1; i <= count; ++i) {
+                lua_rawgeti(L, keys, i);
+                std::string key;
+                if (lua_type(L, -1) == LUA_TSTRING) {
+                    key = lua_tostring(L, -1);
+                } else if (lua_isinteger(L, -1)) {
+                    key = std::to_string(lua_tointeger(L, -1));
+                } else {
+                    luaL_error(L, "mmrl.json_encode: object keys must be text or whole numbers");
+                }
+                lua_rawget(L, index);
+                out.set(key, lua_to_json_value(L, -1, depth + 1));
+                lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+            return out;
+        }
+        default: break;
+    }
+    luaL_error(L, "mmrl.json_encode: cannot write a %s", luaL_typename(L, index));
+    return Value();
+}
+
+/* mmrl.json_encode(value): Python's json.dumps(value) with its defaults (", " and ": ", ASCII only). */
+int host_json_encode(lua_State *L) {
+    luaL_checkany(L, 1);
+    try {
+        std::string text = python_json(lua_to_json_value(L, 1, 0));
+        lua_pushlstring(L, text.data(), text.size());
+    } catch (const std::bad_alloc &) {
+        return luaL_error(L, "out of memory");
+    }
+    return 1;
+}
+
+/* mmrl.get_cookies(url): name to value for the cookies a request to url would send, as yt-dlp's _get_cookies. */
+int host_get_cookies(lua_State *L) {
+    DiscoverContext &context = running_context(L, "get_cookies");
+    std::string_view url = check_sv(L, 1);
+    try {
+        lua_newtable(L);
+        if (!context.fetcher || !context.fetcher->cookies) return 1;
+        load_pending_cookies(*context.fetcher);
+        for (const Cookie &c : context.fetcher->cookies->cookies_for_url(std::string(url))) {
+            lua_pushlstring(L, c.name.data(), c.name.size());
+            if (c.value) lua_pushlstring(L, c.value->data(), c.value->size());
+            else lua_pushliteral(L, "");
+            lua_rawset(L, -3);
+        }
+    } catch (const Error &e) {
+        return fail(L, e.status(), e.what());
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 1;
+}
+
+/* mmrl.set_cookie(domain, name, value [, {path, secure, expire_time}]): yt-dlp's _set_cookie. */
+int host_set_cookie(lua_State *L) {
+    DiscoverContext &context = running_context(L, "set_cookie");
+    std::string_view domain = check_sv(L, 1), name = check_sv(L, 2), value = check_sv(L, 3);
+    try {
+        Cookie c;
+        c.name = std::string(name);
+        c.value = std::string(value);
+        c.domain = lower_ascii(domain);
+        c.domain_specified = true;
+        c.domain_initial_dot = !domain.empty() && domain.front() == '.';
+        c.path = "/";
+        c.path_specified = true;
+        if (!lua_isnoneornil(L, 4)) {
+            luaL_checktype(L, 4, LUA_TTABLE);
+            if (std::optional<std::string> path = opt_string_field(L, 4, "path")) c.path = *path;
+            c.secure = opt_bool_field(L, 4, "secure");
+            lua_getfield(L, 4, "expire_time");
+            if (lua_isinteger(L, -1)) c.expires = static_cast<long long>(lua_tointeger(L, -1));
+            else if (!lua_isnil(L, -1)) return luaL_error(L, "mmrl.set_cookie option 'expire_time' must be a whole number");
+            lua_pop(L, 1);
+        }
+        if (context.fetcher && context.fetcher->cookies) {
+            load_pending_cookies(*context.fetcher);
+            context.fetcher->cookies->set_cookie(c);
+        }
+    } catch (const Error &e) {
+        return fail(L, e.status(), e.what());
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
+/* mmrl.raise_no_formats(text [, video_id]): yt-dlp's raise_no_formats(expected=True). When the host ignores the
+   error (--ignore-no-formats-error), it warns and returns, so the adapter can return the video; otherwise it fails
+   as mmrl.fail. */
+int host_raise_no_formats(lua_State *L) {
+    DiscoverContext &context = running_context(L, "raise_no_formats");
+    std::string_view text = check_sv(L, 1);
+    std::optional<std::string> id;
+    if (!lua_isnoneornil(L, 2)) id = std::string(check_sv(L, 2));
+    std::string message = "[" + runtime_of(L)->adapter->name() + "] " + (id ? *id + ": " : std::string()) + std::string(text);
+    if (context.ignore_no_formats_error) {
+        context.log(MMRL_LOG_WARNING, message);
+        return 0;
+    }
+    lua_pushlstring(L, message.data(), message.size());
+    Adapter::Runtime *runtime = runtime_of(L);
+    runtime->expected_error = std::move(message);
+    runtime->failure = MMRL_ERR_NO_MEDIA;
+    return lua_error(L);
+}
+
 int host_keys(lua_State *L) {
     try {
         return keys_of(L);
@@ -690,6 +877,8 @@ int host_fetch(lua_State *L) {
         std::optional<std::string> note;
         std::optional<std::string> video_id;
         bool nonfatal = false; /* fatal = false: warn and return nil, as yt-dlp's fatal=False downloads. */
+        std::vector<long long> expected_status; /* Statuses that count as success, as yt-dlp's expected_status. */
+        bool impersonate = false;
 
         if (!lua_isnoneornil(L, 2)) {
             luaL_checktype(L, 2, LUA_TTABLE);
@@ -760,6 +949,30 @@ int host_fetch(lua_State *L) {
                 nonfatal = lua_toboolean(L, -1) == 0;
             }
             lua_pop(L, 1);
+            lua_getfield(L, 2, "expected_status");
+            if (lua_isinteger(L, -1)) {
+                expected_status.push_back(lua_tointeger(L, -1));
+            } else if (lua_istable(L, -1)) {
+                const lua_Integer n = static_cast<lua_Integer>(lua_rawlen(L, -1));
+                for (lua_Integer i = 1; i <= n; ++i) {
+                    lua_rawgeti(L, -1, i);
+                    if (!lua_isinteger(L, -1)) return luaL_error(L, "mmrl.fetch option 'expected_status' must be statuses");
+                    expected_status.push_back(lua_tointeger(L, -1));
+                    lua_pop(L, 1);
+                }
+            } else if (!lua_isnil(L, -1)) {
+                return luaL_error(L, "mmrl.fetch option 'expected_status' must be a status or a list of them");
+            }
+            lua_pop(L, 1);
+            impersonate = opt_bool_field(L, 2, "impersonate");
+        }
+        if (impersonate) {
+            /* mmrl has no browser impersonation: yt-dlp's warning for a request that would like it, once. */
+            std::string message = "[" + runtime_of(L)->adapter->name() +
+                                  "] The extractor is attempting impersonation, but no impersonate target is available. "
+                                  "If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  "
+                                  "for information on installing the required dependencies";
+            if (runtime_of(L)->printed_once.insert(message).second) ctx->log(MMRL_LOG_WARNING, message);
         }
         /* yt-dlp's warning for a download that may fail: "[name] id: note: error". */
         auto warn_and_skip = [&](const std::string &error) {
@@ -800,8 +1013,10 @@ int host_fetch(lua_State *L) {
             return fail(L, MMRL_ERR_FETCH, message.c_str());
         }
         const std::string &final_url = sink.final_url.empty() ? target : sink.final_url;
-        if (nonfatal && (sink.status < 200 || sink.status > 299)) return warn_and_skip(http_error_text(sink.status));
-        if (require_ok && (sink.status < 200 || sink.status > 299)) {
+        const bool ok = (sink.status >= 200 && sink.status <= 299) ||
+                        std::find(expected_status.begin(), expected_status.end(), sink.status) != expected_status.end();
+        if (nonfatal && !ok) return warn_and_skip(http_error_text(sink.status));
+        if (require_ok && !ok) {
             if (note) {
                 /* ExtractorError with a network cause, which yt-dlp counts as expected. */
                 const std::string error = http_error_text(sink.status);
@@ -924,14 +1139,17 @@ int host_warn(lua_State *L) {
     std::string_view text = check_sv(L, 1);
     std::optional<std::string> id = opt_arg(L, 2);
     /* { report = true }: yt-dlp's warning with bug_reports_message(), for something the adapter expected to find. */
-    bool report = false;
+    bool report = false, once = false;
     if (!lua_isnoneornil(L, 3)) {
         luaL_checktype(L, 3, LUA_TTABLE);
         report = opt_bool_field(L, 3, "report");
+        once = opt_bool_field(L, 3, "once"); /* yt-dlp's only_once: once per extraction. */
     }
     try {
-        context.log(MMRL_LOG_WARNING, "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text) +
-                                          (report ? kReportNote : ""));
+        std::string message = "[" + adapter_name_of(L) + "] " + (id ? *id + ": " : std::string()) + std::string(text) +
+                              (report ? kReportNote : "");
+        if (once && !runtime_of(L)->printed_once.insert(message).second) return 0;
+        context.log(MMRL_LOG_WARNING, message);
     } catch (const std::bad_alloc &) {
         return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
     }
@@ -1092,6 +1310,7 @@ struct LoadArgs {
     int comments_ref = LUA_NOREF;
     std::optional<std::string> netrc_machine;
     int login_ref = LUA_NOREF;
+    int initialize_ref = LUA_NOREF;
 };
 
 void open_sandbox(lua_State *L) {
@@ -1121,6 +1340,10 @@ void open_sandbox(lua_State *L) {
         {"resolve_url", host_resolve_url},
         {"json_decode", host_json_decode},
         {"keys", host_keys},
+        {"json_encode", host_json_encode},
+        {"raise_no_formats", host_raise_no_formats},
+        {"get_cookies", host_get_cookies},
+        {"set_cookie", host_set_cookie},
         {"html_unescape", host_html_unescape},
         {"parse_codecs", host_parse_codecs},
         {"adapter_for", host_adapter_for},
@@ -1291,6 +1514,14 @@ int protected_load(lua_State *L) {
             lua_pop(L, 1);
         }
 
+        lua_getfield(L, t, "initialize");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_isfunction(L, -1)) return luaL_error(L, "'initialize' must be a function");
+            args->initialize_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+        } else {
+            lua_pop(L, 1);
+        }
+
         args->netrc_machine = opt_string_field(L, t, "netrc_machine");
         if (args->netrc_machine && !valid_netrc_machine(*args->netrc_machine)) {
             return luaL_error(L, "'netrc_machine' must be letters, digits, '.', '-' and '_', not starting with '-' or '_'");
@@ -1375,6 +1606,15 @@ struct LoginArgs {
     std::optional<std::string> username, password, url;
 };
 
+/* Calls the adapter's initialize function with the URL about to be discovered (in username). */
+int protected_initialize(lua_State *L) {
+    auto *args = static_cast<LoginArgs *>(lua_touserdata(L, 1));
+    lua_rawgeti(L, LUA_REGISTRYINDEX, args->function_ref);
+    lua_pushlstring(L, args->username->data(), args->username->size());
+    lua_call(L, 1, 0);
+    return 0;
+}
+
 int protected_login(lua_State *L) {
     auto *args = static_cast<LoginArgs *>(lua_touserdata(L, 1));
     lua_rawgeti(L, LUA_REGISTRYINDEX, args->function_ref);
@@ -1418,6 +1658,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     comments_ref_ = args.comments_ref;
     netrc_machine_ = std::move(args.netrc_machine);
     login_ref_ = args.login_ref;
+    initialize_ref_ = args.initialize_ref;
 }
 
 Adapter::~Adapter() {
@@ -1531,6 +1772,7 @@ std::optional<Value> Adapter::comments(const std::string &url, const std::string
 
 void Adapter::initialize(DiscoverContext &context, const std::string &url) {
     std::lock_guard<std::mutex> lock(init_mu_);
+    runtime_.printed_once.clear(); /* yt-dlp's initialize starts each extraction with no messages printed. */
     if (ready_) return;
     static const LoginSettings none;
     const LoginSettings &settings = context.login ? *context.login : none;
@@ -1551,6 +1793,17 @@ void Adapter::initialize(DiscoverContext &context, const std::string &url) {
     } else if (settings.username && !settings.username->empty()) {
         context.log(MMRL_LOG_WARNING, "[" + name_ + "] Login with password is not supported for this website. " +
                                           login_hint("cookies", netrc_machine_));
+    }
+    if (initialize_ref_ != LUA_NOREF) {
+        /* The adapter's initialize(url), yt-dlp's _real_initialize: once per instance, after the login. If it
+           fails, the next discovery runs it again. */
+        struct ContextGuard {
+            Runtime &rt;
+            ~ContextGuard() { rt.context = nullptr; }
+        } guard{runtime_};
+        runtime_.context = &context;
+        LoginArgs args{initialize_ref_, url, std::nullopt, std::nullopt};
+        call(protected_initialize, &args);
     }
     ready_ = true;
 }

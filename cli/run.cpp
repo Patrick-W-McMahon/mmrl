@@ -748,6 +748,10 @@ bool Runner::create_instance() {
     if (const Value *d = param("dynamic_mpd"); d && !d->is_null() && !truthy(d)) config.ignore_dynamic_mpd = 1;
     if (const Value *s = param("hls_split_discontinuity"); s && truthy(s)) config.hls_split_discontinuity = 1;
     config.keep_videos_without_media = 1; /* yt-dlp reports a video with no formats itself, or waits for it. */
+    /* yt-dlp's raise_no_formats only warns with --ignore-no-formats-error or --wait-for-video. */
+    if (const Value *w = param("wait_for_video"); flag("ignore_no_formats_error") || (w && truthy(w))) {
+        config.ignore_no_formats_error = 1;
+    }
     if (flag("debug_printtraffic")) {
         config.traffic = traffic_cb;
         config.traffic_user_data = this;
@@ -2120,6 +2124,8 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         extra.set("playlist_index", Value());
     }
     Value info = chain(result_info_json(result), extra);
+    /* yt-dlp sets info_dict['formats'] before the filters, so a video without formats prints "formats": []. */
+    if (mmrl_result_media_count(&result) == 0 && !info.find("formats")) info.set("formats", Value::array());
     run_metadata("pre_process", info, false);
     forceprint("pre_process", info);
     exec_preprocess("pre_process", info, pending);

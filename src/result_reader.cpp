@@ -315,6 +315,8 @@ std::string expect_ext(lua_State *L, const std::string &path) {
     return ext;
 }
 
+HeaderList read_headers(lua_State *L, const std::string &path);
+
 Value read_thumbnails(lua_State *L, const std::string &path) {
     Value list = Value::array();
     int t = lua_gettop(L);
@@ -338,6 +340,11 @@ Value read_thumbnails(lua_State *L, const std::string &path) {
                 thumb.set(key, Value::integer(expect_integer(L, p, -1000, 1000)));
             } else if (key == "ext") {
                 thumb.set("ext", Value::string(expect_ext(L, p)));
+            } else if (key == "http_headers") {
+                /* Sent when the thumbnail is downloaded, as yt-dlp's thumbnail http_headers. */
+                Value headers = Value::object();
+                for (auto &[name, value] : read_headers(L, p)) headers.set(name, Value::string(value));
+                thumb.set("http_headers", std::move(headers));
             } else {
                 bad(L, p, "is not a thumbnail field");
             }
@@ -705,6 +712,11 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.protocol = std::move(protocol);
         } else if (key == "format_index") {
             m.format_index = expect_integer(L, p, 0, kMaxCount);
+        } else if (key == "manifest_stream_number") {
+            m.manifest_stream_number = expect_integer(L, p, 0, kMaxCount);
+        } else if (key == "is_dash_periods") {
+            if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
+            m.is_dash_periods = lua_toboolean(L, -1) != 0;
         } else if (key == "manifest_url") {
             m.manifest_url = expect_url(L, p);
         } else if (key == "fragment_base_url") {
@@ -781,6 +793,11 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
         } else if (key == "url") {
             if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
             out.url = expect_url(L, p);
+        } else if (key == "transparent") {
+            /* yt-dlp's url_transparent: the page over there is discovered, and this result's fields go over its. */
+            if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
+            if (!lua_isboolean(L, value)) bad(L, p, "must be true or false");
+            out.transparent = lua_toboolean(L, value) != 0;
         } else if (key == "ie") {
             /* yt-dlp's url_result(url, ie): the adapter named, or false for none, so no ie_key. */
             if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
