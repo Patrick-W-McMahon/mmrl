@@ -648,6 +648,37 @@ static void test_create_failures(void) {
     CHECK_STATUS(mmrl_create(&config, &instance), MMRL_ERR_INVALID_ARGUMENT);
 }
 
+static void test_variants(void) {
+    mmrl_config config;
+    mmrl_instance *instance;
+    mmrl_result *result = NULL;
+
+    mmrl_config_init(&config);
+    config.disable_generic = 1;
+    instance = create("adapters/variants", serve_fixture, NULL, &config);
+    if (!instance) return;
+    CHECK(mmrl_adapter_count(instance) == 2);
+    CHECK(str_eq(mmrl_adapter_name(instance, 0), "multi"));
+    CHECK(str_eq(mmrl_adapter_name(instance, 1), "multi:two"));
+    CHECK_STATUS(mmrl_discover(instance, "https://two.example.com/v", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_adapter(result), "multi:two"));
+        CHECK(str_eq(mmrl_result_string(result, "extractor_key"), "MultiTwo"));
+        CHECK(str_eq(mmrl_result_string(result, "id"), "multi:two"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    CHECK_STATUS(mmrl_discover(instance, "https://one.example.com/v", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_string(result, "id"), "multi"));
+        mmrl_result_free(result);
+    }
+    mmrl_destroy(instance);
+
+    expect_create_failure("adapters/bad-variant", MMRL_ERR_ADAPTER);
+    CHECK(strstr(mmrl_last_create_error(), "variant") != NULL);
+}
+
 static int number_is(const mmrl_result *result, const char *field, double expected) {
     double v = -1;
     return mmrl_result_number(result, field, &v) == 1 && v == expected;
@@ -1380,6 +1411,7 @@ int main(void) {
     test_limits_and_bad_results();
     test_response_size_limit();
     test_create_failures();
+    test_variants();
     test_info_model();
     test_playlists();
     test_search();

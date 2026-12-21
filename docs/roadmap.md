@@ -612,7 +612,7 @@ Known differences from yt-dlp:
 - The message for a request refused by its TLS fingerprint is not coloured. A `--referer` you give is replaced by the one Vimeo needs.
 - JSON-LD fields that describe a format are left out.
 - mmrl doesn't fetch a new android token itself, as yt-dlp doesn't.
-- Vimeo's on-demand, review, VHX, Pro and event pages come in later parts.
+- Vimeo's event pages come in a later part.
 
 #### 9t. Vimeo list pages (done)
 
@@ -626,6 +626,17 @@ Known differences from yt-dlp:
 - The `:vimeowatchlater` keyword isn't taken; use the Watch Later page's address.
 - A `--referer` you give isn't passed on to an album's embedded videos. Only a referer smuggled into the address is.
 - Each Vimeo adapter keeps its own sign-in token, where yt-dlp shares one across its Vimeo extractors.
+
+#### 9u. Vimeo on-demand, review, VHX and Pro pages (done)
+
+- An adapter file can now list `variants`: MMRL runs the file again for each one, with the variant's name as the chunk's argument, so one file can make several adapters that share their code. `adapters/vimeo.lua` uses this for four adapters that yt-dlp reads with its Vimeo video code: `vimeo:ondemand` (on-demand pages), `vimeo:review` (review links, with `--video-password` for a locked one and the original file for a signed-in account), `vhx:embed` (VHX player embeds) and `vimeo:pro` (Vimeo Pro pages, with the page's password form, handing the embedded player to the video adapter).
+- A KeyError inside a Vimeo adapter is now reported as yt-dlp reports it, under the address's id with no adapter name.
+- Checked by replay against yt-dlp 2026.12.12 on 25 new cases in `tests/fixtures/sites/vimeo.json` and one in `vimeo-lists.json`. All 397 site cases match.
+
+Known differences from yt-dlp:
+
+- VHX embeds found on other pages aren't picked up yet, as no adapter looks for embeds on other sites' pages.
+- Vimeo's event pages come in the next part.
 
 #### Still to come in milestone 9
 

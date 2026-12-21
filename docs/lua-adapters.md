@@ -13,7 +13,7 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `initialize`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
+The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `variants`, `initialize`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
 
 ```lua
 return {
@@ -55,6 +55,20 @@ return {
 ```
 
 When several adapters list the same host, the first file in name order wins. A URL whose host no adapter lists goes to [generic discovery](#generic-discovery).
+
+One file can make more than one adapter, as yt-dlp's extractors that subclass another do. Its table lists the other names in `variants`, up to 32. MMRL then runs the file again for each, in a Lua state of its own, with the variant's name as the file's argument (`...`), and the file returns that variant's table, with that `name`. The variants come right after the file's first adapter, in the order listed. `adapters/vimeo.lua` makes `vimeo:ondemand` this way:
+
+```lua
+local VARIANT = ...            -- nil for the first adapter, "vimeo:ondemand" for the variant
+local NAME = VARIANT or "vimeo"
+-- ...
+return {
+  name = NAME,
+  key = VARIANT and "VimeoOndemand" or "Vimeo",
+  variants = (not VARIANT) and { "vimeo:ondemand" } or nil,
+  -- ...
+}
+```
 
 ## Results
 

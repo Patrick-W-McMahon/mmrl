@@ -1697,6 +1697,43 @@
    ]
   },
   {
+   "name": "album auth no hash",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "password"
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/showcase/2632481/auth",
+     "method": "POST",
+     "json": {
+      "ok": 1
+     }
+    }
+   ],
+   "args": [
+    "--video-password",
+    "open",
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
    "name": "showcase slug",
    "url": "https://vimeo.com/showcase/nepal-trip",
    "responses": [

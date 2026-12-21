@@ -156,7 +156,7 @@ local function json_or_fail(body, id)
 end
 
 -- yt-dlp's _get_album_data_and_hashed_pass.
-local function album_data(album_id, is_embed, referer)
+local function album_data(album_id, is_embed, referer, temp_id)
   local viewer = fetch_viewer_info(album_id)
   mmrl.report(album_id .. ": Downloading JSON metadata")
   local r = mmrl.fetch(mmrl.update_url_query("https://api.vimeo.com/albums/" .. album_id,
@@ -186,7 +186,9 @@ local function album_data(album_id, is_embed, referer)
     end
     local data = tbl(json_or_fail(a.body, album_id))
     if not data or data.hashed_pass == nil then
-      mmrl.fail("KeyError: 'hashed_pass'", album_id, { expected = false })
+      -- A KeyError in an extractor, as yt-dlp's extract() reports it.
+      mmrl.fail(temp_id .. ": An extractor error has occurred. (caused by KeyError('hashed_pass'))", nil,
+        { expected = false, bare = true })
     end
     hashed_pass = data.hashed_pass
   end
@@ -271,7 +273,7 @@ local function extract(page_url)
     album_id = numeric
   end
 
-  local album, hashed_pass = album_data(album_id, is_embed, referer)
+  local album, hashed_pass = album_data(album_id, is_embed, referer, m.id)
   local state = { album_id = album_id, hashed_pass = hashed_pass or mmrl.null, is_embed = is_embed,
     referer = referer or mmrl.null, page = 0 }
   return {

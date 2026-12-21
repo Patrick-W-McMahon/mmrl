@@ -353,6 +353,9 @@ public:
     /* Loads one adapter in its own sandboxed Lua state. Throws Error.
        builtin_generic: the built-in generic adapter, which lists no hosts. */
     Adapter(const SourceFile &file, const Limits &limits, bool builtin_generic = false);
+    /* Loads a variant the file names in its 'variants' list, in a Lua state of its own: the file runs with
+       the variant's name as its argument and returns that variant's table. */
+    Adapter(const SourceFile &file, const Limits &limits, const std::string &variant);
     ~Adapter();
     Adapter(const Adapter &) = delete;
     Adapter &operator=(const Adapter &) = delete;
@@ -361,6 +364,8 @@ public:
     /* yt-dlp's ie_key: the adapter's 'key', or its name with the first letter capitalized. */
     const std::string &key() const noexcept { return key_; }
     const std::string &file_name() const noexcept { return file_name_; }
+    /* The names in the file's 'variants' list, for the file's first adapter. */
+    const std::vector<std::string> &variants() const noexcept { return variants_; }
     const std::vector<std::string> &hosts() const noexcept { return hosts_; }
     bool handles(std::string_view host) const;
     /* Lists the host, and the URL matches one of its 'urls' patterns when it gives any. */
@@ -411,6 +416,8 @@ private:
 
     std::string key_;
     std::string file_name_;
+    std::vector<std::string> variants_;
+    void load(const SourceFile &file, bool builtin_generic, const std::string *variant);
     std::string name_;
     std::vector<std::string> hosts_;
     std::vector<regex::Pattern> urls_;

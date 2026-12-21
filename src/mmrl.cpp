@@ -328,22 +328,29 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         }
 
         for (const mmrl::SourceFile &file : mmrl::read_adapter_dir(config->adapter_dir)) {
-            auto adapter = std::make_unique<mmrl::Adapter>(file, instance->limits);
-            if (adapter->name() == "generic") {
-                throw mmrl::Error(MMRL_ERR_ADAPTER, file.name + ": the name 'generic' is reserved for built-in discovery");
+            std::vector<std::unique_ptr<mmrl::Adapter>> loaded;
+            loaded.push_back(std::make_unique<mmrl::Adapter>(file, instance->limits));
+            /* A file's variants follow its first adapter, in the order it lists them. */
+            for (const std::string &variant : loaded.front()->variants()) {
+                loaded.push_back(std::make_unique<mmrl::Adapter>(file, instance->limits, variant));
             }
-            for (const auto &other : instance->adapters) {
-                if (other->name() == adapter->name()) {
-                    throw mmrl::Error(MMRL_ERR_ADAPTER, "adapters " + other->file_name() + " and " + file.name +
-                                                            " are both named '" + adapter->name() + "'");
+            for (auto &adapter : loaded) {
+                if (adapter->name() == "generic") {
+                    throw mmrl::Error(MMRL_ERR_ADAPTER, file.name + ": the name 'generic' is reserved for built-in discovery");
                 }
-                const std::string &a = other->search_prefix(), &b = adapter->search_prefix();
-                if (!a.empty() && !b.empty() && (a.compare(0, b.size(), b) == 0 || b.compare(0, a.size(), a) == 0)) {
-                    throw mmrl::Error(MMRL_ERR_ADAPTER, "adapters " + other->file_name() + " and " + file.name +
-                                                            " have overlapping search prefixes '" + a + "' and '" + b + "'");
+                for (const auto &other : instance->adapters) {
+                    if (other->name() == adapter->name()) {
+                        throw mmrl::Error(MMRL_ERR_ADAPTER, "adapters " + other->file_name() + " and " + file.name +
+                                                                " are both named '" + adapter->name() + "'");
+                    }
+                    const std::string &a = other->search_prefix(), &b = adapter->search_prefix();
+                    if (!a.empty() && !b.empty() && (a.compare(0, b.size(), b) == 0 || b.compare(0, a.size(), a) == 0)) {
+                        throw mmrl::Error(MMRL_ERR_ADAPTER, "adapters " + other->file_name() + " and " + file.name +
+                                                                " have overlapping search prefixes '" + a + "' and '" + b + "'");
+                    }
                 }
+                instance->adapters.push_back(std::move(adapter));
             }
-            instance->adapters.push_back(std::move(adapter));
         }
         created = instance.release();
     });

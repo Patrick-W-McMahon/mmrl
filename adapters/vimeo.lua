@@ -8,7 +8,25 @@
 -- refuses the request it says what yt-dlp says then. DASH formats that Vimeo protects
 -- with DRM keep has_drm and are never picked.
 
-local NAME = "vimeo"
+-- This file also makes the adapters for the pages yt-dlp reads with VimeoIE's own code:
+-- on-demand pages (VimeoOndemandIE, VimeoIE under another name and pattern), review pages
+-- (VimeoReviewIE), VHX embeds (VHXEmbedIE) and Vimeo Pro pages (VimeoProIE). MMRL runs the
+-- file again under each of those names.
+local VARIANT = ...
+local ONDEMAND = VARIANT == "vimeo:ondemand"
+local NAME = VARIANT or "vimeo"
+local VARIANTS = {
+  ["vimeo:ondemand"] = { key = "VimeoOndemand", hosts = { "vimeo.com", "www.vimeo.com" },
+    -- yt-dlp's VimeoOndemandIE._VALID_URL.
+    valid = [[https?://(?:www\.)?vimeo\.com/ondemand/(?:[^/]+/)?(?P<id>[^/?#&]+)]] },
+  ["vimeo:review"] = { key = "VimeoReview", hosts = { "vimeo.com" },
+    valid = [[https?://vimeo\.com/(?P<user>[^/?#]+)/review/(?P<id>\d+)/(?P<hash>[\da-f]{10})]] },
+  ["vhx:embed"] = { key = "VHXEmbed", hosts = { "embed.vhx.tv" },
+    valid = [[https?://embed\.vhx\.tv/videos/(?P<id>\d+)]] },
+  ["vimeo:pro"] = { key = "VimeoPro", hosts = { "vimeopro.com", "www.vimeopro.com" },
+    valid = [[https?://(?:www\.)?vimeopro\.com/[^/?#]+/(?P<slug>[^/?#]+)(?:(?:/videos?/(?P<id>[0-9]+)))?]] },
+}
+local VARIANT_NAMES = { "vimeo:ondemand", "vimeo:review", "vhx:embed", "vimeo:pro" }
 
 -- yt-dlp's VimeoIE._VALID_URL.
 local VALID = [=[(?x)
@@ -39,6 +57,9 @@ local VALID = [=[(?x)
                          )
                          (?:(?(q)[&]|(?(u)|/?)[?]).*?)?(?:[#].*)?$
     ]=]
+-- yt-dlp's VimeoIE._VALID_URL, kept for the embeds a Vimeo Pro page holds.
+local VIMEO_VALID = VALID
+if VARIANT then VALID = VARIANTS[VARIANT].valid end
 
 local LOGIN_URL = "https://vimeo.com/log_in"
 local REFERER_HINT = "Cannot download embed-only video without embedding URL. Please call yt-dlp " ..
@@ -186,7 +207,7 @@ local function initialize()
     if config.cache_only then
       local key = config.cache_key
       if oauth_tokens[key] == nil then
-        local token = mmrl.cache_load(NAME, key)
+        local token = mmrl.cache_load("vimeo", key)
         if truthy(token) then oauth_tokens[key] = token end
       end
       if truthy(oauth_tokens[key]) then
@@ -219,7 +240,7 @@ local function fetch_oauth_token(client, id)
   if client == "web" then return "jwt " .. fetch_viewer_info(nil, id).jwt end
   local config = CLIENTS[client]
   local key = config.cache_key
-  if not truthy(oauth_tokens[key]) then oauth_tokens[key] = mmrl.cache_load(NAME, key) end
+  if not truthy(oauth_tokens[key]) then oauth_tokens[key] = mmrl.cache_load("vimeo", key) end
   if not truthy(oauth_tokens[key]) then
     -- mmrl, like yt-dlp, never asks Vimeo for a new token for this client.
     mmrl.fail("The " .. client .. " client is unable to fetch new OAuth tokens " ..
@@ -965,7 +986,7 @@ local function extract(page_url)
       return {
         type = "url",
         url = mmrl.smuggle_url("https://player.vimeo.com/player/" .. pystr(feature_id), { force_feature_id = true }),
-        ie = NAME,
+        ie = "vimeo",
       }
     end
   end
@@ -1022,13 +1043,149 @@ local function extract(page_url)
   return result_of(mmrl.merge_dicts(info, config_info, ld))
 end
 
+-- A KeyError in an extractor, as yt-dlp's extract() reports it: under the id in the URL, with no
+-- extractor name.
+local function key_error(key, temp_id)
+  mmrl.fail((temp_id and temp_id .. ": " or "") .. "An extractor error has occurred. (caused by KeyError('" .. key .. "'))",
+    nil, { expected = false, bare = true })
+end
+
+-- yt-dlp's VimeoReviewIE._real_extract.
+local function extract_review(url)
+  local m = mmrl.re_match(VALID, url)
+  local user, video_id, review_hash = m.user, m.id, m.hash
+  local data_url = "https://vimeo.com/" .. user .. "/review/data/" .. video_id .. "/" .. review_hash
+  local data = download_json(data_url, video_id)
+  if tbl(data) and data.isLocked == true then
+    verify_video_password(video_id)
+    data = download_json(data_url, video_id)
+  end
+  local clip_data = tbl(data) and data.clipData
+  if clip_data == nil then key_error("clipData", video_id) end
+  clip_data = tbl(clip_data) or {}
+  local config_url = clip_data.configUrl
+  if config_url == nil then key_error("configUrl", video_id) end
+  local config = download_json(pystr(config_url), video_id)
+  local info = parse_config(tbl(config) or {}, video_id)
+  local source = extract_original_format("https://vimeo.com/" .. user .. "/review/" .. video_id .. "/" .. review_hash ..
+    "/action", video_id, nn(clip_data.unlistedHash))
+  if source then info.formats[#info.formats + 1] = source end
+  info.description = mmrl.clean_html(nn(clip_data.description))
+  return result_of(info)
+end
+
+-- yt-dlp's VHXEmbedIE._real_extract.
+local function extract_vhx(page_url)
+  local video_id = mmrl.re_match(VALID, page_url).id
+  local url, data = mmrl.unsmuggle_url(page_url, {})
+  data = tbl(data) or {}
+  mmrl.report(video_id .. ": Downloading webpage")
+  local webpage = mmrl.fetch(url, {
+    headers = data.referer ~= nil and { Referer = str(data.referer) } or nil,
+    require_ok = true, note = "Unable to download webpage", video_id = video_id,
+  }).body
+  local ott = mmrl.search_regex([[window\.OTTData\s*=\s*({.+})]], webpage, "ott data", { video_id = video_id })
+  local ok, ott_data = pcall(mmrl.json_decode, mmrl.js_to_json(ott))
+  if not ok then mmrl.fail(video_id .. ": Failed to parse JSON", nil, { expected = false }) end
+  if tbl(ott_data) == nil or ott_data.config_url == nil then key_error("config_url", video_id) end
+  local config = download_json(pystr(ott_data.config_url), video_id)
+  local info = parse_config(tbl(config) or {}, video_id)
+  info.id = video_id
+  return result_of(info)
+end
+
+-- yt-dlp's _hidden_inputs, in the order the form has them.
+local function hidden_inputs(html, into)
+  html = mmrl.re_sub([[<!--(?:(?!<!--).)*-->]], "", html)
+  for _, input_el in ipairs(mmrl.re_findall([[(?i)(<input[^>]+>)]], html)) do
+    local attrs = mmrl.extract_attributes(input_el)
+    if attrs.type == "hidden" or attrs.type == "submit" then
+      local name = attrs.name
+      if not truthy(name) then name = attrs.id end
+      local value = attrs.value
+      if truthy(name) and value ~= nil and value ~= mmrl.null then
+        local found = false
+        for _, pair in ipairs(into) do
+          if pair[1] == name then
+            pair[2] = value
+            found = true
+          end
+        end
+        if not found then into[#into + 1] = { name, value } end
+      end
+    end
+  end
+  return into
+end
+
+-- VimeoIE._extract_url: the first Vimeo player the page embeds, with the page as its referer.
+local VIMEO_EMBEDS = {
+  [=[<iframe[^>]+?src=(["'])(?P<url>(?:https?:)?//player\.vimeo\.com/video/\d+.*?)\1]=],
+  [=[<embed[^>]+?src=(["'])(?P<url>(?:https?:)?//(?:www\.)?vimeo\.com/moogaloop\.swf.+?)\1]=],
+  [=[<video[^>]+src=(["'])(?P<url>(?:https?:)?//(?:www\.)?vimeo\.com/[0-9]+)\1]=],
+}
+local function vimeo_embed(url, webpage)
+  for _, re in ipairs(VIMEO_EMBEDS) do
+    for m in mmrl.re_gmatch(re, webpage) do
+      local embed_url = mmrl.urllib.urljoin(url, mmrl.html_unescape(m.url))
+      if mmrl.re_match(VIMEO_VALID, embed_url) then return mmrl.smuggle_url(embed_url, { referer = url }) end
+    end
+  end
+  return nil
+end
+
+-- yt-dlp's VimeoProIE._real_extract.
+local function extract_pro(url)
+  local m = mmrl.re_match(VALID, url)
+  local display_id, video_id = m.slug, nn(m.id)
+  if video_id then display_id = video_id end
+  mmrl.report(display_id .. ": Downloading webpage")
+  local webpage = mmrl.fetch(url, { require_ok = true, note = "Unable to download webpage", video_id = display_id }).body
+
+  local password_form = nn(mmrl.search_regex([=[(?is)<form[^>]+?method=["']post["'][^>]*>(.+?password.+?)</form>]=],
+    webpage, "password form", { default = mmrl.null }))
+  if password_form then
+    -- yt-dlp's errors here name the id in the URL, which a page without one lacks.
+    local password = video_password(video_id)
+    mmrl.report(display_id .. ": Logging in with video password")
+    local r = mmrl.fetch(url, {
+      method = "POST",
+      body = form(hidden_inputs(password_form, { { "password", password } })),
+      headers = { ["Content-Type"] = "application/x-www-form-urlencoded" },
+    })
+    if r.status == 418 then mmrl.fail("Wrong video password", video_id) end
+    if r.status < 200 or r.status >= 300 then
+      mmrl.http_error(r, { note = "Unable to download webpage", video_id = display_id })
+    end
+    webpage = r.body
+  end
+
+  local description
+  local vimeo_url = vimeo_embed(url, webpage)
+  if vimeo_url then
+    description = nn(mmrl.html_search_meta("description", webpage, nil, { default = mmrl.null }))
+  elseif video_id then
+    vimeo_url = "https://vimeo.com/" .. video_id
+  else
+    mmrl.fail("No Vimeo embed or video ID could be found in VimeoPro page")
+  end
+  return { type = "url", url = vimeo_url, ie = "vimeo", id = video_id, transparent = true, description = description }
+end
+
+local EXTRACT = {
+  ["vimeo:review"] = extract_review,
+  ["vhx:embed"] = extract_vhx,
+  ["vimeo:pro"] = extract_pro,
+}
+
 return {
   name = NAME,
-  key = "Vimeo",
-  hosts = { "vimeo.com", "www.vimeo.com", "player.vimeo.com" },
+  key = VARIANT and VARIANTS[VARIANT].key or "Vimeo",
+  hosts = VARIANT and VARIANTS[VARIANT].hosts or { "vimeo.com", "www.vimeo.com", "player.vimeo.com" },
   urls = { VALID },
+  variants = (not VARIANT) and VARIANT_NAMES or nil,
   netrc_machine = "vimeo",
   login = login,
   initialize = initialize,
-  extract = extract,
+  extract = EXTRACT[VARIANT] or extract,
 }

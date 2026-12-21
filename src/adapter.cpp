@@ -39,6 +39,7 @@ constexpr std::size_t kMaxNameLength = 64;
 /* PeerTube lists about 1,300 instances, as yt-dlp does. */
 constexpr std::size_t kMaxHosts = 4096;
 constexpr std::size_t kMaxUrls = 256;
+constexpr std::size_t kMaxVariants = 32;
 constexpr std::size_t kMaxUrlPattern = 4096;
 /* yt-dlp's bug_reports_message(), pointing at mmrl's own tracker. */
 constexpr const char *kReportNote =
@@ -1654,6 +1655,8 @@ std::optional<std::string> opt_string_field(lua_State *L, int table, const char 
 struct LoadArgs {
     const SourceFile *file;
     bool builtin_generic = false;
+    const std::string *variant = nullptr;
+    std::vector<std::string> variants;
     std::string name;
     std::string key;
     std::vector<std::string> hosts;
@@ -1775,7 +1778,12 @@ int protected_load(lua_State *L) {
         if (luaL_loadbufferx(L, file.contents.data(), file.contents.size(), chunk_name.c_str(), "t") != LUA_OK) {
             return lua_error(L);
         }
-        lua_call(L, 0, 1);
+        int nargs = 0;
+        if (args->variant) {
+            lua_pushlstring(L, args->variant->data(), args->variant->size());
+            nargs = 1;
+        }
+        lua_call(L, nargs, 1);
         int t = lua_gettop(L);
         if (!lua_istable(L, t)) return luaL_error(L, "the file must return an adapter table");
 
@@ -1783,7 +1791,35 @@ int protected_load(lua_State *L) {
         if (!name || !valid_adapter_name(*name)) {
             return luaL_error(L, "'name' must be 1 to 64 characters of a-z, A-Z, 0-9, '-', '_', '.' or ':'");
         }
+        if (args->variant && *name != *args->variant) {
+            return luaL_error(L, "the file returned the adapter '%s' for its variant '%s'", name->c_str(), args->variant->c_str());
+        }
         args->name = *name;
+
+        /* variants: more adapters the same file makes, as yt-dlp's extractors that subclass another. */
+        lua_getfield(L, t, "variants");
+        if (!lua_isnil(L, -1)) {
+            if (args->variant || args->builtin_generic) return luaL_error(L, "only a file's first adapter can list 'variants'");
+            if (!lua_istable(L, -1)) return luaL_error(L, "'variants' must be a list of adapter names");
+            int list = lua_gettop(L);
+            for (lua_Integer i = 1;; ++i) {
+                if (lua_rawgeti(L, list, i) == LUA_TNIL) {
+                    lua_pop(L, 1);
+                    break;
+                }
+                if (lua_type(L, -1) != LUA_TSTRING || !valid_adapter_name(lua_tostring(L, -1))) {
+                    return luaL_error(L, "variants[%d] must be an adapter name", static_cast<int>(i));
+                }
+                std::string v = lua_tostring(L, -1);
+                if (v == *name || std::find(args->variants.begin(), args->variants.end(), v) != args->variants.end()) {
+                    return luaL_error(L, "variants[%d] repeats the name '%s'", static_cast<int>(i), v.c_str());
+                }
+                args->variants.push_back(std::move(v));
+                if (args->variants.size() > kMaxVariants) return luaL_error(L, "more than %d variants", static_cast<int>(kMaxVariants));
+                lua_pop(L, 1);
+            }
+        }
+        lua_pop(L, 1);
         /* yt-dlp's ie_key, as "VimeoAlbum" for the extractor named "vimeo:album". */
         std::optional<std::string> key = opt_string_field(L, t, "key");
         if (key) {
@@ -2000,7 +2036,16 @@ int protected_login(lua_State *L) {
 
 Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_generic)
     : file_name_(file.name), limits_(limits) {
-    runtime_.memory_limit = limits.memory_bytes;
+    load(file, builtin_generic, nullptr);
+}
+
+Adapter::Adapter(const SourceFile &file, const Limits &limits, const std::string &variant)
+    : file_name_(file.name), limits_(limits) {
+    load(file, false, &variant);
+}
+
+void Adapter::load(const SourceFile &file, bool builtin_generic, const std::string *variant) {
+    runtime_.memory_limit = limits_.memory_bytes;
     runtime_.adapter = this;
     L_ = lua_newstate(limited_alloc, &runtime_);
     if (!L_) throw Error(MMRL_ERR_OUT_OF_MEMORY, "cannot create a Lua state for " + file.name);
@@ -2009,6 +2054,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     LoadArgs args;
     args.file = &file;
     args.builtin_generic = builtin_generic;
+    args.variant = variant;
     try {
         call(protected_load, &args);
     } catch (...) {
@@ -2029,6 +2075,7 @@ Adapter::Adapter(const SourceFile &file, const Limits &limits, bool builtin_gene
     netrc_machine_ = std::move(args.netrc_machine);
     login_ref_ = args.login_ref;
     initialize_ref_ = args.initialize_ref;
+    variants_ = std::move(args.variants);
 }
 
 Adapter::~Adapter() {
