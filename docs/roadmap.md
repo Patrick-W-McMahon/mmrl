@@ -612,7 +612,7 @@ Known differences from yt-dlp:
 - The message for a request refused by its TLS fingerprint is not coloured. A `--referer` you give is replaced by the one Vimeo needs.
 - JSON-LD fields that describe a format are left out.
 - mmrl doesn't fetch a new android token itself, as yt-dlp doesn't.
-- Vimeo's event pages come in a later part.
+- Vimeo's event pages are read since part 9v.
 
 #### 9t. Vimeo list pages (done)
 
@@ -636,7 +636,17 @@ Known differences from yt-dlp:
 Known differences from yt-dlp:
 
 - VHX embeds found on other pages aren't picked up yet, as no adapter looks for embeds on other sites' pages.
-- Vimeo's event pages come in the next part.
+- Vimeo's event pages are read since part 9v.
+
+#### 9v. Vimeo live event pages (done)
+
+- `vimeo:event`, a fifth variant of `adapters/vimeo.lua`, reads Vimeo live events (`vimeo.com/event/<id>`, with its embed page, an unlisted hash or a video in the event) from Vimeo's live events API, as yt-dlp's VimeoEventIE does. A video that was live is handed to the Vimeo video adapter with the event as its display id. A stream that is live now is read from its player config. An embed-only event is read from its embed page, and an event that hasn't started gives "This live event is scheduled for ...". `--video-password` opens a password-protected event.
+- A url_transparent result's page now also replaces a page address that the result it leads to gives itself, as yt-dlp does.
+- Checked by replay against yt-dlp 2026.12.12 on 22 new cases in `tests/fixtures/sites/vimeo.json`. All 419 site cases match.
+
+Known differences from yt-dlp:
+
+- Event embeds found on other pages aren't picked up, and a `--referer` you give isn't passed to the events API. Only a referer smuggled into the address is.
 
 #### Still to come in milestone 9
 

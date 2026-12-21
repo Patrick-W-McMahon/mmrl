@@ -7254,6 +7254,1379 @@
      }
     }
    ]
+  },
+  {
+   "name": "event anybody",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      },
+      "clip_to_play": {
+       "uri": "/videos/1",
+       "live": {
+        "status": "done"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/111",
+        "live": {
+         "status": "unavailable"
+        }
+       },
+       {
+        "uri": "/videos/76979871",
+        "live": {
+         "status": "done"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://vimeo.com/76979871",
+     "body": "<!DOCTYPE html><html><head><title>Kathmandu valley</title><link rel=\"license\" href=\"https://creativecommons.org/licenses/by-nc/3.0/\"><script type=\"application/ld+json\">[{\"@context\": \"http://schema.org\", \"@type\": \"VideoObject\", \"name\": \"Kathmandu valley (JSON-LD)\", \"description\": \"From JSON-LD\", \"uploadDate\": \"2013-10-22T12:00:00-04:00\", \"duration\": \"PT1M2S\", \"thumbnailUrl\": \"https://i.vimeocdn.com/video/452001751-640x360.jpg\", \"embedUrl\": \"https://player.vimeo.com/video/76979871\", \"width\": 1280, \"height\": 720, \"contentUrl\": \"https://vimeo.com/76979871\", \"keywords\": \"nepal, kathmandu\", \"author\": {\"@type\": \"Person\", \"name\": \"Ligo Kanan\"}, \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": \"http://schema.org/WatchAction\", \"userInteractionCount\": 4200}]}]</script></head><body><time datetime=\"2013-10-22T16:00:00+00:00\">Oct 22</time><script>window.vimeo = {}; vimeo.config = {\"seed_status\": {\"state\": \"ok\"}};</script><script>vimeo.clip_page_config = {\"player\": {\"config_url\": \"https://player.vimeo.com/video/76979871/config?autopause=1&byline=0&h=abc\"}, \"clip\": {\"id\": 76979871, \"uploaded_on\": \"2013-10-22 12:00:00\", \"description\": \"A <b>trip</b> to the valley.\"}};</script><script>var stats = \"UserPlays:1234 UserLikes:56 UserComments:7\";</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://player.vimeo.com/video/76979871/config?autopause=1&byline=0&h=abc",
+     "json": {
+      "video": {
+       "id": 76979871,
+       "title": "Kathmandu valley",
+       "duration": 62,
+       "width": 1280,
+       "height": 720,
+       "fps": 25,
+       "thumbs": {
+        "640": "https://i.vimeocdn.com/video/452001751-640.jpg",
+        "960": "https://i.vimeocdn.com/video/452001751-960.jpg",
+        "base": "https://i.vimeocdn.com/video/452001751"
+       },
+       "thumbnail_url": "https://i.vimeocdn.com/video/452001751-d_1280",
+       "unlisted_hash": null,
+       "owner": {
+        "id": 12345,
+        "name": "Ligo Kanan",
+        "url": "https://vimeo.com/ligokanan",
+        "img": "https://i.vimeocdn.com/portrait/1.jpg"
+       }
+      },
+      "request": {
+       "files": {
+        "progressive": [
+         {
+          "profile": 174,
+          "width": 1280,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/720.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "720p",
+          "id": "aaa",
+          "origin": "gcs",
+          "height": 720,
+          "bitrate": 2345
+         },
+         {
+          "profile": 165,
+          "width": 640,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/360.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "360p",
+          "id": "bbb",
+          "origin": "gcs",
+          "height": 360
+         },
+         {
+          "quality": null,
+          "url": ""
+         }
+        ],
+        "hls": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+           "origin": "gcs"
+          },
+          "fastly_skyfire": {
+           "url": null
+          }
+         },
+         "default_cdn": "akfire_interconnect_quic"
+        },
+        "dash": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.json?omit=av1-hevc&base64_init=1&json=1"
+          }
+         }
+        }
+       },
+       "text_tracks": [
+        {
+         "id": 1,
+         "lang": "en",
+         "url": "/texttrack/12345.vtt?token=abc",
+         "kind": "subtitles",
+         "label": "English"
+        },
+        {
+         "id": 2,
+         "lang": "fr",
+         "url": "https://player.vimeo.com/texttrack/67890.vtt",
+         "kind": "captions",
+         "label": "French"
+        }
+       ]
+      },
+      "view": 1,
+      "embed": {
+       "chapters": [
+        {
+         "id": 2,
+         "title": "Second",
+         "timecode": 30
+        },
+        {
+         "id": 1,
+         "title": "Intro",
+         "timecode": "0"
+        },
+        {
+         "id": 3,
+         "title": "Bad",
+         "timecode": "x"
+        },
+        {
+         "id": 4,
+         "timecode": 50
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+     "body": "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-high\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/high/prog_index.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-low\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/low/prog_index.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,AVERAGE-BANDWIDTH=2000000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS=\"avc1.64001F,mp4a.40.2\",AUDIO=\"audio-high\"\n../video/720/prog_index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,AVERAGE-BANDWIDTH=800000,RESOLUTION=640x360,FRAME-RATE=25.000,CODECS=\"avc1.64001E,mp4a.40.2\",AUDIO=\"audio-low\"\n../video/360/prog_index.m3u8\n"
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.json?omit=av1-hevc&base64_init=1&json=1",
+     "json": {
+      "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/master.json?omit=av1-hevc"
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/master.mpd?omit=av1-hevc",
+     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT62S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\">\n<Period>\n<AdaptationSet mimeType=\"video/mp4\" segmentAlignment=\"true\">\n<Representation id=\"video-720\" bandwidth=\"2000000\" width=\"1280\" height=\"720\" frameRate=\"25\" codecs=\"avc1.64001F\">\n<BaseURL>video/720.mp4</BaseURL>\n<SegmentBase indexRange=\"0-100\"><Initialization range=\"0-50\"/></SegmentBase>\n</Representation>\n</AdaptationSet>\n<AdaptationSet mimeType=\"audio/mp4\" lang=\"en\">\n<Representation id=\"audio-high\" bandwidth=\"128000\" codecs=\"mp4a.40.2\" audioSamplingRate=\"48000\">\n<BaseURL>audio/high.mp4</BaseURL>\n<SegmentBase indexRange=\"0-100\"><Initialization range=\"0-50\"/></SegmentBase>\n</Representation>\n</AdaptationSet>\n</Period>\n</MPD>\n",
+     "headers": {
+      "Content-Type": "application/dash+xml"
+     }
+    }
+   ]
+  },
+  {
+   "name": "event anybody flat",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871:abcdef0123"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "event clip shortcut",
+   "url": "https://vimeo.com/event/595460/videos/76979871/",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/595460?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=76979871",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      },
+      "clip_to_play": {
+       "uri": "/videos/76979871",
+       "live": {
+        "status": "done"
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "event unlisted clip no hash",
+   "url": "https://vimeo.com/event/595460/videos/76979871/",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/595460?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=76979871",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "unlisted",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      },
+      "clip_to_play": {
+       "uri": "/videos/76979871",
+       "live": {
+        "status": "done"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/595460/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/9"
+       }
+      ],
+      "paging": {
+       "next": "/page2"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/595460/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=2",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871:feedbeef01",
+        "live": {
+         "status": "streaming"
+        },
+        "config_url": "https://player.vimeo.com/video/76979871/config?live=1"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://player.vimeo.com/video/76979871/config?live=1",
+     "json": {
+      "video": {
+       "id": 76979871,
+       "title": "Kathmandu valley",
+       "duration": 62,
+       "width": 1280,
+       "height": 720,
+       "fps": 25,
+       "thumbs": {
+        "640": "https://i.vimeocdn.com/video/452001751-640.jpg",
+        "960": "https://i.vimeocdn.com/video/452001751-960.jpg",
+        "base": "https://i.vimeocdn.com/video/452001751"
+       },
+       "thumbnail_url": "https://i.vimeocdn.com/video/452001751-d_1280",
+       "unlisted_hash": null,
+       "owner": {
+        "id": 12345,
+        "name": "Ligo Kanan",
+        "url": "https://vimeo.com/ligokanan",
+        "img": "https://i.vimeocdn.com/portrait/1.jpg"
+       },
+       "live_event": {
+        "status": "started",
+        "ingest": {
+         "start_time": 1777658400
+        }
+       }
+      },
+      "request": {
+       "files": {
+        "hls": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+           "origin": "gcs"
+          },
+          "fastly_skyfire": {
+           "url": null
+          }
+         },
+         "default_cdn": "akfire_interconnect_quic"
+        }
+       },
+       "text_tracks": [
+        {
+         "id": 1,
+         "lang": "en",
+         "url": "/texttrack/12345.vtt?token=abc",
+         "kind": "subtitles",
+         "label": "English"
+        },
+        {
+         "id": 2,
+         "lang": "fr",
+         "url": "https://player.vimeo.com/texttrack/67890.vtt",
+         "kind": "captions",
+         "label": "French"
+        }
+       ]
+      },
+      "view": 1,
+      "embed": {
+       "chapters": [
+        {
+         "id": 2,
+         "title": "Second",
+         "timecode": 30
+        },
+        {
+         "id": 1,
+         "title": "Intro",
+         "timecode": "0"
+        },
+        {
+         "id": 3,
+         "title": "Bad",
+         "timecode": "x"
+        },
+        {
+         "id": 4,
+         "timecode": 50
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+     "body": "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-high\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/high/prog_index.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-low\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/low/prog_index.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,AVERAGE-BANDWIDTH=2000000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS=\"avc1.64001F,mp4a.40.2\",AUDIO=\"audio-high\"\n../video/720/prog_index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,AVERAGE-BANDWIDTH=800000,RESOLUTION=640x360,FRAME-RATE=25.000,CODECS=\"avc1.64001E,mp4a.40.2\",AUDIO=\"audio-low\"\n../video/360/prog_index.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "event streaming",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871",
+        "live": {
+         "status": "streaming"
+        },
+        "config_url": "https://player.vimeo.com/video/76979871/config?live=1"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://player.vimeo.com/video/76979871/config?live=1",
+     "json": {
+      "video": {
+       "id": 76979871,
+       "title": "Kathmandu valley",
+       "duration": 62,
+       "width": 1280,
+       "height": 720,
+       "fps": 25,
+       "thumbs": {
+        "640": "https://i.vimeocdn.com/video/452001751-640.jpg",
+        "960": "https://i.vimeocdn.com/video/452001751-960.jpg",
+        "base": "https://i.vimeocdn.com/video/452001751"
+       },
+       "thumbnail_url": "https://i.vimeocdn.com/video/452001751-d_1280",
+       "unlisted_hash": null,
+       "owner": {
+        "id": 12345,
+        "name": "Ligo Kanan",
+        "url": "https://vimeo.com/ligokanan",
+        "img": "https://i.vimeocdn.com/portrait/1.jpg"
+       },
+       "live_event": {
+        "status": "started",
+        "ingest": {
+         "start_time": 1777658400
+        }
+       }
+      },
+      "request": {
+       "files": {
+        "hls": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+           "origin": "gcs"
+          },
+          "fastly_skyfire": {
+           "url": null
+          }
+         },
+         "default_cdn": "akfire_interconnect_quic"
+        }
+       },
+       "text_tracks": [
+        {
+         "id": 1,
+         "lang": "en",
+         "url": "/texttrack/12345.vtt?token=abc",
+         "kind": "subtitles",
+         "label": "English"
+        },
+        {
+         "id": 2,
+         "lang": "fr",
+         "url": "https://player.vimeo.com/texttrack/67890.vtt",
+         "kind": "captions",
+         "label": "French"
+        }
+       ]
+      },
+      "view": 1,
+      "embed": {
+       "chapters": [
+        {
+         "id": 2,
+         "title": "Second",
+         "timecode": 30
+        },
+        {
+         "id": 1,
+         "title": "Intro",
+         "timecode": "0"
+        },
+        {
+         "id": 3,
+         "title": "Bad",
+         "timecode": "x"
+        },
+        {
+         "id": 4,
+         "timecode": 50
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+     "body": "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-high\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/high/prog_index.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-low\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/low/prog_index.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,AVERAGE-BANDWIDTH=2000000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS=\"avc1.64001F,mp4a.40.2\",AUDIO=\"audio-high\"\n../video/720/prog_index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,AVERAGE-BANDWIDTH=800000,RESOLUTION=640x360,FRAME-RATE=25.000,CODECS=\"avc1.64001E,mp4a.40.2\",AUDIO=\"audio-low\"\n../video/360/prog_index.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "event streaming no config url",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871",
+        "live": {
+         "status": "streaming"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "event other status",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871",
+        "live": {
+         "status": "pending"
+        },
+        "config_url": "https://player.vimeo.com/video/76979871/config?live=1"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://player.vimeo.com/video/76979871/config?live=1",
+     "json": {
+      "video": {
+       "id": 76979871,
+       "title": "Kathmandu valley",
+       "duration": 62,
+       "width": 1280,
+       "height": 720,
+       "fps": 25,
+       "thumbs": {
+        "640": "https://i.vimeocdn.com/video/452001751-640.jpg",
+        "960": "https://i.vimeocdn.com/video/452001751-960.jpg",
+        "base": "https://i.vimeocdn.com/video/452001751"
+       },
+       "thumbnail_url": "https://i.vimeocdn.com/video/452001751-d_1280",
+       "unlisted_hash": null,
+       "owner": {
+        "id": 12345,
+        "name": "Ligo Kanan",
+        "url": "https://vimeo.com/ligokanan",
+        "img": "https://i.vimeocdn.com/portrait/1.jpg"
+       }
+      },
+      "request": {
+       "files": {
+        "progressive": [
+         {
+          "profile": 174,
+          "width": 1280,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/720.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "720p",
+          "id": "aaa",
+          "origin": "gcs",
+          "height": 720,
+          "bitrate": 2345
+         },
+         {
+          "profile": 165,
+          "width": 640,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/360.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "360p",
+          "id": "bbb",
+          "origin": "gcs",
+          "height": 360
+         },
+         {
+          "quality": null,
+          "url": ""
+         }
+        ]
+       },
+       "text_tracks": [
+        {
+         "id": 1,
+         "lang": "en",
+         "url": "/texttrack/12345.vtt?token=abc",
+         "kind": "subtitles",
+         "label": "English"
+        },
+        {
+         "id": 2,
+         "lang": "fr",
+         "url": "https://player.vimeo.com/texttrack/67890.vtt",
+         "kind": "captions",
+         "label": "French"
+        }
+       ]
+      },
+      "view": 1,
+      "embed": {
+       "chapters": [
+        {
+         "id": 2,
+         "title": "Second",
+         "timecode": 30
+        },
+        {
+         "id": 1,
+         "title": "Intro",
+         "timecode": "0"
+        },
+        {
+         "id": 3,
+         "title": "Bad",
+         "timecode": "x"
+        },
+        {
+         "id": 4,
+         "timecode": 50
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "event embed only",
+   "url": "https://vimeo.com/event/5116195/embed",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "embed_only",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/event/5116195/embed",
+     "body": "<div class=\"player\" data-config-url=\"https://player.vimeo.com/video/76979871/config?embed=1\"></div>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://player.vimeo.com/video/76979871/config?embed=1",
+     "json": {
+      "video": {
+       "id": 76979871,
+       "title": "Kathmandu valley",
+       "duration": 62,
+       "width": 1280,
+       "height": 720,
+       "fps": 25,
+       "thumbs": {
+        "640": "https://i.vimeocdn.com/video/452001751-640.jpg",
+        "960": "https://i.vimeocdn.com/video/452001751-960.jpg",
+        "base": "https://i.vimeocdn.com/video/452001751"
+       },
+       "thumbnail_url": "https://i.vimeocdn.com/video/452001751-d_1280",
+       "unlisted_hash": null,
+       "owner": {
+        "id": 12345,
+        "name": "Ligo Kanan",
+        "url": "https://vimeo.com/ligokanan",
+        "img": "https://i.vimeocdn.com/portrait/1.jpg"
+       }
+      },
+      "request": {
+       "files": {
+        "progressive": [
+         {
+          "profile": 174,
+          "width": 1280,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/720.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "720p",
+          "id": "aaa",
+          "origin": "gcs",
+          "height": 720,
+          "bitrate": 2345
+         },
+         {
+          "profile": 165,
+          "width": 640,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/360.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "360p",
+          "id": "bbb",
+          "origin": "gcs",
+          "height": 360
+         },
+         {
+          "quality": null,
+          "url": ""
+         }
+        ],
+        "hls": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+           "origin": "gcs"
+          },
+          "fastly_skyfire": {
+           "url": null
+          }
+         },
+         "default_cdn": "akfire_interconnect_quic"
+        },
+        "dash": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.json?omit=av1-hevc&base64_init=1&json=1"
+          }
+         }
+        }
+       },
+       "text_tracks": [
+        {
+         "id": 1,
+         "lang": "en",
+         "url": "/texttrack/12345.vtt?token=abc",
+         "kind": "subtitles",
+         "label": "English"
+        },
+        {
+         "id": 2,
+         "lang": "fr",
+         "url": "https://player.vimeo.com/texttrack/67890.vtt",
+         "kind": "captions",
+         "label": "French"
+        }
+       ]
+      },
+      "view": 1,
+      "embed": {
+       "chapters": [
+        {
+         "id": 2,
+         "title": "Second",
+         "timecode": 30
+        },
+        {
+         "id": 1,
+         "title": "Intro",
+         "timecode": "0"
+        },
+        {
+         "id": 3,
+         "title": "Bad",
+         "timecode": "x"
+        },
+        {
+         "id": 4,
+         "timecode": 50
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+     "body": "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-high\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/high/prog_index.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-low\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/low/prog_index.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,AVERAGE-BANDWIDTH=2000000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS=\"avc1.64001F,mp4a.40.2\",AUDIO=\"audio-high\"\n../video/720/prog_index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,AVERAGE-BANDWIDTH=800000,RESOLUTION=640x360,FRAME-RATE=25.000,CODECS=\"avc1.64001E,mp4a.40.2\",AUDIO=\"audio-low\"\n../video/360/prog_index.m3u8\n"
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.json?omit=av1-hevc&base64_init=1&json=1",
+     "json": {
+      "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/master.json?omit=av1-hevc"
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/master.mpd?omit=av1-hevc",
+     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT62S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\">\n<Period>\n<AdaptationSet mimeType=\"video/mp4\" segmentAlignment=\"true\">\n<Representation id=\"video-720\" bandwidth=\"2000000\" width=\"1280\" height=\"720\" frameRate=\"25\" codecs=\"avc1.64001F\">\n<BaseURL>video/720.mp4</BaseURL>\n<SegmentBase indexRange=\"0-100\"><Initialization range=\"0-50\"/></SegmentBase>\n</Representation>\n</AdaptationSet>\n<AdaptationSet mimeType=\"audio/mp4\" lang=\"en\">\n<Representation id=\"audio-high\" bandwidth=\"128000\" codecs=\"mp4a.40.2\" audioSamplingRate=\"48000\">\n<BaseURL>audio/high.mp4</BaseURL>\n<SegmentBase indexRange=\"0-100\"><Initialization range=\"0-50\"/></SegmentBase>\n</Representation>\n</AdaptationSet>\n</Period>\n</MPD>\n",
+     "headers": {
+      "Content-Type": "application/dash+xml"
+     }
+    }
+   ]
+  },
+  {
+   "name": "event embed only no config",
+   "url": "https://vimeo.com/event/5116195/embed",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "embed_only",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/event/5116195/embed",
+     "body": "<html></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "event nobody",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "nobody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "event upcoming",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2099-05-15T16:00:00+00:00"
+      },
+      "clip_to_play": {
+       "live": {
+        "status": "unavailable"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "event upcoming ignored",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2099-05-15T16:00:00+00:00"
+      },
+      "clip_to_play": {
+       "live": {
+        "status": "unavailable"
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--ignore-no-formats-error",
+    "-j"
+   ]
+  },
+  {
+   "name": "event no videos",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "anybody",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [],
+      "paging": {
+       "next": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "event no stream privacy",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "event password",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 400,
+     "json": {
+      "error_code": 2204,
+      "error": "Password required"
+     }
+    },
+    {
+     "url": "https://vimeo.com/event/5116195/password",
+     "method": "POST",
+     "request_body": "{\"password\":\"22\",\"token\":\"xsrf123.abc\"}",
+     "body": ""
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "password",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871",
+        "live": {
+         "status": "done"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--video-password",
+    "22",
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "event password missing",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 400,
+     "json": {
+      "error_code": 2204
+     }
+    }
+   ]
+  },
+  {
+   "name": "event password refused twice",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 400,
+     "json": {
+      "error_code": 2204
+     }
+    },
+    {
+     "url": "https://vimeo.com/event/5116195/password",
+     "method": "POST",
+     "request_body": "{\"password\":\"22\",\"token\":\"xsrf123.abc\"}",
+     "body": ""
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 400,
+     "json": {
+      "error_code": 2204
+     }
+    }
+   ],
+   "args": [
+    "--video-password",
+    "22",
+    "-j"
+   ]
+  },
+  {
+   "name": "event referer needed",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 403,
+     "json": {
+      "error_code": 3200
+     }
+    }
+   ]
+  },
+  {
+   "name": "event vimeo says",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 400,
+     "json": {
+      "error": "This event is private."
+     }
+    }
+   ]
+  },
+  {
+   "name": "event api 404",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 404,
+     "json": {
+      "error": "gone"
+     }
+    }
+   ]
+  },
+  {
+   "name": "event api 403 not json",
+   "url": "https://vimeo.com/event/5116195",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/5116195?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "status": 403,
+     "body": "denied"
+    }
+   ]
+  },
+  {
+   "name": "event unlisted hash",
+   "url": "https://vimeo.com/event/4259978/embed/3db517c479",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/4259978:3db517c479?fields=title%2Curi%2Cschedule%2Cstream_description%2Cstream_privacy.embed%2Cstream_privacy.view%2Cclip_to_play.name%2Cclip_to_play.uri%2Cclip_to_play.config_url%2Cclip_to_play.live.status%2Cclip_to_play.privacy.embed%2Cclip_to_play.privacy.view%2Cclip_to_play.password%2Cstreamable_clip.name%2Cstreamable_clip.uri%2Cstreamable_clip.config_url%2Cstreamable_clip.live.status&clip_to_play_id=0",
+     "json": {
+      "title": "Commencement 2025",
+      "uri": "/live_events/5116195",
+      "stream_description": "The ceremony",
+      "stream_privacy": {
+       "view": "unlisted",
+       "embed": "public"
+      },
+      "schedule": {
+       "start_time": "2025-05-07T14:15:59+00:00"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/live_events/4259978:3db517c479/videos?fields=items%2Curi%2Cname%2Cconfig_url%2Cduration%2Clive.status&page=1",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/76979871:3db517c479",
+        "live": {
+         "status": "done"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
   }
  ]
 }

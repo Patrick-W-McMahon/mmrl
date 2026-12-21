@@ -684,7 +684,14 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
                     if (!section && member.first == "id") continue;
                     ext->info.set(member.first, member.second);
                 }
-                if (!overlay_page.empty()) origin.webpage_url = overlay_page;
+                if (!overlay_page.empty()) {
+                    /* The transparent result's page also goes over a page the result names itself, as yt-dlp's
+                       force_properties carry the webpage_url that add_default_extra_info gave it. */
+                    origin.webpage_url = overlay_page;
+                    if (ext->info.find("webpage_url") && !overlay->find("webpage_url")) {
+                        ext->info.set("webpage_url", mmrl::Value::string(overlay_page));
+                    }
+                }
             }
             created = mmrl::build_result(std::move(*ext), origin, *instance);
             return;

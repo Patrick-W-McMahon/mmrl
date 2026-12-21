@@ -23,10 +23,18 @@ local VARIANTS = {
     valid = [[https?://vimeo\.com/(?P<user>[^/?#]+)/review/(?P<id>\d+)/(?P<hash>[\da-f]{10})]] },
   ["vhx:embed"] = { key = "VHXEmbed", hosts = { "embed.vhx.tv" },
     valid = [[https?://embed\.vhx\.tv/videos/(?P<id>\d+)]] },
+  ["vimeo:event"] = { key = "VimeoEvent", hosts = { "vimeo.com", "www.vimeo.com" },
+    valid = [[(?x)
+        https?://(?:www\.)?vimeo\.com/event/(?P<id>\d+)(?:/
+            (?:
+                (?:embed/)?(?P<unlisted_hash>[\da-f]{10})|
+                videos/(?P<video_id>\d+)
+            )
+        )?]] },
   ["vimeo:pro"] = { key = "VimeoPro", hosts = { "vimeopro.com", "www.vimeopro.com" },
     valid = [[https?://(?:www\.)?vimeopro\.com/[^/?#]+/(?P<slug>[^/?#]+)(?:(?:/videos?/(?P<id>[0-9]+)))?]] },
 }
-local VARIANT_NAMES = { "vimeo:ondemand", "vimeo:review", "vhx:embed", "vimeo:pro" }
+local VARIANT_NAMES = { "vimeo:ondemand", "vimeo:review", "vhx:embed", "vimeo:pro", "vimeo:event" }
 
 -- yt-dlp's VimeoIE._VALID_URL.
 local VALID = [=[(?x)
@@ -316,10 +324,10 @@ local function video_password(id)
   return password
 end
 
-local function verify_video_password(video_id)
+local function verify_video_password(video_id, path)
   local password = video_password(video_id)
   local token = fetch_viewer_info(video_id).xsrft
-  local url = "https://vimeo.com/" .. video_id
+  local url = mmrl.join_nonempty({ "https://vimeo.com", path, video_id }, { delim = "/" })
   mmrl.report(video_id .. ": Submitting video password")
   local r = mmrl.fetch(url .. "/password", {
     method = "POST",
@@ -872,7 +880,7 @@ local INFO_FIELDS = { "id", "title", "description", "uploader", "uploader_id", "
   "duration", "chapters", "subtitles", "live_status", "release_timestamp", "timestamp", "license",
   "view_count", "like_count", "comment_count", "dislike_count", "repost_count", "channel_id", "channel_url",
   "webpage_url", "tags", "artist", "average_rating", "episode", "episode_number", "season",
-  "season_number", "series", "_format_sort_fields" }
+  "season_number", "series", "_format_sort_fields", "display_id" }
 
 -- An info dict with yt-dlp's names as an mmrl result.
 local function result_of(info)
@@ -1172,7 +1180,180 @@ local function extract_pro(url)
   return { type = "url", url = vimeo_url, ie = "vimeo", id = video_id, transparent = true, description = description }
 end
 
+-- yt-dlp's VimeoEventIE: live events, read from Vimeo's live_events API.
+local EVENT_FIELDS = { "title", "uri", "schedule", "stream_description", "stream_privacy.embed", "stream_privacy.view",
+  "clip_to_play.name", "clip_to_play.uri", "clip_to_play.config_url", "clip_to_play.live.status",
+  "clip_to_play.privacy.embed", "clip_to_play.privacy.view", "clip_to_play.password",
+  "streamable_clip.name", "streamable_clip.uri", "streamable_clip.config_url", "streamable_clip.live.status" }
+local EVENT_VIDEOS_FIELDS = { "items", "uri", "name", "config_url", "duration", "live.status" }
+
+-- _call_events_api, returning the response so that the caller can read an error.
+local function call_events_api(event_id, ep, unlisted_hash, note, fields, referrer, query, accept)
+  local resource = mmrl.join_nonempty({ "event", ep, note, "API JSON" }, { delim = " " })
+  local q = { { "fields", table.concat(fields, ",") } }
+  if referrer ~= nil then q[#q + 1] = { "referrer", referrer } end
+  for _, pair in ipairs(query) do q[#q + 1] = pair end
+  local url = mmrl.join_nonempty({ "https://api.vimeo.com/live_events",
+    mmrl.join_nonempty({ event_id, unlisted_hash }, { delim = ":" }), ep }, { delim = "/" })
+  local jwt = fetch_viewer_info(event_id).jwt
+  mmrl.report(event_id .. ": Downloading " .. resource)
+  local r = mmrl.fetch(mmrl.update_url_query(url, q), {
+    headers = { Accept = accept, Authorization = "jwt " .. pystr(jwt), Referer = referrer },
+  })
+  return r, "Failed to download " .. resource
+end
+
+local function event_json(r, note, event_id)
+  if r.status < 200 or r.status >= 300 then mmrl.http_error(r, { note = note, video_id = event_id }) end
+  return mmrl.json_decode(r.body)
+end
+
+-- _extract_video_id_and_unlisted_hash.
+local function event_video_ids(video)
+  local uri = tbl(video) and video.uri
+  if type(uri) ~= "string" or uri:sub(1, 8) ~= "/videos/" then return nil, nil end
+  local rest = uri:sub(9)
+  local colon = rest:find(":", 1, true)
+  if not colon then return rest, nil end
+  local hash = rest:sub(colon + 1)
+  return rest:sub(1, colon - 1), hash ~= "" and hash or nil
+end
+
+local function event_video_result(video_id, unlisted_hash, event_id)
+  return {
+    type = "url", ie = "vimeo", transparent = true,
+    url = mmrl.join_nonempty({ "https://vimeo.com", video_id, unlisted_hash }, { delim = "/" }),
+    id = video_id, display_id = event_id, live_status = "was_live",
+  }
+end
+
+local function extract_event(page_url)
+  local url, data = mmrl.unsmuggle_url(page_url, {})
+  data = tbl(data) or {}
+  local referrer = str(data.referer)
+  local m = mmrl.re_match(VALID, url)
+  local event_id, unlisted_hash, video_id = m.id, nn(m.unlisted_hash), nn(m.video_id)
+
+  local live_event_data
+  for _, retry in ipairs({ false, true }) do
+    local r, note = call_events_api(event_id, nil, unlisted_hash, nil, EVENT_FIELDS, referrer,
+      { { "clip_to_play_id", video_id or "0" } }, "application/vnd.vimeo.*+json;version=3.4.9")
+    if r.status >= 200 and r.status < 300 then
+      live_event_data = mmrl.json_decode(r.body)
+      break
+    end
+    if retry or (r.status ~= 400 and r.status ~= 403) then mmrl.http_error(r, { note = note, video_id = event_id }) end
+    local ok, response = pcall(mmrl.json_decode, r.body)
+    response = ok and tbl(response) or {}
+    local error_code = response.error_code
+    if error_code == 2204 then
+      verify_video_password(event_id, "event")
+    elseif error_code == 3200 then
+      mmrl.fail(REFERER_HINT, event_id)
+    elseif truthy(response.error) then
+      mmrl.fail("Vimeo says: " .. pystr(response.error), event_id)
+    else
+      mmrl.http_error(r, { note = note, video_id = event_id })
+    end
+  end
+
+  local privacy = tbl(live_event_data) and live_event_data.stream_privacy
+  if privacy == nil then key_error("stream_privacy", event_id) end
+  local view_policy = tbl(privacy) and privacy.view
+  if view_policy == nil then key_error("view", event_id) end
+  if view_policy == "nobody" then mmrl.fail("This event has not been made available to anyone", event_id) end
+
+  local clip_data = tbl(live_event_data.clip_to_play) or {}
+  local clip_status = tbl(clip_data.live) and str(clip_data.live.status)
+  local start_time = tbl(live_event_data.schedule) and str(live_event_data.schedule.start_time)
+  local release_timestamp = start_time and mmrl.parse_iso8601(start_time)
+
+  local live_status, config_url
+  if clip_status == "unavailable" and release_timestamp and release_timestamp > mmrl.time() then
+    -- yt-dlp's raise_no_formats names no video in its warning, but its error gets the event's id.
+    if mmrl.ignore_no_formats_error() then
+      mmrl.raise_no_formats("This live event is scheduled for " .. start_time)
+    else
+      mmrl.fail("This live event is scheduled for " .. start_time, event_id)
+    end
+    live_status = "is_upcoming"
+  elseif view_policy == "embed_only" then
+    mmrl.report(event_id .. ": Downloading embed iframe webpage")
+    local page = mmrl.fetch(mmrl.join_nonempty({ "https://vimeo.com/event", event_id, "embed", unlisted_hash }, { delim = "/" }), {
+      headers = referrer and { Referer = referrer } or nil, impersonate = true,
+      require_ok = true, note = "Unable to download webpage", video_id = event_id,
+    })
+    live_status = "was_live"
+    config_url = mmrl.html_search_regex([[\bdata-config-url="([^"]+)"]], page.body, "config URL", { video_id = event_id })
+  else
+    local video_filter
+    if video_id then
+      local clip_id, clip_hash = event_video_ids(clip_data)
+      if video_id == clip_id and clip_status == "done" and (clip_hash or view_policy ~= "unlisted") then
+        return event_video_result(clip_id, clip_hash, event_id)
+      end
+      video_filter = function(v) return (event_video_ids(v)) == video_id end
+    else
+      video_filter = function(v)
+        local live = tbl(v) and tbl(v.live)
+        return not (live and live.status == "unavailable")
+      end
+    end
+
+    local video
+    local page = 1
+    while true do
+      local r, note = call_events_api(event_id, "videos", unlisted_hash, "page " .. page, EVENT_VIDEOS_FIELDS, referrer,
+        { { "page", tostring(page) } }, "application/vnd.vimeo.*;version=3.4.1")
+      local videos_data = tbl(event_json(r, note, event_id)) or {}
+      for _, v in ipairs(tbl(videos_data.data) or {}) do
+        if video_filter(v) then
+          video = v
+          break
+        end
+      end
+      local paging = tbl(videos_data.paging)
+      if video or not (paging and str(paging.next)) then break end
+      page = page + 1
+    end
+    if not video then mmrl.fail("This event video is unavailable", event_id) end
+
+    local status = tbl(video) and tbl(video.live) and str(video.live.status)
+    if status == "streaming" then
+      live_status = "is_live"
+    elseif status == "done" or status == nil then
+      live_status = "was_live"
+    end
+    if live_status == "was_live" then
+      local vid, vhash = event_video_ids(video)
+      return event_video_result(vid, vhash, event_id)
+    end
+    if tbl(video) == nil or video.config_url == nil then key_error("config_url", event_id) end
+    config_url = pystr(video.config_url)
+  end
+
+  local info
+  if truthy(config_url) then
+    info = parse_config(tbl(download_json(config_url, event_id, "Downloading config JSON")) or {}, event_id)
+  else
+    info = { id = event_id }
+  end
+  if info.live_status == "post_live" then
+    mmrl.warn("This live event recently ended and some formats may not yet be available")
+  end
+
+  local out = {
+    title = str(live_event_data.title), description = str(live_event_data.stream_description),
+    display_id = event_id, live_status = live_status, release_timestamp = release_timestamp,
+  }
+  for k, v in pairs(info) do
+    if v ~= nil and v ~= mmrl.null then out[k] = v end
+  end
+  return result_of(out)
+end
+
 local EXTRACT = {
+  ["vimeo:event"] = extract_event,
   ["vimeo:review"] = extract_review,
   ["vhx:embed"] = extract_vhx,
   ["vimeo:pro"] = extract_pro,
