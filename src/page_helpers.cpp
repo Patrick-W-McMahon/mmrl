@@ -598,10 +598,38 @@ void register_page_helpers(lua_State *L) {
     luaL_setfuncs(L, fns, 0);
 }
 
+namespace {
+
+int append_chunk(lua_State *, const void *p, std::size_t size, void *ud) {
+    static_cast<std::string *>(ud)->append(static_cast<const char *>(p), size);
+    return 0;
+}
+
+/* src/helpers.lua compiled once for the process: every adapter's Lua state runs it, and compiling 75 KB of
+   Lua for each state was most of the time it took to create an instance. Its debug information is kept, so
+   errors still name the helper's lines. Empty if it couldn't be compiled; the text is loaded then, which
+   reports the error. */
+const std::string &helpers_bytecode() {
+    static const std::string code = [] {
+        std::string out;
+        lua_State *S = luaL_newstate();
+        if (!S) return out;
+        if (luaL_loadbufferx(S, reinterpret_cast<const char *>(kHelpersLua), kHelpersLuaSize, "=mmrl helpers", "t") == LUA_OK &&
+            lua_dump(S, append_chunk, &out, 0) != 0)
+            out.clear();
+        lua_close(S);
+        return out;
+    }();
+    return code;
+}
+
+}  // namespace
+
 void run_helpers_prelude(lua_State *L) {
-    if (luaL_loadbufferx(L, reinterpret_cast<const char *>(kHelpersLua), kHelpersLuaSize, "=mmrl helpers", "t") != LUA_OK) {
-        lua_error(L);
-    }
+    const std::string &code = helpers_bytecode();
+    const int status = code.empty() ? luaL_loadbufferx(L, reinterpret_cast<const char *>(kHelpersLua), kHelpersLuaSize, "=mmrl helpers", "t")
+                                    : luaL_loadbufferx(L, code.data(), code.size(), "=mmrl helpers", "b");
+    if (status != LUA_OK) lua_error(L);
     lua_call(L, 0, 0);
 }
 

@@ -675,6 +675,7 @@ Known differences from yt-dlp:
 - `adapters/pinterest.lua` reads Pinterest pins (`pinterest.com/pin/<id>`, on every Pinterest country domain) and boards (`pinterest:collection`, `pinterest.com/<user>/<board>`) from Pinterest's resource API, as yt-dlp's PinterestIE and PinterestCollectionIE do. A pin gives its HLS and MP4 videos (from a video pin or an idea pin's pages), its images as thumbnails, its counts and tags. A pin that embeds a video from another site hands that page on. A board is read page by page with its bookmarks.
 - A playlist's videos can now name their own adapter with `ie`, and may come with no formats, as a board's image pins do. Formats can carry their own `duration`, and a format with only a width shows its resolution as `<width>x?`.
 - With `-J`, a board's videos now take the board's `webpage_url_basename` and `webpage_url_domain`, and a video with no formats under `--ignore-no-formats-error` keeps its file name in `requested_downloads`, as yt-dlp does.
+- Creating an instance is about three times faster: the shared Lua helpers and each adapter file are compiled once per process and loaded as bytecode into each adapter's Lua state.
 - Checked by replay against yt-dlp 2026.12.12 on 46 cases (`tests/fixtures/sites/pinterest.json`). All 562 site cases match.
 
 Known differences from yt-dlp:

@@ -27,7 +27,9 @@
 #include <cstring>
 #include <limits>
 #include <new>
+#include <mutex>
 #include <thread>
+#include <unordered_map>
 #include <chrono>
 
 namespace mmrl {
@@ -1777,6 +1779,54 @@ bool valid_search_prefix(std::string_view prefix) {
     return true;
 }
 
+int append_chunk(lua_State *, const void *p, std::size_t size, void *ud) {
+    static_cast<std::string *>(ud)->append(static_cast<const char *>(p), size);
+    return 0;
+}
+
+/* Adapter files compiled to bytecode, by chunk name and source text, for the whole process. Each instance
+   gives every adapter (and each variant) a Lua state of its own, so the same file was compiled again and again.
+   Only bytecode made here from the text is ever loaded, never bytecode from a file. */
+struct ChunkCache {
+    std::mutex lock;
+    std::unordered_map<std::string, std::string> code;
+    std::size_t bytes = 0;
+};
+
+ChunkCache &chunk_cache() {
+    static ChunkCache cache;
+    return cache;
+}
+
+/* Pushes the compiled chunk, as luaL_loadbufferx does. */
+int load_adapter_chunk(lua_State *L, const SourceFile &file, const std::string &chunk_name) {
+    std::string key = chunk_name;
+    key.push_back('\0');
+    key += file.contents;
+    ChunkCache &cache = chunk_cache();
+    std::string code;
+    {
+        std::lock_guard<std::mutex> guard(cache.lock);
+        auto it = cache.code.find(key);
+        if (it != cache.code.end()) code = it->second;
+    }
+    if (!code.empty()) return luaL_loadbufferx(L, code.data(), code.size(), chunk_name.c_str(), "b");
+    const int status = luaL_loadbufferx(L, file.contents.data(), file.contents.size(), chunk_name.c_str(), "t");
+    if (status != LUA_OK) return status;
+    if (lua_dump(L, append_chunk, &code, 0) == 0 && !code.empty()) {
+        std::lock_guard<std::mutex> guard(cache.lock);
+        /* A host that keeps reloading edited adapters starts the cache over rather than grow it without end. */
+        constexpr std::size_t kMaxBytes = 64u << 20;
+        if (cache.bytes + key.size() + code.size() > kMaxBytes) {
+            cache.code.clear();
+            cache.bytes = 0;
+        }
+        cache.bytes += key.size() + code.size();
+        cache.code.emplace(std::move(key), std::move(code));
+    }
+    return LUA_OK;
+}
+
 int protected_load(lua_State *L) {
     auto *args = static_cast<LoadArgs *>(lua_touserdata(L, 1));
     try {
@@ -1784,9 +1834,7 @@ int protected_load(lua_State *L) {
 
         const SourceFile &file = *args->file;
         std::string chunk_name = "@" + file.name;
-        if (luaL_loadbufferx(L, file.contents.data(), file.contents.size(), chunk_name.c_str(), "t") != LUA_OK) {
-            return lua_error(L);
-        }
+        if (load_adapter_chunk(L, file, chunk_name) != LUA_OK) return lua_error(L);
         int nargs = 0;
         if (args->variant) {
             lua_pushlstring(L, args->variant->data(), args->variant->size());
