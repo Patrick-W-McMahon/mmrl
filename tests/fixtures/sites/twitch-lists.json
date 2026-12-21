@@ -1,0 +1,3817 @@
+{
+ "cases": [
+  {
+   "name": "videos",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c2",
+            "node": {
+             "__typename": "Video",
+             "id": "1002",
+             "title": "Broadcast 2",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/2/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3602,
+             "viewCount": 200,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c2\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c3",
+            "node": {
+             "__typename": "Video",
+             "id": "1003",
+             "title": "Broadcast 3",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/3/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3603,
+             "viewCount": 300,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c3\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos print",
+   "url": "https://www.twitch.tv/riotgames/videos?filter=all",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c2",
+            "node": {
+             "__typename": "Video",
+             "id": "1002",
+             "title": "Broadcast 2",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/2/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3602,
+             "viewCount": 200,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c2\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c3",
+            "node": {
+             "__typename": "Video",
+             "id": "1003",
+             "title": "Broadcast 3",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/3/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3603,
+             "viewCount": 300,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c3\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(id)s|%(title)s|%(duration)s|%(view_count)s|%(ie_key)s|%(url)s|%(playlist_title)s|%(playlist_index)s|%(playlist_count)s"
+   ]
+  },
+  {
+   "name": "videos archives by views",
+   "url": "https://www.twitch.tv/riotgames/videos?filter=archives&sort=views",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": \"ARCHIVE\", \"videoSort\": \"VIEWS\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos highlights",
+   "url": "https://www.twitch.tv/riotgames/videos?filter=highlights",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": \"HIGHLIGHT\", \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "playlist_title",
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "videos uploads",
+   "url": "https://m.twitch.tv/riotgames/videos?filter=uploads&sort=time",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": \"UPLOAD\", \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos past premieres odd sort",
+   "url": "https://go.twitch.tv/riotgames/videos?filter=past_premieres&sort=weird",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": \"PAST_PREMIERE\", \"videoSort\": \"WEIRD\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "playlist_title",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos unknown filter",
+   "url": "https://www.twitch.tv/riotgames/videos/all?filter=nothing",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "playlist_title",
+    "-J"
+   ]
+  },
+  {
+   "name": "profile url",
+   "url": "https://www.twitch.tv/riotgames/profile",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(id)s|%(playlist_id)s"
+   ]
+  },
+  {
+   "name": "videos channel not found",
+   "url": "https://www.twitch.tv/nosuch/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"nosuch\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos channel not found later page",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c1\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos null user",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": null
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos empty answer",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": []
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos skips other kinds",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "__typename": "Other",
+            "cursor": "x",
+            "node": {
+             "__typename": "Video",
+             "id": "1002",
+             "title": "Broadcast 2",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/2/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3602,
+             "viewCount": 200,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "__typename": "VideoEdge",
+            "cursor": "y",
+            "node": {
+             "__typename": "Clip",
+             "id": "9"
+            }
+           },
+           {
+            "__typename": "VideoEdge",
+            "cursor": "z",
+            "node": {
+             "__typename": "Video",
+             "id": null,
+             "title": "Broadcast 4",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/4/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3604,
+             "viewCount": 400,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           "junk",
+           {
+            "__typename": "VideoEdge",
+            "cursor": "w",
+            "node": "junk"
+           },
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c5",
+            "node": {
+             "__typename": "Video",
+             "id": "1005",
+             "title": null,
+             "previewThumbnailURL": null,
+             "lengthSeconds": null,
+             "viewCount": null,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos page error",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c1\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": {
+      "error": "x"
+     },
+     "status": 500
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos first page error",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": {
+      "error": "x"
+     },
+     "status": 500
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "videos playlist items",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c1",
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c2",
+            "node": {
+             "__typename": "Video",
+             "id": "1002",
+             "title": "Broadcast 2",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/2/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3602,
+             "viewCount": 200,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c2\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c3",
+            "node": {
+             "__typename": "Video",
+             "id": "1003",
+             "title": "Broadcast 3",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/3/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3603,
+             "viewCount": 300,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100, \"cursor\": \"c3\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-I",
+    "2",
+    "--print",
+    "%(id)s|%(playlist_index)s|%(playlist_count)s"
+   ]
+  },
+  {
+   "name": "videos full entry",
+   "url": "https://www.twitch.tv/riotgames/videos",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(duration)s|%(view_count)s|%(thumbnail)s|%(extractor)s|%(webpage_url)s|%(playlist_title)s"
+   ]
+  },
+  {
+   "name": "clips",
+   "url": "https://www.twitch.tv/riotgames/clips",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"LAST_WEEK\"}, \"limit\": 20}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": [
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k1",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip1",
+             "slug": "Slug1",
+             "url": "https://clips.twitch.tv/Slug1",
+             "title": "Clip 1",
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/1-preview-480x272.jpg",
+             "durationSeconds": 31,
+             "createdAt": "2023-11-19T09:10:11Z",
+             "viewCount": 5
+            }
+           },
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k2",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip2",
+             "slug": "Slug2",
+             "url": "https://clips.twitch.tv/Slug2",
+             "title": "Clip 2",
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/2-preview-480x272.jpg",
+             "durationSeconds": 32,
+             "createdAt": "2023-11-19T09:10:11Z",
+             "viewCount": 10
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"LAST_WEEK\"}, \"limit\": 20, \"cursor\": \"k2\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": [
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k3",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip3",
+             "slug": "Slug3",
+             "url": "https://clips.twitch.tv/Slug3",
+             "title": "Clip 3",
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/3-preview-480x272.jpg",
+             "durationSeconds": 33,
+             "createdAt": "2023-11-19T09:10:11Z",
+             "viewCount": 15
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "clips all range",
+   "url": "https://www.twitch.tv/riotgames/clips?filter=clips&range=all",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"ALL_TIME\"}, \"limit\": 20}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": [
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k1",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip1",
+             "slug": "Slug1",
+             "url": "https://clips.twitch.tv/Slug1",
+             "title": "Clip 1",
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/1-preview-480x272.jpg",
+             "durationSeconds": 31,
+             "createdAt": "2023-11-19T09:10:11Z",
+             "viewCount": 5
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(playlist_title)s|%(id)s|%(ie_key)s|%(timestamp)s|%(duration)s|%(url)s"
+   ]
+  },
+  {
+   "name": "clips 24hr",
+   "url": "https://www.twitch.tv/riotgames/clips?range=24hr",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"LAST_DAY\"}, \"limit\": 20}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": []
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "playlist_title",
+    "-J"
+   ]
+  },
+  {
+   "name": "clips 30d from videos page",
+   "url": "https://www.twitch.tv/riotgames/videos?filter=clips&range=30d",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"LAST_MONTH\"}, \"limit\": 20}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": []
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(playlist_title)s|%(extractor)s|%(extractor_key)s",
+    "-J"
+   ]
+  },
+  {
+   "name": "clips unknown range",
+   "url": "https://www.twitch.tv/riotgames/clips?range=forever",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"LAST_WEEK\"}, \"limit\": 20}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": []
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "playlist_title",
+    "-J"
+   ]
+  },
+  {
+   "name": "clips no url",
+   "url": "https://www.twitch.tv/riotgames/clips",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ClipsCards__User\", \"variables\": {\"login\": \"riotgames\", \"criteria\": {\"filter\": \"LAST_WEEK\"}, \"limit\": 20}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "clips": {
+          "edges": [
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k1",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip1",
+             "slug": "Slug1",
+             "url": null,
+             "title": "Clip 1",
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/1-preview-480x272.jpg",
+             "durationSeconds": 31,
+             "createdAt": "2023-11-19T09:10:11Z",
+             "viewCount": 5
+            }
+           },
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k2",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip2",
+             "slug": "Slug2",
+             "url": "not a url",
+             "title": "Clip 2",
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/2-preview-480x272.jpg",
+             "durationSeconds": 32,
+             "createdAt": "2023-11-19T09:10:11Z",
+             "viewCount": 10
+            }
+           },
+           {
+            "__typename": "ClipEdge",
+            "cursor": "k3",
+            "node": {
+             "__typename": "Clip",
+             "id": "clip3",
+             "slug": "Slug3",
+             "url": "https://clips.twitch.tv/Slug3",
+             "title": null,
+             "thumbnailURL": "https://clips-media-assets2.twitch.tv/3-preview-480x272.jpg",
+             "durationSeconds": null,
+             "createdAt": null,
+             "viewCount": 15
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "collections",
+   "url": "https://www.twitch.tv/riotgames/videos?filter=collections",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ChannelCollectionsContent\", \"variables\": {\"ownerLogin\": \"riotgames\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"5247910a19b1cd2b760939bf4cba4dcbd3d13bdf8c266decd16956f6ef814077\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "collections": {
+          "edges": [
+           {
+            "__typename": "CollectionsItemEdge",
+            "cursor": "q1",
+            "node": {
+             "__typename": "Collection",
+             "id": "Col1xyz",
+             "title": "Collection 1",
+             "thumbnailURL": "https://static-cdn.jtvnw.net/c/1.jpg",
+             "lengthSeconds": 7201,
+             "updatedAt": "2023-10-01T00:00:00Z",
+             "viewCount": 7
+            }
+           },
+           {
+            "__typename": "CollectionsItemEdge",
+            "cursor": "q2",
+            "node": {
+             "__typename": "Collection",
+             "id": null,
+             "title": "Collection 2",
+             "thumbnailURL": "https://static-cdn.jtvnw.net/c/2.jpg",
+             "lengthSeconds": 7202,
+             "updatedAt": "2023-10-01T00:00:00Z",
+             "viewCount": 14
+            }
+           },
+           {
+            "__typename": "CollectionsItemEdge",
+            "cursor": "q3",
+            "node": {
+             "__typename": "Collection",
+             "id": "Col3xyz",
+             "title": "Collection 3",
+             "thumbnailURL": "https://static-cdn.jtvnw.net/c/3.jpg",
+             "lengthSeconds": 7203,
+             "updatedAt": "2023-10-01T00:00:00Z",
+             "viewCount": 21
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "collections print",
+   "url": "https://www.twitch.tv/riotgames/videos/?sort=time&filter=collections",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"ChannelCollectionsContent\", \"variables\": {\"ownerLogin\": \"riotgames\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"5247910a19b1cd2b760939bf4cba4dcbd3d13bdf8c266decd16956f6ef814077\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "collections": {
+          "edges": [
+           {
+            "__typename": "CollectionsItemEdge",
+            "cursor": "q1",
+            "node": {
+             "__typename": "Collection",
+             "id": "Col1xyz",
+             "title": "Collection 1",
+             "thumbnailURL": "https://static-cdn.jtvnw.net/c/1.jpg",
+             "lengthSeconds": 7201,
+             "updatedAt": "2023-10-01T00:00:00Z",
+             "viewCount": 7
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(playlist_title)s|%(id)s|%(url)s|%(ie_key)s|%(timestamp)s|%(duration)s|%(view_count)s|%(extractor_key)s"
+   ]
+  },
+  {
+   "name": "collection",
+   "url": "https://www.twitch.tv/collections/o9zZer3IQBhTJw",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"CollectionSideBar\", \"variables\": {\"collectionID\": \"o9zZer3IQBhTJw\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a\"}}}]",
+     "json": [
+      {
+       "data": {
+        "collection": {
+         "id": "o9zZer3IQBhTJw",
+         "title": "My Collection",
+         "items": {
+          "edges": [
+           {
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "node": {
+             "__typename": "Video",
+             "id": null,
+             "title": "Broadcast 2",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/2/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3602,
+             "viewCount": 200,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           "junk",
+           {
+            "node": "junk"
+           },
+           {
+            "node": {
+             "__typename": "Video",
+             "id": "1003",
+             "title": null,
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/3/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3603,
+             "viewCount": 300,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "collection print",
+   "url": "https://m.twitch.tv/collections/o9zZer3IQBhTJw",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"CollectionSideBar\", \"variables\": {\"collectionID\": \"o9zZer3IQBhTJw\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a\"}}}]",
+     "json": [
+      {
+       "data": {
+        "collection": {
+         "id": "o9zZer3IQBhTJw",
+         "title": null,
+         "items": {
+          "edges": [
+           {
+            "node": {
+             "__typename": "Video",
+             "id": "1001",
+             "title": "Broadcast 1",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/1/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3601,
+             "viewCount": 100,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           {
+            "node": {
+             "__typename": "Video",
+             "id": null,
+             "title": "Broadcast 2",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/2/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3602,
+             "viewCount": 200,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           },
+           "junk",
+           {
+            "node": "junk"
+           },
+           {
+            "node": {
+             "__typename": "Video",
+             "id": "1003",
+             "title": null,
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/3/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3603,
+             "viewCount": 300,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(playlist_id)s|%(playlist_title)s|%(id)s|%(ie_key)s|%(playlist_count)s"
+   ]
+  },
+  {
+   "name": "collection missing",
+   "url": "https://www.twitch.tv/collections/o9zZer3IQBhTJw",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"CollectionSideBar\", \"variables\": {\"collectionID\": \"o9zZer3IQBhTJw\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a\"}}}]",
+     "json": [
+      {
+       "data": {
+        "collection": null
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "collection no items",
+   "url": "https://www.twitch.tv/collections/o9zZer3IQBhTJw",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"CollectionSideBar\", \"variables\": {\"collectionID\": \"o9zZer3IQBhTJw\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a\"}}}]",
+     "json": [
+      {
+       "data": {
+        "collection": {
+         "id": "o9zZer3IQBhTJw",
+         "title": "T"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "collection error",
+   "url": "https://www.twitch.tv/collections/o9zZer3IQBhTJw",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"CollectionSideBar\", \"variables\": {\"collectionID\": \"o9zZer3IQBhTJw\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a\"}}}]",
+     "json": {
+      "error": "x"
+     },
+     "status": 500
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "collection full entry",
+   "url": "https://www.twitch.tv/collections/o9zZer3IQBhTJw",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"CollectionSideBar\", \"variables\": {\"collectionID\": \"o9zZer3IQBhTJw\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a\"}}}]",
+     "json": [
+      {
+       "data": {
+        "collection": {
+         "id": "o9zZer3IQBhTJw",
+         "title": "My Collection",
+         "items": {
+          "edges": [
+           {
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(playlist_title)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "stream url still",
+   "url": "https://www.twitch.tv/riotgames/videosfoo",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"riotgames\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 100}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "36029255",
+         "videos": {
+          "edges": [],
+          "pageInfo": {
+           "hasNextPage": true
+          }
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 50
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(extractor)s",
+    "-J"
+   ]
+  },
+  {
+   "name": "live from start vod",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-14T21:13:25Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "-J"
+   ]
+  },
+  {
+   "name": "live from start vod print",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-14T21:13:25Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "--print",
+    "%(id)s|%(extractor)s|%(title)s|%(webpage_url)s|%(is_live)s"
+   ]
+  },
+  {
+   "name": "live from start same time",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-14T21:13:20Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "live from start old vod",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-14T21:13:19Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              streamPlaybackAccessToken(\\n                channelName: \\\"riotgames\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "streamPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"channel\":\"shroomztv\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:NODE=\"video-edge-c2a1b4.fra05\",MANIFEST-NODE-TYPE=\"weaver_cluster\",SUPPRESS=\"false\",SERVER-TIME=\"1700000000.00\",TRANSCODESTACK=\"2023-Transcode-QS-V1\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"fra05\",ABS=\"false\",VIDEO-SESSION-ID=\"123\",BROADCAST-ID=\"40123456789\",STREAM-TIME=\"3600.0\",B=\"false\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"fra05\",ORIGIN=\"fra05\",C=\"aHR0cHM6Ly9leGFtcGxlLmludmFsaWQ=\",D=\"false\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60 (source)\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=6500000,RESOLUTION=1920x1080,CODECS=\"avc1.64002A,mp4a.40.2\",VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEchunked.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,RESOLUTION=1280x720,CODECS=\"avc1.4D401F,mp4a.40.2\",VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoE720p60.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"audio_only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEaudio.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--live-from-start"
+   ]
+  },
+  {
+   "name": "live from start old vod ignored",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-14T21:13:19Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              streamPlaybackAccessToken(\\n                channelName: \\\"riotgames\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "streamPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"channel\":\"shroomztv\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:NODE=\"video-edge-c2a1b4.fra05\",MANIFEST-NODE-TYPE=\"weaver_cluster\",SUPPRESS=\"false\",SERVER-TIME=\"1700000000.00\",TRANSCODESTACK=\"2023-Transcode-QS-V1\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"fra05\",ABS=\"false\",VIDEO-SESSION-ID=\"123\",BROADCAST-ID=\"40123456789\",STREAM-TIME=\"3600.0\",B=\"false\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"fra05\",ORIGIN=\"fra05\",C=\"aHR0cHM6Ly9leGFtcGxlLmludmFsaWQ=\",D=\"false\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60 (source)\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=6500000,RESOLUTION=1920x1080,CODECS=\"avc1.64002A,mp4a.40.2\",VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEchunked.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,RESOLUTION=1280x720,CODECS=\"avc1.4D401F,mp4a.40.2\",VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoE720p60.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"audio_only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEaudio.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "--ignore-no-formats-error",
+    "-J"
+   ]
+  },
+  {
+   "name": "live from start no time",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": null
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              streamPlaybackAccessToken(\\n                channelName: \\\"riotgames\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "streamPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"channel\":\"shroomztv\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:NODE=\"video-edge-c2a1b4.fra05\",MANIFEST-NODE-TYPE=\"weaver_cluster\",SUPPRESS=\"false\",SERVER-TIME=\"1700000000.00\",TRANSCODESTACK=\"2023-Transcode-QS-V1\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"fra05\",ABS=\"false\",VIDEO-SESSION-ID=\"123\",BROADCAST-ID=\"40123456789\",STREAM-TIME=\"3600.0\",B=\"false\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"fra05\",ORIGIN=\"fra05\",C=\"aHR0cHM6Ly9leGFtcGxlLmludmFsaWQ=\",D=\"false\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60 (source)\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=6500000,RESOLUTION=1920x1080,CODECS=\"avc1.64002A,mp4a.40.2\",VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEchunked.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,RESOLUTION=1280x720,CODECS=\"avc1.4D401F,mp4a.40.2\",VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoE720p60.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"audio_only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEaudio.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--live-from-start"
+   ]
+  },
+  {
+   "name": "live from start no vods",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": []
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              streamPlaybackAccessToken(\\n                channelName: \\\"riotgames\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "streamPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"channel\":\"shroomztv\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:NODE=\"video-edge-c2a1b4.fra05\",MANIFEST-NODE-TYPE=\"weaver_cluster\",SUPPRESS=\"false\",SERVER-TIME=\"1700000000.00\",TRANSCODESTACK=\"2023-Transcode-QS-V1\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"fra05\",ABS=\"false\",VIDEO-SESSION-ID=\"123\",BROADCAST-ID=\"40123456789\",STREAM-TIME=\"3600.0\",B=\"false\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"fra05\",ORIGIN=\"fra05\",C=\"aHR0cHM6Ly9leGFtcGxlLmludmFsaWQ=\",D=\"false\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60 (source)\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=6500000,RESOLUTION=1920x1080,CODECS=\"avc1.64002A,mp4a.40.2\",VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEchunked.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,RESOLUTION=1280x720,CODECS=\"avc1.4D401F,mp4a.40.2\",VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoE720p60.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"audio_only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEaudio.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--live-from-start"
+   ]
+  },
+  {
+   "name": "live from start no id",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": null,
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-19T08:00:03Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              streamPlaybackAccessToken(\\n                channelName: \\\"riotgames\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "streamPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"channel\":\"shroomztv\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:NODE=\"video-edge-c2a1b4.fra05\",MANIFEST-NODE-TYPE=\"weaver_cluster\",SUPPRESS=\"false\",SERVER-TIME=\"1700000000.00\",TRANSCODESTACK=\"2023-Transcode-QS-V1\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"fra05\",ABS=\"false\",VIDEO-SESSION-ID=\"123\",BROADCAST-ID=\"40123456789\",STREAM-TIME=\"3600.0\",B=\"false\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"fra05\",ORIGIN=\"fra05\",C=\"aHR0cHM6Ly9leGFtcGxlLmludmFsaWQ=\",D=\"false\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60 (source)\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=6500000,RESOLUTION=1920x1080,CODECS=\"avc1.64002A,mp4a.40.2\",VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEchunked.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,RESOLUTION=1280x720,CODECS=\"avc1.4D401F,mp4a.40.2\",VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoE720p60.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"audio_only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEaudio.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--live-from-start"
+   ]
+  },
+  {
+   "name": "live from start channel not found",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "live",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "",
+         "videos": {
+          "edges": [
+           {
+            "__typename": "VideoEdge",
+            "cursor": "c0",
+            "node": {
+             "__typename": "Video",
+             "id": "1234567890",
+             "title": "Broadcast 0",
+             "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/x/0/thumb/thumb0-320x180.jpg",
+             "lengthSeconds": 3600,
+             "viewCount": 0,
+             "publishedAt": "2023-11-14T21:13:25Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start"
+   ]
+  },
+  {
+   "name": "live from start not live",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": null,
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": null
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": null
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start"
+   ]
+  },
+  {
+   "name": "live from start rerun",
+   "url": "https://www.twitch.tv/ShroomzTV",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"StreamMetadata\", \"variables\": {\"channelLogin\": \"shroomztv\", \"includeIsDJ\": true}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6\"}}}, {\"operationName\": \"ComscoreStreamingQuery\", \"variables\": {\"channel\": \"shroomztv\", \"clipSlug\": \"\", \"isClip\": false, \"isLive\": true, \"isVodOrCollection\": false, \"vodID\": \"\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01\"}}}, {\"operationName\": \"VideoPreviewOverlay\", \"variables\": {\"login\": \"shroomztv\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"9515480dee68a77e667cb19de634739d33f243572b007e98e67184b1a5d8369f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "primaryColorHex": null,
+         "isPartner": true,
+         "stream": {
+          "id": "40123456789",
+          "type": "rerun",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         },
+         "__typename": "User"
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "displayName": "ShroomzTV",
+         "login": "riotgames",
+         "broadcastSettings": {
+          "id": "22918447",
+          "title": "H1Z1 - lonewolfing with ShroomzTV",
+          "__typename": "BroadcastSettings"
+         },
+         "stream": {
+          "id": "40123456789",
+          "type": "rerun",
+          "createdAt": "2023-11-14T21:13:20Z",
+          "viewers": 4321,
+          "__typename": "Stream"
+         }
+        }
+       }
+      },
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "login": "riotgames",
+         "stream": {
+          "id": "40123456789",
+          "previewImageURL": "https://static-cdn.jtvnw.net/previews-ttv/live_user_shroomztv-440x248.jpg"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"FilterableVideoTower_Videos\", \"variables\": {\"channelOwnerLogin\": \"shroomztv\", \"broadcastType\": null, \"videoSort\": \"TIME\", \"limit\": 1}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f\"}}}]",
+     "json": [
+      {
+       "data": {
+        "user": {
+         "id": "22918447",
+         "videos": {
+          "edges": []
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              streamPlaybackAccessToken(\\n                channelName: \\\"riotgames\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "streamPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"channel\":\"shroomztv\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/api/channel/hls/riotgames.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22channel%22%3A%22shroomztv%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:NODE=\"video-edge-c2a1b4.fra05\",MANIFEST-NODE-TYPE=\"weaver_cluster\",SUPPRESS=\"false\",SERVER-TIME=\"1700000000.00\",TRANSCODESTACK=\"2023-Transcode-QS-V1\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"fra05\",ABS=\"false\",VIDEO-SESSION-ID=\"123\",BROADCAST-ID=\"40123456789\",STREAM-TIME=\"3600.0\",B=\"false\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"fra05\",ORIGIN=\"fra05\",C=\"aHR0cHM6Ly9leGFtcGxlLmludmFsaWQ=\",D=\"false\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60 (source)\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=6500000,RESOLUTION=1920x1080,CODECS=\"avc1.64002A,mp4a.40.2\",VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEchunked.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,RESOLUTION=1280x720,CODECS=\"avc1.4D401F,mp4a.40.2\",VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoE720p60.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"audio_only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://video-weaver.fra05.hls.ttvnw.net/v1/playlist/CsoEaudio.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "--print",
+    "%(title)s|%(is_live)s|%(format_id)s"
+   ]
+  },
+  {
+   "name": "vod live from start",
+   "url": "https://www.twitch.tv/videos/1234567890",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "-J"
+   ]
+  },
+  {
+   "name": "vod live from start formats",
+   "url": "https://www.twitch.tv/videos/1234567890",
+   "responses": [
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "[{\"operationName\": \"VideoMetadata\", \"variables\": {\"channelLogin\": \"\", \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"45111672eea2e507f8ba44d101a61862f9c56b11dee09a15634cb75cb9b9084d\"}}}, {\"operationName\": \"VideoPlayer_ChapterSelectButtonVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"71835d5ef425e154bf282453a926d99b328cdc5e32f36d3a209d0f4778b41203\"}}}, {\"operationName\": \"VideoPlayer_VODSeekbarPreviewVideo\", \"variables\": {\"includePrivate\": false, \"videoID\": \"1234567890\"}, \"extensions\": {\"persistedQuery\": {\"version\": 1, \"sha256Hash\": \"07e99e4d56c5a7c67117a154777b0baf85a5ffefa393b213f4bc712ccaf85dd6\"}}}]",
+     "json": [
+      {
+       "data": {
+        "video": {
+         "__typename": "Video",
+         "id": "1234567890",
+         "title": "Worlds 2023 Finals: T1 vs WBG",
+         "description": "The final of the 2023 World Championship.",
+         "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/a1b2c3d4e5f6_riotgames_40123456789_1700000000//thumb/thumb0-320x180.jpg",
+         "createdAt": "2023-11-19T08:00:00Z",
+         "lengthSeconds": 3600,
+         "owner": {
+          "id": "36029255",
+          "login": "riotgames",
+          "displayName": "Riot Games"
+         },
+         "viewCount": 1234567,
+         "publishedAt": "2023-11-19T08:00:03Z",
+         "broadcastType": "ARCHIVE",
+         "game": {
+          "id": "21779",
+          "displayName": "League of Legends"
+         }
+        }
+       },
+       "extensions": {
+        "durationMilliseconds": 40
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "moments": {
+          "edges": [
+           {
+            "node": {
+             "id": "m1",
+             "durationMilliseconds": 1200000,
+             "positionMilliseconds": 60000,
+             "type": "GAME_CHANGE",
+             "description": "League of Legends"
+            }
+           },
+           {
+            "node": {
+             "id": "m2",
+             "durationMilliseconds": 2340500,
+             "positionMilliseconds": 1260000,
+             "type": "GAME_CHANGE",
+             "description": "Just Chatting"
+            }
+           }
+          ]
+         },
+         "id": "1234567890",
+         "__typename": "Video"
+        }
+       }
+      },
+      {
+       "data": {
+        "video": {
+         "id": "1234567890",
+         "seekPreviewsURL": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+         "__typename": "Video"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "url": "https://gql.twitch.tv/gql",
+     "method": "POST",
+     "request_body": "{\"query\": \"{\\n              videoPlaybackAccessToken(\\n                id: \\\"1234567890\\\",\\n                params: {\\n                  platform: \\\"web\\\",\\n                  playerBackend: \\\"mediaplayer\\\",\\n                  playerType: \\\"site\\\"\\n                }\\n              )\\n              {\\n                value\\n                signature\\n              }\\n            }\"}",
+     "json": {
+      "data": {
+       "videoPlaybackAccessToken": {
+        "value": "{\"adblock\":false,\"authorization\":{\"forbidden\":false,\"reason\":\"\"},\"vod_id\":\"1234567890\",\"expires\":1700003600}",
+        "signature": "0123456789abcdef0123456789abcdef01234567"
+       }
+      },
+      "extensions": {
+       "durationMilliseconds": 31
+      }
+     }
+    },
+    {
+     "url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "final_url": "https://usher.ttvnw.net/vod/1234567890.m3u8?allow_source=true&allow_audio_only=true&allow_spectre=true&p=0&platform=web&player=twitchweb&supported_codecs=av1%2Ch265%2Ch264&playlist_include_framerate=true&sig=0123456789abcdef0123456789abcdef01234567&token=%7B%22adblock%22%3Afalse%2C%22authorization%22%3A%7B%22forbidden%22%3Afalse%2C%22reason%22%3A%22%22%7D%2C%22vod_id%22%3A%221234567890%22%2C%22expires%22%3A1700003600%7D",
+     "body": "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",USER-IP=\"127.0.0.1\",SERVING-ID=\"abc\",CLUSTER=\"cloudfront_vod\",USER-COUNTRY=\"US\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"1080p60_av1\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=4500000,CODECS=\"av01.0.09M.08,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"1080p60_av1\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/1080p60_av1/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"1080p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8534030,CODECS=\"avc1.64002A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/chunked/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"720p60\",NAME=\"720p60\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=3422999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=1280x720,VIDEO=\"720p60\",FRAME-RATE=60.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/720p60/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"480p30\",NAME=\"480p\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=1427999,CODECS=\"avc1.4D401F,mp4a.40.2\",RESOLUTION=852x480,VIDEO=\"480p30\",FRAME-RATE=30.000\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/480p30/index-dvr.m3u8\n#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=160000,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\nhttps://d1m7jfoe9zdc1j.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/audio_only/index-dvr.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://d2nvs31859zcd8.cloudfront.net/a1b2c3d4e5f6_riotgames_40123456789_1700000000/storyboards/1234567890-info.json",
+     "json": [
+      {
+       "count": 120,
+       "width": 110,
+       "rows": 10,
+       "images": [
+        "1234567890-low-0.jpg",
+        "1234567890-low-1.jpg"
+       ],
+       "interval": 30,
+       "quality": "low",
+       "cols": 6,
+       "height": 62
+      },
+      {
+       "count": 120,
+       "width": 220,
+       "rows": 5,
+       "images": [
+        "1234567890-high-0.jpg",
+        "1234567890-high-1.jpg",
+        "1234567890-high-2.jpg",
+        "1234567890-high-3.jpg"
+       ],
+       "interval": 30,
+       "quality": "high",
+       "cols": 6,
+       "height": 124
+      },
+      {
+       "count": 0,
+       "width": 440,
+       "rows": 1,
+       "images": [],
+       "quality": "huge",
+       "cols": 1,
+       "height": 248
+      }
+     ]
+    }
+   ],
+   "args": [
+    "--live-from-start",
+    "-F"
+   ]
+  }
+ ]
+}

@@ -215,6 +215,20 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     std::vector<FormatEntry> sorted = sorted_format_entries(result, sort);
     add_request_fields(instance, result, sorted);
     if (sorted.empty()) throw Error(MMRL_ERR_NO_FORMAT, "no video formats found");
+    /* process_video_result: a live stream keeps only the formats that download from its start with
+       --live-from-start, and only the others without it. */
+    if (is_live(result)) {
+        const bool from_start = (options.flags & MMRL_SELECT_LIVE_FROM_START) != 0;
+        sorted.erase(std::remove_if(sorted.begin(), sorted.end(),
+                                    [&](const FormatEntry &e) { return result.candidates[e.candidate].is_from_start != from_start; }),
+                     sorted.end());
+        if (sorted.empty()) {
+            throw Error(MMRL_ERR_NO_FORMAT, from_start ? "--live-from-start is passed, but there are no formats that can be "
+                                                         "downloaded from the start. If you want to download from the "
+                                                         "current time, use --no-live-from-start"
+                                                       : "no video formats found");
+        }
+    }
     /* Each format's fragments, as yt-dlp's info and its chosen formats carry them. */
     for (FormatEntry &e : sorted) {
         const MediaCandidate &c = result.candidates[e.candidate];

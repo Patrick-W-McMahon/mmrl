@@ -4,11 +4,12 @@
 -- GraphQL API, an access token for its HLS playlist on usher.ttvnw.net, and for a past
 -- broadcast its chapters and storyboard (seek preview images, downloaded as one MHTML file).
 --
--- This file makes the past broadcast adapter. MMRL runs it again for the clip and live
--- channel adapters, which share its sign-in and its GraphQL calls.
+-- This file makes the past broadcast adapter. MMRL runs it again for the clip, collection,
+-- channel list and live channel adapters, which share its sign-in and its GraphQL calls.
+-- The list pages are yt-dlp's TwitchCollectionIE, TwitchVideosIE, TwitchVideosClipsIE and
+-- TwitchVideosCollectionsIE.
 --
--- Not yet here: the channel pages that list videos, clips and collections, and yt-dlp's
--- --live-from-start for a channel that is live.
+-- Not yet here: yt-dlp's --live-from-start for a channel that is live.
 local VARIANT = ...
 local NAME = VARIANT or "twitch:vod"
 
@@ -31,10 +32,20 @@ local VARIANTS = {
                         )
                         (?P<id>[^/?#&]+)
                     ]] },
+  ["twitch:collection"] = { key = "TwitchCollection", hosts = hosts_with(),
+    valid = [[https?://(?:(?:www|go|m)\.)?twitch\.tv/collections/(?P<id>[^/]+)]] },
+  -- The two list pages that a channel's videos page can show with ?filter=, ahead of it, as
+  -- yt-dlp's TwitchVideosIE.suitable() leaves them to their own extractors.
+  ["twitch:videos:clips"] = { key = "TwitchVideosClips", hosts = hosts_with(),
+    valid = [[https?://(?:(?:www|go|m)\.)?twitch\.tv/(?P<id>[^/]+)/(?:clips|videos/*?\?.*?\bfilter=clips)]] },
+  ["twitch:videos:collections"] = { key = "TwitchVideosCollections", hosts = hosts_with(),
+    valid = [[https?://(?:(?:www|go|m)\.)?twitch\.tv/(?P<id>[^/]+)/videos/*?\?.*?\bfilter=collections]] },
+  ["twitch:videos"] = { key = "TwitchVideos", hosts = hosts_with(),
+    valid = [[https?://(?:(?:www|go|m)\.)?twitch\.tv/(?P<id>[^/]+)/(?:videos|profile)]] },
   ["twitch:stream"] = { key = "TwitchStream", hosts = hosts_with("player.twitch.tv"),
-    -- yt-dlp's TwitchStreamIE._VALID_URL. Its suitable() leaves the collection and channel list
-    -- pages to their own extractors, which this lookahead stands in for; past broadcasts and
-    -- clips are matched first, by the adapters ahead of this one.
+    -- yt-dlp's TwitchStreamIE._VALID_URL. Its suitable() leaves past broadcasts, clips, collections
+    -- and the channel list pages to their own extractors: the adapters ahead of this one match them
+    -- first, and the lookahead keeps a list page's address from being taken for a channel.
     valid = [[(?x)
                     https?://
                         (?:
@@ -44,7 +55,10 @@ local VARIANTS = {
                         (?P<id>[^/#?]+)
                     ]] },
 }
-local VARIANT_NAMES = { "twitch:clips", "twitch:stream" }
+local VARIANT_NAMES = {
+  "twitch:clips", "twitch:collection", "twitch:videos:clips", "twitch:videos:collections", "twitch:videos",
+  "twitch:stream",
+}
 
 -- yt-dlp's TwitchVodIE._VALID_URL.
 local VALID = [[(?x)
@@ -64,6 +78,10 @@ local LOGIN_POST_URL = "https://passport.twitch.tv/login"
 local GQL_URL = "https://gql.twitch.tv/gql"
 
 local OPERATION_HASHES = {
+  CollectionSideBar = "016e1e4ccee0eb4698eb3bf1a04dc1c077fb746c78c82bac9a8f0289658fbd1a",
+  FilterableVideoTower_Videos = "67004f7881e65c297936f32c75246470629557a393788fb5a69d6d9a25a8fd5f",
+  ClipsCards__User = "1cd671bfa12cec480499c087319f26d21925e9695d1f80225aae6a4354f23088",
+  ChannelCollectionsContent = "5247910a19b1cd2b760939bf4cba4dcbd3d13bdf8c266decd16956f6ef814077",
   ShareClipRenderStatus = "2db6a3b20eabf510bd3cf465ae2408834b59eb6b8af89ca73ab1486cacecfb63",
   StreamMetadata = "ad022ca32220d5523d03a23cbcb5beaa1e0999889c1f8f78f9f2520dafb5cae6",
   ComscoreStreamingQuery = "e1edae8122517d013405f237ffcc124515dc6ded82480a88daef69c83b53ac01",
@@ -148,8 +166,11 @@ local function download_gql(video_id, ops, note)
   return download_base_gql(video_id, list, note)
 end
 
+-- A KeyError in an extractor, as yt-dlp's extract() reports it: under the id in the URL, with no
+-- extractor name.
 local function key_error(key, video_id)
-  mmrl.fail("An extractor error has occurred. (caused by KeyError('" .. key .. "'))", video_id, { expected = false })
+  mmrl.fail((video_id and video_id .. ": " or "") .. "An extractor error has occurred. (caused by KeyError('" .. key .. "'))",
+    nil, { expected = false, bare = true })
 end
 
 -- _download_access_token: the value and signature that the HLS playlist asks for.
@@ -189,7 +210,7 @@ end
 
 -- _extract_twitch_m3u8_formats: the HLS playlist for the access token. A 403 that Twitch
 -- explains in JSON ends discovery with its reason.
-local function twitch_m3u8_formats(path, video_id, token, signature, error_id)
+local function twitch_m3u8_formats(path, video_id, token, signature, error_id, live_from_start)
   local url = mmrl.update_url_query(USHER_BASE .. "/" .. path .. "/" .. video_id .. ".m3u8", {
     { "allow_source", "true" },
     { "allow_audio_only", "true" },
@@ -224,6 +245,11 @@ local function twitch_m3u8_formats(path, video_id, token, signature, error_id)
   for _, f in ipairs(formats) do
     -- yt-dlp has ffmpeg write AV1 into MP4, since MPEG-TS does not carry it well yet.
     if type(f.vcodec) == "string" and f.vcodec:sub(1, 4) == "av01" then f.ffmpeg_args_out = { "-f", "mp4" } end
+    -- --live-from-start: ffmpeg reads the playlist from its first segment.
+    if live_from_start then
+      f.ffmpeg_args = { "-live_start_index", "0" }
+      f.is_from_start = true
+    end
   end
   return formats
 end
@@ -482,7 +508,8 @@ local function extract_vod(url)
   local info = extract_info_gql(video, moments, vod_id)
   local access_token = download_access_token(vod_id, "video", "id")
 
-  local formats = twitch_m3u8_formats("vod", vod_id, nn(access_token.value), nn(access_token.signature), vod_id)
+  local formats = twitch_m3u8_formats("vod", vod_id, nn(access_token.value), nn(access_token.signature), vod_id,
+    mmrl.live_from_start())
   for _, f in ipairs(extract_storyboard(vod_id, storyboard, info.duration)) do formats[#formats + 1] = f end
   prefer_source(formats)
   info.media = formats
@@ -493,6 +520,26 @@ local function extract_vod(url)
 end
 
 -- TwitchStreamIE ------------------------------------------------------------------------------
+
+-- The page reader of the channel lists, defined with them below.
+local list_page
+
+-- TwitchStreamIE._extract_entry: the channel's newest video, with the time it was published.
+local STREAM_VOD_LIST = {
+  operation = "FilterableVideoTower_Videos", entry_kind = "video", edge_kind = "VideoEdge", node_kind = "Video",
+  page_limit = 1,
+  entry = function(node)
+    local video_id = nn(node.id)
+    if not truthy(video_id) then return nil end
+    return {
+      type = "url", ie = "twitch:vod",
+      id = "v" .. mmrl.str_or_none(video_id),
+      url = "https://www.twitch.tv/videos/" .. mmrl.str_or_none(video_id),
+      title = nn(node.title),
+      timestamp = mmrl.unified_timestamp(str(node.publishedAt)) or 0,
+    }
+  end,
+}
 
 local function extract_stream(url)
   local error_id = temp_id(url)
@@ -518,6 +565,24 @@ local function extract_stream(url)
   stream = tbl(stream) or {}
 
   local timestamp = mmrl.unified_timestamp(str(stream.createdAt))
+
+  -- --live-from-start: the channel's newest video, when it began with this stream, holds the stream
+  -- from its start.
+  if mmrl.live_from_start() then
+    mmrl.report(channel_name .. ": Extracting VOD to download live from start")
+    local page = list_page(STREAM_VOD_LIST, {
+      channel = channel_name, page = 1, cursor = mmrl.null, error_id = error_id,
+      variables = obj({ { "channelOwnerLogin", channel_name }, { "broadcastType", mmrl.null }, { "videoSort", "TIME" } }),
+    })
+    local entry = page.entries[1]
+    if entry then
+      local published = entry.timestamp
+      entry.timestamp = nil
+      if published >= ((timestamp and timestamp ~= 0) and timestamp or math.huge) then return entry end
+    end
+    mmrl.warn("Unable to extract the VOD associated with this livestream", channel_name)
+  end
+
   local access_token = download_access_token(channel_name, "stream", "channelName")
 
   local stream_id = stream.id
@@ -662,9 +727,203 @@ local function extract_clip(url)
   }
 end
 
+-- The list pages ------------------------------------------------------------------------------
+
+-- _make_video_result: a past broadcast in a list, handed to the past broadcast adapter.
+local function video_entry(node)
+  local video_id = nn(node.id)
+  if not truthy(video_id) then return nil end
+  return {
+    type = "url", transparent = true, ie = "twitch:vod",
+    id = "v" .. mmrl.str_or_none(video_id),
+    url = "https://www.twitch.tv/videos/" .. mmrl.str_or_none(video_id),
+    title = nn(node.title),
+    thumbnail = nn(node.previewThumbnailURL),
+    duration = mmrl.float_or_none(nn(node.lengthSeconds)),
+    view_count = mmrl.int_or_none(nn(node.viewCount)),
+  }
+end
+
+-- TwitchCollectionIE: one collection's videos, all from one call.
+local function extract_collection(url)
+  local collection_id = temp_id(url)
+  local data = download_gql(collection_id, {
+    { "CollectionSideBar", { { "collectionID", collection_id } } },
+  }, "Downloading collection GraphQL")
+  local first = tbl(data) and tbl(data[1])
+  if not first then key_error("0", collection_id) end
+  if not tbl(first.data) then key_error("data", collection_id) end
+  local collection = first.data.collection
+  if collection == nil then key_error("collection", collection_id) end
+  if not tbl(collection) then
+    -- yt-dlp's own AttributeError, which no extractor catches: printed as it is.
+    mmrl.fail("'NoneType' object has no attribute 'get'", nil, { expected = true, bare = true })
+  end
+  local title = nn(collection.title)
+  local items = tbl(collection.items) and collection.items
+  if not items then key_error("items", collection_id) end
+  if not tbl(items.edges) then key_error("edges", collection_id) end
+  local entries = {}
+  for _, edge in ipairs(items.edges) do
+    local node = tbl(edge) and tbl(edge.node)
+    local video = node and video_entry(node)
+    if video then entries[#entries + 1] = video end
+  end
+  return { type = "playlist", id = collection_id, title = title, entries = entries }
+end
+
+-- TwitchPlaylistBaseIE: what each channel list asks for and how it reads an entry.
+local LISTS = {
+  ["twitch:videos"] = {
+    operation = "FilterableVideoTower_Videos", entry_kind = "video", edge_kind = "VideoEdge", node_kind = "Video",
+    page_limit = 100, entry = video_entry,
+  },
+  ["twitch:videos:clips"] = {
+    -- Twitch skips clips when a page asks for other than 20.
+    operation = "ClipsCards__User", entry_kind = "clip", edge_kind = "ClipEdge", node_kind = "Clip",
+    page_limit = 20,
+    entry = function(node)
+      local clip_url = mmrl.url_or_none(nn(node.url))
+      if not clip_url then return nil end
+      return {
+        type = "url", transparent = true, ie = "twitch:clips",
+        id = nn(node.id), url = clip_url, title = nn(node.title), thumbnail = nn(node.thumbnailURL),
+        duration = mmrl.float_or_none(nn(node.durationSeconds)),
+        timestamp = mmrl.unified_timestamp(nn(node.createdAt)),
+        view_count = mmrl.int_or_none(nn(node.viewCount)),
+        language = nn(node.language),
+      }
+    end,
+  },
+  ["twitch:videos:collections"] = {
+    operation = "ChannelCollectionsContent", entry_kind = "collection", edge_kind = "CollectionsItemEdge",
+    node_kind = "Collection", page_limit = 100,
+    entry = function(node)
+      local collection_id = nn(node.id)
+      if not truthy(collection_id) then return nil end
+      return {
+        type = "url", transparent = true, ie = "twitch:collection",
+        id = collection_id, url = "https://www.twitch.tv/collections/" .. mmrl.str_or_none(collection_id),
+        title = nn(node.title), thumbnail = nn(node.thumbnailURL),
+        duration = mmrl.float_or_none(nn(node.lengthSeconds)),
+        timestamp = mmrl.unified_timestamp(nn(node.updatedAt)),
+        view_count = mmrl.int_or_none(nn(node.viewCount)),
+      }
+    end,
+  },
+}
+
+-- TwitchPlaylistBaseIE._entries, one page at a time. A token holds the channel, the list's own
+-- variables, the page number and the cursor that the last entry so far came with. yt-dlp reads
+-- these pages from a generator, so each comes through page(), after the playlist is announced.
+-- One page of a channel list: t holds the channel, the query's variables, the page number, the
+-- cursor of the page before, and the id an error names when it is read inside an extraction.
+list_page = function(list, t)
+  local channel_name = t.channel
+  local variables = {}
+  for _, k in ipairs(mmrl.keys(t.variables)) do variables[#variables + 1] = { k, t.variables[k] } end
+  variables[#variables + 1] = { "limit", list.page_limit }
+  local cursor = nn(t.cursor)
+  if truthy(cursor) then variables[#variables + 1] = { "cursor", cursor } end
+  local page = download_gql(channel_name, { { list.operation, variables } },
+    "Downloading " .. list.node_kind .. "s GraphQL page " .. t.page)
+  -- A channel that doesn't exist: Twitch gives its user an empty id, and yt-dlp stops there
+  -- rather than list unrelated videos.
+  local first = tbl(page) and tbl(page[1])
+  local user = first and tbl(first.data) and tbl(first.data.user)
+  if user and user.id == "" then mmrl.fail('Channel "' .. channel_name .. '" not found', t.error_id, { expected = true }) end
+  local result = { type = "playlist", entries = {} }
+  if not truthy(page) then return result end
+  local connection = user and tbl(user[list.entry_kind .. "s"])
+  local edges = connection and connection.edges
+  if not tbl(edges) or #edges == 0 then return result end
+  for _, edge in ipairs(edges) do
+    local node = tbl(edge) and edge.__typename == list.edge_kind and tbl(edge.node)
+    if node and node.__typename == list.node_kind then
+      local entry = list.entry(node)
+      if entry then
+        cursor = nn(edge.cursor)
+        result.entries[#result.entries + 1] = entry
+      end
+    end
+  end
+  -- yt-dlp keeps asking while the last entry came with a cursor. A page whose entries bring no
+  -- new cursor would make it ask for the same page again without end; mmrl stops there.
+  if type(cursor) == "string" and cursor ~= "" and cursor ~= nn(t.cursor) then
+    result.next_page = mmrl.json_encode(obj({
+      { "channel", channel_name }, { "variables", t.variables }, { "page", t.page + 1 }, { "cursor", cursor },
+    }))
+  end
+  return result
+end
+
+local function channel_page(token)
+  return list_page(LISTS[NAME], mmrl.json_decode(token))
+end
+
+-- The playlist with its id and title and no entries yet; the pages follow through page().
+local function channel_list(channel_name, title, variables)
+  return {
+    type = "playlist", id = channel_name, title = title, entries = {},
+    next_page = mmrl.json_encode(obj({
+      { "channel", channel_name }, { "variables", obj(variables) }, { "page", 1 }, { "cursor", mmrl.null },
+    })),
+  }
+end
+
+local function first_query_value(url, name, default)
+  local values = mmrl.parse_qs(url)[name]
+  return values and values[1] or default
+end
+
+-- TwitchVideosIE: a channel's videos, of one kind, by date or by views.
+local BROADCASTS = {
+  archives = { "ARCHIVE", "Past Broadcasts" },
+  highlights = { "HIGHLIGHT", "Highlights" },
+  uploads = { "UPLOAD", "Uploads" },
+  past_premieres = { "PAST_PREMIERE", "Past Premieres" },
+  all = { mmrl.null, "All Videos" },
+}
+local SORTED_BY = { time = "Date", views = "Popular" }
+
+local function extract_videos(url)
+  local channel_name = temp_id(url)
+  local video_filter = first_query_value(url, "filter", "all")
+  local sort = first_query_value(url, "sort", "time")
+  local broadcast = BROADCASTS[video_filter] or BROADCASTS.all
+  return channel_list(channel_name,
+    channel_name .. " - " .. broadcast[2] .. " sorted by " .. (SORTED_BY[sort] or "Date"),
+    { { "channelOwnerLogin", channel_name }, { "broadcastType", broadcast[1] }, { "videoSort", sort:upper() } })
+end
+
+-- TwitchVideosClipsIE: a channel's top clips over a range of days.
+local CLIP_RANGES = {
+  ["24hr"] = { "LAST_DAY", "Top 24H" },
+  ["7d"] = { "LAST_WEEK", "Top 7D" },
+  ["30d"] = { "LAST_MONTH", "Top 30D" },
+  all = { "ALL_TIME", "Top All" },
+}
+
+local function extract_videos_clips(url)
+  local channel_name = temp_id(url)
+  local clip = CLIP_RANGES[first_query_value(url, "range", "7d")] or CLIP_RANGES["7d"]
+  return channel_list(channel_name, channel_name .. " - Clips " .. clip[2],
+    { { "login", channel_name }, { "criteria", obj({ { "filter", clip[1] } }) } })
+end
+
+-- TwitchVideosCollectionsIE: a channel's collections.
+local function extract_videos_collections(url)
+  local channel_name = temp_id(url)
+  return channel_list(channel_name, channel_name .. " - Collections", { { "ownerLogin", channel_name } })
+end
+
 local EXTRACT = {
   ["twitch:clips"] = extract_clip,
   ["twitch:stream"] = extract_stream,
+  ["twitch:collection"] = extract_collection,
+  ["twitch:videos"] = extract_videos,
+  ["twitch:videos:clips"] = extract_videos_clips,
+  ["twitch:videos:collections"] = extract_videos_collections,
 }
 
 return {
@@ -676,4 +935,5 @@ return {
   netrc_machine = "twitch",
   login = login,
   extract = EXTRACT[VARIANT] or extract_vod,
+  page = LISTS[NAME] and channel_page or nil,
 }

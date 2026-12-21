@@ -1130,11 +1130,30 @@ static void test_format_selection(void) {
     CHECK_STATUS(mmrl_select_formats(instance, NULL, NULL, &selection), MMRL_ERR_INVALID_ARGUMENT);
     CHECK_STATUS(mmrl_select_formats(NULL, result, NULL, &selection), MMRL_ERR_INVALID_ARGUMENT);
 
-    /* Live streams prefer one file unless they are recorded from the start. */
+    /* Live streams prefer one file unless they are recorded from the start, and then only the formats
+       read from the start count. */
     CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/live", &live), MMRL_OK);
     if (live) {
         CHECK(pick_is(instance, live, NULL, NULL, 0, "av"));
-        CHECK(pick_is(instance, live, NULL, NULL, MMRL_SELECT_LIVE_FROM_START, "v+a"));
+        CHECK(pick_is(instance, live, "v+a", NULL, 0, "v+a"));
+        CHECK(pick_is(instance, live, NULL, NULL, MMRL_SELECT_LIVE_FROM_START, "start-v+start-a"));
+        CHECK_STATUS(mmrl_select_formats(instance, live, NULL, &selection), MMRL_OK);
+        if (selection) {
+            CHECK(!str_eq(mmrl_selection_format_id(selection, 0), "start-v"));
+            mmrl_selection_free(selection);
+            selection = NULL;
+        }
+        mmrl_result_free(live);
+        live = NULL;
+    }
+    /* A live stream with no formats from its start has nothing to record from the start. */
+    CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/live-now", &live), MMRL_OK);
+    if (live) {
+        mmrl_select_options_init(&options);
+        options.flags = MMRL_SELECT_LIVE_FROM_START;
+        CHECK_STATUS(mmrl_select_formats(instance, live, &options, &selection), MMRL_ERR_NO_FORMAT);
+        CHECK(selection == NULL);
+        CHECK(strstr(mmrl_last_error(instance), "--live-from-start is passed") != NULL);
         mmrl_result_free(live);
     }
 

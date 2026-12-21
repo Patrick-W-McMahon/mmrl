@@ -657,9 +657,18 @@ Known differences from yt-dlp:
 
 Known differences from yt-dlp:
 
-- Twitch's list pages (a channel's videos, clips and collections) come in part 9x.
-- `--live-from-start` isn't taken for Twitch streams yet.
 - A storyboard from a DASH manifest isn't read yet.
+
+#### 9x. Twitch list pages and live streams from their start (done)
+
+- The Twitch adapter now reads a channel's videos (`twitch:videos`, with yt-dlp's `filter` and `sort`), its clips (`twitch:videos:clips`, with `range`), its collections (`twitch:videos:collections`) and one collection (`twitch:collection`). Pages are fetched as the playlist is read, as yt-dlp's generators fetch them, so `-I` and `--flat-playlist` ask for no more pages than they need.
+- `--live-from-start` now works. A Twitch stream looks for the channel's newest past broadcast first and gives that when it began with the stream, as yt-dlp's TwitchStreamIE does; broadcasts read with it download from their first segment. A live video keeps only the formats marked `is_from_start` with `--live-from-start` and only the others without it, with yt-dlp's error when none are left.
+- In the C API (ABI 31): `live_from_start` in `mmrl_config` tells adapters, through `mmrl.live_from_start()`, and `MMRL_SELECT_LIVE_FROM_START` makes `mmrl_select_formats` keep only the formats from the start.
+- Checked by replay against yt-dlp 2026.12.12 on 45 more cases (`tests/fixtures/sites/twitch-lists.json`). All 516 site cases match.
+
+Known differences from yt-dlp:
+
+- When a page of a list brings back the cursor of the page before, yt-dlp asks for the same page again without end; mmrl stops there.
 
 #### Still to come in milestone 9
 

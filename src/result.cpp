@@ -600,6 +600,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.container) f.set("container", Value::string(*m.container));
     if (m.manifest_stream_number) f.set("manifest_stream_number", Value::integer(*m.manifest_stream_number));
     if (m.is_dash_periods) f.set("is_dash_periods", Value::boolean(true));
+    if (m.is_from_start) f.set("is_from_start", Value::boolean(true));
     if (m.rows) f.set("rows", Value::integer(m.rows));
     if (m.columns) f.set("columns", Value::integer(m.columns));
     if (!m.ffmpeg_args.empty() || !m.ffmpeg_args_out.empty()) {

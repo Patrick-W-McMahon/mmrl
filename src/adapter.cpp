@@ -1592,6 +1592,14 @@ int host_report_retry(lua_State *L) {
     return 0;
 }
 
+/* mmrl.live_from_start() -> true when the host asks for live streams from their start (yt-dlp's
+   live_from_start). */
+int host_live_from_start(lua_State *L) {
+    DiscoverContext &context = running_context(L, "live_from_start");
+    lua_pushboolean(L, context.live_from_start ? 1 : 0);
+    return 1;
+}
+
 int host_want_subtitles(lua_State *L) {
     DiscoverContext &context = running_context(L, "want_subtitles");
     lua_pushboolean(L, context.want_subtitles ? 1 : 0);
@@ -1722,6 +1730,7 @@ void open_sandbox(lua_State *L) {
         {"cache_store", host_cache_store},
         {"no_playlist", host_no_playlist},
         {"want_subtitles", host_want_subtitles},
+        {"live_from_start", host_live_from_start},
         {"check_formats", host_check_formats},
         {"ignore_no_formats_error", host_ignore_no_formats_error},
         {"configuration_arg", host_configuration_arg},

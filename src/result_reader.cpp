@@ -852,6 +852,9 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
         } else if (key == "is_dash_periods") {
             if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
             m.is_dash_periods = lua_toboolean(L, -1) != 0;
+        } else if (key == "is_from_start") {
+            if (lua_type(L, -1) != LUA_TBOOLEAN) bad(L, p, "must be a boolean");
+            m.is_from_start = lua_toboolean(L, -1) != 0;
         } else if (key == "manifest_url") {
             m.manifest_url = expect_url(L, p);
         } else if (key == "fragment_base_url") {

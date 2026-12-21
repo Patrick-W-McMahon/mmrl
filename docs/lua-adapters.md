@@ -163,6 +163,7 @@ Each entry in `media`:
 | `fragment_base_url` | string, optional | What fragment `path`s are resolved against. Required when any fragment uses `path`. |
 | `container` | string, optional | yt-dlp's container hint, such as `"mp4_dash"` or `"webm_dash"` |
 | `manifest_stream_number`, `is_dash_periods` | integer, boolean, optional | As yt-dlp's DASH formats have them; `mmrl.mpd_formats` sets both. |
+| `is_from_start` | boolean, optional | `true` for a live stream's format that downloads from the stream's start, as an adapter offers when `mmrl.live_from_start()` is true. A live video keeps only these formats with `--live-from-start` and only the others without it, as yt-dlp does. |
 | `http_headers` | table, optional | Headers this format's media needs, name to value, such as `{ Referer = page_url }`. They go over the host's headers for every download of the format. The same rules as `mmrl.fetch` headers apply, and `Cookie` is refused: the cookies a site sets are kept and sent by MMRL. |
 
 A video can have `http_headers` too, in the same form: a format with none of its own takes the video's, as in yt-dlp.
@@ -289,6 +290,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.no_playlist()` | True when the host asks for just the video of a URL that names both a video and its playlist (`--no-playlist`). |
 | `mmrl.ignore_no_formats_error()` | True when the host keeps a video without media and only warns (`--ignore-no-formats-error`), as yt-dlp's `ignore_no_formats_error` param. |
 | `mmrl.configuration_arg(key [, default [, options]])` | yt-dlp's `_configuration_arg`: the list of strings the host gave for `key` under this adapter's `--extractor-args`, lowercased, or `default` (an empty list without one) when it gave none. `options.ie_key` names the extractor key to read, lowercase, as yt-dlp's `ie_key`; `options.casesense = true` keeps the values' case. |
+| `mmrl.live_from_start()` | `true` when the host asks for live streams from their start (`--live-from-start`, `live_from_start` in `mmrl_config`, ABI 31). |
 | `mmrl.extractor_retries()` | How many times to retry a request the site refused for now (`--extractor-retries`, 3 by default); `math.huge` for "infinite". |
 | `mmrl.report_retry(text, count, retries)` | yt-dlp's `RetryManager.report_retry` for an extractor: warns "[name] text. Retrying (count/retries)..." and waits as `--retry-sleep extractor:...` says before the adapter tries again. |
 | `mmrl.check_formats()` | False when the host asks not to check formats (`--no-check-formats`), as yt-dlp's `check_formats` param set to `False`. An adapter that tests its media URLs with extra requests before it lists them skips the test then and lists the URL as it is. |

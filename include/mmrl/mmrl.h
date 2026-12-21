@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 30u
+#define MMRL_ABI_VERSION 31u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -201,6 +201,10 @@ typedef struct mmrl_config {
                               no limit. */
     mmrl_retry_sleep retry_sleep_extractor; /* How long to wait before each of those retries, as --retry-sleep
                                                extractor:EXPR. mmrl_config_init sets none. */
+    /* Added in ABI 31. */
+    int live_from_start; /* Nonzero: adapters offer a live stream's formats that download from its start, where the
+                            site has them, as yt-dlp's --live-from-start. Pass MMRL_SELECT_LIVE_FROM_START to
+                            mmrl_select as well. */
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */

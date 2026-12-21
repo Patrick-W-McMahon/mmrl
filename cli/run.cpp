@@ -155,6 +155,20 @@ void drop_drm_formats(Value &info) {
     info.set("formats", std::move(kept));
 }
 
+/* Keeps a live stream's formats that download from its start with --live-from-start, and the others
+   without it, as yt-dlp's process_video_result does. */
+void keep_live_formats(Value &info, bool from_start) {
+    const Value *formats = info.find("formats");
+    if (!formats || !formats->is_array()) return;
+    Value kept = Value::array();
+    for (const Value &f : formats->items()) {
+        const Value *start = f.is_object() ? f.find("is_from_start") : nullptr;
+        const bool is_from_start = start && start->type() == Value::Type::Bool && start->as_bool();
+        if (is_from_start == from_start) kept.push(f);
+    }
+    info.set("formats", std::move(kept));
+}
+
 bool present(const Value *v) { return v && !v->is_null(); }
 
 std::string str_of(const Value *v, const std::string &fallback = "") {
@@ -785,6 +799,7 @@ bool Runner::create_instance() {
     if (flag("noplaylist")) config.no_playlist = 1;
     if (flag("writesubtitles") || flag("listsubtitles")) config.want_subtitles = 1;
     if (const Value *check = param("check_formats"); check && check->is_bool() && !check->as_bool()) config.no_check_formats = 1;
+    if (flag("live_from_start")) config.live_from_start = 1;
     if (const Value *ea = param("extractor_args"); ea && ea->is_object() && !ea->members().empty()) {
         std::string json;
         write_json(*ea, json);
@@ -2246,18 +2261,43 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         if (m && m->has_drm) any_drm = true;
         else ++usable;
     }
+    /* A live stream keeps only the formats that download from its start with --live-from-start, and only
+       the others without it. With --live-from-start and none of them, raise_no_formats says why. */
+    bool from_start_missing = false;
+    const bool live_video = [&] {
+        const Value *live = result.info.find("is_live");
+        if (live && live->type() == Value::Type::Bool && live->as_bool()) return true;
+        const Value *status = result.info.find("live_status");
+        return status && status->is_string() && status->as_string() == "is_live";
+    }();
+    if (live_video && usable > 0) {
+        const bool from_start = flag("live_from_start");
+        std::size_t kept = 0;
+        for (const MediaCandidate &c : result.candidates)
+            if (!c.has_drm && c.is_from_start == from_start) ++kept;
+        if (kept == 0) {
+            usable = 0;
+            from_start_missing = from_start;
+        }
+    }
     if (usable == 0) {
         /* raise_no_formats: an error, or with --ignore-no-formats-error a warning. */
-        const std::string why = any_drm ? "This video is DRM protected" : "No video formats found!";
+        const std::string why = from_start_missing
+                                    ? "--live-from-start is passed, but there are no formats that can be downloaded from the "
+                                      "start. If you want to download from the current time, use --no-live-from-start"
+                                    : any_drm ? "This video is DRM protected" : "No video formats found!";
         if (!flag("ignore_no_formats_error")) {
             const Value raw = result_info_json(result);
             const char *adapter = mmrl_result_adapter(&result);
             /* A DRM error is an expected one, so it has no bug-report note. */
             report_error("[" + str_of(raw.find("extractor"), adapter ? adapter : "generic") + "] " +
-                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": " + why + (any_drm ? std::string() : report_note()));
+                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": " + why +
+                         (any_drm || from_start_missing ? std::string() : report_note()));
             return std::nullopt;
         }
         report_warning(why);
+        /* yt-dlp warns about the formats left from the start, then again that none are left. */
+        if (from_start_missing) report_warning("No video formats found!");
     } else if (flag("verbose")) {
         /* sort_formats: yt-dlp's FormatSorter prints its order when it is made. */
         SortOptions sort;
@@ -2281,6 +2321,7 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
     }
     Value info = chain(result_info_json(result), extra);
     if (any_drm) drop_drm_formats(info);
+    if (live_video) keep_live_formats(info, flag("live_from_start"));
     /* yt-dlp sets info_dict['formats'] before the filters, so a video without formats prints "formats": []. */
     if (usable == 0 && !info.find("formats")) info.set("formats", Value::array());
     /* A live video that isn't downloaded from its start gets the time in its title. */

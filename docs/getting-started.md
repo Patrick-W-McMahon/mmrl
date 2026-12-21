@@ -138,7 +138,7 @@ if (mmrl_select_formats(mmrl, result, &options, &selection) == MMRL_OK) {
 }
 ```
 
-Each download is one format, or several streams to merge into one file of the given extension (`137+140` becomes an mp4). `options.flags` takes `MMRL_SELECT_NO_MERGE` when the host cannot merge, plus yt-dlp's `--prefer-free-formats`, `--format-sort-force`, `--video-multistreams`, `--audio-multistreams` and `--live-from-start` as `MMRL_SELECT_*` flags. `options.merge_output_format` works like `--merge-output-format`. `mmrl_selection_sorted` lists every format best first, and `mmrl_selection_json` gives the JSON that `yt-dlp -J -f ...` prints. Formats an adapter marks as DRM-protected are never selected.
+Each download is one format, or several streams to merge into one file of the given extension (`137+140` becomes an mp4). `options.flags` takes `MMRL_SELECT_NO_MERGE` when the host cannot merge, plus yt-dlp's `--prefer-free-formats`, `--format-sort-force`, `--video-multistreams`, `--audio-multistreams` and `--live-from-start` as `MMRL_SELECT_*` flags. For `--live-from-start`, also set `live_from_start` in `mmrl_config` (ABI 31), so adapters offer the formats that download a live stream from its start; with the flag, a live video keeps only those. `options.merge_output_format` works like `--merge-output-format`. `mmrl_selection_sorted` lists every format best first, and `mmrl_selection_json` gives the JSON that `yt-dlp -J -f ...` prints. Formats an adapter marks as DRM-protected are never selected.
 
 ### Downloading
 

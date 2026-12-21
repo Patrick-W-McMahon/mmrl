@@ -214,6 +214,7 @@ struct DiscoverContext {
     bool no_playlist = false;              /* yt-dlp's noplaylist, for mmrl.no_playlist. */
     bool want_subtitles = false;           /* yt-dlp's writesubtitles or listsubtitles, for mmrl.want_subtitles. */
     bool no_check_formats = false;         /* yt-dlp's check_formats False, for mmrl.check_formats. */
+    bool live_from_start = false;          /* yt-dlp's live_from_start, for mmrl.live_from_start. */
     std::optional<int> age_limit;          /* yt-dlp's age_limit, for mmrl.age_limit. */
     std::shared_ptr<const Value> extractor_args; /* yt-dlp's extractor_args, for mmrl.configuration_arg. */
     int extractor_retries = 3;                   /* yt-dlp's extractor_retries; negative: no limit. */
@@ -319,6 +320,7 @@ struct MediaCandidate {
     std::optional<long long> format_index; /* HLS: the part of the playlist between discontinuities to download (from 0). */
     std::optional<long long> manifest_stream_number; /* DASH: which stream of its URL in the manifest (from 0). */
     bool is_dash_periods = false; /* DASH: the format joins the manifest's periods (yt-dlp's is_dash_periods). */
+    bool is_from_start = false;   /* A live stream's format that downloads from its start (yt-dlp's is_from_start). */
     std::shared_ptr<const FragmentList> fragments;
     std::shared_ptr<const IsmParams> ism;
     /* Milestone 9w: a storyboard's grid (yt-dlp's rows and columns), the thumbnails in each of its images. */
@@ -467,6 +469,7 @@ struct mmrl_instance {
     bool no_playlist = false;
     bool want_subtitles = false;
     bool no_check_formats = false;
+    bool live_from_start = false;
     std::optional<int> age_limit;
     std::shared_ptr<const mmrl::Value> extractor_args;
     int extractor_retries = 3;

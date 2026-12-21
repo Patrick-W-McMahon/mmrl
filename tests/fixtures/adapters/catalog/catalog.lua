@@ -149,6 +149,19 @@ return {
             acodec = "none", height = 1080 },
           { kind = "audio", url = BASE .. "/media/live/a.m3u8", format_id = "a", protocol = "hls", acodec = "mp4a.40.2" },
           { kind = "video", url = BASE .. "/media/live/av.m3u8", format_id = "av", protocol = "hls", height = 480 },
+          -- The same stream read from its start, for --live-from-start.
+          { kind = "video", url = BASE .. "/media/live/start-v.m3u8", format_id = "start-v", protocol = "hls",
+            vcodec = "avc1.640028", acodec = "none", height = 1080, is_from_start = true },
+          { kind = "audio", url = BASE .. "/media/live/start-a.m3u8", format_id = "start-a", protocol = "hls",
+            acodec = "mp4a.40.2", is_from_start = true },
+        },
+      }
+    end
+    if path == "/live-now" then
+      return {
+        id = "live-now", title = "Live now", is_live = true,
+        media = {
+          { kind = "video", url = BASE .. "/media/live/av.m3u8", format_id = "av", protocol = "hls", height = 480 },
         },
       }
     end
