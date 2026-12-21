@@ -682,6 +682,17 @@ Known differences from yt-dlp:
 
 - When a board page brings back the bookmark it was asked with, yt-dlp asks for the same page again without end; mmrl stops there.
 
+#### 9z. Bluesky posts (done)
+
+- `adapters/bluesky.lua` reads Bluesky posts (`bsky.app/profile/<handle>/post/<id>`, and `main.bsky.dev`) from Bluesky's public API, as yt-dlp's BlueskyIE does. A post's video comes as its HLS playlist and as the original file from the author's data server, found from their DID document, with its captions. A link the post shares to another site is followed to that site, a post that quotes another gives the quoted post's video, and a post with both a link and a video is a playlist of the two.
+- `--print` can now show `formats_table`, `thumbnails_table`, `subtitles_table` and `automatic_captions_table`, the tables `-F`, `--list-thumbnails` and `--list-subs` print. A video's sorted formats are in its fields from the `pre_process` stage on, as in yt-dlp.
+- A page that generic discovery can't download gives yt-dlp's error, "[generic] <name>: Unable to download webpage: HTTP Error 404: Not Found".
+- Checked by replay against yt-dlp 2026.12.12 on 47 cases (`tests/fixtures/sites/bluesky.json`). All 609 site cases match.
+
+Known differences from yt-dlp:
+
+- `at://` addresses aren't accepted yet; mmrl takes only http and https addresses.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

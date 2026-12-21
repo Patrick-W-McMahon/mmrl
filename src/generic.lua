@@ -422,7 +422,10 @@ return {
   name = "generic",
 
   extract = function(url)
-    local r = mmrl.fetch(url, { max_bytes = MAX_PAGE_BYTES, truncate = true, require_ok = true })
+    local r = mmrl.fetch(url, {
+      max_bytes = MAX_PAGE_BYTES, truncate = true, require_ok = true,
+      note = "Unable to download webpage", video_id = file_title(url),
+    })
 
     -- A link straight to a media file, playlist or picture.
     local kind, protocol = classify_type(r.content_type)

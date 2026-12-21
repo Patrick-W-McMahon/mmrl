@@ -1,0 +1,5250 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video fields",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(alt_title)s|%(uploader)s|%(uploader_id)s|%(uploader_url)s|%(channel_id)s|%(channel_url)s|%(like_count)s|%(repost_count)s|%(comment_count)s|%(timestamp)s|%(upload_date)s|%(tags)s|%(age_limit)s|%(thumbnail)s|%(extractor)s|%(webpage_url)s"
+   ]
+  },
+  {
+   "name": "video description",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "description"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "video subtitles",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--list-subs"
+   ]
+  },
+  {
+   "name": "print tables",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "subtitles_table",
+    "--print",
+    "thumbnails_table",
+    "--print",
+    "automatic_captions_table",
+    "--print",
+    "pre_process:formats_table"
+   ]
+  },
+  {
+   "name": "www url",
+   "url": "https://www.bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(webpage_url)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "dev url",
+   "url": "https://main.bsky.dev/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "did url",
+   "url": "https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "escaped handle url",
+   "url": "https://bsky.app/profile/did%3Aplc%3Az72i/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%253Aplc%253Az72i%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "did web",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:web:pds.example.com",
+         "handle": "cameron.bsky.team"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://pds.example.com/.well-known/did.json",
+     "json": {
+      "service": [
+       {
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://pds.example.com"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(channel_id)s|%(channel_url)s|%(uploader)s",
+    "--print",
+    "formats_table"
+   ]
+  },
+  {
+   "name": "endpoint fails",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "message": "DID not registered"
+     },
+     "status": 404
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "endpoint without data server",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "service": [
+       {
+        "id": "#x"
+       },
+       {
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       "odd",
+       {
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "not a url"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "formats_table"
+   ]
+  },
+  {
+   "name": "endpoint service object",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "service": {
+       "pds": {
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://pds2.example.com"
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "formats_table"
+   ]
+  },
+  {
+   "name": "no cid",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Hi",
+         "embed": {}
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": null,
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "cid from record",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": 5,
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "formats_table"
+   ]
+  },
+  {
+   "name": "no did",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "handle": "cameron.bsky.team"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "hls fails",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "nope",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     },
+     "status": 404
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "blob mime and size",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Short",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/webm",
+           "size": "99"
+          },
+          "captions": [],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": "640",
+          "height": null
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "short text",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Line one\nline two",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(title)s|%(description)s"
+   ]
+  },
+  {
+   "name": "empty text",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(title)s|%(description)s|%(alt_title)s",
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "exact 72",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "long unicode text",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé done",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "no labels",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": null
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(tags)s|%(age_limit)s",
+    "-J"
+   ]
+  },
+  {
+   "name": "graphic media",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "val": "graphic-media"
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(tags)s|%(age_limit)s"
+   ]
+  },
+  {
+   "name": "counts as text",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": "x",
+        "repostCount": null,
+        "likeCount": "9",
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(like_count)s|%(repost_count)s|%(comment_count)s"
+   ]
+  },
+  {
+   "name": "no uri",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": null,
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "external link",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Look",
+         "embed": {
+          "$type": "app.bsky.embed.external",
+          "external": {
+           "uri": "https://streamable.com/dnd1"
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.external#view",
+         "external": {
+          "uri": "https://streamable.com/dnd1",
+          "title": "A goal"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(extractor)s|%(webpage_url)s"
+   ]
+  },
+  {
+   "name": "external link json",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Look",
+         "embed": {
+          "$type": "app.bsky.embed.external",
+          "external": {
+           "uri": "https://streamable.com/dnd1"
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.external#view",
+         "external": {
+          "uri": "https://streamable.com/dnd1",
+          "title": "A goal"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "external view only",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "x"
+        },
+        "embed": {
+         "external": {
+          "uri": "https://streamable.com/dnd1"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "external bad uri",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "x"
+        },
+        "embed": {
+         "external": {
+          "uri": "nope"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "link and video",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Both",
+         "embed": {
+          "$type": "app.bsky.embed.recordWithMedia",
+          "media": {
+           "$type": "app.bsky.embed.video",
+           "video": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+            },
+            "mimeType": "video/mp4",
+            "size": 3456789
+           },
+           "captions": [],
+           "aspectRatio": {
+            "width": 1280,
+            "height": 720
+           }
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.recordWithMedia#view",
+         "external": {
+          "uri": "https://streamable.com/dnd1"
+         },
+         "media": {
+          "$type": "app.bsky.embed.video#view",
+          "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+          "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+          "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+          "alt": "A dog on a beach",
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "link and video flat",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Both",
+         "embed": {
+          "$type": "app.bsky.embed.recordWithMedia",
+          "media": {
+           "$type": "app.bsky.embed.video",
+           "video": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+            },
+            "mimeType": "video/mp4",
+            "size": 3456789
+           },
+           "captions": [],
+           "aspectRatio": {
+            "width": 1280,
+            "height": 720
+           }
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.recordWithMedia#view",
+         "external": {
+          "uri": "https://streamable.com/dnd1"
+         },
+         "media": {
+          "$type": "app.bsky.embed.video#view",
+          "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+          "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+          "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+          "alt": "A dog on a beach",
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ]
+  },
+  {
+   "name": "link and video print",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Both",
+         "embed": {
+          "$type": "app.bsky.embed.recordWithMedia",
+          "media": {
+           "$type": "app.bsky.embed.video",
+           "video": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+            },
+            "mimeType": "video/mp4",
+            "size": 3456789
+           },
+           "captions": [],
+           "aspectRatio": {
+            "width": 1280,
+            "height": 720
+           }
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.recordWithMedia#view",
+         "external": {
+          "uri": "https://streamable.com/dnd1"
+         },
+         "media": {
+          "$type": "app.bsky.embed.video#view",
+          "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+          "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+          "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+          "alt": "A dog on a beach",
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "//cdn-cf-east.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "size": 6871234,
+        "framerate": 30,
+        "bitrate": 880432
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(extractor)s|%(playlist_index)s|%(playlist_id)s|%(playlist_count)s"
+   ]
+  },
+  {
+   "name": "link and video items",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Both",
+         "embed": {
+          "$type": "app.bsky.embed.recordWithMedia",
+          "media": {
+           "$type": "app.bsky.embed.video",
+           "video": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+            },
+            "mimeType": "video/mp4",
+            "size": 3456789
+           },
+           "captions": [],
+           "aspectRatio": {
+            "width": 1280,
+            "height": 720
+           }
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.recordWithMedia#view",
+         "external": {
+          "uri": "https://streamable.com/dnd1"
+         },
+         "media": {
+          "$type": "app.bsky.embed.video#view",
+          "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+          "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+          "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+          "alt": "A dog on a beach",
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-I",
+    "2",
+    "--print",
+    "%(id)s|%(playlist_index)s"
+   ]
+  },
+  {
+   "name": "quoted post",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Quoting this"
+        },
+        "embed": {
+         "$type": "app.bsky.embed.record#view",
+         "record": {
+          "$type": "app.bsky.embed.record#viewRecord",
+          "uri": "at://did:plc:quoted/app.bsky.feed.post/3kqvsvpnnvq2x",
+          "author": {
+           "did": "did:plc:quoted",
+           "handle": "quoted.bsky.social",
+           "displayName": "Quoted"
+          },
+          "value": {
+           "text": "The original",
+           "embed": {
+            "$type": "app.bsky.embed.video",
+            "video": {
+             "ref": {
+              "$link": "bafquoted"
+             },
+             "mimeType": "video/mp4",
+             "size": 1000
+            },
+            "captions": [
+             {
+              "lang": "de",
+              "file": {
+               "ref": {
+                "$link": "bafqsub"
+               },
+               "mimeType": "text/vtt"
+              }
+             }
+            ]
+           }
+          },
+          "embeds": [
+           {
+            "$type": "app.bsky.embed.video#view",
+            "cid": "bafquoted",
+            "playlist": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+            "aspectRatio": {
+             "width": 720,
+             "height": 1280
+            }
+           }
+          ],
+          "likeCount": 3,
+          "indexedAt": "2024-01-02T03:04:05Z"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:quoted",
+     "json": {
+      "id": "did:plc:quoted",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "quoted post print",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Quoting this"
+        },
+        "embed": {
+         "$type": "app.bsky.embed.record#view",
+         "record": {
+          "$type": "app.bsky.embed.record#viewRecord",
+          "uri": "at://did:plc:quoted/app.bsky.feed.post/3kqvsvpnnvq2x",
+          "author": {
+           "did": "did:plc:quoted",
+           "handle": "quoted.bsky.social",
+           "displayName": "Quoted"
+          },
+          "value": {
+           "text": "The original",
+           "embed": {
+            "$type": "app.bsky.embed.video",
+            "video": {
+             "ref": {
+              "$link": "bafquoted"
+             },
+             "mimeType": "video/mp4",
+             "size": 1000
+            },
+            "captions": [
+             {
+              "lang": "de",
+              "file": {
+               "ref": {
+                "$link": "bafqsub"
+               },
+               "mimeType": "text/vtt"
+              }
+             }
+            ]
+           }
+          },
+          "embeds": [
+           {
+            "$type": "app.bsky.embed.video#view",
+            "cid": "bafquoted",
+            "playlist": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+            "aspectRatio": {
+             "width": 720,
+             "height": 1280
+            }
+           }
+          ],
+          "likeCount": 3,
+          "indexedAt": "2024-01-02T03:04:05Z"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:quoted",
+     "json": {
+      "id": "did:plc:quoted",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(uploader)s|%(channel_id)s"
+   ]
+  },
+  {
+   "name": "quoted record itself",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Q"
+        },
+        "embed": {
+         "record": {
+          "$type": "app.bsky.embed.record#viewRecord",
+          "uri": "at://did:plc:quoted/app.bsky.feed.post/3kqvsvpnnvq2x",
+          "author": {
+           "did": "did:plc:quoted",
+           "handle": "quoted.bsky.social",
+           "displayName": "Quoted"
+          },
+          "value": {
+           "text": "The original",
+           "embed": {
+            "$type": "app.bsky.embed.video",
+            "video": {
+             "ref": {
+              "$link": "bafquoted"
+             },
+             "mimeType": "video/mp4",
+             "size": 1000
+            },
+            "captions": [
+             {
+              "lang": "de",
+              "file": {
+               "ref": {
+                "$link": "bafqsub"
+               },
+               "mimeType": "text/vtt"
+              }
+             }
+            ]
+           }
+          },
+          "embeds": [
+           {
+            "$type": "app.bsky.embed.video#view",
+            "cid": "bafquoted",
+            "playlist": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+            "aspectRatio": {
+             "width": 720,
+             "height": 1280
+            }
+           }
+          ],
+          "likeCount": 3,
+          "indexedAt": "2024-01-02T03:04:05Z",
+          "record": "odd"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:quoted",
+     "json": {
+      "id": "did:plc:quoted",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s"
+   ]
+  },
+  {
+   "name": "quote and video",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "$type": "app.bsky.feed.post",
+         "createdAt": "2024-09-10T21:23:01.234Z",
+         "text": "Bluesky now has video! Here is a short clip of the new player\nwith captions, and it keeps going past the limit",
+         "embed": {
+          "$type": "app.bsky.embed.video",
+          "video": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm"
+           },
+           "mimeType": "video/mp4",
+           "size": 3456789
+          },
+          "captions": [
+           {
+            "lang": "en",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyz"
+             },
+             "mimeType": "text/vtt",
+             "size": 1234
+            }
+           },
+           {
+            "lang": "es",
+            "file": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreicaptionsxyzes"
+             },
+             "mimeType": "text/vtt"
+            }
+           },
+           {
+            "file": {
+             "ref": {
+              "$link": "bafkreicaptionsxyzund"
+             }
+            }
+           },
+           {
+            "lang": "fr",
+            "file": {
+             "ref": {}
+            }
+           }
+          ],
+          "aspectRatio": {
+           "width": 1280,
+           "height": 720
+          }
+         }
+        },
+        "embed": {
+         "$type": "app.bsky.embed.video#view",
+         "cid": "bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm",
+         "playlist": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+         "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/thumbnail.jpg",
+         "alt": "A dog on a beach",
+         "aspectRatio": {
+          "width": 1280,
+          "height": 720
+         },
+         "record": {
+          "$type": "app.bsky.embed.record#viewRecord",
+          "uri": "at://did:plc:quoted/app.bsky.feed.post/3kqvsvpnnvq2x",
+          "author": {
+           "did": "did:plc:quoted",
+           "handle": "quoted.bsky.social",
+           "displayName": "Quoted"
+          },
+          "value": {
+           "text": "The original",
+           "embed": {
+            "$type": "app.bsky.embed.video",
+            "video": {
+             "ref": {
+              "$link": "bafquoted"
+             },
+             "mimeType": "video/mp4",
+             "size": 1000
+            },
+            "captions": [
+             {
+              "lang": "de",
+              "file": {
+               "ref": {
+                "$link": "bafqsub"
+               },
+               "mimeType": "text/vtt"
+              }
+             }
+            ]
+           }
+          },
+          "embeds": [
+           {
+            "$type": "app.bsky.embed.video#view",
+            "cid": "bafquoted",
+            "playlist": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+            "aspectRatio": {
+             "width": 720,
+             "height": 1280
+            }
+           }
+          ],
+          "likeCount": 3,
+          "indexedAt": "2024-01-02T03:04:05Z"
+         }
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreihr2yxgsx7knm2xjssoqgpx4bufm3cq7llr3yqrn3fuyfnolbdacm/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:z72i7hdynmk6r22z27h6tvur",
+     "json": {
+      "id": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://video.bsky.app/watch/quoted/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,RESOLUTION=640x360,CODECS=\"avc1.64001e,mp4a.40.2\"\n360p/video.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720p/video.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://plc.directory/did:plc:quoted",
+     "json": {
+      "id": "did:plc:quoted",
+      "service": [
+       {
+        "id": "#atproto_labeler",
+        "type": "AtprotoLabeler",
+        "serviceEndpoint": "https://mod.example.com"
+       },
+       {
+        "id": "#atproto_pds",
+        "type": "AtprotoPersonalDataServer",
+        "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(playlist_index)s"
+   ]
+  },
+  {
+   "name": "no video",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Just text"
+        },
+        "embed": {
+         "images": []
+        },
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "no video ignore",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#threadViewPost",
+       "post": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l3vgf77uco2g",
+        "cid": "bafyreipost",
+        "author": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "cameron.bsky.team",
+         "displayName": "Cameron",
+         "avatar": "https://cdn.bsky.app/img/avatar.jpg"
+        },
+        "record": {
+         "text": "Just text"
+        },
+        "embed": null,
+        "replyCount": 12,
+        "repostCount": 34,
+        "likeCount": 567,
+        "quoteCount": 2,
+        "indexedAt": "2024-09-10T21:23:04.812Z",
+        "labels": [
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "porn"
+         },
+         {
+          "src": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "val": "nudity"
+         },
+         {
+          "val": 5
+         }
+        ]
+       },
+       "replies": []
+      }
+     }
+    }
+   ],
+   "args": [
+    "-i",
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "post not found",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "status": 400,
+     "json": {
+      "error": "NotFound",
+      "message": "Post not found"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no thread",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "error": "x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no post",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": {
+       "$type": "app.bsky.feed.defs#notFoundPost"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "thread null",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "thread list",
+   "url": "https://bsky.app/profile/cameron.bsky.team/post/3l3vgf77uco2g",
+   "responses": [
+    {
+     "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fcameron.bsky.team%2Fapp.bsky.feed.post%2F3l3vgf77uco2g&depth=0&parentHeight=0",
+     "json": {
+      "thread": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "not a post url",
+   "url": "https://bsky.app/profile/cameron.bsky.team",
+   "responses": [],
+   "args": [
+    "--print",
+    "id"
+   ]
+  }
+ ]
+}

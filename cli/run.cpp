@@ -1404,6 +1404,20 @@ Value Runner::forceprint(const std::string &key, const Value &info) {
         copy.set("urls", Value::string(str_of(info.find("url")) + str_of(info.find("play_path"))));
     }
     const Value *fp = param("forceprint");
+    const Value *ptf_all = param("print_to_file");
+    auto has = [&key](const Value *p) {
+        const Value *list = p ? p->find(key) : nullptr;
+        return list && list->is_array() && !list->items().empty();
+    };
+    if (has(fp) || has(ptf_all)) {
+        /* The tables -F, --list-thumbnails and --list-subs show, as fields for --print. */
+        auto table = [](const std::optional<std::string> &t) { return t ? Value::string(*t) : Value(); };
+        const ListStyle style = list_style();
+        copy.set("formats_table", table(render_formats_table(info, style)));
+        copy.set("thumbnails_table", table(render_thumbnails_table(info, style)));
+        copy.set("subtitles_table", table(render_subtitles_table(info.find("subtitles"), style)));
+        copy.set("automatic_captions_table", table(render_subtitles_table(info.find("automatic_captions"), style)));
+    }
     if (const Value *list = fp ? fp->find(key) : nullptr; list && list->is_array()) {
         for (const Value &t : list->items()) {
             try {
@@ -2336,6 +2350,16 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
     }
     for (const auto &[k, v] : inline_parts.members()) own.set(k, v);
     Value info = chain(own, extra);
+    /* yt-dlp's process_video_result sorts the formats into info_dict before the pre_process stage, so
+       templates and the formats table see them there. */
+    if (usable > 0 && !info.find("formats")) {
+        char *json = nullptr;
+        if (mmrl_sorted_formats_json(instance_, &result, &select_, &json) == MMRL_OK && json) {
+            Value formats;
+            if (read_json(json, formats) && formats.is_array()) info.set("formats", std::move(formats));
+        }
+        mmrl_free_string(json);
+    }
     if (any_drm) drop_drm_formats(info);
     if (live_video) keep_live_formats(info, flag("live_from_start"));
     /* yt-dlp sets info_dict['formats'] before the filters, so a video without formats prints "formats": []. */

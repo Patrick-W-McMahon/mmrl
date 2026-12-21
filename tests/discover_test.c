@@ -358,7 +358,7 @@ static void test_generic(void) {
     CHECK(strstr(mmrl_last_error(instance), "generic discovery found no media") != NULL);
     CHECK_STATUS(mmrl_discover(instance, "https://generic.example/media/notes.txt", &r), MMRL_ERR_UNSUPPORTED);
     CHECK_STATUS(mmrl_discover(instance, "https://generic.example/missing", &r), MMRL_ERR_FETCH);
-    CHECK(strstr(mmrl_last_error(instance), "HTTP 404") != NULL);
+    CHECK(strstr(mmrl_last_error(instance), "missing: Unable to download webpage: HTTP Error 404: Not Found") != NULL);
     CHECK(r == NULL);
 
     /* Hosts an adapter lists still go to that adapter. */
