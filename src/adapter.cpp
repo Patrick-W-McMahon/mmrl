@@ -1608,6 +1608,13 @@ int host_age_limit(lua_State *L) {
     return 1;
 }
 
+/* mmrl.time() -> seconds since 1970-01-01 UTC, as Python's time.time(). */
+int host_time(lua_State *L) {
+    using namespace std::chrono;
+    lua_pushnumber(L, duration<double>(system_clock::now().time_since_epoch()).count());
+    return 1;
+}
+
 /* mmrl.login_hint([method]) -> yt-dlp's hint on how to sign in, for error messages. */
 int host_login_hint(lua_State *L) {
     std::optional<std::string> method = opt_arg(L, 1);
@@ -1719,6 +1726,7 @@ void open_sandbox(lua_State *L) {
         {"report_retry", host_report_retry},
         {"age_limit", host_age_limit},
         {"login_hint", host_login_hint},
+        {"time", host_time},
         {nullptr, nullptr},
     };
     luaL_newlib(L, host);

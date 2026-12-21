@@ -70,6 +70,18 @@ local SEARCH = {
 
 local function call(fn, a)
   local f = mmrl[fn == "unescape_html" and "html_unescape" or fn]
+  if fn == "search_json_ld" then
+    return f(a[1], a[2], options(a[3]))
+  end
+  if fn == "merge_dicts" then
+    return f(table.unpack(lua_value(a[1])))
+  end
+  if fn == "smuggle_url" then return f(a[1], a[2]) end
+  if fn == "unsmuggle_url" then return f(a[1], lua_value(a[2])) end
+  if fn == "b64decode" then
+    return (f(a[1], a[2]):gsub(".", function(c) return string.format("%02x", c:byte()) end))
+  end
+  if fn == "qualities" then return f(a[1])(lua_value(a[2])) end
   if fn == "unified_strdate" or fn == "unified_timestamp" or fn == "parse_iso8601" then
     return f(lua_value(a[1]), lua_value(a[2]), lua_value(a[3]))
   end

@@ -1578,3 +1578,407 @@ function mmrl.urlhandle_detect_ext(response, default)
   if type(ft) == 'string' and ft ~= '' then return ft end
   return mmrl.mimetype2ext(headers['content-type'], default)
 end
+
+-- ---- Info dictionaries, smuggled data, base64 ----
+
+-- merge_dicts: for each key, the first value that is not None; an empty text gives way to
+-- a later text.
+function mmrl.merge_dicts(...)
+  local merged = {}
+  for i = 1, select('#', ...) do
+    local d = select(i, ...)
+    if type(d) == 'table' then
+      for _, k in ipairs(mmrl.keys(d)) do
+        local v = d[k]
+        if v ~= nil and v ~= null and (merged[k] == nil or (type(v) == 'string' and merged[k] == '')) then
+          merged[k] = v
+        end
+      end
+    end
+  end
+  return merged
+end
+
+-- qualities: a function that gives an id's place in the list (its first place), or -1.
+function mmrl.qualities(quality_ids)
+  local map = {}
+  for i, q in ipairs(quality_ids) do
+    if map[q] == nil then map[q] = i - 1 end
+  end
+  return function(qid)
+    if qid == nil then return -1 end
+    return map[qid] or -1
+  end
+end
+
+-- unsmuggle_url / smuggle_url: data passed along in a URL's fragment, as yt-dlp does
+-- between its extractors.
+function mmrl.unsmuggle_url(smug_url, default)
+  if not smug_url:find('#__youtubedl_smuggle', 1, true) then return smug_url, default end
+  local cut = last_index(smug_url, '#')
+  local url, sdata = smug_url:sub(1, cut - 1), smug_url:sub(cut + 1)
+  local jsond = mmrl.urllib.parse_qs(sdata).__youtubedl_smuggle[1]
+  return url, mmrl.json_decode(jsond)
+end
+
+function mmrl.smuggle_url(url, data)
+  local u, url_data = mmrl.unsmuggle_url(url, {})
+  local all = mmrl.ordered()
+  for _, k in ipairs(mmrl.keys(url_data)) do all[k] = url_data[k] end
+  for _, k in ipairs(mmrl.keys(data)) do all[k] = data[k] end
+  return u .. '#' .. mmrl.urllib.urlencode({ { '__youtubedl_smuggle', mmrl.json_encode(all) } })
+end
+
+local B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+local B64_INDEX = {}
+for i = 1, 64 do B64_INDEX[B64:byte(i)] = i - 1 end
+
+-- base64.b64encode, as text.
+function mmrl.b64encode(s)
+  local out = {}
+  for i = 1, #s, 3 do
+    local a, b, c = s:byte(i, i + 2)
+    local n = a * 65536 + (b or 0) * 256 + (c or 0)
+    local q = {}
+    for j = 1, 4 do
+      local v = (n >> (6 * (4 - j))) & 63
+      q[j] = B64:sub(v + 1, v + 1)
+    end
+    if not b then q[3], q[4] = '=', '=' elseif not c then q[4] = '=' end
+    out[#out + 1] = concat(q)
+  end
+  return concat(out)
+end
+
+-- base64.b64decode without validation, as Python 3.13's binascii reads it: characters
+-- outside the alphabet are left out, padding only has to complete the last group, and a
+-- group left short is binascii.Error. `urlsafe` reads - and _ as + and /.
+function mmrl.b64decode(s, urlsafe)
+  if urlsafe then s = s:gsub('-', '+'):gsub('_', '/') end
+  local out, quad, left, pads, count = {}, 0, 0, 0, 0
+  for i = 1, #s do
+    local c = s:byte(i)
+    if c == 61 then
+      if quad >= 2 then pads = pads + 1 end
+    else
+      local v = B64_INDEX[c]
+      if v then
+        count = count + 1
+        pads = 0
+        if quad == 0 then
+          quad, left = 1, v
+        elseif quad == 1 then
+          out[#out + 1] = string.char(((left << 2) | (v >> 4)) & 255)
+          quad, left = 2, v & 15
+        elseif quad == 2 then
+          out[#out + 1] = string.char(((left << 4) | (v >> 2)) & 255)
+          quad, left = 3, v & 3
+        else
+          out[#out + 1] = string.char(((left << 6) | v) & 255)
+          quad, left = 0, 0
+        end
+      end
+    end
+  end
+  if quad ~= 0 and not (quad >= 2 and quad + pads >= 4) then
+    if quad == 1 then
+      error('binascii.Error: Invalid base64-encoded string: number of data characters (' .. count ..
+        ') cannot be 1 more than a multiple of 4', 0)
+    end
+    error('binascii.Error: Incorrect padding', 0)
+  end
+  return concat(out)
+end
+
+-- jwt_decode_hs256: the payload of a JSON web token, unchecked.
+function mmrl.jwt_decode_hs256(jwt)
+  local parts = {}
+  for p in (jwt .. '.'):gmatch('([^.]*)%.') do parts[#parts + 1] = p end
+  if #parts ~= 3 then error('ValueError: not enough values to unpack', 0) end
+  return mmrl.json_decode(mmrl.b64decode(parts[2] .. '===', true))
+end
+
+-- ---- JSON-LD ----
+
+local JSON_LD_RE = [[(?is)<script[^>]+type=(["']?)application/ld\+json\1[^>]*>\s*(?P<json_ld>{.+?}|\[.+?\])\s*</script>]]
+
+local function is_list(v)
+  return type(v) == 'table' and v ~= null and (v[1] ~= nil or mmrl.json_encode(v):sub(1, 1) == '[')
+end
+
+local function variadic(v)
+  if is_list(v) then return v end
+  return { v }
+end
+
+local function is_dict(v)
+  return type(v) == 'table' and v ~= null and not is_list(v)
+end
+
+local function json_ld_types(e)
+  if not is_dict(e) then return { nil } end
+  local t = e['@type']
+  if t == null then t = nil end
+  return variadic(t)
+end
+
+local function is_type(e, ...)
+  local types = json_ld_types(e)
+  for i = 1, select('#', ...) do
+    local want = select(i, ...)
+    for _, t in ipairs(types) do
+      if t == want then return true end
+    end
+  end
+  return false
+end
+
+local function unescape(v)
+  if type(v) == 'string' then return mmrl.html_unescape(v) end
+  return nil
+end
+
+local function nn(v)
+  if v == null then return nil end
+  return v
+end
+
+-- _yield_json_ld: each JSON-LD object of the page. With options.default set, or fatal =
+-- false, what does not parse is left out (with a warning when there is no default);
+-- otherwise it is yt-dlp's error.
+function mmrl.yield_json_ld(html, video_id, options)
+  local o = options or {}
+  local has_default = o.default ~= nil
+  local fatal = o.fatal == nil or o.fatal
+  if has_default then fatal = false end
+  local found = {}
+  if not fatal and type(html) ~= 'string' then return found end
+  for m in mmrl.re_gmatch(JSON_LD_RE, html) do
+    local ok, item = pcall(mmrl.json_decode, m.json_ld, { strict = false })
+    if not ok then
+      if fatal then mmrl.fail('Failed to parse JSON', video_id, UNEXPECTED) end
+      if not has_default then mmrl.warn('Failed to parse JSON: ' .. tostring(item), video_id) end
+    else
+      for _, e in ipairs(variadic(item)) do
+        if is_dict(e) then found[#found + 1] = e end
+      end
+    end
+  end
+  return found
+end
+
+local INTERACTION_TYPE_MAP = {
+  CommentAction = 'comment', AgreeAction = 'like', DisagreeAction = 'dislike', LikeAction = 'like',
+  DislikeAction = 'dislike', ListenAction = 'view', WatchAction = 'view', ViewAction = 'view',
+}
+
+-- _json_ld: yt-dlp's reading of JSON-LD objects, with yt-dlp's field names (url, ext,
+-- filesize, tbr, width and height included; an adapter keeps those it can use).
+-- options.expected_type is the one @type to read.
+function mmrl.json_ld(json_ld, video_id, options)
+  local o = options or {}
+  local expected_type = o.expected_type
+  if type(json_ld) == 'string' then
+    local ok, v = pcall(mmrl.json_decode, json_ld, { strict = false })
+    if not ok then
+      if o.fatal == false then return {} end
+      error(v, 0)
+    end
+    json_ld = v
+  end
+  if json_ld == nil or json_ld == null or (type(json_ld) == 'table' and next(json_ld) == nil) then return {} end
+  local info = {}
+
+  local function extract_interaction_statistic(e)
+    local stats = nn(e.interactionStatistic)
+    if is_dict(stats) then stats = { stats } end
+    if not is_list(stats) then return end
+    for _, is_e in ipairs(stats) do
+      if is_type(is_e, 'InteractionCounter') then
+        local it = nn(is_e.interactionType)
+        if is_dict(it) then it = nn(it['@type']) end
+        if type(it) == 'table' then it = nil end
+        it = mmrl.str_or_none(it)
+        if it then
+          local count = mmrl.str_to_int(nn(is_e.userInteractionCount))
+          if count ~= nil then
+            local last = it:match('([^/]*)$')
+            local kind = INTERACTION_TYPE_MAP[last]
+            if kind and info[kind .. '_count'] == nil then info[kind .. '_count'] = count end
+          end
+        end
+      end
+    end
+  end
+
+  local function extract_chapter_information(e)
+    local chapters = {}
+    local parts = nn(e.hasPart)
+    if parts == nil or parts == false or parts == '' then parts = {} end
+    for _, part in ipairs(variadic(parts)) do
+      if is_dict(part) and part['@type'] == 'Clip' then
+        chapters[#chapters + 1] = { title = nn(part.name), start_time = nn(part.startOffset), end_time = nn(part.endOffset) }
+      end
+    end
+    local function falsy(v) return v == nil or v == false or v == 0 or v == '' end
+    for idx = 1, #chapters - 1 do
+      local last_c = idx == 1 and { end_time = 0 } or chapters[idx - 1]
+      local current_c, next_c = chapters[idx], chapters[idx + 1]
+      if falsy(current_c.end_time) then current_c.end_time = next_c.start_time end
+      if falsy(current_c.start_time) then current_c.start_time = last_c.end_time end
+      if current_c.title == nil or current_c.start_time == nil or current_c.end_time == nil then
+        mmrl.warn('Chapter ' .. (idx - 1) .. ' contains broken data. Not extracting chapters')
+        return
+      end
+    end
+    if #chapters > 0 then
+      local last = chapters[#chapters]
+      if falsy(last.end_time) then last.end_time = info.duration end
+      info.chapters = chapters
+    end
+  end
+
+  local function extract_video_object(e)
+    local author = nn(e.author)
+    local thumbnails = {}
+    for _, key in ipairs({ 'thumbnailUrl', 'thumbnailURL', 'thumbnail_url' }) do
+      local v = nn(e[key])
+      local candidates = { v }
+      if is_list(v) then
+        for _, x in ipairs(v) do candidates[#candidates + 1] = x end
+      elseif is_dict(v) then
+        for _, k in ipairs(mmrl.keys(v)) do candidates[#candidates + 1] = v[k] end
+      end
+      for _, c in ipairs(candidates) do
+        if type(c) == 'string' then
+          local u = mmrl.html_unescape(c)
+          if u:sub(1, 2) == '//' then u = 'https:' .. u end
+          u = mmrl.url_or_none(u)
+          if u then thumbnails[#thumbnails + 1] = { url = u } end
+        end
+      end
+    end
+    local keywords = nn(e.keywords)
+    local tags
+    if type(keywords) == 'string' then
+      tags = {}
+      for t in (keywords .. ','):gmatch('(.-),') do tags[#tags + 1] = t end
+    end
+    local by_artist = nn(e.byArtist)
+    local fields = {
+      url = mmrl.url_or_none(nn(e.contentUrl)),
+      ext = mmrl.mimetype2ext(nn(e.encodingFormat)),
+      title = unescape(nn(e.name)),
+      description = unescape(nn(e.description)),
+      thumbnails = thumbnails,
+      duration = mmrl.parse_duration(nn(e.duration)),
+      timestamp = mmrl.unified_timestamp(nn(e.uploadDate)),
+      uploader = is_dict(author) and nn(author.name) or (type(author) == 'string' and author or nil),
+      artist = is_dict(by_artist) and type(by_artist.name) == 'string' and by_artist.name or nil,
+      filesize = mmrl.int_or_none(mmrl.float_or_none(nn(e.contentSize))),
+      tbr = mmrl.int_or_none(nn(e.bitrate)),
+      width = mmrl.int_or_none(nn(e.width)),
+      height = mmrl.int_or_none(nn(e.height)),
+      view_count = mmrl.int_or_none(nn(e.interactionCount)),
+      tags = tags,
+    }
+    for _, k in ipairs({ 'url', 'ext', 'title', 'description', 'thumbnails', 'duration', 'timestamp', 'uploader',
+      'artist', 'filesize', 'tbr', 'width', 'height', 'view_count', 'tags' }) do
+      info[k] = fields[k]
+    end
+    if is_type(e, 'AudioObject') then
+      info.vcodec = 'none'
+      info.abr = mmrl.int_or_none(nn(e.bitrate))
+    end
+    extract_interaction_statistic(e)
+    extract_chapter_information(e)
+  end
+
+  local function traverse(list, at_top_level)
+    for _, e in ipairs(variadic(list)) do
+      if is_dict(e) then
+        local skip = at_top_level and e['@context'] == nil
+        if not skip and at_top_level then
+          local ks = mmrl.keys(e)
+          if #ks == 2 and e['@context'] ~= nil and e['@graph'] ~= nil then
+            traverse(nn(e['@graph']), false)
+            skip = true
+          end
+        end
+        if not skip and expected_type ~= nil and not is_type(e, expected_type) then skip = true end
+        if not skip then
+          local stop = false
+          local ar = nn(e.aggregateRating)
+          local rating = is_dict(ar) and mmrl.float_or_none(nn(ar.ratingValue)) or nil
+          if rating ~= nil then info.average_rating = rating end
+          local handled_video = false
+          if is_type(e, 'TVEpisode', 'Episode', 'PodcastEpisode') then
+            local episode_name = unescape(nn(e.name))
+            info.episode = episode_name
+            info.episode_number = mmrl.int_or_none(nn(e.episodeNumber))
+            info.description = unescape(nn(e.description))
+            if (info.title == nil or info.title == '') and episode_name and episode_name ~= '' then info.title = episode_name end
+            local season = nn(e.partOfSeason)
+            if is_type(season, 'TVSeason', 'Season', 'CreativeWorkSeason') then
+              info.season = unescape(nn(season.name))
+              info.season_number = mmrl.int_or_none(nn(season.seasonNumber))
+            end
+            local series = nn(e.partOfSeries)
+            if series == nil or series == false or (type(series) == 'table' and next(series) == nil) or series == '' then
+              series = nn(e.partOfTVSeries)
+            end
+            if is_type(series, 'TVSeries', 'Series', 'CreativeWorkSeries') then info.series = unescape(nn(series.name)) end
+          elseif is_type(e, 'Movie') then
+            info.title = unescape(nn(e.name))
+            info.description = unescape(nn(e.description))
+            info.duration = mmrl.parse_duration(nn(e.duration))
+            info.timestamp = mmrl.unified_timestamp(nn(e.dateCreated))
+          elseif is_type(e, 'Article', 'NewsArticle') then
+            info.timestamp = mmrl.parse_iso8601(nn(e.datePublished))
+            info.title = unescape(nn(e.headline))
+            local body = nn(e.articleBody)
+            if body == nil or body == '' or body == false then body = nn(e.description) end
+            info.description = unescape(body)
+            local video, subject = nn(e.video), nn(e.subjectOf)
+            local first_video = is_list(video) and video[1] or nil
+            local first_subject = is_list(subject) and subject[1] or nil
+            if is_type(first_video, 'VideoObject') then
+              extract_video_object(first_video)
+            elseif is_type(first_subject, 'VideoObject') then
+              extract_video_object(first_subject)
+            end
+          elseif is_type(e, 'VideoObject', 'AudioObject') then
+            extract_video_object(e)
+            handled_video = true
+            if expected_type ~= nil then stop = true end
+          end
+          if not handled_video then
+            local video = nn(e.video)
+            if is_type(video, 'VideoObject') then extract_video_object(video) end
+            if expected_type ~= nil then stop = true end
+          end
+          if stop then break end
+        end
+      end
+    end
+  end
+
+  traverse(json_ld, true)
+  return info
+end
+
+-- _search_json_ld: what JSON-LD in the page says about the video. With options.default
+-- set, that is returned when the page says nothing; otherwise yt-dlp's warning (fatal =
+-- false) or error.
+function mmrl.search_json_ld(html, video_id, options)
+  local o = copy(options)
+  local found = mmrl.yield_json_ld(html, video_id, { fatal = o.fatal, default = o.default })
+  local info = mmrl.json_ld(found, video_id, { expected_type = o.expected_type })
+  if next(info) ~= nil then return info end
+  if o.default ~= nil then return o.default end
+  if o.fatal == false then
+    mmrl.warn('unable to extract JSON-LD ', nil, { report = true })
+    return {}
+  end
+  mmrl.fail('Unable to extract JSON-LD', video_id, UNEXPECTED)
+end

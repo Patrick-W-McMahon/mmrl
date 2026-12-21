@@ -365,6 +365,54 @@ std::string entry_adapter(const std::string &url, const mmrl_instance &instance)
     return std::string();
 }
 
+/* The start of yt-dlp's process_video_result for chapters: a chapter at 0 when the first starts later, each
+   chapter's missing start and end taken from its neighbours (the last ends at the duration), and
+   "<Untitled Chapter N>" for one with no title. */
+bool py_truthy(const Value *v) {
+    if (!v || v->is_null()) return false;
+    if (v->is_bool()) return v->as_bool();
+    if (v->is_number()) return v->as_double() != 0;
+    if (v->is_string()) return !v->as_string().empty();
+    if (v->is_array()) return !v->items().empty();
+    return true;
+}
+
+void sanitize_chapters(Value &info) {
+    Value *chapters = info.find("chapters");
+    if (!chapters || !chapters->is_array() || chapters->items().empty()) return;
+    auto &list = chapters->items();
+    for (const Value &c : list)
+        if (!c.is_object()) return;
+    if (py_truthy(list.front().find("start_time"))) {
+        Value first = Value::object();
+        first.set("start_time", Value::integer(0));
+        list.insert(list.begin(), std::move(first));
+    }
+    const Value *duration = info.find("duration");
+    const Value end_value = duration ? *duration : Value();
+    for (std::size_t i = 0; i < list.size(); ++i) {
+        Value &current = list[i];
+        const Value *start = current.find("start_time");
+        if (!start || start->is_null()) {
+            Value prev_end = i == 0 ? Value::integer(0) : Value();
+            if (i > 0) {
+                if (const Value *e = list[i - 1].find("end_time")) prev_end = *e;
+            }
+            current.set("start_time", prev_end);
+        }
+        if (!py_truthy(current.find("end_time"))) {
+            Value next_start = end_value;
+            if (i + 1 < list.size()) {
+                const Value *s = list[i + 1].find("start_time");
+                next_start = s ? *s : Value();
+            }
+            current.set("end_time", next_start);
+        }
+        if (!py_truthy(current.find("title")))
+            current.set("title", Value::string("<Untitled Chapter " + std::to_string(i + 1) + ">"));
+    }
+}
+
 /* The key of the adapter named name: its own 'key', or the name capitalized. */
 std::string adapter_key(const std::string &name, const mmrl_instance &instance) {
     for (const auto &a : instance.adapters) {
@@ -446,6 +494,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
             info.set("release_year", Value());
     }
     if (result->kind == MMRL_RESULT_VIDEO) {
+        sanitize_chapters(info);
         const Value *found = info.find("title");
         const Value title = found ? *found : Value(); /* A copy: setting fulltitle can move the members. */
         info.set("fulltitle", title);

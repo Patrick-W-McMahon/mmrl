@@ -597,6 +597,23 @@ Known differences from yt-dlp:
 - The default folder is `~/.cache/mmrl` (under `$XDG_CACHE_HOME` when set), and files are marked `mmrl_version`. A file without a version counts as version 0.
 - A folder that does not look like a cache folder is refused with one `Exception:` line and exit status 1, where yt-dlp prints a traceback. A cache file that cannot be written is reported with the system's message for the error.
 
+#### 9s. Vimeo video adapter (done)
+
+- `adapters/vimeo.lua` reads Vimeo videos from player pages, vimeo.com pages and Vimeo's API (the android and web clients, chosen with `--extractor-args "vimeo:client=..."`). It reads progressive, HLS and DASH formats, subtitles, chapters, live events, the original file's download, unlisted links with their hash, rented trailers and showcase pages. It signs in with `--username` and `--password` or `.netrc` (machine `vimeo`), and takes `--video-password` for password-protected videos and showcases. A cached android token is used as yt-dlp uses it.
+- DASH formats marked as protected (`ContentProtection`) stay marked as DRM and are never chosen.
+- New helpers: `mmrl.time`, `merge_dicts`, `qualities`, `smuggle_url` and `unsmuggle_url`, `b64encode` and `b64decode`, `jwt_decode_hs256`, and the JSON-LD helpers `yield_json_ld`, `json_ld` and `search_json_ld`.
+- The library tidies chapters as yt-dlp's `process_video_result` does: a first chapter at 0 when the list starts later, missing starts and ends filled from the chapters around them or the duration, and `<Untitled Chapter N>` for a chapter without a title.
+- The CLI drops DRM-protected formats from what it prints, as yt-dlp does without `--allow-unplayable-formats`, and a video left with none fails with "This video is DRM protected". A live video that is not downloaded from its start gets the date and time in its title.
+- Checked by replay against yt-dlp 2026.12.12 on 61 Vimeo cases (`tests/fixtures/sites/vimeo.json`). The replay now fixes yt-dlp's clock and runs in UTC. All 328 site cases match.
+
+Known differences from yt-dlp:
+
+- Vimeo embeds found on other pages don't carry the page's address as the referer.
+- The message for a request refused by its TLS fingerprint is not coloured. A `--referer` you give is replaced by the one Vimeo needs.
+- JSON-LD fields that describe a format are left out.
+- mmrl doesn't fetch a new android token itself, as yt-dlp doesn't.
+- Vimeo's on-demand, channel, user, album, group, review, watch-later, likes, VHX, Pro and event pages come in later parts.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

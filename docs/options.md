@@ -383,4 +383,4 @@ This page is written by `tests/tools/gen_options_doc.py`; change the table there
 | `--ignore-dynamic-mpd`, `--no-allow-dynamic-mpd` | Same |  |
 | `--hls-split-discontinuity` | Same |  |
 | `--no-hls-split-discontinuity` | Same |  |
-| `--extractor-args` | Differs | Passed to adapters, which read the arguments of their own sites (SoundCloud's `formats` so far). Arguments for sites mmrl has no adapter for yet do nothing. |
+| `--extractor-args` | Differs | Passed to adapters, which read the arguments of their own sites (SoundCloud's `formats` and Vimeo's `client` so far). Arguments for sites mmrl has no adapter for yet do nothing. |

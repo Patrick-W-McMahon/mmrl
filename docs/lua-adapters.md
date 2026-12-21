@@ -369,6 +369,14 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.join_nonempty(values [, options])` | `join_nonempty(*values)`: `values` is a list, which may have holes where a value is `nil`. Empty text, 0, `false`, `nil`, `mmrl.null` and empty tables are left out. `options` takes `delim` (`"-"`). |
 | `mmrl.format_field(obj, field, template [, options])` | `format_field`: `field` is a key, or a list of keys or key paths tried in turn. `template` takes `%s`, `%d` and `%%`. `options` takes `ignore`, `default` and `func`. |
 | `mmrl.strftime_or_none(timestamp [, format [, default]])` | `strftime_or_none`: a timestamp, or a `"YYYYMMDD"` date, written with `format` (`"%Y%m%d"`), in UTC. |
+| `mmrl.time()` | Python's `time.time()`: seconds since 1970, with a fraction. |
+| `mmrl.merge_dicts(a, b, ...)` | `merge_dicts`: for each key, the first value that is not `nil` or `mmrl.null`; an empty text gives way to a later text. |
+| `mmrl.qualities(ids)` | `qualities`: a function that gives the place of a quality name in `ids`, or -1 for one not there. |
+| `mmrl.smuggle_url(url, data)`, `mmrl.unsmuggle_url(url [, default])` | `smuggle_url` and `unsmuggle_url`: data carried in a URL's `#__youtubedl_smuggle=` fragment. `unsmuggle_url` gives the URL and the data, or `default` when there is none. |
+| `mmrl.b64encode(text)`, `mmrl.b64decode(text [, urlsafe])` | Base64, as Python's `base64.b64encode` and `b64decode` read it: characters outside the alphabet are skipped and padding must be right. |
+| `mmrl.jwt_decode_hs256(jwt)` | `jwt_decode_hs256`: the payload of a JSON Web Token, decoded without checking its signature. |
+| `mmrl.yield_json_ld(html, video_id [, options])` | `_yield_json_ld`: each JSON-LD object in the page's `<script type="application/ld+json">` tags. `options` takes `fatal` and `default`. |
+| `mmrl.json_ld(objects, video_id [, options])`, `mmrl.search_json_ld(html, video_id [, options])` | `_json_ld` and `_search_json_ld`: what the JSON-LD says about the video, with yt-dlp's field names. `options` takes `expected_type`, `fatal` and `default`. Fields such as `url`, `ext`, `filesize`, `tbr`, `width` and `height` describe a format, so an adapter keeps only those it can use. |
 | `mmrl.urllib.urlsplit(url [, scheme [, allow_fragments]])`, `urlparse` | Python's `urllib.parse.urlsplit` and `urlparse`, as a table with `scheme`, `netloc`, `path`, (`params`,) `query` and `fragment`. A bad bracketed host raises Python's error. |
 | `mmrl.urllib.urlunsplit(parts)`, `urlunparse`, `urljoin(base, url [, allow_fragments])` | The same functions, taking the tables above. |
 | `mmrl.urllib.quote(text [, safe])`, `quote_plus`, `unquote`, `unquote_plus` | The same functions, with UTF-8 and `errors="replace"`. |
@@ -380,7 +388,7 @@ local data = mmrl.search_json([[window\.__INITIAL_STATE__\s*=]], page, "initial 
 local views = mmrl.parse_count(mmrl.html_search_regex([[<div class="views">([^<]+)</div>]], page, "views", { fatal = false }))
 ```
 
-The helpers are checked against yt-dlp 2026.12.12 on 6,165 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`), and the URL helpers on 2,110 against Python 3.13 and yt-dlp (`tests/tools/gen_url_vectors.py`). All match. Where they differ:
+The helpers are checked against yt-dlp 2026.12.12 on 6,229 cases, handwritten and generated (`tests/tools/gen_helper_vectors.py`): values, warnings and errors. The element helpers are checked on 1,217 more (`tests/tools/gen_element_vectors.py`), and the URL helpers on 2,110 against Python 3.13 and yt-dlp (`tests/tools/gen_url_vectors.py`). All match. Where they differ:
 
 - A fatal helper that finds nothing ends discovery with yt-dlp's note asking for a bug report, which points to mmrl's issue tracker in place of yt-dlp's.
 - When `search_json` finds text it cannot read, its warning ends "Failed to parse JSON: " and mmrl's own reason, not Python's.

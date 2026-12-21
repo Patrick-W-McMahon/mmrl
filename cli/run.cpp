@@ -142,6 +142,19 @@ bool truthy(const Value *v) {
     return false;
 }
 
+/* Removes the DRM-protected formats from info's "formats", as yt-dlp's process_video_result does. */
+void drop_drm_formats(Value &info) {
+    const Value *formats = info.find("formats");
+    if (!formats || !formats->is_array()) return;
+    Value kept = Value::array();
+    for (const Value &f : formats->items()) {
+        const Value *drm = f.is_object() ? f.find("has_drm") : nullptr;
+        if (drm && drm->type() == Value::Type::Bool && drm->as_bool()) continue;
+        kept.push(f);
+    }
+    info.set("formats", std::move(kept));
+}
+
 bool present(const Value *v) { return v && !v->is_null(); }
 
 std::string str_of(const Value *v, const std::string &fallback = "") {
@@ -2199,16 +2212,27 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         retcode_ = saved;
     }
     const mmrl_result &result = checked ? *checked : extracted;
-    if (mmrl_result_media_count(&result) == 0) {
+    /* yt-dlp drops DRM-protected formats here (MMRL has no --allow-unplayable-formats), and a video
+       left with none is "DRM protected". */
+    std::size_t usable = 0;
+    bool any_drm = false;
+    for (std::size_t i = 0, n = mmrl_result_media_count(&result); i < n; ++i) {
+        const mmrl_media *m = mmrl_result_media(&result, i);
+        if (m && m->has_drm) any_drm = true;
+        else ++usable;
+    }
+    if (usable == 0) {
         /* raise_no_formats: an error, or with --ignore-no-formats-error a warning. */
+        const std::string why = any_drm ? "This video is DRM protected" : "No video formats found!";
         if (!flag("ignore_no_formats_error")) {
             const Value raw = result_info_json(result);
             const char *adapter = mmrl_result_adapter(&result);
+            /* A DRM error is an expected one, so it has no bug-report note. */
             report_error("[" + str_of(raw.find("extractor"), adapter ? adapter : "generic") + "] " +
-                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": No video formats found!" + report_note());
+                         python_str(raw.find("id") ? *raw.find("id") : Value()) + ": " + why + (any_drm ? std::string() : report_note()));
             return std::nullopt;
         }
-        report_warning("No video formats found!");
+        report_warning(why);
     } else if (flag("verbose")) {
         /* sort_formats: yt-dlp's FormatSorter prints its order when it is made. */
         SortOptions sort;
@@ -2231,8 +2255,31 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         extra.set("playlist_index", Value());
     }
     Value info = chain(result_info_json(result), extra);
+    if (any_drm) drop_drm_formats(info);
     /* yt-dlp sets info_dict['formats'] before the filters, so a video without formats prints "formats": []. */
-    if (mmrl_result_media_count(&result) == 0 && !info.find("formats")) info.set("formats", Value::array());
+    if (usable == 0 && !info.find("formats")) info.set("formats", Value::array());
+    /* A live video that isn't downloaded from its start gets the time in its title. */
+    std::string live_stamp;
+    const Value *live_status = info.find("live_status");
+    const bool is_live = live_status && live_status->is_string() ? live_status->as_string() == "is_live" : truthy(info.find("is_live"));
+    if (is_live && !flag("live_from_start")) {
+        const std::time_t t = static_cast<std::time_t>(ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr)));
+        std::tm tm{};
+#ifdef _WIN32
+        localtime_s(&tm, &t);
+#else
+        localtime_r(&t, &tm);
+#endif
+        char stamp[32];
+        std::strftime(stamp, sizeof stamp, "%Y-%m-%d %H:%M", &tm);
+        live_stamp = stamp;
+    }
+    const auto add_live_stamp = [&live_stamp](Value &v) {
+        if (live_stamp.empty()) return;
+        const Value *title = v.find("title");
+        v.set("title", Value::string((title && title->is_string() ? title->as_string() : python_str(title ? *title : Value())) + " " + live_stamp));
+    };
+    add_live_stamp(info);
     run_metadata("pre_process", info, false);
     forceprint("pre_process", info);
     exec_preprocess("pre_process", info, pending);
@@ -2256,6 +2303,7 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
             Value formats;
             if (read_json(json, formats)) listed.set("formats", std::move(formats));
             mmrl_free_string(json);
+            if (any_drm) drop_drm_formats(listed);
         }
         list_table(id, "formats", render_formats_table(listed, list_style()));
     }
@@ -2294,12 +2342,19 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
     }
     SelectionPtr selection(raw);
     Value final_info;
-    if (!read_json(selection->json, final_info) || !final_info.is_object()) final_info = info;
+    if (!read_json(selection->json, final_info) || !final_info.is_object()) {
+        final_info = info;
+    } else {
+        add_live_stamp(final_info);
+        if (any_drm) drop_drm_formats(final_info);
+    }
     add_extra_info(final_info, extra);
     /* yt-dlp keeps one epoch for a video once a template has used it. */
     const long long epoch = ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr));
     if (!final_info.find("epoch")) final_info.set("epoch", Value::integer(epoch));
     for (auto &d : selection->downloads) {
+        add_live_stamp(d.info);
+        if (any_drm) drop_drm_formats(d.info);
         add_extra_info(d.info, extra);
         if (!d.info.find("epoch")) d.info.set("epoch", Value::integer(epoch));
     }

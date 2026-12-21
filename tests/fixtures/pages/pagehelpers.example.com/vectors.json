@@ -54877,6 +54877,1023 @@ null,
 5
 ],
 "value": null
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{
+"default": {}
+}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"<p>none</p>",
+"v",
+{
+"default": {}
+}
+],
+"value": {}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"<p>none</p>",
+"v",
+{
+"fatal": false
+}
+],
+"value": {},
+"warnings": [
+"unable to extract JSON-LD "
+]
+},
+{
+"fn": "search_json_ld",
+"args": [
+"<p>none</p>",
+"v",
+{}
+],
+"error": "Unable to extract JSON-LD"
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": [\"AudioObject\", \"Thing\"], \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"vcodec": "none",
+"abr": 800,
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@type\": \"VideoObject\", \"name\": \"no context\"}</script>y",
+"v",
+{
+"default": {}
+}
+],
+"value": {}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}, {\"@type\": \"Movie\", \"name\": \"M\"}]}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "M",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Movie\", \"name\": \"M\", \"duration\": \"PT2H\", \"dateCreated\": \"2020-05-06\"}]}</script>y",
+"v",
+{}
+],
+"value": {
+"title": "M",
+"duration": 7200,
+"timestamp": 1588723200
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">[{\"@context\": \"https://schema.org\", \"@type\": \"TVEpisode\", \"name\": \"Ep\", \"episodeNumber\": \"3\", \"description\": \"d\", \"partOfSeason\": {\"@type\": \"TVSeason\", \"name\": \"S1\", \"seasonNumber\": 1}, \"partOfTVSeries\": {\"@type\": \"TVSeries\", \"name\": \"Show\"}}]</script>y",
+"v",
+{}
+],
+"value": {
+"episode": "Ep",
+"episode_number": 3,
+"description": "d",
+"title": "Ep",
+"season": "S1",
+"season_number": 1,
+"series": "Show"
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"H\", \"datePublished\": \"2021-02-03T04:05:06+01:00\", \"articleBody\": \"Body\", \"video\": [{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}]}</script>y",
+"v",
+{}
+],
+"value": {
+"timestamp": 1704164645,
+"title": "A & B",
+"description": "Desc <b>",
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"H\", \"description\": \"D\", \"subjectOf\": [{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}]}</script>y",
+"v",
+{}
+],
+"value": {
+"timestamp": 1704164645,
+"title": "A & B",
+"description": "Desc <b>",
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"video\": {\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}}</script>y",
+"v",
+{}
+],
+"value": {
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"x\"}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{
+"expected_type": "VideoObject"
+}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Movie\", \"name\": \"first\"}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Movie\", \"name\": \"second\"}</script>y",
+"v",
+{
+"expected_type": "Movie"
+}
+],
+"value": {
+"title": "first"
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}, \"hasPart\": [{\"@type\": \"Clip\", \"name\": \"One\", \"startOffset\": 0, \"endOffset\": 10}, {\"@type\": \"Clip\", \"name\": \"Two\", \"startOffset\": 10}, {\"@type\": \"Clip\", \"name\": \"Three\", \"startOffset\": 50}]}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5,
+"chapters": [
+{
+"title": "One",
+"start_time": 0,
+"end_time": 10
+},
+{
+"title": "Two",
+"start_time": 10,
+"end_time": 50
+},
+{
+"title": "Three",
+"start_time": 50,
+"end_time": 90
+}
+]
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}, \"hasPart\": [{\"@type\": \"Clip\", \"startOffset\": 0, \"endOffset\": 10}, {\"@type\": \"Clip\", \"name\": \"Two\", \"startOffset\": 10}]}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+},
+"warnings": [
+"Chapter 0 contains broken data. Not extracting chapters"
+]
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}, \"hasPart\": {\"@type\": \"Clip\", \"name\": \"Only\", \"startOffset\": 5}}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5,
+"chapters": [
+{
+"title": "Only",
+"start_time": 5,
+"end_time": 90
+}
+]
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"x\", \"@type\": \"VideoObject\", \"name\": \"a\tb\tc\"}</script>y",
+"v",
+{}
+],
+"value": {
+"title": "a\tb\tc",
+"thumbnails": []
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{broken json}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{}
+],
+"error": "Failed to parse JSON"
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type='application/ld+json'>{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script TYPE=application/ld+json data-x=\"1\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"A &amp; B\", \"description\": \"Desc &lt;b&gt;\", \"thumbnailUrl\": [\"https://i.example/1.jpg\", \"//i.example/2.jpg\", \"nope\", 7], \"duration\": \"PT1M30S\", \"uploadDate\": \"2024-01-02T03:04:05Z\", \"author\": {\"name\": \"Ann\"}, \"contentUrl\": \"https://v.example/a.mp4\", \"encodingFormat\": \"video/mp4\", \"width\": \"1280\", \"height\": 720, \"contentSize\": \"1000.5\", \"bitrate\": \"800\", \"interactionCount\": \"12\", \"keywords\": \"a,b, c\", \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": {\"@type\": \"http://schema.org/WatchAction\"}, \"userInteractionCount\": \"1,234\"}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 5}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"https://schema.org/LikeAction\", \"userInteractionCount\": 9}, {\"@type\": \"InteractionCounter\", \"interactionType\": \"CommentAction\", \"userInteractionCount\": \"x\"}, {\"@type\": \"Other\", \"interactionType\": \"DislikeAction\", \"userInteractionCount\": 3}], \"aggregateRating\": {\"ratingValue\": \"4.5\"}}</script>y",
+"v",
+{}
+],
+"value": {
+"average_rating": 4.5,
+"url": "https://v.example/a.mp4",
+"ext": "mp4",
+"title": "A & B",
+"description": "Desc <b>",
+"thumbnails": [
+{
+"url": "https://i.example/1.jpg"
+},
+{
+"url": "https://i.example/2.jpg"
+}
+],
+"duration": 90,
+"timestamp": 1704164645,
+"uploader": "Ann",
+"filesize": 1000,
+"tbr": 800,
+"width": 1280,
+"height": 720,
+"view_count": 12,
+"tags": [
+"a",
+"b",
+" c"
+],
+"like_count": 5
+}
+},
+{
+"fn": "search_json_ld",
+"args": [
+"x<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"author\": \"Plain\", \"byArtist\": {\"name\": \"Art\"}, \"thumbnailUrl\": {\"a\": \"https://i.example/x.png\"}, \"thumbnail_url\": \"https://i.example/y.png\", \"keywords\": [\"not\", \"text\"]}</script>y",
+"v",
+{}
+],
+"value": {
+"thumbnails": [
+{
+"url": "https://i.example/x.png"
+},
+{
+"url": "https://i.example/y.png"
+}
+],
+"uploader": "Plain",
+"artist": "Art"
+}
+},
+{
+"fn": "merge_dicts",
+"args": [
+[
+{
+"a": 1,
+"b": null
+},
+{
+"a": 2,
+"b": 3,
+"c": ""
+},
+{
+"c": "x",
+"d": ""
+}
+]
+],
+"value": {
+"a": 1,
+"b": 3,
+"c": "x",
+"d": ""
+}
+},
+{
+"fn": "merge_dicts",
+"args": [
+[
+{
+"t": ""
+},
+{
+"t": ""
+},
+{
+"t": "z"
+}
+]
+],
+"value": {
+"t": "z"
+}
+},
+{
+"fn": "merge_dicts",
+"args": [
+[
+{},
+{
+"x": [
+1,
+2
+]
+}
+]
+],
+"value": {
+"x": [
+1,
+2
+]
+}
+},
+{
+"fn": "smuggle_url",
+"args": [
+"https://player.vimeo.com/player/42",
+{
+"force_feature_id": true
+}
+],
+"value": "https://player.vimeo.com/player/42#__youtubedl_smuggle=%7B%22force_feature_id%22%3A+true%7D"
+},
+{
+"fn": "smuggle_url",
+"args": [
+"https://vimeo.com/1#__youtubedl_smuggle=%7B%22referer%22%3A+%22https%3A%2F%2Fa.example%2F%22%7D",
+{
+"x": "y z"
+}
+],
+"value": "https://vimeo.com/1#__youtubedl_smuggle=%7B%22referer%22%3A+%22https%3A%2F%2Fa.example%2F%22%2C+%22x%22%3A+%22y+z%22%7D"
+},
+{
+"fn": "smuggle_url",
+"args": [
+"https://e.example/a?b=c&d=e",
+{
+"referer": "https://w.example/p?q=1#f"
+}
+],
+"value": "https://e.example/a?b=c&d=e#__youtubedl_smuggle=%7B%22referer%22%3A+%22https%3A%2F%2Fw.example%2Fp%3Fq%3D1%23f%22%7D"
+},
+{
+"fn": "unsmuggle_url",
+"args": [
+"https://vimeo.com/1",
+null
+],
+"values": [
+"https://vimeo.com/1",
+null
+]
+},
+{
+"fn": "unsmuggle_url",
+"args": [
+"https://vimeo.com/1#__youtubedl_smuggle=%7B%22referer%22%3A+%22https%3A%2F%2Fa.example%2F%22%7D",
+{}
+],
+"values": [
+"https://vimeo.com/1",
+{
+"referer": "https://a.example/"
+}
+]
+},
+{
+"fn": "unsmuggle_url",
+"args": [
+"https://vimeo.com/1#x#__youtubedl_smuggle=%7B%22a%22%3A+1%7D",
+{}
+],
+"values": [
+"https://vimeo.com/1#x",
+{
+"a": 1
+}
+]
+},
+{
+"fn": "b64encode",
+"args": [
+""
+],
+"value": ""
+},
+{
+"fn": "b64encode",
+"args": [
+"a"
+],
+"value": "YQ=="
+},
+{
+"fn": "b64encode",
+"args": [
+"ab"
+],
+"value": "YWI="
+},
+{
+"fn": "b64encode",
+"args": [
+"abc"
+],
+"value": "YWJj"
+},
+{
+"fn": "b64encode",
+"args": [
+"abcd"
+],
+"value": "YWJjZA=="
+},
+{
+"fn": "b64encode",
+"args": [
+"pässwörd"
+],
+"value": "cMOkc3N3w7ZyZA=="
+},
+{
+"fn": "b64encode",
+"args": [
+"secret password!"
+],
+"value": "c2VjcmV0IHBhc3N3b3JkIQ=="
+},
+{
+"fn": "b64decode",
+"args": [
+"YWJj"
+],
+"value": "616263"
+},
+{
+"fn": "b64decode",
+"args": [
+"YWI="
+],
+"value": "6162"
+},
+{
+"fn": "b64decode",
+"args": [
+"YWI"
+],
+"raises": true
+},
+{
+"fn": "b64decode",
+"args": [
+"YQ=="
+],
+"value": "61"
+},
+{
+"fn": "b64decode",
+"args": [
+"Y W\nJj"
+],
+"value": "616263"
+},
+{
+"fn": "b64decode",
+"args": [
+"YWJjZA==extra"
+],
+"raises": true
+},
+{
+"fn": "b64decode",
+"args": [
+"YWJjZA"
+],
+"raises": true
+},
+{
+"fn": "b64decode",
+"args": [
+"_-8=",
+true
+],
+"value": "ffef"
+},
+{
+"fn": "b64decode",
+"args": [
+"YQ==="
+],
+"value": "61"
+},
+{
+"fn": "b64decode",
+"args": [
+"Y"
+],
+"raises": true
+},
+{
+"fn": "b64decode",
+"args": [
+""
+],
+"value": ""
+},
+{
+"fn": "b64decode",
+"args": [
+"YWJjZA==YQ=="
+],
+"value": "616263640610"
+},
+{
+"fn": "b64decode",
+"args": [
+"YWI=YWJj"
+],
+"raises": true
+},
+{
+"fn": "b64decode",
+"args": [
+"YQ=x"
+],
+"raises": true
+},
+{
+"fn": "b64decode",
+"args": [
+"Y=Q=="
+],
+"value": "61"
+},
+{
+"fn": "b64decode",
+"args": [
+"=YQ=="
+],
+"value": "61"
+},
+{
+"fn": "b64decode",
+"args": [
+"YQ=Q="
+],
+"value": "6104"
+},
+{
+"fn": "jwt_decode_hs256",
+"args": [
+"eyJhbGciOiAiSFMyNTYifQ.eyJleHAiOiA0MTAyNDQ0ODAwLCAidXNlciI6ICJcdTAwZmMifQ.sig"
+],
+"value": {
+"exp": 4102444800,
+"user": "ü"
+}
+},
+{
+"fn": "jwt_decode_hs256",
+"args": [
+"eyJhbGciOiAiSFMyNTYifQ.eyJleHAiOiAxfQ.sig"
+],
+"value": {
+"exp": 1
+}
+},
+{
+"fn": "jwt_decode_hs256",
+"args": [
+"a.b"
+],
+"raises": true
+},
+{
+"fn": "jwt_decode_hs256",
+"args": [
+"only"
+],
+"raises": true
+},
+{
+"fn": "qualities",
+"args": [
+[
+"low",
+"medium",
+"high"
+],
+"high"
+],
+"value": 2
+},
+{
+"fn": "qualities",
+"args": [
+[
+"low",
+"medium",
+"high"
+],
+"ultra"
+],
+"value": -1
+},
+{
+"fn": "qualities",
+"args": [
+[
+"a",
+"b",
+"a"
+],
+"a"
+],
+"value": 0
+},
+{
+"fn": "qualities",
+"args": [
+[
+"low"
+],
+null
+],
+"value": -1
 }
 ]
 }

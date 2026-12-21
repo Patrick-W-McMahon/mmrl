@@ -7,6 +7,8 @@ same on every run. Run with the Python and yt-dlp mmrl is checked against:
 
     python -I tests/tools/gen_helper_vectors.py > tests/fixtures/pages/pagehelpers.example.com/vectors.json
 """
+import base64
+import binascii
 import datetime as dt
 import json
 import math
@@ -23,7 +25,12 @@ from yt_dlp.utils import (
     determine_ext,
     float_or_none,
     js_to_json,
+    jwt_decode_hs256,
+    merge_dicts,
     mimetype2ext,
+    qualities,
+    smuggle_url,
+    unsmuggle_url,
     int_or_none,
     parse_count,
     parse_duration,
@@ -119,11 +126,28 @@ def call(fn, args):
         return ie._html_search_meta(name, args[1], args[2], **kw)
     if fn == 'search_json':
         return ie._search_json(args[0], args[1], args[2], video_id, **kw)
+    if fn == 'search_json_ld':
+        return ie._search_json_ld(args[0], args[1], **kw)
+    if fn == 'merge_dicts':
+        return merge_dicts(*args[0])
+    if fn == 'smuggle_url':
+        return smuggle_url(args[0], args[1])
+    if fn == 'unsmuggle_url':
+        return unsmuggle_url(args[0], args[1])
+    if fn == 'b64encode':
+        return base64.b64encode(args[0].encode()).decode()
+    if fn == 'b64decode':
+        decode = base64.urlsafe_b64decode if len(args) > 1 and args[1] else base64.b64decode
+        return decode(args[0]).hex()
+    if fn == 'jwt_decode_hs256':
+        return jwt_decode_hs256(args[0])
+    if fn == 'qualities':
+        return qualities(args[0])(args[1])
     raise KeyError(fn)
 
 
 IE_FUNCTIONS = {
-    'search_regex', 'html_search_regex', 'og_search_property', 'og_search_title', 'og_search_description',
+    'search_json_ld', 'search_regex', 'html_search_regex', 'og_search_property', 'og_search_title', 'og_search_description',
     'og_search_thumbnail', 'og_search_url', 'og_search_video_url', 'html_extract_title', 'html_search_meta',
     'search_json',
 }
@@ -147,7 +171,7 @@ def record(fn, *args):
         value = call(fn, list(args))
     except ExtractorError as e:
         case['error'] = e.orig_msg
-    except (ValueError, TypeError, OverflowError, AttributeError, IndexError, StopIteration, RuntimeError,
+    except (binascii.Error, ValueError, TypeError, OverflowError, AttributeError, IndexError, StopIteration, RuntimeError,
             ZeroDivisionError):
         case['raises'] = True
     else:
@@ -457,6 +481,93 @@ def js_cases(out, rng):
     out.append(record('mimetype2ext', 5))
 
 
+def ld(*objs, attrs='type="application/ld+json"'):
+    return 'x' + ''.join('<script %s>%s</script>' % (attrs, json.dumps(o) if not isinstance(o, str) else o) for o in objs) + 'y'
+
+
+def json_ld_cases(out):
+    C = 'https://schema.org'
+    video = {'@context': C, '@type': 'VideoObject', 'name': 'A &amp; B', 'description': 'Desc &lt;b&gt;',
+             'thumbnailUrl': ['https://i.example/1.jpg', '//i.example/2.jpg', 'nope', 7],
+             'duration': 'PT1M30S', 'uploadDate': '2024-01-02T03:04:05Z', 'author': {'name': 'Ann'},
+             'contentUrl': 'https://v.example/a.mp4', 'encodingFormat': 'video/mp4', 'width': '1280', 'height': 720,
+             'contentSize': '1000.5', 'bitrate': '800', 'interactionCount': '12', 'keywords': 'a,b, c',
+             'interactionStatistic': [
+                 {'@type': 'InteractionCounter', 'interactionType': {'@type': 'http://schema.org/WatchAction'}, 'userInteractionCount': '1,234'},
+                 {'@type': 'InteractionCounter', 'interactionType': 'https://schema.org/LikeAction', 'userInteractionCount': 5},
+                 {'@type': 'InteractionCounter', 'interactionType': 'https://schema.org/LikeAction', 'userInteractionCount': 9},
+                 {'@type': 'InteractionCounter', 'interactionType': 'CommentAction', 'userInteractionCount': 'x'},
+                 {'@type': 'Other', 'interactionType': 'DislikeAction', 'userInteractionCount': 3},
+             ],
+             'aggregateRating': {'ratingValue': '4.5'}}
+    for args in [
+        (ld(video), 'v', {}),
+        (ld(video), 'v', {'default': {}}),
+        ('<p>none</p>', 'v', {'default': {}}),
+        ('<p>none</p>', 'v', {'fatal': False}),
+        ('<p>none</p>', 'v', {}),
+        (ld(dict(video, **{'@type': ['AudioObject', 'Thing']})), 'v', {}),
+        (ld({'@type': 'VideoObject', 'name': 'no context'}), 'v', {'default': {}}),
+        (ld({'@context': C, '@graph': [video, {'@type': 'Movie', 'name': 'M'}]}), 'v', {}),
+        (ld({'@context': C, '@graph': [{'@type': 'Movie', 'name': 'M', 'duration': 'PT2H', 'dateCreated': '2020-05-06'}]}), 'v', {}),
+        (ld([{'@context': C, '@type': 'TVEpisode', 'name': 'Ep', 'episodeNumber': '3', 'description': 'd',
+              'partOfSeason': {'@type': 'TVSeason', 'name': 'S1', 'seasonNumber': 1},
+              'partOfTVSeries': {'@type': 'TVSeries', 'name': 'Show'}}]), 'v', {}),
+        (ld({'@context': C, '@type': 'NewsArticle', 'headline': 'H', 'datePublished': '2021-02-03T04:05:06+01:00',
+             'articleBody': 'Body', 'video': [video]}), 'v', {}),
+        (ld({'@context': C, '@type': 'Article', 'headline': 'H', 'description': 'D', 'subjectOf': [video]}), 'v', {}),
+        (ld({'@context': C, '@type': 'WebPage', 'video': video}), 'v', {}),
+        (ld({'@context': C, '@type': 'WebPage', 'name': 'x'}, video), 'v', {'expected_type': 'VideoObject'}),
+        (ld({'@context': C, '@type': 'Movie', 'name': 'first'}, {'@context': C, '@type': 'Movie', 'name': 'second'}), 'v', {'expected_type': 'Movie'}),
+        (ld(dict(video, hasPart=[{'@type': 'Clip', 'name': 'One', 'startOffset': 0, 'endOffset': 10},
+                                  {'@type': 'Clip', 'name': 'Two', 'startOffset': 10},
+                                  {'@type': 'Clip', 'name': 'Three', 'startOffset': 50}])), 'v', {}),
+        (ld(dict(video, hasPart=[{'@type': 'Clip', 'startOffset': 0, 'endOffset': 10},
+                                  {'@type': 'Clip', 'name': 'Two', 'startOffset': 10}])), 'v', {}),
+        (ld(dict(video, hasPart={'@type': 'Clip', 'name': 'Only', 'startOffset': 5})), 'v', {}),
+        (ld('{"@context": "x", "@type": "VideoObject", "name": "a\tb	c"}'), 'v', {}),
+        (ld('{broken json}', video), 'v', {}),
+        (ld(video, attrs="type='application/ld+json'"), 'v', {}),
+        (ld(video, attrs='TYPE=application/ld+json data-x="1"'), 'v', {}),
+        (ld({'@context': C, '@type': 'VideoObject', 'author': 'Plain', 'byArtist': {'name': 'Art'},
+             'thumbnailUrl': {'a': 'https://i.example/x.png'}, 'thumbnail_url': 'https://i.example/y.png',
+             'keywords': ['not', 'text']}), 'v', {}),
+    ]:
+        out.append(record('search_json_ld', *args))
+    for dicts in [
+        [{'a': 1, 'b': None}, {'a': 2, 'b': 3, 'c': ''}, {'c': 'x', 'd': ''}],
+        [{'t': ''}, {'t': ''}, {'t': 'z'}],
+        [{}, {'x': [1, 2]}],
+    ]:
+        out.append(record('merge_dicts', dicts))
+    for args in [
+        ('https://player.vimeo.com/player/42', {'force_feature_id': True}),
+        ('https://vimeo.com/1#__youtubedl_smuggle=%7B%22referer%22%3A+%22https%3A%2F%2Fa.example%2F%22%7D', {'x': 'y z'}),
+        ('https://e.example/a?b=c&d=e', {'referer': 'https://w.example/p?q=1#f'}),
+    ]:
+        out.append(record('smuggle_url', *args))
+    for args in [
+        ('https://vimeo.com/1', None),
+        ('https://vimeo.com/1#__youtubedl_smuggle=%7B%22referer%22%3A+%22https%3A%2F%2Fa.example%2F%22%7D', {}),
+        ('https://vimeo.com/1#x#__youtubedl_smuggle=%7B%22a%22%3A+1%7D', {}),
+    ]:
+        out.append(record('unsmuggle_url', *args))
+    for text in ['', 'a', 'ab', 'abc', 'abcd', 'pässwörd', 'secret password!']:
+        out.append(record('b64encode', text))
+    for args in [('YWJj',), ('YWI=',), ('YWI',), ('YQ==',), ('Y W\nJj',), ('YWJjZA==extra',), ('YWJjZA',),
+                 ('_-8=', True), ('YQ===',), ('Y',), ('',), ('YWJjZA==YQ==',), ('YWI=YWJj',),
+                 ('YQ=x',), ('Y=Q==',), ('=YQ==',), ('YQ=Q=',)]:
+        out.append(record('b64decode', *args))
+    def jwt(payload):
+        enc = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip('=')
+        return '%s.%s.sig' % (enc({'alg': 'HS256'}), enc(payload))
+    for token in [jwt({'exp': 4102444800, 'user': 'ü'}), jwt({'exp': 1}), 'a.b', 'only']:
+        out.append(record('jwt_decode_hs256', token))
+    for args in [(['low', 'medium', 'high'], 'high'), (['low', 'medium', 'high'], 'ultra'), (['a', 'b', 'a'], 'a'),
+                 (['low'], None)]:
+        out.append(record('qualities', *args))
+
+
 def main():
     rng = random.Random(20261220)
     out = []
@@ -465,6 +576,7 @@ def main():
     date_cases(out, rng)
     page_cases(out, rng)
     js_cases(out, rng)
+    json_ld_cases(out)
     json.dump({'python': '%d.%d' % sys.version_info[:2], 'cases': out}, sys.stdout, ensure_ascii=False, indent=0)
     sys.stdout.write('\n')
 

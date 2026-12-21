@@ -72,6 +72,16 @@ def urlopen(self, req):
     raise HTTPError(resp)
 
 YoutubeDL.urlopen = urlopen
+
+# A live title gets the current time; site_test.cpp's clock reads 1700000000 in UTC.
+import datetime as _dt, types as _types
+_ydl_module = sys.modules['yt_dlp.YoutubeDL']
+class _FixedNow(_dt.datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return _dt.datetime.fromtimestamp(1700000000, _dt.timezone.utc).replace(tzinfo=None)
+_ydl_module.dt = _types.SimpleNamespace(**{k: getattr(_dt, k) for k in dir(_dt) if not k.startswith('__')})
+_ydl_module.dt.datetime = _FixedNow
 code = 0
 try:
     cache = ['--cache-dir', case['__cache_dir']] if '__cache_dir' in case else []

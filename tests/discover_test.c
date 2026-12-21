@@ -700,8 +700,9 @@ static void test_info_model(void) {
         CHECK(json_has(result, "{\"id\": \"42\", \"title\": \"Catalog video 42\""));
         CHECK(json_has(result, "\"description\": \"Line one.\\nLine two.\""));
         CHECK(json_has(result, "\"tags\": [\"cats\", \"tests\"]"));
+        /* The last chapter ends with the video, as yt-dlp's process_video_result fills it. */
         CHECK(json_has(result, "\"chapters\": [{\"start_time\": 0.0, \"end_time\": 60.0, \"title\": \"Intro\"}, "
-                               "{\"start_time\": 60.0, \"title\": \"Main\"}]"));
+                               "{\"start_time\": 60.0, \"title\": \"Main\", \"end_time\": 3725.5}]"));
         CHECK(json_has(result, "\"subtitles\": {\"de\": [{\"url\": \"https://catalog.example/subs/42.de.vtt\", \"ext\": \"vtt\"}], \"en\": "));
         CHECK(json_has(result, "\"format_id\": \"720p\", \"format_note\": \"720p\", \"url\": \"https://catalog.example/media/42/720.mp4\", "
                                "\"ext\": \"mp4\", \"protocol\": \"https\", \"width\": 1280, \"height\": 720, \"fps\": 30"));

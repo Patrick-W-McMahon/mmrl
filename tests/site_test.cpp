@@ -14,6 +14,8 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -237,6 +239,14 @@ std::string hide_cache_dir(std::string text, const std::string &dir) {
 }  // namespace
 
 int main() {
+    /* Local times, like a live video's title, are read in UTC, as the vectors were made. */
+#ifdef _WIN32
+    _putenv_s("TZ", "UTC");
+    _tzset();
+#else
+    setenv("TZ", "UTC", 1);
+    tzset();
+#endif
     Value doc;
     if (!mmrl::read_json(read_all(MMRL_TEST_FIXTURES "/site_vectors.json"), doc)) {
         std::cerr << "cannot read site_vectors.json\n";
