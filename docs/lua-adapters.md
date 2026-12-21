@@ -102,19 +102,22 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
 | `duration` | Seconds, a number. MMRL adds `duration_string`. |
 | `section_start`, `section_end` | Seconds, a number: the part of the media this video is, such as a clip of a longer stream. MMRL downloads that part with ffmpeg, as yt-dlp does. |
+| `start_time`, `end_time` | Seconds, a number: where the page says to start or stop playing, such as a link's `?t=5m10s`. Shown in JSON only, as in yt-dlp. |
 | `view_count`, `concurrent_view_count`, `like_count`, `dislike_count`, `repost_count`, `comment_count`, `channel_follower_count`, `episode_number` | Whole number |
 | `release_year`, `season_number`, `track_number`, `disc_number` | Whole number up to 10000 |
 | `age_limit` | Whole number, 0 to 120 |
 | `average_rating` | Number, 0 to 100 |
 | `live_status` | `"not_live"`, `"is_live"`, `"is_upcoming"`, `"was_live"` or `"post_live"`. MMRL adds `is_live` and `was_live`. |
+| `channel_is_verified` | `true` or `false` |
 | `is_live`, `was_live` | `true` or `false`, as yt-dlp's fields. Without `live_status`, MMRL works it out from them as yt-dlp does: `is_live` or `was_live` when one is true, `not_live` when both are false. |
 | `availability` | `"private"`, `"premium_only"`, `"subscriber_only"`, `"needs_auth"`, `"unlisted"` or `"public"` |
 | `tags`, `categories`, `cast` | List of text |
 | `artists`, `album_artists`, `composers`, `creators`, `genres` | List of text. As yt-dlp does, MMRL fills each from its one-value field (`artist = "A, B"` gives `artists = {"A", "B"}`) and the other way round, when only one is given. |
-| `thumbnails` | List of `{ url, id, width, height, filesize, preference, http_headers }`; only `url` is required. An `id` is one line of text; when it goes into a file name, its slashes become `_`. `http_headers` are the headers a request for the picture needs, as for a format. MMRL sets `thumbnail` to the best one when it is missing. |
-| `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required |
+| `thumbnails` | List of `{ url, id, width, height, filesize, preference, http_headers }`; only `url` is required. An `id` is one line of text; when it goes into a file name, its slashes become `_`. `http_headers` are the headers a request for the picture needs, as for a format. MMRL sets `thumbnail` to the best one when it is missing. A thumbnail built with `mmrl.ordered()` keeps its fields in that order in JSON; others come out sorted. |
+| `chapters` | List of `{ start_time, end_time, title }` in order; only `start_time` is required. Whole-number times stay integers. A chapter built with `mmrl.ordered()` keeps its fields in that order in JSON; others come out as start_time, end_time, title. |
 | `subtitles`, `automatic_captions` | Language tag to a list of `{ url, ext, name }`; only `url` is required. Languages come out in the table's order as `mmrl.keys` gives it, so build the table with `mmrl.ordered()` to keep the site's order. |
 | `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
+| `_old_archive_ids` | yt-dlp's `_old_archive_ids`: a list of earlier download archive entries for this video, each `"<extractor key in lowercase> <id>"`, such as `"twitchclips 123"`. A video in the archive under one of them counts as downloaded. |
 | `_format_sort_fields` | yt-dlp's `_format_sort_fields`: a list of `-S` items, such as `{ "source" }`, that sort this video's formats after the user's `-S` and before the default order. Numbered format ids follow it too. |
 
 A video without a `title`, or with an empty one, gets yt-dlp's generic title in its JSON, `<adapter> video #<id>` with `:` written as `-`, and `fulltitle` keeps what the adapter gave; a missing title also warns, as yt-dlp does. `mmrl_result_title` still gives `NULL` then. Generic discovery keeps untitled pages untitled.
@@ -134,7 +137,7 @@ Each entry in `media`:
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels. A `height` of 0 is kept, as yt-dlp keeps it for an audio-only rendition. |
 | `bitrate_kbps` | number, optional | Kilobits per second |
-| `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest, `"ism"` for Smooth Streaming. When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
+| `protocol` | string, optional | `"http"` for a plain file, `"hls"` for an M3U8 playlist, `"dash"` for an MPD manifest, `"ism"` for Smooth Streaming, `"mhtml"` for a storyboard (below). When it is missing, MMRL works it out from the extension and `mime_type`, and uses `"http"` otherwise. |
 | `protocol_name` | string, optional | For `protocol` `"http"`: `"http"` or `"https"`, the name yt-dlp shows in `protocol` when the extractor gave one itself. Without it, the name follows the URL's scheme. |
 | `vcodec`, `acodec` | string, optional | Codec names such as `"avc1.64001F"` or `"mp4a.40.2"`, or `"none"` when the stream has no video or no audio |
 | `fps` | number, optional | Frames per second. A float, such as `60.0`, is kept a float in yt-dlp's output, as its m3u8 parser gives it; a whole number given as an integer is written as one. |
@@ -151,9 +154,12 @@ Each entry in `media`:
 | `source_preference` | number, optional | Higher for a better source, such as an original upload over a re-encode |
 | `dynamic_range` | string, optional | `"SDR"`, `"HDR10"`, `"HDR10+"`, `"HDR12"`, `"HLG"` or `"DV"`. Video formats without it count as SDR. |
 | `has_drm` | boolean, optional | `true` for DRM-protected streams. MMRL lists them but never selects them. |
+| `aspect_ratio` | number, optional | Width over height, as the site gives it. Without it, MMRL works it out from `width` and `height`. |
+| `rows`, `columns` | integer, optional | For a storyboard: how many thumbnails each of its images holds, down and across |
+| `ffmpeg_args`, `ffmpeg_args_out` | list, optional | yt-dlp's `downloader_options`: arguments for ffmpeg when it downloads the format, before its input and before its output. Only `{ "-live_start_index", "<whole number>" }` (input) and `{ "-f", "<muxer>" }` (output) are taken, such as `{ "-f", "mp4" }` for an AV1 stream that MPEG-TS cannot hold, so an adapter cannot name a file. |
 | `manifest_url` | string, optional | The manifest the format came from, when `url` points elsewhere |
 | `format_index` | integer, optional | For `"hls"`: download only the part of the playlist after this many `#EXT-X-DISCONTINUITY` tags, counting from 0. `mmrl.m3u8_formats` sets it when the host asks for split playlists. |
-| `fragments` | list, optional | For `"dash"`, `"hls"` and `"ism"`: the pieces to download in order, each `{ url = ... }` or `{ path = ... }` with an optional `duration` in seconds. The manifest helpers fill this in for you. |
+| `fragments` | list, optional | For `"dash"`, `"hls"`, `"ism"` and `"mhtml"`: the pieces to download in order, each `{ url = ... }` or `{ path = ... }` with an optional `duration` in seconds. The manifest helpers fill this in for you. |
 | `fragment_base_url` | string, optional | What fragment `path`s are resolved against. Required when any fragment uses `path`. |
 | `container` | string, optional | yt-dlp's container hint, such as `"mp4_dash"` or `"webm_dash"` |
 | `manifest_stream_number`, `is_dash_periods` | integer, boolean, optional | As yt-dlp's DASH formats have them; `mmrl.mpd_formats` sets both. |
@@ -164,6 +170,8 @@ A video can have `http_headers` too, in the same form: a format with none of its
 These fields feed format sorting, which works like yt-dlp's `-S`. Leave out what the site does not say; MMRL ranks formats by resolution, codecs and bitrates without them.
 
 An `"image"` candidate on an item that also has video or audio is a poster: in JSON it is listed under `thumbnails`, not `formats`.
+
+A storyboard is the exception: an `"image"` candidate with `protocol = "mhtml"` and `fragments`, one `{ url, duration }` for each image of thumbnails, as yt-dlp lists a video's seek previews (`sb0`, `sb1` and so on, with `format_note = "storyboard"`, `ext = "mhtml"`, `width`, `height`, `fps`, `rows` and `columns`). It stays in `formats`. It has no video or audio, so automatic picks pass it by, but `-f sb0` names it.
 
 ### Pages
 
@@ -265,7 +273,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
 | `mmrl.warn(text [, video_id [, options]])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. With `{ report = true }`, the warning ends with the request to report the issue, as yt-dlp's warnings for something an extractor expected to find. With `{ once = true }`, the same warning shows only once in a discovery, as yt-dlp's `only_once`. |
 | `mmrl.keys(t)` | The keys of `t` in order: for a table from `json_decode`, the order of the JSON object, as a Python dict keeps it; then whole-number keys in order, then the other string keys sorted. For walking a decoded object as a yt-dlp extractor walks its dict. |
-| `mmrl.ordered()` | An empty table that keeps its keys in the order they are first set, as a Python dict does: `mmrl.keys`, `mmrl.json_encode` and the result's subtitle languages follow that order. |
+| `mmrl.ordered()` | An empty table that keeps its keys in the order they are first set, as a Python dict does: `mmrl.keys`, `mmrl.json_encode`, the result's subtitle languages and the fields of a thumbnail or chapter follow that order. |
 | `mmrl.json_encode(value)` | Python's `json.dumps(value)` with its defaults: `", "` and `": "` between items, ASCII only. A table from `json_decode` keeps its order and its kind (an empty object stays `{}`); other tables are arrays when their keys are exactly 1 to n, objects otherwise. `mmrl.null` is `null`. |
 | `mmrl.get_cookies(url)` | Cookie name to value for the cookies a request to `url` would send, as yt-dlp's `_get_cookies`: the host's cookies and the ones sites have set. |
 | `mmrl.set_cookie(domain, name, value [, options])` | yt-dlp's `_set_cookie`: a cookie for `domain` (a leading `.` for its subdomains too) that later requests send. `options` takes `path` (`"/"` by default), `secure` and `expire_time`. |

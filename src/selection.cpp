@@ -215,6 +215,11 @@ std::unique_ptr<mmrl_selection> select(mmrl_instance &instance, const mmrl_resul
     std::vector<FormatEntry> sorted = sorted_format_entries(result, sort);
     add_request_fields(instance, result, sorted);
     if (sorted.empty()) throw Error(MMRL_ERR_NO_FORMAT, "no video formats found");
+    /* Each format's fragments, as yt-dlp's info and its chosen formats carry them. */
+    for (FormatEntry &e : sorted) {
+        const MediaCandidate &c = result.candidates[e.candidate];
+        if (c.fragments) e.format.set("fragments", fragments_json(*c.fragments));
+    }
 
     /* yt-dlp's _check_formats: each format is tested once, and a format already tested is not tested again. */
     if (options.check_formats > MMRL_CHECK_FORMATS_NONE) throw Error(MMRL_ERR_INVALID_ARGUMENT, "check_formats is not a mmrl_check_formats value");

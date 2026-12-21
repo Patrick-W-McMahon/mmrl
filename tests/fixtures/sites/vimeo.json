@@ -6497,7 +6497,8 @@
      "url": "https://vimeo.com/user21297594/review/data/76979871/6034ac9244",
      "json": {
       "isLocked": true
-     }
+     },
+     "once": true
     },
     {
      "url": "https://vimeo.com/_next/viewer",
@@ -8396,7 +8397,8 @@
      "json": {
       "error_code": 2204,
       "error": "Password required"
-     }
+     },
+     "once": true
     },
     {
      "url": "https://vimeo.com/event/5116195/password",
@@ -8431,13 +8433,156 @@
        }
       ]
      }
+    },
+    {
+     "url": "https://vimeo.com/76979871",
+     "body": "<!DOCTYPE html><html><head><title>Kathmandu valley</title><link rel=\"license\" href=\"https://creativecommons.org/licenses/by-nc/3.0/\"><script type=\"application/ld+json\">[{\"@context\": \"http://schema.org\", \"@type\": \"VideoObject\", \"name\": \"Kathmandu valley (JSON-LD)\", \"description\": \"From JSON-LD\", \"uploadDate\": \"2013-10-22T12:00:00-04:00\", \"duration\": \"PT1M2S\", \"thumbnailUrl\": \"https://i.vimeocdn.com/video/452001751-640x360.jpg\", \"embedUrl\": \"https://player.vimeo.com/video/76979871\", \"width\": 1280, \"height\": 720, \"contentUrl\": \"https://vimeo.com/76979871\", \"keywords\": \"nepal, kathmandu\", \"author\": {\"@type\": \"Person\", \"name\": \"Ligo Kanan\"}, \"interactionStatistic\": [{\"@type\": \"InteractionCounter\", \"interactionType\": \"http://schema.org/WatchAction\", \"userInteractionCount\": 4200}]}]</script></head><body><time datetime=\"2013-10-22T16:00:00+00:00\">Oct 22</time><script>window.vimeo = {}; vimeo.config = {\"seed_status\": {\"state\": \"ok\"}};</script><script>vimeo.clip_page_config = {\"player\": {\"config_url\": \"https://player.vimeo.com/video/76979871/config?autopause=1&byline=0&h=abc\"}, \"clip\": {\"id\": 76979871, \"uploaded_on\": \"2013-10-22 12:00:00\", \"description\": \"A <b>trip</b> to the valley.\"}};</script><script>var stats = \"UserPlays:1234 UserLikes:56 UserComments:7\";</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://player.vimeo.com/video/76979871/config?autopause=1&byline=0&h=abc",
+     "json": {
+      "video": {
+       "id": 76979871,
+       "title": "Kathmandu valley",
+       "duration": 62,
+       "width": 1280,
+       "height": 720,
+       "fps": 25,
+       "thumbs": {
+        "640": "https://i.vimeocdn.com/video/452001751-640.jpg",
+        "960": "https://i.vimeocdn.com/video/452001751-960.jpg",
+        "base": "https://i.vimeocdn.com/video/452001751"
+       },
+       "thumbnail_url": "https://i.vimeocdn.com/video/452001751-d_1280",
+       "unlisted_hash": null,
+       "owner": {
+        "id": 12345,
+        "name": "Ligo Kanan",
+        "url": "https://vimeo.com/ligokanan",
+        "img": "https://i.vimeocdn.com/portrait/1.jpg"
+       }
+      },
+      "request": {
+       "files": {
+        "progressive": [
+         {
+          "profile": 174,
+          "width": 1280,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/720.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "720p",
+          "id": "aaa",
+          "origin": "gcs",
+          "height": 720,
+          "bitrate": 2345
+         },
+         {
+          "profile": 165,
+          "width": 640,
+          "mime": "video/mp4",
+          "fps": 25,
+          "url": "https://vod-progressive.akamaized.net/exp=1/vimeo-prod-skyfire-std-us/01/360.mp4",
+          "cdn": "akamai_interconnect",
+          "quality": "360p",
+          "id": "bbb",
+          "origin": "gcs",
+          "height": 360
+         },
+         {
+          "quality": null,
+          "url": ""
+         }
+        ],
+        "hls": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+           "origin": "gcs"
+          },
+          "fastly_skyfire": {
+           "url": null
+          }
+         },
+         "default_cdn": "akfire_interconnect_quic"
+        },
+        "dash": {
+         "cdns": {
+          "akfire_interconnect_quic": {
+           "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.json?omit=av1-hevc&base64_init=1&json=1"
+          }
+         }
+        }
+       },
+       "text_tracks": [
+        {
+         "id": 1,
+         "lang": "en",
+         "url": "/texttrack/12345.vtt?token=abc",
+         "kind": "subtitles",
+         "label": "English"
+        },
+        {
+         "id": 2,
+         "lang": "fr",
+         "url": "https://player.vimeo.com/texttrack/67890.vtt",
+         "kind": "captions",
+         "label": "French"
+        }
+       ]
+      },
+      "view": 1,
+      "embed": {
+       "chapters": [
+        {
+         "id": 2,
+         "title": "Second",
+         "timecode": 30
+        },
+        {
+         "id": 1,
+         "title": "Intro",
+         "timecode": "0"
+        },
+        {
+         "id": 3,
+         "title": "Bad",
+         "timecode": "x"
+        },
+        {
+         "id": 4,
+         "timecode": 50
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.m3u8?omit=av1-hevc",
+     "body": "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-high\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/high/prog_index.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio-low\",NAME=\"Original\",DEFAULT=YES,AUTOSELECT=YES,URI=\"../audio/low/prog_index.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,AVERAGE-BANDWIDTH=2000000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS=\"avc1.64001F,mp4a.40.2\",AUDIO=\"audio-high\"\n../video/720/prog_index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,AVERAGE-BANDWIDTH=800000,RESOLUTION=640x360,FRAME-RATE=25.000,CODECS=\"avc1.64001E,mp4a.40.2\",AUDIO=\"audio-low\"\n../video/360/prog_index.m3u8\n"
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/playlist.json?omit=av1-hevc&base64_init=1&json=1",
+     "json": {
+      "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/master.json?omit=av1-hevc"
+     }
+    },
+    {
+     "url": "https://vod-adaptive-ak.vimeocdn.com/exp=1700000000~acl=%2F5d7b3f1a%2F~hmac=abc/5d7b3f1a/v2/video/playlist/av/primary/master.mpd?omit=av1-hevc",
+     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT62S\" minBufferTime=\"PT2S\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\">\n<Period>\n<AdaptationSet mimeType=\"video/mp4\" segmentAlignment=\"true\">\n<Representation id=\"video-720\" bandwidth=\"2000000\" width=\"1280\" height=\"720\" frameRate=\"25\" codecs=\"avc1.64001F\">\n<BaseURL>video/720.mp4</BaseURL>\n<SegmentBase indexRange=\"0-100\"><Initialization range=\"0-50\"/></SegmentBase>\n</Representation>\n</AdaptationSet>\n<AdaptationSet mimeType=\"audio/mp4\" lang=\"en\">\n<Representation id=\"audio-high\" bandwidth=\"128000\" codecs=\"mp4a.40.2\" audioSamplingRate=\"48000\">\n<BaseURL>audio/high.mp4</BaseURL>\n<SegmentBase indexRange=\"0-100\"><Initialization range=\"0-50\"/></SegmentBase>\n</Representation>\n</AdaptationSet>\n</Period>\n</MPD>\n",
+     "headers": {
+      "Content-Type": "application/dash+xml"
+     }
     }
    ],
    "args": [
     "--video-password",
     "22",
-    "--flat-playlist",
-    "-J"
+    "-j"
    ]
   },
   {
@@ -8478,7 +8623,8 @@
      "status": 400,
      "json": {
       "error_code": 2204
-     }
+     },
+     "once": true
     },
     {
      "url": "https://vimeo.com/event/5116195/password",

@@ -131,6 +131,7 @@ void compare_lines(const std::string &name, const char *stream, const Value &wan
 struct Replay {
     const Value *responses = nullptr;
     Value requests = Value::array();
+    std::vector<bool> used; /* Responses marked "once" that have answered. */
 };
 
 mmrl_status replay(void *user, const char *url_c, mmrl_fetch_sink *sink) {
@@ -140,6 +141,9 @@ mmrl_status replay(void *user, const char *url_c, mmrl_fetch_sink *sink) {
     /* Bandcamp's stat URLs carry a random number: recorded as 0, as the generator records it. */
     static const std::regex rand_param(R"(([?&])\.rand=\d+)");
     url = std::regex_replace(url, rand_param, "$1.rand=0");
+    /* Twitch's usher URLs carry a random number too. */
+    static const std::regex usher_p(R"(^(https://usher\.ttvnw\.net/[^?#]*\?(?:[^#]*&)?)p=\d+)");
+    url = std::regex_replace(url, usher_p, "$1p=0");
     const std::string method = mmrl_fetch_sink_method(sink);
     std::size_t size = 0;
     const void *data = mmrl_fetch_sink_request_body(sink, &size);
@@ -149,11 +153,17 @@ mmrl_status replay(void *user, const char *url_c, mmrl_fetch_sink *sink) {
     entry.set("url", Value::string(url));
     if (!body.empty()) entry.set("body", Value::string(body));
     r.requests.push(entry);
-    for (const Value &resp : r.responses->items()) {
+    const auto &items = r.responses->items();
+    if (r.used.size() < items.size()) r.used.resize(items.size(), false);
+    for (std::size_t index = 0; index < items.size(); ++index) {
+        const Value &resp = items[index];
+        /* A response marked "once" answers one request, so that a later one gets the next response. */
+        if (r.used[index]) continue;
         std::string want_method = str_of(resp.find("method"));
         if (want_method.empty()) want_method = "GET";
         if (str_of(resp.find("url")) != url || want_method != method) continue;
         if (const Value *rb = resp.find("request_body"); rb && str_of(rb) != body) continue;
+        if (const Value *once = resp.find("once"); once && once->is_bool() && once->as_bool()) r.used[index] = true;
         const Value *status = resp.find("status");
         mmrl_fetch_sink_set_status(sink, status ? static_cast<int>(status->as_int()) : 200);
         if (const Value *final_url = resp.find("final_url")) mmrl_fetch_sink_set_final_url(sink, str_of(final_url).c_str());

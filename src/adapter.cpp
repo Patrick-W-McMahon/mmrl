@@ -2247,4 +2247,13 @@ const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapter
 
 int lua_keys_in_order(lua_State *L) { return keys_of(L); }
 
+bool lua_has_key_order(lua_State *L, int idx) {
+    idx = lua_absindex(L, idx);
+    push_key_orders(L);
+    lua_pushvalue(L, idx);
+    const bool has = lua_rawget(L, -2) == LUA_TTABLE;
+    lua_pop(L, 2);
+    return has;
+}
+
 }  // namespace mmrl

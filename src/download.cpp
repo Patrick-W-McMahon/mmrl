@@ -494,6 +494,12 @@ private:
     void http(const std::string &url, const std::string &filename,
               const std::vector<std::pair<std::string, std::string>> &request_headers = {});
     void fragments(const MediaCandidate &media, const std::string &filename, bool live);
+    const Value *info_ = nullptr; /* The download's info, for an mhtml document's title and origin. */
+
+public:
+    void set_info(const Value *info) { info_ = info; }
+
+private:
 
 public:
     /* yt-dlp's FFmpegFD: inputs in one ffmpeg run (several are merged), cut to info's section if it has one.
@@ -1135,6 +1141,7 @@ struct FragmentSpec {
 struct FragmentState {
     long long index = 0;
     unsigned long long part_size = 0;
+    std::string mime_boundary; /* mhtml: the boundary of the parts written so far (yt-dlp's extra_state). */
 };
 
 std::optional<FragmentState> read_state(const fs::path &path) {
@@ -1151,13 +1158,19 @@ std::optional<FragmentState> read_state(const fs::path &path) {
     FragmentState s;
     s.index = static_cast<long long>(index->as_double());
     if (s.index < 0) return std::nullopt;
+    if (const Value *extra = dl->find("extra_state"); extra && extra->is_object()) {
+        if (const Value *b = extra->find("mime_boundary"); b && b->is_string()) s.mime_boundary = b->as_string();
+    }
     return s;
 }
 
 std::optional<FileError> write_state(const fs::path &path, const FragmentState &s, const std::string &name) {
     /* json.dumps of yt-dlp's _write_ytdl_file, so either program can resume the other's download. */
+    std::string extra = s.mime_boundary.empty()
+                            ? std::string("{}")
+                            : "{\"header_written\": true, \"mime_boundary\": \"" + s.mime_boundary + "\"}";
     std::string text = "{\"downloader\": {\"current_fragment\": {\"index\": " + std::to_string(s.index) +
-                       "}, \"extra_state\": {}}}";
+                       "}, \"extra_state\": " + extra + "}}";
     std::ofstream out;
     if (std::optional<FileError> e = open_out(out, path, std::ios::binary | std::ios::trunc, name)) return e;
     out << text;
@@ -1241,6 +1254,164 @@ private:
     bool stop_ = false;
 };
 
+/* ---- yt-dlp's MhtmlFD: a storyboard's images in one MHTML document ---- */
+
+std::string mhtml_escape_html(const std::string &text) {
+    std::string out;
+    for (char c : text) {
+        switch (c) {
+        case '&': out += "&amp;"; break;
+        case '<': out += "&lt;"; break;
+        case '>': out += "&gt;"; break;
+        case '"': out += "&quot;"; break;
+        case '\'': out += "&#39;"; break;
+        default: out += c;
+        }
+    }
+    return out;
+}
+
+struct TimeTuple {
+    double hours, minutes, seconds, milliseconds;
+};
+
+/* yt-dlp's timetuple_from_msec, with Python's divmod on floats. */
+TimeTuple timetuple_from_msec(double msec) {
+    auto divmod = [](double a, double b) {
+        double r = std::fmod(a, b);
+        if (r != 0 && ((r < 0) != (b < 0))) r += b;
+        return std::make_pair(std::floor((a - r) / b + 0.5), r);
+    };
+    auto [secs, ms] = divmod(msec, 1000);
+    auto [mins, s2] = divmod(secs, 60);
+    auto [hrs, m2] = divmod(mins, 60);
+    return {hrs, m2, s2, ms};
+}
+
+/* Python's "%d" of a float: truncated toward zero. */
+long long pd(double v) { return static_cast<long long>(v); }
+
+std::string srt_timecode(double seconds) {
+    TimeTuple t = timetuple_from_msec(seconds * 1000);
+    char buf[64];
+    std::snprintf(buf, sizeof buf, "%02lld:%02lld:%02lld,%03lld", pd(t.hours), pd(t.minutes), pd(t.seconds), pd(t.milliseconds));
+    return buf;
+}
+
+/* yt-dlp's formatSeconds(secs, msec=True). */
+std::string format_seconds_msec(double secs) {
+    TimeTuple t = timetuple_from_msec(secs * 1000);
+    char buf[64];
+    if (pd(t.hours)) std::snprintf(buf, sizeof buf, "%lld:%02lld:%02lld", pd(t.hours), pd(t.minutes), pd(t.seconds));
+    else if (pd(t.minutes)) std::snprintf(buf, sizeof buf, "%lld:%02lld", pd(t.minutes), pd(t.seconds));
+    else std::snprintf(buf, sizeof buf, "%lld", pd(t.seconds));
+    char out[96];
+    std::snprintf(out, sizeof out, "%s.%03lld", buf, pd(t.milliseconds));
+    return out;
+}
+
+/* MhtmlFD._escape_mime: an RFC 2047 encoded word from Python's quopri.encodestring(header=True)
+   (binascii.b2a_qp), with its soft line breaks escaped too. */
+std::string mhtml_escape_mime(const std::string &text) {
+    static const char hex[] = "0123456789ABCDEF";
+    const std::size_t n = text.size();
+    const int max_line = 76;
+    std::string qp;
+    int line = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto c = static_cast<unsigned char>(text[i]);
+        const bool last = i + 1 == n;
+        const unsigned char next = last ? 0 : static_cast<unsigned char>(text[i + 1]);
+        const bool quote = c > 126 || c == '=' || c == '_' ||
+                           (c == '.' && line == 0 && (last || next == '\n' || next == '\r' || next == 0)) ||
+                           ((c == '\t' || c == ' ') && last) ||
+                           (c < 33 && c != '\r' && c != '\n' && c != '\t' && c != ' ');
+        if (quote) {
+            if (line + 3 >= max_line) {
+                qp += "=\n";
+                line = 0;
+            }
+            qp += '=';
+            qp += hex[c >> 4];
+            qp += hex[c & 15];
+            line += 3;
+        } else if (c == '\n' || (c == '\r' && next == '\n')) {
+            /* Not in a one-line title. */
+            qp += static_cast<char>(c);
+            line = 0;
+        } else {
+            if (!last && next != '\n' && line + 1 >= max_line) {
+                qp += "=\n";
+                line = 0;
+            }
+            ++line;
+            qp += c == ' ' ? '_' : static_cast<char>(c);
+        }
+    }
+    std::string out = "=?utf-8?Q?";
+    for (unsigned char c : qp) {
+        if (c >= 0x20) {
+            out += static_cast<char>(c);
+        } else {
+            char buf[4];
+            std::snprintf(buf, sizeof buf, "=%02X", c);
+            out += buf;
+        }
+    }
+    return out + "?=";
+}
+
+/* yt-dlp's compat imghdr.what: the image type a fragment starts with. */
+std::string mhtml_image_type(const std::string &data) {
+    if (data.compare(0, 4, "RIFF") == 0 && data.size() >= 12 && data.compare(8, 4, "WEBP") == 0) return "webp";
+    if (data.compare(0, 4, "\x89PNG") == 0) return "png";
+    if (data.compare(0, 3, "\xFF\xD8\xFF") == 0) return "jpeg";
+    if (data.compare(0, 3, "GIF") == 0) return "gif";
+    return "jpeg";
+}
+
+std::string mhtml_cid(std::size_t i, const std::string &boundary) {
+    return std::to_string(i) + "." + boundary + "@mmrl.invalid";
+}
+
+const char kMhtmlStylesheet[] =
+    "html,body{margin:0;padding:0;height:100vh;}html{overflow-y:scroll;scroll-snap-type:y mandatory;}"
+    "body{scroll-snap-type:y mandatory;display:flex;flex-flow:column;}body>figure{max-width:100vw;max-height:100vh;"
+    "scroll-snap-align:center;}body>figure>figcaption{text-align:center;height:2.5em;}body>figure>img{display:block;"
+    "margin:auto;max-width:100%;max-height:calc(100vh - 5em);}";
+
+/* MhtmlFD._gen_stub: the HTML part, one figure for each image. */
+std::string mhtml_stub(const std::vector<FragmentSpec> &fragments, const std::string &boundary, const std::string &title) {
+    std::string out = "<!DOCTYPE html><html><head><meta name=\"generator\" content=\"mmrl " +
+                      mhtml_escape_html(mmrl_version()) + "\"><title>" + mhtml_escape_html(title) + "</title><style>" +
+                      kMhtmlStylesheet + "</style><body>";
+    std::optional<double> t0 = 0.0;
+    for (std::size_t i = 0; i < fragments.size(); ++i) {
+        out += "<figure>";
+        const std::optional<double> &d = fragments[i].duration;
+        if (t0 && d) {
+            const double t1 = *t0 + *d;
+            out += "<figcaption>Slide #" + std::to_string(i + 1) + ": " + srt_timecode(*t0) + " \xE2\x80\x93 " +
+                   srt_timecode(t1) + " (duration: " + format_seconds_msec(*d) + ")</figcaption>";
+            t0 = t1;
+        } else {
+            out += "<figcaption>Slide #" + std::to_string(i + 1) + "</figcaption>";
+            t0.reset();
+        }
+        out += "<img src=\"cid:" + mhtml_cid(i, boundary) + "\">";
+        out += "</figure>";
+    }
+    return out;
+}
+
+std::string random_mime_boundary() {
+    static const char hex[] = "0123456789abcdef";
+    std::random_device random;
+    std::string out;
+    for (int i = 0; i < 32; ++i) out += hex[random() % 16];
+    return out;
+}
+
 void Job::fragments(const MediaCandidate &media, const std::string &filename, bool live) {
     const std::string &protocol = media.protocol;
     std::vector<FragmentSpec> list;
@@ -1284,6 +1455,7 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
 
     /* yt-dlp's FD_NAME for each fragment downloader. */
     const std::string fd_name = protocol == "hls" ? "hlsnative" : protocol == "dash" ? "dashsegments" : protocol;
+    const bool mhtml = protocol == "mhtml";
     if (protocol == "hls") {
         say("[hlsnative] Downloading m3u8 manifest");
         list = read_hls(0);
@@ -1350,6 +1522,12 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
             }
         }
     }
+    /* mhtml: the parts so far are written with the saved boundary; with none, start again. */
+    if (mhtml && state.mime_boundary.empty()) {
+        if (state.index > 0) say(".ytdl file is corrupt. Restarting from the beginning ...", MMRL_LOG_WARNING);
+        state = FragmentState{};
+        state.mime_boundary = random_mime_boundary();
+    }
     /* Opened as yt-dlp's sanitize_open: an error the retries don't fix ends the download. */
     auto open_or_fail = [&](const std::function<std::optional<FileError>()> &op) {
         if (std::optional<std::string> err = file_access("open", true, op)) {
@@ -1362,6 +1540,23 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         return open_out(out, part_path, std::ios::binary | (state.index == 0 ? std::ios::trunc : std::ios::app), part_name);
     });
     report(MMRL_PROGRESS_DOWNLOADING, true); /* _start_frag_download */
+    if (mhtml && state.part_size == 0) {
+        const std::string &boundary = state.mime_boundary;
+        const Value *t = info_ ? info_->find("title") : nullptr;
+        const std::string title = t && t->is_string() ? t->as_string() : media.format_id;
+        const Value *page = info_ ? info_->find("webpage_url") : nullptr;
+        const std::string origin = page && page->is_string() ? page->as_string() : media.url;
+        const std::string stub = mhtml_stub(list, boundary, title);
+        const std::string head = "MIME-Version: 1.0\r\nFrom: <nowhere@mmrl.invalid>\r\nTo: <nowhere@mmrl.invalid>\r\nSubject: " +
+                                 mhtml_escape_mime(title) + "\r\nContent-type: multipart/related; boundary=\"" + boundary +
+                                 "\"; type=\"text/html\"\r\nX.mmrl.Origin: " + origin + "\r\n\r\n--" + boundary +
+                                 "\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " + std::to_string(stub.size()) +
+                                 "\r\n\r\n" + stub + "\r\n";
+        out.write(head.data(), static_cast<std::streamsize>(head.size()));
+        out.flush();
+        if (!out) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+        state.part_size += head.size();
+    }
 
     std::map<std::string, std::string> keys;
     bool ism_header_written = state.part_size > 0;
@@ -1488,6 +1683,18 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
                     state.part_size += head.size();
                     ism_header_written = true;
                 }
+                if (mhtml) {
+                    /* One part for each image, as MhtmlFD writes it. */
+                    std::string head = "--" + state.mime_boundary + "\r\nContent-ID: <" + mhtml_cid(position, state.mime_boundary) +
+                                       ">\r\nContent-type: image/" + mhtml_image_type(data) + "\r\nContent-length: " +
+                                       std::to_string(data.size()) + "\r\nContent-location: " + frag.url + "\r\n";
+                    if (frag.duration) {
+                        char buf[64];
+                        std::snprintf(buf, sizeof buf, "%f", *frag.duration);
+                        head += std::string("X.mmrl.Duration: ") + buf + "\r\n";
+                    }
+                    data = head + "\r\n" + data + "\r\n";
+                }
                 out.write(data.data(), static_cast<std::streamsize>(data.size()));
                 out.flush();
                 if (!out) throw Error(MMRL_ERR_IO, "cannot write " + filename);
@@ -1529,6 +1736,12 @@ void Job::fragments(const MediaCandidate &media, const std::string &filename, bo
         if (idle_reloads >= kLiveIdleReloads) break;
     }
     (void)done_duration;
+    if (mhtml) {
+        const std::string end = "--" + state.mime_boundary + "--\r\n\r\n";
+        out.write(end.data(), static_cast<std::streamsize>(end.size()));
+        if (!out) throw Error(MMRL_ERR_IO, "cannot write " + filename);
+        state.part_size += end.size();
+    }
     out.close();
 
     progress_.fragment_count = list.size();
@@ -1572,7 +1785,7 @@ void Job::download_stream(const MediaCandidate &media, const std::string &filena
         const bool before = aborted_;
         http(media.url, filename);
         if (aborted_ && !before) return; /* Given up on for its size: there is no file. */
-    } else if (protocol == "hls" || protocol == "dash" || protocol == "ism") {
+    } else if (protocol == "hls" || protocol == "dash" || protocol == "ism" || protocol == "mhtml") {
         fragments(media, filename, live);
     } else {
         throw Error(MMRL_ERR_UNSUPPORTED, "MMRL cannot download the " + protocol + " protocol yet");
@@ -1639,7 +1852,7 @@ enum class Downloader { Native, FFmpeg, External };
 /* yt-dlp's shorten_protocol_name(protocol, simplify=True), the key --downloader is looked up by. */
 std::string short_protocol(const MediaCandidate &media) {
     if (media.protocol == "hls") return "m3u8";
-    if (media.protocol == "dash" || media.protocol == "ism") return media.protocol;
+    if (media.protocol == "dash" || media.protocol == "ism" || media.protocol == "mhtml") return media.protocol;
     return "http";
 }
 
@@ -1753,6 +1966,10 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, con
             url = replace_file_prefix(url, "file:/");
 #endif
         }
+        /* The format's downloader_options ffmpeg_args, or the first format's when it has none (yt-dlp takes the
+           info dict's then, which for one format is that format's). */
+        const std::vector<std::string> &input_args = !media.ffmpeg_args.empty() || multiple ? media.ffmpeg_args : inputs[0]->ffmpeg_args;
+        args.insert(args.end(), input_args.begin(), input_args.end());
         const std::vector<std::string> extra = fd_args.configuration_args("ffmpeg", {"_i" + std::to_string(i + 1), "_i"});
         args.insert(args.end(), extra.begin(), extra.end());
         args.insert(args.end(), {"-i", url});
@@ -1793,6 +2010,8 @@ void Job::ffmpeg_download(const std::vector<const MediaCandidate *> &inputs, con
     } else {
         args.insert(args.end(), {"-f", ffmpeg_out_format(ext)});
     }
+    /* The info dict's downloader_options ffmpeg_args_out: the format's own when there is one format. */
+    if (!multiple && !inputs.empty()) args.insert(args.end(), inputs[0]->ffmpeg_args_out.begin(), inputs[0]->ffmpeg_args_out.end());
     const std::vector<std::string> out_args = fd_args.configuration_args("ffmpeg", {"_o1", "_o", ""});
     args.insert(args.end(), out_args.begin(), out_args.end());
     args.push_back(pp::ffmpeg_filename_argument(tmpfilename));
@@ -2274,6 +2493,7 @@ std::unique_ptr<mmrl_download> run(mmrl_instance &instance, const mmrl_selection
                 use = Downloader::Native;
             }
             if (use == Downloader::Native) {
+                job.set_info(&d.info);
                 job.download_stream(media, name, i, n, selection.live, result->files);
                 continue;
             }

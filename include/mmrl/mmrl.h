@@ -241,7 +241,8 @@ typedef struct mmrl_media {
     int width;
     int height;
     double bitrate_kbps;
-    const char *protocol;   /* Added in ABI 3: "http", "hls" (an M3U8 playlist) or "dash" (an MPD manifest). */
+    const char *protocol;   /* Added in ABI 3: "http", "hls" (an M3U8 playlist), "dash" (an MPD manifest),
+                               "ism" (Smooth Streaming) or "mhtml" (a storyboard: images of thumbnails). */
 
     /* Added in ABI 4. */
     const char *vcodec;     /* E.g. "avc1.64001F", or "none" for no video stream. */

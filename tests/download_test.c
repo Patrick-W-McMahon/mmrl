@@ -304,6 +304,8 @@ static mmrl_status serve_request(void *user_data, const char *url, mmrl_fetch_si
         mmrl_fetch_sink_set_status(sink, 404);
         return MMRL_OK;
     }
+    if (strcmp(path, "mhtml/0.jpg") == 0) return serve(sink, (const unsigned char *)"\xFF\xD8\xFFimg0", 7, 1);
+    if (strcmp(path, "mhtml/1.png") == 0) return serve(sink, (const unsigned char *)"\x89PNGimg1", 8, 1);
     if (strcmp(path, "ism/v.ism/QualityLevels(1000000)/Fragments(video=0)") == 0) {
         ++srv.fragment_requests[4];
         return serve_fixture(sink, "ism1.bin");
@@ -327,6 +329,18 @@ static mmrl_selection *select_case(const char *name) {
     snprintf(url, sizeof url, "https://dl.example/watch/%s", name);
     CHECK_STATUS(mmrl_discover(instance, url, &result), MMRL_OK);
     if (!result) return NULL;
+    if (strcmp(name, "mhtml") == 0) {
+        /* A storyboard is never picked by default, as in yt-dlp: it is asked for by its id. */
+        mmrl_select_options so;
+        mmrl_select_options_init(&so);
+        so.format = "sb0";
+        CHECK_STATUS(mmrl_select_formats(instance, result, NULL, &selection), MMRL_ERR_NO_FORMAT);
+        if (selection) mmrl_selection_free(selection);
+        selection = NULL;
+        CHECK_STATUS(mmrl_select_formats(instance, result, &so, &selection), MMRL_OK);
+        mmrl_result_free(result);
+        return selection;
+    }
     CHECK_STATUS(mmrl_select_formats(instance, result, NULL, &selection), MMRL_OK);
     mmrl_result_free(result);
     return selection;
@@ -761,6 +775,71 @@ static void test_dash(void) {
     remove_outputs("Clip dash-gap [dash-gap].mp4");
     o.flags = MMRL_DOWNLOAD_ABORT_ON_UNAVAILABLE_FRAGMENT;
     CHECK_STATUS(download("dash-gap", &o, &d), MMRL_ERR_DOWNLOAD);
+}
+
+/* A storyboard: its images in one MHTML document, as yt-dlp's MhtmlFD writes it; a missing image is skipped. */
+static int contains(const buffer *b, const char *text, size_t len) {
+    size_t i;
+    if (!b->data || len > b->size) return 0;
+    for (i = 0; i + len <= b->size; ++i) {
+        if (memcmp(b->data + i, text, len) == 0) return 1;
+    }
+    return 0;
+}
+
+static void test_mhtml(void) {
+    const char *file = "Clip mhtml [mhtml].mhtml";
+    mmrl_download_options o;
+    progress_log log;
+    mmrl_download *d = NULL;
+    char path[1024], boundary[64], expect[4096];
+    buffer b;
+    const char *at;
+    size_t n = 0;
+
+    remove_outputs(file);
+    reset_server();
+    memset(&log, 0, sizeof log);
+    options_for(&o, &log);
+    o.fragment_retries = 1;
+    CHECK_STATUS(download("mhtml", &o, &d), MMRL_OK);
+    mmrl_download_free(d);
+    out_path(path, sizeof path, file);
+    b = read_file(path);
+    CHECK(b.data != NULL);
+    if (!b.data) return;
+    CHECK(b.size > 17 && memcmp(b.data, "MIME-Version: 1.0\r\n", 19) == 0);
+    at = strstr((const char *)b.data, "boundary=\"");
+    CHECK(at != NULL);
+    if (!at) {
+        free(b.data);
+        return;
+    }
+    at += 10;
+    while (n < 32 && at[n] && at[n] != '"') boundary[n] = at[n], ++n;
+    boundary[n] = '\0';
+    CHECK(n == 32);
+#define HAS(s) CHECK(contains(&b, (s), strlen(s)))
+    HAS("Subject: =?utf-8?Q?Clip_mhtml?=\r\n");
+    HAS("X.mmrl.Origin: https://dl.example/watch/mhtml\r\n");
+    HAS("<title>Clip mhtml</title>");
+    snprintf(expect, sizeof expect,
+             "<figure><figcaption>Slide #1: 00:00:00,000 \xE2\x80\x93 00:00:02,500 (duration: 2.500)</figcaption>"
+             "<img src=\"cid:0.%s@mmrl.invalid\"></figure><figure><figcaption>Slide #2: 00:00:02,500 \xE2\x80\x93 00:00:04,000 "
+             "(duration: 1.500)</figcaption><img src=\"cid:1.%s@mmrl.invalid\"></figure><figure><figcaption>Slide #3: "
+             "00:00:04,000 \xE2\x80\x93 00:00:05,000 (duration: 1.000)</figcaption><img src=\"cid:2.%s@mmrl.invalid\"></figure>",
+             boundary, boundary, boundary);
+    HAS(expect);
+    snprintf(expect, sizeof expect,
+             "--%s\r\nContent-ID: <0.%s@mmrl.invalid>\r\nContent-type: image/jpeg\r\nContent-length: 7\r\n"
+             "Content-location: https://dl.example/mhtml/0.jpg\r\nX.mmrl.Duration: 2.500000\r\n\r\n\xFF\xD8\xFFimg0\r\n"
+             "--%s\r\nContent-ID: <1.%s@mmrl.invalid>\r\nContent-type: image/png\r\nContent-length: 8\r\n"
+             "Content-location: https://dl.example/mhtml/1.png\r\nX.mmrl.Duration: 1.500000\r\n\r\n\x89PNGimg1\r\n"
+             "--%s--\r\n\r\n",
+             boundary, boundary, boundary, boundary, boundary);
+    CHECK(b.size > strlen(expect) && memcmp(b.data + b.size - strlen(expect), expect, strlen(expect)) == 0);
+#undef HAS
+    free(b.data);
 }
 
 /* Fragments fetched at once (-N) come out the same, in order. */
@@ -2188,6 +2267,7 @@ int main(void) {
     test_concurrent_fragments();
     test_dash();
     test_ism();
+    test_mhtml();
     test_postprocess_options();
     test_metadata_actions();
     test_chapter_options();

@@ -27,6 +27,7 @@ from yt_dlp.networking import Request, Response
 from yt_dlp.networking.exceptions import HTTPError
 
 requests = []
+used = set()
 
 def body_of(r):
     if 'json' in r:
@@ -49,6 +50,8 @@ def urlopen(self, req):
     url = req.url.split('#', 1)[0]
     # Bandcamp's stat URLs carry a random number: recorded as 0.
     url = re.sub(r'([?&])\.rand=\d+', r'\1.rand=0', url)
+    # Twitch's usher URLs carry a random number too.
+    url = re.sub(r'^(https://usher\.ttvnw\.net/[^?#]*\?(?:[^#]*&)?)p=\d+', r'\1p=0', url)
     method = req.method
     data = req.data
     if isinstance(data, str):
@@ -57,8 +60,13 @@ def urlopen(self, req):
     if data:
         entry['body'] = data.decode('utf-8', 'replace')
     requests.append(entry)
-    for r in case['responses']:
+    for i, r in enumerate(case['responses']):
+        # A response marked "once" answers one request, so that a later one gets the next response.
+        if i in used:
+            continue
         if r['url'] == url and r.get('method', 'GET') == method and r.get('request_body', entry.get('body')) == entry.get('body'):
+            if r.get('once'):
+                used.add(i)
             headers = dict(r.get('headers', {}))
             if 'json' in r:
                 headers.setdefault('Content-Type', 'application/json')

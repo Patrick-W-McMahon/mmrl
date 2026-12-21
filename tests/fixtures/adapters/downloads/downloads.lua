@@ -72,6 +72,12 @@ return {
       base.media = one("https://dl.example/dash/manifest.mpd", {
         protocol = "dash", fragment_base_url = "https://dl.example/dash/",
         fragments = { { path = "init.mp4" }, { path = "gone.m4s" }, { path = "2.m4s" } } })
+    elseif case == "mhtml" then
+      -- A storyboard, as yt-dlp's Twitch and YouTube list them: images of thumbnails in one MHTML file.
+      base.media = { { kind = "image", url = "https://dl.example/mhtml/0.jpg", format_id = "sb0", ext = "mhtml",
+        protocol = "mhtml", vcodec = "none", acodec = "none", width = 160, height = 90, rows = 5, columns = 5,
+        fragments = { { url = "https://dl.example/mhtml/0.jpg", duration = 2.5 }, { url = "https://dl.example/mhtml/1.png", duration = 1.5 },
+                      { url = "https://dl.example/mhtml/gone.jpg", duration = 1.0 } } } }
     elseif case == "ism" or case == "section-ism" then
       local media = mmrl.ism_formats(ISM, "https://dl.example/ism/v.ism/Manifest", { id = "mss" })
       base.media = media

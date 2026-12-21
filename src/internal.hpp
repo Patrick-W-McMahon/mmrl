@@ -28,6 +28,9 @@ namespace mmrl {
 /* mmrl.keys(t) for the table at the top of the stack: pops it, pushes the list of its keys in order. */
 int lua_keys_in_order(lua_State *L);
 
+/* Whether the table at idx keeps a key order of its own: a decoded JSON object or an mmrl.ordered table. */
+bool lua_has_key_order(lua_State *L, int idx);
+
 /* Thrown inside MMRL and turned into a status at the C boundary. */
 class Error : public std::runtime_error {
 public:
@@ -283,7 +286,7 @@ struct MediaCandidate {
     int width = 0;
     int height = 0;
     double bitrate_kbps = 0.0;
-    std::string protocol; /* "http", "hls", "dash" or "ism". Filled in if the adapter left it out. */
+    std::string protocol; /* "http", "hls", "dash", "ism" or "mhtml". Filled in if the adapter left it out. */
     std::optional<std::string> protocol_name; /* yt-dlp's "http" or "https" as the adapter named it, over the URL's scheme. */
     std::optional<std::string> vcodec;
     std::optional<std::string> acodec;
@@ -318,6 +321,14 @@ struct MediaCandidate {
     bool is_dash_periods = false; /* DASH: the format joins the manifest's periods (yt-dlp's is_dash_periods). */
     std::shared_ptr<const FragmentList> fragments;
     std::shared_ptr<const IsmParams> ism;
+    /* Milestone 9w: a storyboard's grid (yt-dlp's rows and columns), the thumbnails in each of its images. */
+    int rows = 0;
+    int columns = 0;
+    std::optional<double> aspect_ratio; /* As the adapter gave it; otherwise width / height. */
+    /* yt-dlp's downloader_options: ffmpeg's input and output arguments when ffmpeg downloads the format.
+       Only arguments from a short list that cannot name a file (result_reader.cpp). */
+    std::vector<std::string> ffmpeg_args;
+    std::vector<std::string> ffmpeg_args_out;
     /* Milestone 8d: the format's http_headers, or the video's when the format has none (yt-dlp's
        ChainMap(format, info)). Nothing when neither set any. */
     std::optional<HeaderList> http_headers;
@@ -571,6 +582,8 @@ std::vector<FormatEntry> sorted_format_entries(const mmrl_result &result, const 
 
 /* One yt-dlp format dictionary. duration fills in filesize_approx from tbr (result.cpp). */
 Value format_json(const MediaCandidate &m, std::optional<double> duration);
+/* yt-dlp's "fragments" list of a format. */
+Value fragments_json(const FragmentList &fragments);
 
 /* The candidates that are formats in yt-dlp's sense, by index: images are left out when there is playable media. */
 std::vector<std::size_t> format_candidates(const mmrl_result &result);

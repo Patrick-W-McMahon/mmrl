@@ -79,6 +79,7 @@ const FieldSpec kMetadata[] = {
     {"channel_id", Kind::Text},
     {"channel_url", Kind::Url},
     {"channel_follower_count", Kind::Count},
+    {"channel_is_verified", Kind::Flag},
     {"creator", Kind::Text},
     {"location", Kind::Text},
     {"license", Kind::Text},
@@ -96,6 +97,8 @@ const FieldSpec kMetadata[] = {
     {"duration", Kind::Seconds},
     {"section_start", Kind::Seconds},
     {"section_end", Kind::Seconds},
+    {"start_time", Kind::Seconds},
+    {"end_time", Kind::Seconds},
     {"view_count", Kind::Count},
     {"concurrent_view_count", Kind::Count},
     {"like_count", Kind::Count},
@@ -119,6 +122,7 @@ const FieldSpec kMetadata[] = {
     {"chapters", Kind::Chapters},
     {"comments", Kind::Comments},
     {"_format_sort_fields", Kind::SortFields},
+    {"_old_archive_ids", Kind::TextList},
     {"subtitles", Kind::Subtitles},
     {"automatic_captions", Kind::Subtitles},
     {"series", Kind::Text},
@@ -358,7 +362,7 @@ Value read_thumbnails(lua_State *L, const std::string &path) {
         int item = lua_gettop(L);
         Value thumb = Value::object();
         bool has_url = false;
-        for_each_field(L, item, item_path, [&](const std::string &key) {
+        for_each_field_in_order(L, item, item_path, [&](const std::string &key) {
             std::string p = join(item_path, key);
             if (key == "url") {
                 thumb.set("url", Value::string(expect_sanitized_url(L, p)));
@@ -401,11 +405,24 @@ Value read_chapters(lua_State *L, const std::string &path) {
         int item = lua_gettop(L);
         Value chapter = Value::object();
         std::optional<double> start, end;
-        for_each_field(L, item, item_path, [&](const std::string &key) {
+        const bool own_order = lua_istable(L, item) && lua_has_key_order(L, item);
+        /* A whole number stays an integer, as Python keeps an int an int. */
+        auto time_value = [&](const std::string &p) {
+            if (lua_isinteger(L, -1)) {
+                lua_Integer v = lua_tointeger(L, -1);
+                if (v < 0 || v > 1000000000) bad(L, p, "must be between 0 and 1000000000");
+                return std::make_pair(static_cast<double>(v), Value::integer(v));
+            }
+            double v = expect_number(L, p, 0, 1e9);
+            return std::make_pair(v, Value::number(v));
+        };
+        for_each_field_in_order(L, item, item_path, [&](const std::string &key) {
             std::string p = join(item_path, key);
-            if (key == "start_time") start = expect_number(L, p, 0, 1e9);
-            else if (key == "end_time") end = expect_number(L, p, 0, 1e9);
-            else if (key == "title") {
+            if (key == "start_time" || key == "end_time") {
+                auto [v, value] = time_value(p);
+                (key == "start_time" ? start : end) = v;
+                chapter.set(key, std::move(value));
+            } else if (key == "title") {
                 std::string title = expect_string(L, p);
                 if (!valid_text(title, 4096, false)) bad(L, p, "must be one line of UTF-8 text");
                 chapter.set("title", Value::string(std::move(title)));
@@ -417,11 +434,15 @@ Value read_chapters(lua_State *L, const std::string &path) {
         if (*start < last_start) bad(L, item_path, "starts before the chapter ahead of it");
         if (end && *end < *start) bad(L, join(item_path, "end_time"), "is before start_time");
         last_start = *start;
+        if (own_order) {
+            list.push(std::move(chapter));
+            return;
+        }
         /* start_time first, as yt-dlp writes it. */
         Value ordered = Value::object();
-        ordered.set("start_time", Value::number(*start));
-        if (end) ordered.set("end_time", Value::number(*end));
-        if (const Value *title = chapter.find("title")) ordered.set("title", *title);
+        for (const char *key : {"start_time", "end_time", "title"}) {
+            if (const Value *v = chapter.find(key)) ordered.set(key, *v);
+        }
         list.push(std::move(ordered));
     });
     return list;
@@ -665,6 +686,35 @@ void read_fragments(lua_State *L, const std::string &path, MediaCandidate &m) {
     m.fragments = std::move(list);
 }
 
+/* A format's ffmpeg arguments (yt-dlp's downloader_options): pairs of an option and its value, from a
+   short list that cannot name a file or a second output, as an extractor gives them, such as
+   { "-f", "mp4" } for an AV1 stream that mpegts cannot hold, or { "-live_start_index", "0" }. */
+std::vector<std::string> read_ffmpeg_args(lua_State *L, const std::string &path, bool output) {
+    std::vector<std::string> out;
+    int t = lua_gettop(L);
+    if (!lua_istable(L, t)) bad(L, path, "must be a list of strings");
+    for_each_item(L, t, path, 8, [&](std::size_t i) {
+        out.push_back(expect_string(L, index_path(path, i)));
+    });
+    auto word = [](const std::string &v) {
+        return !v.empty() && v.size() <= 32 &&
+               std::all_of(v.begin(), v.end(), [](char c) { return std::islower(static_cast<unsigned char>(c)) || std::isdigit(static_cast<unsigned char>(c)) || c == '_'; });
+    };
+    auto integer = [](const std::string &v) {
+        std::size_t k = v.size() > 1 && v[0] == '-' ? 1 : 0;
+        return v.size() > k && v.size() <= 12 && std::all_of(v.begin() + static_cast<std::ptrdiff_t>(k), v.end(), [](char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; });
+    };
+    if (out.size() % 2 != 0) bad(L, path, "must be pairs of an option and its value");
+    for (std::size_t i = 0; i < out.size(); i += 2) {
+        const std::string &opt = out[i], &val = out[i + 1];
+        bool ok = output ? (opt == "-f" && word(val)) : (opt == "-live_start_index" && integer(val));
+        if (!ok) {
+            bad(L, index_path(path, i + 1), output ? "must be \"-f\" and a muxer name" : "must be \"-live_start_index\" and a whole number");
+        }
+    }
+    return out;
+}
+
 /* http_headers: a table of header names to values, as an extractor's http_headers dict. */
 HeaderList read_headers(lua_State *L, const std::string &path) {
     HeaderList out;
@@ -780,14 +830,21 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.drm_known = true;
         } else if (key == "protocol") {
             std::string protocol = expect_string(L, p);
-            if (protocol != "http" && protocol != "hls" && protocol != "dash" && protocol != "ism") {
-                bad(L, p, "must be \"http\", \"hls\", \"dash\" or \"ism\"");
+            if (protocol != "http" && protocol != "hls" && protocol != "dash" && protocol != "ism" && protocol != "mhtml") {
+                bad(L, p, "must be \"http\", \"hls\", \"dash\", \"ism\" or \"mhtml\"");
             }
             m.protocol = std::move(protocol);
         } else if (key == "protocol_name") {
             std::string name = expect_string(L, p);
             if (name != "http" && name != "https") bad(L, p, "must be \"http\" or \"https\"");
             m.protocol_name = std::move(name);
+        } else if (key == "aspect_ratio") {
+            m.aspect_ratio = expect_number(L, p, 0.01, 100);
+        } else if (key == "ffmpeg_args" || key == "ffmpeg_args_out") {
+            (key == "ffmpeg_args" ? m.ffmpeg_args : m.ffmpeg_args_out) = read_ffmpeg_args(L, p, key == "ffmpeg_args_out");
+        } else if (key == "rows" || key == "columns") {
+            int n = static_cast<int>(expect_integer(L, p, 1, 1000));
+            (key == "rows" ? m.rows : m.columns) = n;
         } else if (key == "format_index") {
             m.format_index = expect_integer(L, p, 0, kMaxCount);
         } else if (key == "manifest_stream_number") {
@@ -822,8 +879,13 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             }
         }
         if (m.protocol.empty() || m.protocol == "http") {
-            bad(L, join(path, "protocol"), "must be \"dash\", \"hls\" or \"ism\" when fragments are given");
+            bad(L, join(path, "protocol"), "must be \"dash\", \"hls\", \"ism\" or \"mhtml\" when fragments are given");
         }
+    }
+    /* A storyboard: images of thumbnails, one for each fragment, as yt-dlp's MhtmlFD downloads them. */
+    if (m.protocol == "mhtml") {
+        if (m.kind != MMRL_MEDIA_IMAGE) bad(L, join(path, "kind"), "must be \"image\" for protocol \"mhtml\"");
+        if (!m.fragments) bad(L, join(path, "fragments"), "are required for protocol \"mhtml\"");
     }
     if (m.protocol_name && !m.protocol.empty() && m.protocol != "http") {
         bad(L, join(path, "protocol_name"), "is only for protocol \"http\"");

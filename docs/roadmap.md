@@ -648,6 +648,19 @@ Known differences from yt-dlp:
 
 - Event embeds found on other pages aren't picked up, and a `--referer` you give isn't passed to the events API. Only a referer smuggled into the address is.
 
+#### 9w. Twitch videos, clips and live streams (done)
+
+- `adapters/twitch.lua` reads Twitch past broadcasts and highlights (`twitch:vod`), clips (`twitch:clips`) and live streams (`twitch:stream`) from Twitch's GraphQL API and its HLS playlists, as yt-dlp's TwitchVodIE, TwitchClipsIE and TwitchStreamIE do. It reads the moments a broadcast marks as chapters (or one chapter for the game played), the `?t=` start time, reruns, subscriber-only and geo-blocked videos, and clips with their old archive ids. It signs in with `--username` and `--password` or `.netrc` (machine `twitch`), with `--twofactor` for a two-factor account, and uses the `auth-token` cookie when you give one. `--extractor-args "twitch:client_id=..."` sets the API client id.
+- A broadcast's storyboard (its seek preview images) is offered as `sb0`, `sb1` and so on, and is downloaded as one MHTML file, as yt-dlp's MHTML downloader writes it. Formats can now carry `rows`, `columns`, `aspect_ratio` and the ffmpeg arguments yt-dlp passes in `downloader_options`.
+- Formats printed with `-j` now carry their `fragments`. Whole-number preferences and qualities print as integers, a computed aspect ratio rounds as Python's `round` does, and thumbnails and chapters keep the order of an `mmrl.ordered` table.
+- Checked by replay against yt-dlp 2026.12.12 on 52 cases (`tests/fixtures/sites/twitch.json`). All 471 site cases match.
+
+Known differences from yt-dlp:
+
+- Twitch's list pages (a channel's videos, clips and collections) come in part 9x.
+- `--live-from-start` isn't taken for Twitch streams yet.
+- A storyboard from a DASH manifest isn't read yet.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
