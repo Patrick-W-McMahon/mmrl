@@ -172,7 +172,7 @@ end,
 
 Pages that leave out `id` and `title` take them from the playlist.
 
-yt-dlp often reads a list's pages from a generator, only once it has announced the playlist. An adapter that does the same returns the playlist with no `entries` and a `next_page` for the first page, as the SoundCloud adapters do: the first page's messages then come after the playlist's, and when a page fails, the host reports the error with no `[adapter]` in front (yt-dlp raises it outside the extractor), keeps what it already has and ends the list, as yt-dlp does. An error from `page` never has the `[adapter]` prefix, for that reason. Messages printed with `{ once = true }`, and the impersonation warning, stay printed across a playlist's pages.
+yt-dlp often reads a list's pages from a generator, only once it has announced the playlist. An adapter that does the same returns the playlist with no `entries` and a `next_page` for the first page, as the SoundCloud adapters do: the first page's messages then come after the playlist's, and when a page fails, the host reports the error with no `[adapter]` in front (yt-dlp raises it outside the extractor), keeps what it already has and ends the list, as yt-dlp does. An error from `page` never has the `[adapter]` prefix, for that reason. Messages printed with `{ once = true }`, and the impersonation warning, stay printed across a playlist's pages. As in yt-dlp, the host knows a list's length when the adapter gave all of it with no `next_page`, and otherwise only once a read has gone past its last entry. For a site that yt-dlp reads from a generator, end a list of one page with a `next_page` whose page is empty, as the Vimeo channel adapters do, so the length stays unknown just as long.
 
 ### Comments
 

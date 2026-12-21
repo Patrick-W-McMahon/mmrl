@@ -350,6 +350,9 @@ public:
     PlaylistPages(mmrl_instance *instance, const mmrl_result &first, std::function<void(const std::string &)> on_error)
         : instance_(instance), last_(&first), on_error_(std::move(on_error)) {
         take(first);
+        /* yt-dlp knows a list's length when the adapter gave it whole, and a generator's or paged list's only
+           once a read has gone past its end. */
+        past_end_ = exhausted_;
     }
     /* Entry i (from 0): its result, nullptr for an empty entry (yt-dlp's None), or nothing past the end. */
     std::optional<const mmrl_result *> get(std::size_t i) {
@@ -363,14 +366,16 @@ public:
         /* yt-dlp reports a page that fails and gives an empty entry in the place it was reading, once; the
            list then ends, and that entry is not counted in its length. */
         if (!failed_before && failed_ && i == entries_.size()) return nullptr;
+        past_end_ = true;
         return std::nullopt;
     }
     std::size_t size() {
         while (more()) {
         }
+        past_end_ = true;
         return entries_.size();
     }
-    bool exhausted() const { return exhausted_; }
+    bool exhausted() const { return exhausted_ && past_end_; }
 
 private:
     void take(const mmrl_result &page) {
@@ -398,6 +403,7 @@ private:
     std::vector<const mmrl_result *> entries_;
     std::vector<ResultPtr> pages_;
     bool exhausted_ = false;
+    bool past_end_ = false;
     bool failed_ = false;
 };
 
@@ -1909,7 +1915,26 @@ std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value
     const bool is_flat = (flat && flat->is_bool() && flat->as_bool()) ||
                          (flat && flat->is_string() && flat->as_string() == "in_playlist" && extra.find("playlist"));
     if (is_flat) {
-        Value info = chain(result_info_json(entry), extra);
+        /* yt-dlp's add_default_extra_info, ahead of the playlist's own fields: the entry's own page, and the
+           adapter its ie_key names. */
+        Value info = result_info_json(entry);
+        Value defaults = Value::object();
+        defaults.set("webpage_url", Value::string(url));
+        defaults.set("original_url", Value::string(url));
+        add_extra_info(info, defaults);
+        if (const std::string wp = str_of(info.find("webpage_url")); !wp.empty()) {
+            Value parts = Value::object();
+            parts.set("webpage_url_basename", Value::string(url_basename(wp)));
+            parts.set("webpage_url_domain", Value::string(get_domain(wp)));
+            add_extra_info(info, parts);
+        }
+        if (const std::string key = str_of(info.find("ie_key")); !key.empty() && mmrl_result_adapter(&entry)) {
+            Value ie = Value::object();
+            ie.set("extractor", Value::string(mmrl_result_adapter(&entry)));
+            ie.set("extractor_key", Value::string(key));
+            add_extra_info(info, ie);
+        }
+        add_extra_info(info, extra);
         run_metadata("pre_process", info, true);
         fill_common_fields(info);
         if (!truthy(info.find("release_year"))) {

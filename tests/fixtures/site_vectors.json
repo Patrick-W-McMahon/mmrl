@@ -33645,6 +33645,3157 @@
    "stderr": []
   },
   {
+   "site": "vimeo-lists",
+   "name": "channel one page",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\" title=\"Clip 111 &amp; more\">clip</a></li>\n<li id=\"clip_222\" data-x=\"1\"><a href=\"/channels/staffpicks/222\" class=\"thumb\" title=\"Clip 222 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"111\", \"title\": \"Clip 111 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/111\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"222\", \"title\": \"Clip 222 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/222\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks\", \"original_url\": \"https://vimeo.com/channels/staffpicks\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel two pages",
+   "url": "https://vimeo.com/channels/staffpicks/",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\" title=\"Clip 111 &amp; more\">clip</a></li></ol><a href=\"/next\" rel=\"next\">Next</a></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:2/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_333\" data-x=\"1\"><a href=\"/channels/staffpicks/333\" class=\"thumb\" title=\"Clip 333 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:2/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"111\", \"title\": \"Clip 111 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/111\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"333\", \"title\": \"Clip 333 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/333\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks/\", \"original_url\": \"https://vimeo.com/channels/staffpicks/\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel no title",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\" title=\"Clip 111 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"111\", \"title\": \"Clip 111 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/111\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks\", \"original_url\": \"https://vimeo.com/channels/staffpicks\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [vimeo:channel] unable to extract list title; please report this issue"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel fallback clips",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_444\" class=\"clip\">no link</li>\n<li id=\"clip_555\" class=\"clip\">no link</li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"444\", \"_type\": \"url\", \"url\": \"https://vimeo.com/444\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"555\", \"_type\": \"url\", \"url\": \"https://vimeo.com/555\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks\", \"original_url\": \"https://vimeo.com/channels/staffpicks\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel no link titles",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"111\", \"title\": \"\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/111\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks\", \"original_url\": \"https://vimeo.com/channels/staffpicks\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel 404",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "gone",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "status": 404
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:channel] staffpicks: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel -j",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\" title=\"Clip 111 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-j"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"ie_key\": \"Vimeo\", \"id\": \"111\", \"title\": \"Clip 111 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/111\", \"__x_forwarded_for_ip\": null, \"webpage_url\": \"https://vimeo.com/channels/staffpicks/111\", \"original_url\": \"https://vimeo.com/channels/staffpicks/111\", \"webpage_url_basename\": \"111\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo\", \"extractor_key\": \"Vimeo\", \"playlist_count\": 1, \"playlist\": \"Vimeo Staff Picks & Friends\", \"playlist_id\": \"staffpicks\", \"playlist_title\": \"Vimeo Staff Picks & Friends\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://vimeo.com/channels/staffpicks\", \"n_entries\": 1, \"playlist_index\": 1, \"__last_playlist_index\": 1, \"playlist_autonumber\": 1, \"epoch\": 0, \"release_year\": null, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel playlist items",
+   "url": "https://vimeo.com/channels/staffpicks",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\" title=\"Clip 111 &amp; more\">clip</a></li></ol><a href=\"/next\" rel=\"next\">Next</a></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:2/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_333\" data-x=\"1\"><a href=\"/channels/staffpicks/333\" class=\"thumb\" title=\"Clip 333 &amp; more\">clip</a></li>\n<li id=\"clip_444\" data-x=\"1\"><a href=\"/channels/staffpicks/444\" class=\"thumb\" title=\"Clip 444 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J",
+    "-I",
+    "2"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:2/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"333\", \"title\": \"Clip 333 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/333\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks\", \"original_url\": \"https://vimeo.com/channels/staffpicks\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"requested_entries\": [2], \"playlist_count\": null, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "channel query",
+   "url": "https://vimeo.com/channels/staffpicks?sort=date",
+   "responses": [
+    {
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_111\" data-x=\"1\"><a href=\"/channels/staffpicks/111\" class=\"thumb\" title=\"Clip 111 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/channels/staffpicks/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"staffpicks\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"111\", \"title\": \"Clip 111 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/channels/staffpicks/111\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/channels/staffpicks?sort=date\", \"original_url\": \"https://vimeo.com/channels/staffpicks?sort=date\", \"webpage_url_basename\": \"staffpicks\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:channel\", \"extractor_key\": \"VimeoChannel\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "user videos",
+   "url": "https://vimeo.com/nkistudio/videos",
+   "responses": [
+    {
+     "url": "https://vimeo.com/nkistudio/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><a href=\"/nkistudio\" class=\"user\">NKI Studio</a></head><body><ol><li id=\"clip_121\" data-x=\"1\"><a href=\"/nkistudio/121\" class=\"thumb\" title=\"Clip 121 &amp; more\">clip</a></li>\n<li id=\"clip_232\" data-x=\"1\"><a href=\"/nkistudio/232\" class=\"thumb\" title=\"Clip 232 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/nkistudio/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nkistudio\", \"title\": \"NKI Studio\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"121\", \"title\": \"Clip 121 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/nkistudio/121\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"232\", \"title\": \"Clip 232 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/nkistudio/232\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/nkistudio/videos\", \"original_url\": \"https://vimeo.com/nkistudio/videos\", \"webpage_url_basename\": \"videos\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:user\", \"extractor_key\": \"VimeoUser\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "user plain",
+   "url": "https://vimeo.com/nkistudio",
+   "responses": [
+    {
+     "url": "https://vimeo.com/nkistudio/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><a href=\"/nkistudio\" class=\"user\">NKI Studio</a></head><body><ol><li id=\"clip_121\" data-x=\"1\"><a href=\"/nkistudio/121\" class=\"thumb\" title=\"Clip 121 &amp; more\">clip</a></li></ol><a href=\"/next\" rel=\"next\">Next</a></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://vimeo.com/nkistudio/videos/page:2/",
+     "body": "<!DOCTYPE html><html><head><a href=\"/nkistudio\" class=\"user\">NKI Studio</a></head><body><ol><li id=\"clip_343\" data-x=\"1\"><a href=\"/nkistudio/343\" class=\"thumb\" title=\"Clip 343 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/nkistudio/videos/page:1/"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/nkistudio/videos/page:2/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nkistudio\", \"title\": \"NKI Studio\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"121\", \"title\": \"Clip 121 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/nkistudio/121\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"343\", \"title\": \"Clip 343 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/nkistudio/343\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/nkistudio\", \"original_url\": \"https://vimeo.com/nkistudio\", \"webpage_url_basename\": \"nkistudio\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:user\", \"extractor_key\": \"VimeoUser\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "user no title",
+   "url": "https://vimeo.com/nkistudio/videos/",
+   "responses": [
+    {
+     "url": "https://vimeo.com/nkistudio/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head></head><body><ol><li id=\"clip_121\" data-x=\"1\"><a href=\"/nkistudio/121\" class=\"thumb\" title=\"Clip 121 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/nkistudio/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nkistudio\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"121\", \"title\": \"Clip 121 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/nkistudio/121\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/nkistudio/videos/\", \"original_url\": \"https://vimeo.com/nkistudio/videos/\", \"webpage_url_basename\": \"videos\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:user\", \"extractor_key\": \"VimeoUser\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [vimeo:user] unable to extract list title; please report this issue"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "group",
+   "url": "https://vimeo.com/groups/meetup",
+   "responses": [
+    {
+     "url": "https://vimeo.com/groups/meetup/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_901\" data-x=\"1\"><a href=\"/groups/meetup/videos/901\" class=\"thumb\" title=\"Clip 901 &amp; more\">clip</a></li>\n<li id=\"clip_902\" data-x=\"1\"><a href=\"/groups/meetup/videos/902\" class=\"thumb\" title=\"Clip 902 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/groups/meetup/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"meetup\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"901\", \"title\": \"Clip 901 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/groups/meetup/videos/901\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"902\", \"title\": \"Clip 902 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/groups/meetup/videos/902\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/groups/meetup\", \"original_url\": \"https://vimeo.com/groups/meetup\", \"webpage_url_basename\": \"meetup\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:group\", \"extractor_key\": \"VimeoGroups\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "group slash",
+   "url": "https://vimeo.com/groups/meetup/",
+   "responses": [
+    {
+     "url": "https://vimeo.com/groups/meetup/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_901\" data-x=\"1\"><a href=\"/groups/meetup/videos/901\" class=\"thumb\" title=\"Clip 901 &amp; more\">clip</a></li></ol><a href=\"/next\" rel=\"next\">Next</a></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://vimeo.com/groups/meetup/videos/page:2/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_903\" data-x=\"1\"><a href=\"/groups/meetup/videos/903\" class=\"thumb\" title=\"Clip 903 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/groups/meetup/videos/page:1/"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/groups/meetup/videos/page:2/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"meetup\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"901\", \"title\": \"Clip 901 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/groups/meetup/videos/901\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"903\", \"title\": \"Clip 903 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/groups/meetup/videos/903\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/groups/meetup/\", \"original_url\": \"https://vimeo.com/groups/meetup/\", \"webpage_url_basename\": \"meetup\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:group\", \"extractor_key\": \"VimeoGroups\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "likes",
+   "url": "https://vimeo.com/user755559/likes/",
+   "responses": [
+    {
+     "url": "https://vimeo.com/user755559/likes/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_611\" data-x=\"1\"><a href=\"/611\" class=\"thumb\" title=\"Clip 611 &amp; more\">clip</a></li>\n<li id=\"clip_612\" data-x=\"1\"><a href=\"/612\" class=\"thumb\" title=\"Clip 612 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/user755559/likes/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"user755559\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"611\", \"title\": \"Clip 611 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/611\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"612\", \"title\": \"Clip 612 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/612\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/user755559/likes/\", \"original_url\": \"https://vimeo.com/user755559/likes/\", \"webpage_url_basename\": \"likes\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:likes\", \"extractor_key\": \"VimeoLikes\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "likes www",
+   "url": "https://www.vimeo.com/user755559/likes",
+   "responses": [
+    {
+     "url": "https://vimeo.com/user755559/likes/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_611\" data-x=\"1\"><a href=\"/611\" class=\"thumb\" title=\"Clip 611 &amp; more\">clip</a></li></ol><a href=\"/next\" rel=\"next\">Next</a></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://vimeo.com/user755559/likes/page:2/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_613\" data-x=\"1\"><a href=\"/613\" class=\"thumb\" title=\"Clip 613 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/user755559/likes/page:1/"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/user755559/likes/page:2/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"user755559\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"611\", \"title\": \"Clip 611 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/611\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"613\", \"title\": \"Clip 613 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/613\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.vimeo.com/user755559/likes\", \"original_url\": \"https://www.vimeo.com/user755559/likes\", \"webpage_url_basename\": \"likes\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:likes\", \"extractor_key\": \"VimeoLikes\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "watchlater logged out",
+   "url": "https://vimeo.com/watchlater",
+   "responses": [],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:watchlater] This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (vimeo) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "watchlater home logged out",
+   "url": "https://vimeo.com/home/watchlater",
+   "responses": [],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:watchlater] This video is only available for registered users. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (vimeo) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "watchlater login",
+   "url": "https://vimeo.com/watchlater",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://vimeo.com/log_in",
+     "method": "POST",
+     "request_body": "action=login&email=me%40example.com&password=hunter2&service=vimeo&token=xsrf123.abc",
+     "body": "",
+     "headers": {
+      "Set-Cookie": "vimeo=session123; Domain=.vimeo.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://vimeo.com/watchlater/page:1/",
+     "body": "<!DOCTYPE html><html><head></head><body><ol><li id=\"clip_711\" data-x=\"1\"><a href=\"/711\" class=\"thumb\" title=\"Clip 711 &amp; more\">clip</a></li>\n<li id=\"clip_712\" data-x=\"1\"><a href=\"/712\" class=\"thumb\" title=\"Clip 712 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--username",
+    "me@example.com",
+    "--password",
+    "hunter2",
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "POST",
+     "url": "https://vimeo.com/log_in",
+     "body": "action=login&email=me%40example.com&password=hunter2&service=vimeo&token=xsrf123.abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/watchlater/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"watchlater\", \"title\": \"Watch Later\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"711\", \"title\": \"Clip 711 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/711\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"712\", \"title\": \"Clip 712 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/712\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/watchlater\", \"original_url\": \"https://vimeo.com/watchlater\", \"webpage_url_basename\": \"watchlater\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:watchlater\", \"extractor_key\": \"VimeoWatchLater\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "watchlater login pages",
+   "url": "https://vimeo.com/watchlater",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://vimeo.com/log_in",
+     "method": "POST",
+     "request_body": "action=login&email=me%40example.com&password=hunter2&service=vimeo&token=xsrf123.abc",
+     "body": "",
+     "headers": {
+      "Set-Cookie": "vimeo=session123; Domain=.vimeo.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://vimeo.com/watchlater/page:1/",
+     "body": "<!DOCTYPE html><html><head></head><body><ol><li id=\"clip_711\" data-x=\"1\"><a href=\"/711\" class=\"thumb\" title=\"Clip 711 &amp; more\">clip</a></li></ol><a href=\"/next\" rel=\"next\">Next</a></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://vimeo.com/watchlater/page:2/",
+     "body": "<!DOCTYPE html><html><head></head><body><ol><li id=\"clip_713\" data-x=\"1\"><a href=\"/713\" class=\"thumb\" title=\"Clip 713 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--username",
+    "me@example.com",
+    "--password",
+    "hunter2",
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "POST",
+     "url": "https://vimeo.com/log_in",
+     "body": "action=login&email=me%40example.com&password=hunter2&service=vimeo&token=xsrf123.abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/watchlater/page:1/"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/watchlater/page:2/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"watchlater\", \"title\": \"Watch Later\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"711\", \"title\": \"Clip 711 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/711\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"713\", \"title\": \"Clip 713 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/713\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/watchlater\", \"original_url\": \"https://vimeo.com/watchlater\", \"webpage_url_basename\": \"watchlater\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:watchlater\", \"extractor_key\": \"VimeoWatchLater\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "watchlater bad password",
+   "url": "https://vimeo.com/watchlater",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://vimeo.com/log_in",
+     "method": "POST",
+     "request_body": "action=login&email=me%40example.com&password=hunter2&service=vimeo&token=xsrf123.abc",
+     "body": "",
+     "headers": {},
+     "status": 418
+    }
+   ],
+   "args": [
+    "--username",
+    "me@example.com",
+    "--password",
+    "hunter2",
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "POST",
+     "url": "https://vimeo.com/log_in",
+     "body": "action=login&email=me%40example.com&password=hunter2&service=vimeo&token=xsrf123.abc"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:watchlater] Unable to log in: bad username or password"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album",
+   "url": "https://vimeo.com/album/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       },
+       {
+        "link": "https://vimeo.com/102",
+        "uri": "/videos/102"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"101\", \"_type\": \"url\", \"url\": \"https://vimeo.com/101\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"102\", \"_type\": \"url\", \"url\": \"https://vimeo.com/102\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/album/2632481\", \"original_url\": \"https://vimeo.com/album/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"101\", \"_type\": \"url\", \"url\": \"https://vimeo.com/101\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album full page",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/1000",
+        "uri": "/videos/1000"
+       },
+       {
+        "link": "https://vimeo.com/1001",
+        "uri": "/videos/1001"
+       },
+       {
+        "link": "https://vimeo.com/1002",
+        "uri": "/videos/1002"
+       },
+       {
+        "link": "https://vimeo.com/1003",
+        "uri": "/videos/1003"
+       },
+       {
+        "link": "https://vimeo.com/1004",
+        "uri": "/videos/1004"
+       },
+       {
+        "link": "https://vimeo.com/1005",
+        "uri": "/videos/1005"
+       },
+       {
+        "link": "https://vimeo.com/1006",
+        "uri": "/videos/1006"
+       },
+       {
+        "link": "https://vimeo.com/1007",
+        "uri": "/videos/1007"
+       },
+       {
+        "link": "https://vimeo.com/1008",
+        "uri": "/videos/1008"
+       },
+       {
+        "link": "https://vimeo.com/1009",
+        "uri": "/videos/1009"
+       },
+       {
+        "link": "https://vimeo.com/1010",
+        "uri": "/videos/1010"
+       },
+       {
+        "link": "https://vimeo.com/1011",
+        "uri": "/videos/1011"
+       },
+       {
+        "link": "https://vimeo.com/1012",
+        "uri": "/videos/1012"
+       },
+       {
+        "link": "https://vimeo.com/1013",
+        "uri": "/videos/1013"
+       },
+       {
+        "link": "https://vimeo.com/1014",
+        "uri": "/videos/1014"
+       },
+       {
+        "link": "https://vimeo.com/1015",
+        "uri": "/videos/1015"
+       },
+       {
+        "link": "https://vimeo.com/1016",
+        "uri": "/videos/1016"
+       },
+       {
+        "link": "https://vimeo.com/1017",
+        "uri": "/videos/1017"
+       },
+       {
+        "link": "https://vimeo.com/1018",
+        "uri": "/videos/1018"
+       },
+       {
+        "link": "https://vimeo.com/1019",
+        "uri": "/videos/1019"
+       },
+       {
+        "link": "https://vimeo.com/1020",
+        "uri": "/videos/1020"
+       },
+       {
+        "link": "https://vimeo.com/1021",
+        "uri": "/videos/1021"
+       },
+       {
+        "link": "https://vimeo.com/1022",
+        "uri": "/videos/1022"
+       },
+       {
+        "link": "https://vimeo.com/1023",
+        "uri": "/videos/1023"
+       },
+       {
+        "link": "https://vimeo.com/1024",
+        "uri": "/videos/1024"
+       },
+       {
+        "link": "https://vimeo.com/1025",
+        "uri": "/videos/1025"
+       },
+       {
+        "link": "https://vimeo.com/1026",
+        "uri": "/videos/1026"
+       },
+       {
+        "link": "https://vimeo.com/1027",
+        "uri": "/videos/1027"
+       },
+       {
+        "link": "https://vimeo.com/1028",
+        "uri": "/videos/1028"
+       },
+       {
+        "link": "https://vimeo.com/1029",
+        "uri": "/videos/1029"
+       },
+       {
+        "link": "https://vimeo.com/1030",
+        "uri": "/videos/1030"
+       },
+       {
+        "link": "https://vimeo.com/1031",
+        "uri": "/videos/1031"
+       },
+       {
+        "link": "https://vimeo.com/1032",
+        "uri": "/videos/1032"
+       },
+       {
+        "link": "https://vimeo.com/1033",
+        "uri": "/videos/1033"
+       },
+       {
+        "link": "https://vimeo.com/1034",
+        "uri": "/videos/1034"
+       },
+       {
+        "link": "https://vimeo.com/1035",
+        "uri": "/videos/1035"
+       },
+       {
+        "link": "https://vimeo.com/1036",
+        "uri": "/videos/1036"
+       },
+       {
+        "link": "https://vimeo.com/1037",
+        "uri": "/videos/1037"
+       },
+       {
+        "link": "https://vimeo.com/1038",
+        "uri": "/videos/1038"
+       },
+       {
+        "link": "https://vimeo.com/1039",
+        "uri": "/videos/1039"
+       },
+       {
+        "link": "https://vimeo.com/1040",
+        "uri": "/videos/1040"
+       },
+       {
+        "link": "https://vimeo.com/1041",
+        "uri": "/videos/1041"
+       },
+       {
+        "link": "https://vimeo.com/1042",
+        "uri": "/videos/1042"
+       },
+       {
+        "link": "https://vimeo.com/1043",
+        "uri": "/videos/1043"
+       },
+       {
+        "link": "https://vimeo.com/1044",
+        "uri": "/videos/1044"
+       },
+       {
+        "link": "https://vimeo.com/1045",
+        "uri": "/videos/1045"
+       },
+       {
+        "link": "https://vimeo.com/1046",
+        "uri": "/videos/1046"
+       },
+       {
+        "link": "https://vimeo.com/1047",
+        "uri": "/videos/1047"
+       },
+       {
+        "link": "https://vimeo.com/1048",
+        "uri": "/videos/1048"
+       },
+       {
+        "link": "https://vimeo.com/1049",
+        "uri": "/videos/1049"
+       },
+       {
+        "link": "https://vimeo.com/1050",
+        "uri": "/videos/1050"
+       },
+       {
+        "link": "https://vimeo.com/1051",
+        "uri": "/videos/1051"
+       },
+       {
+        "link": "https://vimeo.com/1052",
+        "uri": "/videos/1052"
+       },
+       {
+        "link": "https://vimeo.com/1053",
+        "uri": "/videos/1053"
+       },
+       {
+        "link": "https://vimeo.com/1054",
+        "uri": "/videos/1054"
+       },
+       {
+        "link": "https://vimeo.com/1055",
+        "uri": "/videos/1055"
+       },
+       {
+        "link": "https://vimeo.com/1056",
+        "uri": "/videos/1056"
+       },
+       {
+        "link": "https://vimeo.com/1057",
+        "uri": "/videos/1057"
+       },
+       {
+        "link": "https://vimeo.com/1058",
+        "uri": "/videos/1058"
+       },
+       {
+        "link": "https://vimeo.com/1059",
+        "uri": "/videos/1059"
+       },
+       {
+        "link": "https://vimeo.com/1060",
+        "uri": "/videos/1060"
+       },
+       {
+        "link": "https://vimeo.com/1061",
+        "uri": "/videos/1061"
+       },
+       {
+        "link": "https://vimeo.com/1062",
+        "uri": "/videos/1062"
+       },
+       {
+        "link": "https://vimeo.com/1063",
+        "uri": "/videos/1063"
+       },
+       {
+        "link": "https://vimeo.com/1064",
+        "uri": "/videos/1064"
+       },
+       {
+        "link": "https://vimeo.com/1065",
+        "uri": "/videos/1065"
+       },
+       {
+        "link": "https://vimeo.com/1066",
+        "uri": "/videos/1066"
+       },
+       {
+        "link": "https://vimeo.com/1067",
+        "uri": "/videos/1067"
+       },
+       {
+        "link": "https://vimeo.com/1068",
+        "uri": "/videos/1068"
+       },
+       {
+        "link": "https://vimeo.com/1069",
+        "uri": "/videos/1069"
+       },
+       {
+        "link": "https://vimeo.com/1070",
+        "uri": "/videos/1070"
+       },
+       {
+        "link": "https://vimeo.com/1071",
+        "uri": "/videos/1071"
+       },
+       {
+        "link": "https://vimeo.com/1072",
+        "uri": "/videos/1072"
+       },
+       {
+        "link": "https://vimeo.com/1073",
+        "uri": "/videos/1073"
+       },
+       {
+        "link": "https://vimeo.com/1074",
+        "uri": "/videos/1074"
+       },
+       {
+        "link": "https://vimeo.com/1075",
+        "uri": "/videos/1075"
+       },
+       {
+        "link": "https://vimeo.com/1076",
+        "uri": "/videos/1076"
+       },
+       {
+        "link": "https://vimeo.com/1077",
+        "uri": "/videos/1077"
+       },
+       {
+        "link": "https://vimeo.com/1078",
+        "uri": "/videos/1078"
+       },
+       {
+        "link": "https://vimeo.com/1079",
+        "uri": "/videos/1079"
+       },
+       {
+        "link": "https://vimeo.com/1080",
+        "uri": "/videos/1080"
+       },
+       {
+        "link": "https://vimeo.com/1081",
+        "uri": "/videos/1081"
+       },
+       {
+        "link": "https://vimeo.com/1082",
+        "uri": "/videos/1082"
+       },
+       {
+        "link": "https://vimeo.com/1083",
+        "uri": "/videos/1083"
+       },
+       {
+        "link": "https://vimeo.com/1084",
+        "uri": "/videos/1084"
+       },
+       {
+        "link": "https://vimeo.com/1085",
+        "uri": "/videos/1085"
+       },
+       {
+        "link": "https://vimeo.com/1086",
+        "uri": "/videos/1086"
+       },
+       {
+        "link": "https://vimeo.com/1087",
+        "uri": "/videos/1087"
+       },
+       {
+        "link": "https://vimeo.com/1088",
+        "uri": "/videos/1088"
+       },
+       {
+        "link": "https://vimeo.com/1089",
+        "uri": "/videos/1089"
+       },
+       {
+        "link": "https://vimeo.com/1090",
+        "uri": "/videos/1090"
+       },
+       {
+        "link": "https://vimeo.com/1091",
+        "uri": "/videos/1091"
+       },
+       {
+        "link": "https://vimeo.com/1092",
+        "uri": "/videos/1092"
+       },
+       {
+        "link": "https://vimeo.com/1093",
+        "uri": "/videos/1093"
+       },
+       {
+        "link": "https://vimeo.com/1094",
+        "uri": "/videos/1094"
+       },
+       {
+        "link": "https://vimeo.com/1095",
+        "uri": "/videos/1095"
+       },
+       {
+        "link": "https://vimeo.com/1096",
+        "uri": "/videos/1096"
+       },
+       {
+        "link": "https://vimeo.com/1097",
+        "uri": "/videos/1097"
+       },
+       {
+        "link": "https://vimeo.com/1098",
+        "uri": "/videos/1098"
+       },
+       {
+        "link": "https://vimeo.com/1099",
+        "uri": "/videos/1099"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=2&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/2001",
+        "uri": "/videos/2001"
+       },
+       {
+        "link": "https://vimeo.com/2002",
+        "uri": "/videos/2002"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=2&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"1000\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1000\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1001\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1001\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1002\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1002\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1003\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1003\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1004\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1004\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1005\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1005\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1006\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1006\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1007\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1007\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1008\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1008\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1009\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1009\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1010\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1010\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1011\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1011\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1012\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1012\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1013\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1013\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1014\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1014\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1015\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1015\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1016\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1016\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1017\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1017\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1018\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1018\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1019\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1019\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1020\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1020\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1021\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1021\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1022\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1022\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1023\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1023\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1024\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1024\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1025\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1025\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1026\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1026\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1027\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1027\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1028\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1028\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1029\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1029\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1030\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1030\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1031\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1031\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1032\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1032\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1033\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1033\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1034\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1034\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1035\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1035\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1036\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1036\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1037\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1037\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1038\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1038\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1039\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1039\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1040\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1040\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1041\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1041\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1042\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1042\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1043\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1043\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1044\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1044\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1045\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1045\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1046\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1046\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1047\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1047\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1048\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1048\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1049\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1049\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1050\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1050\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1051\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1051\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1052\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1052\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1053\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1053\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1054\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1054\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1055\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1055\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1056\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1056\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1057\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1057\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1058\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1058\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1059\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1059\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1060\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1060\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1061\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1061\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1062\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1062\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1063\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1063\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1064\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1064\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1065\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1065\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1066\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1066\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1067\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1067\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1068\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1068\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1069\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1069\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1070\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1070\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1071\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1071\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1072\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1072\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1073\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1073\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1074\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1074\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1075\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1075\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1076\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1076\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1077\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1077\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1078\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1078\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1079\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1079\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1080\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1080\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1081\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1081\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1082\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1082\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1083\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1083\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1084\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1084\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1085\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1085\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1086\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1086\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1087\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1087\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1088\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1088\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1089\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1089\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1090\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1090\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1091\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1091\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1092\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1092\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1093\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1093\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1094\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1094\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1095\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1095\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1096\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1096\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1097\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1097\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1098\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1098\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1099\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1099\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"2001\", \"_type\": \"url\", \"url\": \"https://vimeo.com/2001\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"2002\", \"_type\": \"url\", \"url\": \"https://vimeo.com/2002\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 102, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album full page then 400",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/1000",
+        "uri": "/videos/1000"
+       },
+       {
+        "link": "https://vimeo.com/1001",
+        "uri": "/videos/1001"
+       },
+       {
+        "link": "https://vimeo.com/1002",
+        "uri": "/videos/1002"
+       },
+       {
+        "link": "https://vimeo.com/1003",
+        "uri": "/videos/1003"
+       },
+       {
+        "link": "https://vimeo.com/1004",
+        "uri": "/videos/1004"
+       },
+       {
+        "link": "https://vimeo.com/1005",
+        "uri": "/videos/1005"
+       },
+       {
+        "link": "https://vimeo.com/1006",
+        "uri": "/videos/1006"
+       },
+       {
+        "link": "https://vimeo.com/1007",
+        "uri": "/videos/1007"
+       },
+       {
+        "link": "https://vimeo.com/1008",
+        "uri": "/videos/1008"
+       },
+       {
+        "link": "https://vimeo.com/1009",
+        "uri": "/videos/1009"
+       },
+       {
+        "link": "https://vimeo.com/1010",
+        "uri": "/videos/1010"
+       },
+       {
+        "link": "https://vimeo.com/1011",
+        "uri": "/videos/1011"
+       },
+       {
+        "link": "https://vimeo.com/1012",
+        "uri": "/videos/1012"
+       },
+       {
+        "link": "https://vimeo.com/1013",
+        "uri": "/videos/1013"
+       },
+       {
+        "link": "https://vimeo.com/1014",
+        "uri": "/videos/1014"
+       },
+       {
+        "link": "https://vimeo.com/1015",
+        "uri": "/videos/1015"
+       },
+       {
+        "link": "https://vimeo.com/1016",
+        "uri": "/videos/1016"
+       },
+       {
+        "link": "https://vimeo.com/1017",
+        "uri": "/videos/1017"
+       },
+       {
+        "link": "https://vimeo.com/1018",
+        "uri": "/videos/1018"
+       },
+       {
+        "link": "https://vimeo.com/1019",
+        "uri": "/videos/1019"
+       },
+       {
+        "link": "https://vimeo.com/1020",
+        "uri": "/videos/1020"
+       },
+       {
+        "link": "https://vimeo.com/1021",
+        "uri": "/videos/1021"
+       },
+       {
+        "link": "https://vimeo.com/1022",
+        "uri": "/videos/1022"
+       },
+       {
+        "link": "https://vimeo.com/1023",
+        "uri": "/videos/1023"
+       },
+       {
+        "link": "https://vimeo.com/1024",
+        "uri": "/videos/1024"
+       },
+       {
+        "link": "https://vimeo.com/1025",
+        "uri": "/videos/1025"
+       },
+       {
+        "link": "https://vimeo.com/1026",
+        "uri": "/videos/1026"
+       },
+       {
+        "link": "https://vimeo.com/1027",
+        "uri": "/videos/1027"
+       },
+       {
+        "link": "https://vimeo.com/1028",
+        "uri": "/videos/1028"
+       },
+       {
+        "link": "https://vimeo.com/1029",
+        "uri": "/videos/1029"
+       },
+       {
+        "link": "https://vimeo.com/1030",
+        "uri": "/videos/1030"
+       },
+       {
+        "link": "https://vimeo.com/1031",
+        "uri": "/videos/1031"
+       },
+       {
+        "link": "https://vimeo.com/1032",
+        "uri": "/videos/1032"
+       },
+       {
+        "link": "https://vimeo.com/1033",
+        "uri": "/videos/1033"
+       },
+       {
+        "link": "https://vimeo.com/1034",
+        "uri": "/videos/1034"
+       },
+       {
+        "link": "https://vimeo.com/1035",
+        "uri": "/videos/1035"
+       },
+       {
+        "link": "https://vimeo.com/1036",
+        "uri": "/videos/1036"
+       },
+       {
+        "link": "https://vimeo.com/1037",
+        "uri": "/videos/1037"
+       },
+       {
+        "link": "https://vimeo.com/1038",
+        "uri": "/videos/1038"
+       },
+       {
+        "link": "https://vimeo.com/1039",
+        "uri": "/videos/1039"
+       },
+       {
+        "link": "https://vimeo.com/1040",
+        "uri": "/videos/1040"
+       },
+       {
+        "link": "https://vimeo.com/1041",
+        "uri": "/videos/1041"
+       },
+       {
+        "link": "https://vimeo.com/1042",
+        "uri": "/videos/1042"
+       },
+       {
+        "link": "https://vimeo.com/1043",
+        "uri": "/videos/1043"
+       },
+       {
+        "link": "https://vimeo.com/1044",
+        "uri": "/videos/1044"
+       },
+       {
+        "link": "https://vimeo.com/1045",
+        "uri": "/videos/1045"
+       },
+       {
+        "link": "https://vimeo.com/1046",
+        "uri": "/videos/1046"
+       },
+       {
+        "link": "https://vimeo.com/1047",
+        "uri": "/videos/1047"
+       },
+       {
+        "link": "https://vimeo.com/1048",
+        "uri": "/videos/1048"
+       },
+       {
+        "link": "https://vimeo.com/1049",
+        "uri": "/videos/1049"
+       },
+       {
+        "link": "https://vimeo.com/1050",
+        "uri": "/videos/1050"
+       },
+       {
+        "link": "https://vimeo.com/1051",
+        "uri": "/videos/1051"
+       },
+       {
+        "link": "https://vimeo.com/1052",
+        "uri": "/videos/1052"
+       },
+       {
+        "link": "https://vimeo.com/1053",
+        "uri": "/videos/1053"
+       },
+       {
+        "link": "https://vimeo.com/1054",
+        "uri": "/videos/1054"
+       },
+       {
+        "link": "https://vimeo.com/1055",
+        "uri": "/videos/1055"
+       },
+       {
+        "link": "https://vimeo.com/1056",
+        "uri": "/videos/1056"
+       },
+       {
+        "link": "https://vimeo.com/1057",
+        "uri": "/videos/1057"
+       },
+       {
+        "link": "https://vimeo.com/1058",
+        "uri": "/videos/1058"
+       },
+       {
+        "link": "https://vimeo.com/1059",
+        "uri": "/videos/1059"
+       },
+       {
+        "link": "https://vimeo.com/1060",
+        "uri": "/videos/1060"
+       },
+       {
+        "link": "https://vimeo.com/1061",
+        "uri": "/videos/1061"
+       },
+       {
+        "link": "https://vimeo.com/1062",
+        "uri": "/videos/1062"
+       },
+       {
+        "link": "https://vimeo.com/1063",
+        "uri": "/videos/1063"
+       },
+       {
+        "link": "https://vimeo.com/1064",
+        "uri": "/videos/1064"
+       },
+       {
+        "link": "https://vimeo.com/1065",
+        "uri": "/videos/1065"
+       },
+       {
+        "link": "https://vimeo.com/1066",
+        "uri": "/videos/1066"
+       },
+       {
+        "link": "https://vimeo.com/1067",
+        "uri": "/videos/1067"
+       },
+       {
+        "link": "https://vimeo.com/1068",
+        "uri": "/videos/1068"
+       },
+       {
+        "link": "https://vimeo.com/1069",
+        "uri": "/videos/1069"
+       },
+       {
+        "link": "https://vimeo.com/1070",
+        "uri": "/videos/1070"
+       },
+       {
+        "link": "https://vimeo.com/1071",
+        "uri": "/videos/1071"
+       },
+       {
+        "link": "https://vimeo.com/1072",
+        "uri": "/videos/1072"
+       },
+       {
+        "link": "https://vimeo.com/1073",
+        "uri": "/videos/1073"
+       },
+       {
+        "link": "https://vimeo.com/1074",
+        "uri": "/videos/1074"
+       },
+       {
+        "link": "https://vimeo.com/1075",
+        "uri": "/videos/1075"
+       },
+       {
+        "link": "https://vimeo.com/1076",
+        "uri": "/videos/1076"
+       },
+       {
+        "link": "https://vimeo.com/1077",
+        "uri": "/videos/1077"
+       },
+       {
+        "link": "https://vimeo.com/1078",
+        "uri": "/videos/1078"
+       },
+       {
+        "link": "https://vimeo.com/1079",
+        "uri": "/videos/1079"
+       },
+       {
+        "link": "https://vimeo.com/1080",
+        "uri": "/videos/1080"
+       },
+       {
+        "link": "https://vimeo.com/1081",
+        "uri": "/videos/1081"
+       },
+       {
+        "link": "https://vimeo.com/1082",
+        "uri": "/videos/1082"
+       },
+       {
+        "link": "https://vimeo.com/1083",
+        "uri": "/videos/1083"
+       },
+       {
+        "link": "https://vimeo.com/1084",
+        "uri": "/videos/1084"
+       },
+       {
+        "link": "https://vimeo.com/1085",
+        "uri": "/videos/1085"
+       },
+       {
+        "link": "https://vimeo.com/1086",
+        "uri": "/videos/1086"
+       },
+       {
+        "link": "https://vimeo.com/1087",
+        "uri": "/videos/1087"
+       },
+       {
+        "link": "https://vimeo.com/1088",
+        "uri": "/videos/1088"
+       },
+       {
+        "link": "https://vimeo.com/1089",
+        "uri": "/videos/1089"
+       },
+       {
+        "link": "https://vimeo.com/1090",
+        "uri": "/videos/1090"
+       },
+       {
+        "link": "https://vimeo.com/1091",
+        "uri": "/videos/1091"
+       },
+       {
+        "link": "https://vimeo.com/1092",
+        "uri": "/videos/1092"
+       },
+       {
+        "link": "https://vimeo.com/1093",
+        "uri": "/videos/1093"
+       },
+       {
+        "link": "https://vimeo.com/1094",
+        "uri": "/videos/1094"
+       },
+       {
+        "link": "https://vimeo.com/1095",
+        "uri": "/videos/1095"
+       },
+       {
+        "link": "https://vimeo.com/1096",
+        "uri": "/videos/1096"
+       },
+       {
+        "link": "https://vimeo.com/1097",
+        "uri": "/videos/1097"
+       },
+       {
+        "link": "https://vimeo.com/1098",
+        "uri": "/videos/1098"
+       },
+       {
+        "link": "https://vimeo.com/1099",
+        "uri": "/videos/1099"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=2&per_page=100",
+     "status": 400,
+     "json": {
+      "error": "past end"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=2&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"1000\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1000\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1001\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1001\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1002\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1002\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1003\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1003\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1004\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1004\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1005\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1005\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1006\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1006\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1007\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1007\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1008\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1008\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1009\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1009\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1010\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1010\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1011\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1011\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1012\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1012\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1013\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1013\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1014\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1014\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1015\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1015\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1016\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1016\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1017\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1017\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1018\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1018\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1019\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1019\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1020\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1020\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1021\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1021\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1022\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1022\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1023\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1023\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1024\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1024\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1025\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1025\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1026\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1026\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1027\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1027\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1028\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1028\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1029\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1029\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1030\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1030\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1031\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1031\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1032\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1032\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1033\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1033\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1034\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1034\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1035\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1035\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1036\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1036\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1037\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1037\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1038\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1038\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1039\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1039\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1040\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1040\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1041\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1041\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1042\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1042\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1043\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1043\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1044\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1044\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1045\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1045\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1046\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1046\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1047\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1047\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1048\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1048\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1049\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1049\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1050\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1050\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1051\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1051\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1052\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1052\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1053\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1053\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1054\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1054\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1055\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1055\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1056\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1056\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1057\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1057\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1058\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1058\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1059\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1059\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1060\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1060\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1061\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1061\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1062\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1062\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1063\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1063\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1064\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1064\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1065\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1065\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1066\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1066\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1067\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1067\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1068\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1068\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1069\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1069\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1070\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1070\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1071\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1071\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1072\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1072\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1073\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1073\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1074\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1074\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1075\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1075\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1076\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1076\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1077\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1077\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1078\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1078\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1079\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1079\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1080\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1080\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1081\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1081\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1082\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1082\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1083\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1083\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1084\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1084\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1085\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1085\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1086\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1086\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1087\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1087\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1088\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1088\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1089\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1089\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1090\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1090\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1091\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1091\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1092\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1092\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1093\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1093\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1094\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1094\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1095\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1095\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1096\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1096\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1097\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1097\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1098\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1098\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1099\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1099\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 100, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album page 400",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "status": 400,
+     "json": {}
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album page 500",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "status": 500,
+     "json": {}
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [null], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"requested_entries\": [1], \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: 2632481: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album missing links",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "X"
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "uri": "/videos/1"
+       },
+       {
+        "link": "https://vimeo.com/2"
+       },
+       {
+        "link": "",
+        "uri": "/videos/3"
+       },
+       {
+        "link": "https://vimeo.com/4",
+        "uri": "/videos/4"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"X\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"_type\": \"url\", \"url\": \"https://vimeo.com/2\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"4\", \"_type\": \"url\", \"url\": \"https://vimeo.com/4\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album no data",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "total": 0
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [null], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"requested_entries\": [1], \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: 'data'"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album metadata 404",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "status": 404,
+     "json": {}
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] 2632481: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album password",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "password"
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/showcase/2632481/auth",
+     "method": "POST",
+     "request_body": "password=open&token=xsrf123.abc",
+     "json": {
+      "hashed_pass": "hp9"
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100&_hashed_pass=hp9",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--video-password",
+    "open",
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "POST",
+     "url": "https://vimeo.com/showcase/2632481/auth",
+     "body": "password=open&token=xsrf123.abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100&_hashed_pass=hp9"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"101\", \"_type\": \"url\", \"url\": \"https://vimeo.com/101\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album password missing",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "password"
+      }
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] 2632481: This album is protected by a password, use the --video-password option"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album wrong password",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "password"
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/showcase/2632481/auth",
+     "method": "POST",
+     "status": 401,
+     "json": {}
+    }
+   ],
+   "args": [
+    "--video-password",
+    "shut",
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "POST",
+     "url": "https://vimeo.com/showcase/2632481/auth",
+     "body": "password=shut&token=xsrf123.abc"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] 2632481: Wrong password"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase slug",
+   "url": "https://vimeo.com/showcase/nepal-trip",
+   "responses": [
+    {
+     "url": "https://vimeo.com/showcase/nepal-trip/auth",
+     "json": {
+      "metadata": {
+       "id": 2632481
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/showcase/nepal-trip/auth"
+    },
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"101\", \"_type\": \"url\", \"url\": \"https://vimeo.com/101\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/nepal-trip\", \"original_url\": \"https://vimeo.com/showcase/nepal-trip\", \"webpage_url_basename\": \"nepal-trip\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase slug 401",
+   "url": "https://vimeo.com/showcase/nepal-trip",
+   "responses": [
+    {
+     "url": "https://vimeo.com/showcase/nepal-trip/auth",
+     "status": 401,
+     "json": {
+      "metadata": {
+       "id": "2632481"
+      }
+     }
+    },
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/showcase/nepal-trip/auth"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] nepal-trip: Unable to extract album ID; please report this issue"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase slug no id",
+   "url": "https://vimeo.com/showcase/nepal-trip",
+   "responses": [
+    {
+     "url": "https://vimeo.com/showcase/nepal-trip/auth",
+     "json": {
+      "metadata": {}
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/showcase/nepal-trip/auth"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] nepal-trip: Unable to extract album ID; please report this issue"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase slug 500",
+   "url": "https://vimeo.com/showcase/nepal-trip",
+   "responses": [
+    {
+     "url": "https://vimeo.com/showcase/nepal-trip/auth",
+     "status": 500,
+     "json": {}
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/showcase/nepal-trip/auth"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] nepal-trip: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase embed",
+   "url": "https://vimeo.com/showcase/2632481/embed",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=true&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=true&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       },
+       {
+        "link": "https://vimeo.com/x",
+        "uri": "/channels/1"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=true&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=true&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"101\", \"_type\": \"url\", \"url\": \"https://player.vimeo.com/video/101\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481/embed\", \"original_url\": \"https://vimeo.com/showcase/2632481/embed\", \"webpage_url_basename\": \"embed\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [vimeo:album] Skipping due to missing video ID: https://vimeo.com/x"
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "showcase embed 403",
+   "url": "https://vimeo.com/showcase/2632481/embed",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=true&referrer=&fields=description%2Cname%2Cprivacy",
+     "status": 403,
+     "json": {}
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=true&referrer=&fields=description%2Cname%2Cprivacy"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [vimeo:album] 2632481: Cannot download embed-only video without embedding URL. Please call yt-dlp with the URL of the page that embeds this video."
+   ]
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album -J entries",
+   "url": "https://vimeo.com/album/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/101",
+        "uri": "/videos/101"
+       },
+       {
+        "link": "https://vimeo.com/102",
+        "uri": "/videos/102"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-j"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"ie_key\": \"Vimeo\", \"id\": \"101\", \"_type\": \"url\", \"url\": \"https://vimeo.com/101\", \"__x_forwarded_for_ip\": null, \"webpage_url\": \"https://vimeo.com/101\", \"original_url\": \"https://vimeo.com/101\", \"webpage_url_basename\": \"101\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo\", \"extractor_key\": \"Vimeo\", \"playlist_count\": 2, \"playlist\": \"Nepal & Tibet\", \"playlist_id\": \"2632481\", \"playlist_title\": \"Nepal & Tibet\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://vimeo.com/album/2632481\", \"n_entries\": 2, \"playlist_index\": 1, \"__last_playlist_index\": 2, \"playlist_autonumber\": 1, \"epoch\": 0, \"release_year\": null, \"_version\": {}}",
+    "{\"ie_key\": \"Vimeo\", \"id\": \"102\", \"_type\": \"url\", \"url\": \"https://vimeo.com/102\", \"__x_forwarded_for_ip\": null, \"webpage_url\": \"https://vimeo.com/102\", \"original_url\": \"https://vimeo.com/102\", \"webpage_url_basename\": \"102\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo\", \"extractor_key\": \"Vimeo\", \"playlist_count\": 2, \"playlist\": \"Nepal & Tibet\", \"playlist_id\": \"2632481\", \"playlist_title\": \"Nepal & Tibet\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://vimeo.com/album/2632481\", \"n_entries\": 2, \"playlist_index\": 2, \"__last_playlist_index\": 2, \"playlist_autonumber\": 2, \"epoch\": 0, \"release_year\": null, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "album items",
+   "url": "https://vimeo.com/showcase/2632481",
+   "responses": [
+    {
+     "url": "https://vimeo.com/_next/viewer",
+     "json": {
+      "jwt": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJleHAiOiA0MTAyNDQ0ODAwLCAiYXBwX2lkIjogNTg0Nzl9.c2lnbmF0dXJl",
+      "xsrft": "xsrf123.abc",
+      "user_id": null
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy",
+     "json": {
+      "name": "Nepal & Tibet",
+      "description": "Photos from the trip",
+      "privacy": {
+       "view": "anybody"
+      }
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/1000",
+        "uri": "/videos/1000"
+       },
+       {
+        "link": "https://vimeo.com/1001",
+        "uri": "/videos/1001"
+       },
+       {
+        "link": "https://vimeo.com/1002",
+        "uri": "/videos/1002"
+       },
+       {
+        "link": "https://vimeo.com/1003",
+        "uri": "/videos/1003"
+       },
+       {
+        "link": "https://vimeo.com/1004",
+        "uri": "/videos/1004"
+       },
+       {
+        "link": "https://vimeo.com/1005",
+        "uri": "/videos/1005"
+       },
+       {
+        "link": "https://vimeo.com/1006",
+        "uri": "/videos/1006"
+       },
+       {
+        "link": "https://vimeo.com/1007",
+        "uri": "/videos/1007"
+       },
+       {
+        "link": "https://vimeo.com/1008",
+        "uri": "/videos/1008"
+       },
+       {
+        "link": "https://vimeo.com/1009",
+        "uri": "/videos/1009"
+       },
+       {
+        "link": "https://vimeo.com/1010",
+        "uri": "/videos/1010"
+       },
+       {
+        "link": "https://vimeo.com/1011",
+        "uri": "/videos/1011"
+       },
+       {
+        "link": "https://vimeo.com/1012",
+        "uri": "/videos/1012"
+       },
+       {
+        "link": "https://vimeo.com/1013",
+        "uri": "/videos/1013"
+       },
+       {
+        "link": "https://vimeo.com/1014",
+        "uri": "/videos/1014"
+       },
+       {
+        "link": "https://vimeo.com/1015",
+        "uri": "/videos/1015"
+       },
+       {
+        "link": "https://vimeo.com/1016",
+        "uri": "/videos/1016"
+       },
+       {
+        "link": "https://vimeo.com/1017",
+        "uri": "/videos/1017"
+       },
+       {
+        "link": "https://vimeo.com/1018",
+        "uri": "/videos/1018"
+       },
+       {
+        "link": "https://vimeo.com/1019",
+        "uri": "/videos/1019"
+       },
+       {
+        "link": "https://vimeo.com/1020",
+        "uri": "/videos/1020"
+       },
+       {
+        "link": "https://vimeo.com/1021",
+        "uri": "/videos/1021"
+       },
+       {
+        "link": "https://vimeo.com/1022",
+        "uri": "/videos/1022"
+       },
+       {
+        "link": "https://vimeo.com/1023",
+        "uri": "/videos/1023"
+       },
+       {
+        "link": "https://vimeo.com/1024",
+        "uri": "/videos/1024"
+       },
+       {
+        "link": "https://vimeo.com/1025",
+        "uri": "/videos/1025"
+       },
+       {
+        "link": "https://vimeo.com/1026",
+        "uri": "/videos/1026"
+       },
+       {
+        "link": "https://vimeo.com/1027",
+        "uri": "/videos/1027"
+       },
+       {
+        "link": "https://vimeo.com/1028",
+        "uri": "/videos/1028"
+       },
+       {
+        "link": "https://vimeo.com/1029",
+        "uri": "/videos/1029"
+       },
+       {
+        "link": "https://vimeo.com/1030",
+        "uri": "/videos/1030"
+       },
+       {
+        "link": "https://vimeo.com/1031",
+        "uri": "/videos/1031"
+       },
+       {
+        "link": "https://vimeo.com/1032",
+        "uri": "/videos/1032"
+       },
+       {
+        "link": "https://vimeo.com/1033",
+        "uri": "/videos/1033"
+       },
+       {
+        "link": "https://vimeo.com/1034",
+        "uri": "/videos/1034"
+       },
+       {
+        "link": "https://vimeo.com/1035",
+        "uri": "/videos/1035"
+       },
+       {
+        "link": "https://vimeo.com/1036",
+        "uri": "/videos/1036"
+       },
+       {
+        "link": "https://vimeo.com/1037",
+        "uri": "/videos/1037"
+       },
+       {
+        "link": "https://vimeo.com/1038",
+        "uri": "/videos/1038"
+       },
+       {
+        "link": "https://vimeo.com/1039",
+        "uri": "/videos/1039"
+       },
+       {
+        "link": "https://vimeo.com/1040",
+        "uri": "/videos/1040"
+       },
+       {
+        "link": "https://vimeo.com/1041",
+        "uri": "/videos/1041"
+       },
+       {
+        "link": "https://vimeo.com/1042",
+        "uri": "/videos/1042"
+       },
+       {
+        "link": "https://vimeo.com/1043",
+        "uri": "/videos/1043"
+       },
+       {
+        "link": "https://vimeo.com/1044",
+        "uri": "/videos/1044"
+       },
+       {
+        "link": "https://vimeo.com/1045",
+        "uri": "/videos/1045"
+       },
+       {
+        "link": "https://vimeo.com/1046",
+        "uri": "/videos/1046"
+       },
+       {
+        "link": "https://vimeo.com/1047",
+        "uri": "/videos/1047"
+       },
+       {
+        "link": "https://vimeo.com/1048",
+        "uri": "/videos/1048"
+       },
+       {
+        "link": "https://vimeo.com/1049",
+        "uri": "/videos/1049"
+       },
+       {
+        "link": "https://vimeo.com/1050",
+        "uri": "/videos/1050"
+       },
+       {
+        "link": "https://vimeo.com/1051",
+        "uri": "/videos/1051"
+       },
+       {
+        "link": "https://vimeo.com/1052",
+        "uri": "/videos/1052"
+       },
+       {
+        "link": "https://vimeo.com/1053",
+        "uri": "/videos/1053"
+       },
+       {
+        "link": "https://vimeo.com/1054",
+        "uri": "/videos/1054"
+       },
+       {
+        "link": "https://vimeo.com/1055",
+        "uri": "/videos/1055"
+       },
+       {
+        "link": "https://vimeo.com/1056",
+        "uri": "/videos/1056"
+       },
+       {
+        "link": "https://vimeo.com/1057",
+        "uri": "/videos/1057"
+       },
+       {
+        "link": "https://vimeo.com/1058",
+        "uri": "/videos/1058"
+       },
+       {
+        "link": "https://vimeo.com/1059",
+        "uri": "/videos/1059"
+       },
+       {
+        "link": "https://vimeo.com/1060",
+        "uri": "/videos/1060"
+       },
+       {
+        "link": "https://vimeo.com/1061",
+        "uri": "/videos/1061"
+       },
+       {
+        "link": "https://vimeo.com/1062",
+        "uri": "/videos/1062"
+       },
+       {
+        "link": "https://vimeo.com/1063",
+        "uri": "/videos/1063"
+       },
+       {
+        "link": "https://vimeo.com/1064",
+        "uri": "/videos/1064"
+       },
+       {
+        "link": "https://vimeo.com/1065",
+        "uri": "/videos/1065"
+       },
+       {
+        "link": "https://vimeo.com/1066",
+        "uri": "/videos/1066"
+       },
+       {
+        "link": "https://vimeo.com/1067",
+        "uri": "/videos/1067"
+       },
+       {
+        "link": "https://vimeo.com/1068",
+        "uri": "/videos/1068"
+       },
+       {
+        "link": "https://vimeo.com/1069",
+        "uri": "/videos/1069"
+       },
+       {
+        "link": "https://vimeo.com/1070",
+        "uri": "/videos/1070"
+       },
+       {
+        "link": "https://vimeo.com/1071",
+        "uri": "/videos/1071"
+       },
+       {
+        "link": "https://vimeo.com/1072",
+        "uri": "/videos/1072"
+       },
+       {
+        "link": "https://vimeo.com/1073",
+        "uri": "/videos/1073"
+       },
+       {
+        "link": "https://vimeo.com/1074",
+        "uri": "/videos/1074"
+       },
+       {
+        "link": "https://vimeo.com/1075",
+        "uri": "/videos/1075"
+       },
+       {
+        "link": "https://vimeo.com/1076",
+        "uri": "/videos/1076"
+       },
+       {
+        "link": "https://vimeo.com/1077",
+        "uri": "/videos/1077"
+       },
+       {
+        "link": "https://vimeo.com/1078",
+        "uri": "/videos/1078"
+       },
+       {
+        "link": "https://vimeo.com/1079",
+        "uri": "/videos/1079"
+       },
+       {
+        "link": "https://vimeo.com/1080",
+        "uri": "/videos/1080"
+       },
+       {
+        "link": "https://vimeo.com/1081",
+        "uri": "/videos/1081"
+       },
+       {
+        "link": "https://vimeo.com/1082",
+        "uri": "/videos/1082"
+       },
+       {
+        "link": "https://vimeo.com/1083",
+        "uri": "/videos/1083"
+       },
+       {
+        "link": "https://vimeo.com/1084",
+        "uri": "/videos/1084"
+       },
+       {
+        "link": "https://vimeo.com/1085",
+        "uri": "/videos/1085"
+       },
+       {
+        "link": "https://vimeo.com/1086",
+        "uri": "/videos/1086"
+       },
+       {
+        "link": "https://vimeo.com/1087",
+        "uri": "/videos/1087"
+       },
+       {
+        "link": "https://vimeo.com/1088",
+        "uri": "/videos/1088"
+       },
+       {
+        "link": "https://vimeo.com/1089",
+        "uri": "/videos/1089"
+       },
+       {
+        "link": "https://vimeo.com/1090",
+        "uri": "/videos/1090"
+       },
+       {
+        "link": "https://vimeo.com/1091",
+        "uri": "/videos/1091"
+       },
+       {
+        "link": "https://vimeo.com/1092",
+        "uri": "/videos/1092"
+       },
+       {
+        "link": "https://vimeo.com/1093",
+        "uri": "/videos/1093"
+       },
+       {
+        "link": "https://vimeo.com/1094",
+        "uri": "/videos/1094"
+       },
+       {
+        "link": "https://vimeo.com/1095",
+        "uri": "/videos/1095"
+       },
+       {
+        "link": "https://vimeo.com/1096",
+        "uri": "/videos/1096"
+       },
+       {
+        "link": "https://vimeo.com/1097",
+        "uri": "/videos/1097"
+       },
+       {
+        "link": "https://vimeo.com/1098",
+        "uri": "/videos/1098"
+       },
+       {
+        "link": "https://vimeo.com/1099",
+        "uri": "/videos/1099"
+       }
+      ]
+     }
+    },
+    {
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=2&per_page=100",
+     "json": {
+      "data": [
+       {
+        "link": "https://vimeo.com/2001",
+        "uri": "/videos/2001"
+       },
+       {
+        "link": "https://vimeo.com/2002",
+        "uri": "/videos/2002"
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J",
+    "-I",
+    "99:101"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/_next/viewer"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481?is_embed=false&referrer=&fields=description%2Cname%2Cprivacy"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=1&per_page=100"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.vimeo.com/albums/2632481/videos?is_embed=false&referrer=&fields=link%2Curi&page=2&per_page=100"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2632481\", \"title\": \"Nepal & Tibet\", \"description\": \"Photos from the trip\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"1098\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1098\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"1099\", \"_type\": \"url\", \"url\": \"https://vimeo.com/1099\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Vimeo\", \"id\": \"2001\", \"_type\": \"url\", \"url\": \"https://vimeo.com/2001\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/showcase/2632481\", \"original_url\": \"https://vimeo.com/showcase/2632481\", \"webpage_url_basename\": \"2632481\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:album\", \"extractor_key\": \"VimeoAlbum\", \"release_year\": null, \"requested_entries\": [99, 100, 101], \"playlist_count\": null, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "likes sort",
+   "url": "https://vimeo.com/user755559/likes/sort:date",
+   "responses": [
+    {
+     "url": "https://vimeo.com/user755559/likes/page:1/",
+     "body": "<!DOCTYPE html><html><head><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Vimeo Staff Picks &amp; Friends\" href=\"/x\"></head><body><ol><li id=\"clip_611\" data-x=\"1\"><a href=\"/611\" class=\"thumb\" title=\"Clip 611 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/user755559/likes/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"user755559\", \"title\": \"Vimeo Staff Picks & Friends\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"611\", \"title\": \"Clip 611 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/611\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/user755559/likes/sort:date\", \"original_url\": \"https://vimeo.com/user755559/likes/sort:date\", \"webpage_url_basename\": \"sort:date\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:likes\", \"extractor_key\": \"VimeoLikes\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vimeo-lists",
+   "name": "user -I",
+   "url": "https://vimeo.com/nkistudio",
+   "responses": [
+    {
+     "url": "https://vimeo.com/nkistudio/videos/page:1/",
+     "body": "<!DOCTYPE html><html><head><a href=\"/nkistudio\" class=\"user\">NKI Studio</a></head><body><ol><li id=\"clip_121\" data-x=\"1\"><a href=\"/nkistudio/121\" class=\"thumb\" title=\"Clip 121 &amp; more\">clip</a></li>\n<li id=\"clip_232\" data-x=\"1\"><a href=\"/nkistudio/232\" class=\"thumb\" title=\"Clip 232 &amp; more\">clip</a></li></ol></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J",
+    "-I",
+    "2"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vimeo.com/nkistudio/videos/page:1/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"nkistudio\", \"title\": \"NKI Studio\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Vimeo\", \"id\": \"232\", \"title\": \"Clip 232 &amp; more\", \"_type\": \"url\", \"url\": \"https://vimeo.com/nkistudio/232\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://vimeo.com/nkistudio\", \"original_url\": \"https://vimeo.com/nkistudio\", \"webpage_url_basename\": \"nkistudio\", \"webpage_url_domain\": \"vimeo.com\", \"extractor\": \"vimeo:user\", \"extractor_key\": \"VimeoUser\", \"release_year\": null, \"requested_entries\": [2], \"playlist_count\": null, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
    "site": "vimeo",
    "name": "player page",
    "url": "https://player.vimeo.com/video/76979871",

@@ -612,7 +612,20 @@ Known differences from yt-dlp:
 - The message for a request refused by its TLS fingerprint is not coloured. A `--referer` you give is replaced by the one Vimeo needs.
 - JSON-LD fields that describe a format are left out.
 - mmrl doesn't fetch a new android token itself, as yt-dlp doesn't.
-- Vimeo's on-demand, channel, user, album, group, review, watch-later, likes, VHX, Pro and event pages come in later parts.
+- Vimeo's on-demand, review, VHX, Pro and event pages come in later parts.
+
+#### 9t. Vimeo list pages (done)
+
+- Six adapters list Vimeo's pages of videos: channels (`vimeo-channel.lua`), users (`vimeo-user.lua`), groups (`vimeo-group.lua`), likes (`vimeo-likes.lua`), the signed-in Watch Later list (`vimeo-watchlater.lua`), and albums and showcases with their embed pages (`vimeo-album.lua`). Albums are read from Vimeo's API, 100 videos a page, and take `--video-password` for a protected showcase. All of them sign in as the video adapter does.
+- With `--flat-playlist`, each printed entry now gets its own page address and the adapter its `ie_key` names, as yt-dlp's `add_default_extra_info` gives them.
+- The CLI knows a list's length when the adapter gave it whole, and otherwise only once a read has gone past its last entry, as yt-dlp does. So `-I` on a list read page by page leaves `playlist_count` empty, as in yt-dlp.
+- Checked by replay against yt-dlp 2026.12.12 on 43 cases (`tests/fixtures/sites/vimeo-lists.json`). All 371 site cases match.
+
+Known differences from yt-dlp:
+
+- The `:vimeowatchlater` keyword isn't taken; use the Watch Later page's address.
+- A `--referer` you give isn't passed on to an album's embedded videos. Only a referer smuggled into the address is.
+- Each Vimeo adapter keeps its own sign-in token, where yt-dlp shares one across its Vimeo extractors.
 
 #### Still to come in milestone 9
 
