@@ -670,6 +670,17 @@ Known differences from yt-dlp:
 
 - When a page of a list brings back the cursor of the page before, yt-dlp asks for the same page again without end; mmrl stops there.
 
+#### 9y. Pinterest pins and boards (done)
+
+- `adapters/pinterest.lua` reads Pinterest pins (`pinterest.com/pin/<id>`, on every Pinterest country domain) and boards (`pinterest:collection`, `pinterest.com/<user>/<board>`) from Pinterest's resource API, as yt-dlp's PinterestIE and PinterestCollectionIE do. A pin gives its HLS and MP4 videos (from a video pin or an idea pin's pages), its images as thumbnails, its counts and tags. A pin that embeds a video from another site hands that page on. A board is read page by page with its bookmarks.
+- A playlist's videos can now name their own adapter with `ie`, and may come with no formats, as a board's image pins do. Formats can carry their own `duration`, and a format with only a width shows its resolution as `<width>x?`.
+- With `-J`, a board's videos now take the board's `webpage_url_basename` and `webpage_url_domain`, and a video with no formats under `--ignore-no-formats-error` keeps its file name in `requested_downloads`, as yt-dlp does.
+- Checked by replay against yt-dlp 2026.12.12 on 46 cases (`tests/fixtures/sites/pinterest.json`). All 562 site cases match.
+
+Known differences from yt-dlp:
+
+- When a board page brings back the bookmark it was asked with, yt-dlp asks for the same page again without end; mmrl stops there.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

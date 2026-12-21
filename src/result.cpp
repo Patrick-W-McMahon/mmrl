@@ -447,8 +447,10 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     }
 
     result->kind = ext.type == Extraction::Type::Playlist ? MMRL_RESULT_PLAYLIST : MMRL_RESULT_VIDEO;
-    result->adapter = origin.adapter;
-    result->adapter_key = adapter_key(origin.adapter, instance);
+    /* An entry may name the adapter it comes from, as yt-dlp's extractors set 'extractor' on the videos
+       of a list. */
+    result->adapter = ext.ie ? *ext.ie : origin.adapter;
+    result->adapter_key = adapter_key(result->adapter, instance);
 
     std::optional<std::string> page;
     if (top) {
@@ -473,7 +475,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         }
     }
     if (page) add_page_fields(info, *page);
-    info.set("extractor", Value::string(origin.adapter));
+    info.set("extractor", Value::string(result->adapter));
     info.set("extractor_key", Value::string(result->adapter_key));
 
     if (ext.type == Extraction::Type::Video) {
@@ -601,6 +603,9 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.manifest_stream_number) f.set("manifest_stream_number", Value::integer(*m.manifest_stream_number));
     if (m.is_dash_periods) f.set("is_dash_periods", Value::boolean(true));
     if (m.is_from_start) f.set("is_from_start", Value::boolean(true));
+    if (m.duration) {
+        f.set("duration", m.duration_integer ? Value::integer(static_cast<std::int64_t>(*m.duration)) : Value::number(*m.duration));
+    }
     if (m.rows) f.set("rows", Value::integer(m.rows));
     if (m.columns) f.set("columns", Value::integer(m.columns));
     if (!m.ffmpeg_args.empty() || !m.ffmpeg_args_out.empty()) {
@@ -633,6 +638,7 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.width && m.height) resolution = std::to_string(m.width) + "x" + std::to_string(m.height);
     else if (m.height) resolution = std::to_string(m.height) + "p";
     else if (m.kind == MMRL_MEDIA_AUDIO || vcodec == "none") resolution = "audio only";
+    else if (m.width) resolution = std::to_string(m.width) + "x?";
     if (m.kind == MMRL_MEDIA_IMAGE) resolution = m.width && m.height ? resolution : "image";
     if (!resolution.empty()) f.set("resolution", Value::string(resolution));
     if (m.aspect_ratio) f.set("aspect_ratio", Value::number(*m.aspect_ratio));

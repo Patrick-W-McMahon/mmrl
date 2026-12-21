@@ -842,6 +842,9 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.aspect_ratio = expect_number(L, p, 0.01, 100);
         } else if (key == "ffmpeg_args" || key == "ffmpeg_args_out") {
             (key == "ffmpeg_args" ? m.ffmpeg_args : m.ffmpeg_args_out) = read_ffmpeg_args(L, p, key == "ffmpeg_args_out");
+        } else if (key == "duration") {
+            m.duration = expect_number(L, p, 0, 1e12);
+            m.duration_integer = lua_isinteger(L, -1) != 0;
         } else if (key == "rows" || key == "columns") {
             int n = static_cast<int>(expect_integer(L, p, 1, 1000));
             (key == "rows" ? m.rows : m.columns) = n;
@@ -952,9 +955,11 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             if (!lua_isboolean(L, value)) bad(L, p, "must be true or false");
             out.transparent = lua_toboolean(L, value) != 0;
         } else if (key == "ie") {
-            /* yt-dlp's url_result(url, ie): the adapter named, or false for none, so no ie_key. */
-            if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
-            if (lua_isboolean(L, value) && !lua_toboolean(L, value)) {
+            /* yt-dlp's url_result(url, ie): the adapter named, or false for none, so no ie_key. A video
+               entry of a playlist may name the adapter it comes from too. */
+            if (out.type != Extraction::Type::Url && out.type != Extraction::Type::Video)
+                bad(L, p, "is only allowed on a \"url\" result or a video; set type = \"url\"");
+            if (out.type == Extraction::Type::Url && lua_isboolean(L, value) && !lua_toboolean(L, value)) {
                 out.names_adapter = false;
             } else if (lua_type(L, value) == LUA_TSTRING) {
                 std::string name = expect_string(L, p);
@@ -992,9 +997,8 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
     }
 
     if (out.type == Extraction::Type::Url && !out.url) bad(L, join(path, "url"), "is required on a \"url\" result");
-    if (level == Level::Entry && out.type == Extraction::Type::Video && out.media.empty()) {
-        bad(L, join(path, "media"), "must list at least one media candidate");
-    }
+    /* A video entry of a playlist may list no media, as a yt-dlp extractor's list can hold a video with
+       no formats: the host finds that out when it takes the entry, as yt-dlp's raise_no_formats does. */
 }
 
 }  // namespace

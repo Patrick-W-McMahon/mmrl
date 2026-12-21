@@ -628,6 +628,9 @@ private:
     std::set<std::string> printed_;
     long long num_downloads_ = 0;
     long long num_videos_ = 0;
+    /* Set while a playlist's own (not url) entry is processed: yt-dlp gives it no default extra info, so the
+       playlist's webpage_url_basename and webpage_url_domain fill it. */
+    bool inline_entry_ = false;
     int retcode_ = 0;
     int playlist_level_ = 0;
     std::set<std::string> playlist_urls_;
@@ -1923,7 +1926,12 @@ std::optional<Value> Runner::process_result(const mmrl_result &result, const Val
 }
 
 std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value &extra) {
-    if (mmrl_result_get_kind(&entry) != MMRL_RESULT_URL) return process_result(entry, extra);
+    if (mmrl_result_get_kind(&entry) != MMRL_RESULT_URL) {
+        inline_entry_ = true;
+        std::optional<Value> out = process_result(entry, extra);
+        inline_entry_ = false;
+        return out;
+    }
     const char *url = mmrl_result_url(&entry);
     if (!url) return std::nullopt;
     const Value *flat = param("extract_flat");
@@ -2319,7 +2327,15 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
         extra.set("playlist", Value());
         extra.set("playlist_index", Value());
     }
-    Value info = chain(result_info_json(result), extra);
+    Value own = result_info_json(result);
+    Value inline_parts = Value::object();
+    if (inline_entry_) {
+        inline_entry_ = false;
+        for (const char *key : {"webpage_url_basename", "webpage_url_domain"})
+            if (const Value *v = extra.find(key)) inline_parts.set(key, *v);
+    }
+    for (const auto &[k, v] : inline_parts.members()) own.set(k, v);
+    Value info = chain(own, extra);
     if (any_drm) drop_drm_formats(info);
     if (live_video) keep_live_formats(info, flag("live_from_start"));
     /* yt-dlp sets info_dict['formats'] before the filters, so a video without formats prints "formats": []. */
@@ -2395,7 +2411,19 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
             }
             info.set("_filename", Value::string(filename));
             forced_printings(info, filename, true);
-            if (flag("simulate")) return info;
+            if (flag("simulate")) {
+                /* process_info ran on a copy of the video's fields with no format over them, so the file names
+                   are only in requested_downloads. */
+                info.erase("_filename");
+                info.erase("filename");
+                Value download = Value::object();
+                download.set("_filename", Value::string(filename));
+                download.set("filename", Value::string(filename));
+                Value downloads = Value::array();
+                downloads.push(std::move(download));
+                info.set("requested_downloads", std::move(downloads));
+                return info;
+            }
             report_error("[" + extractor + "] " + id + ": No video formats found!");
             return std::nullopt;
         }
@@ -2413,6 +2441,10 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
     } else {
         add_live_stamp(final_info);
         if (any_drm) drop_drm_formats(final_info);
+    }
+    for (const auto &[k, v] : inline_parts.members()) {
+        final_info.set(k, v);
+        for (auto &d : selection->downloads) d.info.set(k, v);
     }
     add_extra_info(final_info, extra);
     /* yt-dlp keeps one epoch for a video once a template has used it. */

@@ -1,0 +1,4320 @@
+{
+ "cases": [
+  {
+   "name": "pin",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "pin fields",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(timestamp)s|%(upload_date)s|%(uploader)s|%(uploader_id)s|%(repost_count)s|%(comment_count)s|%(categories)s|%(tags)s|%(duration)s|%(webpage_url)s|%(extractor)s|%(extractor_key)s"
+   ]
+  },
+  {
+   "name": "pin formats",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "pin thumbnails",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--list-thumbnails"
+   ]
+  },
+  {
+   "name": "pin slug url",
+   "url": "https://www.pinterest.com/pin/origami-crane--664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(webpage_url)s|%(original_url)s"
+   ]
+  },
+  {
+   "name": "pin other country",
+   "url": "https://www.pinterest.co.uk/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "pin subdomain",
+   "url": "https://uk.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "pin mp4 only",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": "720",
+           "height": 1280,
+           "duration": 12345
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "pin m3u8 by ext",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_EXP": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "duration": 1000
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(timestamp)s|%(upload_date)s|%(uploader)s|%(uploader_id)s|%(repost_count)s|%(comment_count)s|%(categories)s|%(tags)s|%(duration)s|%(webpage_url)s|%(extractor)s|%(extractor_key)s",
+    "-F"
+   ]
+  },
+  {
+   "name": "pin duplicate url",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "duration": 2000
+          },
+          "V_720P_COPY": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "duration": 3000
+          },
+          "V_BAD": {
+           "url": "nope"
+          },
+          "V_NONE": null,
+          "V_480P": {
+           "url": "https://v1.pinimg.com/videos/mc/480p/x.mp4",
+           "width": 480,
+           "duration": null
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "pin hls fails",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "nope",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     },
+     "status": 404
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "pin story",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": null,
+        "story_pin_data": {
+         "pages": [
+          {
+           "blocks": [
+            {
+             "type": "story_pin_image_block"
+            },
+            {
+             "video": {
+              "video_list": {}
+             }
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "video": {
+              "video_list": {
+               "V_EXP7": {
+                "url": "https://v1.pinimg.com/videos/mc/expMp4/story.mp4",
+                "width": 1080,
+                "height": 1920,
+                "duration": 9000
+               }
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "pin story after empty videos",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {}
+        },
+        "story_pin_data": {
+         "pages": [
+          {
+           "blocks": [
+            {
+             "video": {
+              "video_list": {
+               "V_EXP7": {
+                "url": "https://v1.pinimg.com/videos/mc/expMp4/story.mp4",
+                "duration": 9000
+               }
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(timestamp)s|%(upload_date)s|%(uploader)s|%(uploader_id)s|%(repost_count)s|%(comment_count)s|%(categories)s|%(tags)s|%(duration)s|%(webpage_url)s|%(extractor)s|%(extractor_key)s"
+   ]
+  },
+  {
+   "name": "pin image only",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": null,
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "pin image only ignored",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": null,
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--ignore-no-formats-error",
+    "-J"
+   ]
+  },
+  {
+   "name": "pin grid title",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": null,
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "pin no title",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": null,
+        "grid_title": null,
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "pin empty title",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "",
+        "grid_title": "Grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "pin bare",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "videos": {
+         "video_list": {
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "pin odd fields",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": null,
+        "description": "Fold it",
+        "created_at": "not a date",
+        "images": [],
+        "closeup_attribution": {
+         "full_name": null,
+         "id": "abc"
+        },
+        "repin_count": "many",
+        "comment_count": null,
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": "x"
+        },
+        "hashtags": "x",
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(timestamp)s|%(upload_date)s|%(uploader)s|%(uploader_id)s|%(repost_count)s|%(comment_count)s|%(categories)s|%(tags)s|%(duration)s|%(webpage_url)s|%(extractor)s|%(extractor_key)s"
+   ]
+  },
+  {
+   "name": "pin embed",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "youtube.com",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": {
+         "src": "https://www.pinterest.com/pin/8237123456789/",
+         "type": "video"
+        },
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%228237123456789%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "8237123456789",
+        "type": "pin",
+        "title": "Other",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "duration": 1500
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(timestamp)s|%(upload_date)s|%(uploader)s|%(uploader_id)s|%(repost_count)s|%(comment_count)s|%(categories)s|%(tags)s|%(duration)s|%(webpage_url)s|%(extractor)s|%(extractor_key)s",
+    "-J"
+   ]
+  },
+  {
+   "name": "pin embed no title",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "",
+        "grid_title": null,
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "youtube.com",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": {
+         "src": "https://www.pinterest.com/pin/8237123456789/"
+        },
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%228237123456789%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "8237123456789",
+        "type": "pin",
+        "title": "Other",
+        "grid_title": "Origami grid",
+        "seo_description": null,
+        "description": null,
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4"
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(webpage_url)s"
+   ]
+  },
+  {
+   "name": "pin embed uploaded by user",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "UPLOADED BY USER",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": {
+         "src": "https://www.pinterest.com/pin/8237123456789/"
+        },
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "pin embed empty src",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "youtube.com",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": {
+         "src": ""
+        },
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "pin no domain",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    },
+    {
+     "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-STREAM-INF:BANDWIDTH=1312000,AVERAGE-BANDWIDTH=1200000,RESOLUTION=540x960,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_540w.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2512000,AVERAGE-BANDWIDTH=2300000,RESOLUTION=720x1280,CODECS=\"avc1.4D401F,mp4a.40.2\",FRAME-RATE=30.000\nhttps://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef_720w.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "pin null domain",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "664281013778109217",
+        "type": "pin",
+        "title": "  Origami  ",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": null,
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_HLSV4": {
+           "url": "https://v1.pinimg.com/videos/mc/hls/ab/cd/ef/abcdef.m3u8",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          },
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "width": 720,
+           "height": 1280,
+           "duration": 57700
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "pin no id",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "title": "x"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "pin null data",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "pin no data",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "failure"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "pin no response",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "error": "x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "pin not found",
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%22664281013778109217%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "failure"
+      }
+     },
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "board",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "story",
+         "id": "5"
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ],
+       "bookmark": "bm1"
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%2C+%22bookmarks%22%3A+%5B%22bm1%22%5D%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1003",
+         "type": "pin",
+         "title": "Pin 3",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/3.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 3000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "pin"
+        },
+        "junk"
+       ],
+       "bookmark": ""
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "board print",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "story",
+         "id": "5"
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ],
+       "bookmark": "bm1"
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%2C+%22bookmarks%22%3A+%5B%22bm1%22%5D%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1003",
+         "type": "pin",
+         "title": "Pin 3",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/3.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 3000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "pin"
+        },
+        "junk"
+       ],
+       "bookmark": ""
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(extractor)s|%(extractor_key)s|%(webpage_url)s|%(playlist_id)s|%(playlist_title)s|%(playlist_index)s|%(playlist_count)s|%(duration)s"
+   ]
+  },
+  {
+   "name": "board flat",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "story",
+         "id": "5"
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ],
+       "bookmark": "bm1"
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%2C+%22bookmarks%22%3A+%5B%22bm1%22%5D%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1003",
+         "type": "pin",
+         "title": "Pin 3",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/3.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 3000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "pin"
+        },
+        "junk"
+       ],
+       "bookmark": ""
+      }
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "board no slash",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": []
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "board other country",
+   "url": "https://www.pinterest.de/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(playlist_id)s|%(extractor)s"
+   ]
+  },
+  {
+   "name": "board empty",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": null
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "board no name",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200"
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": []
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(playlist_title)s",
+    "-J"
+   ]
+  },
+  {
+   "name": "board missing id",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "name": "x"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "board null data",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "board image pin",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "id": "1009",
+         "type": "pin",
+         "title": "  Origami  ",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": null,
+         "story_pin_data": null
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "board image pin ignore errors",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "id": "1009",
+         "type": "pin",
+         "title": "  Origami  ",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": null,
+         "story_pin_data": null
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "args": [
+    "-i",
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "board embed pin",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "vimeo.com",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": {
+          "src": "https://www.pinterest.com/pin/8237123456789/"
+         },
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/PinResource/get/?data=%7B%22options%22%3A+%7B%22field_set_key%22%3A+%22unauth_react_main_pin%22%2C+%22id%22%3A+%228237123456789%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "status": "success",
+       "code": 0,
+       "data": {
+        "id": "8237123456789",
+        "type": "pin",
+        "title": "Other",
+        "grid_title": "Origami grid",
+        "seo_description": "How to fold a crane",
+        "description": "Fold it",
+        "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+        "images": {
+         "170x": {
+          "width": 236,
+          "height": 419,
+          "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+         },
+         "736x": {
+          "width": 736,
+          "height": 1308,
+          "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+         },
+         "bad": {
+          "width": 1,
+          "height": 1,
+          "url": "not a url"
+         },
+         "orig": {
+          "width": 1080,
+          "height": 1920,
+          "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+         },
+         "none": null
+        },
+        "closeup_attribution": {
+         "id": 1234567,
+         "full_name": "Paper Folds"
+        },
+        "repin_count": 42,
+        "comment_count": "7",
+        "domain": "Uploaded by user",
+        "pin_join": {
+         "visual_annotation": [
+          "Origami",
+          "Paper crane"
+         ]
+        },
+        "hashtags": [
+         "#origami",
+         "#craft"
+        ],
+        "embed": null,
+        "videos": {
+         "video_list": {
+          "V_720P": {
+           "url": "https://v1.pinimg.com/videos/mc/720p/ab/cd/ef/abcdef.mp4",
+           "duration": 1500
+          }
+         }
+        },
+        "story_pin_data": null
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(extractor)s|%(webpage_url)s"
+   ]
+  },
+  {
+   "name": "board pin no id",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": null,
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "board items",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1001",
+         "type": "pin",
+         "title": "Pin 1",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/1.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 1000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "story",
+         "id": "5"
+        },
+        {
+         "id": "1002",
+         "type": "pin",
+         "title": "Pin 2",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/2.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 2000
+           }
+          }
+         },
+         "story_pin_data": null
+        }
+       ],
+       "bookmark": "bm1"
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%2C+%22bookmarks%22%3A+%5B%22bm1%22%5D%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": [
+        {
+         "id": "1003",
+         "type": "pin",
+         "title": "Pin 3",
+         "grid_title": "Origami grid",
+         "seo_description": "How to fold a crane",
+         "description": "Fold it",
+         "created_at": "Thu, 25 Jun 2020 08:27:02 +0000",
+         "images": {
+          "170x": {
+           "width": 236,
+           "height": 419,
+           "url": "https://i.pinimg.com/236x/ab/cd/ef/abcdef.jpg"
+          },
+          "736x": {
+           "width": 736,
+           "height": 1308,
+           "url": "https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg"
+          },
+          "bad": {
+           "width": 1,
+           "height": 1,
+           "url": "not a url"
+          },
+          "orig": {
+           "width": 1080,
+           "height": 1920,
+           "url": "https://i.pinimg.com/originals/ab/cd/ef/abcdef.jpg"
+          },
+          "none": null
+         },
+         "closeup_attribution": {
+          "id": 1234567,
+          "full_name": "Paper Folds"
+         },
+         "repin_count": 42,
+         "comment_count": "7",
+         "domain": "Uploaded by user",
+         "pin_join": {
+          "visual_annotation": [
+           "Origami",
+           "Paper crane"
+          ]
+         },
+         "hashtags": [
+          "#origami",
+          "#craft"
+         ],
+         "embed": null,
+         "videos": {
+          "video_list": {
+           "V_720P": {
+            "url": "https://v1.pinimg.com/videos/mc/720p/3.mp4",
+            "width": 720,
+            "height": 1280,
+            "duration": 3000
+           }
+          }
+         },
+         "story_pin_data": null
+        },
+        {
+         "type": "pin"
+        },
+        "junk"
+       ],
+       "bookmark": ""
+      }
+     }
+    }
+   ],
+   "args": [
+    "-I",
+    "2",
+    "--print",
+    "%(id)s|%(playlist_index)s"
+   ]
+  },
+  {
+   "name": "board feed error",
+   "url": "https://www.pinterest.com/paperfolds/origami-ideas/",
+   "responses": [
+    {
+     "url": "https://www.pinterest.com/resource/BoardResource/get/?data=%7B%22options%22%3A+%7B%22slug%22%3A+%22origami-ideas%22%2C+%22username%22%3A+%22paperfolds%22%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": {
+        "id": "587438626693841200",
+        "name": "Origami ideas",
+        "pin_count": 3
+       }
+      }
+     }
+    },
+    {
+     "url": "https://www.pinterest.com/resource/BoardFeedResource/get/?data=%7B%22options%22%3A+%7B%22board_id%22%3A+%22587438626693841200%22%2C+%22page_size%22%3A+250%7D%7D",
+     "json": {
+      "resource_response": {
+       "data": []
+      }
+     },
+     "status": 500
+    }
+   ]
+  }
+ ]
+}

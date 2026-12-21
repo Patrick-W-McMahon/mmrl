@@ -780,7 +780,6 @@ static void test_info_model(void) {
             {"nested_playlist", "entries[1].type cannot be \"playlist\""},
             {"url_without_url", "url is required"},
             {"bad_codec", "media[1].vcodec must be a codec name"},
-            {"empty_entry", "entries[1].media must list at least one"},
             {"bad_type", "type must be \"video\", \"playlist\" or \"url\""},
             {"bad_range", "media[1].dynamic_range must be SDR"},
             {"bad_drm", "media[1].has_drm must be a boolean"},
@@ -794,6 +793,14 @@ static void test_info_model(void) {
                 fprintf(stderr, "  %s: unexpected message: %s\n", bad[i][0], mmrl_last_error(instance));
                 ++failures;
             }
+        }
+        /* A list may hold a video with no media, as a yt-dlp extractor's list can. */
+        CHECK_STATUS(mmrl_discover(instance, "https://catalog.example/bad/empty_entry", &result), MMRL_OK);
+        if (result) {
+            CHECK(mmrl_result_entry_count(result) == 1);
+            CHECK(mmrl_result_entry(result, 0) && mmrl_result_media_count(mmrl_result_entry(result, 0)) == 0);
+            mmrl_result_free(result);
+            result = NULL;
         }
     }
     mmrl_destroy(instance);

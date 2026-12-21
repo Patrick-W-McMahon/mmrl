@@ -324,6 +324,8 @@ struct MediaCandidate {
     std::shared_ptr<const FragmentList> fragments;
     std::shared_ptr<const IsmParams> ism;
     /* Milestone 9w: a storyboard's grid (yt-dlp's rows and columns), the thumbnails in each of its images. */
+    std::optional<double> duration; /* The format's own duration in seconds, as some yt-dlp extractors give it. */
+    bool duration_integer = false;  /* Given as a whole number, so written without ".0". */
     int rows = 0;
     int columns = 0;
     std::optional<double> aspect_ratio; /* As the adapter gave it; otherwise width / height. */
