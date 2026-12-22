@@ -21851,6 +21851,1053 @@
    "stderr": []
   },
   {
+   "site": "ninegag",
+   "name": "post",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"ae5Ag7B\", \"title\": \"Capybara & Agility Training\", \"timestamp\": 1573237208, \"duration\": 44, \"uploader\": \"Peter Klaus\", \"uploader_id\": \"peterklaus12\", \"uploader_url\": \"https://9gag.com/u/peterklaus12\", \"formats\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm\", \"width\": 460, \"height\": 258, \"acodec\": \"none\", \"ext\": \"webm\", \"format_id\": \"460svw\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460svw - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"ext\": \"mp4\", \"format_id\": \"460sv\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp8\", \"vcodec\": \"vp8\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp8 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-h265\", \"vcodec\": \"h265\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-h265 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\"}], \"thumbnails\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png\", \"width\": 220, \"height\": 124, \"id\": \"FbThumbnail\", \"ext\": \"png\", \"resolution\": \"220x124\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg\", \"width\": 460, \"height\": 259, \"id\": \"460\", \"ext\": \"jpg\", \"resolution\": \"460x259\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg\", \"width\": 700, \"height\": 394, \"id\": \"700\", \"ext\": \"jpg\", \"resolution\": \"700x394\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"width\": 700, \"height\": 394, \"id\": \"700-webp\", \"resolution\": \"700x394\"}], \"like_count\": 9000, \"dislike_count\": 12, \"comment_count\": 50, \"age_limit\": null, \"categories\": [\"Awesome\"], \"tags\": [\"Awesome\"], \"webpage_url\": \"https://9gag.com/gag/ae5Ag7B\", \"original_url\": \"https://9gag.com/gag/ae5Ag7B\", \"webpage_url_basename\": \"ae5Ag7B\", \"webpage_url_domain\": \"9gag.com\", \"extractor\": \"9gag\", \"extractor_key\": \"NineGag\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"display_id\": \"ae5Ag7B\", \"fulltitle\": \"Capybara & Agility Training\", \"duration_string\": \"44\", \"upload_date\": \"20191108\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\", \"_filename\": \"Capybara & Agility Training [ae5Ag7B].webm\", \"filename\": \"Capybara & Agility Training [ae5Ag7B].webm\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "post formats",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "[9gag] Extracting URL: https://9gag.com/gag/ae5Ag7B",
+    "[9gag] ae5Ag7B: Downloading JSON metadata",
+    "[info] Available formats for ae5Ag7B:",
+    "ID         EXT  RESOLUTION | PROTO | VCODEC  ACODEC",
+    "-------------------------------------------------------",
+    "460svw     webm 460x258    | https | unknown video only",
+    "460sv      mp4  460x258    | https | unknown unknown",
+    "460sv-vp8  webm 460x258    | https | vp8     unknown",
+    "460sv-h265 mp4  460x258    | https | h265    unknown",
+    "460sv-vp9  webm 460x258    | https | vp9     unknown"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "post thumbnails",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--list-thumbnails"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "[9gag] Extracting URL: https://9gag.com/gag/ae5Ag7B",
+    "[9gag] ae5Ag7B: Downloading JSON metadata",
+    "[info] Available thumbnails for ae5Ag7B:",
+    "ID          Width Height URL",
+    "FbThumbnail 220   124    https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+    "460         460   259    https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+    "700         700   394    https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+    "700-webp    700   394    https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "www and query",
+   "url": "https://www.9gag.com/gag/ae5Ag7B?ref=fsidebar",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"ae5Ag7B\", \"title\": \"Capybara & Agility Training\", \"timestamp\": 1573237208, \"duration\": 44, \"uploader\": \"Peter Klaus\", \"uploader_id\": \"peterklaus12\", \"uploader_url\": \"https://9gag.com/u/peterklaus12\", \"formats\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm\", \"width\": 460, \"height\": 258, \"acodec\": \"none\", \"ext\": \"webm\", \"format_id\": \"460svw\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460svw - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"ext\": \"mp4\", \"format_id\": \"460sv\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp8\", \"vcodec\": \"vp8\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp8 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-h265\", \"vcodec\": \"h265\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-h265 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\"}], \"thumbnails\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png\", \"width\": 220, \"height\": 124, \"id\": \"FbThumbnail\", \"ext\": \"png\", \"resolution\": \"220x124\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg\", \"width\": 460, \"height\": 259, \"id\": \"460\", \"ext\": \"jpg\", \"resolution\": \"460x259\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg\", \"width\": 700, \"height\": 394, \"id\": \"700\", \"ext\": \"jpg\", \"resolution\": \"700x394\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"width\": 700, \"height\": 394, \"id\": \"700-webp\", \"resolution\": \"700x394\"}], \"like_count\": 9000, \"dislike_count\": 12, \"comment_count\": 50, \"age_limit\": null, \"categories\": [\"Awesome\"], \"tags\": [\"Awesome\"], \"webpage_url\": \"https://www.9gag.com/gag/ae5Ag7B?ref=fsidebar\", \"original_url\": \"https://www.9gag.com/gag/ae5Ag7B?ref=fsidebar\", \"webpage_url_basename\": \"ae5Ag7B\", \"webpage_url_domain\": \"9gag.com\", \"extractor\": \"9gag\", \"extractor_key\": \"NineGag\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"display_id\": \"ae5Ag7B\", \"fulltitle\": \"Capybara & Agility Training\", \"duration_string\": \"44\", \"upload_date\": \"20191108\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\", \"_filename\": \"Capybara & Agility Training [ae5Ag7B].webm\", \"filename\": \"Capybara & Agility Training [ae5Ag7B].webm\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "not animated",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Photo",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "ERROR: [9gag] ae5Ag7B: The given url does not contain a video"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "not animated ignored",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Photo",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {}
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"ae5Ag7B\", \"title\": \"Capybara & Agility Training\", \"timestamp\": 1573237208, \"uploader\": \"Peter Klaus\", \"uploader_id\": \"peterklaus12\", \"uploader_url\": \"https://9gag.com/u/peterklaus12\", \"formats\": [], \"thumbnails\": [], \"like_count\": 9000, \"dislike_count\": 12, \"comment_count\": 50, \"age_limit\": null, \"categories\": [\"Awesome\"], \"tags\": [\"Awesome\"], \"webpage_url\": \"https://9gag.com/gag/ae5Ag7B\", \"original_url\": \"https://9gag.com/gag/ae5Ag7B\", \"webpage_url_basename\": \"ae5Ag7B\", \"webpage_url_domain\": \"9gag.com\", \"extractor\": \"9gag\", \"extractor_key\": \"NineGag\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"ae5Ag7B\", \"fulltitle\": \"Capybara & Agility Training\", \"upload_date\": \"20191108\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"_filename\": \"Capybara & Agility Training [ae5Ag7B].NA\", \"filename\": \"Capybara & Agility Training [ae5Ag7B].NA\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "WARNING: [9gag] The given url does not contain a video",
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "nsfw",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 1,
+        "postSection": {},
+        "tags": [],
+        "creator": null,
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"ae5Ag7B\", \"title\": \"Capybara & Agility Training\", \"timestamp\": 1573237208, \"duration\": 44, \"uploader\": null, \"uploader_id\": null, \"uploader_url\": null, \"formats\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm\", \"width\": 460, \"height\": 258, \"acodec\": \"none\", \"ext\": \"webm\", \"format_id\": \"460svw\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460svw - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"ext\": \"mp4\", \"format_id\": \"460sv\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp8\", \"vcodec\": \"vp8\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp8 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-h265\", \"vcodec\": \"h265\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-h265 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\"}], \"thumbnails\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png\", \"width\": 220, \"height\": 124, \"id\": \"FbThumbnail\", \"ext\": \"png\", \"resolution\": \"220x124\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg\", \"width\": 460, \"height\": 259, \"id\": \"460\", \"ext\": \"jpg\", \"resolution\": \"460x259\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg\", \"width\": 700, \"height\": 394, \"id\": \"700\", \"ext\": \"jpg\", \"resolution\": \"700x394\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"width\": 700, \"height\": 394, \"id\": \"700-webp\", \"resolution\": \"700x394\"}], \"like_count\": 9000, \"dislike_count\": 12, \"comment_count\": 50, \"age_limit\": 18, \"categories\": null, \"tags\": null, \"webpage_url\": \"https://9gag.com/gag/ae5Ag7B\", \"original_url\": \"https://9gag.com/gag/ae5Ag7B\", \"webpage_url_basename\": \"ae5Ag7B\", \"webpage_url_domain\": \"9gag.com\", \"extractor\": \"9gag\", \"extractor_key\": \"NineGag\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"display_id\": \"ae5Ag7B\", \"fulltitle\": \"Capybara & Agility Training\", \"duration_string\": \"44\", \"upload_date\": \"20191108\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\", \"_filename\": \"Capybara & Agility Training [ae5Ag7B].webm\", \"filename\": \"Capybara & Agility Training [ae5Ag7B].webm\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "no images",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": null
+       }
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "ERROR: [9gag] ae5Ag7B: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "sparse",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": null,
+        "creationTs": "x",
+        "upVoteCount": null,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": null,
+        "tags": null,
+        "creator": {
+         "profileUrl": "/u/x"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"ae5Ag7B\", \"title\": \"9gag video #ae5Ag7B\", \"timestamp\": null, \"duration\": 44, \"uploader\": null, \"uploader_id\": null, \"uploader_url\": null, \"formats\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm\", \"width\": 460, \"height\": 258, \"acodec\": \"none\", \"ext\": \"webm\", \"format_id\": \"460svw\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460svw - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"ext\": \"mp4\", \"format_id\": \"460sv\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp8\", \"vcodec\": \"vp8\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp8 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-h265\", \"vcodec\": \"h265\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-h265 - 460x258\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\"}], \"thumbnails\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png\", \"width\": 220, \"height\": 124, \"id\": \"FbThumbnail\", \"ext\": \"png\", \"resolution\": \"220x124\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg\", \"width\": 460, \"height\": 259, \"id\": \"460\", \"ext\": \"jpg\", \"resolution\": \"460x259\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg\", \"width\": 700, \"height\": 394, \"id\": \"700\", \"ext\": \"jpg\", \"resolution\": \"700x394\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"width\": 700, \"height\": 394, \"id\": \"700-webp\", \"resolution\": \"700x394\"}], \"like_count\": null, \"dislike_count\": 12, \"comment_count\": 50, \"age_limit\": null, \"categories\": null, \"tags\": null, \"webpage_url\": \"https://9gag.com/gag/ae5Ag7B\", \"original_url\": \"https://9gag.com/gag/ae5Ag7B\", \"webpage_url_basename\": \"ae5Ag7B\", \"webpage_url_domain\": \"9gag.com\", \"extractor\": \"9gag\", \"extractor_key\": \"NineGag\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp\", \"display_id\": \"ae5Ag7B\", \"fulltitle\": null, \"duration_string\": \"44\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm\", \"width\": 460, \"height\": 258, \"acodec\": null, \"format_id\": \"460sv-vp9\", \"vcodec\": \"vp9\", \"protocol\": \"https\", \"ext\": \"webm\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"460x258\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv-vp9 - 460x258\", \"_filename\": \"9gag video #ae5Ag7B [ae5Ag7B].webm\", \"filename\": \"9gag video #ae5Ag7B [ae5Ag7B].webm\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "duration from second",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "duration": 0
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "duration": "30",
+          "hasAudio": "0"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"ae5Ag7B\", \"title\": \"Capybara & Agility Training\", \"timestamp\": 1573237208, \"duration\": 30, \"uploader\": \"Peter Klaus\", \"uploader_id\": \"peterklaus12\", \"uploader_url\": \"https://9gag.com/u/peterklaus12\", \"formats\": [{\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm\", \"width\": null, \"height\": null, \"acodec\": null, \"ext\": \"webm\", \"format_id\": \"460svw\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460svw - unknown\"}, {\"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4\", \"width\": null, \"height\": null, \"acodec\": null, \"ext\": \"mp4\", \"format_id\": \"460sv\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv - unknown\"}], \"thumbnails\": [], \"like_count\": 9000, \"dislike_count\": 12, \"comment_count\": 50, \"age_limit\": null, \"categories\": [\"Awesome\"], \"tags\": [\"Awesome\"], \"webpage_url\": \"https://9gag.com/gag/ae5Ag7B\", \"original_url\": \"https://9gag.com/gag/ae5Ag7B\", \"webpage_url_basename\": \"ae5Ag7B\", \"webpage_url_domain\": \"9gag.com\", \"extractor\": \"9gag\", \"extractor_key\": \"NineGag\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"ae5Ag7B\", \"fulltitle\": \"Capybara & Agility Training\", \"duration_string\": \"30\", \"upload_date\": \"20191108\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4\", \"width\": null, \"height\": null, \"acodec\": null, \"ext\": \"mp4\", \"format_id\": \"460sv\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"460sv - unknown\", \"_filename\": \"Capybara & Agility Training [ae5Ag7B].mp4\", \"filename\": \"Capybara & Agility Training [ae5Ag7B].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "api missing",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "ERROR: [9gag] ae5Ag7B: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "api refused",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "meta": {
+       "status": "Success"
+      },
+      "data": {
+       "post": {
+        "id": "ae5Ag7B",
+        "type": "Animated",
+        "title": "Capybara &amp; Agility Training",
+        "creationTs": 1573237208,
+        "upVoteCount": 9000,
+        "downVoteCount": 12,
+        "commentsCount": "50",
+        "nsfw": 0,
+        "postSection": {
+         "name": "Awesome"
+        },
+        "tags": [
+         {
+          "key": "Awesome"
+         },
+         {
+          "key": ""
+         },
+         {
+          "url": "/x"
+         }
+        ],
+        "creator": {
+         "fullName": "Peter Klaus",
+         "username": "peterklaus12",
+         "profileUrl": "https://9gag.com/u/peterklaus12"
+        },
+        "images": {
+         "image700": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700b.jpg",
+          "width": 700,
+          "height": 394,
+          "webpUrl": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_700bwp.webp"
+         },
+         "image460": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460s.jpg",
+          "width": 460,
+          "height": 259
+         },
+         "imageFbThumbnail": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_fbthumbnail.png",
+          "width": "220",
+          "height": 124,
+          "webpUrl": ""
+         },
+         "image460sv": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sv.mp4",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 1,
+          "duration": 44,
+          "vp8Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp8.webm",
+          "vp9Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svvp9.webm",
+          "h265Url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svh265.mp4"
+         },
+         "image460svwm": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460svwm.webm",
+          "width": 460,
+          "height": 258,
+          "hasAudio": 0,
+          "duration": 45
+         },
+         "imageGif": {
+          "url": "https://img-9gag-fun.9cache.com/photo/ae5Ag7B_460sa.gif",
+          "width": 460
+         },
+         "broken": {
+          "url": "not a url"
+         }
+        }
+       }
+      }
+     },
+     "status": 403
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "ERROR: [9gag] ae5Ag7B: Unable to download JSON metadata: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)"
+   ]
+  },
+  {
+   "site": "ninegag",
+   "name": "api no post",
+   "url": "https://9gag.com/gag/ae5Ag7B",
+   "responses": [
+    {
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B",
+     "json": {
+      "data": {}
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://9gag.com/v1/post?id=ae5Ag7B"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
+    "ERROR: ae5Ag7B: An extractor error has occurred. (caused by KeyError('post')); please report this issue"
+   ]
+  },
+  {
    "site": "peertube",
    "name": "video",
    "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",

@@ -789,6 +789,11 @@ Known differences from yt-dlp:
 - `adapters/medaltv.lua`, following yt-dlp's medaltv.py: game clips from `medal.tv/games/<game>/clips/<id>` links, read from Medal's content API. The HLS stream and the source file are formats, the source ranked first; links to Medal's guest placeholder are left out. With no formats left, the clip's social video link is used instead, with yt-dlp's warning.
 - Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 927 site cases match.
 
+#### 9zb. 9GAG (done)
+
+- `adapters/ninegag.lua`, following yt-dlp's ninegag.py: animated posts from `9gag.com/gag/<id>` links, read from 9GAG's post API. Each video file is a format, with its VP8, VP9 and H.265 copies; the pictures are thumbnails, WebP copies included. A post that isn't animated ends with yt-dlp's "does not contain a video" error, or its warning with `--ignore-no-formats-error`. 9GAG's API is one yt-dlp asks to reach with browser impersonation; mmrl shows yt-dlp's warning for it and sends the request as usual.
+- Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 940 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
