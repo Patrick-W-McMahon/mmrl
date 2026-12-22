@@ -1411,6 +1411,13 @@ std::string Runner::evaluate(const std::string &tmpl, const Value &info) {
 
 Value Runner::sanitize(const Value &info) const {
     long long epoch = ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr));
+    if (const Value *single = info.find("__single_format"); single && single->is_bool() && single->as_bool()) {
+        /* process_video_result lists no "formats" for a video that is its own one format. */
+        Value copy = info;
+        copy.erase("formats");
+        copy.erase("__single_format");
+        return sanitize_info(std::move(copy), false, epoch, mmrl_version());
+    }
     return sanitize_info(info, false, epoch, mmrl_version());
 }
 
@@ -2616,6 +2623,20 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
             const std::size_t i = processed_format[k];
             if (i >= req->items().size()) continue;
             Value item = req->items()[i];
+            if (const Value *single = final_info.find("__single_format"); single && single->is_bool() && single->as_bool() &&
+                                                                        item.is_object()) {
+                /* The video is its own format, so the format's fields are the video's too: "Remove copied
+                   info" takes them all out of the download. */
+                Value kept = Value::object();
+                for (const auto &[key, v] : item.members()) {
+                    const Value *top = final_info.find(key);
+                    std::string a, b;
+                    if (top) write_json(*top, a);
+                    write_json(v, b);
+                    if (!top || a != b) kept.set(key, v);
+                }
+                item = std::move(kept);
+            }
             if (processed[k].is_object()) {
                 for (const auto &[key, v] : processed[k].members()) {
                     const Value *top = final_info.find(key);

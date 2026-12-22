@@ -811,6 +811,12 @@ Known differences from yt-dlp:
 - `adapters/clyp.lua`, following yt-dlp's clyp.py: audio clips from `clyp.it/<id>` links, read from Clyp's API, with the Ogg and MP3 copies (secure ones included) and the WAV stream the clip's page names as formats. A private clip's `token` goes to the API.
 - Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 985 site cases match.
 
+#### 9zf. Vocaroo (done)
+
+- `adapters/vocaroo.lua`, following yt-dlp's vocaroo.py: recordings from `vocaroo.com/<id>`, `vocaroo.com/embed/<id>` and `voca.ro/<id>` links. The MP3's address follows from the id, and a HEAD request checks it and gives the upload time.
+- An adapter can now give a video that is its own one format, with `single_format = true`, as a yt-dlp extractor that returns `url` on the video. The command line then prints it as yt-dlp does, with no `formats` list.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 996 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

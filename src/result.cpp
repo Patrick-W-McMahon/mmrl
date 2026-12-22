@@ -691,6 +691,7 @@ Value to_json_value(const mmrl_result &r) {
     if (r.kind == MMRL_RESULT_EMPTY) return Value();
     if (r.kind == MMRL_RESULT_URL) return result_info_json(r);
     Value out = ordered_info(r.info);
+    out.erase("__single_format"); /* The host's own mark; the formats list stays for library users. */
     if (r.kind == MMRL_RESULT_VIDEO) {
         /* Worst first, as yt-dlp lists them, with its default sort order. */
         std::vector<FormatEntry> entries = sorted_format_entries(r, SortOptions{});

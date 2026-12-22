@@ -126,6 +126,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `comments` | List of comments, as below. Most adapters leave this to the `comments` function instead. |
 | `_old_archive_ids` | yt-dlp's `_old_archive_ids`: a list of earlier download archive entries for this video, each `"<extractor key in lowercase> <id>"`, such as `"twitchclips 123"`. A video in the archive under one of them counts as downloaded. |
 | `_format_sort_fields` | yt-dlp's `_format_sort_fields`: a list of `-S` items, such as `{ "source" }`, that sort this video's formats after the user's `-S` and before the default order. Numbered format ids follow it too. |
+| `single_format` | `true` for a video that is its own one format, as a yt-dlp extractor that returns `url` and the format's fields on the video itself. The video must list exactly one media. The command line then prints no `formats` list in `-j` and `-J`, and the download in `requested_downloads` keeps only what it adds, as yt-dlp does. The library's JSON keeps the list. |
 
 A video without a `title`, or with an empty one, gets yt-dlp's generic title in its JSON, `<adapter> video #<id>` with `:` written as `-`, and `fulltitle` keeps what the adapter gave; a missing title also warns, as yt-dlp does. `mmrl_result_title` still gives `NULL` then. Generic discovery keeps untitled pages untitled.
 

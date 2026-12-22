@@ -95353,6 +95353,309 @@
    ]
   },
   {
+   "site": "vocaroo",
+   "name": "audio",
+   "url": "https://vocaroo.com/1de8yA3LNe77",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1de8yA3LNe77\", \"title\": \"Vocaroo video #1de8yA3LNe77\", \"url\": \"https://media1.vocaroo.com/mp3/1de8yA3LNe77\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"original_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"webpage_url_basename\": \"1de8yA3LNe77\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1de8yA3LNe77\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "audio json",
+   "url": "https://vocaroo.com/1de8yA3LNe77",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1de8yA3LNe77\", \"title\": \"Vocaroo video #1de8yA3LNe77\", \"url\": \"https://media1.vocaroo.com/mp3/1de8yA3LNe77\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"original_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"webpage_url_basename\": \"1de8yA3LNe77\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1de8yA3LNe77\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "audio formats",
+   "url": "https://vocaroo.com/1de8yA3LNe77",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77"
+    }
+   ],
+   "stdout": [
+    "[Vocaroo] Extracting URL: https://vocaroo.com/1de8yA3LNe77",
+    "[Vocaroo] 1de8yA3LNe77: Downloading webpage",
+    "[info] Available formats for 1de8yA3LNe77:",
+    "ID EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "---------------------------------------------",
+    "0  mp3 audio only | https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "embed",
+   "url": "https://vocaroo.com/embed/12WqtjLnpj6g?autoplay=0",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/12WqtjLnpj6g",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/12WqtjLnpj6g"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"12WqtjLnpj6g\", \"title\": \"Vocaroo video #12WqtjLnpj6g\", \"url\": \"https://media1.vocaroo.com/mp3/12WqtjLnpj6g\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/embed/12WqtjLnpj6g?autoplay=0\", \"original_url\": \"https://vocaroo.com/embed/12WqtjLnpj6g?autoplay=0\", \"webpage_url_basename\": \"12WqtjLnpj6g\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"12WqtjLnpj6g\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #12WqtjLnpj6g [12WqtjLnpj6g].mp3\", \"filename\": \"Vocaroo video #12WqtjLnpj6g [12WqtjLnpj6g].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "short host",
+   "url": "https://voca.ro/12D52rgpzkB0",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/12D52rgpzkB0",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/12D52rgpzkB0"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"12D52rgpzkB0\", \"title\": \"Vocaroo video #12D52rgpzkB0\", \"url\": \"https://media1.vocaroo.com/mp3/12D52rgpzkB0\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://voca.ro/12D52rgpzkB0\", \"original_url\": \"https://voca.ro/12D52rgpzkB0\", \"webpage_url_basename\": \"12D52rgpzkB0\", \"webpage_url_domain\": \"voca.ro\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"12D52rgpzkB0\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #12D52rgpzkB0 [12D52rgpzkB0].mp3\", \"filename\": \"Vocaroo video #12D52rgpzkB0 [12D52rgpzkB0].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "www host ten chars",
+   "url": "https://www.vocaroo.com/abcdefghij",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/abcdefghij",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/abcdefghij"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"abcdefghij\", \"title\": \"Vocaroo video #abcdefghij\", \"url\": \"https://media1.vocaroo.com/mp3/abcdefghij\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://www.vocaroo.com/abcdefghij\", \"original_url\": \"https://www.vocaroo.com/abcdefghij\", \"webpage_url_basename\": \"abcdefghij\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"abcdefghij\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #abcdefghij [abcdefghij].mp3\", \"filename\": \"Vocaroo video #abcdefghij [abcdefghij].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "other id",
+   "url": "https://vocaroo.com/19cgWmKO6AmCx",
+   "responses": [
+    {
+     "url": "https://media.vocaroo.com/mp3/19cgWmKO6AmCx",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media.vocaroo.com/mp3/19cgWmKO6AmCx"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"19cgWmKO6AmCx\", \"title\": \"Vocaroo video #19cgWmKO6AmCx\", \"url\": \"https://media.vocaroo.com/mp3/19cgWmKO6AmCx\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/19cgWmKO6AmCx\", \"original_url\": \"https://vocaroo.com/19cgWmKO6AmCx\", \"webpage_url_basename\": \"19cgWmKO6AmCx\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"19cgWmKO6AmCx\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #19cgWmKO6AmCx [19cgWmKO6AmCx].mp3\", \"filename\": \"Vocaroo video #19cgWmKO6AmCx [19cgWmKO6AmCx].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "twelve not one",
+   "url": "https://vocaroo.com/2de8yA3LNe77",
+   "responses": [
+    {
+     "url": "https://media.vocaroo.com/mp3/2de8yA3LNe77",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "1675059800370"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media.vocaroo.com/mp3/2de8yA3LNe77"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2de8yA3LNe77\", \"title\": \"Vocaroo video #2de8yA3LNe77\", \"url\": \"https://media.vocaroo.com/mp3/2de8yA3LNe77\", \"ext\": \"mp3\", \"timestamp\": 1675059800.37, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/2de8yA3LNe77\", \"original_url\": \"https://vocaroo.com/2de8yA3LNe77\", \"webpage_url_basename\": \"2de8yA3LNe77\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2de8yA3LNe77\", \"fulltitle\": \"\", \"upload_date\": \"20230130\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #2de8yA3LNe77 [2de8yA3LNe77].mp3\", \"filename\": \"Vocaroo video #2de8yA3LNe77 [2de8yA3LNe77].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "no timestamp",
+   "url": "https://vocaroo.com/1de8yA3LNe77",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ],
+   "args": [
+    "-j"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1de8yA3LNe77\", \"title\": \"Vocaroo video #1de8yA3LNe77\", \"url\": \"https://media1.vocaroo.com/mp3/1de8yA3LNe77\", \"ext\": \"mp3\", \"timestamp\": null, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"original_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"webpage_url_basename\": \"1de8yA3LNe77\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1de8yA3LNe77\", \"fulltitle\": \"\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "bad timestamp",
+   "url": "https://vocaroo.com/1de8yA3LNe77",
+   "responses": [
+    {
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg",
+      "x-bz-upload-timestamp": "soon"
+     }
+    }
+   ],
+   "args": [
+    "-j"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1de8yA3LNe77\", \"title\": \"Vocaroo video #1de8yA3LNe77\", \"url\": \"https://media1.vocaroo.com/mp3/1de8yA3LNe77\", \"ext\": \"mp3\", \"timestamp\": null, \"vcodec\": \"none\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\", \"Referer\": \"https://vocaroo.com/\"}, \"webpage_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"original_url\": \"https://vocaroo.com/1de8yA3LNe77\", \"webpage_url_basename\": \"1de8yA3LNe77\", \"webpage_url_domain\": \"vocaroo.com\", \"extractor\": \"Vocaroo\", \"extractor_key\": \"Vocaroo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1de8yA3LNe77\", \"fulltitle\": \"\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"filename\": \"Vocaroo video #1de8yA3LNe77 [1de8yA3LNe77].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "vocaroo",
+   "name": "missing",
+   "url": "https://vocaroo.com/1de8yA3LNe77",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "HEAD",
+     "url": "https://media1.vocaroo.com/mp3/1de8yA3LNe77"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Vocaroo] 1de8yA3LNe77: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "wistia",
    "name": "media",
    "url": "wistia:807fafadvk",

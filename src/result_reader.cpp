@@ -976,6 +976,12 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             } else {
                 bad(L, p, "must be an adapter name or false");
             }
+        } else if (key == "single_format") {
+            /* yt-dlp's video that is its own one format, with url and the format's fields on the video itself:
+               its JSON has no "formats" list. */
+            if (out.type != Extraction::Type::Video) bad(L, p, "is only allowed on a video");
+            if (!lua_isboolean(L, value)) bad(L, p, "must be true or false");
+            if (lua_toboolean(L, value)) out.info.set("__single_format", Value::boolean(true));
         } else if (key == "next_page") {
             if (out.type != Extraction::Type::Playlist || level != Level::Top) bad(L, p, "is only allowed on a playlist");
             std::string token = expect_string(L, p);
@@ -1009,6 +1015,7 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
     }
 
     if (out.type == Extraction::Type::Url && !out.url) bad(L, join(path, "url"), "is required on a \"url\" result");
+    if (out.info.find("__single_format") && out.media.size() != 1) bad(L, join(path, "single_format"), "needs exactly one media");
     /* A video entry of a playlist may list no media, as a yt-dlp extractor's list can hold a video with
        no formats: the host finds that out when it takes the entry, as yt-dlp's raise_no_formats does. */
 }
