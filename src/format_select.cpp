@@ -714,6 +714,10 @@ private:
             for (const char *key : {"width", "height", "resolution", "fps", "dynamic_range", "vcodec", "vbr", "stretched_ratio", "aspect_ratio"}) {
                 copy(video[0], key);
             }
+            /* yt-dlp: the_only_video.get('resolution') or format_resolution(the_only_video), whose default is
+               "unknown" for a video stream with no size. */
+            const Value *res = m.find("resolution");
+            if (!res || !res->is_string() || res->as_string().empty()) m.set("resolution", Value::string("unknown"));
         }
         if (audio.size() == 1) {
             for (const char *key : {"acodec", "abr", "asr", "audio_channels"}) copy(audio[0], key);

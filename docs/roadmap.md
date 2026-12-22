@@ -778,6 +778,12 @@ Known differences from yt-dlp:
 - A password-protected file takes `--video-password`: the password goes to Dropbox's form with the `t` cookie the page set, and the page is read again.
 - Checked by replay against yt-dlp 2026.12.12 on 30 cases. All 888 site cases match.
 
+#### 9z9. Coub (done)
+
+- `adapters/coub.lua`, following yt-dlp's coub.py: coubs from `coub.com/view/`, `/embed/` and `/coubs/` links, `coub:<id>` links and the old Flash player's links, read from Coub's v2 API. The HTML5 video and audio streams are formats ranked by quality, with the iPhone file and the mobile audio after them. The age limit is 18 or 0 when Coub says, and unknown when it doesn't.
+- Format selection: a merged pick whose one video stream has no size now shows `resolution` "unknown", as yt-dlp's `format_resolution` gives it.
+- Checked by replay against yt-dlp 2026.12.12 on 23 cases. All 911 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
