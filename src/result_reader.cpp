@@ -953,7 +953,10 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             });
         } else if (key == "url") {
             if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");
-            out.url = expect_url(L, p);
+            std::string text = expect_string(L, p);
+            std::optional<Url> target = parse_result_url(L, text);
+            if (!target) bad(L, p, "must be an absolute http(s), file: or data: URL, or an app link an adapter takes");
+            out.url = target->str();
         } else if (key == "transparent") {
             /* yt-dlp's url_transparent: the page over there is discovered, and this result's fields go over its. */
             if (out.type != Extraction::Type::Url) bad(L, p, "is only allowed on a \"url\" result; set type = \"url\"");

@@ -466,6 +466,9 @@ private:
 const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view url, std::string_view host);
 /* parse_media_url, or else an app link whose scheme one of the adapters claims. */
 std::optional<Url> parse_target_url(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view text);
+/* A "url" result's target while an adapter runs: an http(s), file: or data: URL, or an app link whose
+   scheme an adapter of the running instance claims, such as yt-dlp's "wistia:<id>". */
+std::optional<Url> parse_result_url(lua_State *L, std::string_view text);
 
 }  // namespace mmrl
 

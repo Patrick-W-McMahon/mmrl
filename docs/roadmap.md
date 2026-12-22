@@ -762,6 +762,16 @@ Known differences from yt-dlp:
 
 - An Amplify page with no formats stops with "No video formats found", where yt-dlp stops on an internal IndexError.
 
+#### 9z7. Wistia (done)
+
+- `adapters/wistia.lua`, following yt-dlp's wistia.py, with two variants:
+  - "Wistia": a media's embed JSON, from `wistia:<id>` links and `iframe` and `medias` pages on wistia.com and wistia.net. Every rendition is a format, the original file ranked first, with yt-dlp's `.ts` copy of each HLS stream. A link ending in `.bin` gets its real extension from a HEAD request, as yt-dlp does, for formats and thumbnails. Captions become subtitles. A password-protected video takes `--video-password`.
+  - "WistiaPlaylist": a playlist's embedded medias, each one read in full.
+  - "WistiaChannel": a channel's videos and episodes as `wistia:<id>` entries. A channel link that names one of its videos (`wmediaid` or `wvideo`) gives that video with `--no-playlist`, as yt-dlp does. When the channel's JSON is refused, its page's data is read instead.
+- New for adapters: a `"url"` result may point to an app link that an adapter takes, such as `wistia:<id>`. Its `webpage_url_basename` and `webpage_url_domain` follow yt-dlp's `url_basename` and `get_domain`.
+- Checked by replay against yt-dlp 2026.12.12 on 36 cases. All 858 site cases match.
+- yt-dlp also finds Wistia players embedded in other pages. That waits for generic discovery to reach yt-dlp's.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

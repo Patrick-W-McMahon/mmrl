@@ -196,13 +196,32 @@ Value chain(const Value &a, const Value &b) {
     return out;
 }
 
+/* urlparse's scheme: letters first, then letters, digits, "+", "-" and ".", up to a colon. */
+static std::size_t urlparse_scheme_end(const std::string &url) {
+    std::size_t colon = url.find(':');
+    if (colon == std::string::npos || colon == 0 || !std::isalpha(static_cast<unsigned char>(url[0]))) return std::string::npos;
+    for (std::size_t i = 0; i < colon; ++i) {
+        unsigned char c = static_cast<unsigned char>(url[i]);
+        if (!std::isalnum(c) && c != '+' && c != '-' && c != '.') return std::string::npos;
+    }
+    return colon;
+}
+
+/* yt-dlp's url_basename: the last part of urlparse's path, with slashes at either end ignored. An app link
+   such as "wistia:<id>" has its scheme taken off, as urlparse does. */
 std::string url_basename(const std::string &url) {
     std::string path = url;
+    std::size_t scheme = path.find("://");
+    if (scheme == std::string::npos) {
+        if (std::size_t colon = urlparse_scheme_end(path); colon != std::string::npos) path = path.substr(colon + 1);
+    }
     std::size_t q = path.find_first_of("?#");
     if (q != std::string::npos) path = path.substr(0, q);
-    std::size_t scheme = path.find("://");
     if (scheme != std::string::npos) {
         std::size_t slash = path.find('/', scheme + 3);
+        path = slash == std::string::npos ? "" : path.substr(slash);
+    } else if (path.compare(0, 2, "//") == 0) {
+        std::size_t slash = path.find('/', 2);
         path = slash == std::string::npos ? "" : path.substr(slash);
     }
     while (!path.empty() && path.back() == '/') path.pop_back();
@@ -210,12 +229,20 @@ std::string url_basename(const std::string &url) {
     return slash == std::string::npos ? path : path.substr(slash + 1);
 }
 
-std::string get_domain(const std::string &url) {
-    std::optional<Url> u = parse_http_url(url);
-    if (!u) return "";
-    std::string host = u->host;
-    if (host.rfind("www.", 0) == 0) host = host.substr(4);
-    return host;
+/* yt-dlp's get_domain: the host without "www." for an http(s) URL. For anything else, such as an app link,
+   its pattern (?:https?://)?(?:www\.)?(?P<domain>[^\n/]+\.[^\n/]+) matched at the start, or None. */
+Value get_domain(const std::string &url) {
+    if (std::optional<Url> u = parse_http_url(url)) {
+        std::string host = u->host;
+        if (host.rfind("www.", 0) == 0) host = host.substr(4);
+        return Value::string(host);
+    }
+    std::string head = url;
+    if (head.rfind("www.", 0) == 0) head = head.substr(4);
+    head = head.substr(0, head.find_first_of("\n/"));
+    std::size_t dot = head.find('.', 1);
+    if (dot == std::string::npos || dot + 1 >= head.size()) return Value();
+    return Value::string(head);
 }
 
 /* yt-dlp's format_tmpl in _forceprint: "title,id" and "{a,b}" shorthands. */
@@ -1965,7 +1992,7 @@ std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value
         if (const std::string wp = str_of(info.find("webpage_url")); !wp.empty()) {
             Value parts = Value::object();
             parts.set("webpage_url_basename", Value::string(url_basename(wp)));
-            parts.set("webpage_url_domain", Value::string(get_domain(wp)));
+            parts.set("webpage_url_domain", get_domain(wp));
             add_extra_info(info, parts);
         }
         if (const std::string key = str_of(info.find("ie_key")); !key.empty() && mmrl_result_adapter(&entry)) {
@@ -2013,7 +2040,7 @@ Value playlist_infodict(const Value &info, bool strict, const Value &more = Valu
     if (const std::string wp = str_of(info.find("webpage_url")); !wp.empty()) {
         out.set("webpage_url", Value::string(wp));
         out.set("webpage_url_basename", Value::string(url_basename(wp)));
-        out.set("webpage_url_domain", Value::string(get_domain(wp)));
+        out.set("webpage_url_domain", get_domain(wp));
     }
     out.set("playlist_index", Value::integer(0));
     long long last = 0;

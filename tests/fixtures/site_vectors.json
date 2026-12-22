@@ -88644,6 +88644,3517 @@
    "stderr": [
     "ERROR: [vimeo] 76979871: The web client only works when logged-in. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (vimeo) to provide account credentials. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies"
    ]
+  },
+  {
+   "site": "wistia",
+   "name": "media",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"807fafadvk\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/807fafadvk.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/807fafadvk.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"wistia:807fafadvk\", \"original_url\": \"wistia:807fafadvk\", \"webpage_url_basename\": \"807fafadvk\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"807fafadvk\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [807fafadvk].mov\", \"filename\": \"Drip Brennan Dunn Workshop [807fafadvk].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "media formats",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "[Wistia] Extracting URL: wistia:807fafadvk",
+    "[Wistia] 807fafadvk: Downloading JSON metadata",
+    "[Wistia] Checking media extension",
+    "[Wistia] Checking media extension",
+    "[Wistia] Checking media extension",
+    "[info] Available formats for 807fafadvk:",
+    "ID                  EXT RESOLUTION |   FILESIZE   TBR PROTO | VCODEC     ACODEC   ABR MORE INFO",
+    "-----------------------------------------------------------------------------------------------",
+    "mp4_alternate_audio m4a audio only |   76.29MiB  128k https | audio only unknown 128k mp4",
+    "iphone-360p         mp4 640x360    |  362.40MiB  600k https | h264       unknown",
+    "hd_mp4-720p         mp4 1280x720   |    1.40GiB 2400k https | h264       unknown",
+    "hls-1080p           mp4 1920x1080  |                  m3u8  | h264       unknown",
+    "ts-1080p            ts  1920x1080  |                  https | h264       unknown",
+    "original            mov 1920x1080  |    2.42GiB 5200k https | h264       unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "media subtitles",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "args": [
+    "--list-subs"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "[Wistia] Extracting URL: wistia:807fafadvk",
+    "[Wistia] 807fafadvk: Downloading JSON metadata",
+    "[Wistia] Checking media extension",
+    "[Wistia] Checking media extension",
+    "[Wistia] Checking media extension",
+    "[info] Available subtitles for 807fafadvk:",
+    "Language Formats",
+    "eng      vtt",
+    "spa      vtt"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "iframe url",
+   "url": "http://fast.wistia.net/embed/iframe/sh7fpupwlt?videoFoam=true",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json",
+     "json": {
+      "media": {
+       "hashedId": "sh7fpupwlt",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"sh7fpupwlt\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/sh7fpupwlt.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/sh7fpupwlt.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"http://fast.wistia.net/embed/iframe/sh7fpupwlt?videoFoam=true\", \"original_url\": \"http://fast.wistia.net/embed/iframe/sh7fpupwlt?videoFoam=true\", \"webpage_url_basename\": \"sh7fpupwlt\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"sh7fpupwlt\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [sh7fpupwlt].mov\", \"filename\": \"Drip Brennan Dunn Workshop [sh7fpupwlt].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "com host",
+   "url": "https://fast.wistia.com/embed/iframe/sh7fpupwlt",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json",
+     "json": {
+      "media": {
+       "hashedId": "sh7fpupwlt",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"sh7fpupwlt\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/sh7fpupwlt.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/sh7fpupwlt.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"https://fast.wistia.com/embed/iframe/sh7fpupwlt\", \"original_url\": \"https://fast.wistia.com/embed/iframe/sh7fpupwlt\", \"webpage_url_basename\": \"sh7fpupwlt\", \"webpage_url_domain\": \"fast.wistia.com\", \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"sh7fpupwlt\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [sh7fpupwlt].mov\", \"filename\": \"Drip Brennan Dunn Workshop [sh7fpupwlt].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "medias json url",
+   "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json",
+     "json": {
+      "media": {
+       "hashedId": "sh7fpupwlt",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/sh7fpupwlt.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"sh7fpupwlt\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/sh7fpupwlt.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/sh7fpupwlt.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"http://fast.wistia.net/embed/medias/sh7fpupwlt.json\", \"original_url\": \"http://fast.wistia.net/embed/medias/sh7fpupwlt.json\", \"webpage_url_basename\": \"sh7fpupwlt.json\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"sh7fpupwlt\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [sh7fpupwlt].mov\", \"filename\": \"Drip Brennan Dunn Workshop [sh7fpupwlt].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "account host",
+   "url": "https://home.wistia.com/medias/a6ndpko1wg",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/a6ndpko1wg.json",
+     "json": {
+      "media": {
+       "hashedId": "a6ndpko1wg",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/a6ndpko1wg.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"a6ndpko1wg\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/a6ndpko1wg.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/a6ndpko1wg.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"https://home.wistia.com/medias/a6ndpko1wg\", \"original_url\": \"https://home.wistia.com/medias/a6ndpko1wg\", \"webpage_url_basename\": \"a6ndpko1wg\", \"webpage_url_domain\": \"home.wistia.com\", \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"a6ndpko1wg\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [a6ndpko1wg].mov\", \"filename\": \"Drip Brennan Dunn Workshop [a6ndpko1wg].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "extensions from head",
+   "url": "wistia:5vd7p4bct5",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/5vd7p4bct5.json",
+     "json": {
+      "media": {
+       "hashedId": "5vd7p4bct5",
+       "name": "BXO-S02-E02",
+       "seoDescription": null,
+       "duration": "623.019",
+       "createdAt": "1663258727",
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/k1.bin",
+         "width": 1920,
+         "height": 1080
+        },
+        {
+         "type": "mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k2.bin",
+         "display_name": "480p",
+         "width": 854,
+         "height": 480
+        },
+        {
+         "type": "mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k3.bin",
+         "width": 640,
+         "height": 360
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k4.m3u8",
+         "display_name": "720p"
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/k5.bin"
+        },
+        {
+         "type": "webm_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k6.webm",
+         "container": "webm",
+         "display_name": "1080p"
+        },
+        {
+         "url": "https://embed-ssl.wistia.com/deliveries/k7.bin",
+         "ext": "mp4"
+        }
+       ],
+       "captions": []
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k1.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/quicktime"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k2.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Disposition": "attachment; filename=\"clip.mp4\""
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k3.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/octet-stream"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k5.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {},
+     "status": 404
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/5vd7p4bct5.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k1.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k2.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k3.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k5.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5vd7p4bct5\", \"title\": \"BXO-S02-E02\", \"description\": null, \"formats\": [{\"format_id\": \"ts-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k4.m3u8\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"ext\": \"ts\", \"protocol\": \"m3u8_native\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-720p - unknown\"}, {\"format_id\": \"hls-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k4.m3u8\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-720p - unknown\"}, {\"format_id\": \"webm-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k6.webm\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": \"webm\", \"ext\": \"webm\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"webm-1080p - unknown\"}, {\"format_id\": \"3\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k7.bin\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3 - unknown\"}, {\"format_id\": \"mp4_video\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k3.bin\", \"tbr\": null, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": null, \"container\": null, \"ext\": \"bin\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"bin\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_video - 640x360\"}, {\"format_id\": \"mp4-480p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k2.bin\", \"tbr\": null, \"quality\": null, \"width\": 854, \"height\": 480, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"854x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-480p - 854x480\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k1.bin\", \"tbr\": null, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/k5.bin\", \"width\": null, \"height\": null, \"filesize\": null, \"id\": \"0\"}], \"duration\": 623.019, \"timestamp\": 1663258727, \"subtitles\": {}, \"webpage_url\": \"wistia:5vd7p4bct5\", \"original_url\": \"wistia:5vd7p4bct5\", \"webpage_url_basename\": \"5vd7p4bct5\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/k5.bin\", \"display_id\": \"5vd7p4bct5\", \"fulltitle\": \"BXO-S02-E02\", \"duration_string\": \"10:23\", \"upload_date\": \"20220915\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k1.bin\", \"tbr\": null, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"BXO-S02-E02 [5vd7p4bct5].mp4\", \"filename\": \"BXO-S02-E02 [5vd7p4bct5].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Wistia] HEAD request returned error: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "extensions from head json",
+   "url": "wistia:5vd7p4bct5",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/5vd7p4bct5.json",
+     "json": {
+      "media": {
+       "hashedId": "5vd7p4bct5",
+       "name": "BXO-S02-E02",
+       "seoDescription": null,
+       "duration": "623.019",
+       "createdAt": "1663258727",
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/k1.bin",
+         "width": 1920,
+         "height": 1080
+        },
+        {
+         "type": "mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k2.bin",
+         "display_name": "480p",
+         "width": 854,
+         "height": 480
+        },
+        {
+         "type": "mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k3.bin",
+         "width": 640,
+         "height": 360
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k4.m3u8",
+         "display_name": "720p"
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/k5.bin"
+        },
+        {
+         "type": "webm_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/k6.webm",
+         "container": "webm",
+         "display_name": "1080p"
+        },
+        {
+         "url": "https://embed-ssl.wistia.com/deliveries/k7.bin",
+         "ext": "mp4"
+        }
+       ],
+       "captions": []
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k1.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/quicktime"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k2.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Disposition": "attachment; filename=\"clip.mp4\""
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k3.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/octet-stream"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/k5.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {},
+     "status": 404
+    }
+   ],
+   "args": [
+    "-J",
+    "--no-warnings"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/5vd7p4bct5.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k1.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k2.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k3.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/k5.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5vd7p4bct5\", \"title\": \"BXO-S02-E02\", \"description\": null, \"formats\": [{\"format_id\": \"ts-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k4.m3u8\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"ext\": \"ts\", \"protocol\": \"m3u8_native\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-720p - unknown\"}, {\"format_id\": \"hls-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k4.m3u8\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-720p - unknown\"}, {\"format_id\": \"webm-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k6.webm\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": \"webm\", \"ext\": \"webm\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"webm-1080p - unknown\"}, {\"format_id\": \"3\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k7.bin\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3 - unknown\"}, {\"format_id\": \"mp4_video\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k3.bin\", \"tbr\": null, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": null, \"container\": null, \"ext\": \"bin\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"bin\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_video - 640x360\"}, {\"format_id\": \"mp4-480p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k2.bin\", \"tbr\": null, \"quality\": null, \"width\": 854, \"height\": 480, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"854x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-480p - 854x480\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k1.bin\", \"tbr\": null, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/k5.bin\", \"width\": null, \"height\": null, \"filesize\": null, \"id\": \"0\"}], \"duration\": 623.019, \"timestamp\": 1663258727, \"subtitles\": {}, \"webpage_url\": \"wistia:5vd7p4bct5\", \"original_url\": \"wistia:5vd7p4bct5\", \"webpage_url_basename\": \"5vd7p4bct5\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/k5.bin\", \"display_id\": \"5vd7p4bct5\", \"fulltitle\": \"BXO-S02-E02\", \"duration_string\": \"10:23\", \"upload_date\": \"20220915\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k1.bin\", \"quality\": 1, \"width\": 1920, \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"BXO-S02-E02 [5vd7p4bct5].mp4\", \"filename\": \"BXO-S02-E02 [5vd7p4bct5].mp4\", \"__write_download_archive\": false}], \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/k1.bin\", \"tbr\": null, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "api error",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "error": "Media not found"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Wistia] 807fafadvk: Error while getting the playlist: Media not found"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "not found",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "error": true
+     },
+     "status": 404
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Wistia] 807fafadvk: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "password protected",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ],
+       "embed_options": {
+        "plugin": {
+         "passwordProtectedVideo": {
+          "on": "true",
+          "src": "x"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Wistia] 807fafadvk: This content is password-protected. Use the --video-password option"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "password protected camel",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ],
+       "embedOptions": {
+        "plugin": {
+         "passwordProtectedVideo": {
+          "on": "true"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Wistia] 807fafadvk: This content is password-protected. Use the --video-password option"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "wrong password",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json?password=hunter2",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ],
+       "embed_options": {
+        "plugin": {
+         "passwordProtectedVideo": {
+          "on": "true",
+          "src": "x"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json?password=hunter2"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Wistia] 807fafadvk: Invalid video password"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "right password",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json?password=open+sesame%26",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "open sesame&"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json?password=open+sesame%26"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"807fafadvk\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/807fafadvk.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/807fafadvk.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"wistia:807fafadvk\", \"original_url\": \"wistia:807fafadvk\", \"webpage_url_basename\": \"807fafadvk\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"807fafadvk\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [807fafadvk].mov\", \"filename\": \"Drip Brennan Dunn Workshop [807fafadvk].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "password off",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ],
+       "embed_options": {
+        "plugin": {
+         "passwordProtectedVideo": {
+          "on": "false"
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"807fafadvk\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/807fafadvk.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/807fafadvk.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"wistia:807fafadvk\", \"original_url\": \"wistia:807fafadvk\", \"webpage_url_basename\": \"807fafadvk\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"807fafadvk\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [807fafadvk].mov\", \"filename\": \"Drip Brennan Dunn Workshop [807fafadvk].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "no formats",
+   "url": "wistia:807fafadvk",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json",
+     "json": {
+      "media": {
+       "hashedId": "807fafadvk",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/z.bin"
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/807fafadvk.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Wistia] 807fafadvk: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "playlist",
+   "url": "https://fast.wistia.net/embed/playlists/aodt9etokc",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json",
+     "json": [
+      {
+       "id": 1,
+       "medias": [
+        {
+         "embed_config": {
+          "media": {
+           "hashedId": "pl00000001",
+           "name": "First",
+           "seoDescription": "a JV Webinars video",
+           "duration": 4987.11,
+           "createdAt": 1463607249,
+           "assets": [
+            {
+             "type": "mp4_video",
+             "url": "https://embed-ssl.wistia.com/deliveries/p1.mp4",
+             "display_name": "720p",
+             "width": 1280,
+             "height": 720
+            }
+           ],
+           "captions": []
+          }
+         }
+        },
+        {
+         "name": "no config"
+        },
+        {
+         "embed_config": {
+          "media": {
+           "hashedId": "pl00000002",
+           "name": "Second",
+           "seoDescription": "a JV Webinars video",
+           "duration": 4987.11,
+           "createdAt": 1463607249,
+           "assets": [
+            {
+             "type": "hd_mp4_video",
+             "url": "https://embed-ssl.wistia.com/deliveries/p2.bin",
+             "display_name": "1080p"
+            }
+           ],
+           "captions": []
+          }
+         }
+        },
+        {
+         "embed_config": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/p2.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/p2.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"aodt9etokc\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"pl00000001\", \"title\": \"First\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p1.mp4\", \"tbr\": null, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-720p - 1280x720\"}], \"thumbnails\": [], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {}, \"playlist_count\": 2, \"playlist\": \"aodt9etokc\", \"playlist_id\": \"aodt9etokc\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"n_entries\": 2, \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"playlist_autonumber\": 1, \"display_id\": \"pl00000001\", \"fulltitle\": \"First\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p1.mp4\", \"width\": 1280, \"height\": 720, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-720p - 1280x720\", \"_filename\": \"First [pl00000001].mp4\", \"filename\": \"First [pl00000001].mp4\", \"__write_download_archive\": false}], \"format_id\": \"mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p1.mp4\", \"tbr\": null, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-720p - 1280x720\"}, {\"id\": \"pl00000002\", \"title\": \"Second\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"hd_mp4-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p2.bin\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-1080p - unknown\"}], \"thumbnails\": [], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {}, \"playlist_count\": 2, \"playlist\": \"aodt9etokc\", \"playlist_id\": \"aodt9etokc\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"n_entries\": 2, \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"playlist_autonumber\": 2, \"display_id\": \"pl00000002\", \"fulltitle\": \"Second\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hd_mp4-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p2.bin\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-1080p - unknown\", \"_filename\": \"Second [pl00000002].mp4\", \"filename\": \"Second [pl00000002].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hd_mp4-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p2.bin\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-1080p - unknown\"}], \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"original_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "playlist lines",
+   "url": "https://fast.wistia.net/embed/playlists/aodt9etokc",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json",
+     "json": [
+      {
+       "id": 1,
+       "medias": [
+        {
+         "embed_config": {
+          "media": {
+           "hashedId": "pl00000001",
+           "name": "First",
+           "seoDescription": "a JV Webinars video",
+           "duration": 4987.11,
+           "createdAt": 1463607249,
+           "assets": [
+            {
+             "type": "mp4_video",
+             "url": "https://embed-ssl.wistia.com/deliveries/p1.mp4",
+             "display_name": "720p",
+             "width": 1280,
+             "height": 720
+            }
+           ],
+           "captions": []
+          }
+         }
+        },
+        {
+         "name": "no config"
+        },
+        {
+         "embed_config": {
+          "media": {
+           "hashedId": "pl00000002",
+           "name": "Second",
+           "seoDescription": "a JV Webinars video",
+           "duration": 4987.11,
+           "createdAt": 1463607249,
+           "assets": [
+            {
+             "type": "hd_mp4_video",
+             "url": "https://embed-ssl.wistia.com/deliveries/p2.bin",
+             "display_name": "1080p"
+            }
+           ],
+           "captions": []
+          }
+         }
+        },
+        {
+         "embed_config": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/p2.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/p2.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pl00000001\", \"title\": \"First\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p1.mp4\", \"tbr\": null, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-720p - 1280x720\"}], \"thumbnails\": [], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {}, \"playlist_count\": 2, \"playlist\": \"aodt9etokc\", \"playlist_id\": \"aodt9etokc\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"n_entries\": 2, \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"playlist_autonumber\": 1, \"display_id\": \"pl00000001\", \"fulltitle\": \"First\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p1.mp4\", \"tbr\": null, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4-720p - 1280x720\", \"_filename\": \"First [pl00000001].mp4\", \"filename\": \"First [pl00000001].mp4\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"pl00000002\", \"title\": \"Second\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"hd_mp4-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p2.bin\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-1080p - unknown\"}], \"thumbnails\": [], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {}, \"playlist_count\": 2, \"playlist\": \"aodt9etokc\", \"playlist_id\": \"aodt9etokc\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"n_entries\": 2, \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"playlist_autonumber\": 2, \"display_id\": \"pl00000002\", \"fulltitle\": \"Second\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hd_mp4-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/p2.bin\", \"tbr\": null, \"quality\": null, \"width\": null, \"height\": null, \"vcodec\": null, \"container\": null, \"ext\": \"mp4\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-1080p - unknown\", \"_filename\": \"Second [pl00000002].mp4\", \"filename\": \"Second [pl00000002].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "playlist empty",
+   "url": "https://fast.wistia.net/embed/playlists/aodt9etokc",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json",
+     "json": []
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"aodt9etokc\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"original_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "playlist object",
+   "url": "https://fast.wistia.net/embed/playlists/aodt9etokc",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json",
+     "json": {
+      "medias": []
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"aodt9etokc\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"original_url\": \"https://fast.wistia.net/embed/playlists/aodt9etokc\", \"webpage_url_basename\": \"aodt9etokc\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaPlaylist\", \"extractor_key\": \"WistiaPlaylist\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "playlist error",
+   "url": "https://fast.wistia.net/embed/playlists/aodt9etokc",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json",
+     "json": {
+      "error": "Playlist not found"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/playlists/aodt9etokc.json"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [WistiaPlaylist] aodt9etokc: Error while getting the playlist: Playlist not found"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "channel",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "series": [
+       {
+        "title": "The Roof",
+        "description": "Season two",
+        "sections": [
+         {
+          "name": "S1",
+          "videos": [
+           {
+            "hashedId": "sp5dqjzw3n",
+            "name": "The Modern CRO"
+           },
+           {
+            "hashedId": "",
+            "name": "blank"
+           },
+           {
+            "name": "missing"
+           },
+           {
+            "hashedId": "ab12cd34ef"
+           }
+          ]
+         },
+         {
+          "name": "S2",
+          "episodes": [
+           {
+            "hashedId": "zz99yy88xx",
+            "name": "Episode one"
+           }
+          ]
+         },
+         {
+          "name": "S3",
+          "videos": [
+           {
+            "hashedId": "qq11ww22ee",
+            "name": "Both"
+           }
+          ],
+          "episodes": [
+           {
+            "hashedId": "rr33tt44yy",
+            "name": "Both two"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"title\": \"The Roof\", \"description\": \"Season two\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel scheme",
+   "url": "wistiachannel:3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "series": [
+       {
+        "title": "The Roof",
+        "description": "Season two",
+        "sections": [
+         {
+          "name": "S1",
+          "videos": [
+           {
+            "hashedId": "sp5dqjzw3n",
+            "name": "The Modern CRO"
+           },
+           {
+            "hashedId": "",
+            "name": "blank"
+           },
+           {
+            "name": "missing"
+           },
+           {
+            "hashedId": "ab12cd34ef"
+           }
+          ]
+         },
+         {
+          "name": "S2",
+          "episodes": [
+           {
+            "hashedId": "zz99yy88xx",
+            "name": "Episode one"
+           }
+          ]
+         },
+         {
+          "name": "S3",
+          "videos": [
+           {
+            "hashedId": "qq11ww22ee",
+            "name": "Both"
+           }
+          ],
+          "episodes": [
+           {
+            "hashedId": "rr33tt44yy",
+            "name": "Both two"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"title\": \"The Roof\", \"description\": \"Season two\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"wistiachannel:3802iirk0l\", \"original_url\": \"wistiachannel:3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": null, \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel lines",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "series": [
+       {
+        "title": "The Roof",
+        "description": "Season two",
+        "sections": [
+         {
+          "name": "S1",
+          "videos": [
+           {
+            "hashedId": "sp5dqjzw3n",
+            "name": "The Modern CRO"
+           },
+           {
+            "hashedId": "",
+            "name": "blank"
+           },
+           {
+            "name": "missing"
+           },
+           {
+            "hashedId": "ab12cd34ef"
+           }
+          ]
+         },
+         {
+          "name": "S2",
+          "episodes": [
+           {
+            "hashedId": "zz99yy88xx",
+            "name": "Episode one"
+           }
+          ]
+         },
+         {
+          "name": "S3",
+          "videos": [
+           {
+            "hashedId": "qq11ww22ee",
+            "name": "Both"
+           }
+          ],
+          "episodes": [
+           {
+            "hashedId": "rr33tt44yy",
+            "name": "Both two"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null, \"id\": \"sp5dqjzw3n\", \"webpage_url\": \"wistia:sp5dqjzw3n\", \"original_url\": \"wistia:sp5dqjzw3n\", \"webpage_url_basename\": \"sp5dqjzw3n\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist_count\": 5, \"playlist\": \"The Roof\", \"playlist_id\": \"3802iirk0l\", \"playlist_title\": \"The Roof\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"n_entries\": 5, \"playlist_index\": 1, \"__last_playlist_index\": 5, \"playlist_autonumber\": 1, \"epoch\": 0, \"release_year\": null, \"_version\": {}}",
+    "{\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null, \"id\": \"ab12cd34ef\", \"webpage_url\": \"wistia:ab12cd34ef\", \"original_url\": \"wistia:ab12cd34ef\", \"webpage_url_basename\": \"ab12cd34ef\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist_count\": 5, \"playlist\": \"The Roof\", \"playlist_id\": \"3802iirk0l\", \"playlist_title\": \"The Roof\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"n_entries\": 5, \"playlist_index\": 2, \"__last_playlist_index\": 5, \"playlist_autonumber\": 2, \"epoch\": 0, \"release_year\": null, \"_version\": {}}",
+    "{\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null, \"id\": \"zz99yy88xx\", \"webpage_url\": \"wistia:zz99yy88xx\", \"original_url\": \"wistia:zz99yy88xx\", \"webpage_url_basename\": \"zz99yy88xx\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist_count\": 5, \"playlist\": \"The Roof\", \"playlist_id\": \"3802iirk0l\", \"playlist_title\": \"The Roof\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"n_entries\": 5, \"playlist_index\": 3, \"__last_playlist_index\": 5, \"playlist_autonumber\": 3, \"epoch\": 0, \"release_year\": null, \"_version\": {}}",
+    "{\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null, \"id\": \"qq11ww22ee\", \"webpage_url\": \"wistia:qq11ww22ee\", \"original_url\": \"wistia:qq11ww22ee\", \"webpage_url_basename\": \"qq11ww22ee\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist_count\": 5, \"playlist\": \"The Roof\", \"playlist_id\": \"3802iirk0l\", \"playlist_title\": \"The Roof\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"n_entries\": 5, \"playlist_index\": 4, \"__last_playlist_index\": 5, \"playlist_autonumber\": 4, \"epoch\": 0, \"release_year\": null, \"_version\": {}}",
+    "{\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null, \"id\": \"rr33tt44yy\", \"webpage_url\": \"wistia:rr33tt44yy\", \"original_url\": \"wistia:rr33tt44yy\", \"webpage_url_basename\": \"rr33tt44yy\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist_count\": 5, \"playlist\": \"The Roof\", \"playlist_id\": \"3802iirk0l\", \"playlist_title\": \"The Roof\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"n_entries\": 5, \"playlist_index\": 5, \"__last_playlist_index\": 5, \"playlist_autonumber\": 5, \"epoch\": 0, \"release_year\": null, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel media link",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l?wchannelid=3802iirk0l&wmediaid=sp5dqjzw3n",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "series": [
+       {
+        "title": "The Roof",
+        "description": "Season two",
+        "sections": [
+         {
+          "name": "S1",
+          "videos": [
+           {
+            "hashedId": "sp5dqjzw3n",
+            "name": "The Modern CRO"
+           },
+           {
+            "hashedId": "",
+            "name": "blank"
+           },
+           {
+            "name": "missing"
+           },
+           {
+            "hashedId": "ab12cd34ef"
+           }
+          ]
+         },
+         {
+          "name": "S2",
+          "episodes": [
+           {
+            "hashedId": "zz99yy88xx",
+            "name": "Episode one"
+           }
+          ]
+         },
+         {
+          "name": "S3",
+          "videos": [
+           {
+            "hashedId": "qq11ww22ee",
+            "name": "Both"
+           }
+          ],
+          "episodes": [
+           {
+            "hashedId": "rr33tt44yy",
+            "name": "Both two"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"title\": \"The Roof\", \"description\": \"Season two\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l?wchannelid=3802iirk0l&wmediaid=sp5dqjzw3n\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l?wchannelid=3802iirk0l&wmediaid=sp5dqjzw3n\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel media link no playlist",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l?wchannelid=3802iirk0l&wmediaid=sp5dqjzw3n",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/sp5dqjzw3n.json",
+     "json": {
+      "media": {
+       "hashedId": "sp5dqjzw3n",
+       "name": "The Roof S2: The Modern CRO",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--no-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/sp5dqjzw3n.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"sp5dqjzw3n\", \"title\": \"The Roof S2: The Modern CRO\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/sp5dqjzw3n.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/sp5dqjzw3n.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l?wchannelid=3802iirk0l&wmediaid=sp5dqjzw3n\", \"webpage_url\": \"wistia:sp5dqjzw3n\", \"webpage_url_basename\": \"sp5dqjzw3n\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"sp5dqjzw3n\", \"fulltitle\": \"The Roof S2: The Modern CRO\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"The Roof S2\\uff1a The Modern CRO [sp5dqjzw3n].mov\", \"filename\": \"The Roof S2\\uff1a The Modern CRO [sp5dqjzw3n].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel wvideo param",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l?wvideo=sp5dqjzw3n",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/sp5dqjzw3n.json",
+     "json": {
+      "media": {
+       "hashedId": "sp5dqjzw3n",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--no-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/sp5dqjzw3n.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"sp5dqjzw3n\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/sp5dqjzw3n.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/sp5dqjzw3n.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l?wvideo=sp5dqjzw3n\", \"webpage_url\": \"wistia:sp5dqjzw3n\", \"webpage_url_basename\": \"sp5dqjzw3n\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"sp5dqjzw3n\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [sp5dqjzw3n].mov\", \"filename\": \"Drip Brennan Dunn Workshop [sp5dqjzw3n].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel encoded param",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l?amp%5Bwmediaid%5D=pz0m0l0if3",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/medias/pz0m0l0if3.json",
+     "json": {
+      "media": {
+       "hashedId": "pz0m0l0if3",
+       "name": "Drip Brennan Dunn Workshop",
+       "seoDescription": "a JV Webinars video",
+       "duration": 4987.11,
+       "createdAt": 1463607249,
+       "assets": [
+        {
+         "type": "original",
+         "url": "https://embed-ssl.wistia.com/deliveries/aaa111.bin",
+         "ext": "mov",
+         "bitrate": 5200,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "mov",
+         "size": 2600000000,
+         "status": 2,
+         "display_name": "Original File"
+        },
+        {
+         "type": "iphone_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/bbb222.bin",
+         "ext": "mp4",
+         "bitrate": 600,
+         "width": 640,
+         "height": 360,
+         "codec": "h264",
+         "container": "mp4",
+         "size": 380000000,
+         "status": 2,
+         "display_name": "360p"
+        },
+        {
+         "type": "hd_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+         "bitrate": 2400,
+         "width": 1280,
+         "height": 720,
+         "codec": "h264",
+         "container": "mp4",
+         "size": "1500000000",
+         "status": 2,
+         "display_name": "720p"
+        },
+        {
+         "type": "hls_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+         "bitrate": 0,
+         "width": 1920,
+         "height": 1080,
+         "codec": "h264",
+         "container": "m3u8",
+         "size": 0,
+         "status": 2,
+         "display_name": "1080p"
+        },
+        {
+         "type": "mp4_alternate_audio",
+         "url": "https://embed-ssl.wistia.com/deliveries/eee555.bin",
+         "ext": "m4a",
+         "bitrate": 128,
+         "container": "mp4",
+         "size": 80000000,
+         "status": 2,
+         "display_name": "Audio"
+        },
+        {
+         "type": "md_mp4_video",
+         "url": "https://embed-ssl.wistia.com/deliveries/fff666.bin",
+         "status": 1,
+         "display_name": "540p"
+        },
+        {
+         "type": "preview",
+         "url": "https://embed-ssl.wistia.com/deliveries/ggg777.bin",
+         "status": 2
+        },
+        {
+         "type": "storyboard",
+         "url": "https://embed-ssl.wistia.com/deliveries/hhh888.bin",
+         "status": 2
+        },
+        {
+         "type": "flash_video",
+         "status": 2
+        },
+        {
+         "type": "still_image",
+         "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+         "width": 1920,
+         "height": 1080,
+         "size": 123456,
+         "status": 2
+        },
+        {
+         "type": "still",
+         "url": "https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360",
+         "width": "640",
+         "height": 360
+        }
+       ],
+       "captions": [
+        {
+         "language": "eng",
+         "text": "x"
+        },
+        {
+         "language": "spa"
+        },
+        {
+         "text": "none"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "video/mp4"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin",
+     "method": "HEAD",
+     "body": "",
+     "headers": {
+      "Content-Type": "image/jpeg"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--no-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/medias/pz0m0l0if3.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ccc333.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/ddd444.bin"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://embed-ssl.wistia.com/deliveries/iii999.bin"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pz0m0l0if3\", \"title\": \"Drip Brennan Dunn Workshop\", \"description\": \"a JV Webinars video\", \"formats\": [{\"format_id\": \"mp4_alternate_audio\", \"url\": \"https://embed-ssl.wistia.com/deliveries/eee555.bin\", \"tbr\": 128, \"quality\": null, \"vcodec\": \"none\", \"container\": \"mp4\", \"ext\": \"m4a\", \"filesize\": 80000000, \"protocol\": \"https\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": 128, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_alternate_audio - audio only\"}, {\"format_id\": \"iphone-360p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/bbb222.bin\", \"tbr\": 600, \"quality\": null, \"width\": 640, \"height\": 360, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 380000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone-360p - 640x360\"}, {\"format_id\": \"hd_mp4-720p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ccc333.bin\", \"tbr\": 2400, \"quality\": null, \"width\": 1280, \"height\": 720, \"vcodec\": \"h264\", \"container\": \"mp4\", \"ext\": \"mp4\", \"filesize\": 1500000000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd_mp4-720p - 1280x720\"}, {\"format_id\": \"hls-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.bin\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1080p - 1920x1080\"}, {\"format_id\": \"ts-1080p\", \"url\": \"https://embed-ssl.wistia.com/deliveries/ddd444.ts\", \"tbr\": null, \"quality\": null, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"ext\": \"ts\", \"protocol\": \"https\", \"video_ext\": \"ts\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ts-1080p - 1920x1080\"}, {\"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\"}], \"thumbnails\": [{\"url\": \"https://embed-ssl.wistia.com/deliveries/jjj000.jpg?image_crop_resized=640x360\", \"width\": 640, \"height\": 360, \"filesize\": null, \"id\": \"0\", \"resolution\": \"640x360\"}, {\"url\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"width\": 1920, \"height\": 1080, \"filesize\": 123456, \"id\": \"1\", \"resolution\": \"1920x1080\"}], \"duration\": 4987.11, \"timestamp\": 1463607249, \"subtitles\": {\"eng\": [{\"url\": \"http://fast.wistia.net/embed/captions/pz0m0l0if3.vtt?language=eng\", \"ext\": \"vtt\"}], \"spa\": [{\"url\": \"http://fast.wistia.net/embed/captions/pz0m0l0if3.vtt?language=spa\", \"ext\": \"vtt\"}]}, \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l?amp%5Bwmediaid%5D=pz0m0l0if3\", \"webpage_url\": \"wistia:pz0m0l0if3\", \"webpage_url_basename\": \"pz0m0l0if3\", \"webpage_url_domain\": null, \"extractor\": \"Wistia\", \"extractor_key\": \"Wistia\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://embed-ssl.wistia.com/deliveries/iii999.jpg\", \"display_id\": \"pz0m0l0if3\", \"fulltitle\": \"Drip Brennan Dunn Workshop\", \"duration_string\": \"1:23:07\", \"upload_date\": \"20160518\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"original\", \"url\": \"https://embed-ssl.wistia.com/deliveries/aaa111.bin\", \"tbr\": 5200, \"quality\": 1, \"width\": 1920, \"height\": 1080, \"vcodec\": \"h264\", \"container\": \"mov\", \"ext\": \"mov\", \"filesize\": 2600000000, \"protocol\": \"https\", \"video_ext\": \"mov\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - 1920x1080\", \"_filename\": \"Drip Brennan Dunn Workshop [pz0m0l0if3].mov\", \"filename\": \"Drip Brennan Dunn Workshop [pz0m0l0if3].mov\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel no series",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "series": []
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel description blank",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "series": [
+       {
+        "title": null,
+        "description": "\n",
+        "sections": [
+         {
+          "name": "S1",
+          "videos": [
+           {
+            "hashedId": "sp5dqjzw3n",
+            "name": "The Modern CRO"
+           },
+           {
+            "hashedId": "",
+            "name": "blank"
+           },
+           {
+            "name": "missing"
+           },
+           {
+            "hashedId": "ab12cd34ef"
+           }
+          ]
+         },
+         {
+          "name": "S2",
+          "episodes": [
+           {
+            "hashedId": "zz99yy88xx",
+            "name": "Episode one"
+           }
+          ]
+         },
+         {
+          "name": "S3",
+          "videos": [
+           {
+            "hashedId": "qq11ww22ee",
+            "name": "Both"
+           }
+          ],
+          "episodes": [
+           {
+            "hashedId": "rr33tt44yy",
+            "name": "Both two"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"description\": \"\\n\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "wistia",
+   "name": "channel api refused",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "error": "forbidden"
+     },
+     "status": 403
+    },
+    {
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+     "body": "<html><head><script>window['wchanneljsonp-3802iirk0l'] = \"JTdCJTIyc2VyaWVzJTIyJTNBJTIwJTVCJTdCJTIydGl0bGUlMjIlM0ElMjAlMjJDb3B5c21pdGglMjBUdXRvcmlhbHMlMjIlMkMlMjAlMjJkZXNjcmlwdGlvbiUyMiUzQSUyMCUyMkxlYXJuJTIwYWxsJTIwdGhpbmdzJTIyJTJDJTIwJTIyc2VjdGlvbnMlMjIlM0ElMjAlNUIlN0IlMjJuYW1lJTIyJTNBJTIwJTIyUzElMjIlMkMlMjAlMjJ2aWRlb3MlMjIlM0ElMjAlNUIlN0IlMjJoYXNoZWRJZCUyMiUzQSUyMCUyMnNwNWRxanp3M24lMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyVGhlJTIwTW9kZXJuJTIwQ1JPJTIyJTdEJTJDJTIwJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjIlMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyYmxhbmslMjIlN0QlMkMlMjAlN0IlMjJuYW1lJTIyJTNBJTIwJTIybWlzc2luZyUyMiU3RCUyQyUyMCU3QiUyMmhhc2hlZElkJTIyJTNBJTIwJTIyYWIxMmNkMzRlZiUyMiU3RCU1RCU3RCUyQyUyMCU3QiUyMm5hbWUlMjIlM0ElMjAlMjJTMiUyMiUyQyUyMCUyMmVwaXNvZGVzJTIyJTNBJTIwJTVCJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjJ6ejk5eXk4OHh4JTIyJTJDJTIwJTIybmFtZSUyMiUzQSUyMCUyMkVwaXNvZGUlMjBvbmUlMjIlN0QlNUQlN0QlMkMlMjAlN0IlMjJuYW1lJTIyJTNBJTIwJTIyUzMlMjIlMkMlMjAlMjJ2aWRlb3MlMjIlM0ElMjAlNUIlN0IlMjJoYXNoZWRJZCUyMiUzQSUyMCUyMnFxMTF3dzIyZWUlMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyQm90aCUyMiU3RCU1RCUyQyUyMCUyMmVwaXNvZGVzJTIyJTNBJTIwJTVCJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjJycjMzdHQ0NHl5JTIyJTJDJTIwJTIybmFtZSUyMiUzQSUyMCUyMkJvdGglMjB0d28lMjIlN0QlNUQlN0QlNUQlN0QlNUQlN0Q=\";</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    },
+    {
+     "method": "GET",
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"title\": \"Copysmith Tutorials\", \"description\": \"Learn all things\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [WistiaChannel] Failed to download channel data from API, falling back to webpage."
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "channel api error",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {
+      "error": "No channel"
+     }
+    },
+    {
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+     "body": "<html><head><script>window['wchanneljsonp-3802iirk0l'] = \"JTdCJTIyc2VyaWVzJTIyJTNBJTIwJTVCJTdCJTIydGl0bGUlMjIlM0ElMjAlMjJDb3B5c21pdGglMjBUdXRvcmlhbHMlMjIlMkMlMjAlMjJkZXNjcmlwdGlvbiUyMiUzQSUyMCUyMkxlYXJuJTIwYWxsJTIwdGhpbmdzJTIyJTJDJTIwJTIyc2VjdGlvbnMlMjIlM0ElMjAlNUIlN0IlMjJuYW1lJTIyJTNBJTIwJTIyUzElMjIlMkMlMjAlMjJ2aWRlb3MlMjIlM0ElMjAlNUIlN0IlMjJoYXNoZWRJZCUyMiUzQSUyMCUyMnNwNWRxanp3M24lMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyVGhlJTIwTW9kZXJuJTIwQ1JPJTIyJTdEJTJDJTIwJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjIlMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyYmxhbmslMjIlN0QlMkMlMjAlN0IlMjJuYW1lJTIyJTNBJTIwJTIybWlzc2luZyUyMiU3RCUyQyUyMCU3QiUyMmhhc2hlZElkJTIyJTNBJTIwJTIyYWIxMmNkMzRlZiUyMiU3RCU1RCU3RCUyQyUyMCU3QiUyMm5hbWUlMjIlM0ElMjAlMjJTMiUyMiUyQyUyMCUyMmVwaXNvZGVzJTIyJTNBJTIwJTVCJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjJ6ejk5eXk4OHh4JTIyJTJDJTIwJTIybmFtZSUyMiUzQSUyMCUyMkVwaXNvZGUlMjBvbmUlMjIlN0QlNUQlN0QlMkMlMjAlN0IlMjJuYW1lJTIyJTNBJTIwJTIyUzMlMjIlMkMlMjAlMjJ2aWRlb3MlMjIlM0ElMjAlNUIlN0IlMjJoYXNoZWRJZCUyMiUzQSUyMCUyMnFxMTF3dzIyZWUlMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyQm90aCUyMiU3RCU1RCUyQyUyMCUyMmVwaXNvZGVzJTIyJTNBJTIwJTVCJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjJycjMzdHQ0NHl5JTIyJTJDJTIwJTIybmFtZSUyMiUzQSUyMCUyMkJvdGglMjB0d28lMjIlN0QlNUQlN0QlNUQlN0QlNUQlN0Q=\";</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    },
+    {
+     "method": "GET",
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"title\": \"Copysmith Tutorials\", \"description\": \"Learn all things\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [WistiaChannel] Failed to download channel data from API, falling back to webpage."
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "channel api bad json",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "body": "not json"
+    },
+    {
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+     "body": "<html><head><script>window['wchanneljsonp-3802iirk0l'] = \"JTdCJTIyc2VyaWVzJTIyJTNBJTIwJTVCJTdCJTIydGl0bGUlMjIlM0ElMjAlMjJDb3B5c21pdGglMjBUdXRvcmlhbHMlMjIlMkMlMjAlMjJkZXNjcmlwdGlvbiUyMiUzQSUyMCUyMkxlYXJuJTIwYWxsJTIwdGhpbmdzJTIyJTJDJTIwJTIyc2VjdGlvbnMlMjIlM0ElMjAlNUIlN0IlMjJuYW1lJTIyJTNBJTIwJTIyUzElMjIlMkMlMjAlMjJ2aWRlb3MlMjIlM0ElMjAlNUIlN0IlMjJoYXNoZWRJZCUyMiUzQSUyMCUyMnNwNWRxanp3M24lMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyVGhlJTIwTW9kZXJuJTIwQ1JPJTIyJTdEJTJDJTIwJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjIlMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyYmxhbmslMjIlN0QlMkMlMjAlN0IlMjJuYW1lJTIyJTNBJTIwJTIybWlzc2luZyUyMiU3RCUyQyUyMCU3QiUyMmhhc2hlZElkJTIyJTNBJTIwJTIyYWIxMmNkMzRlZiUyMiU3RCU1RCU3RCUyQyUyMCU3QiUyMm5hbWUlMjIlM0ElMjAlMjJTMiUyMiUyQyUyMCUyMmVwaXNvZGVzJTIyJTNBJTIwJTVCJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjJ6ejk5eXk4OHh4JTIyJTJDJTIwJTIybmFtZSUyMiUzQSUyMCUyMkVwaXNvZGUlMjBvbmUlMjIlN0QlNUQlN0QlMkMlMjAlN0IlMjJuYW1lJTIyJTNBJTIwJTIyUzMlMjIlMkMlMjAlMjJ2aWRlb3MlMjIlM0ElMjAlNUIlN0IlMjJoYXNoZWRJZCUyMiUzQSUyMCUyMnFxMTF3dzIyZWUlMjIlMkMlMjAlMjJuYW1lJTIyJTNBJTIwJTIyQm90aCUyMiU3RCU1RCUyQyUyMCUyMmVwaXNvZGVzJTIyJTNBJTIwJTVCJTdCJTIyaGFzaGVkSWQlMjIlM0ElMjAlMjJycjMzdHQ0NHl5JTIyJTJDJTIwJTIybmFtZSUyMiUzQSUyMCUyMkJvdGglMjB0d28lMjIlN0QlNUQlN0QlNUQlN0QlNUQlN0Q=\";</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    },
+    {
+     "method": "GET",
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3802iirk0l\", \"title\": \"Copysmith Tutorials\", \"description\": \"Learn all things\", \"_type\": \"playlist\", \"entries\": [{\"title\": \"The Modern CRO\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:sp5dqjzw3n\", \"__x_forwarded_for_ip\": null}, {\"title\": null, \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:ab12cd34ef\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Episode one\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:zz99yy88xx\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:qq11ww22ee\", \"__x_forwarded_for_ip\": null}, {\"title\": \"Both two\", \"ie_key\": \"Wistia\", \"_type\": \"url\", \"url\": \"wistia:rr33tt44yy\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"original_url\": \"https://fast.wistia.net/embed/channel/3802iirk0l\", \"webpage_url_basename\": \"3802iirk0l\", \"webpage_url_domain\": \"fast.wistia.net\", \"extractor\": \"WistiaChannel\", \"extractor_key\": \"WistiaChannel\", \"release_year\": null, \"playlist_count\": 5, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [WistiaChannel] Failed to download channel data from API, falling back to webpage."
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "channel page without data",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {},
+     "status": 403
+    },
+    {
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+     "body": "<html></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    },
+    {
+     "method": "GET",
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [WistiaChannel] Failed to download channel data from API, falling back to webpage.",
+    "ERROR: [WistiaChannel] 3802iirk0l: Failed to parse JSON (caused by Error('Incorrect padding')); please report this issue"
+   ]
+  },
+  {
+   "site": "wistia",
+   "name": "channel page missing",
+   "url": "https://fast.wistia.net/embed/channel/3802iirk0l",
+   "responses": [
+    {
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json",
+     "json": {},
+     "status": 403
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://fast.wistia.net/embed/channel/3802iirk0l.json"
+    },
+    {
+     "method": "GET",
+     "url": "https://fast.wistia.net/embed/channel/3802iirk0l"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [WistiaChannel] Failed to download channel data from API, falling back to webpage.",
+    "ERROR: [WistiaChannel] 3802iirk0l: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
   }
  ]
 }

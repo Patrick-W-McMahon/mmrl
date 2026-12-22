@@ -2414,6 +2414,13 @@ std::optional<Url> parse_target_url(const std::vector<std::unique_ptr<Adapter>> 
     return std::nullopt;
 }
 
+std::optional<Url> parse_result_url(lua_State *L, std::string_view text) {
+    if (std::optional<Url> url = parse_media_url(text)) return url;
+    DiscoverContext *ctx = runtime_of(L)->context;
+    if (!ctx || !ctx->adapters) return std::nullopt;
+    return parse_target_url(*ctx->adapters, text);
+}
+
 int lua_keys_in_order(lua_State *L) { return keys_of(L); }
 
 bool lua_has_key_order(lua_State *L, int idx) {
