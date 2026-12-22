@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 31u
+#define MMRL_ABI_VERSION 32u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -331,6 +331,12 @@ MMRL_API const char *mmrl_result_adapter(const mmrl_result *result);
  * entry, its own page if the adapter gave one, else NULL.
  */
 MMRL_API const char *mmrl_result_url(const mmrl_result *result);
+/*
+ * Added in ABI 32. For a URL entry whose adapter is known, the id that
+ * adapter's URL patterns read from its URL (yt-dlp's get_temp_id), or NULL.
+ * yt-dlp prints a flat entry with it when the entry gives no id.
+ */
+MMRL_API const char *mmrl_result_temp_id(const mmrl_result *result);
 MMRL_API const char *mmrl_result_title(const mmrl_result *result);   /* May be NULL. */
 MMRL_API size_t mmrl_result_media_count(const mmrl_result *result);
 MMRL_API const mmrl_media *mmrl_result_media(const mmrl_result *result, size_t index); /* NULL if out of range. */

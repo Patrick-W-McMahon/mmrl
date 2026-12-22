@@ -1970,6 +1970,9 @@ std::optional<Value> Runner::process_entry(const mmrl_result &entry, const Value
             ie.set("extractor", Value::string(mmrl_result_adapter(&entry)));
             ie.set("extractor_key", Value::string(key));
             add_extra_info(info, ie);
+            /* yt-dlp's process_ie_result: the id the named extractor reads from the URL. */
+            if (!truthy(info.find("id")))
+                if (const char *temp = mmrl_result_temp_id(&entry)) info.set("id", Value::string(temp));
         }
         add_extra_info(info, extra);
         run_metadata("pre_process", info, true);

@@ -73,6 +73,10 @@ local function call(fn, a)
   if fn == "search_json_ld" then
     return f(a[1], a[2], options(a[3]))
   end
+  if fn == "parse_json" then
+    local o = options(a[2])
+    return f(a[1], o.video_id, o)
+  end
   if fn == "merge_dicts" then
     return f(table.unpack(lua_value(a[1])))
   end

@@ -396,6 +396,202 @@ function mmrl.html_search_meta(name, html, display_name, options)
   return mmrl.html_search_regex(regexes, html, display_name, o)
 end
 
+-- Python's json error for text that does not parse, as yt-dlp's LenientJSONDecoder words it:
+-- the message, the place (counted in characters) and the text around it.
+local JSON_WS = { [32] = true, [9] = true, [10] = true, [13] = true }
+local JSON_ESCAPES = { [34] = true, [92] = true, [47] = true, [98] = true, [102] = true, [110] = true, [114] = true, [116] = true }
+
+local function json_hex4(cps, i)
+  for j = i, i + 3 do
+    local c = cps[j + 1]
+    if not c or not ((c >= 48 and c <= 57) or (c >= 65 and c <= 70) or (c >= 97 and c <= 102)) then return nil end
+  end
+  return tonumber(utf8.char(cps[i + 1], cps[i + 2], cps[i + 3], cps[i + 4]), 16)
+end
+
+local function python_json_error(text)
+  local cps = {}
+  for _, c in utf8.codes(utf8_replace(text)) do cps[#cps + 1] = c end
+  local n = #cps
+  if cps[1] == 0xFEFF then return 'Unexpected UTF-8 BOM (decode using utf-8-sig)', 0, cps, true end
+  local function at(i) return cps[i + 1] end
+  local function skip(i)
+    while i < n and JSON_WS[cps[i + 1]] do i = i + 1 end
+    return i
+  end
+  local function fail(msg, pos) error({ msg = msg, pos = pos }, 0) end
+  local function stop(pos) error({ stop = pos }, 0) end
+  local function word(i, w)
+    for j = 1, #w do
+      if at(i + j - 1) ~= w:byte(j) then return false end
+    end
+    return true
+  end
+  local scan
+
+  local function scan_string(i)
+    local begin = i - 1
+    while true do
+      local c = at(i)
+      if c == nil then fail('Unterminated string starting at', begin) end
+      if c == 34 then return i + 1 end
+      if c == 92 then
+        local esc = at(i + 1)
+        if esc == nil then fail('Unterminated string starting at', begin) end
+        if esc == 117 then
+          local uni = json_hex4(cps, i + 2)
+          if not uni then fail('Invalid \\uXXXX escape', i + 1) end
+          i = i + 6
+          if uni >= 0xD800 and uni <= 0xDBFF and at(i) == 92 and at(i + 1) == 117 then
+            local low = json_hex4(cps, i + 2)
+            if not low then fail('Invalid \\uXXXX escape', i + 1) end
+            if low >= 0xDC00 and low <= 0xDFFF then i = i + 6 end
+          end
+        elseif JSON_ESCAPES[esc] then
+          i = i + 2
+        else
+          fail('Invalid \\escape', i)
+        end
+      else
+        i = i + 1
+      end
+    end
+  end
+
+  local function value_at(i)
+    local ok, e = pcall(scan, i)
+    if ok then return e end
+    if type(e) == 'table' and e.stop then fail('Expecting value', e.stop) end
+    error(e, 0)
+  end
+
+  local function scan_object(i)
+    local c = at(i)
+    if c ~= 34 then
+      i = skip(i)
+      c = at(i)
+      if c == 125 then return i + 1 end
+      if c ~= 34 then fail('Expecting property name enclosed in double quotes', i) end
+    end
+    i = i + 1
+    while true do
+      i = scan_string(i)
+      if at(i) ~= 58 then
+        i = skip(i)
+        if at(i) ~= 58 then fail("Expecting ':' delimiter", i) end
+      end
+      i = value_at(skip(i + 1))
+      i = skip(i)
+      c = at(i)
+      i = i + 1
+      if c == 125 then return i end
+      if c ~= 44 then fail("Expecting ',' delimiter", i - 1) end
+      local comma = i - 1
+      i = skip(i)
+      c = at(i)
+      i = i + 1
+      if c ~= 34 then
+        if c == 125 then fail('Illegal trailing comma before end of object', comma) end
+        fail('Expecting property name enclosed in double quotes', i - 1)
+      end
+    end
+  end
+
+  local function scan_array(i)
+    i = skip(i)
+    if at(i) == 93 then return i + 1 end
+    while true do
+      i = value_at(i)
+      i = skip(i)
+      local c = at(i)
+      i = i + 1
+      if c == 93 then return i end
+      if c ~= 44 then fail("Expecting ',' delimiter", i - 1) end
+      local comma = i - 1
+      i = skip(i)
+      if at(i) == 93 then fail('Illegal trailing comma before end of array', comma) end
+    end
+  end
+
+  local function digit(c) return c and c >= 48 and c <= 57 end
+
+  scan = function(i)
+    local c = at(i)
+    if c == nil then stop(i) end
+    if c == 34 then return scan_string(i + 1) end
+    if c == 123 then return scan_object(i + 1) end
+    if c == 91 then return scan_array(i + 1) end
+    if c == 110 and word(i, 'null') then return i + 4 end
+    if c == 116 and word(i, 'true') then return i + 4 end
+    if c == 102 and word(i, 'false') then return i + 5 end
+    if c == 78 and word(i, 'NaN') then return i + 3 end
+    if c == 73 and word(i, 'Infinity') then return i + 8 end
+    if c == 45 and word(i, '-Infinity') then return i + 9 end
+    local j = i
+    if at(j) == 45 then j = j + 1 end
+    if at(j) == 48 then
+      j = j + 1
+    elseif digit(at(j)) and at(j) ~= 48 then
+      while digit(at(j)) do j = j + 1 end
+    else
+      stop(i)
+    end
+    if at(j) == 46 and digit(at(j + 1)) then
+      j = j + 2
+      while digit(at(j)) do j = j + 1 end
+    end
+    if at(j) == 101 or at(j) == 69 then
+      local k = j + 1
+      if at(k) == 43 or at(k) == 45 then k = k + 1 end
+      if digit(at(k)) then
+        while digit(at(k)) do k = k + 1 end
+        j = k
+      end
+    end
+    return j
+  end
+
+  local ok, e = pcall(function()
+    local i = value_at(skip(0))
+    i = skip(i)
+    if i ~= n then fail('Extra data', i) end
+  end)
+  if ok or type(e) ~= 'table' or not e.msg then return nil end
+  return e.msg, e.pos, cps, false
+end
+
+-- The text of Python's JSONDecodeError for text that does not parse, or nil.
+local function json_error_text(text)
+  local msg, pos, cps, bare = python_json_error(text)
+  if not msg then return nil end
+  local line, last = 1, -1
+  for i = 0, pos - 1 do
+    if cps[i + 1] == 10 then line, last = line + 1, i end
+  end
+  if not bare then
+    local part = {}
+    for i = math.max(pos - 10, 0), math.min(pos + 10, #cps) - 1 do part[#part + 1] = utf8.char(cps[i + 1]) end
+    msg = msg .. ' in ' .. py_repr(table.concat(part))
+  end
+  return string.format('%s: line %d column %d (char %d)', msg, line, pos - last, pos)
+end
+
+-- _parse_json: the decoded value, or with fatal = false a warning ("errnote: why") and nil.
+function mmrl.parse_json(text, video_id, options)
+  local o = options or {}
+  if o.transform_source then text = o.transform_source(text) end
+  local ok, value = pcall(mmrl.json_decode, text, { strict = false, ignore_extra = o.ignore_extra })
+  if ok then return value end
+  local why = json_error_text(o.ignore_extra and text:gsub('^%s+', '') or text) or tostring(value)
+  local errnote = o.errnote
+  if errnote == nil then errnote = 'Failed to parse JSON' end
+  if o.fatal == nil or o.fatal then
+    mmrl.fail(tostring(errnote or '') .. ' (caused by JSONDecodeError(' .. py_repr(why) .. '))', video_id, UNEXPECTED)
+  end
+  if errnote then mmrl.warn(errnote .. ': ' .. why, video_id) end
+  return nil
+end
+
 -- _search_json: the JSON value that follows start_pattern, read up to its own end.
 function mmrl.search_json(start_pattern, text, name, options)
   local o = options or {}

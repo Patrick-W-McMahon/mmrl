@@ -44869,6 +44869,3910 @@
    "stderr": []
   },
   {
+   "site": "tumblr",
+   "name": "page no iframe",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page iframe no options",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/",
+     "body": "<div class='crt' data-crt-options=''></div><video><source src=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\" type=\"video/mp4\"></video>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(duration)s"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "WARNING: [Tumblr] 54196191430: Failed to parse JSON: Expecting value in '': line 1 column 1 (char 0)",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page iframe no hd",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/",
+     "body": "<div class='crt' data-crt-options='{\"duration\": \"12\"}'></div><video><source src=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\" type=\"video/mp4\"></video>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(duration)s"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page iframe bad json",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/",
+     "body": "<div class='crt' data-crt-options='{nope'></div><video><source src=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\" type=\"video/mp4\"></video>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "WARNING: [Tumblr] 54196191430: Failed to parse JSON: Expecting property name enclosed in double quotes in '{nope': line 1 column 2 (char 1)",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page iframe fails",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/",
+     "body": "gone",
+     "headers": {
+      "Content-Type": "text/html"
+     },
+     "status": 404
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page title plain",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Just a title</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page no title",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html></html>"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page fails",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "nope",
+     "headers": {
+      "Content-Type": "text/html"
+     },
+     "status": 404
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "login page fails",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "err",
+     "headers": {
+      "Content-Type": "text/html"
+     },
+     "status": 500
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] Unable to download webpage: HTTP Error 500: Internal Server Error",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "www url",
+   "url": "https://www.tumblr.com/tatianamaslanydaily/54196191430/orphan-black",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(webpage_url)s|%(webpage_url_basename)s"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "video url",
+   "url": "https://tatianamaslanydaily.tumblr.com/video/54196191430",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "not a post",
+   "url": "https://tatianamaslanydaily.tumblr.com/archive",
+   "responses": [],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tatianamaslanydaily.tumblr.com/archive"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [generic] archive: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "safe mode without token",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     },
+     "final_url": "https://www.tumblr.com/safe-mode?url=x"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: Cannot get data for dashboard-only post without access token; please report this issue"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page no video",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "page no video ignored",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "--ignore-no-formats-error",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"54196191430\", \"title\": \"Orphan Black DVD Extra\", \"description\": \"Behind the scenes & more\", \"uploader_id\": null, \"uploader_url\": null, \"age_limit\": null, \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"original_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_basename\": \"orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_domain\": \"tatianamaslanydaily.tumblr.com\", \"extractor\": \"Tumblr\", \"extractor_key\": \"Tumblr\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "WARNING: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "api video",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/",
+     "body": "<div class='crt' data-crt-options='{\"hdUrl\": \"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_720.mp4\", \"duration\": 196, \"other\": true}'></div><video><source src=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\" type=\"video/mp4\"></video>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"54196191430\", \"title\": \"Orphan Black DVD extra\", \"description\": \"Behind the scenes.\\n\\nEnjoy!\", \"uploader_id\": \"tatianamaslanydaily\", \"uploader_url\": \"https://tatianamaslanydaily.tumblr.com/\", \"timestamp\": 1372546200, \"like_count\": 120, \"repost_count\": 45, \"tags\": [\"orphan black\", \"tatiana maslany\"], \"age_limit\": 0, \"formats\": [{\"url\": \"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\", \"format_id\": \"sd\", \"height\": 480, \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"sd - 480p\"}, {\"url\": \"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_720.mp4\", \"format_id\": \"hd\", \"height\": 720, \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - 720p\"}], \"duration\": 196, \"thumbnail\": \"https://64.media.tumblr.com/poster.jpg\", \"webpage_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"original_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_basename\": \"orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_domain\": \"tatianamaslanydaily.tumblr.com\", \"extractor\": \"Tumblr\", \"extractor_key\": \"Tumblr\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://64.media.tumblr.com/poster.jpg\", \"id\": \"0\"}], \"display_id\": \"54196191430\", \"fulltitle\": \"Orphan Black DVD extra\", \"duration_string\": \"3:16\", \"upload_date\": \"20130629\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_720.mp4\", \"format_id\": \"hd\", \"height\": 720, \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - 720p\", \"_filename\": \"Orphan Black DVD extra [54196191430].mp4\", \"filename\": \"Orphan Black DVD extra [54196191430].mp4\", \"__write_download_archive\": false}], \"url\": \"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_720.mp4\", \"format_id\": \"hd\", \"height\": 720, \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - 720p\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api video fields",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body><iframe src='https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/' width='700'></iframe></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/",
+     "body": "<div class='crt' data-crt-options='{\"hdUrl\": \"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_720.mp4\", \"duration\": 196, \"other\": true}'></div><video><source src=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\" type=\"video/mp4\"></video>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(uploader_id)s|%(uploader_url)s|%(timestamp)s|%(like_count)s|%(repost_count)s|%(tags)s|%(age_limit)s|%(duration)s|%(thumbnail)s|%(extractor)s|%(extractor_key)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/video/tatianamaslanydaily/54196191430/700/"
+    }
+   ],
+   "stdout": [
+    "54196191430|Orphan Black DVD extra|Behind the scenes.",
+    "",
+    "Enjoy!|tatianamaslanydaily|https://tatianamaslanydaily.tumblr.com/|1372546200|120|45|['orphan black', 'tatiana maslany']|0|196|https://64.media.tumblr.com/poster.jpg|Tumblr|Tumblr"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api no iframe",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"54196191430\", \"title\": \"Orphan Black DVD extra\", \"description\": \"Behind the scenes.\\n\\nEnjoy!\", \"uploader_id\": \"tatianamaslanydaily\", \"uploader_url\": \"https://tatianamaslanydaily.tumblr.com/\", \"timestamp\": 1372546200, \"like_count\": 120, \"repost_count\": 45, \"tags\": [\"orphan black\", \"tatiana maslany\"], \"age_limit\": 0, \"formats\": [{\"url\": \"https://va.media.tumblr.com/tumblr_api_720.mp4\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - 1280x720\"}], \"thumbnail\": \"https://64.media.tumblr.com/poster.jpg\", \"webpage_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"original_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_basename\": \"orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_domain\": \"tatianamaslanydaily.tumblr.com\", \"extractor\": \"Tumblr\", \"extractor_key\": \"Tumblr\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://64.media.tumblr.com/poster.jpg\", \"id\": \"0\"}], \"display_id\": \"54196191430\", \"fulltitle\": \"Orphan Black DVD extra\", \"upload_date\": \"20130629\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://va.media.tumblr.com/tumblr_api_720.mp4\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - 1280x720\", \"_filename\": \"Orphan Black DVD extra [54196191430].mp4\", \"filename\": \"Orphan Black DVD extra [54196191430].mp4\", \"__write_download_archive\": false}], \"url\": \"https://va.media.tumblr.com/tumblr_api_720.mp4\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api no iframe fields",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(uploader_id)s|%(uploader_url)s|%(timestamp)s|%(like_count)s|%(repost_count)s|%(tags)s|%(age_limit)s|%(duration)s|%(thumbnail)s|%(extractor)s|%(extractor_key)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430|Orphan Black DVD extra|Behind the scenes.",
+    "",
+    "Enjoy!|tatianamaslanydaily|https://tatianamaslanydaily.tumblr.com/|1372546200|120|45|['orphan black', 'tatiana maslany']|0|NA|https://64.media.tumblr.com/poster.jpg|Tumblr|Tumblr"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api media without size",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/x.mp4"
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(width)s|%(height)s|%(url)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "854|480|https://va.media.tumblr.com/x.mp4"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api media empty",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {},
+            "poster": null
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(width)s|%(height)s|%(url)s|%(thumbnail)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "854|480|https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4|https://64.media.tumblr.com/thumb.jpg"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api no provider",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": null,
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "https://va.media.tumblr.com/tumblr_api_720.mp4"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api reblog",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "reblogger",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1400000000,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "my comment"
+           }
+          ],
+          "trail": [
+           {
+            "post": {
+             "timestamp": 1372546200
+            },
+            "content": [
+             {
+              "type": "text",
+              "text": "original words"
+             },
+             {
+              "type": "video",
+              "provider": "tumblr",
+              "media": {
+               "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+               "width": 1280,
+               "height": 720
+              },
+              "poster": [
+               {
+                "url": "https://64.media.tumblr.com/poster.jpg",
+                "width": 1280
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "reblogged_root_name": "originalblog"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(uploader_id)s|%(uploader_url)s|%(timestamp)s|%(like_count)s|%(repost_count)s|%(tags)s|%(age_limit)s|%(duration)s|%(thumbnail)s|%(extractor)s|%(extractor_key)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430|Orphan Black DVD extra|original words",
+    "",
+    "my comment|originalblog|https://originalblog.tumblr.com/|1372546200|120|45|['orphan black', 'tatiana maslany']|0|NA|https://64.media.tumblr.com/poster.jpg|Tumblr|Tumblr"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api reblog bad trail time",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": "1400000000",
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": [
+           {
+            "post": {
+             "timestamp": "x"
+            },
+            "content": []
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "timestamp"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "1400000000"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api no text",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(description)s|%(title)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "NA|Orphan Black DVD extra"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api empty summary",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "Orphan Black DVD Extra"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api nsfw",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": null,
+          "is_nsfw": true,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(age_limit)s|%(tags)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "18|NA"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api nsfw number",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": "9",
+          "reblog_count": null,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": 1,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(age_limit)s|%(like_count)s|%(repost_count)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "18|9|NA"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api empty blog name",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(uploader_id)s|%(uploader_url)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "|NA"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "api fails",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "status": 500,
+     "body": "x"
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] 54196191430: Unable to download JSON metadata: HTTP Error 500: Internal Server Error",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "api not json",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "body": "<html>"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] 54196191430: Failed to parse JSON: Expecting value in '<html>': line 1 column 1 (char 0)",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "api no elements",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "response": {
+       "timeline": {
+        "elements": []
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(description)s"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "api audio",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "audio",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://a.tumblr.com/x.mp3"
+            }
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(url)s|%(ext)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "https://a.tumblr.com/x.mp3|mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "dashboard only",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     },
+     "final_url": "https://www.tumblr.com/login_required/tatianamaslanydaily"
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(description)s|%(uploader_id)s|%(uploader_url)s|%(timestamp)s|%(like_count)s|%(repost_count)s|%(tags)s|%(age_limit)s|%(duration)s|%(thumbnail)s|%(extractor)s|%(extractor_key)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430|Orphan Black DVD extra|Behind the scenes.",
+    "",
+    "Enjoy!|tatianamaslanydaily|https://tatianamaslanydaily.tumblr.com/|1372546200|120|45|['orphan black', 'tatiana maslany']|0|NA|https://64.media.tumblr.com/poster.jpg|Tumblr|Tumblr"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "dashboard only no media",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     },
+     "final_url": "https://www.tumblr.com/login_required/x"
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {},
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tumblr] 54196191430: Failed to find video data for dashboard-only post; please report this issue"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "embed only",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "streamable",
+            "url": "https://streamable.com/dnd1"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "https://cdn.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "framerate": 30,
+        "bitrate": 2000000,
+        "size": 123456,
+        "duration": 12.5
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s|%(title)s|%(extractor)s|%(webpage_url)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    },
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "dnd1|A goal|Streamable|https://streamable.com/dnd1"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] 54196191430: Unrecognized providers, please report: streamable"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "embed only json",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "streamable",
+            "url": "https://streamable.com/dnd1"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "https://cdn.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "framerate": 30,
+        "bitrate": 2000000,
+        "size": 123456,
+        "duration": 12.5
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    },
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"dnd1\", \"title\": \"A goal\", \"description\": null, \"thumbnail\": null, \"uploader\": null, \"timestamp\": null, \"view_count\": null, \"formats\": [{\"format_id\": \"mp4\", \"url\": \"https://cdn.streamable.com/video/mp4/dnd1.mp4\", \"width\": 1280, \"height\": 720, \"filesize\": 123456, \"fps\": 30, \"vbr\": 2000.0, \"vcodec\": null, \"acodec\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\"}], \"original_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url\": \"https://streamable.com/dnd1\", \"webpage_url_basename\": \"dnd1\", \"webpage_url_domain\": \"streamable.com\", \"extractor\": \"Streamable\", \"extractor_key\": \"Streamable\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"dnd1\", \"fulltitle\": \"A goal\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"mp4\", \"url\": \"https://cdn.streamable.com/video/mp4/dnd1.mp4\", \"width\": 1280, \"height\": 720, \"filesize\": 123456, \"fps\": 30, \"vbr\": 2000.0, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\", \"_filename\": \"A goal [dnd1].mp4\", \"filename\": \"A goal [dnd1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"mp4\", \"url\": \"https://cdn.streamable.com/video/mp4/dnd1.mp4\", \"width\": 1280, \"height\": 720, \"filesize\": 123456, \"fps\": 30, \"vbr\": 2000.0, \"vcodec\": null, \"acodec\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] 54196191430: Unrecognized providers, please report: streamable"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "embed and video",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "video",
+            "provider": "youtube",
+            "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"54196191430\", \"title\": \"Orphan Black DVD extra\", \"description\": null, \"uploader_id\": \"tatianamaslanydaily\", \"uploader_url\": \"https://tatianamaslanydaily.tumblr.com/\", \"timestamp\": 1372546200, \"like_count\": 120, \"repost_count\": 45, \"tags\": [\"orphan black\", \"tatiana maslany\"], \"age_limit\": 0, \"_type\": \"playlist\", \"entries\": [{\"id\": \"54196191430\", \"title\": \"Orphan Black DVD extra\", \"description\": null, \"uploader_id\": \"tatianamaslanydaily\", \"uploader_url\": \"https://tatianamaslanydaily.tumblr.com/\", \"timestamp\": 1372546200, \"like_count\": 120, \"repost_count\": 45, \"tags\": [\"orphan black\", \"tatiana maslany\"], \"age_limit\": 0, \"formats\": [{\"url\": \"https://va.media.tumblr.com/tumblr_api_720.mp4\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - 1280x720\"}], \"thumbnail\": \"https://64.media.tumblr.com/thumb.jpg\", \"playlist_count\": 2, \"playlist\": \"Orphan Black DVD extra\", \"playlist_id\": \"54196191430\", \"playlist_title\": \"Orphan Black DVD extra\", \"playlist_uploader\": null, \"playlist_uploader_id\": \"tatianamaslanydaily\", \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"n_entries\": 2, \"webpage_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_basename\": \"orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_domain\": \"tatianamaslanydaily.tumblr.com\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"Tumblr\", \"extractor_key\": \"Tumblr\", \"playlist_autonumber\": 1, \"thumbnails\": [{\"url\": \"https://64.media.tumblr.com/thumb.jpg\", \"id\": \"0\"}], \"display_id\": \"54196191430\", \"fulltitle\": \"Orphan Black DVD extra\", \"upload_date\": \"20130629\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://va.media.tumblr.com/tumblr_api_720.mp4\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - 1280x720\", \"_filename\": \"Orphan Black DVD extra [54196191430].mp4\", \"filename\": \"Orphan Black DVD extra [54196191430].mp4\", \"__write_download_archive\": false}], \"url\": \"https://va.media.tumblr.com/tumblr_api_720.mp4\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - 1280x720\"}, {\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"original_url\": \"http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_basename\": \"orphan-black-dvd-extra-behind-the-scenes\", \"webpage_url_domain\": \"tatianamaslanydaily.tumblr.com\", \"extractor\": \"Tumblr\", \"extractor_key\": \"Tumblr\", \"upload_date\": \"20130629\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "embed and video print",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "video",
+            "provider": "vimeo",
+            "url": "https://vimeo.com/123"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(id)s|%(url)s|%(ie_key)s|%(playlist_index)s|%(playlist_id)s|%(playlist_title)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430|https://va.media.tumblr.com/tumblr_api_720.mp4|NA|1|54196191430|Orphan Black DVD extra",
+    "123|https://vimeo.com/123|Vimeo|2|54196191430|Orphan Black DVD extra"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "two embeds",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "bandcamp",
+            "url": "https://x.bandcamp.com/track/y"
+           },
+           {
+            "type": "video",
+            "provider": "dailymotion",
+            "url": "https://www.dailymotion.com/video/x8abc"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "%(url)s|%(ie_key)s"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "https://x.bandcamp.com/track/y|NA",
+    "https://www.dailymotion.com/video/x8abc|Dailymotion"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "spotify only",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "spotify",
+            "url": "https://open.spotify.com/x"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tumblr] 54196191430: None of embed providers are supported: spotify"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "spotify and video",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "video",
+            "provider": "spotify",
+            "url": "https://open.spotify.com/x"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] 54196191430: Skipped embeds from unsupported providers: spotify"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "unknown provider",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "streamable",
+            "url": "https://streamable.com/dnd1"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "url": "https://ajax.streamable.com/videos/dnd1",
+     "json": {
+      "status": 2,
+      "title": "A goal",
+      "files": {
+       "mp4": {
+        "url": "https://cdn.streamable.com/video/mp4/dnd1.mp4",
+        "width": 1280,
+        "height": 720,
+        "framerate": 30,
+        "bitrate": 2000000,
+        "size": 123456,
+        "duration": 12.5
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    },
+    {
+     "method": "GET",
+     "url": "https://ajax.streamable.com/videos/dnd1"
+    }
+   ],
+   "stdout": [
+    "dnd1"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] 54196191430: Unrecognized providers, please report: streamable"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "embed without url",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "video",
+            "provider": "youtube"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "login ok",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "method": "POST",
+     "request_body": "password=hunter2&grant_type=password&username=me%40example.com",
+     "json": {
+      "access_token": "x"
+     },
+     "status": 200
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "body": "password=hunter2&grant_type=password&username=me%40example.com"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "login wrong",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "method": "POST",
+     "request_body": "password=hunter2&grant_type=password&username=me%40example.com",
+     "json": {
+      "error": "invalid_grant",
+      "error_description": "Wrong password"
+     },
+     "status": 400
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "body": "password=hunter2&grant_type=password&username=me%40example.com"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tumblr] 54196191430: API returned error invalid_grant: Wrong password; please report this issue"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "login error only",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "method": "POST",
+     "request_body": "password=hunter2&grant_type=password&username=me%40example.com",
+     "json": {
+      "error": "nope",
+      "error_description": 5
+     },
+     "status": 401
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "body": "password=hunter2&grant_type=password&username=me%40example.com"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tumblr] 54196191430: API returned error nope; please report this issue"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "login twofactor given",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "method": "POST",
+     "request_body": "password=hunter2&grant_type=password&username=me%40example.com&tfa_token=123456",
+     "json": {
+      "ok": true
+     },
+     "status": 200
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "-2",
+    "123456",
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "body": "password=hunter2&grant_type=password&username=me%40example.com&tfa_token=123456"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tumblr",
+   "name": "login server error",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "method": "POST",
+     "request_body": "password=hunter2&grant_type=password&username=me%40example.com",
+     "json": {
+      "x": 1
+     },
+     "status": 500
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "body": "password=hunter2&grant_type=password&username=me%40example.com"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] Login failed: HTTP Error 500: Internal Server Error"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "login not json",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html><script>window.___INITIAL_STATE___ = {\"API_TOKEN\": \"AbCdEf0123456789\", \"x\": 1}</script></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "method": "POST",
+     "request_body": "password=hunter2&grant_type=password&username=me%40example.com",
+     "body": "oops"
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink",
+     "json": {
+      "meta": {
+       "status": 200
+      },
+      "response": {
+       "timeline": {
+        "elements": [
+         {
+          "id_string": "54196191430",
+          "blog_name": "tatianamaslanydaily",
+          "summary": "Orphan Black DVD extra",
+          "timestamp": 1372546200,
+          "like_count": 120,
+          "reblog_count": 45,
+          "tags": [
+           "orphan black",
+           "tatiana maslany",
+           7
+          ],
+          "is_nsfw": false,
+          "content": [
+           {
+            "type": "text",
+            "text": "Behind the scenes."
+           },
+           {
+            "type": "video",
+            "provider": "tumblr",
+            "media": {
+             "url": "https://va.media.tumblr.com/tumblr_api_720.mp4",
+             "width": 1280,
+             "height": 720
+            },
+            "poster": [
+             {
+              "url": "https://64.media.tumblr.com/poster.jpg",
+              "width": 1280
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "Enjoy!"
+           }
+          ],
+          "trail": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.tumblr.com/api/v2/oauth2/token",
+     "body": "password=hunter2&grant_type=password&username=me%40example.com"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/api/v2/blog/tatianamaslanydaily/posts/54196191430/permalink"
+    }
+   ],
+   "stdout": [
+    "54196191430"
+   ],
+   "stderr": [
+    "WARNING: [Tumblr] Failed to parse JSON: Expecting value in 'oops': line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "site": "tumblr",
+   "name": "login without token",
+   "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes",
+   "responses": [
+    {
+     "url": "https://www.tumblr.com/login",
+     "body": "<html>no token</html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    },
+    {
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430",
+     "body": "<html><head><title>Orphan Black DVD Extra | Tumblr</title><meta property=\"og:description\" content=\"Behind the scenes &amp; more\"><meta property=\"og:image\" content=\"https://64.media.tumblr.com/thumb.jpg\"><meta property=\"og:video\" content=\"https://va.media.tumblr.com/tumblr_nhssrqqqzv1rt8bvs_480.mp4\"><meta property=\"og:video:width\" content=\"854\"><meta property=\"og:video:height\" content=\"480\"></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html"
+     }
+    }
+   ],
+   "args": [
+    "-u",
+    "me@example.com",
+    "-p",
+    "hunter2",
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.tumblr.com/login"
+    },
+    {
+     "method": "GET",
+     "url": "http://tatianamaslanydaily.tumblr.com/post/54196191430"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Tumblr] unable to extract API access token; please report this issue",
+    "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
+    "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
    "site": "twitch-lists",
    "name": "videos",
    "url": "https://www.twitch.tv/riotgames/videos",

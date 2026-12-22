@@ -128,6 +128,8 @@ def call(fn, args):
         return ie._search_json(args[0], args[1], args[2], video_id, **kw)
     if fn == 'search_json_ld':
         return ie._search_json_ld(args[0], args[1], **kw)
+    if fn == 'parse_json':
+        return ie._parse_json(args[0], video_id, **kw)
     if fn == 'merge_dicts':
         return merge_dicts(*args[0])
     if fn == 'smuggle_url':
@@ -149,7 +151,7 @@ def call(fn, args):
 IE_FUNCTIONS = {
     'search_json_ld', 'search_regex', 'html_search_regex', 'og_search_property', 'og_search_title', 'og_search_description',
     'og_search_thumbnail', 'og_search_url', 'og_search_video_url', 'html_extract_title', 'html_search_meta',
-    'search_json',
+    'search_json', 'parse_json',
 }
 
 
@@ -170,7 +172,8 @@ def record(fn, *args):
     try:
         value = call(fn, list(args))
     except ExtractorError as e:
-        case['error'] = e.orig_msg
+        # _parse_json's error keeps the JSON reader's message as its cause.
+        case['error'] = e.orig_msg if fn != 'parse_json' else '%s (caused by %r)' % (e.orig_msg, e.cause)
     except (binascii.Error, ValueError, TypeError, OverflowError, AttributeError, IndexError, StopIteration, RuntimeError,
             ZeroDivisionError):
         case['raises'] = True
@@ -568,6 +571,29 @@ def json_ld_cases(out):
         out.append(record('qualities', *args))
 
 
+def json_cases(out, rng):
+    texts = [
+        '{"a": 1}', '[1, 2]', '', '   ', '{nope', '{"a" 1}', '{"a": 1 "b": 2}', '{"a": 1,}', '[1, 2,]', '[1 2]',
+        '"open', '"bad \\q escape"', '"\\u12"', '"\\uZZZZ"', '{"a": 1} extra', '[1] [2]', '\ufeff{}', 'nul',
+        'tru', 'NaN', '-Infinity', '{"a":\n  [1,\n   2,,]}', '{"k\u00e9y": "v\u00e4l", }', 'x' * 40, '[' * 3,
+        '{"a": {"b": [1, {"c": }]}}', '{"a"', '{"a":', '[', '{', '"\\', '01', '-', '1.', '1e', '1.5e+', '[1,]',
+        '{"a": 1}}', "{'a': 1}", '<html>', 'null', '1 2', '\t\n {"x": 2}\n\t', '"tab\there"', '"\\ud83d"',
+        '[-]', '[1e5, -0.5, 1E-2]', '{"\\u00e9": 1, "x": [true, false, null]}', '"\u00e9\u00e8\u00ea',
+    ]
+    for _ in range(80):
+        pieces = ['{', '}', '[', ']', '"a"', ':', ',', '1', ' ', 'true', '"\\n"', 'x', '\n', '\u00e9', '-', '.5']
+        texts.append(''.join(rng.choice(pieces) for _ in range(rng.randint(1, 12))))
+    for text in texts:
+        out.append(record('parse_json', text, {'fatal': False}))
+        out.append(record('parse_json', text, {'fatal': False, 'video_id': 'v1'}))
+    for text in ['{nope', '', '[1, 2,]', '{"a": 1} extra', '"open', '\ufeff{}']:
+        out.append(record('parse_json', text, {}))
+        out.append(record('parse_json', text, {'video_id': 'v1', 'errnote': 'Unable to read the data'}))
+        out.append(record('parse_json', text, {'fatal': False, 'errnote': 'Unable to read the data'}))
+    for text in ['  {"a": 1} trailing', '[1, 2] [3]', '{"a" 1} x', '  ', '\n["x"]junk']:
+        out.append(record('parse_json', text, {'fatal': False, 'ignore_extra': True}))
+
+
 def main():
     rng = random.Random(20261220)
     out = []
@@ -577,6 +603,7 @@ def main():
     page_cases(out, rng)
     js_cases(out, rng)
     json_ld_cases(out)
+    json_cases(out, rng)
     json.dump({'python': '%d.%d' % sys.version_info[:2], 'cases': out}, sys.stdout, ensure_ascii=False, indent=0)
     sys.stdout.write('\n')
 

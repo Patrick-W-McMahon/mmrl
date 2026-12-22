@@ -1404,6 +1404,17 @@ int host_twofactor(lua_State *L) {
     return 1;
 }
 
+/* mmrl.twofactor_given() -> the host's two-factor code (--twofactor), or nil: yt-dlp's get_param('twofactor'),
+   which asks no one. */
+int host_twofactor_given(lua_State *L) {
+    DiscoverContext &context = running_context(L, "twofactor_given");
+    if (context.login && context.login->twofactor)
+        lua_pushlstring(L, context.login->twofactor->data(), context.login->twofactor->size());
+    else
+        lua_pushnil(L);
+    return 1;
+}
+
 /* mmrl.cache_load(section, key [, default [, {min_ver = "..."}]]): yt-dlp's self.cache.load. */
 int host_cache_load(lua_State *L) {
     DiscoverContext &context = running_context(L, "cache_load");
@@ -1727,6 +1738,7 @@ void open_sandbox(lua_State *L) {
         {"unsupported", host_unsupported},
         {"login_info", host_login_info},
         {"twofactor", host_twofactor},
+        {"twofactor_given", host_twofactor_given},
         {"video_password", host_video_password},
         {"cache_load", host_cache_load},
         {"cache_store", host_cache_store},
@@ -2158,6 +2170,23 @@ bool Adapter::handles(std::string_view url, std::string_view host) const {
         }
     }
     return false;
+}
+
+std::optional<std::string> Adapter::temp_id(std::string_view url) const {
+    regex::Text text = regex::Text::from_utf8(url);
+    for (const regex::Pattern &pattern : urls_) {
+        std::optional<regex::Pattern::Match> m;
+        try {
+            m = pattern.exec(text, 0, regex::Pattern::Mode::kMatch);
+        } catch (const regex::TooSlow &) {
+            continue; /* Counts as no match. */
+        }
+        if (!m) continue;
+        std::optional<std::size_t> g = pattern.group_index("id");
+        if (!g || !m->matched(*g)) return std::nullopt;
+        return regex::to_utf8(std::u32string_view(text.chars).substr(m->start(*g), m->end(*g) - m->start(*g)));
+    }
+    return std::nullopt;
 }
 
 void Adapter::call(int (*fn)(lua_State *), void *args) {

@@ -827,6 +827,9 @@ static void test_playlists(void) {
     CHECK(entry && mmrl_result_get_kind(entry) == MMRL_RESULT_URL);
     CHECK(str_eq(mmrl_result_url(entry), "https://catalog.example/video/1"));
     CHECK(str_eq(mmrl_result_adapter(entry), "catalog"));
+    /* The catalog adapter lists no URL patterns, so it reads no id from the URL. */
+    CHECK(mmrl_result_temp_id(entry) == NULL);
+    CHECK(mmrl_result_temp_id(page1) == NULL);
     CHECK(str_eq(mmrl_result_title(entry), "Catalog video 1"));
     CHECK(number_is(entry, "duration", 60));
     CHECK(mmrl_result_entry(page1, 3) == NULL);

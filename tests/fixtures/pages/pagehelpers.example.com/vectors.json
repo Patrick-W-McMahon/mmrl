@@ -55894,6 +55894,3727 @@ true
 null
 ],
 "value": -1
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1}",
+{
+"fatal": false
+}
+],
+"value": {
+"a": 1
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": {
+"a": 1
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2]",
+{
+"fatal": false
+}
+],
+"value": [
+1,
+2
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": [
+1,
+2
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"   ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '   ': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"   ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '   ': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{nope",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{nope': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{nope",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{nope': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\" 1}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\" 1}': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\" 1}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\" 1}': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1 \"b\": 2}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ',' delimiter in '{\"a\": 1 \"b\": 2}': line 1 column 9 (char 8)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1 \"b\": 2}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ',' delimiter in '{\"a\": 1 \"b\": 2}': line 1 column 9 (char 8)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1,}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of object in '{\"a\": 1,}': line 1 column 8 (char 7)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1,}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of object in '{\"a\": 1,}': line 1 column 8 (char 7)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2,]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of array in '[1, 2,]': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2,]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of array in '[1, 2,]': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1 2]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ',' delimiter in '[1 2]': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1 2]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ',' delimiter in '[1 2]': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"open",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unterminated string starting at in '\"open': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"open",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unterminated string starting at in '\"open': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"bad \\q escape\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Invalid \\escape in '\"bad \\\\q escape\"': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"bad \\q escape\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Invalid \\escape in '\"bad \\\\q escape\"': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\u12\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Invalid \\uXXXX escape in '\"\\\\u12\"': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\u12\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Invalid \\uXXXX escape in '\"\\\\u12\"': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\uZZZZ\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Invalid \\uXXXX escape in '\"\\\\uZZZZ\"': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\uZZZZ\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Invalid \\uXXXX escape in '\"\\\\uZZZZ\"': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1} extra",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '{\"a\": 1} extra': line 1 column 10 (char 9)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1} extra",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '{\"a\": 1} extra': line 1 column 10 (char 9)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1] [2]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '[1] [2]': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1] [2]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '[1] [2]': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"﻿{}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"﻿{}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"nul",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'nul': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"nul",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'nul': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"tru",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'tru': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"tru",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'tru': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"NaN",
+{
+"fatal": false
+}
+],
+"value": {
+"float": "nan"
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"NaN",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": {
+"float": "nan"
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"-Infinity",
+{
+"fatal": false
+}
+],
+"value": {
+"float": "-inf"
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"-Infinity",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": {
+"float": "-inf"
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\":\n  [1,\n   2,,]}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' [1,\\n   2,,]}': line 3 column 6 (char 17)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\":\n  [1,\n   2,,]}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' [1,\\n   2,,]}': line 3 column 6 (char 17)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"kéy\": \"väl\", }",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of object in 'éy\": \"väl\", }': line 1 column 14 (char 13)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"kéy\": \"väl\", }",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of object in 'éy\": \"väl\", }': line 1 column 14 (char 13)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'xxxxxxxxxx': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'xxxxxxxxxx': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[[[",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[[[': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[[[",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[[[': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": {\"b\": [1, {\"c\": }]}}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[1, {\"c\": }]}}': line 1 column 23 (char 22)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": {\"b\": [1, {\"c\": }]}}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[1, {\"c\": }]}}': line 1 column 23 (char 22)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\"': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\"': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\":",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '{\"a\":': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\":",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '{\"a\":': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unterminated string starting at in '\"\\\\': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unterminated string starting at in '\"\\\\': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"01",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '01': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"01",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '01': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1.",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1.': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1.",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1.': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1e",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1e': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1e",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1e': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1.5e+",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1.5e+': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1.5e+",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1.5e+': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1,]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of array in '[1,]': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1,]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Illegal trailing comma before end of array in '[1,]': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1}}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '{\"a\": 1}}': line 1 column 9 (char 8)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1}}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '{\"a\": 1}}': line 1 column 9 (char 8)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{'a': 1}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in \"{'a': 1}\": line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{'a': 1}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in \"{'a': 1}\": line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"<html>",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '<html>': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"<html>",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '<html>': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"null",
+{
+"fatal": false
+}
+],
+"value": null
+},
+{
+"fn": "parse_json",
+"args": [
+"null",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null
+},
+{
+"fn": "parse_json",
+"args": [
+"1 2",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1 2': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1 2",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1 2': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\t\n {\"x\": 2}\n\t",
+{
+"fatal": false
+}
+],
+"value": {
+"x": 2
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"\t\n {\"x\": 2}\n\t",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": {
+"x": 2
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"\"tab\there\"",
+{
+"fatal": false
+}
+],
+"value": "tab\there"
+},
+{
+"fn": "parse_json",
+"args": [
+"\"tab\there\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": "tab\there"
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\ud83d\"",
+{
+"fatal": false
+}
+],
+"value": "�"
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\ud83d\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": "�"
+},
+{
+"fn": "parse_json",
+"args": [
+"[-]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[-]': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[-]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '[-]': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1e5, -0.5, 1E-2]",
+{
+"fatal": false
+}
+],
+"value": [
+100000.0,
+-0.5,
+0.01
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1e5, -0.5, 1E-2]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": [
+100000.0,
+-0.5,
+0.01
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"\\u00e9\": 1, \"x\": [true, false, null]}",
+{
+"fatal": false
+}
+],
+"value": {
+"é": 1,
+"x": [
+true,
+false,
+null
+]
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"\\u00e9\": 1, \"x\": [true, false, null]}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": {
+"é": 1,
+"x": [
+true,
+false,
+null
+]
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"\"éèê",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unterminated string starting at in '\"éèê': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"éèê",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Unterminated string starting at in '\"éèê': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1-[.5-{\n:1.5[",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1-[.5-{\\n:1.': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1-[.5-{\n:1.5[",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1-[.5-{\\n:1.': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{x[é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{x[é': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{x[é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{x[é': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5[x,true:\"a\"\"a\"}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5[x,true:': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5[x,true:\"a\"\"a\"}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5[x,true:': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[]\n}true[}{,,",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '[]\\n}true[}{,,': line 2 column 1 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[]\n}true[}{,,",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '[]\\n}true[}{,,': line 2 column 1 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]true",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']true': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]true",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']true': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-:[[,-,,true",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-:[[,-,,tr': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-:[[,-,,true",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-:[[,-,,tr': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5.5true1\"a\"{[-[",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5.5true1\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5.5true1\"a\"{[-[",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5.5true1\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"truetrue",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in 'truetrue': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"truetrue",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in 'truetrue': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é\"a\".5",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é\"a\".5': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é\"a\".5",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é\"a\".5': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\né\"\\n\",}é1 ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\né\"\\\\n\",}é1 ': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\né\"\\n\",}é1 ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\né\"\\\\n\",}é1 ': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"{': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"{': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"} ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '} ': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"} ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '} ': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}\"a\"true",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}\"a\"true': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}\"a\"true",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}\"a\"true': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]{\n}],\n1\n-{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']{\\n}],\\n1\\n-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]{\n}],\n1\n-{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']{\\n}],\\n1\\n-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1\"a\"{, \"a\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1\"a\"{, \"a\"': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1\"a\"{, \"a\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1\"a\"{, \"a\"': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}\"a\"{]-:\n[[\"\\n\",",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}\"a\"{]-:\\n[': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}\"a\"{]-:\n[[\"\\n\",",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}\"a\"{]-:\\n[': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{}{é,:true\"\\n\"1{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '{}{é,:true\"\\\\': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{}{é,:true\"\\n\"1{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '{}{é,:true\"\\\\': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\":]}}\"a\"-[.5\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\":]}}\"a\"-[.': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\":]}}\"a\"-[.5\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\":]}}\"a\"-[.': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"true:{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"true:{': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"true:{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"true:{': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": "\n"
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": "\n"
+},
+{
+"fn": "parse_json",
+"args": [
+"]1",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']1': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]1",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']1': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"} {]\"\\n\"-,:}\"\\n\" ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"\\\\n\"} {]\"\\\\n\"-,': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"} {]\"\\n\"-,:}\"\\n\" ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"\\\\n\"} {]\"\\\\n\"-,': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n[",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n[': line 2 column 2 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n[",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n[': line 2 column 2 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\"é.5\n",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\"é.5\\n': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\"é.5\n",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\"é.5\\n': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n\n-,\"\\n\"1",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n\\n-,\"\\\\n\"1': line 3 column 1 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n\n-,\"\\n\"1",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n\\n-,\"\\\\n\"1': line 3 column 1 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5-",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5-",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n\"\\n\"é{-",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\\n\"\\\\n\"é{-': line 2 column 5 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n\"\\n\"é{-",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\\n\"\\\\n\"é{-': line 2 column 5 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",}\"a\"-}éééxx\n",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',}\"a\"-}ééé': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",}\"a\"-}éééxx\n",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',}\"a\"-}ééé': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",{,[{x1.5}1",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',{,[{x1.5}': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",{,[{x1.5}1",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',{,[{x1.5}': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"::}",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '::}': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"::}",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '::}': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]x",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']x': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"]x",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ']x': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}xx x\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}xx x\"\\\\n\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}xx x\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}xx x\"\\\\n\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"][{-[[1{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '][{-[[1{': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"][{-[[1{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '][{-[[1{': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é :.5\"a\"é-]-,",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é :.5\"a\"é-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é :.5\"a\"é-]-,",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é :.5\"a\"é-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" ]\n1[}.5\nx\n1é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' ]\\n1[}.5\\nx\\n': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" ]\n1[}.5\nx\n1é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' ]\\n1[}.5\\nx\\n': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" 1\n\n] -]\"a\"\n[true",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in ' 1\\n\\n] -]\"a\"\\n[t': line 3 column 1 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" 1\n\n] -]\"a\"\n[true",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in ' 1\\n\\n] -]\"a\"\\n[t': line 3 column 1 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{ \n{:,é\"\\n\"\"a\"\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{ \\n{:,é\"\\\\n\"\"a': line 2 column 1 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{ \n{:,é\"\\n\"\"a\"\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{ \\n{:,é\"\\\\n\"\"a': line 2 column 1 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"]] \"a\"]}}\"a\"\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"]] \"a\"]}}\"': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"]] \"a\"]}}\"a\"\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"]] \"a\"]}}\"': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[]",
+{
+"fatal": false
+}
+],
+"value": []
+},
+{
+"fn": "parse_json",
+"args": [
+"[]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": []
+},
+{
+"fn": "parse_json",
+"args": [
+" {trueétrue1{-1:x",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in ' {trueétrue1': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" {trueétrue1{-1:x",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in ' {trueétrue1': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n[].5é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\\n[].5é': line 2 column 3 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n[].5é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\\n[].5é': line 2 column 3 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' ': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' ': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",.51\n\n",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',.51\\n\\n': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",.51\n\n",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',.51\\n\\n': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" .5[\"a\"\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' .5[\"a\"\"\\\\n\"': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" .5[\"a\"\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' .5[\"a\"\"\\\\n\"': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é]\"a\"{:\"a\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é]\"a\"{:\"a\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é]\"a\"{:\"a\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é]\"a\"{:\"a\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"[xé11",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"\\\\n\"[xé11': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"[xé11",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"\\\\n\"[xé11': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+":\"\\n\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ':\"\\\\n\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+":\"\\n\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ':\"\\\\n\"': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[\"\\n\"xé\n1-.5{}é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ',' delimiter in '[\"\\\\n\"xé\\n1-.5{}é': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[\"\\n\"xé\n1-.5{}é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ',' delimiter in '[\"\\\\n\"xé\\n1-.5{}é': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x\"\\n\",",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x\"\\\\n\",': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x\"\\n\",",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x\"\\\\n\",': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{,x[é\"\\n\"x}true\n1",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{,x[é\"\\\\n\"x}': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{,x[é\"\\n\"x}true\n1",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting property name enclosed in double quotes in '{,x[é\"\\\\n\"x}': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+":",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ':': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+":",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ':': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"xxé{x11}]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'xxé{x11}]': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"xxé{x11}]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'xxé{x11}]': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-.5,\n[",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-.5,\\n[': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-.5,\n[",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-.5,\\n[': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é{-x\"a\".5true:.5é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é{-x\"a\".5t': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é{-x\"a\".5true:.5é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é{-x\"a\".5t': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"} ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"\\\\n\"} ': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"\\n\"} ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"\\\\n\"} ': line 1 column 5 (char 4)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n-\"a\"é1{:1trueé,",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n-\"a\"é1{:1t': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n-\"a\"é1{:1trueé,",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n-\"a\"é1{:1t': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x\n}-é",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x\\n}-é': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x\n}-é",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x\\n}-é': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é1",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é1': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é1",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é1': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1\"a\":é{true.5- ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1\"a\":é{true': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"1\"a\":é{true.5- ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '1\"a\":é{true': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"],[true-true\"\\n\",\n] ",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '],[true-tr': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"],[true-true\"\\n\",\n] ",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '],[true-tr': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5}1:{: 1,}\"a\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5}1:{: 1,': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5}1:{: 1,}\"a\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5}1:{: 1,': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" 1{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in ' 1{': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" 1{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in ' 1{': line 1 column 3 (char 2)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n]\"a\"x\"a\".5\"\\n\"true-",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n]\"a\"x\"a\".5': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n]\"a\"x\"a\".5\"\\n\"true-",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n]\"a\"x\"a\".5': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}:",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}:': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"}:",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '}:': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5\"\\n\",\n:x,",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5\"\\\\n\",\\n:x': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+".5\"\\n\",\n:x,",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '.5\"\\\\n\",\\n:x': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é ,.51\n\n.5}.5,",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é ,.51\\n\\n.5': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"é ,.51\n\n.5}.5,",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'é ,.51\\n\\n.5': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\":",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\":': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\":",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\":': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n,-true\"\\n\":true\"a\"",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n,-true\"\\\\n\"': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n,-true\"\\n\":true\"a\"",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '\\n,-true\"\\\\n\"': line 2 column 1 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x\"\\n\"\"\\n\"trueéxx-:",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x\"\\\\n\"\"\\\\n\"t': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"x\"\\n\"\"\\n\"trueéxx-:",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in 'x\"\\\\n\"\"\\\\n\"t': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" ,{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' ,{': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+" ,{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ' ,{': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+":\"\\n\",:\"\\n\"]é-[\"a\"truetrue",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ':\"\\\\n\",:\"\\\\n': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+":\"\\n\",:\"\\n\"]é-[\"a\"truetrue",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ':\"\\\\n\",:\"\\\\n': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",é.5{",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',é.5{': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+",é.5{",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in ',é.5{': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-.51]",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-.51]': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"-.51]",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '-.51]': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n\n\"a\".5:",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\\n\\n\"a\".5:': line 3 column 4 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n\n\"a\".5:",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\\n\\n\"a\".5:': line 3 column 4 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"true true true]x1 }",
+{
+"fatal": false
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"true true ': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"a\"true true true]x1 }",
+{
+"fatal": false,
+"video_id": "v1"
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Extra data in '\"a\"true true ': line 1 column 4 (char 3)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{nope",
+{}
+],
+"error": "Failed to parse JSON (caused by JSONDecodeError(\"Expecting property name enclosed in double quotes in '{nope': line 1 column 2 (char 1)\"))"
+},
+{
+"fn": "parse_json",
+"args": [
+"{nope",
+{
+"video_id": "v1",
+"errnote": "Unable to read the data"
+}
+],
+"error": "Unable to read the data (caused by JSONDecodeError(\"Expecting property name enclosed in double quotes in '{nope': line 1 column 2 (char 1)\"))"
+},
+{
+"fn": "parse_json",
+"args": [
+"{nope",
+{
+"fatal": false,
+"errnote": "Unable to read the data"
+}
+],
+"value": null,
+"warnings": [
+"Unable to read the data: Expecting property name enclosed in double quotes in '{nope': line 1 column 2 (char 1)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"",
+{}
+],
+"error": "Failed to parse JSON (caused by JSONDecodeError(\"Expecting value in '': line 1 column 1 (char 0)\"))"
+},
+{
+"fn": "parse_json",
+"args": [
+"",
+{
+"video_id": "v1",
+"errnote": "Unable to read the data"
+}
+],
+"error": "Unable to read the data (caused by JSONDecodeError(\"Expecting value in '': line 1 column 1 (char 0)\"))"
+},
+{
+"fn": "parse_json",
+"args": [
+"",
+{
+"fatal": false,
+"errnote": "Unable to read the data"
+}
+],
+"value": null,
+"warnings": [
+"Unable to read the data: Expecting value in '': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2,]",
+{}
+],
+"error": "Failed to parse JSON (caused by JSONDecodeError(\"Illegal trailing comma before end of array in '[1, 2,]': line 1 column 6 (char 5)\"))"
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2,]",
+{
+"video_id": "v1",
+"errnote": "Unable to read the data"
+}
+],
+"error": "Unable to read the data (caused by JSONDecodeError(\"Illegal trailing comma before end of array in '[1, 2,]': line 1 column 6 (char 5)\"))"
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2,]",
+{
+"fatal": false,
+"errnote": "Unable to read the data"
+}
+],
+"value": null,
+"warnings": [
+"Unable to read the data: Illegal trailing comma before end of array in '[1, 2,]': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1} extra",
+{}
+],
+"error": "Failed to parse JSON (caused by JSONDecodeError('Extra data in \\'{\"a\": 1} extra\\': line 1 column 10 (char 9)'))"
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1} extra",
+{
+"video_id": "v1",
+"errnote": "Unable to read the data"
+}
+],
+"error": "Unable to read the data (caused by JSONDecodeError('Extra data in \\'{\"a\": 1} extra\\': line 1 column 10 (char 9)'))"
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\": 1} extra",
+{
+"fatal": false,
+"errnote": "Unable to read the data"
+}
+],
+"value": null,
+"warnings": [
+"Unable to read the data: Extra data in '{\"a\": 1} extra': line 1 column 10 (char 9)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\"open",
+{}
+],
+"error": "Failed to parse JSON (caused by JSONDecodeError('Unterminated string starting at in \\'\"open\\': line 1 column 1 (char 0)'))"
+},
+{
+"fn": "parse_json",
+"args": [
+"\"open",
+{
+"video_id": "v1",
+"errnote": "Unable to read the data"
+}
+],
+"error": "Unable to read the data (caused by JSONDecodeError('Unterminated string starting at in \\'\"open\\': line 1 column 1 (char 0)'))"
+},
+{
+"fn": "parse_json",
+"args": [
+"\"open",
+{
+"fatal": false,
+"errnote": "Unable to read the data"
+}
+],
+"value": null,
+"warnings": [
+"Unable to read the data: Unterminated string starting at in '\"open': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"﻿{}",
+{}
+],
+"error": "Failed to parse JSON (caused by JSONDecodeError('Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)'))"
+},
+{
+"fn": "parse_json",
+"args": [
+"﻿{}",
+{
+"video_id": "v1",
+"errnote": "Unable to read the data"
+}
+],
+"error": "Unable to read the data (caused by JSONDecodeError('Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)'))"
+},
+{
+"fn": "parse_json",
+"args": [
+"﻿{}",
+{
+"fatal": false,
+"errnote": "Unable to read the data"
+}
+],
+"value": null,
+"warnings": [
+"Unable to read the data: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"  {\"a\": 1} trailing",
+{
+"fatal": false,
+"ignore_extra": true
+}
+],
+"value": {
+"a": 1
+}
+},
+{
+"fn": "parse_json",
+"args": [
+"[1, 2] [3]",
+{
+"fatal": false,
+"ignore_extra": true
+}
+],
+"value": [
+1,
+2
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"{\"a\" 1} x",
+{
+"fatal": false,
+"ignore_extra": true
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting ':' delimiter in '{\"a\" 1} x': line 1 column 6 (char 5)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"  ",
+{
+"fatal": false,
+"ignore_extra": true
+}
+],
+"value": null,
+"warnings": [
+"Failed to parse JSON: Expecting value in '': line 1 column 1 (char 0)"
+]
+},
+{
+"fn": "parse_json",
+"args": [
+"\n[\"x\"]junk",
+{
+"fatal": false,
+"ignore_extra": true
+}
+],
+"value": [
+"x"
+]
 }
 ]
 }

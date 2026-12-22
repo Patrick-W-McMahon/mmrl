@@ -109,7 +109,7 @@ A non-2xx response is still `MMRL_OK` from the callback; return an error status 
 
 - `MMRL_RESULT_VIDEO`: one item. `mmrl_result_media` lists its candidates. Audio-only items count as videos, as in yt-dlp.
 - `MMRL_RESULT_PLAYLIST`: a playlist, channel or search. `mmrl_result_entry(result, i)` gives each entry, which is itself a result of kind video, url or empty, owned by the playlist.
-- `MMRL_RESULT_URL`: a playlist entry that points at another page. `mmrl_result_url` gives the page; call `mmrl_discover` on it when you want it. MMRL follows url results at the top level itself, so `mmrl_discover` never returns one.
+- `MMRL_RESULT_URL`: a playlist entry that points at another page. `mmrl_result_url` gives the page; call `mmrl_discover` on it when you want it. `mmrl_result_temp_id` (ABI 32) gives the id its adapter reads from that URL, which yt-dlp prints for a flat entry that gives no id. MMRL follows url results at the top level itself, so `mmrl_discover` never returns one.
 - `MMRL_RESULT_EMPTY` (ABI 29): a playlist entry the site lists with nothing in it, as yt-dlp's `None` entry. It has no fields; keep its place when you number the entries.
 
 Read metadata with `mmrl_result_string(result, "uploader")` and `mmrl_result_number(result, "duration", &value)`; both take the field names in [Lua adapters](lua-adapters.md#metadata), plus the ones MMRL adds, such as `upload_date`, `webpage_url` and `extractor`.

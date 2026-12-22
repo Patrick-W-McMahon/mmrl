@@ -693,6 +693,19 @@ Known differences from yt-dlp:
 
 - `at://` addresses aren't accepted yet; mmrl takes only http and https addresses.
 
+#### 9z2. Tumblr posts (done)
+
+- `adapters/tumblr.lua` reads Tumblr posts (`<blog>.tumblr.com/post/<id>` and `www.tumblr.com/<blog>/<id>`) as yt-dlp's TumblrIE does. It reads the post's page, and with the API token from Tumblr's sign-in page, the post itself from Tumblr's API, which dashboard-only posts need. A video Tumblr hosts comes in two qualities when its player page has them. A video the post embeds from another site becomes that site's page, and a post with several videos is a playlist.
+- Signing in (`--username`, `--password`, `--netrc` machine `tumblr`) asks for a two-factor code when Tumblr wants one, or takes it from `--twofactor`. Adapters can read that option with the new `mmrl.twofactor_given()`.
+- `mmrl.parse_json` is yt-dlp's `_parse_json`. JSON that does not parse gives Python's own message, such as "Expecting value in '<html>': line 1 column 1 (char 0)". It is checked against 281 helper cases made with yt-dlp.
+- A flat playlist entry that names its adapter now prints with the id that adapter reads from its URL, as yt-dlp's `--flat-playlist --print id` does. The C API gives it as `mmrl_result_temp_id` (ABI 32).
+- Checked by replay against yt-dlp 2026.12.12 on 51 cases (`tests/fixtures/sites/tumblr.json`). All 660 site cases match.
+
+Known differences from yt-dlp:
+
+- yt-dlp crashes on a post whose player page gives two qualities when it has no API token (Python's UnboundLocalError), and on a text block with no text (a TypeError). mmrl goes on: the thumbnail comes from the page, and a text block with no text is left out of the description.
+- Embeds from YouTube, Instagram and TikTok point to adapters mmrl doesn't have yet, so those entries are found but can't be discovered.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

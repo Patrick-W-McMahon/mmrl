@@ -440,6 +440,14 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         result->adapter = ext.ie ? *ext.ie : entry_adapter(*ext.url, instance);
         result->adapter_key = adapter_key(result->adapter, instance);
         result->names_adapter = ext.names_adapter;
+        if (ext.names_adapter) {
+            for (const auto &a : instance.adapters) {
+                if (a->name() == result->adapter) {
+                    result->temp_id = a->temp_id(*ext.url);
+                    break;
+                }
+            }
+        }
         result->transparent = ext.transparent;
         /* A "url" entry keeps the fields the adapter gave, as yt-dlp returns it: nothing is derived
            until the page is discovered (the CLI fills them in on a copy to print a flat entry). */
@@ -799,6 +807,10 @@ const char *mmrl_result_adapter(const mmrl_result *result) {
 }
 
 const char *mmrl_result_url(const mmrl_result *result) { return result && result->url ? result->url->c_str() : nullptr; }
+
+const char *mmrl_result_temp_id(const mmrl_result *result) {
+    return result && result->temp_id ? result->temp_id->c_str() : nullptr;
+}
 
 const char *mmrl_result_title(const mmrl_result *result) {
     return result && result->title_generated ? nullptr : mmrl_result_string(result, "title");

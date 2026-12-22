@@ -385,6 +385,8 @@ public:
     bool handles(std::string_view host) const;
     /* Lists the host, and the URL matches one of its 'urls' patterns when it gives any. */
     bool handles(std::string_view url, std::string_view host) const;
+    /* yt-dlp's get_temp_id: the "id" group of the first 'urls' pattern that matches url, or nothing. */
+    std::optional<std::string> temp_id(std::string_view url) const;
 
     const std::string &search_prefix() const noexcept { return search_prefix_; } /* Empty: no search. */
     bool has_page() const noexcept { return has_page_; }
@@ -488,6 +490,7 @@ struct mmrl_result {
     std::string adapter;                 /* Empty when unknown (a "url" entry no adapter handles). */
     std::string adapter_key;             /* yt-dlp's extractor_key for adapter. */
     bool names_adapter = true;           /* A "url" entry: whether its JSON gives ie_key. */
+    std::optional<std::string> temp_id;  /* A "url" entry: see mmrl_result_temp_id. */
     bool transparent = false;            /* A "url" entry that is yt-dlp's url_transparent. */
     bool title_generated = false;        /* "title" is yt-dlp's generic "<adapter> video #<id>", not the adapter's. */
     std::optional<std::string> url;      /* See mmrl_result_url. */
