@@ -1883,6 +1883,8 @@ Downloader pick_downloader(const Options &o, const MediaCandidate &media, bool l
         if (live) return Downloader::FFmpeg;
         if (native || o.hls_prefer_native == 1) return Downloader::Native;
         if (o.hls_prefer_native == 0) return Downloader::FFmpeg;
+        /* yt-dlp's "m3u8" protocol, which an extractor names for a stream its own downloader cannot read: FFmpegFD. */
+        if (media.protocol_name && *media.protocol_name == "m3u8") return Downloader::FFmpeg;
     }
     return Downloader::Native;
 }

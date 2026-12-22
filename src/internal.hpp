@@ -291,7 +291,8 @@ struct MediaCandidate {
     int height = 0;
     double bitrate_kbps = 0.0;
     std::string protocol; /* "http", "hls", "dash", "ism" or "mhtml". Filled in if the adapter left it out. */
-    std::optional<std::string> protocol_name; /* yt-dlp's "http" or "https" as the adapter named it, over the URL's scheme. */
+    std::optional<std::string> protocol_name; /* yt-dlp's "http" or "https" as the adapter named it, over the URL's scheme;
+                                                 or "m3u8" for an HLS stream that yt-dlp gives to ffmpeg. */
     std::optional<std::string> vcodec;
     std::optional<std::string> acodec;
     bool height_given = false; /* The adapter gave a height, 0 included: yt-dlp keeps "height": 0 for an audio rendition. */

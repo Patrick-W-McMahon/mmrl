@@ -839,7 +839,7 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
             m.protocol = std::move(protocol);
         } else if (key == "protocol_name") {
             std::string name = expect_string(L, p);
-            if (name != "http" && name != "https") bad(L, p, "must be \"http\" or \"https\"");
+            if (name != "http" && name != "https" && name != "m3u8") bad(L, p, "must be \"http\", \"https\" or \"m3u8\"");
             m.protocol_name = std::move(name);
         } else if (key == "aspect_ratio") {
             m.aspect_ratio = expect_number(L, p, 0.01, 100);
@@ -896,7 +896,9 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
         if (m.kind != MMRL_MEDIA_IMAGE) bad(L, join(path, "kind"), "must be \"image\" for protocol \"mhtml\"");
         if (!m.fragments) bad(L, join(path, "fragments"), "are required for protocol \"mhtml\"");
     }
-    if (m.protocol_name && !m.protocol.empty() && m.protocol != "http") {
+    if (m.protocol_name && *m.protocol_name == "m3u8") {
+        if (m.protocol != "hls") bad(L, join(path, "protocol_name"), "\"m3u8\" is only for protocol \"hls\"");
+    } else if (m.protocol_name && !m.protocol.empty() && m.protocol != "http") {
         bad(L, join(path, "protocol_name"), "is only for protocol \"http\"");
     }
     if (m.protocol_name && m.protocol.empty()) m.protocol = "http";

@@ -18,6 +18,7 @@
 #include <utility>
 #include <cmath>
 #include <cstring>
+#include <ctime>
 #include <limits>
 #include <new>
 #include <string>
@@ -550,6 +551,41 @@ int l_strftime_or_none(lua_State *L) {
     return 1;
 }
 
+/* mmrl.local_strftime(timestamp, format): the time in the local zone, as Python's
+   datetime.fromtimestamp(timestamp, UTC).astimezone().strftime(format). Only the directives below are taken, as
+   some C libraries stop the program on one they do not know. */
+int l_local_strftime(lua_State *L) {
+    const lua_Number ts = luaL_checknumber(L, 1);
+    const char *format = luaL_checkstring(L, 2);
+    for (const char *p = format; *p; ++p) {
+        if (*p != '%') continue;
+        ++p;
+        if (!*p || !std::strchr("YmdHMSZzaAbBpjy%", *p)) return luaL_error(L, "local_strftime: unsupported directive in format");
+    }
+    if (!(ts >= -62135596800.0 && ts < 253402300800.0)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    std::time_t t = static_cast<std::time_t>(std::floor(ts));
+    std::tm tm{};
+#ifdef _WIN32
+    if (localtime_s(&tm, &t) != 0) {
+#else
+    if (!localtime_r(&t, &tm)) {
+#endif
+        lua_pushnil(L);
+        return 1;
+    }
+    char buf[512];
+    std::size_t n = std::strftime(buf, sizeof buf, format, &tm);
+    if (n == 0 && *format) {
+        lua_pushnil(L);
+        return 1;
+    }
+    lua_pushlstring(L, buf, n);
+    return 1;
+}
+
 /* mimetype2ext(mt [, default]): the extension for a MIME type, as yt-dlp's mimetype2ext. A value that
    is not a string gives the default (nil when none is given); a type its table does not know gives the
    default when one is given, and its subtype otherwise. */
@@ -589,6 +625,7 @@ void register_page_helpers(lua_State *L) {
         {"_py_repr", l_py_repr},
         {"_utf8_replace", l_utf8_replace},
         {"strftime_or_none", l_strftime_or_none},
+        {"local_strftime", l_local_strftime},
         {"unified_strdate", l_unified_strdate},
         {"unified_timestamp", l_unified_timestamp},
         {"parse_iso8601", l_parse_iso8601},

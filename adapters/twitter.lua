@@ -256,15 +256,27 @@ local function call_api(path, video_id, query, graphql)
   return result
 end
 
-local function graphql_query(media_id)
-  -- Compact JSON, as yt-dlp's json.dumps(separators=(",", ":")), for these flat objects of scalars.
-  local function json(v)
-    local parts = {}
-    for _, k in ipairs(mmrl.keys(v)) do
-      parts[#parts + 1] = mmrl.json_encode(k) .. ":" .. mmrl.json_encode(v[k])
-    end
-    return "{" .. table.concat(parts, ",") .. "}"
+-- Compact JSON, as yt-dlp's json.dumps(separators=(",", ":")), for the flat objects of scalars a GraphQL query sends.
+local function json(v)
+  local parts = {}
+  for _, k in ipairs(mmrl.keys(v)) do
+    parts[#parts + 1] = mmrl.json_encode(k) .. ":" .. mmrl.json_encode(v[k])
   end
+  return "{" .. table.concat(parts, ",") .. "}"
+end
+
+local function ordered(pairs_list)
+  local t = mmrl.ordered()
+  for _, pair in ipairs(pairs_list) do t[pair[1]] = pair[2] end
+  return t
+end
+
+-- yt-dlp's _call_graphql_api: each part of the query as compact JSON, and the answer's "data".
+local function call_graphql_api(endpoint, media_id, query)
+  return get(call_api(endpoint, media_id, query, true), "data")
+end
+
+local function graphql_query(media_id)
   local variables = mmrl.ordered()
   variables.tweetId = media_id
   variables.withCommunity = false
@@ -731,6 +743,286 @@ end
 
 -- ---- t.co links ----
 
+-- ---- Card links: i/cards/tfw/v1/<id> and i/videos/<id> lead to the post ----
+
+local CARD_VALID = BASE_REGEX .. [[i/(?:cards/tfw/v1|videos(?:/tweet)?)/(?P<id>\d+)]]
+
+local function extract_card(url)
+  local status_id = mmrl.re_match(CARD_VALID, url).id
+  return { type = "url", url = "https://twitter.com/statuses/" .. status_id, ie = "Twitter", id = status_id }
+end
+
+-- ---- Amplify pages on amp.twimg.com ----
+
+local AMPLIFY_VALID = [[https?://amp\.twimg\.com/v/(?P<id>[0-9a-f\-]{36})]]
+
+local function extract_amplify(url)
+  local video_id = mmrl.re_match(AMPLIFY_VALID, url).id
+  mmrl.report(video_id .. ": Downloading webpage")
+  local webpage = mmrl.fetch(url, { require_ok = true, note = "Unable to download webpage", video_id = video_id }).body
+  local vmap_url = mmrl.html_search_meta("twitter:amplify:vmap", webpage, "vmap url")
+  local formats = vmap_formats(vmap_url, video_id)
+
+  local function dimension(target)
+    local w = mmrl.int_or_none(mmrl.html_search_meta("twitter:" .. target .. ":width", webpage))
+    local h = mmrl.int_or_none(mmrl.html_search_meta("twitter:" .. target .. ":height", webpage))
+    return w, h
+  end
+
+  local thumbnails = {}
+  local thumbnail = mmrl.html_search_meta("twitter:image:src", webpage, "thumbnail")
+  if truthy(thumbnail) then
+    local w, h = dimension("image")
+    thumbnails[1] = { url = thumbnail, width = w, height = h }
+  end
+  -- yt-dlp sizes the first format from the player's size; with no format it stops on an IndexError.
+  if not formats[1] then mmrl.fail("No video formats found", video_id, { expected = false }) end
+  local w, h = dimension("player")
+  formats[1].width, formats[1].height = w, h
+  return { id = video_id, title = "Twitter Video", media = formats, thumbnails = thumbnails }
+end
+
+-- ---- Live broadcasts ----
+
+local BROADCAST_VALID = BASE_REGEX .. [[i/broadcasts/(?P<id>\w+)]]
+local BROADCAST_STATUS = {
+  notstarted = "is_upcoming", prepublished = "is_upcoming", running = "is_live",
+  canceled = "was_live", ended = "was_live", timedout = "was_live",
+}
+
+local function lower_or_nil(v)
+  v = str(v)
+  return v and v:lower()
+end
+
+-- live_video_stream/status/<key>: the stream's address, from noRedirectPlaybackUrl or location.
+local function stream_source(media_key, video_id)
+  local stream = call_api("live_video_stream/status/" .. media_key, video_id)
+  local source = get(stream, "source")
+  for _, key in ipairs({ "noRedirectPlaybackUrl", "location" }) do
+    local u = mmrl.url_or_none(str(get(source, key)))
+    if u then return u end
+  end
+  return nil
+end
+
+local function nonempty(v)
+  if v == nil or v == "" then return nil end
+  return v
+end
+
+local function extract_broadcast(url)
+  local data
+  url, data = mmrl.unsmuggle_url(url, {})
+  local display_id = mmrl.re_match(BROADCAST_VALID, url).id
+  local graphql = call_graphql_api("0THBwNgta8LrS-cno61adw/BroadcastQuery", display_id,
+    { { "variables", json(ordered({ { "id", display_id } })) } })
+  local broadcast = dict_or_nil(get(graphql, "broadcast"))
+
+  local broadcast_id = str(get(broadcast, "broadcast_id"))
+  local live_status = BROADCAST_STATUS[lower_or_nil(get(broadcast, "state")) or ""]
+  if not broadcast_id or (live_status == "was_live" and get(broadcast, "available_for_replay") ~= true) then
+    mmrl.fail("This broadcast is no longer available", display_id)
+  end
+
+  local release_timestamp = mmrl.int_or_none(nn(get(broadcast, "scheduled_start_time")), 1000)
+  if live_status == "is_upcoming" then
+    local msg
+    if release_timestamp ~= nil then
+      msg = "This broadcast is scheduled to start at " .. mmrl.local_strftime(release_timestamp, "%Y-%m-%d %H:%M:%S %Z")
+    else
+      msg = "This broadcast has not yet started"
+    end
+    mmrl.raise_no_formats(msg, nil, { temp_id = broadcast_id })
+    return { id = broadcast_id, live_status = live_status, release_timestamp = release_timestamp, media = {} }
+  end
+
+  local media_key = nonempty(str(get(broadcast, "media_key")))
+  if not media_key then mmrl.fail("Unable to extract media key", broadcast_id, { expected = false }) end
+  local m3u8_url = stream_source(media_key, broadcast_id)
+  if m3u8_url and m3u8_url:find("/live_video_stream/geoblocked/", 1, true) then
+    mmrl.geo_restricted("This video is not available from your location due to geo restriction", broadcast_id)
+  end
+
+  local types = mmrl.parse_qs(m3u8_url).type
+  local m3u8_id = types and types[#types] or nil
+  mmrl.report(broadcast_id .. ": Downloading m3u8 information")
+  local r = mmrl.fetch(m3u8_url, { require_ok = true, note = "Failed to download m3u8 information", video_id = broadcast_id })
+  local formats = mmrl.m3u8_formats(r.body, r.url, { id = m3u8_id, ext = "mp4" }) or {}
+  if #formats == 1 then
+    for _, key in ipairs({ "height", "width" }) do
+      if not truthy(formats[1][key]) then formats[1][key] = mmrl.int_or_none(nn(get(broadcast, key))) end
+    end
+  end
+
+  local info = {
+    id = broadcast_id,
+    display_id = data.display_id or display_id,
+    media = formats,
+    live_status = live_status,
+    release_timestamp = release_timestamp,
+  }
+  local core = get(broadcast, "user_results", "result", "core")
+  local name = str(get(core, "name"))
+  if name then
+    name = mmrl.clean_html(name)
+    info.title = mmrl.join_nonempty({ name, "X Broadcast" }, { delim = " - " })
+    info.uploader = nonempty(name)
+  end
+  local screen_name = str(get(core, "screen_name"))
+  info.uploader_id = nonempty(screen_name)
+  if screen_name then info.uploader_url = mmrl.urljoin("https://x.com/", screen_name) end
+  local status = str(get(broadcast, "status"))
+  if status then info.title = nonempty(mmrl.clean_html(status)) or info.title end
+  info.concurrent_view_count = mmrl.int_or_none(nn(get(broadcast, "total_watching")))
+  local thumbnails = {}
+  for _, key in ipairs({ "image_url_small", "image_url_medium", "image_url" }) do
+    local v = get(broadcast, key)
+    if v ~= nil then
+      local u = mmrl.url_or_none(str(v))
+      if u then thumbnails[#thumbnails + 1] = { url = u } end
+    end
+  end
+  if #thumbnails > 0 then info.thumbnails = thumbnails end
+  info.timestamp = mmrl.int_or_none(nn(get(broadcast, "start_time")), 1000)
+  info.view_count = mmrl.int_or_none(nn(get(broadcast, "total_watched")))
+  return info
+end
+
+-- ---- Events: a timeline of posts, or one broadcast ----
+
+local EVENT_VALID = BASE_REGEX .. [[i/events/(?P<id>\d+)]]
+
+local function extract_event(url)
+  local event_id = mmrl.re_match(EVENT_VALID, url).id
+  local timeline = call_api("live_event/1/" .. event_id .. "/timeline.json", event_id)
+  local objects = dict_or_nil(get(timeline, "twitter_objects"))
+
+  local tweet_ids = {}
+  for _, tweet in ipairs(values(get(objects, "tweets"))) do
+    local id = str(get(tweet, "id_str"))
+    if id then tweet_ids[#tweet_ids + 1] = id end
+  end
+  if #tweet_ids > 0 then
+    local title = str(get(objects, "live_events", event_id, "title"))
+    if title then title = nonempty(mmrl.clean_html(title)) end
+    local entries = {}
+    for _, id in ipairs(tweet_ids) do
+      entries[#entries + 1] = { type = "url", url = "https://x.com/i/web/status/" .. id, ie = "Twitter" }
+    end
+    return { type = "playlist", id = event_id, title = title, entries = entries }
+  end
+
+  local broadcast_id
+  for _, b in ipairs(values(get(objects, "broadcasts"))) do
+    broadcast_id = str(get(b, "id")) or str(get(b, "broadcast_id"))
+    if broadcast_id then break end
+  end
+  if not broadcast_id then mmrl.fail("Unable to extract broadcast ID", event_id, { expected = false }) end
+  return {
+    type = "url",
+    url = mmrl.smuggle_url("https://x.com/i/broadcasts/" .. broadcast_id, { display_id = event_id }),
+    ie = "TwitterBroadcast",
+  }
+end
+
+-- ---- Spaces ----
+
+local SPACES_VALID = BASE_REGEX .. [[i/spaces/(?P<id>[0-9a-zA-Z]{13,})]]
+local SPACE_STATUS = { notstarted = "is_upcoming", ended = "was_live", running = "is_live", timedout = "post_live" }
+
+local function spaces_query(space_id)
+  local variables = ordered({
+    { "id", space_id }, { "isMetatagsQuery", true }, { "withDownvotePerspective", false },
+    { "withReactionsMetadata", false }, { "withReactionsPerspective", false }, { "withReplays", true },
+    { "withSuperFollowsUserFields", true }, { "withSuperFollowsTweetFields", true },
+  })
+  local features = ordered({
+    { "dont_mention_me_view_api_enabled", true }, { "interactive_text_enabled", true },
+    { "responsive_web_edit_tweet_api_enabled", true }, { "responsive_web_enhance_cards_enabled", true },
+    { "responsive_web_uc_gql_enabled", true }, { "spaces_2022_h2_clipping", true },
+    { "spaces_2022_h2_spaces_communities", false }, { "standardized_nudges_misinfo", true },
+    { "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled", false },
+    { "vibe_api_enabled", true },
+  })
+  return { { "variables", json(variables) }, { "features", json(features) } }
+end
+
+local function extract_spaces(url)
+  local space_id = mmrl.re_match(SPACES_VALID, url).id
+  local space_data = get(call_graphql_api("zm3JmUpYWDXIUsf_33-ZrA/AudioSpaceById", space_id, spaces_query(space_id)),
+    "audioSpace")
+  if not truthy(space_data) then mmrl.fail("Twitter Space not found", space_id) end
+
+  local metadata = dict_or_nil(get(space_data, "metadata")) or {}
+  local live_status = SPACE_STATUS[lower_or_nil(metadata.state) or ""]
+  local is_live = live_status == "is_live"
+
+  local formats = {}
+  local headers = { Referer = "https://twitter.com/" }
+  local media_key = str(nn(metadata.media_key))
+  if live_status == "is_upcoming" then
+    mmrl.raise_no_formats("Twitter Space not started yet", nil, { temp_id = space_id })
+  elseif not is_live and not truthy(nn(metadata.is_space_available_for_replay)) then
+    mmrl.raise_no_formats("Twitter Space ended and replay is disabled", nil, { temp_id = space_id })
+  elseif truthy(media_key) then
+    local source = stream_source(media_key, media_key)
+    local is_audio_space = source ~= nil and source:find("audio-space", 1, true) ~= nil
+    if source then
+      mmrl.report(media_key .. ": Downloading m3u8 information")
+      local r = mmrl.fetch(source, { headers = headers, fatal = false, note = "Failed to download m3u8 information",
+        video_id = media_key })
+      if r then
+        formats = mmrl.m3u8_formats(r.body, r.url, { ext = is_audio_space and "m4a" or "mp4", live = is_live }) or {}
+      end
+    end
+    if is_audio_space then
+      for _, f in ipairs(formats) do
+        -- yt-dlp has ffmpeg download these: its own HLS downloader cannot read some audio-only Spaces.
+        f.protocol_name = "m3u8"
+        f.kind = "audio"
+        f.vcodec, f.acodec = "none", "aac"
+        if not is_live then f.container = "m4a_dash" end
+      end
+    end
+  end
+
+  local names = {}
+  for _, s in ipairs(list_of(get(space_data, "participants", "speakers"))) do
+    local n = get(s, "display_name")
+    if n ~= nil then names[#names + 1] = tostring(n) end
+  end
+  local participants = table.concat(names, ", ")
+  if participants == "" then participants = "nobody yet" end
+
+  if not formats[1] and live_status == "post_live" then
+    mmrl.raise_no_formats("Twitter Space ended but not downloadable yet", nil, { temp_id = space_id })
+  end
+
+  local info = {
+    id = space_id,
+    description = "Twitter Space participated by " .. participants,
+    media = formats,
+    http_headers = headers,
+    live_status = live_status,
+    title = str(metadata.title),
+    timestamp = mmrl.int_or_none(nn(metadata.created_at), 1000),
+  }
+  for _, key in ipairs({ "started_at", "scheduled_start" }) do
+    local t = mmrl.int_or_none(nn(metadata[key]), 1000)
+    if t ~= nil then
+      info.release_timestamp = t
+      break
+    end
+  end
+  local creator = get(metadata, "creator_results", "result")
+  info.uploader = str(get(creator, "core", "name"))
+  info.uploader_id = mmrl.str_or_none(nn(get(creator, "core", "screen_name")))
+  local avatar = str(get(creator, "avatar", "image_url"))
+  if avatar then info.thumbnail = mmrl.url_or_none((avatar:gsub("_normal", "_400x400"))) end
+  return info
+end
+
 local SHORT_VALID = [[https?://t\.co/(?P<id>[^?#]+)|tco:(?P<eid>[^?#]+)]]
 local UNSAFE_LINK = "https://twitter.com/safety/unsafe_link_warning?unsafe_link="
 
@@ -752,6 +1044,21 @@ local function extract_short(url)
   return { type = "url", url = new_url, ie = false }
 end
 
+if VARIANT == "twitter:card" then
+  return { name = "twitter:card", key = "TwitterCard", hosts = HOSTS, urls = { CARD_VALID }, extract = extract_card }
+elseif VARIANT == "twitter:amplify" then
+  return { name = "twitter:amplify", key = "TwitterAmplify", hosts = { "amp.twimg.com" }, urls = { AMPLIFY_VALID },
+    extract = extract_amplify }
+elseif VARIANT == "twitter:broadcast" then
+  return { name = "twitter:broadcast", key = "TwitterBroadcast", hosts = HOSTS, urls = { BROADCAST_VALID },
+    extract = extract_broadcast }
+elseif VARIANT == "twitter:event" then
+  return { name = "twitter:event", key = "TwitterEvent", hosts = HOSTS, urls = { EVENT_VALID }, extract = extract_event }
+elseif VARIANT == "twitter:spaces" then
+  return { name = "twitter:spaces", key = "TwitterSpaces", hosts = HOSTS, urls = { SPACES_VALID },
+    extract = extract_spaces }
+end
+
 if VARIANT == "twitter:shortener" then
   return {
     name = "twitter:shortener",
@@ -768,6 +1075,7 @@ return {
   key = "Twitter",
   hosts = HOSTS,
   urls = { VALID },
-  variants = { "twitter:shortener" },
+  variants = { "twitter:card", "twitter:amplify", "twitter:broadcast", "twitter:event", "twitter:spaces",
+    "twitter:shortener" },
   extract = extract,
 }

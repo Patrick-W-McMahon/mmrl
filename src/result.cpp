@@ -417,6 +417,17 @@ void sanitize_chapters(Value &info) {
 }
 
 /* The key of the adapter named name: its own 'key', or the name capitalized. */
+/* The adapter an "ie" names: by its name, or by its key, as yt-dlp's url_result takes an ie_key. */
+std::string named_adapter(const std::string &ie, const mmrl_instance &instance) {
+    for (const auto &a : instance.adapters) {
+        if (a->name() == ie) return ie;
+    }
+    for (const auto &a : instance.adapters) {
+        if (a->key() == ie) return a->name();
+    }
+    return ie;
+}
+
 std::string adapter_key(const std::string &name, const mmrl_instance &instance) {
     for (const auto &a : instance.adapters) {
         if (a->name() == name) return a->key();
@@ -437,7 +448,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     if (ext.type == Extraction::Type::Url) {
         result->kind = MMRL_RESULT_URL;
         result->url = *ext.url;
-        result->adapter = ext.ie ? *ext.ie : entry_adapter(*ext.url, instance);
+        result->adapter = ext.ie ? named_adapter(*ext.ie, instance) : entry_adapter(*ext.url, instance);
         result->adapter_key = adapter_key(result->adapter, instance);
         result->names_adapter = ext.names_adapter;
         if (ext.names_adapter) {
@@ -457,7 +468,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
     result->kind = ext.type == Extraction::Type::Playlist ? MMRL_RESULT_PLAYLIST : MMRL_RESULT_VIDEO;
     /* An entry may name the adapter it comes from, as yt-dlp's extractors set 'extractor' on the videos
        of a list. */
-    result->adapter = ext.ie ? *ext.ie : origin.adapter;
+    result->adapter = ext.ie ? named_adapter(*ext.ie, instance) : origin.adapter;
     result->adapter_key = adapter_key(result->adapter, instance);
 
     std::optional<std::string> page;
@@ -531,7 +542,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
 
 /* yt-dlp's protocol names. */
 std::string ytdlp_protocol(const MediaCandidate &m) {
-    if (m.protocol == "hls") return "m3u8_native";
+    if (m.protocol == "hls") return m.protocol_name && *m.protocol_name == "m3u8" ? "m3u8" : "m3u8_native";
     if (m.protocol == "dash") return "http_dash_segments";
     if (m.protocol == "ism") return "ism";
     if (m.protocol == "mhtml") return "mhtml";

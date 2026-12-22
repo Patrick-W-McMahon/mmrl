@@ -744,8 +744,23 @@ Known differences from yt-dlp:
 Known differences from yt-dlp:
 
 - VMAP files are read with patterns, not a full XML parser.
-- Broadcast and Spaces cards hand their links to TwitterBroadcast and TwitterSpaces, which mmrl does not have yet, so those links end at generic discovery.
+- Broadcast and Spaces cards handed their links on to adapters mmrl did not have yet; 9z6 adds them.
 - TikTok waits: yt-dlp's TikTok code solves a bot challenge and sends headers meant to get past the site's blocking, which mmrl does not do.
+
+#### 9z6. The rest of X (done)
+
+- Five more variants in `adapters/twitter.lua`, following yt-dlp's twitter.py:
+  - "twitter:card": `i/cards/tfw/v1/<id>` and `i/videos/<id>` links lead to the post.
+  - "twitter:amplify": Amplify pages on amp.twimg.com, read from their VMAP files, with the page's thumbnail and player size.
+  - "twitter:broadcast": live broadcasts (`i/broadcasts/<id>`), live or replayed, with the title, host, view counts and thumbnails. A broadcast that has not started says when it starts, in the local time zone, as yt-dlp does. A geoblocked one stops with yt-dlp's message; mmrl does not get around the block.
+  - "twitter:event": an event's timeline is a playlist of its posts, or leads to its one broadcast, keeping the event's id as `display_id`.
+  - "twitter:spaces": Spaces, live, replayed, upcoming or ended, with their speakers in the description. Audio Spaces are marked as yt-dlp's `m3u8` protocol, so ffmpeg downloads them, as yt-dlp does.
+- New for adapters: `mmrl.local_strftime` writes a time in the local zone, and a format's `protocol_name` may be `"m3u8"` for an HLS stream yt-dlp gives to ffmpeg. A `"url"` result's `ie` may name an adapter by its key as well as its name, so a flat entry's id is read from that adapter's URL pattern, as yt-dlp's `get_temp_id` does.
+- Checked by replay against yt-dlp 2026.12.12 on 48 more cases (108 for X). All 822 site cases match.
+
+Known differences from yt-dlp:
+
+- An Amplify page with no formats stops with "No video formats found", where yt-dlp stops on an internal IndexError.
 
 #### Still to come in milestone 9
 
