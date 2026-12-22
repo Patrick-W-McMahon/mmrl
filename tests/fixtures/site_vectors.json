@@ -18449,6 +18449,373 @@
    ]
   },
   {
+   "site": "hypem",
+   "name": "track",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1v6ga\", \"url\": \"https://cdn.hypem.com/x/1v6ga.mp3?e=1\", \"ext\": \"mp3\", \"title\": \"Tame\", \"uploader\": \"BODYWORK\", \"duration\": 223, \"timestamp\": 1371810457, \"track\": \"Tame\", \"webpage_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"original_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"webpage_url_basename\": \"BODYWORK+-+TAME\", \"webpage_url_domain\": \"hypem.com\", \"extractor\": \"Hypem\", \"extractor_key\": \"Hypem\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1v6ga\", \"fulltitle\": \"Tame\", \"duration_string\": \"3:43\", \"upload_date\": \"20130621\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Tame [1v6ga].mp3\", \"filename\": \"Tame [1v6ga].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hypem",
+   "name": "track json",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1v6ga\", \"url\": \"https://cdn.hypem.com/x/1v6ga.mp3?e=1\", \"ext\": \"mp3\", \"title\": \"Tame\", \"uploader\": \"BODYWORK\", \"duration\": 223, \"timestamp\": 1371810457, \"track\": \"Tame\", \"webpage_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"original_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"webpage_url_basename\": \"BODYWORK+-+TAME\", \"webpage_url_domain\": \"hypem.com\", \"extractor\": \"Hypem\", \"extractor_key\": \"Hypem\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1v6ga\", \"fulltitle\": \"Tame\", \"duration_string\": \"3:43\", \"upload_date\": \"20130621\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Tame [1v6ga].mp3\", \"filename\": \"Tame [1v6ga].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hypem",
+   "name": "track formats",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [
+    "[Hypem] Extracting URL: http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+    "[Hypem] 1v6ga: Downloading webpage",
+    "[Hypem] 1v6ga: Downloading metadata",
+    "[info] Available formats for 1v6ga:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "------------------------------------------",
+    "0  mp3 unknown    | https | unknown mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hypem",
+   "name": "www host",
+   "url": "https://www.hypem.com/track/1v6ga",
+   "responses": [
+    {
+     "url": "https://www.hypem.com/track/1v6ga",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.hypem.com/track/1v6ga"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1v6ga\", \"url\": \"https://cdn.hypem.com/x/1v6ga.mp3?e=1\", \"ext\": \"mp3\", \"title\": \"Tame\", \"uploader\": \"BODYWORK\", \"duration\": 223, \"timestamp\": 1371810457, \"track\": \"Tame\", \"webpage_url\": \"https://www.hypem.com/track/1v6ga\", \"original_url\": \"https://www.hypem.com/track/1v6ga\", \"webpage_url_basename\": \"1v6ga\", \"webpage_url_domain\": \"hypem.com\", \"extractor\": \"Hypem\", \"extractor_key\": \"Hypem\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1v6ga\", \"fulltitle\": \"Tame\", \"duration_string\": \"3:43\", \"upload_date\": \"20130621\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Tame [1v6ga].mp3\", \"filename\": \"Tame [1v6ga].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hypem",
+   "name": "other id in page",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"2abcd\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": \"223\", \"ts\": null}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/2abcd/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/2abcd/abc123"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2abcd\", \"url\": \"https://cdn.hypem.com/x/1v6ga.mp3?e=1\", \"ext\": \"mp3\", \"title\": \"Tame\", \"uploader\": \"BODYWORK\", \"duration\": 223, \"timestamp\": null, \"track\": \"Tame\", \"webpage_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"original_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"webpage_url_basename\": \"BODYWORK+-+TAME\", \"webpage_url_domain\": \"hypem.com\", \"extractor\": \"Hypem\", \"extractor_key\": \"Hypem\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2abcd\", \"fulltitle\": \"Tame\", \"duration_string\": \"3:43\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Tame [2abcd].mp3\", \"filename\": \"Tame [2abcd].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hypem",
+   "name": "bare track",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\"}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1v6ga\", \"url\": \"https://cdn.hypem.com/x/1v6ga.mp3?e=1\", \"ext\": \"mp3\", \"title\": \"Tame\", \"uploader\": null, \"timestamp\": null, \"track\": \"Tame\", \"webpage_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"original_url\": \"http://hypem.com/track/1v6ga/BODYWORK+-+TAME\", \"webpage_url_basename\": \"BODYWORK+-+TAME\", \"webpage_url_domain\": \"hypem.com\", \"extractor\": \"Hypem\", \"extractor_key\": \"Hypem\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1v6ga\", \"fulltitle\": \"Tame\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Tame [1v6ga].mp3\", \"filename\": \"Tame [1v6ga].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hypem",
+   "name": "no tracks key",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"other\": []}</script></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1v6ga: An extractor error has occurred. (caused by KeyError('tracks')); please report this issue"
+   ]
+  },
+  {
+   "site": "hypem",
+   "name": "empty tracks",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": []}</script></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: list index out of range"
+   ]
+  },
+  {
+   "site": "hypem",
+   "name": "no song",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"k\"}]}</script></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1v6ga: An extractor error has occurred. (caused by KeyError('song')); please report this issue"
+   ]
+  },
+  {
+   "site": "hypem",
+   "name": "no source url",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "error": "x"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1v6ga: An extractor error has occurred. (caused by KeyError('url')); please report this issue"
+   ]
+  },
+  {
+   "site": "hypem",
+   "name": "no data",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Hypem] 1v6ga: Unable to extract tracks; please report this issue"
+   ]
+  },
+  {
+   "site": "hypem",
+   "name": "source missing",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    },
+    {
+     "method": "GET",
+     "url": "http://hypem.com/serve/source/1v6ga/abc123"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Hypem] 1v6ga: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "hypem",
+   "name": "missing",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Hypem] 1v6ga: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "imgur",
    "name": "video with sound",
    "url": "https://imgur.com/A61SaA1",

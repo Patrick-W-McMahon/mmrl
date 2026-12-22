@@ -1,0 +1,177 @@
+{
+ "cases": [
+  {
+   "name": "track",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "track json",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "track formats",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "www host",
+   "url": "https://www.hypem.com/track/1v6ga",
+   "responses": [
+    {
+     "url": "https://www.hypem.com/track/1v6ga",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "other id in page",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"2abcd\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": \"223\", \"ts\": null}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/2abcd/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "bare track",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\"}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "url": "https://cdn.hypem.com/x/1v6ga.mp3?e=1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no tracks key",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"other\": []}</script></body></html>"
+    }
+   ]
+  },
+  {
+   "name": "empty tracks",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": []}</script></body></html>"
+    }
+   ]
+  },
+  {
+   "name": "no song",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"k\"}]}</script></body></html>"
+    }
+   ]
+  },
+  {
+   "name": "no source url",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    },
+    {
+     "url": "http://hypem.com/serve/source/1v6ga/abc123",
+     "json": {
+      "error": "x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html></html>"
+    }
+   ]
+  },
+  {
+   "name": "source missing",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": [
+    {
+     "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+     "body": "<html><body><script type=\"application/json\" id=\"displayList-data\">{\"tracks\": [{\"id\": \"1v6ga\", \"key\": \"abc123\", \"song\": \"Tame\", \"artist\": \"BODYWORK\", \"time\": 223, \"ts\": 1371810457}]}</script></body></html>"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
+   "responses": []
+  }
+ ]
+}

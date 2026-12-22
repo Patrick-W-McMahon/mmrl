@@ -835,6 +835,11 @@ Known differences from yt-dlp:
 - `adapters/reverbnation.lua`, following yt-dlp's reverbnation.py: songs from `reverbnation.com/<artist>/song/<id>` links, read from ReverbNation's API, with the artist and both pictures the API names.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1038 site cases match.
 
+#### 9zj. The Hype Machine (done)
+
+- `adapters/hypem.lua`, following yt-dlp's hypem.py: tracks from `hypem.com/track/<id>` links, read from the track list in the page and the site's source API, with the artist, length and posting time.
+- Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 1051 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
