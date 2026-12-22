@@ -34080,6 +34080,328 @@
    ]
   },
   {
+   "site": "reverbnation",
+   "name": "song",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16965047\", \"title\": \"MONA LISA\", \"url\": \"https://reverbnation.com/a/b/16965047.mp3?x=1\", \"uploader\": \"ALKILADOS\", \"uploader_id\": \"216429\", \"thumbnails\": [{\"url\": \"https://gp1.wac.edgecastcdn.net/thumb.jpg\", \"preference\": 0, \"id\": \"0\"}, {\"url\": \"https://gp1.wac.edgecastcdn.net/image.jpg\", \"preference\": 1, \"id\": \"1\"}], \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"original_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"webpage_url_basename\": \"16965047-mona-lisa\", \"webpage_url_domain\": \"reverbnation.com\", \"extractor\": \"ReverbNation\", \"extractor_key\": \"ReverbNation\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://gp1.wac.edgecastcdn.net/image.jpg\", \"display_id\": \"16965047\", \"fulltitle\": \"MONA LISA\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"MONA LISA [16965047].mp3\", \"filename\": \"MONA LISA [16965047].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "song json",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16965047\", \"title\": \"MONA LISA\", \"url\": \"https://reverbnation.com/a/b/16965047.mp3?x=1\", \"uploader\": \"ALKILADOS\", \"uploader_id\": \"216429\", \"thumbnails\": [{\"url\": \"https://gp1.wac.edgecastcdn.net/thumb.jpg\", \"preference\": 0, \"id\": \"0\"}, {\"url\": \"https://gp1.wac.edgecastcdn.net/image.jpg\", \"preference\": 1, \"id\": \"1\"}], \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"original_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"webpage_url_basename\": \"16965047-mona-lisa\", \"webpage_url_domain\": \"reverbnation.com\", \"extractor\": \"ReverbNation\", \"extractor_key\": \"ReverbNation\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://gp1.wac.edgecastcdn.net/image.jpg\", \"display_id\": \"16965047\", \"fulltitle\": \"MONA LISA\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"MONA LISA [16965047].mp3\", \"filename\": \"MONA LISA [16965047].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "song formats",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "[ReverbNation] Extracting URL: http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+    "[ReverbNation] 16965047: Downloading information of song 16965047",
+    "[info] Available formats for 16965047:",
+    "ID EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "---------------------------------------------",
+    "0  mp3 audio only | https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "thumbnails list",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "args": [
+    "--list-thumbnails"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "[ReverbNation] Extracting URL: http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+    "[ReverbNation] 16965047: Downloading information of song 16965047",
+    "[info] Available thumbnails for 16965047:",
+    "ID Width   Height  URL",
+    "0  unknown unknown https://gp1.wac.edgecastcdn.net/thumb.jpg",
+    "1  unknown unknown https://gp1.wac.edgecastcdn.net/image.jpg"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "page path",
+   "url": "https://reverbnation.com/artist/alkilados/song/16965047",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16965047\", \"title\": \"MONA LISA\", \"url\": \"https://reverbnation.com/a/b/16965047.mp3?x=1\", \"uploader\": \"ALKILADOS\", \"uploader_id\": \"216429\", \"thumbnails\": [{\"url\": \"https://gp1.wac.edgecastcdn.net/thumb.jpg\", \"preference\": 0, \"id\": \"0\"}, {\"url\": \"https://gp1.wac.edgecastcdn.net/image.jpg\", \"preference\": 1, \"id\": \"1\"}], \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"https://reverbnation.com/artist/alkilados/song/16965047\", \"original_url\": \"https://reverbnation.com/artist/alkilados/song/16965047\", \"webpage_url_basename\": \"16965047\", \"webpage_url_domain\": \"reverbnation.com\", \"extractor\": \"ReverbNation\", \"extractor_key\": \"ReverbNation\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://gp1.wac.edgecastcdn.net/image.jpg\", \"display_id\": \"16965047\", \"fulltitle\": \"MONA LISA\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"MONA LISA [16965047].mp3\", \"filename\": \"MONA LISA [16965047].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "no artist",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a.mp3",
+      "image": "https://x/i.jpg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16965047\", \"title\": \"MONA LISA\", \"url\": \"https://reverbnation.com/a.mp3\", \"uploader\": null, \"uploader_id\": null, \"thumbnails\": [{\"url\": \"https://x/i.jpg\", \"preference\": 1, \"id\": \"0\"}], \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"original_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"webpage_url_basename\": \"16965047-mona-lisa\", \"webpage_url_domain\": \"reverbnation.com\", \"extractor\": \"ReverbNation\", \"extractor_key\": \"ReverbNation\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://x/i.jpg\", \"display_id\": \"16965047\", \"fulltitle\": \"MONA LISA\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"MONA LISA [16965047].mp3\", \"filename\": \"MONA LISA [16965047].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "artist id string",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "name": "X",
+      "url": "https://reverbnation.com/a.mp3",
+      "artist": {
+       "id": "7"
+      },
+      "thumbnail": ""
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16965047\", \"title\": \"X\", \"url\": \"https://reverbnation.com/a.mp3\", \"uploader\": null, \"uploader_id\": \"7\", \"thumbnails\": [], \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"original_url\": \"http://www.reverbnation.com/alkilados/song/16965047-mona-lisa\", \"webpage_url_basename\": \"16965047-mona-lisa\", \"webpage_url_domain\": \"reverbnation.com\", \"extractor\": \"ReverbNation\", \"extractor_key\": \"ReverbNation\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"16965047\", \"fulltitle\": \"X\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"X [16965047].mp3\", \"filename\": \"X [16965047].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "reverbnation",
+   "name": "no name",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "url": "https://reverbnation.com/a.mp3"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 16965047: An extractor error has occurred. (caused by KeyError('name')); please report this issue"
+   ]
+  },
+  {
+   "site": "reverbnation",
+   "name": "no url",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "name": "X"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 16965047: An extractor error has occurred. (caused by KeyError('url')); please report this issue"
+   ]
+  },
+  {
+   "site": "reverbnation",
+   "name": "server error",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {},
+     "status": 500
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ReverbNation] 16965047: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
+   "site": "reverbnation",
+   "name": "missing",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.reverbnation.com/song/16965047"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ReverbNation] 16965047: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "rumble",
    "name": "embed video",
    "url": "https://rumble.com/embed/v6pezdb",

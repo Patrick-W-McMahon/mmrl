@@ -830,6 +830,11 @@ Known differences from yt-dlp:
 - `adapters/freesound.lua`, following yt-dlp's freesound.py: sounds from `freesound.org/people/<user>/sounds/<id>` links, read from the sound's page, with the uploader, description, length, upload date and tags. When the page names the low-quality preview, the high-quality MP3 is offered beside it.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1027 site cases match.
 
+#### 9zi. ReverbNation (done)
+
+- `adapters/reverbnation.lua`, following yt-dlp's reverbnation.py: songs from `reverbnation.com/<artist>/song/<id>` links, read from ReverbNation's API, with the artist and both pictures the API names.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1038 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

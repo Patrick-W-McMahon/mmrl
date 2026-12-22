@@ -1,0 +1,184 @@
+{
+ "cases": [
+  {
+   "name": "song",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "name": "song json",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "song formats",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "thumbnails list",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ],
+   "args": [
+    "--list-thumbnails"
+   ]
+  },
+  {
+   "name": "page path",
+   "url": "https://reverbnation.com/artist/alkilados/song/16965047",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "id": 16965047,
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a/b/16965047.mp3?x=1",
+      "artist": {
+       "id": 216429,
+       "name": "ALKILADOS"
+      },
+      "thumbnail": "https://gp1.wac.edgecastcdn.net/thumb.jpg",
+      "image": "https://gp1.wac.edgecastcdn.net/image.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no artist",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "name": "MONA LISA",
+      "url": "https://reverbnation.com/a.mp3",
+      "image": "https://x/i.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "name": "artist id string",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "name": "X",
+      "url": "https://reverbnation.com/a.mp3",
+      "artist": {
+       "id": "7"
+      },
+      "thumbnail": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "no name",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "url": "https://reverbnation.com/a.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no url",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {
+      "name": "X"
+     }
+    }
+   ]
+  },
+  {
+   "name": "server error",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": [
+    {
+     "url": "https://api.reverbnation.com/song/16965047",
+     "json": {},
+     "status": 500
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "http://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+   "responses": []
+  }
+ ]
+}
