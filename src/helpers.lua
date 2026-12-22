@@ -1519,6 +1519,16 @@ local function list_values(list)
 end
 
 -- join_nonempty(*values, delim=...): values is a list, which may have holes where a value is nil.
+-- yt-dlp's bug_reports_message(before): the ask to report a bug, after `before` (";" if not given).
+function mmrl.bug_reports_message(before)
+    local msg = mmrl.report_text
+    before = (before == nil and ";" or tostring(before)):gsub("%s+$", "")
+    if before == "" or before:find("[%.!%?]$") then
+        msg = msg:sub(1, 1):upper() .. msg:sub(2)
+    end
+    return (before ~= "" and before .. " " or "") .. msg
+end
+
 function mmrl.join_nonempty(values, options)
   local delim = options and options.delim or "-"
   local out = {}

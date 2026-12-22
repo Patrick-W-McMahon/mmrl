@@ -682,6 +682,25 @@ int host_set_cookie(lua_State *L) {
     return 0;
 }
 
+/* mmrl.clear_cookie(domain, name [, path]): removes that cookie, as cookiejar.clear(domain=, path=, name=);
+   path defaults to "/". Nothing happens when there is no such cookie. */
+int host_clear_cookie(lua_State *L) {
+    DiscoverContext &context = running_context(L, "clear_cookie");
+    std::string_view domain = check_sv(L, 1), name = check_sv(L, 2);
+    std::string path = lua_isnoneornil(L, 3) ? std::string("/") : std::string(check_sv(L, 3));
+    try {
+        if (context.fetcher && context.fetcher->cookies) {
+            load_pending_cookies(*context.fetcher);
+            context.fetcher->cookies->clear(std::string(domain), path, std::string(name));
+        }
+    } catch (const Error &e) {
+        return fail(L, e.status(), e.what());
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    return 0;
+}
+
 /* mmrl.raise_no_formats(text [, video_id]): yt-dlp's raise_no_formats(expected=True). When the host ignores the
    error (--ignore-no-formats-error), it warns and returns, so the adapter can return the video; otherwise it fails
    as mmrl.fail. */
@@ -806,7 +825,8 @@ int host_resolve_url(lua_State *L) {
  * mmrl.m3u8_formats(text, url [, options]), mmrl.mpd_formats(...) and
  * mmrl.ism_formats(...) -> media, subtitles  (or nil, message)
  *
- * text is the manifest, url where it was fetched from (after redirects).
+ * text is the manifest, url where it was fetched from (after redirects); for DASH, "" for a manifest the page
+ * carried itself.
  * options: id (yt-dlp's m3u8_id, mpd_id or ism_id), ext (HLS only),
  * preference, quality and live (HLS only).
  */
@@ -841,7 +861,12 @@ int host_manifest(lua_State *L, ManifestParser parser, const char *name) {
         else if (!lua_isnil(L, -1)) return luaL_error(L, "%s option 'live' must be a boolean", name);
         lua_pop(L, 1);
     }
-    if (!parse_media_url(url)) return luaL_error(L, "%s: the manifest URL must be an absolute http(s), file: or data: URL", name);
+    /* An empty URL is a DASH manifest that came with the page, as yt-dlp's _parse_mpd_formats without an mpd_url:
+       its formats then have no manifest_url and only the manifest's own BaseURLs. */
+    const bool no_url = url.empty() && parser == parse_mpd;
+    if (!no_url && !parse_media_url(url)) {
+        return luaL_error(L, "%s: the manifest URL must be an absolute http(s), file: or data: URL", name);
+    }
     if (!runtime_of(L)->context) return fail(L, MMRL_ERR_ADAPTER, "the manifest helpers can only be called during extract");
     DiscoverContext *ctx = runtime_of(L)->context;
     if (ctx->ignore_dynamic_mpd) options.dynamic_mpd = false;
@@ -1752,6 +1777,7 @@ void open_sandbox(lua_State *L) {
         {"report_retry", host_report_retry},
         {"age_limit", host_age_limit},
         {"login_hint", host_login_hint},
+        {"clear_cookie", host_clear_cookie},
         {"time", host_time},
         {nullptr, nullptr},
     };
@@ -1760,6 +1786,8 @@ void open_sandbox(lua_State *L) {
     register_page_helpers(L);
     lua_pushlightuserdata(L, &kNullSentinel);
     lua_setfield(L, -2, "null");
+    lua_pushstring(L, kReportNote + 2); /* without the leading "; " */
+    lua_setfield(L, -2, "report_text");
     lua_setglobal(L, "mmrl");
     run_helpers_prelude(L);
 }

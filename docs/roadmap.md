@@ -704,7 +704,23 @@ Known differences from yt-dlp:
 Known differences from yt-dlp:
 
 - yt-dlp crashes on a post whose player page gives two qualities when it has no API token (Python's UnboundLocalError), and on a text block with no text (a TypeError). mmrl goes on: the thumbnail comes from the page, and a text block with no text is left out of the description.
-- Embeds from YouTube, Instagram and TikTok point to adapters mmrl doesn't have yet, so those entries are found but can't be discovered.
+- Embeds from YouTube and TikTok point to adapters mmrl doesn't have yet, so those entries are found but can't be discovered.
+
+#### 9z3. Instagram posts (done)
+
+- `adapters/instagram.lua` reads Instagram posts, reels and IGTV videos (`instagram.com/p/<shortcode>`, `/reel/`, `/reels/`, `/tv/`, with or without a user name in front) as yt-dlp's InstagramIE does without browser impersonation. Signed out, it sets up a session on Instagram's front page, asks Instagram's API whether the post can be seen, and reads the post from the data its page carries: its video files, its DASH formats, thumbnails and comments. A post with several videos is a playlist, "Post by <user>".
+- With account cookies (`--cookies` with a `sessionid` cookie), it reads the post from Instagram's API instead. When the cookies no longer work, it says so, drops the session cookie and goes back to the signed-out way, as yt-dlp does. `--extractor-args instagram:app_id=ios` uses the iOS app's id and API host.
+- The errors are yt-dlp's: a post Instagram's API refuses, an age-restricted video, a private post, the sign-in page in place of the post (too many signed-out requests), an empty answer, and a post with no video.
+- Shortcodes and media ids convert with whole-number arithmetic of any size, as Python's do, since Instagram's ids can pass 2^63.
+- New adapter helpers: `mmrl.clear_cookie` (yt-dlp's `cookiejar.clear`) and `mmrl.bug_reports_message`. `mmrl.mpd_formats` takes `""` as its URL for a manifest that came inside an API answer, as yt-dlp's `_parse_mpd_formats` does with no `mpd_url`. A playlist can carry `http_headers`, shown in `-J`.
+- The site replay harness can now give a case a cookies file (`cookies`, passed as `--cookies`).
+- Checked by replay against yt-dlp 2026.12.12 on 49 cases (`tests/fixtures/sites/instagram.json`). All 709 site cases match.
+
+Known differences from yt-dlp:
+
+- yt-dlp also asks Instagram's GraphQL API for a signed-out post, but only when it can impersonate a browser (with curl_cffi installed). mmrl does not impersonate, so it always takes the page route that yt-dlp takes without curl_cffi.
+- Instagram's `instagram://media?id=` app links (yt-dlp's InstagramIOSIE) still to come: they need the library to take a URL that is not http(s).
+- Instagram's user, tag and story pages, which yt-dlp reads through Instagram's GraphQL API, still to come.
 
 #### Still to come in milestone 9
 

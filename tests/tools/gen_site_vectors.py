@@ -93,7 +93,8 @@ _ydl_module.dt.datetime = _FixedNow
 code = 0
 try:
     cache = ['--cache-dir', case['__cache_dir']] if '__cache_dir' in case else []
-    yt_dlp.main(['--ignore-config', '--no-cache-dir', *cache, *case.get('args', ['-j']), case['url']])
+    cookies = ['--cookies', case['__cookie_file']] if '__cookie_file' in case else []
+    yt_dlp.main(['--ignore-config', '--no-cache-dir', *cache, *cookies, *case.get('args', ['-j']), case['url']])
 except SystemExit as e:
     code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
 sys.stdout.flush()
@@ -117,7 +118,7 @@ def normalize(text):
         line = re.sub(r'"_version": \{[^{}]*\}', '"_version": {}', line)
         line = re.sub(r'"User-Agent": "[^"]*"', '"User-Agent": "UA"', line)
         # yt-dlp asks for reports on its tracker, mmrl on its own.
-        line = re.sub(r'; please report this issue on .*$', '; please report this issue', line)
+        line = re.sub(r'([;,]) please report this issue on .*$', r'\1 please report this issue', line)
         out.append(line)
     while out and out[-1] == '':
         out.pop()
@@ -154,9 +155,16 @@ def read_cache(directory, version_key):
     return dict(sorted(out.items()))
 
 
+# A case's "cookies" is the text of a Netscape cookie file, passed with --cookies.
 def run_case(site, case):
     run = dict(case)
     directory = None
+    cookie_file = None
+    if 'cookies' in case:
+        fd, cookie_file = tempfile.mkstemp(prefix='mmrl-site-cookies-', suffix='.txt')
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            f.write(case['cookies'])
+        run['__cookie_file'] = cookie_file
     if 'cache' in case:
         directory = tempfile.mkdtemp(prefix='mmrl-site-cache-')
         import yt_dlp.version
@@ -169,9 +177,13 @@ def run_case(site, case):
     finally:
         if directory:
             shutil.rmtree(directory)
+        if cookie_file:
+            os.remove(cookie_file)
     out, err = p.stdout.decode(), p.stderr.decode()
     if directory:
         out, err = out.replace(directory, '<cache>'), err.replace(directory, '<cache>')
+    if cookie_file:
+        out, err = out.replace(cookie_file, '<cookies>'), err.replace(cookie_file, '<cookies>')
     err, _, tail = err.rpartition('\n@@REQUESTS@@')
     requests_text, _, exit_text = tail.partition('\n@@EXIT@@')
     result = {

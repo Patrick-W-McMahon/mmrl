@@ -108,6 +108,9 @@ public:
     /* Sets a cookie without checks, as set_cookie. */
     void set_cookie(const Cookie &cookie);
 
+    /* Removes the cookie with this domain, path and name, if there is one, as YoutubeDLCookieJar.clear. */
+    void clear(const std::string &domain, const std::string &path, const std::string &name);
+
     /* Every cookie, in jar order (iterating the jar). */
     std::vector<Cookie> all() const;
 

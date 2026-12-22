@@ -564,6 +564,11 @@ void CookieJar::set_cookie_locked(const Cookie &cookie) {
     else *c = cookie; /* A dict keeps a key's first place when its value changes. */
 }
 
+void CookieJar::clear(const std::string &domain, const std::string &path, const std::string &name) {
+    std::lock_guard<std::mutex> lock(mu_);
+    clear_locked(domain, path, name);
+}
+
 void CookieJar::clear_locked(const std::string &domain, const std::string &path, const std::string &name) {
     /* Python deletes the cookie and leaves its domain and path entries in place. */
     for (DomainEntry &d : domains_) {

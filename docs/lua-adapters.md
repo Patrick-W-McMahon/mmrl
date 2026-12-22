@@ -167,7 +167,7 @@ Each entry in `media`:
 | `is_from_start` | boolean, optional | `true` for a live stream's format that downloads from the stream's start, as an adapter offers when `mmrl.live_from_start()` is true. A live video keeps only these formats with `--live-from-start` and only the others without it, as yt-dlp does. |
 | `http_headers` | table, optional | Headers this format's media needs, name to value, such as `{ Referer = page_url }`. They go over the host's headers for every download of the format. The same rules as `mmrl.fetch` headers apply, and `Cookie` is refused: the cookies a site sets are kept and sent by MMRL. |
 
-A video can have `http_headers` too, in the same form: a format with none of its own takes the video's, as in yt-dlp.
+A video can have `http_headers` too, in the same form: a format with none of its own takes the video's, as in yt-dlp. A playlist can carry them as a yt-dlp playlist dict can: they show in its JSON (`-J`), and its entries don't take them.
 
 These fields feed format sorting, which works like yt-dlp's `-S`. Leave out what the site does not say; MMRL ranks formats by resolution, codecs and bitrates without them.
 
@@ -270,7 +270,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.parse_codecs(text)` | yt-dlp's `parse_codecs`: a table with `vcodec`, `acodec`, `dynamic_range` and `scodec` for a codecs string such as `"avc1.64001F, mp4a.40.2"` or `"h264"`, each `"none"` where the string names no such stream. Empty when no codec is known. |
 | `mmrl.adapter_for(url)` | The name of the adapter that would handle `url`, or `nil` (generic discovery does not count). Useful to decide whether an embedded player is worth a `"url"` result. |
 | `mmrl.m3u8_formats(text, url [, options])` | Two tables, `media` and `subtitles`, from an HLS playlist, ready to return; or `nil` and a message. `url` is where the playlist came from. |
-| `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. |
+| `mmrl.mpd_formats(text, url [, options])` | The same for a DASH manifest, with each format's fragments filled in. `url` can be `""` for a manifest that came inside a page or an API answer, as yt-dlp's `_parse_mpd_formats` without an `mpd_url`: its formats then have no `manifest_url`, and only the manifest's own absolute BaseURLs. |
 | `mmrl.ism_formats(text, url [, options])` | The same for a Smooth Streaming manifest. |
 | `mmrl.report(text)` | Shows `[name] text`, as yt-dlp's `to_screen`. |
 | `mmrl.warn(text [, video_id [, options]])` | Shows the warning `[name] video_id: text`, as yt-dlp's `report_warning`. With `{ report = true }`, the warning ends with the request to report the issue, as yt-dlp's warnings for something an extractor expected to find. With `{ once = true }`, the same warning shows only once in a discovery, as yt-dlp's `only_once`. |
@@ -279,6 +279,7 @@ MMRL adds a global `mmrl` table:
 | `mmrl.json_encode(value)` | Python's `json.dumps(value)` with its defaults: `", "` and `": "` between items, ASCII only. A table from `json_decode` keeps its order and its kind (an empty object stays `{}`); other tables are arrays when their keys are exactly 1 to n, objects otherwise. `mmrl.null` is `null`. |
 | `mmrl.get_cookies(url)` | Cookie name to value for the cookies a request to `url` would send, as yt-dlp's `_get_cookies`: the host's cookies and the ones sites have set. |
 | `mmrl.set_cookie(domain, name, value [, options])` | yt-dlp's `_set_cookie`: a cookie for `domain` (a leading `.` for its subdomains too) that later requests send. `options` takes `path` (`"/"` by default), `secure` and `expire_time`. |
+| `mmrl.clear_cookie(domain, name [, path])` | Removes that cookie (`path` is `"/"` by default), as yt-dlp's `cookiejar.clear(domain=, path=, name=)`. Nothing happens when there is none. For cookies that no longer work, such as an expired sign-in. |
 | `mmrl.raise_no_formats(text [, video_id [, options]])` | yt-dlp's `raise_no_formats`: stops the discovery with `[name] video_id: text` as a video without media, unless the host ignores that error (`--ignore-no-formats-error`); then it only warns, and the adapter goes on to return the video with an empty `media` list. `options.temp_id` is the id the error names when no `video_id` is given, as yt-dlp's error takes the id it reads from the URL while its warning names none. |
 | `mmrl.debug(text)` | Shows `[name] text` at debug level, as yt-dlp's `write_debug` (seen with `--verbose`). |
 | `mmrl.fail(text [, video_id [, options]])` | Stops the discovery with the error `[name] video_id: text`, shown as is, as yt-dlp's `ExtractorError` with `expected=True`. For a reason that comes from the site, such as a sign-in that is needed. With `{ expected = false }`, the error ends with yt-dlp's note asking for a bug report, pointing to mmrl's issue tracker: for a page the adapter cannot read. With `{ bare = true }`, the error is `text` alone, with no adapter name or id, as an error yt-dlp passes on from its network layer, such as "HTTP Error 429: Too Many Requests". |
@@ -394,6 +395,7 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.truncate_string(s, left [, right])` | `truncate_string`: `s` cut to `left` characters, ending in `...`, with the last `right` characters kept. Counts characters, not bytes. |
 | `mmrl.str_or_none(v [, default])` | `str_or_none`: numbers and booleans as Python writes them. |
 | `mmrl.join_nonempty(values [, options])` | `join_nonempty(*values)`: `values` is a list, which may have holes where a value is `nil`. Empty text, 0, `false`, `nil`, `mmrl.null` and empty tables are left out. `options` takes `delim` (`"-"`). |
+| `mmrl.bug_reports_message([before])` | yt-dlp's `bug_reports_message(before)`: the request to report the issue on mmrl's tracker, after `before` (`";"` by default) and a space. It starts with a capital letter when `before` is empty or ends a sentence. For an error that asks for a report in the middle of its own text. |
 | `mmrl.format_field(obj, field, template [, options])` | `format_field`: `field` is a key, or a list of keys or key paths tried in turn. `template` takes `%s`, `%d` and `%%`. `options` takes `ignore`, `default` and `func`. |
 | `mmrl.strftime_or_none(timestamp [, format [, default]])` | `strftime_or_none`: a timestamp, or a `"YYYYMMDD"` date, written with `format` (`"%Y%m%d"`), in UTC. |
 | `mmrl.time()` | Python's `time.time()`: seconds since 1970, with a fraction. |

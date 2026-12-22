@@ -95,7 +95,7 @@ std::vector<std::string> lines_of(const std::string &text) {
     static const std::regex epoch(R"("epoch": \d+)");
     static const std::regex version(R"("_version": \{[^{}]*\})");
     static const std::regex agent(R"("User-Agent": "[^"]*")");
-    static const std::regex report(R"(; please report this issue on .*$)");
+    static const std::regex report(R"(([;,]) please report this issue on .*$)");
     std::vector<std::string> out;
     std::size_t pos = 0;
     while (true) {
@@ -105,7 +105,7 @@ std::vector<std::string> lines_of(const std::string &text) {
         line = std::regex_replace(line, epoch, "\"epoch\": 0");
         line = std::regex_replace(line, version, "\"_version\": {}");
         line = std::regex_replace(line, agent, "\"User-Agent\": \"UA\"");
-        line = std::regex_replace(line, report, "; please report this issue");
+        line = std::regex_replace(line, report, "$1 please report this issue");
         out.push_back(line);
         if (nl == std::string::npos) break;
         pos = nl + 1;
@@ -235,10 +235,10 @@ Value read_cache(const fs::path &dir) {
 }
 
 /* The cache folder's name as <cache>, with the rest of a path after it written with "/". */
-std::string hide_cache_dir(std::string text, const std::string &dir) {
+std::string hide_cache_dir(std::string text, const std::string &dir, const std::string &mark = "<cache>") {
     for (std::size_t at = text.find(dir); at != std::string::npos; at = text.find(dir, at)) {
-        text.replace(at, dir.size(), "<cache>");
-        at += 7;
+        text.replace(at, dir.size(), mark);
+        at += mark.size();
         for (std::size_t i = at; i < text.size() && text[i] != ' ' && text[i] != '\n' && text[i] != '\''; ++i) {
             if (text[i] == '\\') text[i] = '/';
         }
@@ -281,6 +281,13 @@ int main() {
             fs::create_directories(cache_dir);
             seed_cache(cache_dir, *cache);
             argv.insert(argv.begin() + 2, {"--cache-dir", cache_dir.u8string()});
+        }
+        fs::path cookie_file;
+        if (const Value *cookies = c.find("cookies")) {
+            static int k = 0;
+            cookie_file = fs::temp_directory_path() / ("mmrl-site-cookies-" + std::to_string(++k) + ".txt");
+            std::ofstream(cookie_file, std::ios::binary) << cookies->as_string();
+            argv.insert(argv.begin() + 2, {"--cookies", cookie_file.u8string()});
         }
         argv.push_back(str_of(c.find("url")));
 
@@ -325,6 +332,12 @@ int main() {
             }
             std::error_code ec;
             fs::remove_all(cache_dir, ec);
+        }
+        if (!cookie_file.empty()) {
+            out = hide_cache_dir(out, cookie_file.u8string(), "<cookies>");
+            err = hide_cache_dir(err, cookie_file.u8string(), "<cookies>");
+            std::error_code ec;
+            fs::remove(cookie_file, ec);
         }
         compare_lines(name, "stdout", *c.find("stdout"), lines_of(out));
         compare_lines(name, "stderr", *c.find("stderr"), lines_of(err));

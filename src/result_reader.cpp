@@ -977,7 +977,11 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             if (out.type != Extraction::Type::Playlist || level != Level::Top) bad(L, p, "is only allowed on a playlist");
             out.info.set("playlist_count", Value::integer(expect_integer(L, p, 0, kMaxCount)));
         } else if (key == "http_headers") {
-            if (out.type != Extraction::Type::Video) bad(L, p, "is only allowed on a video");
+            /* A playlist only carries them, as a yt-dlp playlist dict can: -J shows them, its entries do not
+               take them. */
+            if (out.type != Extraction::Type::Video && out.type != Extraction::Type::Playlist) {
+                bad(L, p, "is only allowed on a video or a playlist");
+            }
             Value headers = Value::object();
             for (auto &[name, value] : read_headers(L, p)) headers.set(name, Value::string(value));
             out.info.set("http_headers", std::move(headers));
