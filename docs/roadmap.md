@@ -806,6 +806,11 @@ Known differences from yt-dlp:
 - A tag with no text, which yt-dlp keeps as None, is left out, since mmrl's tags hold text only.
 - Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 972 site cases match.
 
+#### 9ze. Clyp (done)
+
+- `adapters/clyp.lua`, following yt-dlp's clyp.py: audio clips from `clyp.it/<id>` links, read from Clyp's API, with the Ogg and MP3 copies (secure ones included) and the WAV stream the clip's page names as formats. A private clip's `token` goes to the API.
+- Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 985 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

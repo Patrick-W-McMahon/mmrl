@@ -9375,6 +9375,534 @@
    ]
   },
   {
+   "site": "clyp",
+   "name": "audio",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"research\", \"description\": \"#Research\", \"duration\": 51.278, \"timestamp\": 1435524981, \"formats\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.mp3\", \"format_id\": \"SecureMp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureMp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.ogg\", \"format_id\": \"Ogg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Ogg - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\"}], \"webpage_url\": \"https://clyp.it/iynkjk4b\", \"original_url\": \"https://clyp.it/iynkjk4b\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"research\", \"duration_string\": \"51\", \"upload_date\": \"20150628\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\", \"_filename\": \"research [iynkjk4b].ogg\", \"filename\": \"research [iynkjk4b].ogg\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "audio formats",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "[Clyp] Extracting URL: https://clyp.it/iynkjk4b",
+    "[Clyp] iynkjk4b: Downloading JSON metadata",
+    "[Clyp] iynkjk4b: Downloading webpage",
+    "[info] Available formats for iynkjk4b:",
+    "ID        EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "----------------------------------------------------",
+    "Mp3       mp3 audio only | https | audio only mp3",
+    "SecureMp3 mp3 audio only | https | audio only mp3",
+    "Ogg       ogg audio only | https | audio only ogg",
+    "SecureOgg ogg audio only | https | audio only ogg"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "with wav",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;var wavStreamUrl = \"https://audio.clyp.it/iynkjk4b.wav?x=1&amp;y=2\";</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"research\", \"description\": \"#Research\", \"duration\": 51.278, \"timestamp\": 1435524981, \"formats\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.mp3\", \"format_id\": \"SecureMp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureMp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.ogg\", \"format_id\": \"Ogg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Ogg - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.wav?x=1&y=2\", \"format_id\": \"wavStreamUrl\", \"vcodec\": \"none\", \"acodec\": \"wav\", \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wavStreamUrl - audio only\"}], \"webpage_url\": \"https://clyp.it/iynkjk4b\", \"original_url\": \"https://clyp.it/iynkjk4b\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"research\", \"duration_string\": \"51\", \"upload_date\": \"20150628\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.wav?x=1&y=2\", \"format_id\": \"wavStreamUrl\", \"vcodec\": \"none\", \"acodec\": \"wav\", \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wavStreamUrl - audio only\", \"_filename\": \"research [iynkjk4b].wav\", \"filename\": \"research [iynkjk4b].wav\", \"__write_download_archive\": false}], \"url\": \"https://audio.clyp.it/iynkjk4b.wav?x=1&y=2\", \"format_id\": \"wavStreamUrl\", \"vcodec\": \"none\", \"acodec\": \"wav\", \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wavStreamUrl - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "single quoted wav",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<script>var wavStreamUrl='https://audio.clyp.it/w.wav'</script>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"research\", \"description\": \"#Research\", \"duration\": 51.278, \"timestamp\": 1435524981, \"formats\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.mp3\", \"format_id\": \"SecureMp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureMp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.ogg\", \"format_id\": \"Ogg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Ogg - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\"}, {\"url\": \"https://audio.clyp.it/w.wav\", \"format_id\": \"wavStreamUrl\", \"vcodec\": \"none\", \"acodec\": \"wav\", \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wavStreamUrl - audio only\"}], \"webpage_url\": \"https://clyp.it/iynkjk4b\", \"original_url\": \"https://clyp.it/iynkjk4b\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"research\", \"duration_string\": \"51\", \"upload_date\": \"20150628\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://audio.clyp.it/w.wav\", \"format_id\": \"wavStreamUrl\", \"vcodec\": \"none\", \"acodec\": \"wav\", \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wavStreamUrl - audio only\", \"_filename\": \"research [iynkjk4b].wav\", \"filename\": \"research [iynkjk4b].wav\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "token",
+   "url": "https://clyp.it/iynkjk4b?token=abc&foo=1",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b?token=abc",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b?token=abc&foo=1",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b?token=abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b?token=abc&foo=1"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"research\", \"description\": \"#Research\", \"duration\": 51.278, \"timestamp\": 1435524981, \"formats\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.mp3\", \"format_id\": \"SecureMp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureMp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.ogg\", \"format_id\": \"Ogg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Ogg - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\"}], \"webpage_url\": \"https://clyp.it/iynkjk4b?token=abc&foo=1\", \"original_url\": \"https://clyp.it/iynkjk4b?token=abc&foo=1\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"research\", \"duration_string\": \"51\", \"upload_date\": \"20150628\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\", \"_filename\": \"research [iynkjk4b].ogg\", \"filename\": \"research [iynkjk4b].ogg\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "empty token",
+   "url": "https://clyp.it/iynkjk4b?token=",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b?token=",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b?token="
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"research\", \"description\": \"#Research\", \"duration\": 51.278, \"timestamp\": 1435524981, \"formats\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.mp3\", \"format_id\": \"SecureMp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureMp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.ogg\", \"format_id\": \"Ogg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Ogg - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\"}], \"webpage_url\": \"https://clyp.it/iynkjk4b?token=\", \"original_url\": \"https://clyp.it/iynkjk4b?token=\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"research\", \"duration_string\": \"51\", \"upload_date\": \"20150628\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\", \"_filename\": \"research [iynkjk4b].ogg\", \"filename\": \"research [iynkjk4b].ogg\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "www host",
+   "url": "https://www.clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://www.clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"research\", \"description\": \"#Research\", \"duration\": 51.278, \"timestamp\": 1435524981, \"formats\": [{\"url\": \"https://audio.clyp.it/iynkjk4b.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.mp3\", \"format_id\": \"SecureMp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureMp3 - audio only\"}, {\"url\": \"https://audio.clyp.it/iynkjk4b.ogg\", \"format_id\": \"Ogg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Ogg - audio only\"}, {\"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\"}], \"webpage_url\": \"https://www.clyp.it/iynkjk4b\", \"original_url\": \"https://www.clyp.it/iynkjk4b\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"research\", \"duration_string\": \"51\", \"upload_date\": \"20150628\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://audio.clyp.it/s/iynkjk4b.ogg\", \"format_id\": \"SecureOgg\", \"vcodec\": \"none\", \"acodec\": \"ogg\", \"protocol\": \"https\", \"ext\": \"ogg\", \"audio_ext\": \"ogg\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SecureOgg - audio only\", \"_filename\": \"research [iynkjk4b].ogg\", \"filename\": \"research [iynkjk4b].ogg\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "only secure",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": null,
+      "Mp3Url": "",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "[Clyp] Extracting URL: https://clyp.it/iynkjk4b",
+    "[Clyp] iynkjk4b: Downloading JSON metadata",
+    "[Clyp] iynkjk4b: Downloading webpage",
+    "[info] Available formats for iynkjk4b:",
+    "ID        EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "----------------------------------------------------",
+    "SecureMp3 mp3 audio only | https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "no formats",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Clyp] iynkjk4b: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "clyp",
+   "name": "sparse",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "x",
+      "Mp3Url": "https://audio.clyp.it/a.mp3",
+      "Duration": "12.5",
+      "DateCreated": null
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"iynkjk4b\", \"title\": \"x\", \"description\": null, \"duration\": 12.5, \"timestamp\": null, \"formats\": [{\"url\": \"https://audio.clyp.it/a.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\"}], \"webpage_url\": \"https://clyp.it/iynkjk4b\", \"original_url\": \"https://clyp.it/iynkjk4b\", \"webpage_url_basename\": \"iynkjk4b\", \"webpage_url_domain\": \"clyp.it\", \"extractor\": \"Clyp\", \"extractor_key\": \"Clyp\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"iynkjk4b\", \"fulltitle\": \"x\", \"duration_string\": \"12\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://audio.clyp.it/a.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\", \"_filename\": \"x [iynkjk4b].mp3\", \"filename\": \"x [iynkjk4b].mp3\", \"__write_download_archive\": false}], \"url\": \"https://audio.clyp.it/a.mp3\", \"format_id\": \"Mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"Mp3 - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "clyp",
+   "name": "no title",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    },
+    {
+     "url": "https://clyp.it/iynkjk4b",
+     "body": "<html><head><title>Clyp</title></head><body><script>var foo = 1;</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: iynkjk4b: An extractor error has occurred. (caused by KeyError('Title')); please report this issue"
+   ]
+  },
+  {
+   "site": "clyp",
+   "name": "api missing",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Clyp] iynkjk4b: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "clyp",
+   "name": "page missing",
+   "url": "https://clyp.it/iynkjk4b",
+   "responses": [
+    {
+     "url": "https://api.clyp.it/iynkjk4b",
+     "json": {
+      "Title": "research",
+      "Description": "#Research",
+      "Duration": 51.278,
+      "DateCreated": "2015-06-28T20:56:21.247Z",
+      "OggUrl": "https://audio.clyp.it/iynkjk4b.ogg",
+      "Mp3Url": "https://audio.clyp.it/iynkjk4b.mp3",
+      "SecureOggUrl": "https://audio.clyp.it/s/iynkjk4b.ogg",
+      "SecureMp3Url": "https://audio.clyp.it/s/iynkjk4b.mp3"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.clyp.it/iynkjk4b"
+    },
+    {
+     "method": "GET",
+     "url": "https://clyp.it/iynkjk4b"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Clyp] iynkjk4b: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "coub",
    "name": "view page",
    "url": "http://coub.com/view/5u5n1",
