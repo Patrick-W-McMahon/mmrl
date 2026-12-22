@@ -21074,6 +21074,783 @@
    "stderr": []
   },
   {
+   "site": "medaltv",
+   "name": "clip",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}, {\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "clip formats",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[MedalTV] Extracting URL: https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+    "[MedalTV] jTBFnLKdLy15K: Downloading JSON metadata",
+    "[MedalTV] jTBFnLKdLy15K: Downloading m3u8 information",
+    "[info] Available formats for jTBFnLKdLy15K:",
+    "ID          EXT RESOLUTION FPS | FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-----------------------------------------------------------------------------",
+    "hls-2000    mp4 1280x720    60 | ~3.10MiB 2000k m3u8  | avc1.64001f mp4a.40.2",
+    "hls-5000    mp4 1920x1080   60 | ~7.75MiB 5000k m3u8  | avc1.640028 mp4a.40.2",
+    "http-source mp4 unknown        |                https | unknown     unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "www host",
+   "url": "https://www.medal.tv/games/valorant/clips/jTBFnLKdLy15K?invite=x",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}, {\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://www.medal.tv/games/valorant/clips/jTBFnLKdLy15K?invite=x\", \"original_url\": \"https://www.medal.tv/games/valorant/clips/jTBFnLKdLy15K?invite=x\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "dashed id",
+   "url": "https://medal.tv/games/valorant/clips/37rMeFpryCC-9",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/37rMeFpryCC-9",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/37rMeFpryCC-9"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"37rMeFpryCC-9\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}, {\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/37rMeFpryCC-9\", \"original_url\": \"https://medal.tv/games/valorant/clips/37rMeFpryCC-9\", \"webpage_url_basename\": \"37rMeFpryCC-9\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"37rMeFpryCC-9\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"Mornu Clutch [37rMeFpryCC-9].mp4\", \"filename\": \"Mornu Clutch [37rMeFpryCC-9].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "only http",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": null,
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "only hls",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "not a url"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "guest hls and http",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/video/privacy-protected-guest.m3u8",
+      "contentUrl": "https://cdn.medal.tv/video/privacy-protected-guest.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/video/privacy-protected-guest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000\nhttps://cdn.medal.tv/video/privacy-protected-guest/360.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K/socialVideoUrl",
+     "body": "",
+     "final_url": "https://cdn.medal.tv/social/jTBFnLKdLy15K.mp4"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/video/privacy-protected-guest.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K/socialVideoUrl"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"url\": \"https://cdn.medal.tv/social/jTBFnLKdLy15K.mp4\", \"format_id\": \"social-video\", \"ext\": \"mp4\", \"quality\": -1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"social-video - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/social/jTBFnLKdLy15K.mp4\", \"format_id\": \"social-video\", \"ext\": \"mp4\", \"quality\": -1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"social-video - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [MedalTV] Video formats are not available through API, falling back to social video URL"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "no formats in api",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": null,
+      "contentUrl": null
+     }
+    },
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K/socialVideoUrl",
+     "body": "x",
+     "final_url": "https://cdn.medal.tv/social/abc.mp4?sig=1"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K/socialVideoUrl"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"url\": \"https://cdn.medal.tv/social/abc.mp4?sig=1\", \"format_id\": \"social-video\", \"ext\": \"mp4\", \"quality\": -1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"social-video - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/social/abc.mp4?sig=1\", \"format_id\": \"social-video\", \"ext\": \"mp4\", \"quality\": -1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"social-video - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [MedalTV] Video formats are not available through API, falling back to social video URL"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "social refused",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": null,
+      "contentUrl": null
+     }
+    },
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K/socialVideoUrl",
+     "body": "no",
+     "status": 403
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K/socialVideoUrl"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [MedalTV] Video formats are not available through API, falling back to social video URL",
+    "ERROR: [MedalTV] jTBFnLKdLy15K: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "api missing",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MedalTV] jTBFnLKdLy15K: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "api not json",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "body": "<html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MedalTV] jTBFnLKdLy15K: Failed to parse JSON (caused by JSONDecodeError(\"Expecting value in '<html>': line 1 column 1 (char 0)\")); please report this issue"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "hls missing",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MedalTV] jTBFnLKdLy15K: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "odd fields",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": 5,
+      "contentDescription": null,
+      "created": "1641477620999",
+      "videoLengthSeconds": "13.5",
+      "views": null,
+      "likes": "7",
+      "comments": 3,
+      "poster": {
+       "displayName": null,
+       "userId": ""
+      },
+      "tags": "solo",
+      "thumbnailUrl": "//cdn.x/t.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}, {\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"timestamp\": 1641477620, \"like_count\": 7, \"comment_count\": 3, \"uploader_id\": \"\", \"thumbnail\": \"http://cdn.x/t.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"http://cdn.x/t.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": null, \"title\": \"MedalTV video #jTBFnLKdLy15K\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"MedalTV video #jTBFnLKdLy15K [jTBFnLKdLy15K].mp4\", \"filename\": \"MedalTV video #jTBFnLKdLy15K [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "no poster",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": null,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": null,
+      "tags": [],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}, {\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "medaltv",
+   "name": "bare content",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": null, \"title\": \"MedalTV video #jTBFnLKdLy15K\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"MedalTV video #jTBFnLKdLy15K [jTBFnLKdLy15K].mp4\", \"filename\": \"MedalTV video #jTBFnLKdLy15K [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "medaltv",
+   "name": "http source pick",
+   "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
+   "responses": [
+    {
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K",
+     "json": {
+      "contentId": "cid123",
+      "contentTitle": "Mornu Clutch",
+      "contentDescription": "gg",
+      "created": 1641477620500,
+      "videoLengthSeconds": 13,
+      "views": 4400,
+      "likes": 52,
+      "comments": 3,
+      "poster": {
+       "displayName": "Mornu",
+       "userId": "9541418"
+      },
+      "tags": [
+       "valorant",
+       "clutch",
+       3,
+       null
+      ],
+      "thumbnailUrl": "https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg",
+      "contentUrlHls": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+      "contentUrl": "https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4"
+     }
+    },
+    {
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",FRAME-RATE=60.000\n720p.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS=\"avc1.640028,mp4a.40.2\",FRAME-RATE=60.000\n1080p.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "-f",
+    "http-source"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://medal.tv/api/content/jTBFnLKdLy15K"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jTBFnLKdLy15K\", \"formats\": [{\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/720p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}, {\"format_id\": \"hls-5000\", \"format_index\": null, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/1080p.m3u8\", \"manifest_url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K/master.m3u8\", \"tbr\": 5000.0, \"ext\": \"mp4\", \"fps\": 60.0, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"vcodec\": \"avc1.640028\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-5000 - 1920x1080\"}, {\"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\"}], \"title\": \"Mornu Clutch\", \"description\": \"gg\", \"timestamp\": 1641477620, \"duration\": 13, \"view_count\": 4400, \"like_count\": 52, \"comment_count\": 3, \"uploader\": \"Mornu\", \"uploader_id\": \"9541418\", \"uploader_url\": \"https://medal.tv/users/9541418\", \"tags\": [\"valorant\", \"clutch\"], \"thumbnail\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"webpage_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"original_url\": \"https://medal.tv/games/valorant/clips/jTBFnLKdLy15K\", \"webpage_url_basename\": \"jTBFnLKdLy15K\", \"webpage_url_domain\": \"medal.tv\", \"extractor\": \"MedalTV\", \"extractor_key\": \"MedalTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn.medal.tv/thumb/jTBFnLKdLy15K.jpg\", \"id\": \"0\"}], \"display_id\": \"jTBFnLKdLy15K\", \"fulltitle\": \"Mornu Clutch\", \"duration_string\": \"13\", \"upload_date\": \"20220106\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.medal.tv/source/jTBFnLKdLy15K-1080p.mp4\", \"format_id\": \"http-source\", \"ext\": \"mp4\", \"quality\": 1, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-source - unknown\", \"_filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"filename\": \"Mornu Clutch [jTBFnLKdLy15K].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
    "site": "peertube",
    "name": "video",
    "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",

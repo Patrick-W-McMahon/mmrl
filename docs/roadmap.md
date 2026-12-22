@@ -784,6 +784,11 @@ Known differences from yt-dlp:
 - Format selection: a merged pick whose one video stream has no size now shows `resolution` "unknown", as yt-dlp's `format_resolution` gives it.
 - Checked by replay against yt-dlp 2026.12.12 on 23 cases. All 911 site cases match.
 
+#### 9za. Medal (done)
+
+- `adapters/medaltv.lua`, following yt-dlp's medaltv.py: game clips from `medal.tv/games/<game>/clips/<id>` links, read from Medal's content API. The HLS stream and the source file are formats, the source ranked first; links to Medal's guest placeholder are left out. With no formats left, the clip's social video link is used instead, with yt-dlp's warning.
+- Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 927 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
