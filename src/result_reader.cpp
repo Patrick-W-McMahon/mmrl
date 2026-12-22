@@ -40,6 +40,7 @@ enum class Kind {
     LongText,  /* Newlines allowed, at most 64 KiB. */
     Id,        /* One line, at most 256 bytes. */
     Url,       /* Absolute http(s) URL. */
+    LinkUrl,   /* The same, or "", which yt-dlp's format_field gives for a missing uploader or channel. */
     ThumbUrl,  /* The same, after yt-dlp's sanitize_url, as yt-dlp treats a thumbnail. */
     SortFields, /* yt-dlp's _format_sort_fields: -S items the formats are sorted by after the user's. */
     Date,      /* YYYYMMDD. */
@@ -74,10 +75,10 @@ const FieldSpec kMetadata[] = {
     {"description", Kind::LongText},
     {"uploader", Kind::Text},
     {"uploader_id", Kind::Text},
-    {"uploader_url", Kind::Url},
+    {"uploader_url", Kind::LinkUrl},
     {"channel", Kind::Text},
     {"channel_id", Kind::Text},
-    {"channel_url", Kind::Url},
+    {"channel_url", Kind::LinkUrl},
     {"channel_follower_count", Kind::Count},
     {"channel_is_verified", Kind::Flag},
     {"creator", Kind::Text},
@@ -560,9 +561,11 @@ Value read_metadata_value(lua_State *L, const FieldSpec &spec, const std::string
             }
             return Value::string(std::move(s));
         }
-        case Kind::Url: {
+        case Kind::Url:
+        case Kind::LinkUrl: {
             /* Kept as written, as yt-dlp keeps "https://x.bandcamp.com" without adding a slash. */
             std::string s = expect_string(L, path);
+            if (s.empty() && spec.kind == Kind::LinkUrl) return Value::string(std::move(s));
             if (!parse_media_url(s)) bad(L, path, "must be an absolute http(s), file: or data: URL");
             return Value::string(std::move(s));
         }

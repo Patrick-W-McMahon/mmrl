@@ -81,6 +81,10 @@ std::optional<SearchTarget> parse_search(const mmrl_instance &instance, const st
     }
     if (head == "http" || head == "https" || head == "file" || head == "data") return std::nullopt;
     if (target.compare(colon + 1, 2, "//") == 0) return std::nullopt; /* A URL with another scheme. */
+    /* An app link an adapter claims, such as "tco:<code>", is no search. */
+    for (const auto &adapter : instance.adapters) {
+        if (adapter->claims_scheme(head)) return std::nullopt;
+    }
 
     for (const auto &adapter : instance.adapters) {
         const std::string &prefix = adapter->search_prefix();

@@ -732,6 +732,21 @@ Known differences from yt-dlp:
 
 - An `instagram://` link that is not a media link is refused as an unsupported URL. yt-dlp hands it to its generic extractor, which fails to download it.
 
+#### 9z5. X (Twitter) posts (done)
+
+- Posts on twitter.com, x.com, mobile.twitter.com and X's onion address, as yt-dlp's TwitterIE reads them (`adapters/twitter.lua`): from X's GraphQL API with a guest token, or as the signed-in account when the cookies carry `auth_token`. `--extractor-args twitter:api=legacy` uses X's older API and `api=syndication` the embed service, and a rate-limited API falls back to the embed service, as in yt-dlp.
+- A post's videos and those of the post it quotes, retweets, posts behind a visibility notice, and video cards (player, summary, unified, amplify and promo cards, read from their VMAP files). A post with more than one video is a playlist, and `/video/<n>` picks one unless `--yes-playlist` is given. A post with no video hands its first link on, as yt-dlp does.
+- X's own messages come through as yt-dlp words them: removed and protected posts, posts that need an adult account, API errors, and a missing guest token.
+- The "twitter:shortener" variant follows t.co links (`https://t.co/<code>` and `tco:<code>`), skipping X's unsafe-link warning page.
+- Fixes found on the way: format sorting now uses yt-dlp's current protocol order (`mms` and `rtsp` are no longer ranked), `uploader_url` and `channel_url` may be empty as yt-dlp's `format_field` leaves them, and a scheme an adapter claims, such as `tco:`, is no longer read as a search prefix.
+- Checked by replay against yt-dlp 2026.12.12 on 60 cases (`tests/fixtures/sites/twitter.json`). All 774 site cases match.
+
+Known differences from yt-dlp:
+
+- VMAP files are read with patterns, not a full XML parser.
+- Broadcast and Spaces cards hand their links to TwitterBroadcast and TwitterSpaces, which mmrl does not have yet, so those links end at generic discovery.
+- TikTok waits: yt-dlp's TikTok code solves a bot challenge and sends headers meant to get past the site's blocking, which mmrl does not do.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

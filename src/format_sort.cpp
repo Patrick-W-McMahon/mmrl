@@ -190,7 +190,7 @@ const std::map<std::string, Setting> &base_settings() {
                                "dts", "", nullptr, "none"});
         m["hdr"] = ordered("dynamic_range", true, {"dv", "(hdr)?12", "(hdr)?10\\+", "(hdr)?10", "hlg", "", "sdr", nullptr});
         m["proto"] = ordered("protocol", true,
-                             {"(ht|f)tps", "(ht|f)tp$", "m3u8.*", ".*dash", "websocket_frag", "rtmpe?", "", "mms|rtsp", "ws|websocket", "f4"});
+                             {"(ht|f)tps", "(ht|f)tp$", "m3u8.*", ".*dash", "websocket_frag", "rtmpe?", "", "ws|websocket", "f4"});
         m["vext"] = ordered("video_ext", false, {"mp4", "mov", "webm", "flv", "", "none"}, {"webm", "mp4", "mov", "flv", "", "none"});
         m["aext"] = ordered("audio_ext", true, {"m4a", "aac", "mp3", "ogg", "opus", "web[am]", "", "none"},
                             {"ogg", "opus", "web[am]", "mp3", "m4a", "aac", "", "none"});

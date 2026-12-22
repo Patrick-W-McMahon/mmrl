@@ -103,7 +103,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 | `title`, `alt_title` | Text, at most 4096 bytes |
 | `description` | Text with line breaks, at most 64 KiB |
 | `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `season`, `episode`, `episode_id`, `season_id`, `track`, `track_id`, `artist`, `album`, `album_artist`, `album_type`, `composer`, `genre` | Text, at most 1024 bytes |
-| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL, kept as written. MMRL sets `webpage_url` to the page URL when the adapter leaves it out, and keeps the adapter's own one, as yt-dlp does. A `thumbnail` of `""` is kept as it is and adds no thumbnail. A `thumbnail` (and a thumbnail's or a format's `url`) goes through yt-dlp's `sanitize_url` first, so `//host/...` takes `http:`. |
+| `uploader_url`, `channel_url`, `thumbnail`, `webpage_url` | Absolute http(s) URL, kept as written. MMRL sets `webpage_url` to the page URL when the adapter leaves it out, and keeps the adapter's own one, as yt-dlp does. A `thumbnail` of `""` is kept as it is and adds no thumbnail. An `uploader_url` or `channel_url` of `""` is kept too, as yt-dlp's `format_field` gives it for a post with no uploader. A `thumbnail` (and a thumbnail's or a format's `url`) goes through yt-dlp's `sanitize_url` first, so `//host/...` takes `http:`. |
 | `language` | Language tag such as `"en"` or `"pt-BR"` |
 | `timestamp`, `release_timestamp`, `modified_timestamp` | Seconds since 1970-01-01 UTC, whole or not, as the site gives them. MMRL fills in `upload_date`, `release_date` and `modified_date` from them. |
 | `upload_date`, `release_date`, `modified_date` | `"YYYYMMDD"` |
