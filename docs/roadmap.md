@@ -840,6 +840,11 @@ Known differences from yt-dlp:
 - `adapters/hypem.lua`, following yt-dlp's hypem.py: tracks from `hypem.com/track/<id>` links, read from the track list in the page and the site's source API, with the artist, length and posting time.
 - Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 1051 site cases match.
 
+#### 9zk. Megaphone (done)
+
+- `adapters/megaphone.lua`, following yt-dlp's megaphone.py: podcast episodes from `player.megaphone.fm/<id>` players, read from the player's page, with the show as the creator, the picture and the length. A player embedded in another page is found by generic discovery's iframe search rather than yt-dlp's embed pattern.
+- Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1065 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
