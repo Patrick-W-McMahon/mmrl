@@ -1,0 +1,613 @@
+{
+ "cases": [
+  {
+   "name": "shared file",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "shared file formats",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "shared file subtitles",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "--list-subs"
+   ]
+  },
+  {
+   "name": "original only",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "-f",
+    "original"
+   ]
+  },
+  {
+   "name": "no file name",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no file name original",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"YW5vbnltb3VzOglhbm9ueW1vdXM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no downloads",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyClJodHRwczovL3ByZXZpZXdzLmRyb3Bib3h1c2VyY29udGVudC5jb20vcC9obHNfbWFzdGVyX3BsYXlsaXN0L0FBYmMxMjMvbWFzdGVyLm0zdTgDCBIaaHR0cHM6Ly93d3cuZHJvcGJveC5jb20vdGVtcF90aHVtYl9mcm9tX3Rva2VuL3MvbmVsaXJmc3hubWNmYmZoP3ByZXNlcnZlX3RyYW5zcGFyZW5jeT1GYWxzZSZzaXplPTEyMDB4MTIwMAM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no thumbnail",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgS\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1200000,RESOLUTION=854x480\n480/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no formats",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"bm90aGluZyBoZXJl\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no prefetch at all",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><body>Dropbox</body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "binary around link",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91c//+wyjiggpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "anonymous in later part",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyClJodHRwczovL3ByZXZpZXdzLmRyb3Bib3h1c2VyY29udGVudC5jb20vcC9obHNfbWFzdGVyX3BsYXlsaXN0L0FBYmMxMjMvbWFzdGVyLm0zdTgDCBIaaHR0cHM6Ly93d3cuZHJvcGJveC5jb20vdGVtcF90aHVtYl9mcm9tX3Rva2VuL3MvbmVsaXJmc3hubWNmYmZoP3ByZXNlcnZlX3RyYW5zcGFyZW5jeT1GYWxzZSZzaXplPTEyMDB4MTIwMAM=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"eCBhbm9ueW1vdXM6CWFub255bW91cyB5\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "anonymous in earlier part",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"eCBhbm9ueW1vdXM6CWFub255bW91cyB5\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyClJodHRwczovL3ByZXZpZXdzLmRyb3Bib3h1c2VyY29udGVudC5jb20vcC9obHNfbWFzdGVyX3BsYXlsaXN0L0FBYmMxMjMvbWFzdGVyLm0zdTgDCBIaaHR0cHM6Ly93d3cuZHJvcGJveC5jb20vdGVtcF90aHVtYl9mcm9tX3Rva2VuL3MvbmVsaXJmc3hubWNmYmZoP3ByZXNlcnZlX3RyYW5zcGFyZW5jeT1GYWxzZSZzaXplPTEyMDB4MTIwMAM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "two streams",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9aWno5OTkvbWFzdGVyLm0zdTgDCBI=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/ZZz999/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1200000,RESOLUTION=854x480\n480/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "scl file",
+   "url": "https://www.dropbox.com/scl/fi/r2kd2skcy5ylbbta5y1pz/DJI_0003.MP4?dl=0&rlkey=wcdgqangn7t3lnmmv6li9mu9h",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/scl/fi/r2kd2skcy5ylbbta5y1pz/DJI_0003.MP4?dl=0&rlkey=wcdgqangn7t3lnmmv6li9mu9h",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "embed file",
+   "url": "https://www.dropbox.com/e/scl/fi/r2kd2skcy5ylbbta5y1pz/DJI_0003.MP4?dl=0&rlkey=wcdgqangn7t3lnmmv6li9mu9h",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/e/scl/fi/r2kd2skcy5ylbbta5y1pz/DJI_0003.MP4?dl=0&rlkey=wcdgqangn7t3lnmmv6li9mu9h",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"YW5vbnltb3VzOglhbm9ueW1vdXM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "folder file",
+   "url": "https://www.dropbox.com/scl/fo/zjfqse5txqfd7twa8iewj/AOfZzSYWUSKle2HD7XF7kzQ/A-BEAT%20C.mp4?rlkey=6tg3jkp4tv6a5vt58a6dag0mm&dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/scl/fo/zjfqse5txqfd7twa8iewj/AOfZzSYWUSKle2HD7XF7kzQ/A-BEAT%20C.mp4?rlkey=6tg3jkp4tv6a5vt58a6dag0mm&dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "shared folder preview",
+   "url": "https://www.dropbox.com/sh/2mgpiuq7kv8nqdf/AABy-fW4dkydT4GmWi2mdOUDa?dl=0&preview=Drone+Shot.mp4",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/sh/2mgpiuq7kv8nqdf/AABy-fW4dkydT4GmWi2mdOUDa?dl=0&preview=Drone+Shot.mp4",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "dots in name",
+   "url": "https://dropbox.com/s/abc123def/my.holiday.clip.mov",
+   "responses": [
+    {
+     "url": "https://dropbox.com/s/abc123def/my.holiday.clip.mov",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"YW5vbnltb3VzOglhbm9ueW1vdXM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "dot file",
+   "url": "https://www.dropbox.com/s/abc123def/.hidden",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/abc123def/.hidden",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"YW5vbnltb3VzOglhbm9ueW1vdXM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "encoded slash",
+   "url": "https://www.dropbox.com/s/abc123def/a%2Fb%20c.webm?dl=1#frag",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/abc123def/a%2Fb%20c.webm?dl=1",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"YW5vbnltb3VzOglhbm9ueW1vdXM=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "page missing",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": []
+  },
+  {
+   "name": "page error",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "gone",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "status": 500
+    }
+   ]
+  },
+  {
+   "name": "stream missing",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "password needed",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"Zmlyc3Q=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"eAovc20vcGFzc3dvcmQ/Y29udGVudF9pZD1BYkMuZCtlPWYvZy1oJmNvbnQ9MQo=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "t=tok123; Domain=.dropbox.com; Path=/"
+     }
+    }
+   ]
+  },
+  {
+   "name": "password",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"Zmlyc3Q=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"eAovc20vcGFzc3dvcmQ/Y29udGVudF9pZD1BYkMuZCtlPWYvZy1oJmNvbnQ9MQo=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "t=tok123; Domain=.dropbox.com; Path=/"
+     },
+     "once": true
+    },
+    {
+     "url": "https://www.dropbox.com/sm/auth",
+     "method": "POST",
+     "json": {
+      "status": "authed"
+     },
+     "request_body": "is_xhr=true&t=tok123&content_id=AbC.d%2Be%3Df%2Fg-h&password=hunter2&url=%2Fs%2Fnelirfsxnmcfbfh%2Fyoutube-dl%2520test%2520video%2520%2527%25C3%25A4%2522BaW_jenozKc.mp4%3Fdl%3D0"
+    },
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ]
+  },
+  {
+   "name": "password wrong",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"Zmlyc3Q=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"eAovc20vcGFzc3dvcmQ/Y29udGVudF9pZD1BYkMuZCtlPWYvZy1oJmNvbnQ9MQo=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "t=tok123; Domain=.dropbox.com; Path=/"
+     },
+     "once": true
+    },
+    {
+     "url": "https://www.dropbox.com/sm/auth",
+     "method": "POST",
+     "json": {
+      "status": "error"
+     },
+     "request_body": "is_xhr=true&t=tok123&content_id=AbC.d%2Be%3Df%2Fg-h&password=hunter2&url=%2Fs%2Fnelirfsxnmcfbfh%2Fyoutube-dl%2520test%2520video%2520%2527%25C3%25A4%2522BaW_jenozKc.mp4%3Fdl%3D0"
+    },
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ]
+  },
+  {
+   "name": "password auth refused",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"Zmlyc3Q=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"eAovc20vcGFzc3dvcmQ/Y29udGVudF9pZD1BYkMuZCtlPWYvZy1oJmNvbnQ9MQo=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "t=tok123; Domain=.dropbox.com; Path=/"
+     },
+     "once": true
+    },
+    {
+     "url": "https://www.dropbox.com/sm/auth",
+     "method": "POST",
+     "json": {
+      "status": "authed"
+     },
+     "request_body": "is_xhr=true&t=tok123&content_id=AbC.d%2Be%3Df%2Fg-h&password=hunter2&url=%2Fs%2Fnelirfsxnmcfbfh%2Fyoutube-dl%2520test%2520video%2520%2527%25C3%25A4%2522BaW_jenozKc.mp4%3Fdl%3D0",
+     "status": 403
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ]
+  },
+  {
+   "name": "password page without id",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"eCAvc20vcGFzc3dvcmQgbm90aGluZw==\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "t=tok123; Domain=.dropbox.com; Path=/"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ]
+  },
+  {
+   "name": "password cookie from file",
+   "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+   "responses": [
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"Zmlyc3Q=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"eAovc20vcGFzc3dvcmQ/Y29udGVudF9pZD1BYkMuZCtlPWYvZy1oJmNvbnQ9MQo=\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "once": true
+    },
+    {
+     "url": "https://www.dropbox.com/sm/auth",
+     "method": "POST",
+     "json": {
+      "status": "authed"
+     },
+     "request_body": "is_xhr=true&t=tok123&content_id=AbC.d%2Be%3Df%2Fg-h&password=hunter2&url=%2Fs%2Fnelirfsxnmcfbfh%2Fyoutube-dl%2520test%2520video%2520%2527%25C3%25A4%2522BaW_jenozKc.mp4%3Fdl%3D0"
+    },
+    {
+     "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+     "body": "<html><head><script>\nwindow.registerStreamedPrefetch(\"a2V5MA==\", \"b3RoZXIgc3R1ZmY=\");\nwindow.registerStreamedPrefetch(\"a2V5MQ==\", \"CAESC2ZpbGVfdmlld2VyGhNhbm9ueW1vdXM6CWFub255bW91cwpSaHR0cHM6Ly9wcmV2aWV3cy5kcm9wYm94dXNlcmNvbnRlbnQuY29tL3AvaGxzX21hc3Rlcl9wbGF5bGlzdC9BQWJjMTIzL21hc3Rlci5tM3U4AwgSGmh0dHBzOi8vd3d3LmRyb3Bib3guY29tL3RlbXBfdGh1bWJfZnJvbV90b2tlbi9zL25lbGlyZnN4bm1jZmJmaD9wcmVzZXJ2ZV90cmFuc3BhcmVuY3k9RmFsc2Umc2l6ZT0xMjAweDEyMDAD\");\n</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "url": "https://previews.dropboxusercontent.com/p/hls_master_playlist/AAbc123/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720/index.m3u8\n",
+     "headers": {
+      "Content-Type": "application/vnd.apple.mpegurl"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--video-password",
+    "hunter2"
+   ],
+   "cookies": "# Netscape HTTP Cookie File\n.dropbox.com\tTRUE\t/\tTRUE\t0\tt\ttok123\n"
+  }
+ ]
+}

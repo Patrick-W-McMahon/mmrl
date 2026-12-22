@@ -772,6 +772,12 @@ Known differences from yt-dlp:
 - Checked by replay against yt-dlp 2026.12.12 on 36 cases. All 858 site cases match.
 - yt-dlp also finds Wistia players embedded in other pages. That waits for generic discovery to reach yt-dlp's.
 
+#### 9z8. Dropbox (done)
+
+- `adapters/dropbox.lua`, following yt-dlp's dropbox.py: shared files (`/s/`, `/scl/fi/`, `/e/scl/fi/`) and files in shared folders (`/sh/`, `/scl/fo/`). The page's base64 data blobs are read last first, as yt-dlp reads them, for the HLS stream, its subtitles and its thumbnail. When the file may be downloaded, the original becomes the `original` format (`?dl=1`), ranked first. The title is the file name without its extension.
+- A password-protected file takes `--video-password`: the password goes to Dropbox's form with the `t` cookie the page set, and the page is read again.
+- Checked by replay against yt-dlp 2026.12.12 on 30 cases. All 888 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
