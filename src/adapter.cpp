@@ -1679,6 +1679,10 @@ int host_age_limit(lua_State *L) {
 /* mmrl.time() -> seconds since 1970-01-01 UTC, as Python's time.time(). */
 int host_time(lua_State *L) {
     using namespace std::chrono;
+    if (const DiscoverContext *ctx = runtime_of(L)->context; ctx && ctx->clock) {
+        lua_pushnumber(L, ctx->clock(ctx->clock_user_data));
+        return 1;
+    }
     lua_pushnumber(L, duration<double>(system_clock::now().time_since_epoch()).count());
     return 1;
 }

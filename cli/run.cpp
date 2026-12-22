@@ -781,6 +781,10 @@ bool Runner::create_instance() {
     config.fetch_user_data = ctx_.fetch_user_data;
     config.disable_builtin_transport = ctx_.disable_builtin_transport ? 1 : 0;
     config.disable_generic = ctx_.disable_generic ? 1 : 0;
+    if (ctx_.io.clock) {
+        config.clock = [](void *self) { return static_cast<const Runner *>(self)->clock_now(); };
+        config.clock_user_data = this;
+    }
     /* YoutubeDL.__init__: HTTPHeaderDict(std_headers, params['http_headers']). yt-dlp picks a recent Chrome
        at random for its User-Agent; MMRL names one. */
     std::vector<std::pair<std::string, std::string>> headers = {
@@ -1409,13 +1413,42 @@ std::string Runner::evaluate(const std::string &tmpl, const Value &info) {
     return evaluate_template(tmpl, info, o);
 }
 
+namespace {
+
+/* process_video_result lists no "formats" for a video that is its own one format, in a playlist's
+   entries too. True when it changed something. */
+bool drop_single_formats(Value &info) {
+    if (!info.is_object()) return false;
+    bool changed = false;
+    if (const Value *single = info.find("__single_format"); single && single->is_bool() && single->as_bool()) {
+        info.erase("formats");
+        info.erase("__single_format");
+        changed = true;
+    }
+    if (Value *entries = info.find("entries"); entries && entries->is_array()) {
+        for (Value &entry : entries->items()) changed = drop_single_formats(entry) || changed;
+    }
+    return changed;
+}
+
+bool has_single_formats(const Value &info) {
+    if (!info.is_object()) return false;
+    if (info.find("__single_format")) return true;
+    if (const Value *entries = info.find("entries"); entries && entries->is_array()) {
+        for (const Value &entry : entries->items()) {
+            if (has_single_formats(entry)) return true;
+        }
+    }
+    return false;
+}
+
+} // namespace
+
 Value Runner::sanitize(const Value &info) const {
     long long epoch = ctx_.io.now ? ctx_.io.now() : static_cast<long long>(std::time(nullptr));
-    if (const Value *single = info.find("__single_format"); single && single->is_bool() && single->as_bool()) {
-        /* process_video_result lists no "formats" for a video that is its own one format. */
+    if (has_single_formats(info)) {
         Value copy = info;
-        copy.erase("formats");
-        copy.erase("__single_format");
+        drop_single_formats(copy);
         return sanitize_info(std::move(copy), false, epoch, mmrl_version());
     }
     return sanitize_info(info, false, epoch, mmrl_version());
@@ -2629,7 +2662,7 @@ std::optional<Value> Runner::process_video_result(const mmrl_result &extracted, 
                    info" takes them all out of the download. */
                 Value kept = Value::object();
                 for (const auto &[key, v] : item.members()) {
-                    const Value *top = final_info.find(key);
+                    const Value *top = key == "__write_download_archive" ? nullptr : final_info.find(key);
                     std::string a, b;
                     if (top) write_json(*top, a);
                     write_json(v, b);

@@ -218,6 +218,8 @@ struct DiscoverContext {
     bool want_subtitles = false;           /* yt-dlp's writesubtitles or listsubtitles, for mmrl.want_subtitles. */
     bool no_check_formats = false;         /* yt-dlp's check_formats False, for mmrl.check_formats. */
     bool live_from_start = false;          /* yt-dlp's live_from_start, for mmrl.live_from_start. */
+    double (*clock)(void *) = nullptr;     /* mmrl_config's clock, for mmrl.time; NULL: the system clock. */
+    void *clock_user_data = nullptr;
     std::optional<int> age_limit;          /* yt-dlp's age_limit, for mmrl.age_limit. */
     std::shared_ptr<const Value> extractor_args; /* yt-dlp's extractor_args, for mmrl.configuration_arg. */
     int extractor_retries = 3;                   /* yt-dlp's extractor_retries; negative: no limit. */
@@ -487,6 +489,8 @@ struct mmrl_instance {
     bool want_subtitles = false;
     bool no_check_formats = false;
     bool live_from_start = false;
+    double (*clock)(void *) = nullptr;
+    void *clock_user_data = nullptr;
     std::optional<int> age_limit;
     std::shared_ptr<const mmrl::Value> extractor_args;
     int extractor_retries = 3;

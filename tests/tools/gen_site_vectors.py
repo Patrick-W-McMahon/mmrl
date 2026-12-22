@@ -90,6 +90,9 @@ class _FixedNow(_dt.datetime):
         return _dt.datetime.fromtimestamp(1700000000, _dt.timezone.utc).replace(tzinfo=None)
 _ydl_module.dt = _types.SimpleNamespace(**{k: getattr(_dt, k) for k in dir(_dt) if not k.startswith('__')})
 _ydl_module.dt.datetime = _FixedNow
+# Audiomack's API addresses carry time.time(); mmrl.time() reads the same clock in site_test.cpp.
+import yt_dlp.extractor.audiomack as _audiomack
+_audiomack.time = _types.SimpleNamespace(time=lambda: 1700000000.0)
 code = 0
 try:
     cache = ['--cache-dir', case['__cache_dir']] if '__cache_dir' in case else []

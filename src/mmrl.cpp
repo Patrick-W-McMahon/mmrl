@@ -130,6 +130,8 @@ mmrl::DiscoverContext make_context(const mmrl_instance &instance) {
     context.want_subtitles = instance.want_subtitles;
     context.no_check_formats = instance.no_check_formats;
     context.live_from_start = instance.live_from_start;
+    context.clock = instance.clock;
+    context.clock_user_data = instance.clock_user_data;
     context.age_limit = instance.age_limit;
     context.extractor_args = instance.extractor_args;
     context.extractor_retries = instance.extractor_retries;
@@ -268,6 +270,8 @@ mmrl_status mmrl_create(const mmrl_config *config, mmrl_instance **out_instance)
         instance->want_subtitles = config->want_subtitles != 0;
         instance->no_check_formats = config->no_check_formats != 0;
         instance->live_from_start = config->live_from_start != 0;
+        instance->clock = config->clock;
+        instance->clock_user_data = config->clock_user_data;
         if (config->age_limit >= 0) instance->age_limit = config->age_limit;
         if (config->extractor_args) {
             /* {"ie_key": {"name": ["value", ...]}}, as yt-dlp keeps --extractor-args. */

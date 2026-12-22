@@ -310,6 +310,7 @@ int main() {
             ctx.io.out_tty = false;
             ctx.io.sleep = [](double) {};
             ctx.io.now = [] { return 1700000000LL; };
+            ctx.io.clock = [] { return 1700000000.0; };
             status = cli::run_downloads(r, ctx);
         } catch (const std::exception &e) {
             ++failures;

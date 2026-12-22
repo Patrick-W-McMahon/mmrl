@@ -817,6 +817,14 @@ Known differences from yt-dlp:
 - An adapter can now give a video that is its own one format, with `single_format = true`, as a yt-dlp extractor that returns `url` on the video. The command line then prints it as yt-dlp does, with no `formats` list.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 996 site cases match.
 
+#### 9zg. Audiomack (done)
+
+- `adapters/audiomack.lua` and `adapters/audiomack-album.lua`, following yt-dlp's audiomack.py: songs from `audiomack.com/song/...` and `audiomack.com/<artist>/song/...` links, and albums from the same kinds of `album` links, read from Audiomack's API one song at a time. A song that only wraps a SoundCloud track goes to the SoundCloud adapter.
+- In the C API (ABI 34): `clock` in `mmrl_config` sets the time `mmrl.time()` gives adapters. The command line passes its own clock, so the replay tests can fix the time that Audiomack's API addresses carry.
+- Playlist entries that are their own one format now print as yt-dlp prints them with `-J`, with no `formats` list.
+- Two limits remain: mmrl gives an album with no songs an id from its address where yt-dlp gives none, and refuses a song with an empty id where yt-dlp reports that one song and goes on. Both only happen when the API answers oddly.
+- Checked by replay against yt-dlp 2026.12.12 on 20 cases. All 1016 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

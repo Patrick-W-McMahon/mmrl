@@ -408,7 +408,7 @@ yt-dlp's extractors lean on a set of helpers from `InfoExtractor` and `yt_dlp.ut
 | `mmrl.format_field(obj, field, template [, options])` | `format_field`: `field` is a key, or a list of keys or key paths tried in turn. `template` takes `%s`, `%d` and `%%`. `options` takes `ignore`, `default` and `func`. |
 | `mmrl.strftime_or_none(timestamp [, format [, default]])` | `strftime_or_none`: a timestamp, or a `"YYYYMMDD"` date, written with `format` (`"%Y%m%d"`), in UTC. |
 | `mmrl.local_strftime(timestamp, format)` | A timestamp in the local time zone, written with `format`, as Python's `datetime.fromtimestamp(timestamp, UTC).astimezone().strftime(format)`; `nil` for a time the system cannot write. |
-| `mmrl.time()` | Python's `time.time()`: seconds since 1970, with a fraction. |
+| `mmrl.time()` | Python's `time.time()`: seconds since 1970, with a fraction. A host can set the clock with `clock` in `mmrl_config` (ABI 34), such as a fixed time for tests. |
 | `mmrl.merge_dicts(a, b, ...)` | `merge_dicts`: for each key, the first value that is not `nil` or `mmrl.null`; an empty text gives way to a later text. |
 | `mmrl.qualities(ids)` | `qualities`: a function that gives the place of a quality name in `ids`, or -1 for one not there. |
 | `mmrl.smuggle_url(url, data)`, `mmrl.unsmuggle_url(url [, default])` | `smuggle_url` and `unsmuggle_url`: data carried in a URL's `#__youtubedl_smuggle=` fragment. `unsmuggle_url` gives the URL and the data, or `default` when there is none. |

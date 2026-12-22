@@ -1,0 +1,424 @@
+{
+ "cases": [
+  {
+   "name": "song",
+   "url": "http://www.audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "id": 310086,
+      "artist": "Roosh Williams",
+      "title": "Extraordinary",
+      "url": "https://music.audiomack.com/streaming/roosh-williams/extraordinary.mp3?Expires=1&Signature=x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "song json",
+   "url": "http://www.audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "id": 310086,
+      "artist": "Roosh Williams",
+      "title": "Extraordinary",
+      "url": "https://music.audiomack.com/streaming/roosh-williams/extraordinary.mp3?Expires=1&Signature=x"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "song formats",
+   "url": "http://www.audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "id": 310086,
+      "artist": "Roosh Williams",
+      "title": "Extraordinary",
+      "url": "https://music.audiomack.com/streaming/roosh-williams/extraordinary.mp3?Expires=1&Signature=x"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "song new url",
+   "url": "https://audiomack.com/roosh-williams/song/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "id": 310086,
+      "artist": "Roosh Williams",
+      "title": "Extraordinary",
+      "url": "https://music.audiomack.com/streaming/roosh-williams/extraordinary.mp3?Expires=1&Signature=x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "song no id",
+   "url": "https://audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "artist": "Roosh Williams",
+      "title": "Extraordinary",
+      "url": "https://music.audiomack.com/a/b.m4a"
+     }
+    }
+   ]
+  },
+  {
+   "name": "song no title",
+   "url": "https://audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "id": "9",
+      "url": "https://music.audiomack.com/a/b.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "song soundcloud",
+   "url": "https://audiomack.com/song/hip-hop-daily/black-mamba-freestyle",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/hip-hop-daily/black-mamba-freestyle?extended=1&_=1700000000",
+     "json": {
+      "url": "https://soundcloud.com/ilovemakonnen/black-mamba-freestyle"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--flat-playlist"
+   ]
+  },
+  {
+   "name": "song error",
+   "url": "https://audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "error": "Song not found",
+      "url": "https://music.audiomack.com/a/b.mp3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "song empty url",
+   "url": "https://audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "url": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "song no url",
+   "url": "https://audiomack.com/song/roosh-williams/extraordinary",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/song/roosh-williams/extraordinary?extended=1&_=1700000000",
+     "json": {
+      "id": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "song missing",
+   "url": "https://audiomack.com/song/roosh-williams/extraordinary",
+   "responses": []
+  },
+  {
+   "name": "album",
+   "url": "http://www.audiomack.com/album/flytunezcom/tha-tour-part-2-mixtape",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/0?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812252,
+      "artist": "Flytunez",
+      "title": "Track 1",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-1.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/1?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812253,
+      "artist": "Flytunez",
+      "title": "Track 2",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-2.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/2?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812254,
+      "artist": "Flytunez",
+      "title": "Track 3",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-3.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/3?extended=1&_=1700000000",
+     "json": {
+      "url": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "album json",
+   "url": "http://www.audiomack.com/album/flytunezcom/tha-tour-part-2-mixtape",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/0?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812252,
+      "artist": "Flytunez",
+      "title": "Track 1",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-1.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/1?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812253,
+      "artist": "Flytunez",
+      "title": "Track 2",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-2.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/2?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812254,
+      "artist": "Flytunez",
+      "title": "Track 3",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-3.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/3?extended=1&_=1700000000",
+     "json": {
+      "url": ""
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "album flat",
+   "url": "http://www.audiomack.com/album/flytunezcom/tha-tour-part-2-mixtape",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/0?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812252,
+      "artist": "Flytunez",
+      "title": "Track 1",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-1.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/1?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812253,
+      "artist": "Flytunez",
+      "title": "Track 2",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-2.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/2?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812254,
+      "artist": "Flytunez",
+      "title": "Track 3",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-3.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/3?extended=1&_=1700000000",
+     "json": {
+      "url": ""
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ]
+  },
+  {
+   "name": "album new url",
+   "url": "https://audiomack.com/flytunezcom/album/tha-tour-part-2-mixtape",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/0?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812252,
+      "artist": "Flytunez",
+      "title": "Track 1",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-1.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/1?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812253,
+      "artist": "Flytunez",
+      "title": "Track 2",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-2.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/2?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812254,
+      "artist": "Flytunez",
+      "title": "Track 3",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-3.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/flytunezcom/tha-tour-part-2-mixtape/3?extended=1&_=1700000000",
+     "json": {
+      "url": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "album bare",
+   "url": "https://audiomack.com/album/fakeshoredrive/ppp-pistol-p-project",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/0?extended=1&_=1700000000",
+     "json": {
+      "url": "https://music.audiomack.com/albums/x/8-real.mp3",
+      "artist": "Lil Herb"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/1?extended=1&_=1700000000",
+     "json": {
+      "url": "https://music.audiomack.com/albums/x/9-noise.m4a?Expires=2",
+      "album_id": "837572"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/2?extended=1&_=1700000000",
+     "json": {
+      "url": false
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "album empty",
+   "url": "https://audiomack.com/album/fakeshoredrive/ppp-pistol-p-project",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/0?extended=1&_=1700000000",
+     "json": {
+      "url": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "album error",
+   "url": "https://audiomack.com/album/fakeshoredrive/ppp-pistol-p-project",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/0?extended=1&_=1700000000",
+     "json": {
+      "album_id": 812251,
+      "album_title": "Tha Tour: Part 2 (Official Mixtape)",
+      "id": 812252,
+      "artist": "Flytunez",
+      "title": "Track 1",
+      "url": "https://music.audiomack.com/albums/flytunezcom/track-1.mp3?Expires=1"
+     }
+    },
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/1?extended=1&_=1700000000",
+     "json": {
+      "error": "x",
+      "url": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "album no url",
+   "url": "https://audiomack.com/album/fakeshoredrive/ppp-pistol-p-project",
+   "responses": [
+    {
+     "url": "http://www.audiomack.com/api/music/url/album/fakeshoredrive/ppp-pistol-p-project/0?extended=1&_=1700000000",
+     "json": {
+      "id": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "album missing",
+   "url": "https://audiomack.com/album/fakeshoredrive/ppp-pistol-p-project",
+   "responses": []
+  }
+ ]
+}

@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 33u
+#define MMRL_ABI_VERSION 34u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -207,6 +207,10 @@ typedef struct mmrl_config {
     int live_from_start; /* Nonzero: adapters offer a live stream's formats that download from its start, where the
                             site has them, as yt-dlp's --live-from-start. Pass MMRL_SELECT_LIVE_FROM_START to
                             mmrl_select as well. */
+    /* Added in ABI 34. */
+    double (*clock)(void *user_data); /* Optional: the time adapters read with mmrl.time(), in seconds since
+                                         1970-01-01 UTC, such as a fixed time for tests. NULL: the system clock. */
+    void *clock_user_data;
 } mmrl_config;
 
 /* Fills a config with defaults. Call it before setting fields. */
