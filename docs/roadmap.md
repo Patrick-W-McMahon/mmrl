@@ -800,6 +800,12 @@ Known differences from yt-dlp:
 - An adapter can now end as a yt-dlp extractor that returns None does, with `mmrl.returned_nothing()`. The C API gives `MMRL_ERR_NOTHING` (ABI 33), and the command line prints yt-dlp's "Extractor telegram:embed returned nothing" warning and goes on with no error.
 - Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 956 site cases match.
 
+#### 9zd. Flickr (done)
+
+- `adapters/flickr.lua`, following yt-dlp's flickr.py: videos from `flickr.com/photos/<user>/<id>` links, read from Flickr's REST API with the key the site hands its own pages. Each stream is a format, ranked as yt-dlp ranks them, and the video's uploader, counts, tags and license come with it. A photo ends with yt-dlp's "not a video" error, and an API error with Flickr's own message.
+- A tag with no text, which yt-dlp keeps as None, is left out, since mmrl's tags hold text only.
+- Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 972 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

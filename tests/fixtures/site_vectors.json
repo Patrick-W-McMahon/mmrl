@@ -15709,6 +15709,1232 @@
    "stderr": []
   },
   {
+   "site": "flickr",
+   "name": "video",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5645318632\", \"title\": \"Dark Hollow Waterfalls\", \"description\": \"Waterfalls in the Springtime.\", \"formats\": [{\"format_id\": \"360\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360 - unknown\"}, {\"format_id\": \"mobile\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile - unknown\"}, {\"format_id\": \"700\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4\", \"quality\": 4, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"700 - unknown\"}, {\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\"}], \"timestamp\": 1303528740, \"duration\": 19, \"uploader_id\": \"10922353@N03\", \"uploader\": \"Forest Wander\", \"uploader_url\": \"https://www.flickr.com/photos/forestwander-nature-pictures/\", \"comment_count\": 3, \"view_count\": 1234, \"tags\": [\"waterfall\", \"virginia\"], \"license\": \"Attribution-ShareAlike\", \"webpage_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"original_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"webpage_url_basename\": \"photostream\", \"webpage_url_domain\": \"flickr.com\", \"extractor\": \"Flickr\", \"extractor_key\": \"Flickr\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5645318632\", \"fulltitle\": \"Dark Hollow Waterfalls\", \"duration_string\": \"19\", \"upload_date\": \"20110423\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "video formats",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "[Flickr] Extracting URL: http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+    "[Flickr] 5645318632: Downloading api key",
+    "[Flickr] 5645318632: Downloading video info",
+    "[Flickr] 5645318632: Downloading streams info",
+    "[info] Available formats for 5645318632:",
+    "ID     EXT           RESOLUTION | PROTO | VCODEC  ACODEC",
+    "---------------------------------------------------------",
+    "360    mp4           unknown    | https | unknown unknown",
+    "mobile mp4           unknown    | https | unknown unknown",
+    "700    mp4           unknown    | https | unknown unknown",
+    "orig   unknown_video unknown    | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "video json",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5645318632\", \"title\": \"Dark Hollow Waterfalls\", \"description\": \"Waterfalls in the Springtime.\", \"formats\": [{\"format_id\": \"360\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360 - unknown\"}, {\"format_id\": \"mobile\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile - unknown\"}, {\"format_id\": \"700\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4\", \"quality\": 4, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"700 - unknown\"}, {\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\"}], \"timestamp\": 1303528740, \"duration\": 19, \"uploader_id\": \"10922353@N03\", \"uploader\": \"Forest Wander\", \"uploader_url\": \"https://www.flickr.com/photos/forestwander-nature-pictures/\", \"comment_count\": 3, \"view_count\": 1234, \"tags\": [\"waterfall\", \"virginia\"], \"license\": \"Attribution-ShareAlike\", \"webpage_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"original_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"webpage_url_basename\": \"photostream\", \"webpage_url_domain\": \"flickr.com\", \"extractor\": \"Flickr\", \"extractor_key\": \"Flickr\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5645318632\", \"fulltitle\": \"Dark Hollow Waterfalls\", \"duration_string\": \"19\", \"upload_date\": \"20110423\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"__write_download_archive\": false}], \"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "secure host",
+   "url": "https://secure.flickr.com/photos/10922353@N03/5645318632",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5645318632\", \"title\": \"Dark Hollow Waterfalls\", \"description\": \"Waterfalls in the Springtime.\", \"formats\": [{\"format_id\": \"360\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360 - unknown\"}, {\"format_id\": \"mobile\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile - unknown\"}, {\"format_id\": \"700\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4\", \"quality\": 4, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"700 - unknown\"}, {\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\"}], \"timestamp\": 1303528740, \"duration\": 19, \"uploader_id\": \"10922353@N03\", \"uploader\": \"Forest Wander\", \"uploader_url\": \"https://www.flickr.com/photos/forestwander-nature-pictures/\", \"comment_count\": 3, \"view_count\": 1234, \"tags\": [\"waterfall\", \"virginia\"], \"license\": \"Attribution-ShareAlike\", \"webpage_url\": \"https://secure.flickr.com/photos/10922353@N03/5645318632\", \"original_url\": \"https://secure.flickr.com/photos/10922353@N03/5645318632\", \"webpage_url_basename\": \"5645318632\", \"webpage_url_domain\": \"secure.flickr.com\", \"extractor\": \"Flickr\", \"extractor_key\": \"Flickr\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5645318632\", \"fulltitle\": \"Dark Hollow Waterfalls\", \"duration_string\": \"19\", \"upload_date\": \"20110423\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "bare host",
+   "url": "https://flickr.com/photos/some_user-1/5645318632/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5645318632\", \"title\": \"Dark Hollow Waterfalls\", \"description\": \"Waterfalls in the Springtime.\", \"formats\": [{\"format_id\": \"360\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360 - unknown\"}, {\"format_id\": \"mobile\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile - unknown\"}, {\"format_id\": \"700\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4\", \"quality\": 4, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"700 - unknown\"}, {\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\"}], \"timestamp\": 1303528740, \"duration\": 19, \"uploader_id\": \"10922353@N03\", \"uploader\": \"Forest Wander\", \"uploader_url\": \"https://www.flickr.com/photos/forestwander-nature-pictures/\", \"comment_count\": 3, \"view_count\": 1234, \"tags\": [\"waterfall\", \"virginia\"], \"license\": \"Attribution-ShareAlike\", \"webpage_url\": \"https://flickr.com/photos/some_user-1/5645318632/\", \"original_url\": \"https://flickr.com/photos/some_user-1/5645318632/\", \"webpage_url_basename\": \"5645318632\", \"webpage_url_domain\": \"flickr.com\", \"extractor\": \"Flickr\", \"extractor_key\": \"Flickr\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5645318632\", \"fulltitle\": \"Dark Hollow Waterfalls\", \"duration_string\": \"19\", \"upload_date\": \"20110423\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "photo",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "photo",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Flickr] 5645318632: not a video"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "info error",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "stat": "fail",
+      "code": 1,
+      "message": "Photo \"5645318632\" not found (invalid ID)"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Flickr] 5645318632: Photo \"5645318632\" not found (invalid ID); please report this issue"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "streams error",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "stat": "fail",
+      "code": 2,
+      "message": "Permission denied"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Flickr] 5645318632: Permission denied; please report this issue"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "no site key",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "foo": 1
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 5645318632: An extractor error has occurred. (caused by KeyError('site_key')); please report this issue"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "beacon missing",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Flickr] 5645318632: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "sparse info",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "zz",
+       "media": "video",
+       "title": {
+        "_content": ""
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=zz",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=zz"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5645318632\", \"title\": \"Flickr video #5645318632\", \"description\": null, \"formats\": [{\"format_id\": \"360\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360 - unknown\"}, {\"format_id\": \"mobile\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile - unknown\"}, {\"format_id\": \"700\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4\", \"quality\": 4, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"700 - unknown\"}, {\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\"}], \"timestamp\": null, \"uploader_id\": null, \"uploader\": null, \"uploader_url\": \"\", \"comment_count\": null, \"view_count\": null, \"tags\": [], \"license\": null, \"webpage_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"original_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"webpage_url_basename\": \"photostream\", \"webpage_url_domain\": \"flickr.com\", \"extractor\": \"Flickr\", \"extractor_key\": \"Flickr\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5645318632\", \"fulltitle\": \"\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_filename\": \"Flickr video #5645318632 [5645318632].unknown_video\", \"filename\": \"Flickr video #5645318632 [5645318632].unknown_video\", \"__write_download_archive\": false}], \"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "owner without alias",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "99",
+       "dateuploaded": "1303528740",
+       "views": "n/a",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "1@N0",
+        "realname": ""
+       },
+       "comments": {
+        "_content": "x"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "x"
+         },
+         {
+          "_content": "y"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "type": "orig",
+         "_content": "https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/"
+        },
+        {
+         "type": "700",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4"
+        },
+        {
+         "type": 360,
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1"
+        },
+        {
+         "type": "mobile",
+         "_content": "https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5645318632\", \"title\": \"Dark Hollow Waterfalls\", \"description\": \"Waterfalls in the Springtime.\", \"formats\": [{\"format_id\": \"360\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/360p.mp4?s=1\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360 - unknown\"}, {\"format_id\": \"mobile\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/mobile.mp4\", \"quality\": -1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile - unknown\"}, {\"format_id\": \"700\", \"url\": \"https://live.staticflickr.com/video/5645318632/s3cr3t/700.mp4\", \"quality\": 4, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"700 - unknown\"}, {\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\"}], \"timestamp\": 1303528740, \"duration\": 19, \"uploader_id\": \"1@N0\", \"uploader\": \"\", \"uploader_url\": \"https://www.flickr.com/photos/1@N0/\", \"comment_count\": null, \"view_count\": null, \"tags\": [\"x\", \"y\"], \"license\": null, \"webpage_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"original_url\": \"http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/\", \"webpage_url_basename\": \"photostream\", \"webpage_url_domain\": \"flickr.com\", \"extractor\": \"Flickr\", \"extractor_key\": \"Flickr\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5645318632\", \"fulltitle\": \"Dark Hollow Waterfalls\", \"duration_string\": \"19\", \"upload_date\": \"20110423\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"filename\": \"Dark Hollow Waterfalls [5645318632].unknown_video\", \"__write_download_archive\": false}], \"format_id\": \"orig\", \"url\": \"https://www.flickr.com/photos/x/5645318632/play/orig/s3cr3t/\", \"quality\": 9, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"orig - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "no title",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "media": "video"
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 5645318632: An extractor error has occurred. (caused by KeyError('secret')); please report this issue"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "no stream list",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {},
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 5645318632: An extractor error has occurred. (caused by KeyError('stream')); please report this issue"
+   ]
+  },
+  {
+   "site": "flickr",
+   "name": "stream without type",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": [
+        {
+         "_content": "https://live.staticflickr.com/video/a.mp4"
+        },
+        {
+         "type": "appletv",
+         "_content": "https://live.staticflickr.com/video/b.mov"
+        }
+       ]
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [
+    "[Flickr] Extracting URL: http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+    "[Flickr] 5645318632: Downloading api key",
+    "[Flickr] 5645318632: Downloading video info",
+    "[Flickr] 5645318632: Downloading streams info",
+    "[info] Available formats for 5645318632:",
+    "ID      EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "------------------------------------------------",
+    "None    mp4 unknown    | https | unknown unknown",
+    "appletv mov unknown    | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flickr",
+   "name": "empty streams",
+   "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
+   "responses": [
+    {
+     "url": "https://www.flickr.com/hermes_error_beacon.gne",
+     "json": {
+      "site_key": "abc123key"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1",
+     "json": {
+      "photo": {
+       "id": "5645318632",
+       "secret": "s3cr3t",
+       "media": "video",
+       "license": "5",
+       "dateuploaded": "1303528740",
+       "views": "1234",
+       "title": {
+        "_content": "Dark Hollow Waterfalls"
+       },
+       "description": {
+        "_content": "Waterfalls in the Springtime."
+       },
+       "owner": {
+        "nsid": "10922353@N03",
+        "realname": "Forest Wander",
+        "path_alias": "forestwander-nature-pictures"
+       },
+       "comments": {
+        "_content": "3"
+       },
+       "video": {
+        "duration": "19",
+        "ready": 1
+       },
+       "tags": {
+        "tag": [
+         {
+          "_content": "waterfall"
+         },
+         {
+          "_content": "virginia"
+         }
+        ]
+       }
+      },
+      "stat": "ok"
+     }
+    },
+    {
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t",
+     "json": {
+      "streams": {
+       "stream": []
+      },
+      "stat": "ok"
+     }
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.flickr.com/hermes_error_beacon.gne"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.photos.getInfo&api_key=abc123key&format=json&nojsoncallback=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.flickr.com/services/rest?photo_id=5645318632&method=flickr.video.getStreamInfo&api_key=abc123key&format=json&nojsoncallback=1&secret=s3cr3t"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Flickr] 5645318632: No video formats found!; please report this issue"
+   ]
+  },
+  {
    "site": "imgur",
    "name": "video with sound",
    "url": "https://imgur.com/A61SaA1",
