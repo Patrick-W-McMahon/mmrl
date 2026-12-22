@@ -679,6 +679,41 @@ static void test_variants(void) {
     CHECK(strstr(mmrl_last_create_error(), "variant") != NULL);
 }
 
+static void test_app_links(void) {
+    mmrl_config config;
+    mmrl_instance *instance;
+    mmrl_result *result = NULL;
+
+    mmrl_config_init(&config);
+    instance = create("adapters/app-links", serve_fixture, NULL, &config);
+    if (!instance) return;
+    CHECK_STATUS(mmrl_initialize(instance, "exampleapp://video/7"), MMRL_OK);
+    CHECK_STATUS(mmrl_discover(instance, "exampleapp://video/7", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_adapter(result), "app"));
+        CHECK(str_eq(mmrl_result_string(result, "id"), "7"));
+        CHECK(str_eq(mmrl_result_string(result, "original_url"), "exampleapp://video/7"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* EXAMPLEAPP: schemes are case-insensitive, as in a web URL. */
+    CHECK_STATUS(mmrl_discover(instance, "EXAMPLEAPP://video/8", &result), MMRL_OK);
+    if (result) {
+        CHECK(str_eq(mmrl_result_string(result, "id"), "8"));
+        mmrl_result_free(result);
+        result = NULL;
+    }
+    /* A link of the scheme that the adapter's urls do not take: not handed to generic discovery. */
+    CHECK_STATUS(mmrl_discover(instance, "exampleapp://user/7", &result), MMRL_ERR_UNSUPPORTED);
+    CHECK(str_eq(mmrl_last_error(instance), "Unsupported URL: exampleapp://user/7"));
+    /* A scheme no adapter claims is not a URL mmrl takes. */
+    CHECK_STATUS(mmrl_discover(instance, "otherapp://video/7", &result), MMRL_ERR_INVALID_ARGUMENT);
+    mmrl_destroy(instance);
+
+    expect_create_failure("adapters/bad-schemes", MMRL_ERR_ADAPTER);
+    CHECK(strstr(mmrl_last_create_error(), "schemes") != NULL);
+}
+
 static int number_is(const mmrl_result *result, const char *field, double expected) {
     double v = -1;
     return mmrl_result_number(result, field, &v) == 1 && v == expected;
@@ -1442,6 +1477,7 @@ int main(void) {
     test_response_size_limit();
     test_create_failures();
     test_variants();
+    test_app_links();
     test_info_model();
     test_playlists();
     test_search();

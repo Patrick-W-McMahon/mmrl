@@ -719,8 +719,18 @@ Known differences from yt-dlp:
 Known differences from yt-dlp:
 
 - yt-dlp also asks Instagram's GraphQL API for a signed-out post, but only when it can impersonate a browser (with curl_cffi installed). mmrl does not impersonate, so it always takes the page route that yt-dlp takes without curl_cffi.
-- Instagram's `instagram://media?id=` app links (yt-dlp's InstagramIOSIE) still to come: they need the library to take a URL that is not http(s).
 - Instagram's user, tag and story pages, which yt-dlp reads through Instagram's GraphQL API, still to come.
+
+#### 9z4. Instagram app links (done)
+
+- `instagram://media?id=<media id>` links from Instagram's app, as yt-dlp's InstagramIOSIE takes them: the "InstagramIOS" variant of `adapters/instagram.lua` turns the media id into the post's shortcode and hands `http://instagram.com/tv/<shortcode>` to the Instagram adapter.
+- Adapters can now take app links: a new `schemes` field lists the URL schemes an adapter claims besides http(s). `mmrl_initialize`, `mmrl_discover` and the CLI take such a link only when an adapter claims its scheme; any other URL that is not http(s), file: or data: is refused as before.
+- When a page's adapter hands over another page, the library now says "[adapter] Extracting URL: <page>" for that page, as yt-dlp does.
+- Checked by replay against yt-dlp 2026.12.12 on 5 cases (`tests/fixtures/sites/instagramios.json`). All 714 site cases match.
+
+Known differences from yt-dlp:
+
+- An `instagram://` link that is not a media link is refused as an unsupported URL. yt-dlp hands it to its generic extractor, which fails to download it.
 
 #### Still to come in milestone 9
 

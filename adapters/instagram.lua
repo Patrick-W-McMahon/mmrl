@@ -4,9 +4,13 @@
 -- with a "sessionid" cookie), it reads the post from the API instead, and goes back to the signed-out way
 -- when the cookies no longer work.
 --
+-- The same file's "InstagramIOS" variant takes the app's links (instagram://media?id=<media id>), as yt-dlp's
+-- InstagramIOSIE: it turns the media id into the post's shortcode and hands the post to the adapter above.
+--
 -- yt-dlp also asks Instagram's GraphQL API for a signed-out post, but only when it can impersonate a
 -- browser, which mmrl does not do; it then reads the post page, as mmrl does.
 
+local VARIANT = ...
 local VALID = [[(?P<url>https?://(?:www\.)?instagram\.com(?:/(?!share/)[^/?#]+)?/(?:p|tv|reels?(?!/audio/))/(?P<id>[^/?#&]+))]]
 local BASE_URL = "https://www.instagram.com/"
 local APP_IDS = { ios = "124024574287414", web = "936619743392459" }
@@ -456,11 +460,31 @@ local function extract(url)
   return info
 end
 
+-- ---- App links ----
+
+local IOS_VALID = [[instagram://media\?id=(?P<id>[\d_]+)]]
+
+local function extract_ios(url)
+  local video_id = pk_to_id(mmrl.re_match(IOS_VALID, url).id)
+  return { type = "url", url = "http://instagram.com/tv/" .. video_id, ie = "Instagram", id = video_id }
+end
+
+if VARIANT == "InstagramIOS" then
+  return {
+    name = "InstagramIOS",
+    key = "InstagramIOS",
+    schemes = { "instagram" },
+    urls = { IOS_VALID },
+    extract = extract_ios,
+  }
+end
+
 return {
   name = "Instagram",
   key = "Instagram",
   hosts = { "instagram.com", "www.instagram.com" },
   urls = { VALID },
+  variants = { "InstagramIOS" },
   initialize = initialize,
   extract = extract,
 }

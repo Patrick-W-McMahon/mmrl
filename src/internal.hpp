@@ -48,7 +48,7 @@ private:
 /* ---- URLs (url.cpp) ---- */
 
 struct Url {
-    std::string scheme;   /* Lowercase, "http" or "https"; "file" or "data" from parse_media_url. */
+    std::string scheme;   /* Lowercase, "http" or "https"; "file" or "data" from parse_media_url; any other from parse_app_url. */
     std::string host;     /* Lowercase, no trailing dot. IPv6 keeps its brackets. */
     std::string port;     /* Digits, or empty. */
     std::string path;     /* Starts with "/", or is empty. */
@@ -70,6 +70,9 @@ std::optional<Url> parse_http_url(std::string_view text);
 std::optional<Url> parse_media_url(std::string_view text);
 /* True if text starts with "file:" or "data:", in any case. */
 bool is_local_url(std::string_view text);
+/* An app link such as "instagram://media?id=1": any scheme but http(s), file and data, kept whole after the
+   colon in path (host empty). Only the adapter that claims the scheme takes one. */
+std::optional<Url> parse_app_url(std::string_view text);
 
 /* Resolves ref against an absolute http(s) base, as a browser would for an href. */
 std::optional<std::string> resolve_url(std::string_view base, std::string_view ref);
@@ -383,7 +386,10 @@ public:
     const std::vector<std::string> &variants() const noexcept { return variants_; }
     const std::vector<std::string> &hosts() const noexcept { return hosts_; }
     bool handles(std::string_view host) const;
-    /* Lists the host, and the URL matches one of its 'urls' patterns when it gives any. */
+    /* The app link schemes the adapter's 'schemes' lists, lowercase. */
+    const std::vector<std::string> &schemes() const noexcept { return schemes_; }
+    bool claims_scheme(std::string_view scheme) const;
+    /* Lists the host (or, for an app link, its scheme), and the URL matches one of its 'urls' patterns when it gives any. */
     bool handles(std::string_view url, std::string_view host) const;
     /* yt-dlp's get_temp_id: the "id" group of the first 'urls' pattern that matches url, or nothing. */
     std::optional<std::string> temp_id(std::string_view url) const;
@@ -437,6 +443,7 @@ private:
     void load(const SourceFile &file, bool builtin_generic, const std::string *variant);
     std::string name_;
     std::vector<std::string> hosts_;
+    std::vector<std::string> schemes_;
     std::vector<regex::Pattern> urls_;
     Limits limits_;
     Runtime runtime_;
@@ -456,6 +463,8 @@ private:
 
 /* The first adapter that handles url, whose host is host, or nullptr. */
 const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view url, std::string_view host);
+/* parse_media_url, or else an app link whose scheme one of the adapters claims. */
+std::optional<Url> parse_target_url(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view text);
 
 }  // namespace mmrl
 

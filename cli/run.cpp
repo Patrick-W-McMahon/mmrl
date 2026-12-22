@@ -732,6 +732,9 @@ std::string Runner::adapter_for(const std::string &url) const {
         if (const Adapter *a = find_adapter(instance_->adapters, url, u->host)) return a->name();
         return "generic";
     }
+    if (std::optional<Url> app = parse_target_url(instance_->adapters, url); app && app->host.empty()) {
+        if (const Adapter *a = find_adapter(instance_->adapters, url, "")) return a->name();
+    }
     std::size_t colon = url.find(':');
     if (colon != std::string::npos) {
         std::string prefix = url.substr(0, colon);

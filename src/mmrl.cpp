@@ -531,6 +531,13 @@ mmrl_status mmrl_remove_cache(mmrl_instance *instance, int *existed) {
     });
 }
 
+namespace {
+/* Not an app link: generic discovery can try it. */
+bool is_web_or_local(const mmrl::Url &url) {
+    return url.scheme == "http" || url.scheme == "https" || url.scheme == "file" || url.scheme == "data";
+}
+}  // namespace
+
 mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target) {
     if (!instance) return MMRL_ERR_INVALID_ARGUMENT;
     return guarded(instance->last_error, instance->last_error_bare, [&] {
@@ -539,9 +546,9 @@ mmrl_status mmrl_initialize(mmrl_instance *instance, const char *target) {
         mmrl::Adapter *adapter = nullptr;
         if (std::optional<SearchTarget> search = parse_search(*instance, input)) {
             adapter = const_cast<mmrl::Adapter *>(search->adapter);
-        } else if (std::optional<mmrl::Url> url = mmrl::parse_media_url(input)) {
+        } else if (std::optional<mmrl::Url> url = mmrl::parse_target_url(instance->adapters, input)) {
             adapter = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, input, url->host));
-            if (!adapter && instance->generic && instance->fetcher.fetch) adapter = instance->generic.get();
+            if (!adapter && is_web_or_local(*url) && instance->generic && instance->fetcher.fetch) adapter = instance->generic.get();
         }
         if (!adapter) return; /* mmrl_discover reports it. */
         mmrl::DiscoverContext context = make_context(*instance);
@@ -607,7 +614,7 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             return;
         }
 
-        std::optional<mmrl::Url> parsed = mmrl::parse_media_url(input);
+        std::optional<mmrl::Url> parsed = mmrl::parse_target_url(instance->adapters, input);
         if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s), file: or data: URL or a search");
         std::string page = parsed->str();
         std::set<std::string> visited;
@@ -618,9 +625,13 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
 
         for (int hop = 0;; ++hop) {
             visited.insert(page);
-            std::optional<mmrl::Url> here = mmrl::parse_media_url(page);
+            std::optional<mmrl::Url> here = mmrl::parse_target_url(instance->adapters, page);
             mmrl::Adapter *match = const_cast<mmrl::Adapter *>(mmrl::find_adapter(instance->adapters, page, here->host));
             bool generic = false;
+            if (!match && !is_web_or_local(*here)) {
+                /* An app link that its scheme's adapters do not take: no web page to try. */
+                throw mmrl::Error(MMRL_ERR_UNSUPPORTED, "Unsupported URL: " + page);
+            }
             if (!match) {
                 if (!instance->generic || !instance->fetcher.fetch) {
                     throw mmrl::Error(MMRL_ERR_UNSUPPORTED, "no adapter handles " + here->host);
@@ -630,6 +641,8 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             }
 
             match->initialize(context, page);
+            /* yt-dlp's InfoExtractor.extract says it for the page a url result led to; the host says it for the first. */
+            if (hop > 0) context.log(MMRL_LOG_INFO, "[" + match->name() + "] Extracting URL: " + page);
             std::optional<mmrl::Extraction> ext = match->extract(page, context);
             bool empty = !ext ||
                          (ext->type == mmrl::Extraction::Type::Video && ext->media.empty() &&

@@ -13,7 +13,7 @@ MMRL loads every `*.lua` file directly inside that directory, in file name order
 
 ## An adapter file
 
-The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `variants`, `initialize`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
+The file returns a table with `name`, `hosts` and `extract`, and optionally `key`, `urls`, `schemes`, `variants`, `initialize`, `search_prefix`, `search`, `page` and `comments`. `key` is yt-dlp's `ie_key`, the `extractor_key` in results, such as `"VimeoAlbum"` for an adapter named `"vimeo:album"`: letters, digits and `_`. Without it, the key is the name with its first letter capitalized.
 
 ```lua
 return {
@@ -31,6 +31,13 @@ return {
   -- takes a URL on its hosts only when one matches from the start, so two
   -- adapters can share a host. Without them, it takes every URL on its hosts.
   urls = { [[https?://video\.example\.com/watch/(?P<id>\d+)]] },
+
+  -- Optional: app link schemes the adapter takes, such as "instagram" for
+  -- instagram://media?id=1 (any lowercase scheme but http, https, file and
+  -- data). Such a link reaches only the adapter that lists its scheme, and
+  -- then only when one of its urls matches. An adapter that takes only app
+  -- links can leave out hosts.
+  -- schemes = { "example" },
 
   -- Called with the page URL. Return a result table, or nil for "no media here".
   extract = function(url)

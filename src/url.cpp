@@ -127,7 +127,7 @@ std::string_view trim_ascii_space(std::string_view s) {
 }  // namespace
 
 std::string Url::str() const {
-    if (scheme == "data") return "data:" + path;
+    if (scheme != "http" && scheme != "https" && scheme != "file") return scheme + ":" + path; /* data:, app links */
     std::string out = scheme + "://" + host;
     if (!port.empty()) out += ":" + port;
     out += path.empty() ? "/" : path;
@@ -204,6 +204,17 @@ bool is_local_url(std::string_view text) {
     if (colon == std::string_view::npos) return false;
     std::string scheme = lower(text.substr(0, colon));
     return scheme == "file" || scheme == "data";
+}
+
+std::optional<Url> parse_app_url(std::string_view text) {
+    if (text.empty() || text.size() > kMaxUrlLength || has_forbidden_bytes(text)) return std::nullopt;
+    std::size_t colon = scheme_end(text);
+    if (colon == std::string_view::npos) return std::nullopt;
+    Url url;
+    url.scheme = lower(text.substr(0, colon));
+    if (url.scheme == "http" || url.scheme == "https" || url.scheme == "file" || url.scheme == "data") return std::nullopt;
+    url.path = std::string(text.substr(colon + 1));
+    return url;
 }
 
 std::optional<Url> parse_media_url(std::string_view text) {

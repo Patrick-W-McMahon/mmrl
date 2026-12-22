@@ -1,0 +1,140 @@
+{
+ "cases": [
+  {
+   "name": "app link",
+   "url": "instagram://media?id=2913440072144448240",
+   "responses": [
+    {
+     "url": "https://www.instagram.com/",
+     "body": "<html><head><script type=\"application/json\" id=\"__eqmc\">{\"l\":\"LSDtok123\",\"u\":\"x\"}</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "csrftoken=CsRfT0k3n; Domain=.instagram.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/api/v1/web/get_ruling_for_content/?content_type=MEDIA&target_id=2913440072144448240",
+     "json": {
+      "status": "ok"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/p/Chunk8-jurw",
+     "body": "<html><head><title>Instagram</title></head><body><script type=\"application/json\" data-sjs>{\"require\":[[\"X\"]]}</script><script type=\"application/json\" data-sjs>{not json}</script><script type=\"application/json\" data-content-len=\"100\" data-sjs>{\"require\":[[\"ScheduledServerJS\",\"handle\",null,[{\"__bbox\":{\"require\":[[\"CometSSRMergedContentInjector\",\"onPayloadReceived\",[],[{\"a\":1}]],[\"RelayPrefetchedStreamCache\",\"next\",[],[\"adp_PolarisPostRootQueryRelayPreloader_1\",{\"__bbox\":{\"complete\":true,\"result\":{\"data\":{\"xig_polaris_media\":{\"__typename\":\"XIGPolarisMedia\",\"if_not_gated_logged_out\":{\"pk\":\"2913440072144448240\",\"id\":\"2913440072144448240_25025320\",\"code\":\"Chunk8-jurw\",\"taken_at\":1661529231,\"media_type\":2,\"product_type\":\"clips\",\"user\":{\"pk\":25025320,\"username\":\"instagram\",\"full_name\":\"Instagram\",\"is_verified\":true},\"caption\":{\"text\":\"Meet the creator #reels\",\"pk\":\"1\"},\"like_count\":1200,\"comment_count\":45,\"view_count\":98000,\"image_versions2\":{\"candidates\":[{\"url\":\"https://scontent.cdninstagram.com/v/thumb_1080.jpg\",\"width\":1080,\"height\":1920},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_640.jpg\",\"width\":640,\"height\":1138},{\"url\":\"not a url\",\"width\":10,\"height\":10},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_320.jpg\"}]},\"video_versions\":[{\"type\":101,\"width\":720,\"height\":1280,\"url\":\"https://scontent.cdninstagram.com/v/vid_720.mp4\",\"id\":\"1001v\"},{\"type\":102,\"width\":480,\"height\":854,\"url\":\"https://scontent.cdninstagram.com/v/vid_480.mp4\"},{\"type\":103,\"width\":480,\"height\":854,\"url\":null}],\"video_codec\":\"avc1.4d401f\",\"has_audio\":true,\"video_duration\":5.016},\"comments_connection\":{\"edges\":[{\"node\":{\"pk\":\"17890001\",\"text\":\"Love this\",\"created_at\":1661530000,\"comment_like_count\":7,\"user\":{\"username\":\"fan_one\",\"pk\":111}}},{\"node\":{\"pk\":17890002,\"text\":\"\",\"created_at\":1661530001,\"user\":{\"username\":\"blank\"}}},{\"node\":{\"text\":\"second\",\"user\":{\"pk\":\"222\"}}},{\"other\":1}]}}}},\"sequence_number\":0}}]]]}}]]]}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "app link with owner",
+   "url": "instagram://media?id=2913440072144448240_25025320",
+   "responses": [
+    {
+     "url": "https://www.instagram.com/",
+     "body": "<html><head><script type=\"application/json\" id=\"__eqmc\">{\"l\":\"LSDtok123\",\"u\":\"x\"}</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "csrftoken=CsRfT0k3n; Domain=.instagram.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/api/v1/web/get_ruling_for_content/?content_type=MEDIA&target_id=2913440072144448240",
+     "json": {
+      "status": "ok"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/p/Chunk8-jurw",
+     "body": "<html><head><title>Instagram</title></head><body><script type=\"application/json\" data-sjs>{\"require\":[[\"X\"]]}</script><script type=\"application/json\" data-sjs>{not json}</script><script type=\"application/json\" data-content-len=\"100\" data-sjs>{\"require\":[[\"ScheduledServerJS\",\"handle\",null,[{\"__bbox\":{\"require\":[[\"CometSSRMergedContentInjector\",\"onPayloadReceived\",[],[{\"a\":1}]],[\"RelayPrefetchedStreamCache\",\"next\",[],[\"adp_PolarisPostRootQueryRelayPreloader_1\",{\"__bbox\":{\"complete\":true,\"result\":{\"data\":{\"xig_polaris_media\":{\"__typename\":\"XIGPolarisMedia\",\"if_not_gated_logged_out\":{\"pk\":\"2913440072144448240\",\"id\":\"2913440072144448240_25025320\",\"code\":\"Chunk8-jurw\",\"taken_at\":1661529231,\"media_type\":2,\"product_type\":\"clips\",\"user\":{\"pk\":25025320,\"username\":\"instagram\",\"full_name\":\"Instagram\",\"is_verified\":true},\"caption\":{\"text\":\"Meet the creator #reels\",\"pk\":\"1\"},\"like_count\":1200,\"comment_count\":45,\"view_count\":98000,\"image_versions2\":{\"candidates\":[{\"url\":\"https://scontent.cdninstagram.com/v/thumb_1080.jpg\",\"width\":1080,\"height\":1920},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_640.jpg\",\"width\":640,\"height\":1138},{\"url\":\"not a url\",\"width\":10,\"height\":10},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_320.jpg\"}]},\"video_versions\":[{\"type\":101,\"width\":720,\"height\":1280,\"url\":\"https://scontent.cdninstagram.com/v/vid_720.mp4\",\"id\":\"1001v\"},{\"type\":102,\"width\":480,\"height\":854,\"url\":\"https://scontent.cdninstagram.com/v/vid_480.mp4\"},{\"type\":103,\"width\":480,\"height\":854,\"url\":null}],\"video_codec\":\"avc1.4d401f\",\"has_audio\":true,\"video_duration\":5.016},\"comments_connection\":{\"edges\":[{\"node\":{\"pk\":\"17890001\",\"text\":\"Love this\",\"created_at\":1661530000,\"comment_like_count\":7,\"user\":{\"username\":\"fan_one\",\"pk\":111}}},{\"node\":{\"pk\":17890002,\"text\":\"\",\"created_at\":1661530001,\"user\":{\"username\":\"blank\"}}},{\"node\":{\"text\":\"second\",\"user\":{\"pk\":\"222\"}}},{\"other\":1}]}}}},\"sequence_number\":0}}]]]}}]]]}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "app link verbose",
+   "url": "instagram://media?id=2913440072144448240",
+   "responses": [
+    {
+     "url": "https://www.instagram.com/",
+     "body": "<html><head><script type=\"application/json\" id=\"__eqmc\">{\"l\":\"LSDtok123\",\"u\":\"x\"}</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "csrftoken=CsRfT0k3n; Domain=.instagram.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/api/v1/web/get_ruling_for_content/?content_type=MEDIA&target_id=2913440072144448240",
+     "json": {
+      "status": "ok"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/p/Chunk8-jurw",
+     "body": "<html><head><title>Instagram</title></head><body><script type=\"application/json\" data-sjs>{\"require\":[[\"X\"]]}</script><script type=\"application/json\" data-sjs>{not json}</script><script type=\"application/json\" data-content-len=\"100\" data-sjs>{\"require\":[[\"ScheduledServerJS\",\"handle\",null,[{\"__bbox\":{\"require\":[[\"CometSSRMergedContentInjector\",\"onPayloadReceived\",[],[{\"a\":1}]],[\"RelayPrefetchedStreamCache\",\"next\",[],[\"adp_PolarisPostRootQueryRelayPreloader_1\",{\"__bbox\":{\"complete\":true,\"result\":{\"data\":{\"xig_polaris_media\":{\"__typename\":\"XIGPolarisMedia\",\"if_not_gated_logged_out\":{\"pk\":\"2913440072144448240\",\"id\":\"2913440072144448240_25025320\",\"code\":\"Chunk8-jurw\",\"taken_at\":1661529231,\"media_type\":2,\"product_type\":\"clips\",\"user\":{\"pk\":25025320,\"username\":\"instagram\",\"full_name\":\"Instagram\",\"is_verified\":true},\"caption\":{\"text\":\"Meet the creator #reels\",\"pk\":\"1\"},\"like_count\":1200,\"comment_count\":45,\"view_count\":98000,\"image_versions2\":{\"candidates\":[{\"url\":\"https://scontent.cdninstagram.com/v/thumb_1080.jpg\",\"width\":1080,\"height\":1920},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_640.jpg\",\"width\":640,\"height\":1138},{\"url\":\"not a url\",\"width\":10,\"height\":10},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_320.jpg\"}]},\"video_versions\":[{\"type\":101,\"width\":720,\"height\":1280,\"url\":\"https://scontent.cdninstagram.com/v/vid_720.mp4\",\"id\":\"1001v\"},{\"type\":102,\"width\":480,\"height\":854,\"url\":\"https://scontent.cdninstagram.com/v/vid_480.mp4\"},{\"type\":103,\"width\":480,\"height\":854,\"url\":null}],\"video_codec\":\"avc1.4d401f\",\"has_audio\":true,\"video_duration\":5.016},\"comments_connection\":{\"edges\":[{\"node\":{\"pk\":\"17890001\",\"text\":\"Love this\",\"created_at\":1661530000,\"comment_like_count\":7,\"user\":{\"username\":\"fan_one\",\"pk\":111}}},{\"node\":{\"pk\":17890002,\"text\":\"\",\"created_at\":1661530001,\"user\":{\"username\":\"blank\"}}},{\"node\":{\"text\":\"second\",\"user\":{\"pk\":\"222\"}}},{\"other\":1}]}}}},\"sequence_number\":0}}]]]}}]]]}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--verbose"
+   ]
+  },
+  {
+   "name": "app link print",
+   "url": "instagram://media?id=2913440072144448240",
+   "responses": [
+    {
+     "url": "https://www.instagram.com/",
+     "body": "<html><head><script type=\"application/json\" id=\"__eqmc\">{\"l\":\"LSDtok123\",\"u\":\"x\"}</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "csrftoken=CsRfT0k3n; Domain=.instagram.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/api/v1/web/get_ruling_for_content/?content_type=MEDIA&target_id=2913440072144448240",
+     "json": {
+      "status": "ok"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/p/Chunk8-jurw",
+     "body": "<html><head><title>Instagram</title></head><body><script type=\"application/json\" data-sjs>{\"require\":[[\"X\"]]}</script><script type=\"application/json\" data-sjs>{not json}</script><script type=\"application/json\" data-content-len=\"100\" data-sjs>{\"require\":[[\"ScheduledServerJS\",\"handle\",null,[{\"__bbox\":{\"require\":[[\"CometSSRMergedContentInjector\",\"onPayloadReceived\",[],[{\"a\":1}]],[\"RelayPrefetchedStreamCache\",\"next\",[],[\"adp_PolarisPostRootQueryRelayPreloader_1\",{\"__bbox\":{\"complete\":true,\"result\":{\"data\":{\"xig_polaris_media\":{\"__typename\":\"XIGPolarisMedia\",\"if_not_gated_logged_out\":{\"pk\":\"2913440072144448240\",\"id\":\"2913440072144448240_25025320\",\"code\":\"Chunk8-jurw\",\"taken_at\":1661529231,\"media_type\":2,\"product_type\":\"clips\",\"user\":{\"pk\":25025320,\"username\":\"instagram\",\"full_name\":\"Instagram\",\"is_verified\":true},\"caption\":{\"text\":\"Meet the creator #reels\",\"pk\":\"1\"},\"like_count\":1200,\"comment_count\":45,\"view_count\":98000,\"image_versions2\":{\"candidates\":[{\"url\":\"https://scontent.cdninstagram.com/v/thumb_1080.jpg\",\"width\":1080,\"height\":1920},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_640.jpg\",\"width\":640,\"height\":1138},{\"url\":\"not a url\",\"width\":10,\"height\":10},{\"url\":\"https://scontent.cdninstagram.com/v/thumb_320.jpg\"}]},\"video_versions\":[{\"type\":101,\"width\":720,\"height\":1280,\"url\":\"https://scontent.cdninstagram.com/v/vid_720.mp4\",\"id\":\"1001v\"},{\"type\":102,\"width\":480,\"height\":854,\"url\":\"https://scontent.cdninstagram.com/v/vid_480.mp4\"},{\"type\":103,\"width\":480,\"height\":854,\"url\":null}],\"video_codec\":\"avc1.4d401f\",\"has_audio\":true,\"video_duration\":5.016},\"comments_connection\":{\"edges\":[{\"node\":{\"pk\":\"17890001\",\"text\":\"Love this\",\"created_at\":1661530000,\"comment_like_count\":7,\"user\":{\"username\":\"fan_one\",\"pk\":111}}},{\"node\":{\"pk\":17890002,\"text\":\"\",\"created_at\":1661530001,\"user\":{\"username\":\"blank\"}}},{\"node\":{\"text\":\"second\",\"user\":{\"pk\":\"222\"}}},{\"other\":1}]}}}},\"sequence_number\":0}}]]]}}]]]}</script></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "--print",
+    "%(id)s %(extractor)s %(webpage_url)s %(original_url)s"
+   ]
+  },
+  {
+   "name": "app link zero",
+   "url": "instagram://media?id=0",
+   "responses": [
+    {
+     "url": "https://www.instagram.com/",
+     "body": "<html><head><script type=\"application/json\" id=\"__eqmc\">{\"l\":\"LSDtok123\",\"u\":\"x\"}</script></head><body></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Set-Cookie": "csrftoken=CsRfT0k3n; Domain=.instagram.com; Path=/; Secure"
+     }
+    },
+    {
+     "url": "https://www.instagram.com/api/v1/web/get_ruling_for_content/?content_type=MEDIA&target_id=0",
+     "json": {
+      "title": "Gone"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1706,6 +1706,7 @@ struct LoadArgs {
     std::string name;
     std::string key;
     std::vector<std::string> hosts;
+    std::vector<std::string> schemes;
     std::vector<regex::Pattern> urls;
     std::string search_prefix;
     int extract_ref = LUA_NOREF;
@@ -1929,9 +1930,14 @@ int protected_load(lua_State *L) {
         }
 
         lua_getfield(L, t, "hosts");
-        if (args->builtin_generic && lua_isnil(L, -1)) {
-            lua_pop(L, 1); /* The generic adapter lists no hosts. */
-            lua_createtable(L, 0, 0);
+        if (lua_isnil(L, -1)) {
+            lua_getfield(L, t, "schemes");
+            const bool app_only = !lua_isnil(L, -1);
+            lua_pop(L, 1);
+            if (args->builtin_generic || app_only) {
+                lua_pop(L, 1); /* The generic adapter lists no hosts, nor does one that takes only app links. */
+                lua_createtable(L, 0, 0);
+            }
         }
         if (!lua_istable(L, -1)) return luaL_error(L, "'hosts' must be a list of host names");
         int hosts = lua_gettop(L);
@@ -1948,6 +1954,30 @@ int protected_load(lua_State *L) {
             args->hosts.push_back(host);
             if (args->hosts.size() > kMaxHosts) return luaL_error(L, "more than %d hosts", static_cast<int>(kMaxHosts));
             lua_pop(L, 1);
+        }
+        lua_pop(L, 1);
+
+        /* schemes: app link schemes the adapter takes, such as "instagram" for instagram://media?id=1. */
+        lua_getfield(L, t, "schemes");
+        if (!lua_isnil(L, -1)) {
+            if (!lua_istable(L, -1)) return luaL_error(L, "'schemes' must be a list of URL schemes");
+            int schemes = lua_gettop(L);
+            for (lua_Integer i = 1;; ++i) {
+                if (lua_rawgeti(L, schemes, i) == LUA_TNIL) {
+                    lua_pop(L, 1);
+                    break;
+                }
+                if (lua_type(L, -1) != LUA_TSTRING) return luaL_error(L, "schemes[%d] must be a string", static_cast<int>(i));
+                std::string scheme = lua_tostring(L, -1);
+                std::optional<Url> probe = parse_app_url(scheme + ":");
+                if (!probe || probe->scheme != scheme || scheme.size() > 32) {
+                    return luaL_error(L, "schemes[%d] is not a lowercase URL scheme other than http, https, file or data",
+                                      static_cast<int>(i));
+                }
+                args->schemes.push_back(scheme);
+                if (args->schemes.size() > 64) return luaL_error(L, "more than 64 schemes");
+                lua_pop(L, 1);
+            }
         }
         lua_pop(L, 1);
 
@@ -1990,7 +2020,9 @@ int protected_load(lua_State *L) {
         if (has_search && !lua_isfunction(L, -1)) return luaL_error(L, "'search' must be a function");
         if (has_search != prefix.has_value()) return luaL_error(L, "'search_prefix' and 'search' go together");
         /* An adapter that only searches, as yt-dlp's SearchInfoExtractors, takes no web pages. */
-        if (args->hosts.empty() && !args->builtin_generic && !prefix) return luaL_error(L, "'hosts' must list at least one host");
+        if (args->hosts.empty() && args->schemes.empty() && !args->builtin_generic && !prefix) {
+            return luaL_error(L, "'hosts' must list at least one host");
+        }
         if (prefix) {
             if (!valid_search_prefix(*prefix)) {
                 return luaL_error(L, "'search_prefix' must be 2 to %d lowercase letters or '_'", static_cast<int>(kMaxSearchPrefix));
@@ -2162,6 +2194,7 @@ void Adapter::load(const SourceFile &file, bool builtin_generic, const std::stri
     name_ = std::move(args.name);
     key_ = std::move(args.key);
     hosts_ = std::move(args.hosts);
+    schemes_ = std::move(args.schemes);
     urls_ = std::move(args.urls);
     search_prefix_ = std::move(args.search_prefix);
     extract_ref_ = args.extract_ref;
@@ -2186,8 +2219,20 @@ bool Adapter::handles(std::string_view host) const {
     return false;
 }
 
+bool Adapter::claims_scheme(std::string_view scheme) const {
+    for (const std::string &s : schemes_) {
+        if (s == scheme) return true;
+    }
+    return false;
+}
+
 bool Adapter::handles(std::string_view url, std::string_view host) const {
-    if (!handles(host)) return false;
+    if (host.empty() && !schemes_.empty()) {
+        std::optional<Url> app = parse_app_url(url);
+        if (!app || !claims_scheme(app->scheme)) return false;
+    } else if (!handles(host)) {
+        return false;
+    }
     if (urls_.empty()) return true;
     regex::Text text = regex::Text::from_utf8(url);
     for (const regex::Pattern &pattern : urls_) {
@@ -2358,6 +2403,16 @@ const Adapter *find_adapter(const std::vector<std::unique_ptr<Adapter>> &adapter
     return nullptr;
 }
 
+
+std::optional<Url> parse_target_url(const std::vector<std::unique_ptr<Adapter>> &adapters, std::string_view text) {
+    if (std::optional<Url> url = parse_media_url(text)) return url;
+    std::optional<Url> app = parse_app_url(text);
+    if (!app) return std::nullopt;
+    for (const auto &adapter : adapters) {
+        if (adapter->claims_scheme(app->scheme)) return app;
+    }
+    return std::nullopt;
+}
 
 int lua_keys_in_order(lua_State *L) { return keys_of(L); }
 
