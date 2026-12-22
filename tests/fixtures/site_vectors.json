@@ -18196,6 +18196,259 @@
    ]
   },
   {
+   "site": "freesound",
+   "name": "sound",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": \"the sounds of seagulls in the city\", \"duration\": 130.233, \"uploader\": \"miklovan\", \"upload_date\": \"20130715\", \"tags\": [\"seagull\", \"city\", \"birds\"], \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\"}, {\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\"}], \"webpage_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"duration_string\": \"2:10\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\", \"_filename\": \"gulls in the city.wav [194503].mp3\", \"filename\": \"gulls in the city.wav [194503].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "sound json",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": \"the sounds of seagulls in the city\", \"duration\": 130.233, \"uploader\": \"miklovan\", \"upload_date\": \"20130715\", \"tags\": [\"seagull\", \"city\", \"birds\"], \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\"}, {\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\"}], \"webpage_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"duration_string\": \"2:10\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\", \"_filename\": \"gulls in the city.wav [194503].mp3\", \"filename\": \"gulls in the city.wav [194503].mp3\", \"__write_download_archive\": false}], \"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "sound formats",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "[Freesound] Extracting URL: http://www.freesound.org/people/miklovan/sounds/194503/",
+    "[Freesound] 194503: Downloading webpage",
+    "[info] Available formats for 194503:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC MORE INFO",
+    "----------------------------------------------------",
+    "0  mp3 unknown    | https | unknown mp3    Stereo",
+    "1  mp3 unknown    | https | unknown mp3    Stereo"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "https host",
+   "url": "https://freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "https://freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": \"the sounds of seagulls in the city\", \"duration\": 130.233, \"uploader\": \"miklovan\", \"upload_date\": \"20130715\", \"tags\": [\"seagull\", \"city\", \"birds\"], \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\"}, {\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\"}], \"webpage_url\": \"https://freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"https://freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"duration_string\": \"2:10\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\", \"_filename\": \"gulls in the city.wav [194503].mp3\", \"filename\": \"gulls in the city.wav [194503].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "hq only",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": \"the sounds of seagulls in the city\", \"duration\": 130.233, \"uploader\": \"miklovan\", \"upload_date\": \"20130715\", \"tags\": [\"seagull\", \"city\", \"birds\"], \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\"}], \"webpage_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"duration_string\": \"2:10\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\", \"_filename\": \"gulls in the city.wav [194503].mp3\", \"filename\": \"gulls in the city.wav [194503].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "doubled host",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://freesound.orghttps://cdn.freesound.org/previews/1/1_2.ogg\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": \"the sounds of seagulls in the city\", \"duration\": 130.233, \"uploader\": \"miklovan\", \"upload_date\": \"20130715\", \"tags\": [\"seagull\", \"city\", \"birds\"], \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/1/1_2.ogg\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"ogg\", \"video_ext\": \"ogg\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\"}], \"webpage_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"duration_string\": \"2:10\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.freesound.org/previews/1/1_2.ogg\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"ogg\", \"video_ext\": \"ogg\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\", \"_filename\": \"gulls in the city.wav [194503].ogg\", \"filename\": \"gulls in the city.wav [194503].ogg\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "bare page",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /></head><body></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": null, \"uploader\": null, \"upload_date\": null, \"tags\": null, \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\", \"format_note\": null, \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": null, \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\"}], \"webpage_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": null, \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\", \"_filename\": \"gulls in the city.wav [194503].mp3\", \"filename\": \"gulls in the city.wav [194503].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Freesound] unable to extract description; please report this issue",
+    "WARNING: [Freesound] unable to extract uploader; please report this issue",
+    "WARNING: [Freesound] unable to extract channels info; please report this issue"
+   ]
+  },
+  {
+   "site": "freesound",
+   "name": "empty tags",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"></ul></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"194503\", \"title\": \"gulls in the city.wav\", \"description\": \"the sounds of seagulls in the city\", \"duration\": 130.233, \"uploader\": \"miklovan\", \"upload_date\": \"20130715\", \"tags\": null, \"formats\": [{\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\", \"format_note\": \"Stereo\", \"quality\": 0, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown (Stereo)\"}, {\"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\"}], \"webpage_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"original_url\": \"http://www.freesound.org/people/miklovan/sounds/194503/\", \"webpage_url_basename\": \"194503\", \"webpage_url_domain\": \"freesound.org\", \"extractor\": \"Freesound\", \"extractor_key\": \"Freesound\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"194503\", \"fulltitle\": \"gulls in the city.wav\", \"duration_string\": \"2:10\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://cdn.freesound.org/previews/194/194503_3567069-hq.mp3\", \"format_note\": \"Stereo\", \"quality\": 1, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown (Stereo)\", \"_filename\": \"gulls in the city.wav [194503].mp3\", \"filename\": \"gulls in the city.wav [194503].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "freesound",
+   "name": "no title",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://cdn.freesound.org/previews/194/194503_3567069-lq.mp3\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Freesound] 194503: Unable to extract song title; please report this issue"
+   ]
+  },
+  {
+   "site": "freesound",
+   "name": "no audio",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [
+    {
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+     "body": "<html><head><meta property=\"og:audio:title\" content=\"gulls in the city.wav\" /><meta property=\"og:audio:artist\" content=\"miklovan\" /></head><body><div id=\"sound_description\"><p>the sounds of seagulls in the city</p></div><span class=\"duration\">130233</span><div id=\"sound_date\">July 15th, 2013</div><dl><dt>Channels</dt><dd>Stereo</dd></dl><ul class=\"tags\"><li><a href=\"/browse/tags/seagull/\">seagull</a></li><li><a href=\"/browse/tags/city/\">city</a></li><li><a href=\"/browse/tags/birds/\">birds</a></li></ul></body></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Freesound] 194503: Unable to extract song url; please report this issue"
+   ]
+  },
+  {
+   "site": "freesound",
+   "name": "missing",
+   "url": "http://www.freesound.org/people/miklovan/sounds/194503/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.freesound.org/people/miklovan/sounds/194503/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Freesound] 194503: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "imgur",
    "name": "video with sound",
    "url": "https://imgur.com/A61SaA1",

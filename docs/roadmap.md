@@ -825,6 +825,11 @@ Known differences from yt-dlp:
 - Two limits remain: mmrl gives an album with no songs an id from its address where yt-dlp gives none, and refuses a song with an empty id where yt-dlp reports that one song and goes on. Both only happen when the API answers oddly.
 - Checked by replay against yt-dlp 2026.12.12 on 20 cases. All 1016 site cases match.
 
+#### 9zh. Freesound (done)
+
+- `adapters/freesound.lua`, following yt-dlp's freesound.py: sounds from `freesound.org/people/<user>/sounds/<id>` links, read from the sound's page, with the uploader, description, length, upload date and tags. When the page names the low-quality preview, the high-quality MP3 is offered beside it.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1027 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
