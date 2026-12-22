@@ -1,0 +1,225 @@
+{
+ "cases": [
+  {
+   "name": "single video",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "single formats",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "album",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">1:02:03</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/142\"><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v3.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "album flat",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">1:02:03</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/142\"><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v3.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ]
+  },
+  {
+   "name": "album no playlist",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">1:02:03</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/142\"><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v3.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--no-playlist"
+   ]
+  },
+  {
+   "name": "album no playlist other id",
+   "url": "https://t.me/vorposte/139",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/139?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">1:02:03</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/142\"><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v3.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-j",
+    "--no-playlist"
+   ]
+  },
+  {
+   "name": "album single param",
+   "url": "https://t.me/vorposte/140?single",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">1:02:03</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/142\"><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v3.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "album single param value",
+   "url": "https://t.me/vorposte/140?single=1&foo=bar",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?foo=bar&embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">1:02:03</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/142\"><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v3.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "album without author",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no text",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no time",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"x\"></time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "broken videos",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/140?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v2.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v2.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no video",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "other id only",
+   "url": "https://t.me/vorposte/140",
+   "responses": [
+    {
+     "url": "https://t.me/vorposte/140?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/vorposte/141?single\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">Some <b>bold</b> text<br/>second line</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "page missing",
+   "url": "https://t.me/vorposte/140",
+   "responses": []
+  },
+  {
+   "name": "newline text",
+   "url": "https://t.me/durov/7",
+   "responses": [
+    {
+     "url": "https://t.me/durov/7?embed=1",
+     "body": "<!DOCTYPE html><html><head><title>Telegram Widget</title></head><body><div class=\"tgme_widget_message_wrap\"><div class=\"tgme_widget_message\"><div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/vorposte\"><span dir=\"auto\">Форпост</span></a></div><div class=\"tgme_widget_message_grouped_wrap\"><a class=\"tgme_widget_message_video_player js-message_video_player\" href=\"https://t.me/durov/7\"><i class=\"tgme_widget_message_video_thumb\" style=\"background-image:url('https://cdn4.telesco.pe/file/thumb_v1.jpg')\"></i><div class=\"tgme_widget_message_video_wrap\"><video class=\"tgme_widget_message_video js-message_video\" src=\"https://cdn4.telesco.pe/file/v1.mp4?token=abc&amp;x=1\" width=\"100%\" height=\"100%\"></video></div><div class=\"message_video_play\"></div><time class=\"message_video_duration js-message_video_duration\">0:33</time></a></div><div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\">a\nb  c &amp; d</div><div class=\"tgme_widget_message_footer\"><a class=\"tgme_widget_message_date\" href=\"https://t.me/vorposte/140\"><time datetime=\"2022-10-21T10:48:00+00:00\" class=\"time\">10:48</time></a></div></div></div></body></html>",
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     }
+    }
+   ]
+  }
+ ]
+}

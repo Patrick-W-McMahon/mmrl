@@ -182,6 +182,9 @@ static void test_example_adapter(void) {
     CHECK_STATUS(mmrl_discover(instance, "https://video.example.com/watch/404", &result), MMRL_ERR_NO_MEDIA);
     CHECK(result == NULL);
     CHECK_STATUS(mmrl_discover(instance, "https://video.example.com/about", &result), MMRL_ERR_NO_MEDIA);
+    CHECK_STATUS(mmrl_discover(instance, "https://video.example.com/nothing", &result), MMRL_ERR_NOTHING);
+    CHECK(result == NULL);
+    CHECK(strncmp(mmrl_last_error(instance), "Extractor example-video returned nothing; please report this issue", 66) == 0);
     CHECK_STATUS(mmrl_discover(instance, "https://other.example.org/watch/42", &result), MMRL_ERR_UNSUPPORTED);
     CHECK(strstr(mmrl_last_error(instance), "other.example.org") != NULL);
     CHECK_STATUS(mmrl_discover(instance, "https://example.com/", &result), MMRL_ERR_UNSUPPORTED);

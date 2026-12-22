@@ -248,6 +248,7 @@ A target of the form `prefix:query` searches with the adapter whose `search_pref
 | `MMRL_OK` | The result holds a video with at least one media candidate, or a playlist. A video in a playlist's entries may have none. |
 | `MMRL_ERR_UNSUPPORTED` | No adapter handles the URL's host, and generic discovery found no media there (or is turned off, or there is no way to fetch), or no adapter offers the search prefix. For a download: the format is DRM-protected or uses encryption MMRL does not handle. |
 | `MMRL_ERR_NO_MEDIA` | An adapter handled the URL but found no media. |
+| `MMRL_ERR_NOTHING` | An adapter called `mmrl.returned_nothing()`, as a yt-dlp extractor that returns None. The message is the warning yt-dlp prints for it; yt-dlp's run ends with no error. (ABI 33) |
 | `MMRL_ERR_NO_FORMAT` | `mmrl_select_formats` found no format matching the selector. |
 | `MMRL_ERR_ADAPTER` | An adapter failed to load or raised an error. The message names it. |
 | `MMRL_ERR_INVALID_RESULT` | An adapter returned something MMRL rejected, such as a non-http URL, an unknown field, or a url result that points back to a page already visited. |

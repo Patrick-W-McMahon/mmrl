@@ -12,6 +12,9 @@ return {
   hosts = { "video.example.com", "*.video.example.com" },
 
   extract = function(url)
+    if url:match("/nothing$") then
+      mmrl.returned_nothing()
+    end
     local id = url:match("^https?://[^/]+/watch/(%d+)")
     if not id then
       return nil

@@ -222,6 +222,7 @@ const char *mmrl_status_string(mmrl_status status) {
         case MMRL_ERR_DOWNLOAD: return "the download failed";
         case MMRL_ERR_THROTTLED: return "the download speed is below throttle limit";
         case MMRL_ERR_COOKIES: return "the cookie file could not be loaded";
+        case MMRL_ERR_NOTHING: return "the adapter returned nothing";
     }
     return "unknown status";
 }

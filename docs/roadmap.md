@@ -794,6 +794,12 @@ Known differences from yt-dlp:
 - `adapters/ninegag.lua`, following yt-dlp's ninegag.py: animated posts from `9gag.com/gag/<id>` links, read from 9GAG's post API. Each video file is a format, with its VP8, VP9 and H.265 copies; the pictures are thumbnails, WebP copies included. A post that isn't animated ends with yt-dlp's "does not contain a video" error, or its warning with `--ignore-no-formats-error`. 9GAG's API is one yt-dlp asks to reach with browser impersonation; mmrl shows yt-dlp's warning for it and sends the request as usual.
 - Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 940 site cases match.
 
+#### 9zc. Telegram (done)
+
+- `adapters/telegram.lua`, following yt-dlp's telegram.py: videos in a public channel's post (`t.me/<channel>/<id>`), read from the post's embed frame. A post with more than one video is a playlist, unless `--no-playlist` or a `single` query asks for the one video; then the video with the post's own id is given.
+- An adapter can now end as a yt-dlp extractor that returns None does, with `mmrl.returned_nothing()`. The C API gives `MMRL_ERR_NOTHING` (ABI 33), and the command line prints yt-dlp's "Extractor telegram:embed returned nothing" warning and goes on with no error.
+- Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 956 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

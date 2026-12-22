@@ -24,7 +24,7 @@ extern "C" {
  * pre-1.0: the ABI revision changes whenever this header changes in an
  * incompatible way. Compare mmrl_abi_version() with MMRL_ABI_VERSION.
  */
-#define MMRL_ABI_VERSION 32u
+#define MMRL_ABI_VERSION 33u
 
 /* Returns the C ABI revision the library was built with. */
 MMRL_API unsigned int mmrl_abi_version(void);
@@ -49,7 +49,9 @@ typedef enum mmrl_status {
     MMRL_ERR_POSTPROCESS = 13,     /* Added in ABI 7: ffmpeg is missing, or a postprocessor failed. */
     MMRL_ERR_DOWNLOAD = 14,        /* Added in ABI 10: the download failed; the error reads as yt-dlp's downloader reports it. */
     MMRL_ERR_THROTTLED = 15,       /* Added in ABI 12: the download stayed below throttled_rate; discover the media again and retry. */
-    MMRL_ERR_COOKIES = 16          /* Added in ABI 18: the cookie file could not be loaded; see mmrl_load_cookies. */
+    MMRL_ERR_COOKIES = 16,         /* Added in ABI 18: the cookie file could not be loaded; see mmrl_load_cookies. */
+    MMRL_ERR_NOTHING = 17          /* Added in ABI 33: the adapter returned nothing, as a yt-dlp extractor that returns None.
+                                      mmrl_last_error gives the warning yt-dlp prints; yt-dlp counts it as no error. */
 } mmrl_status;
 
 /* Returns a short English description of a status code. Never NULL. */

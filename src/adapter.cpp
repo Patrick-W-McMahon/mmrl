@@ -1370,6 +1370,27 @@ int host_unsupported(lua_State *L) {
     return lua_error(L);
 }
 
+/*
+ * mmrl.returned_nothing(): yt-dlp's extractor that returns None, such as an
+ * album that holds no video with the asked id. Discovery stops with
+ * MMRL_ERR_NOTHING and "Extractor name returned nothing; please report this
+ * issue ...", which yt-dlp prints as a warning, not an error.
+ */
+int host_returned_nothing(lua_State *L) {
+    running_context(L, "returned_nothing");
+    Adapter::Runtime *rt = runtime_of(L);
+    try {
+        std::string message = "Extractor " + adapter_name_of(L) + " returned nothing" + kReportNote;
+        lua_pushlstring(L, message.data(), message.size());
+        rt->expected_error = std::move(message);
+        rt->expected_bare = true;
+    } catch (const std::bad_alloc &) {
+        return fail(L, MMRL_ERR_OUT_OF_MEMORY, "out of memory");
+    }
+    rt->failure = MMRL_ERR_NOTHING;
+    return lua_error(L);
+}
+
 /* mmrl.debug(text): yt-dlp's write_debug, shown with --verbose. */
 int host_debug(lua_State *L) {
     DiscoverContext &context = running_context(L, "debug");
@@ -1762,6 +1783,7 @@ void open_sandbox(lua_State *L) {
         {"debug", host_debug},
         {"fail", host_fail},
         {"unsupported", host_unsupported},
+        {"returned_nothing", host_returned_nothing},
         {"login_info", host_login_info},
         {"twofactor", host_twofactor},
         {"twofactor_given", host_twofactor_given},

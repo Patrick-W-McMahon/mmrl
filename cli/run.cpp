@@ -1874,6 +1874,11 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
     mmrl_result *raw = nullptr;
     const mmrl_status discovered = entry ? mmrl_discover_entry(instance_, entry, &raw) : mmrl_discover(instance_, url.c_str(), &raw);
     if (discovered == MMRL_ERR_COOKIES) throw CookieLoadFailed{};
+    if (discovered == MMRL_ERR_NOTHING) {
+        /* __extract_info: an extractor that returns None is a warning, and the run goes on with no error. */
+        report_warning(mmrl_last_error(instance_));
+        return std::nullopt;
+    }
     if (discovered != MMRL_OK || !raw) {
         std::string msg = mmrl_last_error(instance_);
         /* yt-dlp's UnsupportedError, raised by an extractor, names no extractor. */
