@@ -31546,6 +31546,245 @@
    ]
   },
   {
+   "site": "mocha",
+   "name": "video",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    },
+    {
+     "url": "https://cdn.mocha.example/24277/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.mocha.example/24277/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"24277\", \"display_id\": \"chuyen-meo-gia-su-tu-nhan\", \"title\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed\", \"formats\": [{\"url\": \"https://cdn.mocha.example/24277/480.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"url\": \"https://cdn.mocha.example/24277/orig.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\"}, {\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://cdn.mocha.example/24277/360.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cdn.mocha.example/24277/720.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"description\": \"M\\u00e8o\", \"duration\": 99, \"view_count\": 12, \"like_count\": 3, \"dislike_count\": 0, \"thumbnail\": \"https://img.mocha.example/t.jpg\", \"timestamp\": 1691312400, \"is_live\": false, \"channel\": \"K\\u00eanh M\\u00e8o\", \"channel_id\": \"kenh-meo-77\", \"channel_follower_count\": 1000, \"categories\": [\"Gi\\u1ea3i tr\\u00ed\"], \"comment_count\": 1, \"webpage_url\": \"http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"original_url\": \"http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"webpage_url_basename\": \"chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"webpage_url_domain\": \"video.mocha.com.vn\", \"extractor\": \"MochaVideo\", \"extractor_key\": \"MochaVideo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.mocha.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed\", \"duration_string\": \"1:39\", \"upload_date\": \"20230806\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cdn.mocha.example/24277/720.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed [24277].mp4\", \"filename\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed [24277].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mocha",
+   "name": "video json",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    },
+    {
+     "url": "https://cdn.mocha.example/24277/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.mocha.example/24277/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"24277\", \"display_id\": \"chuyen-meo-gia-su-tu-nhan\", \"title\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed\", \"formats\": [{\"url\": \"https://cdn.mocha.example/24277/480.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"url\": \"https://cdn.mocha.example/24277/orig.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\"}, {\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://cdn.mocha.example/24277/360.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cdn.mocha.example/24277/720.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"description\": \"M\\u00e8o\", \"duration\": 99, \"view_count\": 12, \"like_count\": 3, \"dislike_count\": 0, \"thumbnail\": \"https://img.mocha.example/t.jpg\", \"timestamp\": 1691312400, \"is_live\": false, \"channel\": \"K\\u00eanh M\\u00e8o\", \"channel_id\": \"kenh-meo-77\", \"channel_follower_count\": 1000, \"categories\": [\"Gi\\u1ea3i tr\\u00ed\"], \"comment_count\": 1, \"webpage_url\": \"http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"original_url\": \"http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"webpage_url_basename\": \"chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"webpage_url_domain\": \"video.mocha.com.vn\", \"extractor\": \"MochaVideo\", \"extractor_key\": \"MochaVideo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.mocha.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed\", \"duration_string\": \"1:39\", \"upload_date\": \"20230806\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://cdn.mocha.example/24277/720.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed [24277].mp4\", \"filename\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed [24277].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cdn.mocha.example/24277/720.m3u8\", \"manifest_url\": \"https://cdn.mocha.example/24277/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mocha",
+   "name": "video formats",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    },
+    {
+     "url": "https://cdn.mocha.example/24277/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.mocha.example/24277/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[MochaVideo] Extracting URL: http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+    "[MochaVideo] chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277: Downloading JSON metadata",
+    "[MochaVideo] 24277: Downloading m3u8 information",
+    "[info] Available formats for 24277:",
+    "ID   EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "0    mp4 unknown    |                 https | unknown     unknown",
+    "1    mp4 unknown    |                 https | unknown     unknown",
+    "640  mp4 640x360    | ~ 7.55MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | ~15.11MiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mocha",
+   "name": "channel list",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": [{\"name\": \"x\"}], \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": null, \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"24277\", \"display_id\": \"chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"title\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed\", \"formats\": [{\"url\": \"https://cdn.mocha.example/24277/orig.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"subtitles\": {}, \"description\": \"M\\u00e8o\", \"duration\": 99, \"view_count\": 12, \"like_count\": 3, \"dislike_count\": 0, \"thumbnail\": \"https://img.mocha.example/t.jpg\", \"timestamp\": 1691312400, \"is_live\": false, \"channel\": null, \"channel_id\": null, \"channel_follower_count\": null, \"categories\": [\"Gi\\u1ea3i tr\\u00ed\"], \"comment_count\": 1, \"webpage_url\": \"http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"original_url\": \"http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"webpage_url_basename\": \"chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277\", \"webpage_url_domain\": \"video.mocha.com.vn\", \"extractor\": \"MochaVideo\", \"extractor_key\": \"MochaVideo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.mocha.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed\", \"duration_string\": \"1:39\", \"upload_date\": \"20230806\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://cdn.mocha.example/24277/orig.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_filename\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed [24277].mp4\", \"filename\": \"Chuy\\u1ec7n m\\u00e8o gi\\u1ea3 s\\u01b0 t\\u1eed [24277].mp4\", \"__write_download_archive\": false}], \"url\": \"https://cdn.mocha.example/24277/orig.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mocha",
+   "name": "no original",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 5, \"list_resolution\": [\"https://cdn.mocha.example/5.mp4\"]}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'NoneType' object has no attribute 'get'"
+   ]
+  },
+  {
+   "site": "mocha",
+   "name": "no id",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: An extractor error has occurred. (caused by KeyError('id')); please report this issue"
+   ]
+  },
+  {
+   "site": "mocha",
+   "name": "no detail",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: An extractor error has occurred. (caused by KeyError('videoDetail')); please report this issue"
+   ]
+  },
+  {
+   "site": "mocha",
+   "name": "manifest missing",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.mocha.example/24277/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MochaVideo] 24277: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "mocha",
+   "name": "api missing",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token="
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MochaVideo] chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "monstersiren",
    "name": "song",
    "url": "https://monster-siren.hypergryph.com/music/514562",

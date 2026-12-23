@@ -1033,6 +1033,11 @@ Known differences from yt-dlp:
 - `adapters/veo.lua`, following yt-dlp's veo.py: matches at `app.veo.co/matches/<id>`, with the video files from Veo's app API. A panoramic file is listed only once a request for it succeeds, as yt-dlp checks it.
 - Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1427 site cases match.
 
+#### 9zzv. Mocha (done)
+
+- `adapters/mocha.lua`, following yt-dlp's mocha.py: videos at `video.mocha.com.vn/<slug>`, with the MP4 files and HLS streams from Mocha's video API. A channel id the API gives as a number is written as text, since mmrl keeps channel ids as text.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1436 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

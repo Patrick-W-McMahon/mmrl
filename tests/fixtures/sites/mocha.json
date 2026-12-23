@@ -1,0 +1,110 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    },
+    {
+     "url": "https://cdn.mocha.example/24277/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    },
+    {
+     "url": "https://cdn.mocha.example/24277/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    },
+    {
+     "url": "https://cdn.mocha.example/24277/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "channel list",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": [{\"name\": \"x\"}], \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": null, \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no original",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 5, \"list_resolution\": [\"https://cdn.mocha.example/5.mp4\"]}}}"
+    }
+   ]
+  },
+  {
+   "name": "no id",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {}}}"
+    }
+   ]
+  },
+  {
+   "name": "no detail",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": [
+    {
+     "url": "http://apivideo.mocha.com.vn:8081/onMediaBackendBiz/mochavideo/getVideoDetail?url=http%3A%2F%2Fvideo.mocha.com.vn%2Fchuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277&token=",
+     "body": "{\"data\": {\"videoDetail\": {\"id\": 24277, \"slug\": \"chuyen-meo-gia-su-tu-nhan\", \"name\": \"Chuyện mèo giả sư tử\", \"description\": \"Mèo\", \"durationS\": 99, \"total_view\": 12, \"total_like\": 3, \"total_unlike\": 0, \"image_path_thumb\": \"https://img.mocha.example/t.jpg\", \"publish_time\": 1691312400000, \"isLive\": false, \"channels\": {\"0\": {\"name\": \"Kênh Mèo\", \"id\": \"kenh-meo-77\", \"numfollow\": 1000}}, \"categories\": [{\"categoryname\": \"Giải trí\"}, {}], \"total_comment\": 1, \"list_resolution\": [{\"video_path\": \"https://cdn.mocha.example/24277/master.m3u8\"}, \"https://cdn.mocha.example/24277/480.mp4\"], \"original_path\": \"https://cdn.mocha.example/24277/orig.mp4\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",
+   "responses": []
+  }
+ ]
+}
