@@ -1,0 +1,103 @@
+{
+ "cases": [
+  {
+   "name": "clip",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": [
+    {
+     "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620,view=json.bild.html",
+     "body": "{\"title\": \"  Der Sprungturm-Skandal &amp; mehr \", \"description\": \"Ein Bademeister &quot;sorgt&quot;\", \"poster\": \"https://bilder.bild.example/p.jpg\", \"durationSec\": \"69\", \"clipList\": [{\"srces\": [{\"src\": \"https://vod.bild.example/85158620/master.m3u8\", \"type\": \"application/x-mpegURL\"}, {\"src\": \"https://vod.bild.example/85158620.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\", \"type\": \"video/mp4\"}, {\"type\": \"video/mp4\"}, {\"src\": \"https://vod.bild.example/x.webm\", \"type\": \"video/webm\"}, {\"src\": \"https://vod.bild.example/y\"}]}]}"
+    },
+    {
+     "url": "https://vod.bild.example/85158620/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "clip json",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": [
+    {
+     "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620,view=json.bild.html",
+     "body": "{\"title\": \"  Der Sprungturm-Skandal &amp; mehr \", \"description\": \"Ein Bademeister &quot;sorgt&quot;\", \"poster\": \"https://bilder.bild.example/p.jpg\", \"durationSec\": \"69\", \"clipList\": [{\"srces\": [{\"src\": \"https://vod.bild.example/85158620/master.m3u8\", \"type\": \"application/x-mpegURL\"}, {\"src\": \"https://vod.bild.example/85158620.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\", \"type\": \"video/mp4\"}, {\"type\": \"video/mp4\"}, {\"src\": \"https://vod.bild.example/x.webm\", \"type\": \"video/webm\"}, {\"src\": \"https://vod.bild.example/y\"}]}]}"
+    },
+    {
+     "url": "https://vod.bild.example/85158620/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "clip formats",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": [
+    {
+     "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620,view=json.bild.html",
+     "body": "{\"title\": \"  Der Sprungturm-Skandal &amp; mehr \", \"description\": \"Ein Bademeister &quot;sorgt&quot;\", \"poster\": \"https://bilder.bild.example/p.jpg\", \"durationSec\": \"69\", \"clipList\": [{\"srces\": [{\"src\": \"https://vod.bild.example/85158620/master.m3u8\", \"type\": \"application/x-mpegURL\"}, {\"src\": \"https://vod.bild.example/85158620.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\", \"type\": \"video/mp4\"}, {\"type\": \"video/mp4\"}, {\"src\": \"https://vod.bild.example/x.webm\", \"type\": \"video/webm\"}, {\"src\": \"https://vod.bild.example/y\"}]}]}"
+    },
+    {
+     "url": "https://vod.bild.example/85158620/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "mp4 only",
+   "url": "http://bild.de/video/clip/apple-ipad-air/das-koennen-die-neuen-ipads-38184146,auto=true.bild.html",
+   "responses": [
+    {
+     "url": "http://bild.de/video/clip/apple-ipad-air/das-koennen-die-neuen-ipads-38184146,auto=true,view=json.bild.html",
+     "body": "{\"title\": \"Das k\\u00f6nnen die neuen iPads\", \"clipList\": [{\"srces\": [{\"src\": \"https://vod.bild.example/38184146.mp4\", \"type\": \"video/mp4\"}]}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": [
+    {
+     "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620,view=json.bild.html",
+     "body": "{\"title\": \"  Der Sprungturm-Skandal &amp; mehr \", \"description\": \"Ein Bademeister &quot;sorgt&quot;\", \"poster\": \"https://bilder.bild.example/p.jpg\", \"durationSec\": \"69\", \"clipList\": [{\"srces\": [{\"src\": \"https://vod.bild.example/85158620/master.m3u8\", \"type\": \"application/x-mpegURL\"}, {\"src\": \"https://vod.bild.example/85158620.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\", \"type\": \"video/mp4\"}, {\"type\": \"video/mp4\"}, {\"src\": \"https://vod.bild.example/x.webm\", \"type\": \"video/webm\"}, {\"src\": \"https://vod.bild.example/y\"}]}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no sources",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": [
+    {
+     "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620,view=json.bild.html",
+     "body": "{\"title\": \"T\", \"clipList\": []}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": [
+    {
+     "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620,view=json.bild.html",
+     "body": "{\"clipList\": [{\"srces\": [{\"src\": \"https://vod.bild.example/x.mp4\", \"type\": \"video/mp4\"}]}]}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.bild.de/video/clip/news-ausland/deftiger-abgang-85158620.bild.html",
+   "responses": []
+  }
+ ]
+}

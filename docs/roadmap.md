@@ -941,6 +941,11 @@ Known differences from yt-dlp:
 - `adapters/hitrecord.lua`, following yt-dlp's hitrecord.py: records at `hitrecord.org/records/<id>`, from HitRecord's API.
 - Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1278 site cases match.
 
+#### 9zzd. Bild (done)
+
+- `adapters/bild.lua`, following yt-dlp's bild.py: videos at `bild.de/.../<name>-<id>.bild.html`, with the MP4 and HLS sources from the JSON Bild serves beside the page and a warning for any other kind.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1286 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
