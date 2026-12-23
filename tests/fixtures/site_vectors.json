@@ -34093,6 +34093,387 @@
    ]
   },
   {
+   "site": "podbayfm",
+   "name": "episode",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"episode\": {\"_id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"mediaURL\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"<p>We begin our epic six part series on <b>Henry Kissinger</b>.</p>\", \"image\": \"eyJhbGciOiAiSFMyNTYifQ.eyJ1cmwiOiAiaHR0cHM6Ly9pbWcuZXhhbXBsZS9rLmpwZyJ9.sig\", \"timestamp\": 1647338400, \"duration\": 5001}}}}</script></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"url\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"We begin our epic six part series on Henry Kissinger.\", \"thumbnail\": \"https://img.example/k.jpg\", \"timestamp\": 1647338400, \"duration\": 5001, \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"webpage_url_basename\": \"1647338400\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.example/k.jpg\", \"id\": \"0\"}], \"display_id\": \"62306451f4a48e58d0c4d6a8\", \"fulltitle\": \"Part One: Kissinger\", \"duration_string\": \"1:23:21\", \"upload_date\": \"20220315\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "episode json",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"episode\": {\"_id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"mediaURL\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"<p>We begin our epic six part series on <b>Henry Kissinger</b>.</p>\", \"image\": \"eyJhbGciOiAiSFMyNTYifQ.eyJ1cmwiOiAiaHR0cHM6Ly9pbWcuZXhhbXBsZS9rLmpwZyJ9.sig\", \"timestamp\": 1647338400, \"duration\": 5001}}}}</script></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"url\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"We begin our epic six part series on Henry Kissinger.\", \"thumbnail\": \"https://img.example/k.jpg\", \"timestamp\": 1647338400, \"duration\": 5001, \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"webpage_url_basename\": \"1647338400\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.example/k.jpg\", \"id\": \"0\"}], \"display_id\": \"62306451f4a48e58d0c4d6a8\", \"fulltitle\": \"Part One: Kissinger\", \"duration_string\": \"1:23:21\", \"upload_date\": \"20220315\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "episode formats",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"episode\": {\"_id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"mediaURL\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"<p>We begin our epic six part series on <b>Henry Kissinger</b>.</p>\", \"image\": \"eyJhbGciOiAiSFMyNTYifQ.eyJ1cmwiOiAiaHR0cHM6Ly9pbWcuZXhhbXBsZS9rLmpwZyJ9.sig\", \"timestamp\": 1647338400, \"duration\": 5001}}}}</script></html>"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [
+    "[PodbayFM] Extracting URL: https://podbay.fm/p/behind-the-bastards/e/1647338400",
+    "[PodbayFM] 1647338400: Downloading webpage",
+    "[info] Available formats for 62306451f4a48e58d0c4d6a8:",
+    "ID EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "---------------------------------------------",
+    "0  mp3 audio only | https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "bad image token",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"episode\": {\"_id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"mediaURL\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"<p>We begin our epic six part series on <b>Henry Kissinger</b>.</p>\", \"image\": \"not a token\", \"timestamp\": 1647338400, \"duration\": 5001}}}}</script></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"url\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"We begin our epic six part series on Henry Kissinger.\", \"timestamp\": 1647338400, \"duration\": 5001, \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"webpage_url_basename\": \"1647338400\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"62306451f4a48e58d0c4d6a8\", \"fulltitle\": \"Part One: Kissinger\", \"duration_string\": \"1:23:21\", \"upload_date\": \"20220315\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "image without url",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"episode\": {\"_id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"mediaURL\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"<p>We begin our epic six part series on <b>Henry Kissinger</b>.</p>\", \"image\": \"eyJhbGciOiAiSFMyNTYifQ.eyJ3IjogMTB9.sig\", \"timestamp\": 1647338400, \"duration\": 5001}}}}</script></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"62306451f4a48e58d0c4d6a8\", \"title\": \"Part One: Kissinger\", \"url\": \"https://chtbl.example/kissinger.mp3\", \"description\": \"We begin our epic six part series on Henry Kissinger.\", \"timestamp\": 1647338400, \"duration\": 5001, \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"webpage_url_basename\": \"1647338400\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"62306451f4a48e58d0c4d6a8\", \"fulltitle\": \"Part One: Kissinger\", \"duration_string\": \"1:23:21\", \"upload_date\": \"20220315\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"filename\": \"Part One\\uff1a Kissinger [62306451f4a48e58d0c4d6a8].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "sparse episode",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"episode\": {\"_id\": \"abc\", \"title\": \"T\", \"mediaURL\": \"https://a.example/x.mp3\", \"timestamp\": \"1647338400\", \"duration\": 12.7}}}}</script></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"abc\", \"title\": \"T\", \"url\": \"https://a.example/x.mp3\", \"timestamp\": 1647338400, \"duration\": 12, \"ext\": \"mp3\", \"vcodec\": \"none\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards/e/1647338400\", \"webpage_url_basename\": \"1647338400\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"abc\", \"fulltitle\": \"T\", \"duration_string\": \"12\", \"upload_date\": \"20220315\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"T [abc].mp3\", \"filename\": \"T [abc].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "no episode",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {}}}</script></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1647338400: An extractor error has occurred. (caused by KeyError('episode')); please report this issue"
+   ]
+  },
+  {
+   "site": "podbayfm",
+   "name": "no next data",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [
+    {
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+     "body": "<html></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [PodbayFM] 1647338400: Unable to extract next.js data; please report this issue"
+   ]
+  },
+  {
+   "site": "podbayfm",
+   "name": "missing",
+   "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/p/behind-the-bastards/e/1647338400"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [PodbayFM] 1647338400: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel",
+   "url": "https://podbay.fm/p/behind-the-bastards",
+   "responses": [
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards",
+     "body": "{\"podcast\": {\"title\": \"Behind the Bastards\", \"episodes\": [{\"_id\": \"e1\", \"title\": \"Episode 1\", \"mediaURL\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60}, {\"_id\": \"e2\", \"title\": \"Episode 2\", \"mediaURL\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120}, {\"_id\": \"e3\", \"title\": \"Episode 3\", \"mediaURL\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180}]}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000001\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"playlist_autonumber\": 1, \"display_id\": \"e1\", \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000002\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"playlist_autonumber\": 2, \"display_id\": \"e2\", \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000003\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"playlist_autonumber\": 3, \"display_id\": \"e3\", \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel json",
+   "url": "https://podbay.fm/p/behind-the-bastards",
+   "responses": [
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards",
+     "body": "{\"podcast\": {\"title\": \"Behind the Bastards\", \"episodes\": [{\"_id\": \"e1\", \"title\": \"Episode 1\", \"mediaURL\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60}, {\"_id\": \"e2\", \"title\": \"Episode 2\", \"mediaURL\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120}, {\"_id\": \"e3\", \"title\": \"Episode 3\", \"mediaURL\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"behind-the-bastards\", \"title\": \"Behind the Bastards\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000001\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"playlist_autonumber\": 1, \"display_id\": \"e1\", \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000002\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"playlist_autonumber\": 2, \"display_id\": \"e2\", \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000003\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"playlist_autonumber\": 3, \"display_id\": \"e3\", \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards\", \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFMChannel\", \"extractor_key\": \"PodbayFMChannel\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel flat",
+   "url": "https://podbay.fm/p/behind-the-bastards",
+   "responses": [
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards",
+     "body": "{\"podcast\": {\"title\": \"Behind the Bastards\", \"episodes\": [{\"_id\": \"e1\", \"title\": \"Episode 1\", \"mediaURL\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60}, {\"_id\": \"e2\", \"title\": \"Episode 2\", \"mediaURL\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120}, {\"_id\": \"e3\", \"title\": \"Episode 3\", \"mediaURL\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"behind-the-bastards\", \"title\": \"Behind the Bastards\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000001\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"playlist_autonumber\": 1, \"display_id\": \"e1\", \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000002\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"playlist_autonumber\": 2, \"display_id\": \"e2\", \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000003\", \"playlist_count\": 3, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 3, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"playlist_autonumber\": 3, \"display_id\": \"e3\", \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"original_url\": \"https://podbay.fm/p/behind-the-bastards\", \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"extractor\": \"PodbayFMChannel\", \"extractor_key\": \"PodbayFMChannel\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel two pages",
+   "url": "https://podbay.fm/p/behind-the-bastards/",
+   "responses": [
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards",
+     "body": "{\"podcast\": {\"title\": \"Behind the Bastards\", \"episodes\": [{\"_id\": \"e1\", \"title\": \"Episode 1\", \"mediaURL\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60}, {\"_id\": \"e2\", \"title\": \"Episode 2\", \"mediaURL\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120}, {\"_id\": \"e3\", \"title\": \"Episode 3\", \"mediaURL\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180}, {\"_id\": \"e4\", \"title\": \"Episode 4\", \"mediaURL\": \"https://a.example/4.mp3\", \"timestamp\": 1600000004, \"duration\": 240}, {\"_id\": \"e5\", \"title\": \"Episode 5\", \"mediaURL\": \"https://a.example/5.mp3\", \"timestamp\": 1600000005, \"duration\": 300}, {\"_id\": \"e6\", \"title\": \"Episode 6\", \"mediaURL\": \"https://a.example/6.mp3\", \"timestamp\": 1600000006, \"duration\": 360}, {\"_id\": \"e7\", \"title\": \"Episode 7\", \"mediaURL\": \"https://a.example/7.mp3\", \"timestamp\": 1600000007, \"duration\": 420}, {\"_id\": \"e8\", \"title\": \"Episode 8\", \"mediaURL\": \"https://a.example/8.mp3\", \"timestamp\": 1600000008, \"duration\": 480}, {\"_id\": \"e9\", \"title\": \"Episode 9\", \"mediaURL\": \"https://a.example/9.mp3\", \"timestamp\": 1600000009, \"duration\": 540}, {\"_id\": \"e10\", \"title\": \"Episode 10\", \"mediaURL\": \"https://a.example/10.mp3\", \"timestamp\": 1600000010, \"duration\": 600}]}}"
+    },
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=1&slug=behind-the-bastards",
+     "body": "{\"podcast\": {\"episodes\": [{\"_id\": \"e11\", \"title\": \"Episode 11\", \"mediaURL\": \"https://a.example/11.mp3\", \"timestamp\": 1600000011, \"duration\": 660}, {\"_id\": \"e12\", \"title\": \"Episode 12\", \"mediaURL\": \"https://a.example/12.mp3\", \"timestamp\": 1600000012, \"duration\": 720}]}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    },
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=1&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000001\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 12, \"playlist_autonumber\": 1, \"display_id\": \"e1\", \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://a.example/2.mp3\", \"timestamp\": 1600000002, \"duration\": 120, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000002\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 12, \"playlist_autonumber\": 2, \"display_id\": \"e2\", \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://a.example/3.mp3\", \"timestamp\": 1600000003, \"duration\": 180, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000003\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 3, \"__last_playlist_index\": 12, \"playlist_autonumber\": 3, \"display_id\": \"e3\", \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e4\", \"title\": \"Episode 4\", \"url\": \"https://a.example/4.mp3\", \"timestamp\": 1600000004, \"duration\": 240, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000004\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 4, \"__last_playlist_index\": 12, \"playlist_autonumber\": 4, \"display_id\": \"e4\", \"fulltitle\": \"Episode 4\", \"duration_string\": \"4:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 4 [e4].mp3\", \"filename\": \"Episode 4 [e4].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e5\", \"title\": \"Episode 5\", \"url\": \"https://a.example/5.mp3\", \"timestamp\": 1600000005, \"duration\": 300, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000005\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 5, \"__last_playlist_index\": 12, \"playlist_autonumber\": 5, \"display_id\": \"e5\", \"fulltitle\": \"Episode 5\", \"duration_string\": \"5:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 5 [e5].mp3\", \"filename\": \"Episode 5 [e5].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e6\", \"title\": \"Episode 6\", \"url\": \"https://a.example/6.mp3\", \"timestamp\": 1600000006, \"duration\": 360, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000006\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 6, \"__last_playlist_index\": 12, \"playlist_autonumber\": 6, \"display_id\": \"e6\", \"fulltitle\": \"Episode 6\", \"duration_string\": \"6:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 6 [e6].mp3\", \"filename\": \"Episode 6 [e6].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e7\", \"title\": \"Episode 7\", \"url\": \"https://a.example/7.mp3\", \"timestamp\": 1600000007, \"duration\": 420, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000007\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 7, \"__last_playlist_index\": 12, \"playlist_autonumber\": 7, \"display_id\": \"e7\", \"fulltitle\": \"Episode 7\", \"duration_string\": \"7:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 7 [e7].mp3\", \"filename\": \"Episode 7 [e7].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e8\", \"title\": \"Episode 8\", \"url\": \"https://a.example/8.mp3\", \"timestamp\": 1600000008, \"duration\": 480, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000008\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 8, \"__last_playlist_index\": 12, \"playlist_autonumber\": 8, \"display_id\": \"e8\", \"fulltitle\": \"Episode 8\", \"duration_string\": \"8:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 8 [e8].mp3\", \"filename\": \"Episode 8 [e8].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e9\", \"title\": \"Episode 9\", \"url\": \"https://a.example/9.mp3\", \"timestamp\": 1600000009, \"duration\": 540, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000009\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 9, \"__last_playlist_index\": 12, \"playlist_autonumber\": 9, \"display_id\": \"e9\", \"fulltitle\": \"Episode 9\", \"duration_string\": \"9:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 9 [e9].mp3\", \"filename\": \"Episode 9 [e9].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e10\", \"title\": \"Episode 10\", \"url\": \"https://a.example/10.mp3\", \"timestamp\": 1600000010, \"duration\": 600, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000010\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 10, \"__last_playlist_index\": 12, \"playlist_autonumber\": 10, \"display_id\": \"e10\", \"fulltitle\": \"Episode 10\", \"duration_string\": \"10:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 10 [e10].mp3\", \"filename\": \"Episode 10 [e10].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e11\", \"title\": \"Episode 11\", \"url\": \"https://a.example/11.mp3\", \"timestamp\": 1600000011, \"duration\": 660, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000011\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 11, \"__last_playlist_index\": 12, \"playlist_autonumber\": 11, \"display_id\": \"e11\", \"fulltitle\": \"Episode 11\", \"duration_string\": \"11:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 11 [e11].mp3\", \"filename\": \"Episode 11 [e11].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e12\", \"title\": \"Episode 12\", \"url\": \"https://a.example/12.mp3\", \"timestamp\": 1600000012, \"duration\": 720, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000012\", \"playlist_count\": 12, \"playlist\": \"Behind the Bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": \"Behind the Bastards\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards/\", \"n_entries\": 12, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 12, \"__last_playlist_index\": 12, \"playlist_autonumber\": 12, \"display_id\": \"e12\", \"fulltitle\": \"Episode 12\", \"duration_string\": \"12:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 12 [e12].mp3\", \"filename\": \"Episode 12 [e12].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel untitled",
+   "url": "https://podbay.fm/p/behind-the-bastards",
+   "responses": [
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards",
+     "body": "{\"podcast\": {\"episodes\": [{\"_id\": \"e1\", \"title\": \"Episode 1\", \"mediaURL\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60}]}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://a.example/1.mp3\", \"timestamp\": 1600000001, \"duration\": 60, \"ext\": \"mp3\", \"vcodec\": \"none\", \"extractor\": \"PodbayFM\", \"extractor_key\": \"PodbayFM\", \"webpage_url\": \"https://podbay.fm/p/behind-the-bastards/e/1600000001\", \"playlist_count\": 1, \"playlist\": \"behind-the-bastards\", \"playlist_id\": \"behind-the-bastards\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://podbay.fm/p/behind-the-bastards\", \"n_entries\": 1, \"webpage_url_basename\": \"behind-the-bastards\", \"webpage_url_domain\": \"podbay.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 1, \"playlist_autonumber\": 1, \"display_id\": \"e1\", \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"upload_date\": \"20200913\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel no podcast",
+   "url": "https://podbay.fm/p/behind-the-bastards",
+   "responses": [
+    {
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards",
+     "body": "{\"error\": \"nope\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: behind-the-bastards: An extractor error has occurred. (caused by KeyError('podcast')); please report this issue"
+   ]
+  },
+  {
+   "site": "podbayfm",
+   "name": "channel missing",
+   "url": "https://podbay.fm/p/behind-the-bastards",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://podbay.fm/api/podcast?reverse=true&page=0&slug=behind-the-bastards"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [PodbayFMChannel] Downloading channel JSON page 1: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "reddit",
    "name": "video hosted on reddit",
    "url": "https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/",
