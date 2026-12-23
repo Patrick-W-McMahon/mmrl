@@ -1078,6 +1078,11 @@ Known differences from yt-dlp:
 - `adapters/tv2hu.lua` and `adapters/tv2hu-series.lua`, following yt-dlp's tv2hu.py: videos with their HLS stream from TV2 Play's search and streaming APIs, show pages as playlists of their ribbons, and ribbons as playlists of their videos.
 - Checked by replay against yt-dlp 2026.12.12 on 19 cases. All 1517 site cases match.
 
+#### 9zzze. Dumpert (done)
+
+- `adapters/dumpert.lua`, following yt-dlp's dumpert.py: items, mediabase and embed links, with the video's files, HLS streams and stills from Dumpert's mobile API.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1528 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
