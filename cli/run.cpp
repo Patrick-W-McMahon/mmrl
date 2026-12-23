@@ -1897,6 +1897,19 @@ auto Runner::reextracting(F &&step) -> decltype(step()) {
 }
 
 /* entry: the playlist entry url came from, whose url_transparent fields go over the page's. */
+/* yt-dlp's truncate_string(s, left, right): a text over left + right characters keeps its first left - 3, then
+   "..." and its last right. Characters are counted as Python counts them, one to a code point. */
+static std::string truncate_string(const std::string &s, std::size_t left, std::size_t right) {
+    std::vector<std::size_t> starts; /* Where each code point starts. */
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if ((static_cast<unsigned char>(s[i]) & 0xC0) != 0x80) starts.push_back(i);
+    }
+    if (starts.size() <= left + right) return s;
+    std::string out = s.substr(0, starts[left - 3]) + "...";
+    if (right) out += s.substr(starts[starts.size() - right]);
+    return out;
+}
+
 std::optional<Value> Runner::extract_info(const std::string &url, const Value &extra, const mmrl_result *entry) {
     return reextracting([&] { return extract_info_once(url, extra, entry); });
 }
@@ -1910,7 +1923,7 @@ std::optional<Value> Runner::extract_info_once(const std::string &url, const Val
         report_error(msg);
         return std::nullopt;
     }
-    to_screen("[" + adapter + "] Extracting URL: " + url);
+    to_screen("[" + adapter + "] Extracting URL: " + (flag("verbose") ? url : truncate_string(url, 100, 20)));
     mmrl_result *raw = nullptr;
     const mmrl_status discovered = entry ? mmrl_discover_entry(instance_, entry, &raw) : mmrl_discover(instance_, url.c_str(), &raw);
     if (discovered == MMRL_ERR_COOKIES) throw CookieLoadFailed{};

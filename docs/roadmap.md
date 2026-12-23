@@ -880,6 +880,12 @@ Known differences from yt-dlp:
 - A video may set `webpage_url = mmrl.null`, as yt-dlp keeps an extractor's `None`.
 - Checked by replay against yt-dlp 2026.12.12 on 22 cases. All 1169 site cases match.
 
+#### 9zr. iHeartRadio (done)
+
+- `adapters/iheart.lua` and `adapters/iheart-podcast.lua`, following yt-dlp's iheart.py: episodes from `iheart.com/podcast/<show>/episode/<slug>-<id>` and `iheartradio:<id>` links, and whole podcasts from `iheart.com/podcast/<slug>-<id>` and `iheartpodcastnetwork.com`, each episode listed by its `iheartradio:` link with the date, length and picture the list gives.
+- The command line now shortens a long link in "Extracting URL" as yt-dlp does, unless `--verbose` is on.
+- Checked by replay against yt-dlp 2026.12.12 on 18 cases. All 1187 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

@@ -19575,6 +19575,511 @@
    ]
   },
   {
+   "site": "iheart",
+   "name": "episode",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"id\": 70346499, \"title\": \"Part One: Alexander Lukashenko\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [
+    "{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"id\": \"70346499\", \"title\": \"Part One: Alexander Lukashenko\", \"url\": \"https://podtrac.example/x.mp3\", \"webpage_url\": \"https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true\", \"original_url\": \"https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true\", \"webpage_url_basename\": \"part-one-alexander-lukashenko-the-dictator-70346499\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio\", \"extractor_key\": \"IHeartRadio\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://i.iheart.example/x.jpg\", \"id\": \"0\"}], \"display_id\": \"70346499\", \"fulltitle\": \"Part One: Alexander Lukashenko\", \"duration_string\": \"1:00:00\", \"upload_date\": \"20200818\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "episode json",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"id\": 70346499, \"title\": \"Part One: Alexander Lukashenko\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [
+    "{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"id\": \"70346499\", \"title\": \"Part One: Alexander Lukashenko\", \"url\": \"https://podtrac.example/x.mp3\", \"webpage_url\": \"https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true\", \"original_url\": \"https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true\", \"webpage_url_basename\": \"part-one-alexander-lukashenko-the-dictator-70346499\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio\", \"extractor_key\": \"IHeartRadio\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://i.iheart.example/x.jpg\", \"id\": \"0\"}], \"display_id\": \"70346499\", \"fulltitle\": \"Part One: Alexander Lukashenko\", \"duration_string\": \"1:00:00\", \"upload_date\": \"20200818\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "episode formats",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"id\": 70346499, \"title\": \"Part One: Alexander Lukashenko\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [
+    "[iheartradio] Extracting URL: https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukash...70346499/?embed=true",
+    "[iheartradio] 70346499: Downloading JSON metadata",
+    "[info] Available formats for 70346499:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "------------------------------------------",
+    "0  mp3 unknown    | https | unknown mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "app link",
+   "url": "iheartradio:70346499",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"id\": 70346499, \"title\": \"Part One: Alexander Lukashenko\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [
+    "{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"id\": \"70346499\", \"title\": \"Part One: Alexander Lukashenko\", \"url\": \"https://podtrac.example/x.mp3\", \"webpage_url\": \"iheartradio:70346499\", \"original_url\": \"iheartradio:70346499\", \"webpage_url_basename\": \"70346499\", \"webpage_url_domain\": null, \"extractor\": \"iheartradio\", \"extractor_key\": \"IHeartRadio\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://i.iheart.example/x.jpg\", \"id\": \"0\"}], \"display_id\": \"70346499\", \"fulltitle\": \"Part One: Alexander Lukashenko\", \"duration_string\": \"1:00:00\", \"upload_date\": \"20200818\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "sparse episode",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"title\": \"T\", \"mediaUrl\": \"https://m.example/a.m4a\", \"startDate\": \"x\", \"duration\": \"12\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [
+    "{\"thumbnail\": null, \"description\": null, \"timestamp\": null, \"duration\": 12, \"id\": \"70346499\", \"title\": \"T\", \"url\": \"https://m.example/a.m4a\", \"webpage_url\": \"https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true\", \"original_url\": \"https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true\", \"webpage_url_basename\": \"part-one-alexander-lukashenko-the-dictator-70346499\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio\", \"extractor_key\": \"IHeartRadio\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"70346499\", \"fulltitle\": \"T\", \"duration_string\": \"12\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"m4a\", \"video_ext\": \"m4a\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [70346499].m4a\", \"filename\": \"T [70346499].m4a\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "no title",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"mediaUrl\": \"https://m.example/a.mp3\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 70346499: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "no media",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"title\": \"T\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 70346499: An extractor error has occurred. (caused by KeyError('mediaUrl')); please report this issue"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "no episode",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 70346499: An extractor error has occurred. (caused by KeyError('episode')); please report this issue"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "missing",
+   "url": "https://www.iheart.com/podcast/105-behind-the-bastards-29236323/episode/part-one-alexander-lukashenko-the-dictator-70346499/?embed=true",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [iheartradio] 70346499: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "podcast",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 1, \"title\": \"One\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}, {\"id\": 2, \"title\": \"Two\", \"startDate\": 5000}, {\"id\": null, \"title\": \"skip\"}, {\"id\": 0, \"title\": \"zero\"}, {\"title\": \"no id\"}]}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "{\"title\": \"It Could Happen Here\", \"description\": \"A show.\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    }
+   ],
+   "stdout": [
+    "[iheartradio:podcast] Extracting URL: https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+    "[iheartradio:podcast] 30717896: Downloading JSON metadata",
+    "[iheartradio:podcast] 30717896: Downloading JSON metadata",
+    "[download] Downloading playlist: It Could Happen Here",
+    "[iheartradio:podcast] Playlist It Could Happen Here: Downloading 3 items of 3",
+    "[download] Downloading item 1 of 3",
+    "[download] Downloading item 2 of 3",
+    "[download] Downloading item 3 of 3",
+    "[download] Finished downloading playlist: It Could Happen Here"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "podcast json",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 1, \"title\": \"One\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}, {\"id\": 2, \"title\": \"Two\", \"startDate\": 5000}, {\"id\": null, \"title\": \"skip\"}, {\"id\": 0, \"title\": \"zero\"}, {\"title\": \"no id\"}]}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "{\"title\": \"It Could Happen Here\", \"description\": \"A show.\"}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30717896\", \"title\": \"It Could Happen Here\", \"description\": \"A show.\", \"_type\": \"playlist\", \"entries\": [{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"_type\": \"url\", \"id\": \"1\", \"title\": \"One\", \"url\": \"iheartradio:1\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": 5, \"duration\": null, \"_type\": \"url\", \"id\": \"2\", \"title\": \"Two\", \"url\": \"iheartradio:2\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": null, \"duration\": null, \"_type\": \"url\", \"id\": \"0\", \"title\": \"zero\", \"url\": \"iheartradio:0\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"original_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"webpage_url_basename\": \"1119-it-could-happen-here-30717896\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio:podcast\", \"extractor_key\": \"IHeartRadioPodcast\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "podcast full",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 70346499, \"title\": \"Part One: Alexander Lukashenko\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}]}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "{\"title\": \"It Could Happen Here\", \"description\": \"A show.\"}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499",
+     "body": "{\"episode\": {\"id\": 70346499, \"title\": \"Part One: Alexander Lukashenko\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/episodes/70346499"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30717896\", \"title\": \"It Could Happen Here\", \"description\": \"A show.\", \"_type\": \"playlist\", \"entries\": [{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"id\": \"70346499\", \"title\": \"Part One: Alexander Lukashenko\", \"url\": \"https://podtrac.example/x.mp3\", \"webpage_url\": \"iheartradio:70346499\", \"original_url\": \"iheartradio:70346499\", \"webpage_url_basename\": \"70346499\", \"webpage_url_domain\": null, \"extractor\": \"iheartradio\", \"extractor_key\": \"IHeartRadio\", \"playlist_count\": 1, \"playlist\": \"It Could Happen Here\", \"playlist_id\": \"30717896\", \"playlist_title\": \"It Could Happen Here\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"n_entries\": 1, \"playlist_index\": 1, \"__last_playlist_index\": 1, \"playlist_autonumber\": 1, \"thumbnails\": [{\"url\": \"https://i.iheart.example/x.jpg\", \"id\": \"0\"}], \"display_id\": \"70346499\", \"fulltitle\": \"Part One: Alexander Lukashenko\", \"duration_string\": \"1:00:00\", \"upload_date\": \"20200818\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"filename\": \"Part One\\uff1a Alexander Lukashenko [70346499].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"original_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"webpage_url_basename\": \"1119-it-could-happen-here-30717896\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio:podcast\", \"extractor_key\": \"IHeartRadioPodcast\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "podcast network link",
+   "url": "https://www.iheartpodcastnetwork.com/podcast/105-stuff-you-should-know-30717896",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 1, \"title\": \"One\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}, {\"id\": 2, \"title\": \"Two\", \"startDate\": 5000}, {\"id\": null, \"title\": \"skip\"}, {\"id\": 0, \"title\": \"zero\"}, {\"title\": \"no id\"}]}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "{\"title\": \"It Could Happen Here\", \"description\": \"A show.\"}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30717896\", \"title\": \"It Could Happen Here\", \"description\": \"A show.\", \"_type\": \"playlist\", \"entries\": [{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"_type\": \"url\", \"id\": \"1\", \"title\": \"One\", \"url\": \"iheartradio:1\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": 5, \"duration\": null, \"_type\": \"url\", \"id\": \"2\", \"title\": \"Two\", \"url\": \"iheartradio:2\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": null, \"duration\": null, \"_type\": \"url\", \"id\": \"0\", \"title\": \"zero\", \"url\": \"iheartradio:0\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.iheartpodcastnetwork.com/podcast/105-stuff-you-should-know-30717896\", \"original_url\": \"https://www.iheartpodcastnetwork.com/podcast/105-stuff-you-should-know-30717896\", \"webpage_url_basename\": \"105-stuff-you-should-know-30717896\", \"webpage_url_domain\": \"iheartpodcastnetwork.com\", \"extractor\": \"iheartradio:podcast\", \"extractor_key\": \"IHeartRadioPodcast\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "podcast no info",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 1, \"title\": \"One\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}, {\"id\": 2, \"title\": \"Two\", \"startDate\": 5000}, {\"id\": null, \"title\": \"skip\"}, {\"id\": 0, \"title\": \"zero\"}, {\"title\": \"no id\"}]}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30717896\", \"_type\": \"playlist\", \"entries\": [{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"_type\": \"url\", \"id\": \"1\", \"title\": \"One\", \"url\": \"iheartradio:1\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": 5, \"duration\": null, \"_type\": \"url\", \"id\": \"2\", \"title\": \"Two\", \"url\": \"iheartradio:2\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": null, \"duration\": null, \"_type\": \"url\", \"id\": \"0\", \"title\": \"zero\", \"url\": \"iheartradio:0\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"original_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"webpage_url_basename\": \"1119-it-could-happen-here-30717896\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio:podcast\", \"extractor_key\": \"IHeartRadioPodcast\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [iheartradio:podcast] 30717896: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "podcast info not json",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 1, \"title\": \"One\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}, {\"id\": 2, \"title\": \"Two\", \"startDate\": 5000}, {\"id\": null, \"title\": \"skip\"}, {\"id\": 0, \"title\": \"zero\"}, {\"title\": \"no id\"}]}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "<html>"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30717896\", \"_type\": \"playlist\", \"entries\": [{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"_type\": \"url\", \"id\": \"1\", \"title\": \"One\", \"url\": \"iheartradio:1\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": 5, \"duration\": null, \"_type\": \"url\", \"id\": \"2\", \"title\": \"Two\", \"url\": \"iheartradio:2\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": null, \"duration\": null, \"_type\": \"url\", \"id\": \"0\", \"title\": \"zero\", \"url\": \"iheartradio:0\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"original_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"webpage_url_basename\": \"1119-it-could-happen-here-30717896\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio:podcast\", \"extractor_key\": \"IHeartRadioPodcast\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [iheartradio:podcast] 30717896: Failed to parse JSON: Expecting value in '<html>': line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "podcast empty info",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{\"data\": [{\"id\": 1, \"title\": \"One\", \"mediaUrl\": \"https://chtbl.com/track/5899E/podtrac.example/x.mp3\", \"imageUrl\": \"https://i.iheart.example/x.jpg\", \"description\": \"<p>The <i>dictator</i>.</p>\", \"startDate\": 1597741200123, \"duration\": 3600}, {\"id\": 2, \"title\": \"Two\", \"startDate\": 5000}, {\"id\": null, \"title\": \"skip\"}, {\"id\": 0, \"title\": \"zero\"}, {\"title\": \"no id\"}]}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "[]"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30717896\", \"_type\": \"playlist\", \"entries\": [{\"thumbnail\": \"https://i.iheart.example/x.jpg\", \"description\": \"The dictator.\", \"timestamp\": 1597741200, \"duration\": 3600, \"_type\": \"url\", \"id\": \"1\", \"title\": \"One\", \"url\": \"iheartradio:1\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": 5, \"duration\": null, \"_type\": \"url\", \"id\": \"2\", \"title\": \"Two\", \"url\": \"iheartradio:2\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}, {\"thumbnail\": null, \"description\": null, \"timestamp\": null, \"duration\": null, \"_type\": \"url\", \"id\": \"0\", \"title\": \"zero\", \"url\": \"iheartradio:0\", \"ie_key\": \"IHeartRadio\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"original_url\": \"https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/\", \"webpage_url_basename\": \"1119-it-could-happen-here-30717896\", \"webpage_url_domain\": \"iheart.com\", \"extractor\": \"iheartradio:podcast\", \"extractor_key\": \"IHeartRadioPodcast\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "iheart",
+   "name": "podcast no data",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000",
+     "body": "{}"
+    },
+    {
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896",
+     "body": "{\"title\": \"It Could Happen Here\", \"description\": \"A show.\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 30717896: An extractor error has occurred. (caused by KeyError('data')); please report this issue"
+   ]
+  },
+  {
+   "site": "iheart",
+   "name": "podcast missing",
+   "url": "https://www.iheart.com/podcast/1119-it-could-happen-here-30717896/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.iheart.com/api/v3/podcast/podcasts/30717896/episodes?limit=1000000000"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [iheartradio:podcast] 30717896: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "imgur",
    "name": "video with sound",
    "url": "https://imgur.com/A61SaA1",
