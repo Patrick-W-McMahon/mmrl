@@ -1073,6 +1073,11 @@ Known differences from yt-dlp:
 - `adapters/deuxm.lua` and `adapters/deuxm-news.lua`, following yt-dlp's deuxm.py: 2M replays from the watch API, and news articles' videos from the articles API.
 - Checked by replay against yt-dlp 2026.12.12 on 15 cases. All 1498 site cases match.
 
+#### 9zzzd. TV2 Play (done)
+
+- `adapters/tv2hu.lua` and `adapters/tv2hu-series.lua`, following yt-dlp's tv2hu.py: videos with their HLS stream from TV2 Play's search and streaming APIs, show pages as playlists of their ribbons, and ribbons as playlists of their videos.
+- Checked by replay against yt-dlp 2026.12.12 on 19 cases. All 1517 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
