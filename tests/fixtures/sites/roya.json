@@ -1,0 +1,152 @@
+{
+ "cases": [
+  {
+   "name": "live",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "live json",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "live formats",
+   "url": "https://en.roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "text id",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": \"1\", \"title\": 5}, {\"id\": \"1\", \"title\": \"Second\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no schedule",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bad schedule",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "nope"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no secured url",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "ticket missing",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": []
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    }
+   ]
+  }
+ ]
+}

@@ -27250,6 +27250,226 @@
    ]
   },
   {
+   "site": "masters",
+   "name": "video",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16493755593805191\", \"title\": \"Sungjae Im: Thursday Interview 2022\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/360.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"upload_date\": \"20220407\", \"thumbnails\": [{\"id\": \"large\", \"url\": \"https://images.masters.example/l.jpg\"}, {\"id\": \"small\", \"url\": \"https://images.masters.example/s.jpg\"}], \"webpage_url\": \"https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html\", \"original_url\": \"https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html\", \"webpage_url_basename\": \"sungjae_im_thursday_interview_2022.html\", \"webpage_url_domain\": \"masters.com\", \"extractor\": \"Masters\", \"extractor_key\": \"Masters\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://images.masters.example/s.jpg\", \"display_id\": \"16493755593805191\", \"fulltitle\": \"Sungjae Im: Thursday Interview 2022\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Sungjae Im\\uff1a Thursday Interview 2022 [16493755593805191].mp4\", \"filename\": \"Sungjae Im\\uff1a Thursday Interview 2022 [16493755593805191].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "masters",
+   "name": "video json",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16493755593805191\", \"title\": \"Sungjae Im: Thursday Interview 2022\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/360.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"upload_date\": \"20220407\", \"thumbnails\": [{\"id\": \"large\", \"url\": \"https://images.masters.example/l.jpg\"}, {\"id\": \"small\", \"url\": \"https://images.masters.example/s.jpg\"}], \"webpage_url\": \"https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html\", \"original_url\": \"https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html\", \"webpage_url_basename\": \"sungjae_im_thursday_interview_2022.html\", \"webpage_url_domain\": \"masters.com\", \"extractor\": \"Masters\", \"extractor_key\": \"Masters\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://images.masters.example/s.jpg\", \"display_id\": \"16493755593805191\", \"fulltitle\": \"Sungjae Im: Thursday Interview 2022\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Sungjae Im\\uff1a Thursday Interview 2022 [16493755593805191].mp4\", \"filename\": \"Sungjae Im\\uff1a Thursday Interview 2022 [16493755593805191].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "masters",
+   "name": "video formats",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Masters] Extracting URL: https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+    "[Masters] 16493755593805191: Downloading JSON metadata",
+    "[Masters] 16493755593805191: Downloading m3u8 information",
+    "[info] Available formats for 16493755593805191:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "masters",
+   "name": "subtitles",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,SUBTITLES=\"subs\"\n720.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"16493755593805191\", \"title\": \"Masters video #16493755593805191\", \"formats\": [{\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {\"en\": [{\"url\": \"https://vod.masters.example/16493755593805191/subs/en.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"upload_date\": \"20220407\", \"thumbnails\": [], \"webpage_url\": \"https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html\", \"original_url\": \"https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html\", \"webpage_url_basename\": \"sungjae_im_thursday_interview_2022.html\", \"webpage_url_domain\": \"masters.com\", \"extractor\": \"Masters\", \"extractor_key\": \"Masters\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"16493755593805191\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Masters video #16493755593805191 [16493755593805191].mp4\", \"filename\": \"Masters video #16493755593805191 [16493755593805191].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.masters.example/16493755593805191/720.m3u8\", \"manifest_url\": \"https://vod.masters.example/16493755593805191/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "masters",
+   "name": "thumbnails list",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"b\": \"https://images.masters.example/b.jpg\", \"a\": \"https://images.masters.example/a.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "--list-thumbnails"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Masters] Extracting URL: https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+    "[Masters] 16493755593805191: Downloading JSON metadata",
+    "[Masters] 16493755593805191: Downloading m3u8 information",
+    "[info] Available thumbnails for 16493755593805191:",
+    "ID Width   Height  URL",
+    "a  unknown unknown https://images.masters.example/a.jpg",
+    "b  unknown unknown https://images.masters.example/b.jpg"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "masters",
+   "name": "manifest missing",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Masters] 16493755593805191: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "masters",
+   "name": "api missing",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Masters] 16493755593805191: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "medaltv",
    "name": "clip",
    "url": "https://medal.tv/games/valorant/clips/jTBFnLKdLy15K",
@@ -38532,6 +38752,332 @@
    "stdout": [],
    "stderr": [
     "ERROR: [ReverbNation] 16965047: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "roya",
+   "name": "live",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"formats\": [{\"format_id\": \"hls-0\", \"format_index\": null, \"url\": \"https://live.roya.example/1/360.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-0 - 640x360\"}, {\"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\"}], \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627 2023-11-14 22:13\", \"is_live\": true, \"webpage_url\": \"https://roya.tv/live-stream/1\", \"original_url\": \"https://roya.tv/live-stream/1\", \"webpage_url_basename\": \"1\", \"webpage_url_domain\": \"roya.tv\", \"extractor\": \"RoyaLive\", \"extractor_key\": \"RoyaLive\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1\", \"fulltitle\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_filename\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627 2023-11-14 22_13 [1].mp4\", \"filename\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627 2023-11-14 22_13 [1].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "roya",
+   "name": "live json",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"formats\": [{\"format_id\": \"hls-0\", \"format_index\": null, \"url\": \"https://live.roya.example/1/360.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-0 - 640x360\"}, {\"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\"}], \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627 2023-11-14 22:13\", \"is_live\": true, \"webpage_url\": \"https://roya.tv/live-stream/1\", \"original_url\": \"https://roya.tv/live-stream/1\", \"webpage_url_basename\": \"1\", \"webpage_url_domain\": \"roya.tv\", \"extractor\": \"RoyaLive\", \"extractor_key\": \"RoyaLive\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1\", \"fulltitle\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1\", \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_filename\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627 2023-11-14 22_13 [1].mp4\", \"filename\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627 2023-11-14 22_13 [1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "roya",
+   "name": "live formats",
+   "url": "https://en.roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "[RoyaLive] Extracting URL: https://en.roya.tv/live-stream/1",
+    "[RoyaLive] 1: Downloading JSON metadata",
+    "[RoyaLive] 1: Downloading JSON metadata",
+    "[RoyaLive] 1: Downloading m3u8 information",
+    "[info] Available formats for 1:",
+    "ID    EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "----------------------------------------------------------",
+    "hls-0 mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "hls-1 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "roya",
+   "name": "text id",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": \"1\", \"title\": 5}, {\"id\": \"1\", \"title\": \"Second\"}]}]}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"formats\": [{\"format_id\": \"hls-0\", \"format_index\": null, \"url\": \"https://live.roya.example/1/360.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-0 - 640x360\"}, {\"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\"}], \"title\": \"Second 2023-11-14 22:13\", \"is_live\": true, \"webpage_url\": \"https://roya.tv/live-stream/1\", \"original_url\": \"https://roya.tv/live-stream/1\", \"webpage_url_basename\": \"1\", \"webpage_url_domain\": \"roya.tv\", \"extractor\": \"RoyaLive\", \"extractor_key\": \"RoyaLive\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1\", \"fulltitle\": \"Second\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1\", \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_filename\": \"Second 2023-11-14 22_13 [1].mp4\", \"filename\": \"Second 2023-11-14 22_13 [1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "roya",
+   "name": "no schedule",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"formats\": [{\"format_id\": \"hls-0\", \"format_index\": null, \"url\": \"https://live.roya.example/1/360.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-0 - 640x360\"}, {\"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\"}], \"title\": \"RoyaLive video #1 2023-11-14 22:13\", \"is_live\": true, \"webpage_url\": \"https://roya.tv/live-stream/1\", \"original_url\": \"https://roya.tv/live-stream/1\", \"webpage_url_basename\": \"1\", \"webpage_url_domain\": \"roya.tv\", \"extractor\": \"RoyaLive\", \"extractor_key\": \"RoyaLive\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1\", \"fulltitle\": null, \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1\", \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_filename\": \"RoyaLive video #1 2023-11-14 22_13 [1].mp4\", \"filename\": \"RoyaLive video #1 2023-11-14 22_13 [1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [RoyaLive] 1: Unable to download JSON metadata: HTTP Error 404: Not Found",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "roya",
+   "name": "bad schedule",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "nope"
+    },
+    {
+     "url": "https://live.roya.example/1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"formats\": [{\"format_id\": \"hls-0\", \"format_index\": null, \"url\": \"https://live.roya.example/1/360.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-0 - 640x360\"}, {\"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\"}], \"title\": \"RoyaLive video #1 2023-11-14 22:13\", \"is_live\": true, \"webpage_url\": \"https://roya.tv/live-stream/1\", \"original_url\": \"https://roya.tv/live-stream/1\", \"webpage_url_basename\": \"1\", \"webpage_url_domain\": \"roya.tv\", \"extractor\": \"RoyaLive\", \"extractor_key\": \"RoyaLive\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1\", \"fulltitle\": null, \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1\", \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_filename\": \"RoyaLive video #1 2023-11-14 22_13 [1].mp4\", \"filename\": \"RoyaLive video #1 2023-11-14 22_13 [1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1\", \"format_index\": null, \"url\": \"https://live.roya.example/1/720.m3u8\", \"manifest_url\": \"https://live.roya.example/1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [RoyaLive] 1: Failed to parse JSON: Expecting value in 'nope': line 1 column 1 (char 0)",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "roya",
+   "name": "no secured url",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1: An extractor error has occurred. (caused by KeyError('secured_url')); please report this issue"
+   ]
+  },
+  {
+   "site": "roya",
+   "name": "ticket missing",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [RoyaLive] 1: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "roya",
+   "name": "manifest missing",
+   "url": "https://roya.tv/live-stream/1",
+   "responses": [
+    {
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1",
+     "body": "{\"data\": {\"secured_url\": \"https://live.roya.example/1/index.m3u8\"}}"
+    },
+    {
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination",
+     "body": "{\"data\": [{\"channel\": [{\"id\": 2, \"title\": \"Roya Kids\"}, {\"id\": 1, \"title\": \"\\u0642\\u0646\\u0627\\u0629 \\u0631\\u0624\\u064a\\u0627\"}]}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://ticket.roya-tv.com/api/v5/fastchannel/1"
+    },
+    {
+     "method": "GET",
+     "url": "https://backend.roya.tv/api/v01/channels/schedule-pagination"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.roya.example/1/index.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [RoyaLive] 1: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {
