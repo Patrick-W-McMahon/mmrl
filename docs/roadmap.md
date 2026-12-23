@@ -921,6 +921,16 @@ Known differences from yt-dlp:
 - `adapters/bigo.lua`, following yt-dlp's bigo.py: live rooms at `bigo.tv/<user>`, from Bigo's studio API, with the stream handed to ffmpeg as yt-dlp does, Bigo's own error codes, and the not-live error.
 - Checked by replay against yt-dlp 2026.12.12 on 10 cases. All 1248 site cases match.
 
+#### 9zz. Roya TV (done)
+
+- `adapters/roya.lua`, following yt-dlp's roya.py: live channels at `roya.tv/live-stream/<id>`, with the stream from Roya's ticket API and the channel's name from its schedule, which may fail without stopping.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases.
+
+#### 9zza. Masters (done)
+
+- `adapters/masters.lua`, following yt-dlp's masters.py: tournament videos at `masters.com/en_US/watch/<date>/<id>`, with the HLS stream, subtitles and named pictures from the site's content API.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases. All 1264 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

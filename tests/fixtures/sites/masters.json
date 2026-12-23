@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "subtitles",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,SUBTITLES=\"subs\"\n720.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "thumbnails list",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"b\": \"https://images.masters.example/b.jpg\", \"a\": \"https://images.masters.example/a.jpg\"}]}"
+    },
+    {
+     "url": "https://vod.masters.example/16493755593805191/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "--list-thumbnails"
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": [
+    {
+     "url": "https://www.masters.com/relatedcontent/rest/v2/masters_v1/en/content/masters_v1_16493755593805191_en",
+     "body": "{\"title\": \"Sungjae Im: Thursday Interview 2022\", \"media\": {\"m3u8\": \"https://vod.masters.example/16493755593805191/master.m3u8\"}, \"images\": [{\"large\": \"https://images.masters.example/l.jpg\", \"small\": \"https://images.masters.example/s.jpg\"}]}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
+   "responses": []
+  }
+ ]
+}
