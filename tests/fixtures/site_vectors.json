@@ -35607,6 +35607,1278 @@
    ]
   },
   {
+   "site": "mx3-neo",
+   "name": "track",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Disposition": "attachment; filename=\"a.wav\"",
+      "Content-Type": "application/octet-stream"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}, {\"url\": \"https://neo.mx3.ch/tracks/1Cru/download\", \"format_id\": \"download\", \"quality\": 2, \"ext\": \"wav\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"wav\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"download - unknown\"}, {\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\"}], \"genre\": \"Rock\", \"release_year\": null, \"description\": \"A song & more\", \"tags\": [\"rock\", \"\", \"pop\"], \"title\": \"Wer Wenn N\\u00f6d Mir\", \"artist\": \"G\\u00e4nsehaut\", \"album_artist\": \"Band\", \"composer\": \"C\", \"thumbnail\": \"https://x.ch/p.jpg\", \"webpage_url\": \"https://neo.mx3.ch/t/1Cru\", \"original_url\": \"https://neo.mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"neo.mx3.ch\", \"extractor\": \"Mx3Neo\", \"extractor_key\": \"Mx3Neo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://x.ch/p.jpg\", \"id\": \"0\"}], \"display_id\": \"1Cru\", \"fulltitle\": \"Wer Wenn N\\u00f6d Mir\", \"album_artists\": [\"Band\"], \"artists\": [\"G\\u00e4nsehaut\"], \"composers\": [\"C\"], \"genres\": [\"Rock\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\", \"_filename\": \"Wer Wenn N\\u00f6d Mir [1Cru].mp3\", \"filename\": \"Wer Wenn N\\u00f6d Mir [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mx3-neo",
+   "name": "track print",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "artist",
+    "--print",
+    "tags",
+    "-f",
+    "hd"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "Wer Wenn Nöd Mir",
+    "Gänsehaut",
+    "['rock', '', 'pop']"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mx3-neo",
+   "name": "no formats",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": 1, \"artist\": \"A\"}"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [Mx3Neo] 1Cru: Unable to download webpage: HTTP Error 500: Internal Server Error",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "ERROR: [Mx3Neo] 1Cru: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "mx3-neo",
+   "name": "bad json",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "nope"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}], \"genre\": \"Rock\", \"release_year\": null, \"description\": \"A song & more\", \"tags\": [\"rock\", \"\", \"pop\"], \"webpage_url\": \"https://neo.mx3.ch/t/1Cru\", \"original_url\": \"https://neo.mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"neo.mx3.ch\", \"extractor\": \"Mx3Neo\", \"extractor_key\": \"Mx3Neo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1Cru\", \"fulltitle\": null, \"title\": \"Mx3Neo video #1Cru\", \"genres\": [\"Rock\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_filename\": \"Mx3Neo video #1Cru [1Cru].mp3\", \"filename\": \"Mx3Neo video #1Cru [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mx3Neo] 1Cru: Failed to parse JSON: Expecting value in 'nope': line 1 column 1 (char 0)",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mx3-neo",
+   "name": "json 500",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<p class=\"single-more-info\">x</p>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}], \"genre\": null, \"release_year\": null, \"description\": null, \"tags\": [], \"webpage_url\": \"https://neo.mx3.ch/t/1Cru\", \"original_url\": \"https://neo.mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"neo.mx3.ch\", \"extractor\": \"Mx3Neo\", \"extractor_key\": \"Mx3Neo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1Cru\", \"fulltitle\": null, \"title\": \"Mx3Neo video #1Cru\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_filename\": \"Mx3Neo video #1Cru [1Cru].mp3\", \"filename\": \"Mx3Neo video #1Cru [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://neo.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mx3Neo] 1Cru: Unable to download JSON metadata: HTTP Error 500: Internal Server Error",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mx3-neo",
+   "name": "missing",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://neo.mx3.ch/t/1Cru"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Mx3Neo] 1Cru: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "mx3-volksmusik",
+   "name": "track",
+   "url": "https://volksmusik.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Disposition": "attachment; filename=\"a.wav\"",
+      "Content-Type": "application/octet-stream"
+     }
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}, {\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/download\", \"format_id\": \"download\", \"quality\": 2, \"ext\": \"wav\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"wav\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"download - unknown\"}, {\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\"}], \"genre\": \"Rock\", \"release_year\": null, \"description\": \"A song & more\", \"tags\": [\"rock\", \"\", \"pop\"], \"title\": \"Wer Wenn N\\u00f6d Mir\", \"artist\": \"G\\u00e4nsehaut\", \"album_artist\": \"Band\", \"composer\": \"C\", \"thumbnail\": \"https://x.ch/p.jpg\", \"webpage_url\": \"https://volksmusik.mx3.ch/t/1Cru\", \"original_url\": \"https://volksmusik.mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"volksmusik.mx3.ch\", \"extractor\": \"Mx3Volksmusik\", \"extractor_key\": \"Mx3Volksmusik\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://x.ch/p.jpg\", \"id\": \"0\"}], \"display_id\": \"1Cru\", \"fulltitle\": \"Wer Wenn N\\u00f6d Mir\", \"album_artists\": [\"Band\"], \"artists\": [\"G\\u00e4nsehaut\"], \"composers\": [\"C\"], \"genres\": [\"Rock\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\", \"_filename\": \"Wer Wenn N\\u00f6d Mir [1Cru].mp3\", \"filename\": \"Wer Wenn N\\u00f6d Mir [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mx3-volksmusik",
+   "name": "track print",
+   "url": "https://volksmusik.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "artist",
+    "--print",
+    "tags",
+    "-f",
+    "hd"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "Wer Wenn Nöd Mir",
+    "Gänsehaut",
+    "['rock', '', 'pop']"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mx3-volksmusik",
+   "name": "no formats",
+   "url": "https://volksmusik.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru",
+     "body": "<html></html>"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": 1, \"artist\": \"A\"}"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [Mx3Volksmusik] 1Cru: Unable to download webpage: HTTP Error 500: Internal Server Error",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "ERROR: [Mx3Volksmusik] 1Cru: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "mx3-volksmusik",
+   "name": "bad json",
+   "url": "https://volksmusik.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json",
+     "body": "nope"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}], \"genre\": \"Rock\", \"release_year\": null, \"description\": \"A song & more\", \"tags\": [\"rock\", \"\", \"pop\"], \"webpage_url\": \"https://volksmusik.mx3.ch/t/1Cru\", \"original_url\": \"https://volksmusik.mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"volksmusik.mx3.ch\", \"extractor\": \"Mx3Volksmusik\", \"extractor_key\": \"Mx3Volksmusik\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1Cru\", \"fulltitle\": null, \"title\": \"Mx3Volksmusik video #1Cru\", \"genres\": [\"Rock\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_filename\": \"Mx3Volksmusik video #1Cru [1Cru].mp3\", \"filename\": \"Mx3Volksmusik video #1Cru [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mx3Volksmusik] 1Cru: Failed to parse JSON: Expecting value in 'nope': line 1 column 1 (char 0)",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mx3-volksmusik",
+   "name": "json 500",
+   "url": "https://volksmusik.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru",
+     "body": "<p class=\"single-more-info\">x</p>"
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://volksmusik.mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}], \"genre\": null, \"release_year\": null, \"description\": null, \"tags\": [], \"webpage_url\": \"https://volksmusik.mx3.ch/t/1Cru\", \"original_url\": \"https://volksmusik.mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"volksmusik.mx3.ch\", \"extractor\": \"Mx3Volksmusik\", \"extractor_key\": \"Mx3Volksmusik\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1Cru\", \"fulltitle\": null, \"title\": \"Mx3Volksmusik video #1Cru\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_filename\": \"Mx3Volksmusik video #1Cru [1Cru].mp3\", \"filename\": \"Mx3Volksmusik video #1Cru [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://volksmusik.mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mx3Volksmusik] 1Cru: Unable to download JSON metadata: HTTP Error 500: Internal Server Error",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mx3-volksmusik",
+   "name": "missing",
+   "url": "https://volksmusik.mx3.ch/t/1Cru",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://volksmusik.mx3.ch/t/1Cru"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Mx3Volksmusik] 1Cru: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "mx3",
+   "name": "track",
+   "url": "https://mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Disposition": "attachment; filename=\"a.wav\"",
+      "Content-Type": "application/octet-stream"
+     }
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}, {\"url\": \"https://mx3.ch/tracks/1Cru/download\", \"format_id\": \"download\", \"quality\": 2, \"ext\": \"wav\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"wav\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"download - unknown\"}, {\"url\": \"https://mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\"}], \"genre\": \"Rock\", \"release_year\": null, \"description\": \"A song & more\", \"tags\": [\"rock\", \"\", \"pop\"], \"title\": \"Wer Wenn N\\u00f6d Mir\", \"artist\": \"G\\u00e4nsehaut\", \"album_artist\": \"Band\", \"composer\": \"C\", \"thumbnail\": \"https://x.ch/p.jpg\", \"webpage_url\": \"https://mx3.ch/t/1Cru\", \"original_url\": \"https://mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"mx3.ch\", \"extractor\": \"Mx3\", \"extractor_key\": \"Mx3\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://x.ch/p.jpg\", \"id\": \"0\"}], \"display_id\": \"1Cru\", \"fulltitle\": \"Wer Wenn N\\u00f6d Mir\", \"album_artists\": [\"Band\"], \"artists\": [\"G\\u00e4nsehaut\"], \"composers\": [\"C\"], \"genres\": [\"Rock\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\", \"_filename\": \"Wer Wenn N\\u00f6d Mir [1Cru].mp3\", \"filename\": \"Wer Wenn N\\u00f6d Mir [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://mx3.ch/tracks/1Cru/player_asset?quality=source\", \"format_id\": \"source\", \"quality\": 2, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"source - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mx3",
+   "name": "track print",
+   "url": "https://mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "artist",
+    "--print",
+    "tags",
+    "-f",
+    "hd"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "Wer Wenn Nöd Mir",
+    "Gänsehaut",
+    "['rock', '', 'pop']"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mx3",
+   "name": "no formats",
+   "url": "https://mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://mx3.ch/t/1Cru",
+     "body": "<html></html>"
+    },
+    {
+     "url": "https://mx3.ch/t/1Cru.json",
+     "body": "{\"title\": 1, \"artist\": \"A\"}"
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [Mx3] 1Cru: Unable to download webpage: HTTP Error 500: Internal Server Error",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "ERROR: [Mx3] 1Cru: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "mx3",
+   "name": "bad json",
+   "url": "https://mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://mx3.ch/t/1Cru.json",
+     "body": "nope"
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}], \"genre\": \"Rock\", \"release_year\": null, \"description\": \"A song & more\", \"tags\": [\"rock\", \"\", \"pop\"], \"webpage_url\": \"https://mx3.ch/t/1Cru\", \"original_url\": \"https://mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"mx3.ch\", \"extractor\": \"Mx3\", \"extractor_key\": \"Mx3\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1Cru\", \"fulltitle\": null, \"title\": \"Mx3 video #1Cru\", \"genres\": [\"Rock\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_filename\": \"Mx3 video #1Cru [1Cru].mp3\", \"filename\": \"Mx3 video #1Cru [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mx3] 1Cru: Failed to parse JSON: Expecting value in 'nope': line 1 column 1 (char 0)",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mx3",
+   "name": "json 500",
+   "url": "https://mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://mx3.ch/t/1Cru",
+     "body": "<p class=\"single-more-info\">x</p>"
+    },
+    {
+     "url": "https://mx3.ch/t/1Cru.json",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru"
+    },
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru.json"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=hd"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/download"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://mx3.ch/tracks/1Cru/player_asset?quality=source"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1Cru\", \"formats\": [{\"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\"}], \"genre\": null, \"release_year\": null, \"description\": null, \"tags\": [], \"webpage_url\": \"https://mx3.ch/t/1Cru\", \"original_url\": \"https://mx3.ch/t/1Cru\", \"webpage_url_basename\": \"1Cru\", \"webpage_url_domain\": \"mx3.ch\", \"extractor\": \"Mx3\", \"extractor_key\": \"Mx3\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1Cru\", \"fulltitle\": null, \"title\": \"Mx3 video #1Cru\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_filename\": \"Mx3 video #1Cru [1Cru].mp3\", \"filename\": \"Mx3 video #1Cru [1Cru].mp3\", \"__write_download_archive\": false}], \"url\": \"https://mx3.ch/tracks/1Cru/player_asset\", \"format_id\": \"default\", \"quality\": 0, \"ext\": \"mp3\", \"filesize\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"default - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mx3] 1Cru: Unable to download JSON metadata: HTTP Error 500: Internal Server Error",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mx3",
+   "name": "missing",
+   "url": "https://mx3.ch/t/1Cru",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://mx3.ch/t/1Cru"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Mx3] 1Cru: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "ninegag",
    "name": "post",
    "url": "https://9gag.com/gag/ae5Ag7B",
