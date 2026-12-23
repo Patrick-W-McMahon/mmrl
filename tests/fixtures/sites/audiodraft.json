@@ -1,0 +1,170 @@
+{
+ "cases": [
+  {
+   "name": "entry",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ]
+  },
+  {
+   "name": "entry json",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "entry formats",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "sparse entry",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": \"9485\", \"path\": \"https://cdn.audiodraft.example/x.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no player",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=play entry id",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no path",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 1}"
+    }
+   ]
+  },
+  {
+   "name": "no entry id",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"path\": \"https://cdn.audiodraft.example/x.mp3\"}"
+    }
+   ]
+  },
+  {
+   "name": "page missing",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": []
+  },
+  {
+   "name": "api missing",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    }
+   ]
+  },
+  {
+   "name": "contest entry",
+   "url": "https://www.audiodraft.com/contests/570-Score-A-Video-Surprise-Us#entries&eid=30138",
+   "responses": [
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_30138",
+     "body": "{\"entry_id\": 30138, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "contest entry text",
+   "url": "https://www.audiodraft.com/contests/570-Score-A-Video-Surprise-Us#entries&eid=30138",
+   "responses": [
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_30138",
+     "body": "{\"entry_id\": 30138, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ]
+  }
+ ]
+}

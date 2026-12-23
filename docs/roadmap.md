@@ -886,6 +886,11 @@ Known differences from yt-dlp:
 - The command line now shortens a long link in "Extracting URL" as yt-dlp does, unless `--verbose` is on.
 - Checked by replay against yt-dlp 2026.12.12 on 18 cases. All 1187 site cases match.
 
+#### 9zs. Audiodraft (done)
+
+- `adapters/audiodraft-custom.lua` and `adapters/audiodraft-generic.lua`, following yt-dlp's audiodraft.py: contest entries at `<contest>.audiodraft.com/entry/<id>`, through the player entry the page plays, and `www.audiodraft.com/contests/<contest>#entries&eid=<id>` links, both read from Audiodraft's player API.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1198 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

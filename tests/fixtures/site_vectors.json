@@ -1951,6 +1951,354 @@
    ]
   },
   {
+   "site": "audiodraft",
+   "name": "entry",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"9485\", \"title\": \"Hula Hula Calls\", \"url\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"vcodec\": \"none\", \"ext\": \"mp3\", \"uploader\": \"unclemaki\", \"uploader_id\": \"13512\", \"webpage_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"like_count\": 12, \"average_rating\": 5, \"original_url\": \"http://nokiatune.audiodraft.com/entry/5874\", \"webpage_url_basename\": \"5874\", \"webpage_url_domain\": \"nokiatune.audiodraft.com\", \"extractor\": \"Audiodraft:custom\", \"extractor_key\": \"AudiodraftCustom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"9485\", \"fulltitle\": \"Hula Hula Calls\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Hula Hula Calls [9485].mp3\", \"filename\": \"Hula Hula Calls [9485].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audiodraft",
+   "name": "entry json",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"9485\", \"title\": \"Hula Hula Calls\", \"url\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"vcodec\": \"none\", \"ext\": \"mp3\", \"uploader\": \"unclemaki\", \"uploader_id\": \"13512\", \"webpage_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"like_count\": 12, \"average_rating\": 5, \"original_url\": \"http://nokiatune.audiodraft.com/entry/5874\", \"webpage_url_basename\": \"5874\", \"webpage_url_domain\": \"nokiatune.audiodraft.com\", \"extractor\": \"Audiodraft:custom\", \"extractor_key\": \"AudiodraftCustom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"9485\", \"fulltitle\": \"Hula Hula Calls\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Hula Hula Calls [9485].mp3\", \"filename\": \"Hula Hula Calls [9485].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audiodraft",
+   "name": "entry formats",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [
+    "[Audiodraft:custom] Extracting URL: http://nokiatune.audiodraft.com/entry/5874",
+    "[Audiodraft:custom] 5874: Downloading webpage",
+    "[Audiodraft:custom] player_entry_9485: Downloading JSON metadata",
+    "[info] Available formats for 9485:",
+    "ID EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "---------------------------------------------",
+    "0  mp3 audio only | https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audiodraft",
+   "name": "sparse entry",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": \"9485\", \"path\": \"https://cdn.audiodraft.example/x.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"9485\", \"title\": \"Audiodraft-custom video #9485\", \"url\": \"https://cdn.audiodraft.example/x.mp3\", \"vcodec\": \"none\", \"ext\": \"mp3\", \"uploader\": null, \"uploader_id\": null, \"webpage_url\": null, \"like_count\": null, \"average_rating\": null, \"original_url\": \"http://nokiatune.audiodraft.com/entry/5874\", \"extractor\": \"Audiodraft:custom\", \"extractor_key\": \"AudiodraftCustom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"9485\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Audiodraft-custom video #9485 [9485].mp3\", \"filename\": \"Audiodraft-custom video #9485 [9485].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "audiodraft",
+   "name": "no player",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=play entry id",
+     "body": "{\"entry_id\": 9485, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=play entry id"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"9485\", \"title\": \"Hula Hula Calls\", \"url\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"vcodec\": \"none\", \"ext\": \"mp3\", \"uploader\": \"unclemaki\", \"uploader_id\": \"13512\", \"webpage_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"like_count\": 12, \"average_rating\": 5, \"original_url\": \"http://nokiatune.audiodraft.com/entry/5874\", \"webpage_url_basename\": \"5874\", \"webpage_url_domain\": \"nokiatune.audiodraft.com\", \"extractor\": \"Audiodraft:custom\", \"extractor_key\": \"AudiodraftCustom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"9485\", \"fulltitle\": \"Hula Hula Calls\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Hula Hula Calls [9485].mp3\", \"filename\": \"Hula Hula Calls [9485].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audiodraft",
+   "name": "no path",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"entry_id\": 1}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 5874: An extractor error has occurred. (caused by KeyError('path')); please report this issue"
+   ]
+  },
+  {
+   "site": "audiodraft",
+   "name": "no entry id",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    },
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_9485",
+     "body": "{\"path\": \"https://cdn.audiodraft.example/x.mp3\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 5874: An extractor error has occurred. (caused by KeyError('entry_id')); please report this issue"
+   ]
+  },
+  {
+   "site": "audiodraft",
+   "name": "page missing",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audiodraft:custom] 5874: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "audiodraft",
+   "name": "api missing",
+   "url": "http://nokiatune.audiodraft.com/entry/5874",
+   "responses": [
+    {
+     "url": "http://nokiatune.audiodraft.com/entry/5874",
+     "body": "<html><a onclick=\"playAudio('player_entry_9485');\">Play</a></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://nokiatune.audiodraft.com/entry/5874"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_9485"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audiodraft:custom] player_entry_9485: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "audiodraft",
+   "name": "contest entry",
+   "url": "https://www.audiodraft.com/contests/570-Score-A-Video-Surprise-Us#entries&eid=30138",
+   "responses": [
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_30138",
+     "body": "{\"entry_id\": 30138, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_30138"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30138\", \"title\": \"Hula Hula Calls\", \"url\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"vcodec\": \"none\", \"ext\": \"mp3\", \"uploader\": \"unclemaki\", \"uploader_id\": \"13512\", \"webpage_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"like_count\": 12, \"average_rating\": 5, \"original_url\": \"https://www.audiodraft.com/contests/570-Score-A-Video-Surprise-Us#entries&eid=30138\", \"webpage_url_basename\": \"5874\", \"webpage_url_domain\": \"nokiatune.audiodraft.com\", \"extractor\": \"Audiodraft:generic\", \"extractor_key\": \"AudiodraftGeneric\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"30138\", \"fulltitle\": \"Hula Hula Calls\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Hula Hula Calls [30138].mp3\", \"filename\": \"Hula Hula Calls [30138].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audiodraft",
+   "name": "contest entry text",
+   "url": "https://www.audiodraft.com/contests/570-Score-A-Video-Surprise-Us#entries&eid=30138",
+   "responses": [
+    {
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "method": "POST",
+     "request_body": "id=player_entry_30138",
+     "body": "{\"entry_id\": 30138, \"entry_title\": \"Hula Hula Calls\", \"path\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"designer_name\": \"unclemaki\", \"designer_id\": \"13512\", \"entry_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"entry_likes\": \"12\", \"entry_rating\": 5}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://www.audiodraft.com/scripts/general/player/getPlayerInfoNew.php",
+     "body": "id=player_entry_30138"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"30138\", \"title\": \"Hula Hula Calls\", \"url\": \"https://cdn.audiodraft.example/entries/9485.mp3\", \"vcodec\": \"none\", \"ext\": \"mp3\", \"uploader\": \"unclemaki\", \"uploader_id\": \"13512\", \"webpage_url\": \"https://nokiatune.audiodraft.com/entry/5874\", \"like_count\": 12, \"average_rating\": 5, \"original_url\": \"https://www.audiodraft.com/contests/570-Score-A-Video-Surprise-Us#entries&eid=30138\", \"webpage_url_basename\": \"5874\", \"webpage_url_domain\": \"nokiatune.audiodraft.com\", \"extractor\": \"Audiodraft:generic\", \"extractor_key\": \"AudiodraftGeneric\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"30138\", \"fulltitle\": \"Hula Hula Calls\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Hula Hula Calls [30138].mp3\", \"filename\": \"Hula Hula Calls [30138].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
    "site": "audiomack",
    "name": "song",
    "url": "http://www.audiomack.com/song/roosh-williams/extraordinary",
