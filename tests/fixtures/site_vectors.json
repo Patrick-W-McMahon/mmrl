@@ -20273,6 +20273,194 @@
    ]
   },
   {
+   "site": "hitrecord",
+   "name": "record",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"A Very Different World (HITRECORD x ACLU)\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/2954362.mp4\"}, \"body\": \"<p>A short film</p>\", \"duration\": 139327, \"created_at_i\": 1471557582, \"user\": {\"username\": \"Zuzi.C12\", \"id\": 362811}, \"total_views_count\": 1000, \"hearts_count\": \"12\", \"comments_count\": 3, \"tags\": [{\"text\": \"aclu\"}, {\"text\": \"\"}, {\"text\": 5}, \"x\", {\"text\": \"short film\"}]}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2954362\", \"url\": \"https://cdn.hitrecord.example/2954362.mp4\", \"title\": \"A Very Different World (HITRECORD x ACLU)\", \"description\": \"A short film\", \"duration\": 139.327, \"timestamp\": 1471557582, \"uploader\": \"Zuzi.C12\", \"uploader_id\": \"362811\", \"view_count\": 1000, \"like_count\": 12, \"comment_count\": 3, \"tags\": [\"aclu\", \"short film\"], \"webpage_url\": \"https://hitrecord.org/records/2954362\", \"original_url\": \"https://hitrecord.org/records/2954362\", \"webpage_url_basename\": \"2954362\", \"webpage_url_domain\": \"hitrecord.org\", \"extractor\": \"HitRecord\", \"extractor_key\": \"HitRecord\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2954362\", \"fulltitle\": \"A Very Different World (HITRECORD x ACLU)\", \"duration_string\": \"2:19\", \"upload_date\": \"20160818\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"A Very Different World (HITRECORD x ACLU) [2954362].mp4\", \"filename\": \"A Very Different World (HITRECORD x ACLU) [2954362].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hitrecord",
+   "name": "record json",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"A Very Different World (HITRECORD x ACLU)\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/2954362.mp4\"}, \"body\": \"<p>A short film</p>\", \"duration\": 139327, \"created_at_i\": 1471557582, \"user\": {\"username\": \"Zuzi.C12\", \"id\": 362811}, \"total_views_count\": 1000, \"hearts_count\": \"12\", \"comments_count\": 3, \"tags\": [{\"text\": \"aclu\"}, {\"text\": \"\"}, {\"text\": 5}, \"x\", {\"text\": \"short film\"}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2954362\", \"url\": \"https://cdn.hitrecord.example/2954362.mp4\", \"title\": \"A Very Different World (HITRECORD x ACLU)\", \"description\": \"A short film\", \"duration\": 139.327, \"timestamp\": 1471557582, \"uploader\": \"Zuzi.C12\", \"uploader_id\": \"362811\", \"view_count\": 1000, \"like_count\": 12, \"comment_count\": 3, \"tags\": [\"aclu\", \"short film\"], \"webpage_url\": \"https://hitrecord.org/records/2954362\", \"original_url\": \"https://hitrecord.org/records/2954362\", \"webpage_url_basename\": \"2954362\", \"webpage_url_domain\": \"hitrecord.org\", \"extractor\": \"HitRecord\", \"extractor_key\": \"HitRecord\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2954362\", \"fulltitle\": \"A Very Different World (HITRECORD x ACLU)\", \"duration_string\": \"2:19\", \"upload_date\": \"20160818\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"A Very Different World (HITRECORD x ACLU) [2954362].mp4\", \"filename\": \"A Very Different World (HITRECORD x ACLU) [2954362].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hitrecord",
+   "name": "record formats",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"A Very Different World (HITRECORD x ACLU)\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/2954362.mp4\"}, \"body\": \"<p>A short film</p>\", \"duration\": 139327, \"created_at_i\": 1471557582, \"user\": {\"username\": \"Zuzi.C12\", \"id\": 362811}, \"total_views_count\": 1000, \"hearts_count\": \"12\", \"comments_count\": 3, \"tags\": [{\"text\": \"aclu\"}, {\"text\": \"\"}, {\"text\": 5}, \"x\", {\"text\": \"short film\"}]}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [
+    "[HitRecord] Extracting URL: https://hitrecord.org/records/2954362",
+    "[HitRecord] 2954362: Downloading JSON metadata",
+    "[info] Available formats for 2954362:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "-------------------------------------------",
+    "0  mp4 unknown    | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hitrecord",
+   "name": "sparse",
+   "url": "https://www.hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"T\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/x.mp4\"}, \"tags\": [], \"user\": {\"id\": null}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2954362\", \"url\": \"https://cdn.hitrecord.example/x.mp4\", \"title\": \"T\", \"description\": null, \"timestamp\": null, \"uploader\": null, \"uploader_id\": \"None\", \"view_count\": null, \"like_count\": null, \"comment_count\": null, \"tags\": null, \"webpage_url\": \"https://www.hitrecord.org/records/2954362\", \"original_url\": \"https://www.hitrecord.org/records/2954362\", \"webpage_url_basename\": \"2954362\", \"webpage_url_domain\": \"hitrecord.org\", \"extractor\": \"HitRecord\", \"extractor_key\": \"HitRecord\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2954362\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [2954362].mp4\", \"filename\": \"T [2954362].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hitrecord",
+   "name": "tags none valid",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"T\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/x.mp4\"}, \"tags\": [{\"text\": \"\"}], \"user\": {\"id\": \"abc\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2954362\", \"url\": \"https://cdn.hitrecord.example/x.mp4\", \"title\": \"T\", \"description\": null, \"timestamp\": null, \"uploader\": null, \"uploader_id\": \"abc\", \"view_count\": null, \"like_count\": null, \"comment_count\": null, \"tags\": [], \"webpage_url\": \"https://hitrecord.org/records/2954362\", \"original_url\": \"https://hitrecord.org/records/2954362\", \"webpage_url_basename\": \"2954362\", \"webpage_url_domain\": \"hitrecord.org\", \"extractor\": \"HitRecord\", \"extractor_key\": \"HitRecord\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2954362\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [2954362].mp4\", \"filename\": \"T [2954362].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hitrecord",
+   "name": "no title",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/x.mp4\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 2954362: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "hitrecord",
+   "name": "no mp4",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"T\", \"source_url\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 2954362: An extractor error has occurred. (caused by KeyError('mp4_url')); please report this issue"
+   ]
+  },
+  {
+   "site": "hitrecord",
+   "name": "api missing",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://hitrecord.org/api/web/records/2954362"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [HitRecord] 2954362: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "hypem",
    "name": "track",
    "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
@@ -37094,6 +37282,152 @@
    "stdout": [],
    "stderr": [
     "ERROR: [PinterestCollection] 587438626693841200: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
+   "site": "playerfm",
+   "name": "episode",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"not a url\"}, \"series\": {\"image\": {\"url\": \"https://img.player.example/series.jpg\"}, \"author\": \"Chapo Guys\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json"
+    }
+   ],
+   "stdout": [
+    "{\"display_id\": \"nature-of-the-beast\", \"vcodec\": \"none\", \"id\": \"450245748\", \"url\": \"https://traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"Will is joined by Felix.\", \"duration\": 4521, \"thumbnail\": \"https://img.player.example/series.jpg\", \"filesize\": 72345678, \"timestamp\": 1666633200, \"creators\": [\"Chapo Guys\"], \"webpage_url\": \"https://player.fm/series/chapo-guys-trap/nature-of-the-beast\", \"original_url\": \"https://player.fm/series/chapo-guys-trap/nature-of-the-beast\", \"webpage_url_basename\": \"nature-of-the-beast\", \"webpage_url_domain\": \"player.fm\", \"extractor\": \"PlayerFm\", \"extractor_key\": \"PlayerFm\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.player.example/series.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Nature of the Beast\", \"duration_string\": \"1:15:21\", \"upload_date\": \"20221024\", \"release_year\": null, \"creator\": \"Chapo Guys\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Nature of the Beast [450245748].mp3\", \"filename\": \"Nature of the Beast [450245748].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "playerfm",
+   "name": "episode json",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"not a url\"}, \"series\": {\"image\": {\"url\": \"https://img.player.example/series.jpg\"}, \"author\": \"Chapo Guys\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json"
+    }
+   ],
+   "stdout": [
+    "{\"display_id\": \"nature-of-the-beast\", \"vcodec\": \"none\", \"id\": \"450245748\", \"url\": \"https://traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"Will is joined by Felix.\", \"duration\": 4521, \"thumbnail\": \"https://img.player.example/series.jpg\", \"filesize\": 72345678, \"timestamp\": 1666633200, \"creators\": [\"Chapo Guys\"], \"webpage_url\": \"https://player.fm/series/chapo-guys-trap/nature-of-the-beast\", \"original_url\": \"https://player.fm/series/chapo-guys-trap/nature-of-the-beast\", \"webpage_url_basename\": \"nature-of-the-beast\", \"webpage_url_domain\": \"player.fm\", \"extractor\": \"PlayerFm\", \"extractor_key\": \"PlayerFm\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.player.example/series.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Nature of the Beast\", \"duration_string\": \"1:15:21\", \"upload_date\": \"20221024\", \"release_year\": null, \"creator\": \"Chapo Guys\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Nature of the Beast [450245748].mp3\", \"filename\": \"Nature of the Beast [450245748].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "playerfm",
+   "name": "episode formats",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"not a url\"}, \"series\": {\"image\": {\"url\": \"https://img.player.example/series.jpg\"}, \"author\": \"Chapo Guys\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json"
+    }
+   ],
+   "stdout": [
+    "[PlayerFm] Extracting URL: https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+    "[PlayerFm] nature-of-the-beast: Downloading JSON metadata",
+    "[info] Available formats for 450245748:",
+    "ID EXT RESOLUTION |  FILESIZE PROTO | VCODEC     ACODEC",
+    "-------------------------------------------------------",
+    "0  mp3 audio only |  68.99MiB https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "playerfm",
+   "name": "no series path",
+   "url": "https://www.player.fm/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://www.player.fm/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"https://img.player.example/ep.jpg\"}, \"series\": {\"author\": \"\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.player.fm/chapo-guys-trap/nature-of-the-beast.json"
+    }
+   ],
+   "stdout": [
+    "{\"display_id\": \"nature-of-the-beast\", \"vcodec\": \"none\", \"id\": \"450245748\", \"url\": \"https://traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"Will is joined by Felix.\", \"duration\": 4521, \"thumbnail\": \"https://img.player.example/ep.jpg\", \"filesize\": 72345678, \"timestamp\": 1666633200, \"webpage_url\": \"https://www.player.fm/chapo-guys-trap/nature-of-the-beast\", \"original_url\": \"https://www.player.fm/chapo-guys-trap/nature-of-the-beast\", \"webpage_url_basename\": \"nature-of-the-beast\", \"webpage_url_domain\": \"player.fm\", \"extractor\": \"PlayerFm\", \"extractor_key\": \"PlayerFm\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.player.example/ep.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Nature of the Beast\", \"duration_string\": \"1:15:21\", \"upload_date\": \"20221024\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Nature of the Beast [450245748].mp3\", \"filename\": \"Nature of the Beast [450245748].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "playerfm",
+   "name": "sparse",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 5, \"url\": \"https://traffic.example.com/x.mp3\", \"title\": 7, \"size\": \"12\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json"
+    }
+   ],
+   "stdout": [
+    "{\"display_id\": \"nature-of-the-beast\", \"vcodec\": \"none\", \"id\": \"5\", \"url\": \"https://traffic.example.com/x.mp3\", \"filesize\": 12, \"webpage_url\": \"https://player.fm/series/chapo-guys-trap/nature-of-the-beast\", \"original_url\": \"https://player.fm/series/chapo-guys-trap/nature-of-the-beast\", \"webpage_url_basename\": \"nature-of-the-beast\", \"webpage_url_domain\": \"player.fm\", \"extractor\": \"PlayerFm\", \"extractor_key\": \"PlayerFm\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": null, \"title\": \"PlayerFm video #5\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"PlayerFm video #5 [5].mp3\", \"filename\": \"PlayerFm video #5 [5].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "playerfm",
+   "name": "api missing",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [PlayerFm] nature-of-the-beast: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {

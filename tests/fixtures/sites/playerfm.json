@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "name": "episode",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"not a url\"}, \"series\": {\"image\": {\"url\": \"https://img.player.example/series.jpg\"}, \"author\": \"Chapo Guys\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ]
+  },
+  {
+   "name": "episode json",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"not a url\"}, \"series\": {\"image\": {\"url\": \"https://img.player.example/series.jpg\"}, \"author\": \"Chapo Guys\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode formats",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"not a url\"}, \"series\": {\"image\": {\"url\": \"https://img.player.example/series.jpg\"}, \"author\": \"Chapo Guys\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "no series path",
+   "url": "https://www.player.fm/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://www.player.fm/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 450245748, \"url\": \"https://chtbl.com/track/AB12/traffic.example.com/episode.mp3\", \"title\": \"Nature of the Beast\", \"description\": \"<p>Will is joined by <b>Felix</b>.</p>\", \"duration\": 4521, \"image\": {\"url\": \"https://img.player.example/ep.jpg\"}, \"series\": {\"author\": \"\"}, \"size\": 72345678, \"publishedAt\": 1666633200}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "sparse",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": [
+    {
+     "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast.json",
+     "body": "{\"id\": 5, \"url\": \"https://traffic.example.com/x.mp3\", \"title\": 7, \"size\": \"12\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://player.fm/series/chapo-guys-trap/nature-of-the-beast",
+   "responses": []
+  }
+ ]
+}
