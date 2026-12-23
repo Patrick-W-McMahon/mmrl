@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    },
+    {
+     "url": "https://vod.walla.example/3611585/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    },
+    {
+     "url": "https://vod.walla.example/3611585/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    },
+    {
+     "url": "https://vod.walla.example/3611585/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "object streams",
+   "url": "https://player.maariv.co.il/public/player.html?media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"T\", \"video\": {\"stream_urls\": {\"a\": {\"stream_url\": \"https://vod.walla.example/x.mp4\"}}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": []
+  }
+ ]
+}

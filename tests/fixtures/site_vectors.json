@@ -18827,6 +18827,251 @@
    "stderr": []
   },
   {
+   "site": "ettutv",
+   "name": "video",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.ettu.example/1573849/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1573849\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/360.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"description\": \"Euro 2023\", \"thumbnail\": \"https://img.ettu.example/i.jpg\", \"timestamp\": 1693922400, \"is_live\": false, \"webpage_url\": \"https://www.ettu.tv/en-int/playerpage/1573849\", \"original_url\": \"https://www.ettu.tv/en-int/playerpage/1573849\", \"webpage_url_basename\": \"1573849\", \"webpage_url_domain\": \"ettu.tv\", \"extractor\": \"EttuTv\", \"extractor_key\": \"EttuTv\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.ettu.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"1573849\", \"fulltitle\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"upload_date\": \"20230905\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Ovtcharov Dimitrij vs Lebrun Alexis [1573849].mp4\", \"filename\": \"Ovtcharov Dimitrij vs Lebrun Alexis [1573849].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ettutv",
+   "name": "video json",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.ettu.example/1573849/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1573849\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/360.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"description\": \"Euro 2023\", \"thumbnail\": \"https://img.ettu.example/i.jpg\", \"timestamp\": 1693922400, \"is_live\": false, \"webpage_url\": \"https://www.ettu.tv/en-int/playerpage/1573849\", \"original_url\": \"https://www.ettu.tv/en-int/playerpage/1573849\", \"webpage_url_basename\": \"1573849\", \"webpage_url_domain\": \"ettu.tv\", \"extractor\": \"EttuTv\", \"extractor_key\": \"EttuTv\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.ettu.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"1573849\", \"fulltitle\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"upload_date\": \"20230905\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Ovtcharov Dimitrij vs Lebrun Alexis [1573849].mp4\", \"filename\": \"Ovtcharov Dimitrij vs Lebrun Alexis [1573849].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ettutv",
+   "name": "video formats",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.ettu.example/1573849/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[EttuTv] Extracting URL: https://www.ettu.tv/en-int/playerpage/1573849",
+    "[EttuTv] 1573849: Downloading JSON metadata",
+    "[EttuTv] 1573849: Downloading JSON metadata",
+    "[EttuTv] 1573849: Downloading m3u8 information",
+    "[info] Available formats for 1573849:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "ettutv",
+   "name": "sparse",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\", \"isLivestream\": 1, \"image\": \"nope\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.ettu.example/1573849/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1573849\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/360.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"webpage_url\": \"https://www.ettu.tv/en-int/playerpage/1573849\", \"original_url\": \"https://www.ettu.tv/en-int/playerpage/1573849\", \"webpage_url_basename\": \"1573849\", \"webpage_url_domain\": \"ettu.tv\", \"extractor\": \"EttuTv\", \"extractor_key\": \"EttuTv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1573849\", \"fulltitle\": null, \"title\": \"EttuTv video #1573849\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"EttuTv video #1573849 [1573849].mp4\", \"filename\": \"EttuTv video #1573849 [1573849].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.ettu.example/1573849/720.m3u8\", \"manifest_url\": \"https://live.ettu.example/1573849/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "ettutv",
+   "name": "no stream access",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1573849: An extractor error has occurred. (caused by KeyError('streamAccess')); please report this issue"
+   ]
+  },
+  {
+   "site": "ettutv",
+   "name": "no stream",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    },
+    {
+     "method": "POST",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 1573849: An extractor error has occurred. (caused by KeyError('stream')); please report this issue"
+   ]
+  },
+  {
+   "site": "ettutv",
+   "name": "api missing",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [EttuTv] 1573849: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "flickr",
    "name": "video",
    "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",
@@ -27923,6 +28168,206 @@
    ]
   },
   {
+   "site": "maariv",
+   "name": "video",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    },
+    {
+     "url": "https://vod.walla.example/3611585/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.walla.example/3611585/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3611585\", \"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"duration\": 137, \"timestamp\": 1704461400, \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://vod.walla.example/3611585/360.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"url\": \"https://vod.walla.example/3611585_480p.mp4\", \"format_id\": \"http-0\", \"height\": 480, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-0 - 480p\"}, {\"url\": \"https://vod.walla.example/3611585_1280x720.mp4\", \"format_id\": \"http-1\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1 - 1280x720\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://vod.walla.example/3611585/720.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"webpage_url\": \"https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585\", \"original_url\": \"https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585\", \"webpage_url_basename\": \"player.html\", \"webpage_url_domain\": \"player.maariv.co.il\", \"extractor\": \"maariv.co.il\", \"extractor_key\": \"Maariv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3611585\", \"fulltitle\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"duration_string\": \"2:17\", \"upload_date\": \"20240105\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://vod.walla.example/3611585/720.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"\\u05de\\u05d1\\u05d6\\u05e7 [3611585].mp4\", \"filename\": \"\\u05de\\u05d1\\u05d6\\u05e7 [3611585].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "maariv",
+   "name": "video json",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    },
+    {
+     "url": "https://vod.walla.example/3611585/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.walla.example/3611585/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3611585\", \"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"duration\": 137, \"timestamp\": 1704461400, \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://vod.walla.example/3611585/360.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"url\": \"https://vod.walla.example/3611585_480p.mp4\", \"format_id\": \"http-0\", \"height\": 480, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-0 - 480p\"}, {\"url\": \"https://vod.walla.example/3611585_1280x720.mp4\", \"format_id\": \"http-1\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1 - 1280x720\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://vod.walla.example/3611585/720.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"webpage_url\": \"https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585\", \"original_url\": \"https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585\", \"webpage_url_basename\": \"player.html\", \"webpage_url_domain\": \"player.maariv.co.il\", \"extractor\": \"maariv.co.il\", \"extractor_key\": \"Maariv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3611585\", \"fulltitle\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"duration_string\": \"2:17\", \"upload_date\": \"20240105\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1280\", \"url\": \"https://vod.walla.example/3611585/720.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"\\u05de\\u05d1\\u05d6\\u05e7 [3611585].mp4\", \"filename\": \"\\u05de\\u05d1\\u05d6\\u05e7 [3611585].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://vod.walla.example/3611585/720.m3u8\", \"manifest_url\": \"https://vod.walla.example/3611585/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "maariv",
+   "name": "video formats",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    },
+    {
+     "url": "https://vod.walla.example/3611585/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.walla.example/3611585/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[maariv.co.il] Extracting URL: https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+    "[maariv.co.il] 3611585: Downloading JSON metadata",
+    "[maariv.co.il] 3611585: Downloading m3u8 information",
+    "[info] Available formats for 3611585:",
+    "ID       EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-----------------------------------------------------------------------",
+    "hls-640  mp4 640x360    | ~10.45MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "http-0   mp4 480p       |                 https | unknown     unknown",
+    "http-1   mp4 1280x720   |                 https | unknown     unknown",
+    "hls-1280 mp4 1280x720   | ~20.90MiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "maariv",
+   "name": "manifest missing",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"upload_date\": \"2024-01-05 13:30:00\", \"video\": {\"url\": \"https://vod.walla.example/3611585/master.m3u8\", \"duration\": \"137\", \"stream_urls\": [{\"stream_url\": \"https://vod.walla.example/3611585_1280x720.mp4\"}, {\"stream_url\": \"nope\"}, {\"stream_url\": \"https://vod.walla.example/3611585_480p.mp4\"}]}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.walla.example/3611585/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3611585\", \"title\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"duration\": 137, \"timestamp\": 1704461400, \"formats\": [{\"url\": \"https://vod.walla.example/3611585_480p.mp4\", \"format_id\": \"http-0\", \"height\": 480, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-0 - 480p\"}, {\"url\": \"https://vod.walla.example/3611585_1280x720.mp4\", \"format_id\": \"http-1\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1 - 1280x720\"}], \"webpage_url\": \"https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585\", \"original_url\": \"https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585\", \"webpage_url_basename\": \"player.html\", \"webpage_url_domain\": \"player.maariv.co.il\", \"extractor\": \"maariv.co.il\", \"extractor_key\": \"Maariv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3611585\", \"fulltitle\": \"\\u05de\\u05d1\\u05d6\\u05e7\", \"duration_string\": \"2:17\", \"upload_date\": \"20240105\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://vod.walla.example/3611585_1280x720.mp4\", \"format_id\": \"http-1\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1 - 1280x720\", \"_filename\": \"\\u05de\\u05d1\\u05d6\\u05e7 [3611585].mp4\", \"filename\": \"\\u05de\\u05d1\\u05d6\\u05e7 [3611585].mp4\", \"__write_download_archive\": false}], \"url\": \"https://vod.walla.example/3611585_1280x720.mp4\", \"format_id\": \"http-1\", \"width\": 1280, \"height\": 720, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http-1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [maariv.co.il] 3611585: Failed to download m3u8 information: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "maariv",
+   "name": "object streams",
+   "url": "https://player.maariv.co.il/public/player.html?media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{\"data\": {\"title\": \"T\", \"video\": {\"stream_urls\": {\"a\": {\"stream_url\": \"https://vod.walla.example/x.mp4\"}}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3611585\", \"title\": \"T\", \"formats\": [{\"url\": \"https://vod.walla.example/x.mp4\", \"format_id\": \"http\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - unknown\"}], \"webpage_url\": \"https://player.maariv.co.il/public/player.html?media=3611585\", \"original_url\": \"https://player.maariv.co.il/public/player.html?media=3611585\", \"webpage_url_basename\": \"player.html\", \"webpage_url_domain\": \"player.maariv.co.il\", \"extractor\": \"maariv.co.il\", \"extractor_key\": \"Maariv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3611585\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://vod.walla.example/x.mp4\", \"format_id\": \"http\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - unknown\", \"_filename\": \"T [3611585].mp4\", \"filename\": \"T [3611585].mp4\", \"__write_download_archive\": false}], \"url\": \"https://vod.walla.example/x.mp4\", \"format_id\": \"http\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "maariv",
+   "name": "no data",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [
+    {
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 3611585: An extractor error has occurred. (caused by KeyError('data')); please report this issue"
+   ]
+  },
+  {
+   "site": "maariv",
+   "name": "api missing",
+   "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://dal.walla.co.il/media/3611585?origin=player.maariv.co.il"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [maariv.co.il] 3611585: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "masters",
    "name": "video",
    "url": "https://www.masters.com/en_US/watch/2022-04-07/16493755593805191/sungjae_im_thursday_interview_2022.html",
@@ -29233,6 +29678,225 @@
    "stdout": [],
    "stderr": [
     "ERROR: [megaphone.fm] GLT9749789991: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "monstersiren",
+   "name": "song",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    },
+    {
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"Untitled World\", \"intro\": \"<p>An album</p>\", \"coverUrl\": \"https://res.siren.example/6421.jpg\"}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    },
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"514562\", \"vcodec\": \"none\", \"title\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\"], \"subtitles\": {\"en\": [{\"url\": \"https://res.siren.example/514562.lrc\", \"ext\": \"lrc\"}]}, \"url\": \"https://res.siren.example/514562.wav\", \"album\": \"Untitled World\", \"description\": \"An album\", \"thumbnail\": \"https://res.siren.example/6421.jpg\", \"webpage_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"original_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"webpage_url_basename\": \"514562\", \"webpage_url_domain\": \"monster-siren.hypergryph.com\", \"extractor\": \"monstersiren\", \"extractor_key\": \"MonsterSirenHypergryphMusic\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://res.siren.example/6421.jpg\", \"id\": \"0\"}], \"display_id\": \"514562\", \"fulltitle\": \"Untitled World\", \"release_year\": null, \"artist\": \"\\u585e\\u58ec\\u5531\\u7247-MSR\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Untitled World [514562].wav\", \"filename\": \"Untitled World [514562].wav\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "monstersiren",
+   "name": "song json",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    },
+    {
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"Untitled World\", \"intro\": \"<p>An album</p>\", \"coverUrl\": \"https://res.siren.example/6421.jpg\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    },
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"514562\", \"vcodec\": \"none\", \"title\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\"], \"subtitles\": {\"en\": [{\"url\": \"https://res.siren.example/514562.lrc\", \"ext\": \"lrc\"}]}, \"url\": \"https://res.siren.example/514562.wav\", \"album\": \"Untitled World\", \"description\": \"An album\", \"thumbnail\": \"https://res.siren.example/6421.jpg\", \"webpage_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"original_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"webpage_url_basename\": \"514562\", \"webpage_url_domain\": \"monster-siren.hypergryph.com\", \"extractor\": \"monstersiren\", \"extractor_key\": \"MonsterSirenHypergryphMusic\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://res.siren.example/6421.jpg\", \"id\": \"0\"}], \"display_id\": \"514562\", \"fulltitle\": \"Untitled World\", \"release_year\": null, \"artist\": \"\\u585e\\u58ec\\u5531\\u7247-MSR\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Untitled World [514562].wav\", \"filename\": \"Untitled World [514562].wav\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "monstersiren",
+   "name": "song formats",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    },
+    {
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"Untitled World\", \"intro\": \"<p>An album</p>\", \"coverUrl\": \"https://res.siren.example/6421.jpg\"}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    },
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail"
+    }
+   ],
+   "stdout": [
+    "[monstersiren] Extracting URL: https://monster-siren.hypergryph.com/music/514562",
+    "[monstersiren] 514562: Downloading JSON metadata",
+    "[monstersiren] 6421: Downloading JSON metadata",
+    "[info] Available formats for 514562:",
+    "ID EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "----------------------------------------------",
+    "0  wav audio only | https | audio only unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "monstersiren",
+   "name": "no album",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"X\", \"sourceUrl\": \"https://res.siren.example/x.mp3\", \"albumCid\": \"\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"514562\", \"vcodec\": \"none\", \"title\": \"X\", \"url\": \"https://res.siren.example/x.mp3\", \"webpage_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"original_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"webpage_url_basename\": \"514562\", \"webpage_url_domain\": \"monster-siren.hypergryph.com\", \"extractor\": \"monstersiren\", \"extractor_key\": \"MonsterSirenHypergryphMusic\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"514562\", \"fulltitle\": \"X\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"X [514562].mp3\", \"filename\": \"X [514562].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "monstersiren",
+   "name": "album missing",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    },
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"514562\", \"vcodec\": \"none\", \"title\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\"], \"subtitles\": {\"en\": [{\"url\": \"https://res.siren.example/514562.lrc\", \"ext\": \"lrc\"}]}, \"url\": \"https://res.siren.example/514562.wav\", \"webpage_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"original_url\": \"https://monster-siren.hypergryph.com/music/514562\", \"webpage_url_basename\": \"514562\", \"webpage_url_domain\": \"monster-siren.hypergryph.com\", \"extractor\": \"monstersiren\", \"extractor_key\": \"MonsterSirenHypergryphMusic\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"514562\", \"fulltitle\": \"Untitled World\", \"release_year\": null, \"artist\": \"\\u585e\\u58ec\\u5531\\u7247-MSR\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"wav\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Untitled World [514562].wav\", \"filename\": \"Untitled World [514562].wav\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [monstersiren] 6421: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "monstersiren",
+   "name": "api error",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 1, \"msg\": \"not found\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [monstersiren] 514562: not found"
+   ]
+  },
+  {
+   "site": "monstersiren",
+   "name": "api error no msg",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 1}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [monstersiren] 514562: API returned an error response; please report this issue"
+   ]
+  },
+  {
+   "site": "monstersiren",
+   "name": "api missing",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://monster-siren.hypergryph.com/api/song/514562"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [monstersiren] 514562: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {
