@@ -946,6 +946,21 @@ Known differences from yt-dlp:
 - `adapters/bild.lua`, following yt-dlp's bild.py: videos at `bild.de/.../<name>-<id>.bild.html`, with the MP4 and HLS sources from the JSON Bild serves beside the page and a warning for any other kind.
 - Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1286 site cases match.
 
+#### 9zze. Tweakers (done)
+
+- `adapters/tweakers.lua`, following yt-dlp's tweakers.py: videos at `tweakers.net/video/<id>`, with the progressive MP4 sources from Tweakers's player playlist. A format's extension may now hold a hyphen inside, as `mimetype2ext` gives `x-unknown` for a type it does not know.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases.
+
+#### 9zzf. ParlView (done)
+
+- `adapters/parlview.lua`, following yt-dlp's parlview.py: the Australian Parliament's recordings at `aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/<id>`, with the HLS stream and details from its video API.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases.
+
+#### 9zzg. GoodGame (done)
+
+- `adapters/goodgame.lua`, following yt-dlp's goodgame.py: live channels at `goodgame.ru/<channel>`, with the stream and channel details from GoodGame's API, and yt-dlp's offline error, which `--ignore-no-formats-error` turns into a warning.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1310 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

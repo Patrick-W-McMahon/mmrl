@@ -1,0 +1,118 @@
+{
+ "cases": [
+  {
+   "name": "live",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "live json",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "live formats",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "not adult",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": null, \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"nope\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": false}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "offline",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": false, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    }
+   ]
+  },
+  {
+   "name": "offline kept",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": false, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    }
+   ],
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ]
+  },
+  {
+   "name": "no stream key",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"status\": true}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://goodgame.ru/pomi",
+   "responses": []
+  }
+ ]
+}
