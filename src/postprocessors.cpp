@@ -1429,6 +1429,12 @@ Value playlist_infodict(const Value &playlist) {
         std::size_t slash = rest.find('/');
         std::string host = rest.substr(0, slash);
         std::string path = slash == std::string::npos ? std::string() : rest.substr(slash);
+        const std::string &page = url.as_string();
+        if (page.compare(0, 7, "http://") == 0 || page.compare(0, 8, "https://") == 0) {
+            /* urlparse takes ";params" off the last segment of the path. */
+            std::size_t last = path.rfind('/');
+            if (path.find(';', last == std::string::npos ? 0 : last) != std::string::npos) path = path.substr(0, path.find(';'));
+        }
         while (!path.empty() && path.back() == '/') path.pop_back();
         out.set("webpage_url_basename", Value::string(path.substr(path.rfind('/') + 1)));
         if (std::size_t at = host.rfind('@'); at != std::string::npos) host = host.substr(at + 1);

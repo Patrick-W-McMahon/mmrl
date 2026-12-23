@@ -311,6 +311,15 @@ void images_to_thumbnails(const std::vector<MediaCandidate> &media, Value &info)
     }
 }
 
+/* Python's urlparse takes ";params" off the last segment of an http(s) path, so url_basename never sees them:
+   "/berufetv/x/film;filmId=1" has the basename "film". */
+static std::string without_path_params(std::string path) {
+    std::size_t last = path.rfind('/');
+    std::size_t semi = path.find(';', last == std::string::npos ? 0 : last);
+    if (semi == std::string::npos) return path;
+    return path.substr(0, path.find(';'));
+}
+
 /* yt-dlp's url_basename and get_domain for a page address that is not a URL, such as a search's
    "scsearch10:cats": urlparse reads "scsearch10" as the scheme and the rest as the path. */
 static void add_target_page_fields(Value &info, const std::string &target) {
@@ -348,7 +357,8 @@ void add_page_fields(Value &info, const std::string &webpage_url) {
         add_target_page_fields(info, webpage_url);
         return;
     }
-    std::string path = parsed->path;
+    std::string path = parsed->scheme == "http" || parsed->scheme == "https" ? without_path_params(parsed->path)
+                                                                                : parsed->path;
     /* yt-dlp's url_basename: the last part of the path, with slashes at either end ignored. */
     while (!path.empty() && path.back() == '/') path.pop_back();
     std::size_t slash = path.rfind('/');
