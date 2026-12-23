@@ -127,6 +127,7 @@ const FieldSpec kMetadata[] = {
     {"subtitles", Kind::Subtitles},
     {"automatic_captions", Kind::Subtitles},
     {"series", Kind::Text},
+    {"series_id", Kind::Text},
     {"season", Kind::Text},
     {"season_number", Kind::SmallInt},
     {"episode", Kind::Text},

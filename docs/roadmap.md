@@ -1113,6 +1113,12 @@ Known differences from yt-dlp:
 - `adapters/cloudycdn.lua`, following yt-dlp's cloudycdn.py: an embed's HLS sources, posted for as the embed does, with video-only renditions marked as having no audio.
 - Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1596 site cases match.
 
+#### 9zzzl. Podchaser (done)
+
+- `adapters/podchaser.lua`, following yt-dlp's podchaser.py: an episode's audio and details with its podcast's categories and tags, or a podcast's episodes, 100 to a page.
+- Results take a `series_id` field, as yt-dlp's do.
+- Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1610 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
