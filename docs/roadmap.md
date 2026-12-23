@@ -1083,6 +1083,11 @@ Known differences from yt-dlp:
 - `adapters/dumpert.lua`, following yt-dlp's dumpert.py: items, mediabase and embed links, with the video's files, HLS streams and stills from Dumpert's mobile API.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1528 site cases match.
 
+#### 9zzzf. CrowdBunker (done)
+
+- `adapters/crowdbunker.lua` and `adapters/crowdbunker-channel.lua`, following yt-dlp's crowdbunker.py: videos with their DASH and HLS streams and captions from the divulg.org API, and channels as playlists read page by page.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1539 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

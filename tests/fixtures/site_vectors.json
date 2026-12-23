@@ -14667,6 +14667,359 @@
    ]
   },
   {
+   "site": "crowdbunker-channel",
+   "name": "channel",
+   "url": "https://crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{\"items\": [{\"uid\": \"a1\"}, {\"uid\": \"\"}, {}], \"last\": \"c2\"}"
+    },
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts?after=c2",
+     "body": "{\"items\": [{\"uid\": \"b2\"}], \"last\": null}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts?after=c2"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"Milan_UHRIN\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"CrowdBunker\", \"id\": \"a1\", \"_type\": \"url\", \"url\": \"https://crowdbunker.com/v/a1\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"CrowdBunker\", \"id\": \"b2\", \"_type\": \"url\", \"url\": \"https://crowdbunker.com/v/b2\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://crowdbunker.com/@Milan_UHRIN\", \"original_url\": \"https://crowdbunker.com/@Milan_UHRIN\", \"webpage_url_basename\": \"@Milan_UHRIN\", \"webpage_url_domain\": \"crowdbunker.com\", \"extractor\": \"CrowdBunkerChannel\", \"extractor_key\": \"CrowdBunkerChannel\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "crowdbunker-channel",
+   "name": "channel print",
+   "url": "https://crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{\"items\": [{\"uid\": \"a1\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts"
+    }
+   ],
+   "stdout": [
+    "https://crowdbunker.com/v/a1"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "crowdbunker-channel",
+   "name": "empty",
+   "url": "https://www.crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"Milan_UHRIN\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://www.crowdbunker.com/@Milan_UHRIN\", \"original_url\": \"https://www.crowdbunker.com/@Milan_UHRIN\", \"webpage_url_basename\": \"@Milan_UHRIN\", \"webpage_url_domain\": \"crowdbunker.com\", \"extractor\": \"CrowdBunkerChannel\", \"extractor_key\": \"CrowdBunkerChannel\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "crowdbunker-channel",
+   "name": "page missing",
+   "url": "https://crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{\"items\": [{\"uid\": \"a1\"}], \"last\": \"c2\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts?after=c2"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"Milan_UHRIN\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"CrowdBunker\", \"id\": \"a1\", \"_type\": \"url\", \"url\": \"https://crowdbunker.com/v/a1\", \"__x_forwarded_for_ip\": null}, null], \"webpage_url\": \"https://crowdbunker.com/@Milan_UHRIN\", \"original_url\": \"https://crowdbunker.com/@Milan_UHRIN\", \"webpage_url_basename\": \"@Milan_UHRIN\", \"webpage_url_domain\": \"crowdbunker.com\", \"extractor\": \"CrowdBunkerChannel\", \"extractor_key\": \"CrowdBunkerChannel\", \"release_year\": null, \"requested_entries\": [1, 2], \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: Milan_UHRIN: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "crowdbunker",
+   "name": "video",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    },
+    {
+     "url": "https://cb.example/dash/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    },
+    {
+     "url": "https://cb.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/dash/manifest.mpd"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/hls/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"0yG5vb4PRS\", \"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"view_count\": 4000, \"duration\": 3029, \"uploader\": \"Sophie Seba\", \"uploader_id\": \"X1qVbh4qa6\", \"like_count\": 22, \"upload_date\": \"20220210\", \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": 1280, \"id\": \"0\", \"resolution\": \"1280x720\"}], \"formats\": [{\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cb.example/hls/low.m3u8\", \"manifest_url\": \"https://cb.example/hls/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"dash-v1\", \"manifest_url\": \"https://cb.example/dash/manifest.mpd\", \"ext\": \"mp4\", \"width\": 640, \"height\": 360, \"tbr\": 500.0, \"asr\": null, \"fps\": null, \"language\": null, \"format_note\": \"DASH video\", \"filesize\": null, \"container\": \"mp4_dash\", \"vcodec\": \"avc1.4d401e\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"url\": \"https://cb.example/dash/v1.mp4\", \"manifest_stream_number\": 0, \"is_dash_periods\": true, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 500.0, \"resolution\": \"640x360\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"dash-v1 - 640x360 (DASH video)\"}], \"subtitles\": {\"fr\": [{\"url\": \"https://cb.example/c/fr.vtt\", \"ext\": \"vtt\"}], \"en\": [{\"url\": \"https://cb.example/c/en.vtt\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"https://crowdbunker.com/v/0yG5vb4PRS\", \"original_url\": \"https://crowdbunker.com/v/0yG5vb4PRS\", \"webpage_url_basename\": \"0yG5vb4PRS\", \"webpage_url_domain\": \"crowdbunker.com\", \"extractor\": \"CrowdBunker\", \"extractor_key\": \"CrowdBunker\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://cb.example/t1.jpg\", \"display_id\": \"0yG5vb4PRS\", \"fulltitle\": \"Pouvoir et Civilisation\", \"duration_string\": \"50:29\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cb.example/hls/low.m3u8\", \"manifest_url\": \"https://cb.example/hls/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\", \"_filename\": \"Pouvoir et Civilisation [0yG5vb4PRS].mp4\", \"filename\": \"Pouvoir et Civilisation [0yG5vb4PRS].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "crowdbunker",
+   "name": "video json",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    },
+    {
+     "url": "https://cb.example/dash/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    },
+    {
+     "url": "https://cb.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/dash/manifest.mpd"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/hls/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"0yG5vb4PRS\", \"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"view_count\": 4000, \"duration\": 3029, \"uploader\": \"Sophie Seba\", \"uploader_id\": \"X1qVbh4qa6\", \"like_count\": 22, \"upload_date\": \"20220210\", \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": 1280, \"id\": \"0\", \"resolution\": \"1280x720\"}], \"formats\": [{\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cb.example/hls/low.m3u8\", \"manifest_url\": \"https://cb.example/hls/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"dash-v1\", \"manifest_url\": \"https://cb.example/dash/manifest.mpd\", \"ext\": \"mp4\", \"width\": 640, \"height\": 360, \"tbr\": 500.0, \"asr\": null, \"fps\": null, \"language\": null, \"format_note\": \"DASH video\", \"filesize\": null, \"container\": \"mp4_dash\", \"vcodec\": \"avc1.4d401e\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"url\": \"https://cb.example/dash/v1.mp4\", \"manifest_stream_number\": 0, \"is_dash_periods\": true, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 500.0, \"resolution\": \"640x360\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"dash-v1 - 640x360 (DASH video)\"}], \"subtitles\": {\"fr\": [{\"url\": \"https://cb.example/c/fr.vtt\", \"ext\": \"vtt\"}], \"en\": [{\"url\": \"https://cb.example/c/en.vtt\", \"ext\": \"vtt\"}]}, \"webpage_url\": \"https://crowdbunker.com/v/0yG5vb4PRS\", \"original_url\": \"https://crowdbunker.com/v/0yG5vb4PRS\", \"webpage_url_basename\": \"0yG5vb4PRS\", \"webpage_url_domain\": \"crowdbunker.com\", \"extractor\": \"CrowdBunker\", \"extractor_key\": \"CrowdBunker\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://cb.example/t1.jpg\", \"display_id\": \"0yG5vb4PRS\", \"fulltitle\": \"Pouvoir et Civilisation\", \"duration_string\": \"50:29\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-800\", \"url\": \"https://cb.example/hls/low.m3u8\", \"manifest_url\": \"https://cb.example/hls/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\", \"_filename\": \"Pouvoir et Civilisation [0yG5vb4PRS].mp4\", \"filename\": \"Pouvoir et Civilisation [0yG5vb4PRS].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cb.example/hls/low.m3u8\", \"manifest_url\": \"https://cb.example/hls/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "crowdbunker",
+   "name": "video formats",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    },
+    {
+     "url": "https://cb.example/dash/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    },
+    {
+     "url": "https://cb.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/dash/manifest.mpd"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/hls/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[CrowdBunker] Extracting URL: https://crowdbunker.com/v/0yG5vb4PRS",
+    "[CrowdBunker] 0yG5vb4PRS: Downloading JSON metadata",
+    "[CrowdBunker] 0yG5vb4PRS: Downloading MPD manifest",
+    "[CrowdBunker] 0yG5vb4PRS: Downloading m3u8 information",
+    "[info] Available formats for 0yG5vb4PRS:",
+    "ID      EXT RESOLUTION |   FILESIZE  TBR PROTO | VCODEC       VBR ACODEC     MORE INFO",
+    "-------------------------------------------------------------------------------------------------",
+    "hls-800 mp4 640x360    | ~288.87MiB 800k m3u8  | unknown          unknown",
+    "dash-v1 mp4 640x360    | ~180.54MiB 500k https | avc1.4d401e 500k video only DASH video, mp4_dash"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "crowdbunker",
+   "name": "manifests down",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/dash/manifest.mpd"
+    },
+    {
+     "method": "GET",
+     "url": "https://cb.example/hls/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [CrowdBunker] 0yG5vb4PRS: Failed to download MPD manifest: HTTP Error 404: Not Found",
+    "WARNING: [CrowdBunker] 0yG5vb4PRS: Failed to download m3u8 information: HTTP Error 404: Not Found",
+    "ERROR: [CrowdBunker] 0yG5vb4PRS: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "crowdbunker",
+   "name": "bare",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"createdAt\": \"2022-02-10\", \"dashManifest\": {\"url\": \"x\"}}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"0yG5vb4PRS\", \"title\": \"CrowdBunker video #0yG5vb4PRS\", \"description\": null, \"view_count\": null, \"uploader\": null, \"uploader_id\": null, \"like_count\": null, \"upload_date\": \"20220210\", \"thumbnails\": [], \"formats\": [], \"subtitles\": {}, \"webpage_url\": \"https://crowdbunker.com/v/0yG5vb4PRS\", \"original_url\": \"https://crowdbunker.com/v/0yG5vb4PRS\", \"webpage_url_basename\": \"0yG5vb4PRS\", \"webpage_url_domain\": \"crowdbunker.com\", \"extractor\": \"CrowdBunker\", \"extractor_key\": \"CrowdBunker\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"0yG5vb4PRS\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"CrowdBunker video #0yG5vb4PRS [0yG5vb4PRS].NA\", \"filename\": \"CrowdBunker video #0yG5vb4PRS [0yG5vb4PRS].NA\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "crowdbunker",
+   "name": "no video",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 0yG5vb4PRS: An extractor error has occurred. (caused by KeyError('video')); please report this issue"
+   ]
+  },
+  {
+   "site": "crowdbunker",
+   "name": "api missing",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [CrowdBunker] 0yG5vb4PRS: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "cultureunplugged",
    "name": "film",
    "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",

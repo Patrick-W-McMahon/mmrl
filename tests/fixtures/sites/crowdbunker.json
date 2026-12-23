@@ -1,0 +1,106 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    },
+    {
+     "url": "https://cb.example/dash/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    },
+    {
+     "url": "https://cb.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    },
+    {
+     "url": "https://cb.example/dash/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    },
+    {
+     "url": "https://cb.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    },
+    {
+     "url": "https://cb.example/dash/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    },
+    {
+     "url": "https://cb.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "manifests down",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"title\": \"Pouvoir et Civilisation\", \"description\": \"Ici.\", \"viewCount\": 4000, \"duration\": 3029, \"publishedAt\": \"2022-02-10T09:02:50.000Z\", \"captions\": [{\"file\": {\"url\": \"https://cb.example/c/fr.vtt\"}}, {\"languageCode\": \"en\", \"file\": {\"url\": \"https://cb.example/c/en.vtt\"}}, {\"file\": {}}], \"dashManifest\": {\"url\": \"https://cb.example/dash/manifest.mpd\"}, \"hlsManifest\": {\"url\": \"https://cb.example/hls/master.m3u8\"}, \"thumbnails\": [{\"url\": \"https://cb.example/t1.jpg\", \"height\": 720, \"width\": \"1280\"}, {\"height\": 1}]}, \"channel\": {\"name\": \"Sophie Seba\", \"id\": \"X1qVbh4qa6\"}, \"likesCount\": 22}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{\"video\": {\"createdAt\": \"2022-02-10\", \"dashManifest\": {\"url\": \"x\"}}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ]
+  },
+  {
+   "name": "no video",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/post/0yG5vb4PRS/details",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://crowdbunker.com/v/0yG5vb4PRS",
+   "responses": []
+  }
+ ]
+}
