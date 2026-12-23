@@ -20297,6 +20297,235 @@
    ]
   },
   {
+   "site": "flextv",
+   "name": "live",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "body": "{\"stream\": {\"title\": \"[🔥방송시작] 오늘도 달린다\", \"createdAt\": \"2026-12-22T10:20:30.000Z\"}, \"thumbUrl\": \"https://thumb.ttinglive.example/t.jpg\", \"owner\": {\"name\": \"채널\", \"id\": 231638}, \"sources\": [{\"format\": \"ivs\", \"url\": \"https://ivs.ttinglive.example/live/231638.m3u8\"}, {\"format\": \"other\", \"urlDetail\": {\"hls\": {\"resolution\": [{\"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"suffixName\": \"_1080\", \"resolution\": 1080}, {\"url\": \"bad\"}, {\"suffixName\": \"x\"}]}, \"flv\": {\"resolution\": [{\"url\": \"https://flv.ttinglive.example/720.flv\", \"suffixName\": \"\", \"resolution\": \"720\"}]}}}, \"junk\"]}"
+    },
+    {
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    },
+    {
+     "method": "GET",
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"231638\", \"formats\": [{\"format_id\": \"ivs-0\", \"format_index\": null, \"url\": \"https://ivs.ttinglive.example/live/low.m3u8\", \"manifest_url\": \"https://ivs.ttinglive.example/live/231638.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ivs-0 - 640x360\"}, {\"format_id\": \"flv\", \"url\": \"https://flv.ttinglive.example/720.flv\", \"height\": 720, \"ext\": \"flv\", \"protocol\": \"http\", \"video_ext\": \"flv\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"flv - 720p\"}, {\"format_id\": \"ivs-1\", \"format_index\": null, \"url\": \"https://ivs.ttinglive.example/live/high.m3u8\", \"manifest_url\": \"https://ivs.ttinglive.example/live/231638.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ivs-1 - 1280x720\"}, {\"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\"}], \"is_live\": true, \"title\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22:13\", \"timestamp\": 1797934830, \"thumbnail\": \"https://thumb.ttinglive.example/t.jpg\", \"channel\": \"\\ucc44\\ub110\", \"channel_id\": \"231638\", \"webpage_url\": \"https://www.ttinglive.com/channels/231638/live\", \"original_url\": \"https://www.ttinglive.com/channels/231638/live\", \"webpage_url_basename\": \"live\", \"webpage_url_domain\": \"ttinglive.com\", \"extractor\": \"ttinglive\", \"extractor_key\": \"FlexTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://thumb.ttinglive.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"231638\", \"fulltitle\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4\", \"upload_date\": \"20261222\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\", \"_filename\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22_13 [231638].mp4\", \"filename\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22_13 [231638].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flextv",
+   "name": "live json",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "body": "{\"stream\": {\"title\": \"[🔥방송시작] 오늘도 달린다\", \"createdAt\": \"2026-12-22T10:20:30.000Z\"}, \"thumbUrl\": \"https://thumb.ttinglive.example/t.jpg\", \"owner\": {\"name\": \"채널\", \"id\": 231638}, \"sources\": [{\"format\": \"ivs\", \"url\": \"https://ivs.ttinglive.example/live/231638.m3u8\"}, {\"format\": \"other\", \"urlDetail\": {\"hls\": {\"resolution\": [{\"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"suffixName\": \"_1080\", \"resolution\": 1080}, {\"url\": \"bad\"}, {\"suffixName\": \"x\"}]}, \"flv\": {\"resolution\": [{\"url\": \"https://flv.ttinglive.example/720.flv\", \"suffixName\": \"\", \"resolution\": \"720\"}]}}}, \"junk\"]}"
+    },
+    {
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    },
+    {
+     "method": "GET",
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"231638\", \"formats\": [{\"format_id\": \"ivs-0\", \"format_index\": null, \"url\": \"https://ivs.ttinglive.example/live/low.m3u8\", \"manifest_url\": \"https://ivs.ttinglive.example/live/231638.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ivs-0 - 640x360\"}, {\"format_id\": \"flv\", \"url\": \"https://flv.ttinglive.example/720.flv\", \"height\": 720, \"ext\": \"flv\", \"protocol\": \"http\", \"video_ext\": \"flv\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"flv - 720p\"}, {\"format_id\": \"ivs-1\", \"format_index\": null, \"url\": \"https://ivs.ttinglive.example/live/high.m3u8\", \"manifest_url\": \"https://ivs.ttinglive.example/live/231638.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ivs-1 - 1280x720\"}, {\"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\"}], \"is_live\": true, \"title\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22:13\", \"timestamp\": 1797934830, \"thumbnail\": \"https://thumb.ttinglive.example/t.jpg\", \"channel\": \"\\ucc44\\ub110\", \"channel_id\": \"231638\", \"webpage_url\": \"https://www.ttinglive.com/channels/231638/live\", \"original_url\": \"https://www.ttinglive.com/channels/231638/live\", \"webpage_url_basename\": \"live\", \"webpage_url_domain\": \"ttinglive.com\", \"extractor\": \"ttinglive\", \"extractor_key\": \"FlexTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://thumb.ttinglive.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"231638\", \"fulltitle\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4\", \"upload_date\": \"20261222\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\", \"_filename\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22_13 [231638].mp4\", \"filename\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22_13 [231638].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flextv",
+   "name": "live formats",
+   "url": "https://flextv.co.kr/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "body": "{\"stream\": {\"title\": \"[🔥방송시작] 오늘도 달린다\", \"createdAt\": \"2026-12-22T10:20:30.000Z\"}, \"thumbUrl\": \"https://thumb.ttinglive.example/t.jpg\", \"owner\": {\"name\": \"채널\", \"id\": 231638}, \"sources\": [{\"format\": \"ivs\", \"url\": \"https://ivs.ttinglive.example/live/231638.m3u8\"}, {\"format\": \"other\", \"urlDetail\": {\"hls\": {\"resolution\": [{\"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"suffixName\": \"_1080\", \"resolution\": 1080}, {\"url\": \"bad\"}, {\"suffixName\": \"x\"}]}, \"flv\": {\"resolution\": [{\"url\": \"https://flv.ttinglive.example/720.flv\", \"suffixName\": \"\", \"resolution\": \"720\"}]}}}, \"junk\"]}"
+    },
+    {
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    },
+    {
+     "method": "GET",
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8"
+    }
+   ],
+   "stdout": [
+    "[ttinglive] Extracting URL: https://flextv.co.kr/channels/231638/live",
+    "[ttinglive] 231638: Downloading JSON metadata",
+    "[ttinglive] 231638: Downloading m3u8 information",
+    "[info] Available formats for 231638:",
+    "ID       EXT RESOLUTION |   TBR PROTO | VCODEC  ACODEC",
+    "-------------------------------------------------------",
+    "ivs-0    mp4 640x360    |  800k m3u8  | unknown unknown",
+    "flv      flv 720p       |       http  | unknown unknown",
+    "ivs-1    mp4 1280x720   | 2000k m3u8  | unknown unknown",
+    "hls_1080 mp4 1080p      |       m3u8  | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "flextv",
+   "name": "ivs down",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "body": "{\"stream\": {\"title\": \"[🔥방송시작] 오늘도 달린다\", \"createdAt\": \"2026-12-22T10:20:30.000Z\"}, \"thumbUrl\": \"https://thumb.ttinglive.example/t.jpg\", \"owner\": {\"name\": \"채널\", \"id\": 231638}, \"sources\": [{\"format\": \"ivs\", \"url\": \"https://ivs.ttinglive.example/live/231638.m3u8\"}, {\"format\": \"other\", \"urlDetail\": {\"hls\": {\"resolution\": [{\"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"suffixName\": \"_1080\", \"resolution\": 1080}, {\"url\": \"bad\"}, {\"suffixName\": \"x\"}]}, \"flv\": {\"resolution\": [{\"url\": \"https://flv.ttinglive.example/720.flv\", \"suffixName\": \"\", \"resolution\": \"720\"}]}}}, \"junk\"]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    },
+    {
+     "method": "GET",
+     "url": "https://ivs.ttinglive.example/live/231638.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"231638\", \"formats\": [{\"format_id\": \"flv\", \"url\": \"https://flv.ttinglive.example/720.flv\", \"height\": 720, \"ext\": \"flv\", \"protocol\": \"http\", \"video_ext\": \"flv\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"flv - 720p\"}, {\"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\"}], \"is_live\": true, \"title\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22:13\", \"timestamp\": 1797934830, \"thumbnail\": \"https://thumb.ttinglive.example/t.jpg\", \"channel\": \"\\ucc44\\ub110\", \"channel_id\": \"231638\", \"webpage_url\": \"https://www.ttinglive.com/channels/231638/live\", \"original_url\": \"https://www.ttinglive.com/channels/231638/live\", \"webpage_url_basename\": \"live\", \"webpage_url_domain\": \"ttinglive.com\", \"extractor\": \"ttinglive\", \"extractor_key\": \"FlexTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://thumb.ttinglive.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"231638\", \"fulltitle\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4\", \"upload_date\": \"20261222\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\", \"_filename\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22_13 [231638].mp4\", \"filename\": \"[\\ud83d\\udd25\\ubc29\\uc1a1\\uc2dc\\uc791] \\uc624\\ub298\\ub3c4 \\ub2ec\\ub9b0\\ub2e4 2023-11-14 22_13 [231638].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls_1080\", \"url\": \"https://hls.ttinglive.example/1080.m3u8\", \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1080p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls_1080 - 1080p\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [ttinglive] 231638: Failed to download m3u8 information: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "flextv",
+   "name": "bare",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "body": "{\"owner\": {\"id\": null}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"231638\", \"formats\": [], \"is_live\": true, \"webpage_url\": \"https://www.ttinglive.com/channels/231638/live\", \"original_url\": \"https://www.ttinglive.com/channels/231638/live\", \"webpage_url_basename\": \"live\", \"webpage_url_domain\": \"ttinglive.com\", \"extractor\": \"ttinglive\", \"extractor_key\": \"FlexTV\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"231638\", \"fulltitle\": null, \"title\": \"ttinglive video #231638 2023-11-14 22:13\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"ttinglive video #231638 2023-11-14 22_13 [231638].NA\", \"filename\": \"ttinglive video #231638 2023-11-14 22_13 [231638].NA\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "flextv",
+   "name": "not live",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "status": 400,
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ttinglive] 231638: The channel is not currently live"
+   ]
+  },
+  {
+   "site": "flextv",
+   "name": "server error",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [
+    {
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all",
+     "status": 500,
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ttinglive] 231638: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
+   "site": "flextv",
+   "name": "api missing",
+   "url": "https://www.ttinglive.com/channels/231638/live",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.ttinglive.com/api/channels/231638/stream?option=all"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ttinglive] 231638: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "flickr",
    "name": "video",
    "url": "http://www.flickr.com/photos/forestwander-nature-pictures/5645318632/in/photostream/",

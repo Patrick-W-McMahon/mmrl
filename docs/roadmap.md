@@ -1053,6 +1053,11 @@ Known differences from yt-dlp:
 - `adapters/digiteka.lua`, following yt-dlp's digiteka.py: Ultimedia and Digiteka player links, with the HLS stream and MP4 files from the player configuration.
 - Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1458 site cases match.
 
+#### 9zzz. TTingLive (done)
+
+- `adapters/flextv.lua`, following yt-dlp's flextv.py: TTingLive live channels (once FlexTV), with the IVS, HLS and FLV streams from the channel API. A 400 from the API means the channel is not live.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1466 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
