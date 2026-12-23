@@ -20306,6 +20306,259 @@
    ]
   },
   {
+   "site": "goodgame",
+   "name": "live",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pomi\", \"formats\": [{\"format_id\": \"0\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/360.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - 640x360\"}, {\"format_id\": \"1\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\"}], \"subtitles\": {}, \"is_live\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22:13\", \"channel\": \"pomi\", \"channel_id\": \"2899\", \"channel_url\": \"https://goodgame.ru/pomi\", \"uploader\": \"Pomi\", \"uploader_id\": \"3767\", \"thumbnail\": \"https://hls.goodgame.ru/previews/pomi_240.jpg\", \"concurrent_view_count\": 120, \"channel_follower_count\": 5000, \"age_limit\": 18, \"webpage_url\": \"https://goodgame.ru/pomi\", \"original_url\": \"https://goodgame.ru/pomi\", \"webpage_url_basename\": \"pomi\", \"webpage_url_domain\": \"goodgame.ru\", \"extractor\": \"goodgame:stream\", \"extractor_key\": \"GoodGame\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://hls.goodgame.ru/previews/pomi_240.jpg\", \"id\": \"0\"}], \"display_id\": \"pomi\", \"fulltitle\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22_13 [pomi].mp4\", \"filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22_13 [pomi].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "goodgame",
+   "name": "live json",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pomi\", \"formats\": [{\"format_id\": \"0\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/360.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - 640x360\"}, {\"format_id\": \"1\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\"}], \"subtitles\": {}, \"is_live\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22:13\", \"channel\": \"pomi\", \"channel_id\": \"2899\", \"channel_url\": \"https://goodgame.ru/pomi\", \"uploader\": \"Pomi\", \"uploader_id\": \"3767\", \"thumbnail\": \"https://hls.goodgame.ru/previews/pomi_240.jpg\", \"concurrent_view_count\": 120, \"channel_follower_count\": 5000, \"age_limit\": 18, \"webpage_url\": \"https://goodgame.ru/pomi\", \"original_url\": \"https://goodgame.ru/pomi\", \"webpage_url_basename\": \"pomi\", \"webpage_url_domain\": \"goodgame.ru\", \"extractor\": \"goodgame:stream\", \"extractor_key\": \"GoodGame\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://hls.goodgame.ru/previews/pomi_240.jpg\", \"id\": \"0\"}], \"display_id\": \"pomi\", \"fulltitle\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1\", \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22_13 [pomi].mp4\", \"filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22_13 [pomi].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "goodgame",
+   "name": "live formats",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[goodgame:stream] Extracting URL: https://goodgame.ru/pomi",
+    "[goodgame:stream] pomi: Downloading JSON metadata",
+    "[goodgame:stream] pomi: Downloading m3u8 information",
+    "[info] Available formats for pomi:",
+    "ID EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------",
+    "0  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1  mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "goodgame",
+   "name": "not adult",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": null, \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"nope\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": false}"
+    },
+    {
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pomi\", \"formats\": [{\"format_id\": \"0\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/360.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - 640x360\"}, {\"format_id\": \"1\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\"}], \"subtitles\": {}, \"is_live\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22:13\", \"channel\": \"pomi\", \"channel_id\": \"2899\", \"uploader\": \"Pomi\", \"uploader_id\": \"3767\", \"concurrent_view_count\": 120, \"channel_follower_count\": 5000, \"webpage_url\": \"https://goodgame.ru/pomi\", \"original_url\": \"https://goodgame.ru/pomi\", \"webpage_url_basename\": \"pomi\", \"webpage_url_domain\": \"goodgame.ru\", \"extractor\": \"goodgame:stream\", \"extractor_key\": \"GoodGame\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"pomi\", \"fulltitle\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1\", \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22_13 [pomi].mp4\", \"filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c 2023-11-14 22_13 [pomi].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1\", \"format_index\": null, \"url\": \"https://hls.goodgame.ru/manifest/720.m3u8\", \"manifest_url\": \"https://hls.goodgame.ru/manifest/pomi_master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "goodgame",
+   "name": "offline",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": false, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [goodgame:stream] pomi: User is offline"
+   ]
+  },
+  {
+   "site": "goodgame",
+   "name": "offline kept",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": false, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    }
+   ],
+   "args": [
+    "-j",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pomi\", \"formats\": [], \"subtitles\": {}, \"is_live\": false, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channel\": \"pomi\", \"channel_id\": \"2899\", \"channel_url\": \"https://goodgame.ru/pomi\", \"uploader\": \"Pomi\", \"uploader_id\": \"3767\", \"thumbnail\": \"https://hls.goodgame.ru/previews/pomi_240.jpg\", \"concurrent_view_count\": 120, \"channel_follower_count\": 5000, \"age_limit\": 18, \"webpage_url\": \"https://goodgame.ru/pomi\", \"original_url\": \"https://goodgame.ru/pomi\", \"webpage_url_basename\": \"pomi\", \"webpage_url_domain\": \"goodgame.ru\", \"extractor\": \"goodgame:stream\", \"extractor_key\": \"GoodGame\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://hls.goodgame.ru/previews/pomi_240.jpg\", \"id\": \"0\"}], \"display_id\": \"pomi\", \"fulltitle\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"_filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c [pomi].NA\", \"filename\": \"\\u0421\\u0442\\u0440\\u0438\\u043c [pomi].NA\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [goodgame:stream] pomi: User is offline",
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "goodgame",
+   "name": "no stream key",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"status\": true}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: pomi: An extractor error has occurred. (caused by KeyError('streamkey')); please report this issue"
+   ]
+  },
+  {
+   "site": "goodgame",
+   "name": "manifest missing",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [
+    {
+     "url": "https://goodgame.ru/api/4/users/pomi/stream",
+     "body": "{\"streamkey\": \"pomi\", \"status\": true, \"title\": \"\\u0421\\u0442\\u0440\\u0438\\u043c\", \"channelkey\": \"pomi\", \"id\": 2899, \"link\": \"https://goodgame.ru/pomi\", \"streamer\": {\"username\": \"Pomi\", \"id\": 3767}, \"preview\": \"//hls.goodgame.ru/previews/pomi_240.jpg\", \"viewers\": \"120\", \"followers\": 5000, \"adult\": true}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.goodgame.ru/manifest/pomi_master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [goodgame:stream] pomi: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "goodgame",
+   "name": "api missing",
+   "url": "https://goodgame.ru/pomi",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://goodgame.ru/api/4/users/pomi/stream"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [goodgame:stream] pomi: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "graspop",
    "name": "concert",
    "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
@@ -30027,6 +30280,229 @@
    "stderr": [
     "WARNING: [9gag] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies",
     "ERROR: ae5Ag7B: An extractor error has occurred. (caused by KeyError('post')); please report this issue"
+   ]
+  },
+  {
+   "site": "parlview",
+   "name": "video",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.aph.example/3406614/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3406614\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/360.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Senate Chamber\", \"description\": \"Official Recording of Senate Proceedings\", \"duration\": 7384, \"timestamp\": 1658791800, \"thumbnail\": \"https://img.aph.example/t.jpg\", \"webpage_url\": \"https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614\", \"original_url\": \"https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614\", \"webpage_url_basename\": \"3406614\", \"webpage_url_domain\": \"aph.gov.au\", \"extractor\": \"Parlview\", \"extractor_key\": \"Parlview\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.aph.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"3406614\", \"fulltitle\": \"Senate Chamber\", \"duration_string\": \"2:03:04\", \"upload_date\": \"20220725\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Senate Chamber [3406614].mp4\", \"filename\": \"Senate Chamber [3406614].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "parlview",
+   "name": "video json",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.aph.example/3406614/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3406614\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/360.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Senate Chamber\", \"description\": \"Official Recording of Senate Proceedings\", \"duration\": 7384, \"timestamp\": 1658791800, \"thumbnail\": \"https://img.aph.example/t.jpg\", \"webpage_url\": \"https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614\", \"original_url\": \"https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614\", \"webpage_url_basename\": \"3406614\", \"webpage_url_domain\": \"aph.gov.au\", \"extractor\": \"Parlview\", \"extractor_key\": \"Parlview\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.aph.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"3406614\", \"fulltitle\": \"Senate Chamber\", \"duration_string\": \"2:03:04\", \"upload_date\": \"20220725\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Senate Chamber [3406614].mp4\", \"filename\": \"Senate Chamber [3406614].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "parlview",
+   "name": "video formats",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.aph.example/3406614/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Parlview] Extracting URL: https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+    "[Parlview] 3406614: Downloading JSON metadata",
+    "[Parlview] 3406614: Downloading m3u8 information",
+    "[info] Available formats for 3406614:",
+    "ID   EXT RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "--------------------------------------------------------------------",
+    "640  mp4 640x360    | ~563.35MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | ~  1.10GiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "parlview",
+   "name": "fallback title",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": 5, \"title\": \"Other\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"1:2:3\"}}, \"thumbUrl\": \"x\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.aph.example/3406614/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3406614\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/360.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Other\", \"webpage_url\": \"https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614\", \"original_url\": \"https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614\", \"webpage_url_basename\": \"3406614\", \"webpage_url_domain\": \"aph.gov.au\", \"extractor\": \"Parlview\", \"extractor_key\": \"Parlview\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3406614\", \"fulltitle\": \"Other\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Other [3406614].mp4\", \"filename\": \"Other [3406614].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.aph.example/3406614/720.m3u8\", \"manifest_url\": \"https://vod.aph.example/3406614/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "parlview",
+   "name": "no details",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 3406614: An extractor error has occurred. (caused by KeyError('videoDetails')); please report this issue"
+   ]
+  },
+  {
+   "site": "parlview",
+   "name": "no file url",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"files\": {\"file\": {}}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 3406614: An extractor error has occurred. (caused by KeyError('url')); please report this issue"
+   ]
+  },
+  {
+   "site": "parlview",
+   "name": "manifest missing",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.aph.example/3406614/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Parlview] 3406614: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "parlview",
+   "name": "api missing",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Parlview] 3406614: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {
@@ -66093,6 +66569,173 @@
     "WARNING: [Tumblr] unable to extract API access token; please report this issue",
     "WARNING: [Tumblr] Failed to get access token; metadata will be missing and some videos may not work",
     "ERROR: [Tumblr] 54196191430: No video could be found in this post"
+   ]
+  },
+  {
+   "site": "tweakers",
+   "name": "video",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"poster\": \"https://img.tweakers.example/p.jpg\", \"duration\": \"386\", \"account\": \"s7JeEm\", \"locations\": {\"progressive\": [{\"label\": \"1080p\", \"width\": 1920, \"height\": \"1080\", \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\"}]}, {\"label\": \"360p\", \"width\": 640, \"height\": 360, \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-360.webm\"}]}, {\"sources\": [{\"src\": \"https://cdn.tweakers.example/9926\", \"type\": \"video/x-unknown\"}]}]}}]}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"9926\", \"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"thumbnail\": \"https://img.tweakers.example/p.jpg\", \"duration\": 386, \"uploader_id\": \"s7JeEm\", \"formats\": [{\"format_id\": \"0\", \"url\": \"https://cdn.tweakers.example/9926\", \"width\": null, \"height\": null, \"ext\": \"x-unknown\", \"protocol\": \"https\", \"video_ext\": \"x-unknown\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - unknown\"}, {\"format_id\": \"360p\", \"url\": \"https://cdn.tweakers.example/9926-360.webm\", \"width\": 640, \"height\": 360, \"ext\": \"webm\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360p - 640x360\"}, {\"format_id\": \"1080p\", \"url\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"width\": 1920, \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080p - 1920x1080\"}], \"webpage_url\": \"https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html\", \"original_url\": \"https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html\", \"webpage_url_basename\": \"new-nintendo-3ds-xl-op-alle-fronten-beter.html\", \"webpage_url_domain\": \"tweakers.net\", \"extractor\": \"Tweakers\", \"extractor_key\": \"Tweakers\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.tweakers.example/p.jpg\", \"id\": \"0\"}], \"display_id\": \"9926\", \"fulltitle\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"duration_string\": \"6:26\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1080p\", \"url\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"width\": 1920, \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080p - 1920x1080\", \"_filename\": \"New Nintendo 3DS XL - Op alle fronten beter [9926].mp4\", \"filename\": \"New Nintendo 3DS XL - Op alle fronten beter [9926].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tweakers",
+   "name": "video json",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"poster\": \"https://img.tweakers.example/p.jpg\", \"duration\": \"386\", \"account\": \"s7JeEm\", \"locations\": {\"progressive\": [{\"label\": \"1080p\", \"width\": 1920, \"height\": \"1080\", \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\"}]}, {\"label\": \"360p\", \"width\": 640, \"height\": 360, \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-360.webm\"}]}, {\"sources\": [{\"src\": \"https://cdn.tweakers.example/9926\", \"type\": \"video/x-unknown\"}]}]}}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"9926\", \"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"thumbnail\": \"https://img.tweakers.example/p.jpg\", \"duration\": 386, \"uploader_id\": \"s7JeEm\", \"formats\": [{\"format_id\": \"0\", \"url\": \"https://cdn.tweakers.example/9926\", \"width\": null, \"height\": null, \"ext\": \"x-unknown\", \"protocol\": \"https\", \"video_ext\": \"x-unknown\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - unknown\"}, {\"format_id\": \"360p\", \"url\": \"https://cdn.tweakers.example/9926-360.webm\", \"width\": 640, \"height\": 360, \"ext\": \"webm\", \"protocol\": \"https\", \"video_ext\": \"webm\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"360p - 640x360\"}, {\"format_id\": \"1080p\", \"url\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"width\": 1920, \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080p - 1920x1080\"}], \"webpage_url\": \"https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html\", \"original_url\": \"https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html\", \"webpage_url_basename\": \"new-nintendo-3ds-xl-op-alle-fronten-beter.html\", \"webpage_url_domain\": \"tweakers.net\", \"extractor\": \"Tweakers\", \"extractor_key\": \"Tweakers\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.tweakers.example/p.jpg\", \"id\": \"0\"}], \"display_id\": \"9926\", \"fulltitle\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"duration_string\": \"6:26\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1080p\", \"url\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"width\": 1920, \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080p - 1920x1080\", \"_filename\": \"New Nintendo 3DS XL - Op alle fronten beter [9926].mp4\", \"filename\": \"New Nintendo 3DS XL - Op alle fronten beter [9926].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1080p\", \"url\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"width\": 1920, \"height\": 1080, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080p - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tweakers",
+   "name": "video formats",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"poster\": \"https://img.tweakers.example/p.jpg\", \"duration\": \"386\", \"account\": \"s7JeEm\", \"locations\": {\"progressive\": [{\"label\": \"1080p\", \"width\": 1920, \"height\": \"1080\", \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\"}]}, {\"label\": \"360p\", \"width\": 640, \"height\": 360, \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-360.webm\"}]}, {\"sources\": [{\"src\": \"https://cdn.tweakers.example/9926\", \"type\": \"video/x-unknown\"}]}]}}]}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [
+    "[Tweakers] Extracting URL: https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+    "[Tweakers] 9926: Downloading JSON metadata",
+    "[info] Available formats for 9926:",
+    "ID    EXT       RESOLUTION | PROTO | VCODEC  ACODEC",
+    "----------------------------------------------------",
+    "0     x-unknown unknown    | https | unknown unknown",
+    "360p  webm      640x360    | https | unknown unknown",
+    "1080p mp4       1920x1080  | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "tweakers",
+   "name": "no locations",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"T\"}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [Tweakers] 9926: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "tweakers",
+   "name": "no items",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": []}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: list index out of range"
+   ]
+  },
+  {
+   "site": "tweakers",
+   "name": "no title",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 9926: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "tweakers",
+   "name": "api missing",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Tweakers] 9926: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {

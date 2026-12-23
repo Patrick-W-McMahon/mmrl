@@ -1,0 +1,78 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"poster\": \"https://img.tweakers.example/p.jpg\", \"duration\": \"386\", \"account\": \"s7JeEm\", \"locations\": {\"progressive\": [{\"label\": \"1080p\", \"width\": 1920, \"height\": \"1080\", \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\"}]}, {\"label\": \"360p\", \"width\": 640, \"height\": 360, \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-360.webm\"}]}, {\"sources\": [{\"src\": \"https://cdn.tweakers.example/9926\", \"type\": \"video/x-unknown\"}]}]}}]}"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"poster\": \"https://img.tweakers.example/p.jpg\", \"duration\": \"386\", \"account\": \"s7JeEm\", \"locations\": {\"progressive\": [{\"label\": \"1080p\", \"width\": 1920, \"height\": \"1080\", \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\"}]}, {\"label\": \"360p\", \"width\": 640, \"height\": 360, \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-360.webm\"}]}, {\"sources\": [{\"src\": \"https://cdn.tweakers.example/9926\", \"type\": \"video/x-unknown\"}]}]}}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"New Nintendo 3DS XL - Op alle fronten beter\", \"description\": \"Nintendo heeft een nieuwe 3DS\", \"poster\": \"https://img.tweakers.example/p.jpg\", \"duration\": \"386\", \"account\": \"s7JeEm\", \"locations\": {\"progressive\": [{\"label\": \"1080p\", \"width\": 1920, \"height\": \"1080\", \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-1080.mp4\", \"type\": \"video/mp4\"}, {\"src\": \"\"}]}, {\"label\": \"360p\", \"width\": 640, \"height\": 360, \"sources\": [{\"src\": \"https://cdn.tweakers.example/9926-360.webm\"}]}, {\"sources\": [{\"src\": \"https://cdn.tweakers.example/9926\", \"type\": \"video/x-unknown\"}]}]}}]}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "no locations",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{\"title\": \"T\"}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no items",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": []}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": [
+    {
+     "url": "https://tweakers.net/video/s1playlist/9926/1920/1080/playlist.json",
+     "body": "{\"items\": [{}]}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://tweakers.net/video/9926/new-nintendo-3ds-xl-op-alle-fronten-beter.html",
+   "responses": []
+  }
+ ]
+}
