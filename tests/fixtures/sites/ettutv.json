@@ -1,0 +1,119 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "sparse",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\", \"isLivestream\": 1, \"image\": \"nope\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {\"stream\": \"https://live.ettu.example/1573849/master.m3u8\"}}"
+    },
+    {
+     "url": "https://live.ettu.example/1573849/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no stream access",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no stream",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": [
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/player-settings?language=en&showTitle=true&device=desktop",
+     "body": "{\"title\": \"Ovtcharov Dimitrij vs Lebrun Alexis\", \"metaInformation\": {\"competition\": \"Euro 2023\"}, \"image\": \"https://img.ettu.example/i.jpg\", \"date\": \"2023-09-05T14:00:00Z\", \"isLivestream\": false, \"streamAccess\": \"https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc\"}"
+    },
+    {
+     "url": "https://www.ettu.tv/api/v3/contents/1573849/stream-access?token=abc",
+     "method": "POST",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.ettu.tv/en-int/playerpage/1573849",
+   "responses": []
+  }
+ ]
+}
