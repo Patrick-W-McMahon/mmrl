@@ -29219,6 +29219,290 @@
    ]
   },
   {
+   "site": "lnk",
+   "name": "video",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/master.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"79791\", \"title\": \"LNK.lt: Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105\", \"description\": \"Svarbiausios naujienos\", \"view_count\": 8, \"duration\": 233, \"upload_date\": \"20170102\", \"thumbnail\": \"https://lnk.lt/all-images/jR/RL/bmr4/abc.jpg\", \"episode_number\": 13431, \"series\": \"\\u017dinios\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/360.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/fp540.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 960, \"height\": 540, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"960x540\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 960x540\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {\"lt\": [{\"url\": \"https://hls.lnk.example/79791/subs/lt.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"webpage_url\": \"https://lnk.lt/zinios/79791\", \"original_url\": \"https://lnk.lt/zinios/79791\", \"webpage_url_basename\": \"79791\", \"webpage_url_domain\": \"lnk.lt\", \"extractor\": \"Lnk\", \"extractor_key\": \"Lnk\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://lnk.lt/all-images/jR/RL/bmr4/abc.jpg\", \"id\": \"0\"}], \"display_id\": \"79791\", \"fulltitle\": \"LNK.lt: Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105\", \"duration_string\": \"3:53\", \"release_year\": null, \"episode\": \"Episode 13431\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"LNK.lt\\uff1a Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105 [79791].mp4\", \"filename\": \"LNK.lt\\uff1a Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105 [79791].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lnk",
+   "name": "video json",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/master.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"79791\", \"title\": \"LNK.lt: Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105\", \"description\": \"Svarbiausios naujienos\", \"view_count\": 8, \"duration\": 233, \"upload_date\": \"20170102\", \"thumbnail\": \"https://lnk.lt/all-images/jR/RL/bmr4/abc.jpg\", \"episode_number\": 13431, \"series\": \"\\u017dinios\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/360.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/fp540.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 960, \"height\": 540, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"960x540\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 960x540\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {\"lt\": [{\"url\": \"https://hls.lnk.example/79791/subs/lt.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"webpage_url\": \"https://lnk.lt/zinios/79791\", \"original_url\": \"https://lnk.lt/zinios/79791\", \"webpage_url_basename\": \"79791\", \"webpage_url_domain\": \"lnk.lt\", \"extractor\": \"Lnk\", \"extractor_key\": \"Lnk\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://lnk.lt/all-images/jR/RL/bmr4/abc.jpg\", \"id\": \"0\"}], \"display_id\": \"79791\", \"fulltitle\": \"LNK.lt: Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105\", \"duration_string\": \"3:53\", \"release_year\": null, \"episode\": \"Episode 13431\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"LNK.lt\\uff1a Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105 [79791].mp4\", \"filename\": \"LNK.lt\\uff1a Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105 [79791].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lnk",
+   "name": "video formats",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/master.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Lnk] Extracting URL: https://lnk.lt/zinios/79791",
+    "[Lnk] 79791: Downloading JSON metadata",
+    "[Lnk] 79791: Downloading m3u8 information",
+    "[Lnk] 79791: Downloading m3u8 information",
+    "[info] Available formats for 79791:",
+    "ID   EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "640  mp4 640x360    | ~17.78MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "900  mp4 960x540    | ~25.00MiB  900k m3u8  | unknown     unknown",
+    "1280 mp4 1280x720   | ~35.55MiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lnk",
+   "name": "drm",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": true}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"79791\", \"title\": \"LNK.lt: Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105\", \"description\": \"Svarbiausios naujienos\", \"view_count\": 8, \"duration\": 233, \"upload_date\": \"20170102\", \"thumbnail\": \"https://lnk.lt/all-images/jR/RL/bmr4/abc.jpg\", \"episode_number\": 13431, \"series\": \"\\u017dinios\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/360.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {\"lt\": [{\"url\": \"https://hls.lnk.example/79791/subs/lt.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"webpage_url\": \"https://lnk.lt/zinios/79791\", \"original_url\": \"https://lnk.lt/zinios/79791\", \"webpage_url_basename\": \"79791\", \"webpage_url_domain\": \"lnk.lt\", \"extractor\": \"Lnk\", \"extractor_key\": \"Lnk\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://lnk.lt/all-images/jR/RL/bmr4/abc.jpg\", \"id\": \"0\"}], \"display_id\": \"79791\", \"fulltitle\": \"LNK.lt: Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105\", \"duration_string\": \"3:53\", \"release_year\": null, \"episode\": \"Episode 13431\", \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"LNK.lt\\uff1a Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105 [79791].mp4\", \"filename\": \"LNK.lt\\uff1a Vie\\u0161int\\u0173 gyventojai sukilo prie\\u0161 radijo bang\\u0173 si\\u0173stuv\\u0105 [79791].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/720.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lnk",
+   "name": "only fairplay",
+   "url": "https://www.lnk.lt/a/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"posterImage\": \"\"}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"79791\", \"title\": \"Lnk video #79791\", \"description\": null, \"view_count\": null, \"upload_date\": null, \"thumbnail\": \"\", \"episode_number\": null, \"series\": null, \"formats\": [{\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/fp540.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 960, \"height\": 540, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"960x540\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 960x540\"}], \"subtitles\": {}, \"webpage_url\": \"https://www.lnk.lt/a/79791\", \"original_url\": \"https://www.lnk.lt/a/79791\", \"webpage_url_basename\": \"79791\", \"webpage_url_domain\": \"lnk.lt\", \"extractor\": \"Lnk\", \"extractor_key\": \"Lnk\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"79791\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"900\", \"url\": \"https://hls.lnk.example/79791/fp540.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 960, \"height\": 540, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"960x540\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 960x540\", \"_filename\": \"Lnk video #79791 [79791].mp4\", \"filename\": \"Lnk video #79791 [79791].mp4\", \"__write_download_archive\": false}], \"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.lnk.example/79791/fp540.m3u8\", \"manifest_url\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 960, \"height\": 540, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"960x540\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 960x540\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "lnk",
+   "name": "no streams",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"T\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Lnk] 79791: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "lnk",
+   "name": "no info",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 79791: An extractor error has occurred. (caused by KeyError('videoInfo')); please report this issue"
+   ]
+  },
+  {
+   "site": "lnk",
+   "name": "manifest missing",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.lnk.example/79791/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Lnk] 79791: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "lnk",
+   "name": "api missing",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://lnk.lt/api/video/video-config/79791"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Lnk] 79791: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "maariv",
    "name": "video",
    "url": "https://player.maariv.co.il/public/player.html?player=maariv-desktop&media=3611585",

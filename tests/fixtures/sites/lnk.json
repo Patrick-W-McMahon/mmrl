@@ -1,0 +1,133 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "drm",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": true}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Lietuvių\",LANGUAGE=\"lt\",URI=\"subs/lt.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "only fairplay",
+   "url": "https://www.lnk.lt/a/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"posterImage\": \"\"}}"
+    },
+    {
+     "url": "https://hls.lnk.example/79791/fairplay.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=960x540\nfp540.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no streams",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"T\"}}"
+    }
+   ]
+  },
+  {
+   "name": "no info",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": [
+    {
+     "url": "https://lnk.lt/api/video/video-config/79791",
+     "body": "{\"videoInfo\": {\"title\": \"LNK.lt: Viešintų gyventojai sukilo prieš radijo bangų siųstuvą\", \"description\": \"Svarbiausios naujienos\", \"viewsCount\": 8, \"duration\": 233, \"airDate\": \"2017-01-02T12:00:00+02:00\", \"posterImage\": \"jR/RL/bmr4/abc.jpg\", \"episodeNumber\": \"13431\", \"programTitle\": \"Žinios\", \"videoUrl\": \"https://hls.lnk.example/79791/master.m3u8\", \"videoFairplayUrl\": \"https://hls.lnk.example/79791/fairplay.m3u8\", \"drm\": false}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://lnk.lt/zinios/79791",
+   "responses": []
+  }
+ ]
+}

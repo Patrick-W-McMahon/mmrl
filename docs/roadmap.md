@@ -1018,6 +1018,11 @@ Known differences from yt-dlp:
 - `adapters/premiershiprugby.lua`, following yt-dlp's premiershiprugby.py: videos at `www.premiershiprugby.com/watch/<slug>`, from InCrowd Sports' article API and the video's HLS playlist.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1404 site cases match.
 
+#### 9zzs. LNK (done)
+
+- `adapters/lnk.lua`, following yt-dlp's lnk.py: videos at `lnk.lt/<show>/<id>`, with the HLS streams from LNK's player config. A second stream that the config marks as DRM-protected is left alone, as yt-dlp leaves it.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1413 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
