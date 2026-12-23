@@ -1,0 +1,117 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "live",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": true, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "mp4",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/x.mp4\", \"views\": \"12\", \"thumbnail\": \"nope\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "other format",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/x.webm\"}"
+    }
+   ]
+  },
+  {
+   "name": "no stream url",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": []
+  }
+ ]
+}
