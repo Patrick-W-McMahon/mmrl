@@ -1,0 +1,117 @@
+{
+ "cases": [
+  {
+   "name": "meeting",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "meeting json",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "meeting formats",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "other town",
+   "url": "https://bodo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {}, \"playlist\": []}"
+    }
+   ]
+  },
+  {
+   "name": "empty playlist",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"x\"}, \"playlist\": []}"
+    }
+   ]
+  },
+  {
+   "name": "no file",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"x\"}, \"playlist\": [{\"playlist\": [{}]}]}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": []
+  }
+ ]
+}
