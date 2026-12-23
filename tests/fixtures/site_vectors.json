@@ -72583,6 +72583,327 @@
    ]
   },
   {
+   "site": "threespeak-user",
+   "name": "user",
+   "url": "https://3speak.tv/user/theycallmedan",
+   "responses": [
+    {
+     "url": "https://3speak.tv/user/theycallmedan",
+     "body": "<div data-payout=\"theycallmedan/abc\"></div><div data-payout = \"\">x</div><div data-payout=\"theycallmedan/def\"></div>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/user/theycallmedan"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"theycallmedan\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"ThreeSpeak\", \"_type\": \"url\", \"url\": \"https://3speak.tv/watch?v=theycallmedan/abc\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"ThreeSpeak\", \"_type\": \"url\", \"url\": \"https://3speak.tv/watch?v=theycallmedan/def\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://3speak.tv/user/theycallmedan\", \"original_url\": \"https://3speak.tv/user/theycallmedan\", \"webpage_url_basename\": \"theycallmedan\", \"webpage_url_domain\": \"3speak.tv\", \"extractor\": \"ThreeSpeakUser\", \"extractor_key\": \"ThreeSpeakUser\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "threespeak-user",
+   "name": "user print",
+   "url": "https://3speak.tv/user/theycallmedan",
+   "responses": [
+    {
+     "url": "https://3speak.tv/user/theycallmedan",
+     "body": "<div data-payout=\"theycallmedan/abc\"></div><div data-payout = \"\">x</div><div data-payout=\"theycallmedan/def\"></div>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/user/theycallmedan"
+    }
+   ],
+   "stdout": [
+    "https://3speak.tv/watch?v=theycallmedan/abc",
+    "https://3speak.tv/watch?v=theycallmedan/def"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "threespeak-user",
+   "name": "empty",
+   "url": "https://3speak.tv/user/theycallmedan",
+   "responses": [
+    {
+     "url": "https://3speak.tv/user/theycallmedan",
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/user/theycallmedan"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"theycallmedan\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://3speak.tv/user/theycallmedan\", \"original_url\": \"https://3speak.tv/user/theycallmedan\", \"webpage_url_basename\": \"theycallmedan\", \"webpage_url_domain\": \"3speak.tv\", \"extractor\": \"ThreeSpeakUser\", \"extractor_key\": \"ThreeSpeakUser\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "threespeak",
+   "name": "video",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head><meta property=\"ogvideo\" content=\"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\"></head><script>var d = JSON.parse('{\\\"title\\\": \\\"\\\", \\\"root_title\\\": \\\"Root T\\\", \\\"author\\\": \\\"dannyshine\\\", \\\"created\\\": \\\"2021-04-01T11:41:42\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"ipfs\\\\\\\": \\\\\\\"QmHash/manifest.m3u8\\\\\\\", \\\\\\\"file\\\\\\\": \\\\\\\"cWjgoxyfy.mp4\\\\\\\", \\\\\\\"duration\\\\\\\": 2703.867833, \\\\\\\"filesize\\\\\\\": 1620054781}, \\\\\\\"content\\\\\\\": {\\\\\\\"description\\\\\\\": \\\\\\\"A talk\\\\\\\", \\\\\\\"tags\\\\\\\": [\\\\\\\"a\\\\\\\", \\\\\\\"b\\\\\\\"]}}, \\\\\\\"image\\\\\\\": [\\\\\\\"https://img/1.jpg\\\\\\\"]}\\\"}');</script></html>"
+    },
+    {
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    },
+    {
+     "url": "https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    },
+    {
+     "method": "GET",
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"wjgoxyfy\", \"title\": \"Root T\", \"uploader\": \"dannyshine\", \"description\": \"A talk\", \"tags\": [\"a\", \"b\"], \"thumbnail\": \"https://img/1.jpg\", \"upload_date\": \"20210401\", \"formats\": [{\"format_id\": \"https-800\", \"format_index\": null, \"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/360p/index.m3u8\", \"manifest_url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-800 - 640x360\"}, {\"format_id\": \"ipfs-800\", \"format_index\": null, \"url\": \"https://ipfs.3speak.tv/ipfs/QmHash/360p/index.m3u8\", \"manifest_url\": \"https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ipfs-800 - 640x360\"}, {\"format_id\": \"https-2000\", \"format_index\": null, \"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/720p/index.m3u8\", \"manifest_url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-2000 - 1280x720\"}, {\"format_id\": \"ipfs-2000\", \"format_index\": null, \"url\": \"https://ipfs.3speak.tv/ipfs/QmHash/720p/index.m3u8\", \"manifest_url\": \"https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"ipfs-2000 - 1280x720\"}, {\"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/cWjgoxyfy.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": 2703.867833, \"filesize\": 1620054781, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\"}], \"subtitles\": {}, \"webpage_url\": \"https://3speak.tv/watch?v=dannyshine/wjgoxyfy\", \"original_url\": \"https://3speak.tv/watch?v=dannyshine/wjgoxyfy\", \"webpage_url_basename\": \"watch\", \"webpage_url_domain\": \"3speak.tv\", \"extractor\": \"ThreeSpeak\", \"extractor_key\": \"ThreeSpeak\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img/1.jpg\", \"id\": \"0\"}], \"display_id\": \"wjgoxyfy\", \"fulltitle\": \"Root T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/cWjgoxyfy.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": 2703.867833, \"filesize\": 1620054781, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\", \"_filename\": \"Root T [wjgoxyfy].mp4\", \"filename\": \"Root T [wjgoxyfy].mp4\", \"__write_download_archive\": false}], \"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/cWjgoxyfy.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": 2703.867833, \"filesize\": 1620054781, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "threespeak",
+   "name": "video print",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head><meta property=\"ogvideo\" content=\"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\"></head><script>var d = JSON.parse('{\\\"title\\\": \\\"\\\", \\\"root_title\\\": \\\"Root T\\\", \\\"author\\\": \\\"dannyshine\\\", \\\"created\\\": \\\"2021-04-01T11:41:42\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"ipfs\\\\\\\": \\\\\\\"QmHash/manifest.m3u8\\\\\\\", \\\\\\\"file\\\\\\\": \\\\\\\"cWjgoxyfy.mp4\\\\\\\", \\\\\\\"duration\\\\\\\": 2703.867833, \\\\\\\"filesize\\\\\\\": 1620054781}, \\\\\\\"content\\\\\\\": {\\\\\\\"description\\\\\\\": \\\\\\\"A talk\\\\\\\", \\\\\\\"tags\\\\\\\": [\\\\\\\"a\\\\\\\", \\\\\\\"b\\\\\\\"]}}, \\\\\\\"image\\\\\\\": [\\\\\\\"https://img/1.jpg\\\\\\\"]}\\\"}');</script></html>"
+    },
+    {
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    },
+    {
+     "url": "https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "upload_date",
+    "--print",
+    "thumbnail",
+    "-f",
+    "ipfs-720p"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    },
+    {
+     "method": "GET",
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ThreeSpeak] wjgoxyfy: Requested format is not available. Use --list-formats for a list of available formats"
+   ]
+  },
+  {
+   "site": "threespeak",
+   "name": "mp4 only",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"file\\\\\\\": \\\\\\\"x.mp4\\\\\\\"}}, \\\\\\\"image\\\\\\\": []}\\\"}');</script></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"wjgoxyfy\", \"title\": \"T\", \"uploader\": null, \"description\": null, \"tags\": null, \"thumbnail\": null, \"upload_date\": null, \"formats\": [{\"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/x.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": null, \"filesize\": null, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\"}], \"subtitles\": {}, \"webpage_url\": \"https://3speak.tv/watch?v=dannyshine/wjgoxyfy\", \"original_url\": \"https://3speak.tv/watch?v=dannyshine/wjgoxyfy\", \"webpage_url_basename\": \"watch\", \"webpage_url_domain\": \"3speak.tv\", \"extractor\": \"ThreeSpeak\", \"extractor_key\": \"ThreeSpeak\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"wjgoxyfy\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/x.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\", \"_filename\": \"T [wjgoxyfy].mp4\", \"filename\": \"T [wjgoxyfy].mp4\", \"__write_download_archive\": false}], \"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/x.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": null, \"filesize\": null, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [ThreeSpeak] unable to extract og m3u8; please report this issue"
+   ]
+  },
+  {
+   "site": "threespeak",
+   "name": "hls fails",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head><meta property=\"ogvideo\" content=\"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\"></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"file\\\\\\\": \\\\\\\"x.mp4\\\\\\\"}}}\\\"}');</script></html>"
+    },
+    {
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    },
+    {
+     "method": "GET",
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"wjgoxyfy\", \"title\": \"T\", \"uploader\": null, \"description\": null, \"tags\": null, \"thumbnail\": null, \"upload_date\": null, \"formats\": [{\"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/x.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": null, \"filesize\": null, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\"}], \"subtitles\": {}, \"webpage_url\": \"https://3speak.tv/watch?v=dannyshine/wjgoxyfy\", \"original_url\": \"https://3speak.tv/watch?v=dannyshine/wjgoxyfy\", \"webpage_url_basename\": \"watch\", \"webpage_url_domain\": \"3speak.tv\", \"extractor\": \"ThreeSpeak\", \"extractor_key\": \"ThreeSpeak\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"wjgoxyfy\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/x.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\", \"_filename\": \"T [wjgoxyfy].mp4\", \"filename\": \"T [wjgoxyfy].mp4\", \"__write_download_archive\": false}], \"url\": \"https://threespeakvideo.b-cdn.net/wjgoxyfy/x.mp4\", \"ext\": \"mp4\", \"format_id\": \"https-mp4\", \"duration\": null, \"filesize\": null, \"quality\": 11, \"format_note\": \"Original file\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"https-mp4 - unknown (Original file)\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [ThreeSpeak] wjgoxyfy: Failed to download m3u8 information: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "threespeak",
+   "name": "no formats",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\", \\\"json_metadata\\\": \\\"{}\\\"}');</script></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [ThreeSpeak] unable to extract og m3u8; please report this issue",
+    "ERROR: [ThreeSpeak] wjgoxyfy: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "threespeak",
+   "name": "no metadata",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\"}');</script></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: wjgoxyfy: An extractor error has occurred. (caused by KeyError('json_metadata')); please report this issue"
+   ]
+  },
+  {
+   "site": "threespeak",
+   "name": "no json",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ThreeSpeak] wjgoxyfy: Unable to extract json; please report this issue"
+   ]
+  },
+  {
+   "site": "threespeak",
+   "name": "missing",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [ThreeSpeak] wjgoxyfy: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "truth",
    "name": "post",
    "url": "https://truthsocial.com/@realDonaldTrump/108779000807761862",
