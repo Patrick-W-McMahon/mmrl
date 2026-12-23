@@ -37665,6 +37665,599 @@
    "stderr": []
   },
   {
+   "site": "simplecast",
+   "name": "episode",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"original_url\": \"https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"webpage_url_basename\": \"errant-signal\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast\", \"extractor_key\": \"Simplecast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "episode json",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"original_url\": \"https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"webpage_url_basename\": \"errant-signal\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast\", \"extractor_key\": \"Simplecast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "episode formats",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "[simplecast] Extracting URL: https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+    "[simplecast] b6dc49a2-9404-4853-9aa9-9cfc097be876: Downloading JSON metadata",
+    "[info] Available formats for b6dc49a2-9404-4853-9aa9-9cfc097be876:",
+    "ID EXT RESOLUTION |  FILESIZE PROTO | VCODEC  ACODEC",
+    "----------------------------------------------------",
+    "0  mp3 unknown    |  81.54MiB https | unknown mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "player link",
+   "url": "https://player.simplecast.com/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"original_url\": \"https://player.simplecast.com/b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"webpage_url_basename\": \"errant-signal\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast\", \"extractor_key\": \"Simplecast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "fallback urls",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": null, \"season\": {\"href\": \"https://other.example/seasons/x\", \"number\": \"x\"}, \"episode_url\": \"https://example.com/ep\", \"podcast\": null, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343, \"audio_file_url\": \"\", \"enclosure_url\": \"https://e.example/a.m4a\", \"audio_file_size\": \"12\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://e.example/a.m4a\", \"webpage_url\": \"https://example.com/ep\", \"channel_url\": null, \"series\": null, \"season_number\": null, \"season_id\": null, \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 12, \"original_url\": \"https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"webpage_url_basename\": \"ep\", \"webpage_url_domain\": \"example.com\", \"extractor\": \"simplecast\", \"extractor_key\": \"Simplecast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"m4a\", \"video_ext\": \"m4a\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].m4a\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].m4a\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "audio file url",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"size\": 0}, \"season\": null, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": null, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343, \"audio_file_url\": \"https://f.example/b.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://f.example/b.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": null, \"season_id\": null, \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": null, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": null, \"original_url\": \"https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"webpage_url_basename\": \"errant-signal\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast\", \"extractor_key\": \"Simplecast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "sparse episode",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"T\", \"enclosure_url\": \"https://e.example/a.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"T\", \"url\": \"https://e.example/a.mp3\", \"webpage_url\": null, \"channel_url\": null, \"series\": null, \"season_number\": null, \"season_id\": null, \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": null, \"description\": null, \"timestamp\": null, \"filesize\": null, \"original_url\": \"https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"extractor\": \"simplecast\", \"extractor_key\": \"Simplecast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"T [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "no title",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"enclosure_url\": \"https://e.example/a.mp3\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: b6dc49a2-9404-4853-9aa9-9cfc097be876: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "no id",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"title\": \"T\", \"enclosure_url\": \"https://e.example/a.mp3\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: b6dc49a2-9404-4853-9aa9-9cfc097be876: An extractor error has occurred. (caused by KeyError('id')); please report this issue"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "no audio",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"T\", \"audio_file\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: b6dc49a2-9404-4853-9aa9-9cfc097be876: An extractor error has occurred. (caused by KeyError('enclosure_url')); please report this issue"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "missing",
+   "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/episodes/b6dc49a2-9404-4853-9aa9-9cfc097be876"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [simplecast] b6dc49a2-9404-4853-9aa9-9cfc097be876: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "episode page",
+   "url": "https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes%2Ferrant-signal",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/episodes/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes%2Ferrant-signal"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"original_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"webpage_url_basename\": \"errant-signal\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast:episode\", \"extractor_key\": \"SimplecastEpisode\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "episode page query",
+   "url": "https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal?ref=1",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/episodes/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes%2Ferrant-signal",
+     "body": "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"errant-signal\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"The RE:BIND.io Podcast\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/episodes/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes%2Ferrant-signal"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"display_id\": \"errant-signal\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"b6dc49a2-9404-4853-9aa9-9cfc097be876\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"original_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal?ref=1\", \"webpage_url_basename\": \"errant-signal\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast:episode\", \"extractor_key\": \"SimplecastEpisode\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"filename\": \"Errant Signal - Chris Franklin [b6dc49a2-9404-4853-9aa9-9cfc097be876].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "episode page missing",
+   "url": "https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/episodes/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes%2Ferrant-signal"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [simplecast:episode] errant-signal: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com",
+     "body": "{\"podcast\": {\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\"}}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{\"collection\": [{\"id\": \"e1\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-1\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}, {\"id\": \"e2\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-2\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 2, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}]}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"e1\", \"display_id\": \"ep-1\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e1\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"The RE:BIND.io Podcast\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": \"The RE:BIND.io Podcast\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"n_entries\": 2, \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 1, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e2\", \"display_id\": \"ep-2\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e2\", \"episode_number\": 2, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"The RE:BIND.io Podcast\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": \"The RE:BIND.io Podcast\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"n_entries\": 2, \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 2, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 2\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast json",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com",
+     "body": "{\"podcast\": {\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\"}}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{\"collection\": [{\"id\": \"e1\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-1\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}, {\"id\": \"e2\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-2\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 2, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"display_id\": \"ep-1\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e1\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"The RE:BIND.io Podcast\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": \"The RE:BIND.io Podcast\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"n_entries\": 2, \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 1, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"display_id\": \"ep-2\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e2\", \"episode_number\": 2, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"The RE:BIND.io Podcast\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": \"The RE:BIND.io Podcast\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"n_entries\": 2, \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 2, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 2\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"original_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast flat",
+   "url": "https://the-re-bind-io-podcast.simplecast.com/episodes",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes",
+     "body": "{\"podcast\": {\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\"}}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{\"collection\": [{\"id\": \"e1\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-1\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}, {\"id\": \"e2\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-2\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 2, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com%2Fepisodes"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"display_id\": \"ep-1\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e1\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"The RE:BIND.io Podcast\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": \"The RE:BIND.io Podcast\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes\", \"n_entries\": 2, \"webpage_url_basename\": \"episodes\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 1, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"display_id\": \"ep-2\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": \"The RE:BIND.io Podcast\", \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e2\", \"episode_number\": 2, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"The RE:BIND.io Podcast\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": \"The RE:BIND.io Podcast\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes\", \"n_entries\": 2, \"webpage_url_basename\": \"episodes\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 2, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 2\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes\", \"original_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes\", \"webpage_url_basename\": \"episodes\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast no episodes",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com",
+     "body": "{\"podcast\": {\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\"}}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"original_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast no title",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com",
+     "body": "{\"podcast\": {\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\"}}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{\"collection\": [{\"id\": \"e1\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-1\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}, {\"id\": \"e2\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-2\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 2, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"display_id\": \"ep-1\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": null, \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e1\", \"episode_number\": 1, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"n_entries\": 2, \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 1, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 1\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"display_id\": \"ep-2\", \"title\": \"Errant Signal - Chris Franklin\", \"url\": \"https://cdn.simplecast.example/audio/x.mp3\", \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"channel_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"series\": null, \"season_number\": 1, \"season_id\": \"e23df0da-bae4-4531-8bbf-71364a88dc13\", \"thumbnail\": null, \"episode_id\": \"e2\", \"episode_number\": 2, \"description\": null, \"timestamp\": 1580997475, \"duration\": 5343, \"filesize\": 85500000, \"playlist_count\": 2, \"playlist\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"playlist_title\": null, \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"n_entries\": 2, \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"playlist_autonumber\": 2, \"fulltitle\": \"Errant Signal - Chris Franklin\", \"duration_string\": \"1:29:03\", \"upload_date\": \"20200206\", \"release_year\": null, \"season\": \"Season 1\", \"episode\": \"Episode 2\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"filename\": \"Errant Signal - Chris Franklin [e2].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"original_url\": \"https://the-re-bind-io-podcast.simplecast.com\", \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"the-re-bind-io-podcast.simplecast.com\", \"extractor\": \"simplecast:podcast\", \"extractor_key\": \"SimplecastPodcast\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast no podcast",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com",
+     "body": "{}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{\"collection\": [{\"id\": \"e1\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-1\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 1, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}, {\"id\": \"e2\", \"title\": \"  Errant Signal - Chris Franklin  \", \"slug\": \"ep-2\", \"audio_file\": {\"url\": \"https://dts.podtrac.com/redirect.mp3/cdn.simplecast.example/audio/x.mp3\", \"size\": 85500000}, \"season\": {\"href\": \"https://api.simplecast.com/seasons/e23df0da-bae4-4531-8bbf-71364a88dc13\", \"number\": 1}, \"episode_url\": \"https://the-re-bind-io-podcast.simplecast.com/episodes/errant-signal\", \"podcast\": {\"title\": \"Other\"}, \"number\": 2, \"published_at\": \"2020-02-06T08:57:55.000000-05:00\", \"duration\": 5343}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: the-re-bind-io-podcast: An extractor error has occurred. (caused by KeyError('podcast')); please report this issue"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast bad episode",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [
+    {
+     "url": "https://api.simplecast.com/sites/search",
+     "method": "POST",
+     "request_body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com",
+     "body": "{\"podcast\": {\"id\": \"07d28d26-7522-42eb-8c53-2bdcfc81c43c\", \"title\": \"The RE:BIND.io Podcast\"}}"
+    },
+    {
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes",
+     "body": "{\"collection\": [{\"id\": \"x\"}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.simplecast.com/podcasts/07d28d26-7522-42eb-8c53-2bdcfc81c43c/episodes"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'title'"
+   ]
+  },
+  {
+   "site": "simplecast",
+   "name": "podcast missing",
+   "url": "https://the-re-bind-io-podcast.simplecast.com",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://api.simplecast.com/sites/search",
+     "body": "url=https%3A%2F%2Fthe-re-bind-io-podcast.simplecast.com"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [simplecast:podcast] the-re-bind-io-podcast: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "soundcloud",
    "name": "track",
    "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",

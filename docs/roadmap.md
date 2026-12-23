@@ -873,6 +873,13 @@ Known differences from yt-dlp:
 - A video with a `season_number`, `episode_number` or `chapter_number` and no name for it now gets "Season 4" and the like, as yt-dlp names them.
 - Checked by replay against yt-dlp 2026.12.12 on 20 cases. All 1147 site cases match.
 
+#### 9zq. Simplecast (done)
+
+- `adapters/simplecast.lua`, `adapters/simplecast-episode.lua` and `adapters/simplecast-podcast.lua`, following yt-dlp's simplecast.py: episodes from `api.simplecast.com/episodes/<uuid>` and `player.simplecast.com/<uuid>`, episode pages at `<show>.simplecast.com/episodes/<slug>` found through Simplecast's search, and whole shows from `<show>.simplecast.com`, whose episodes are read only as the list is read.
+- An adapter now gets the URL as it was given, and `webpage_url` and `original_url` keep it, as yt-dlp keeps `https://x.simplecast.com` with no slash added.
+- A video may set `webpage_url = mmrl.null`, as yt-dlp keeps an extractor's `None`.
+- Checked by replay against yt-dlp 2026.12.12 on 22 cases. All 1169 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

@@ -1010,6 +1010,11 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             Value headers = Value::object();
             for (auto &[name, value] : read_headers(L, p)) headers.set(name, Value::string(value));
             out.info.set("http_headers", std::move(headers));
+        } else if (key == "webpage_url" && is_lua_null(L, value)) {
+            /* yt-dlp's 'webpage_url': None from an extractor: it stays None, and the page fields that come from
+               it are left out, as a Simplecast episode with no page of its own. */
+            if (out.type != Extraction::Type::Video) bad(L, p, "may be mmrl.null only on a video");
+            out.info.set("webpage_url", Value());
         } else if (const FieldSpec *spec = metadata_spec(key)) {
             out.info.set(key, read_metadata_value(L, *spec, p));
         } else {

@@ -478,12 +478,14 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         /* yt-dlp's add_default_extra_info: a page address the adapter gave stays. */
         if (const Value *own = info.find("webpage_url"); own && own->is_string()) {
             page = own->as_string();
+        } else if (own && own->is_null()) {
+            /* An extractor's None stays, with no page fields, as yt-dlp's setdefault leaves it. */
         } else {
             page = origin.webpage_url;
             if (page) info.set("webpage_url", Value::string(*page));
         }
         info.set("original_url", Value::string(origin.original_url));
-    } else if (const Value *own = info.find("webpage_url")) {
+    } else if (const Value *own = info.find("webpage_url"); own && own->is_string()) {
         result->url = own->as_string();
         page = own->as_string();
     }

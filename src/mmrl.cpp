@@ -652,7 +652,9 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             match->initialize(context, page);
             /* yt-dlp's InfoExtractor.extract says it for the page a url result led to; the host says it for the first. */
             if (hop > 0) context.log(MMRL_LOG_INFO, "[" + match->name() + "] Extracting URL: " + page);
-            std::optional<mmrl::Extraction> ext = match->extract(page, context);
+            /* yt-dlp hands the extractor the URL as it was given ("https://x.simplecast.com", with no slash added);
+               a page a url result led to is the one that result named. */
+            std::optional<mmrl::Extraction> ext = match->extract(hop == 0 ? input : page, context);
             bool empty = !ext ||
                          (ext->type == mmrl::Extraction::Type::Video && ext->media.empty() &&
                           (generic || !instance->keep_videos_without_media)) ||
@@ -696,8 +698,9 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             mmrl::ResultOrigin origin;
             origin.adapter = match->name();
             origin.url = parsed->str();
-            origin.webpage_url = page;
-            origin.original_url = parsed->str();
+            /* The URL as it was given, as yt-dlp's webpage_url and original_url keep it. */
+            origin.webpage_url = hop == 0 ? input : page;
+            origin.original_url = input;
             if (overlay) {
                 /* yt-dlp's url_transparent: the result keeps its id and extractor unless the transparent result
                    cut a section, and takes every other field the transparent result gave, its page included. */
