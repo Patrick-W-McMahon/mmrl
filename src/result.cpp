@@ -496,7 +496,8 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
             info.set("id", Value::string(id_from_url(*page)));
         }
     }
-    if (page) add_page_fields(info, *page);
+    /* add_default_extra_info adds the page fields only for a page address that is not empty. */
+    if (page && !page->empty()) add_page_fields(info, *page);
     info.set("extractor", Value::string(result->adapter));
     info.set("extractor_key", Value::string(result->adapter_key));
 

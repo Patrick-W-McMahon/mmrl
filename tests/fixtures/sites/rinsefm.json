@@ -1,0 +1,128 @@
+{
+ "cases": [
+  {
+   "name": "episode",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}}"
+    }
+   ]
+  },
+  {
+   "name": "episode json",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode formats",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"5\", \"title\": \"T\", \"fileUrl\": \"https://media.rinse.example/x.m4a\", \"featuredImage\": [{\"filename\": \"\"}], \"slug\": \"\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no file",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"5\", \"title\": \"T\"}}"
+    }
+   ]
+  },
+  {
+   "name": "no entry",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": []
+  },
+  {
+   "name": "show",
+   "url": "https://rinse.fm/shows/resources/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{\"entry\": {\"title\": \"[re]sources\", \"description\": \"A show\"}, \"episodes\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"2\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/v.mp4\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"3\", \"title\": \"No file\"}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/b.flac\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [], \"slug\": null}]}"
+    }
+   ]
+  },
+  {
+   "name": "show json",
+   "url": "https://rinse.fm/shows/resources/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{\"entry\": {\"title\": \"[re]sources\", \"description\": \"A show\"}, \"episodes\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"2\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/v.mp4\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"3\", \"title\": \"No file\"}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/b.flac\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [], \"slug\": null}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "show flat",
+   "url": "https://www.rinse.fm/shows/resources",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{\"entry\": {\"title\": \"[re]sources\", \"description\": \"A show\"}, \"episodes\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"2\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/v.mp4\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"3\", \"title\": \"No file\"}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/b.flac\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [], \"slug\": null}]}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ]
+  },
+  {
+   "name": "show empty",
+   "url": "https://rinse.fm/shows/resources/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  }
+ ]
+}

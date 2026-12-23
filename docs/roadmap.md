@@ -991,6 +991,17 @@ Known differences from yt-dlp:
 - `adapters/dlive-vod.lua` and `adapters/dlive-stream.lua`, following yt-dlp's dlive.py: past broadcasts at `dlive.tv/p/<user>+<id>` and live channels at `dlive.tv/<name>`, from DLive's GraphQL API, with the query written as yt-dlp writes it.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1357 site cases match.
 
+#### 9zzn. StreetVoice (done)
+
+- `adapters/streetvoice.lua`, following yt-dlp's streetvoice.py: songs at `streetvoice.com/<user>/songs/<id>`, with the HLS, MP3 and original files StreetVoice's API gives for each.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases.
+
+#### 9zzo. Rinse FM (done)
+
+- `adapters/rinsefm.lua` and `adapters/rinsefm-show.lua`, following yt-dlp's rinsefm.py: episodes at `rinse.fm/episodes/<slug>` and shows at `rinse.fm/shows/<slug>`, listing the show's episodes that have an audio file.
+- A video may now set `webpage_url = ""`, which stays empty with no page fields, as yt-dlp keeps it.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1375 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

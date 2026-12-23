@@ -1018,6 +1018,11 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
                it are left out, as a Simplecast episode with no page of its own. */
             if (out.type != Extraction::Type::Video) bad(L, p, "may be mmrl.null only on a video");
             out.info.set("webpage_url", Value());
+        } else if (key == "webpage_url" && lua_type(L, value) == LUA_TSTRING && lua_rawlen(L, value) == 0) {
+            /* yt-dlp keeps an extractor's '' too, and gives it no page fields, as a Rinse FM episode with an
+               empty slug. */
+            if (out.type != Extraction::Type::Video) bad(L, p, "may be empty only on a video");
+            out.info.set("webpage_url", Value::string(""));
         } else if (const FieldSpec *spec = metadata_spec(key)) {
             out.info.set(key, read_metadata_value(L, *spec, p));
         } else {
