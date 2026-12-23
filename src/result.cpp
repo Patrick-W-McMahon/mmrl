@@ -519,6 +519,15 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
             info.set("release_year", Value());
     }
     if (result->kind == MMRL_RESULT_VIDEO) {
+        /* yt-dlp's process_video_result: "Season 4" for a season_number with no season, and the same for
+           chapter and episode, so the names stay clean. */
+        for (const char *field : {"chapter", "season", "episode"}) {
+            const Value *number = info.find(std::string(field) + "_number");
+            if (!number || !number->is_number() || py_truthy(info.find(field))) continue;
+            std::string name(field);
+            name[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(name[0])));
+            info.set(field, Value::string(name + " " + std::to_string(number->as_int())));
+        }
         sanitize_chapters(info);
         const Value *found = info.find("title");
         const Value title = found ? *found : Value(); /* A copy: setting fulltitle can move the members. */

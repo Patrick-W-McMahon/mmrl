@@ -2,6 +2,480 @@
  "yt_dlp_version": "2026.12.12",
  "cases": [
   {
+   "site": "acast",
+   "name": "episode",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"Ett mord & en g\\u00e5ta.\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": 1477346700, \"duration\": 2766, \"filesize\": 44100000, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": \"Third Ear Studio\", \"series\": \"Sp\\u00e5r\", \"webpage_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"original_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"shows.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"duration_string\": \"46:06\", \"upload_date\": \"20161024\", \"release_year\": null, \"season\": \"Season 4\", \"creators\": [\"Third Ear Studio\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "episode json",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"Ett mord & en g\\u00e5ta.\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": 1477346700, \"duration\": 2766, \"filesize\": 44100000, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": \"Third Ear Studio\", \"series\": \"Sp\\u00e5r\", \"webpage_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"original_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"shows.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"duration_string\": \"46:06\", \"upload_date\": \"20161024\", \"release_year\": null, \"season\": \"Season 4\", \"creators\": [\"Third Ear Studio\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "episode formats",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "[acast] Extracting URL: https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+    "[acast] 2.raggarmordet: Downloading JSON metadata",
+    "[info] Available formats for 2a92b283-1a75-4ad8-8396-499c641de0d9:",
+    "ID EXT RESOLUTION |  FILESIZE PROTO | VCODEC  ACODEC",
+    "----------------------------------------------------",
+    "0  mp3 unknown    |  42.06MiB https | unknown mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "embed link",
+   "url": "http://embed.acast.com/sparpodcast/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"Ett mord & en g\\u00e5ta.\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": 1477346700, \"duration\": 2766, \"filesize\": 44100000, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": \"Third Ear Studio\", \"series\": \"Sp\\u00e5r\", \"webpage_url\": \"http://embed.acast.com/sparpodcast/2.raggarmordet\", \"original_url\": \"http://embed.acast.com/sparpodcast/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"embed.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"duration_string\": \"46:06\", \"upload_date\": \"20161024\", \"release_year\": null, \"season\": \"Season 4\", \"creators\": [\"Third Ear Studio\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "play link",
+   "url": "https://play.acast.com/s/sparpodcast/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"Ett mord & en g\\u00e5ta.\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": 1477346700, \"duration\": 2766, \"filesize\": 44100000, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": \"Third Ear Studio\", \"series\": \"Sp\\u00e5r\", \"webpage_url\": \"https://play.acast.com/s/sparpodcast/2.raggarmordet\", \"original_url\": \"https://play.acast.com/s/sparpodcast/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"play.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"duration_string\": \"46:06\", \"upload_date\": \"20161024\", \"release_year\": null, \"season\": \"Season 4\", \"creators\": [\"Third Ear Studio\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "www link",
+   "url": "https://www.acast.com/sparpodcast/2.raggarmordet?x=1",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"Ett mord & en g\\u00e5ta.\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": 1477346700, \"duration\": 2766, \"filesize\": 44100000, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": \"Third Ear Studio\", \"series\": \"Sp\\u00e5r\", \"webpage_url\": \"https://www.acast.com/sparpodcast/2.raggarmordet?x=1\", \"original_url\": \"https://www.acast.com/sparpodcast/2.raggarmordet?x=1\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"duration_string\": \"46:06\", \"upload_date\": \"20161024\", \"release_year\": null, \"season\": \"Season 4\", \"creators\": [\"Third Ear Studio\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "tracking prefixes",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://chtbl.com/track/ABC12/dts.podtrac.com/redirect.mp3/https://media.example/a.mp3\", \"description\": \"<p>Ett <b>mord</b> &amp; en g\\u00e5ta.</p>\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"2016-10-24T22:05:00.000Z\", \"duration\": 2766, \"contentLength\": \"44100000\", \"season\": 4, \"episode\": \"2\", \"show\": {\"author\": \"Third Ear Studio\", \"title\": \"Sp\\u00e5r\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://media.example/a.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"Ett mord & en g\\u00e5ta.\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": 1477346700, \"duration\": 2766, \"filesize\": 44100000, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": \"Third Ear Studio\", \"series\": \"Sp\\u00e5r\", \"webpage_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"original_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"shows.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"duration_string\": \"46:06\", \"upload_date\": \"20161024\", \"release_year\": null, \"season\": \"Season 4\", \"creators\": [\"Third Ear Studio\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "summary fallback",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"title\": \"2. Raggarmordet\", \"episodeUrl\": \"2.raggarmordet\", \"url\": \"https://flex.acast.com/sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"description\": \"\", \"summary\": \"short\", \"image\": \"https://assets.pippa.example/x.jpg\", \"publishDate\": \"nope\", \"duration\": \"12x\", \"contentLength\": null, \"season\": 4, \"episode\": \"2\", \"show\": null}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2a92b283-1a75-4ad8-8396-499c641de0d9\", \"display_id\": \"2.raggarmordet\", \"url\": \"https://sphinx.acast.com/p/open/s/616ebe/e/616ebe33/media.mp3\", \"title\": \"2. Raggarmordet\", \"description\": \"short\", \"thumbnail\": \"https://assets.pippa.example/x.jpg\", \"timestamp\": null, \"filesize\": null, \"season_number\": 4, \"episode\": \"2. Raggarmordet\", \"episode_number\": 2, \"creator\": null, \"series\": null, \"webpage_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"original_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"shows.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://assets.pippa.example/x.jpg\", \"id\": \"0\"}], \"fulltitle\": \"2. Raggarmordet\", \"release_year\": null, \"season\": \"Season 4\", \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"filename\": \"2. Raggarmordet [2a92b283-1a75-4ad8-8396-499c641de0d9].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "sparse episode",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"e1\", \"title\": \"T\", \"url\": \"https://media.example/a.m4a\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"e1\", \"display_id\": \"e1\", \"url\": \"https://media.example/a.m4a\", \"title\": \"T\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"filesize\": null, \"season_number\": null, \"episode\": \"T\", \"episode_number\": null, \"creator\": null, \"series\": null, \"webpage_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"original_url\": \"https://shows.acast.com/sparpodcast/episodes/2.raggarmordet\", \"webpage_url_basename\": \"2.raggarmordet\", \"webpage_url_domain\": \"shows.acast.com\", \"extractor\": \"acast\", \"extractor_key\": \"ACast\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"m4a\", \"video_ext\": \"m4a\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [e1].m4a\", \"filename\": \"T [e1].m4a\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "no title",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"id\": \"e1\", \"url\": \"https://media.example/a.mp3\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 2.raggarmordet: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "acast",
+   "name": "no id",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"title\": \"T\", \"url\": \"https://media.example/a.mp3\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 2.raggarmordet: An extractor error has occurred. (caused by KeyError('id')); please report this issue"
+   ]
+  },
+  {
+   "site": "acast",
+   "name": "no url",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true",
+     "body": "{\"title\": \"T\", \"id\": \"e1\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 2.raggarmordet: An extractor error has occurred. (caused by KeyError('url')); please report this issue"
+   ]
+  },
+  {
+   "site": "acast",
+   "name": "missing",
+   "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/sparpodcast/episodes/2.raggarmordet?showInfo=true"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [acast] 2.raggarmordet: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "acast",
+   "name": "channel",
+   "url": "https://www.acast.com/todayinfocus",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus",
+     "body": "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"author\": \"The Guardian\", \"episodes\": [{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://flex.acast.com/media.example/1.mp3\", \"duration\": 60}, {\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://flex.acast.com/media.example/2.mp3\", \"duration\": 120}, {\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://flex.acast.com/media.example/3.mp3\", \"duration\": 180}]}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"e1\", \"display_id\": \"e1\", \"url\": \"https://media.example/1.mp3\", \"title\": \"Episode 1\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 60, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 1\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.acast.com/todayinfocus\", \"n_entries\": 3, \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 1, \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e2\", \"display_id\": \"e2\", \"url\": \"https://media.example/2.mp3\", \"title\": \"Episode 2\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 120, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 2\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.acast.com/todayinfocus\", \"n_entries\": 3, \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 2, \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"e3\", \"display_id\": \"e3\", \"url\": \"https://media.example/3.mp3\", \"title\": \"Episode 3\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 180, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 3\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.acast.com/todayinfocus\", \"n_entries\": 3, \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 3, \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "channel json",
+   "url": "https://www.acast.com/todayinfocus",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus",
+     "body": "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"author\": \"The Guardian\", \"episodes\": [{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://flex.acast.com/media.example/1.mp3\", \"duration\": 60}, {\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://flex.acast.com/media.example/2.mp3\", \"duration\": 120}, {\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://flex.acast.com/media.example/3.mp3\", \"duration\": 180}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"display_id\": \"e1\", \"url\": \"https://media.example/1.mp3\", \"title\": \"Episode 1\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 60, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 1\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.acast.com/todayinfocus\", \"n_entries\": 3, \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 1, \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"display_id\": \"e2\", \"url\": \"https://media.example/2.mp3\", \"title\": \"Episode 2\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 120, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 2\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.acast.com/todayinfocus\", \"n_entries\": 3, \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 2, \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e3\", \"display_id\": \"e3\", \"url\": \"https://media.example/3.mp3\", \"title\": \"Episode 3\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 180, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 3\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.acast.com/todayinfocus\", \"n_entries\": 3, \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 3, \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"original_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "channel flat",
+   "url": "https://shows.acast.com/todayinfocus/",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus",
+     "body": "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"author\": \"The Guardian\", \"episodes\": [{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://flex.acast.com/media.example/1.mp3\", \"duration\": 60}, {\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://flex.acast.com/media.example/2.mp3\", \"duration\": 120}, {\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://flex.acast.com/media.example/3.mp3\", \"duration\": 180}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"display_id\": \"e1\", \"url\": \"https://media.example/1.mp3\", \"title\": \"Episode 1\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 60, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 1\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"n_entries\": 3, \"webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"shows.acast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 1, \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"display_id\": \"e2\", \"url\": \"https://media.example/2.mp3\", \"title\": \"Episode 2\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 120, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 2\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"n_entries\": 3, \"webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"shows.acast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 2, \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e3\", \"display_id\": \"e3\", \"url\": \"https://media.example/3.mp3\", \"title\": \"Episode 3\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 180, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 3\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"n_entries\": 3, \"webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"shows.acast.com\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 3, \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://shows.acast.com/todayinfocus/\", \"original_url\": \"https://shows.acast.com/todayinfocus/\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"shows.acast.com\", \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "channel play link",
+   "url": "http://play.acast.com/s/todayinfocus?ref=x",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus",
+     "body": "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"author\": \"The Guardian\", \"episodes\": [{\"id\": \"e1\", \"title\": \"Episode 1\", \"url\": \"https://flex.acast.com/media.example/1.mp3\", \"duration\": 60}, {\"id\": \"e2\", \"title\": \"Episode 2\", \"url\": \"https://flex.acast.com/media.example/2.mp3\", \"duration\": 120}, {\"id\": \"e3\", \"title\": \"Episode 3\", \"url\": \"https://flex.acast.com/media.example/3.mp3\", \"duration\": 180}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"e1\", \"display_id\": \"e1\", \"url\": \"https://media.example/1.mp3\", \"title\": \"Episode 1\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 60, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 1\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"n_entries\": 3, \"webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"play.acast.com\", \"playlist_index\": 1, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 1, \"fulltitle\": \"Episode 1\", \"duration_string\": \"1:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 1 [e1].mp3\", \"filename\": \"Episode 1 [e1].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e2\", \"display_id\": \"e2\", \"url\": \"https://media.example/2.mp3\", \"title\": \"Episode 2\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 120, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 2\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"n_entries\": 3, \"webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"play.acast.com\", \"playlist_index\": 2, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 2, \"fulltitle\": \"Episode 2\", \"duration_string\": \"2:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 2 [e2].mp3\", \"filename\": \"Episode 2 [e2].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"e3\", \"display_id\": \"e3\", \"url\": \"https://media.example/3.mp3\", \"title\": \"Episode 3\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"duration\": 180, \"filesize\": null, \"season_number\": null, \"episode\": \"Episode 3\", \"episode_number\": null, \"creator\": \"The Guardian\", \"series\": \"Today in Focus\", \"playlist_count\": 3, \"playlist\": \"Today in Focus\", \"playlist_id\": \"4efc5294\", \"playlist_title\": \"Today in Focus\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"n_entries\": 3, \"webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"play.acast.com\", \"playlist_index\": 3, \"__last_playlist_index\": 3, \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"playlist_autonumber\": 3, \"fulltitle\": \"Episode 3\", \"duration_string\": \"3:00\", \"release_year\": null, \"creators\": [\"The Guardian\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Episode 3 [e3].mp3\", \"filename\": \"Episode 3 [e3].mp3\", \"__write_download_archive\": false}]}], \"webpage_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"original_url\": \"http://play.acast.com/s/todayinfocus?ref=x\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"play.acast.com\", \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "channel no episodes",
+   "url": "https://www.acast.com/todayinfocus",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus",
+     "body": "{\"id\": \"x\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://www.acast.com/todayinfocus\", \"original_url\": \"https://www.acast.com/todayinfocus\", \"webpage_url_basename\": \"todayinfocus\", \"webpage_url_domain\": \"acast.com\", \"extractor\": \"acast:channel\", \"extractor_key\": \"ACastChannel\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "acast",
+   "name": "channel bad episode",
+   "url": "https://www.acast.com/todayinfocus",
+   "responses": [
+    {
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus",
+     "body": "{\"id\": \"4efc5294\", \"title\": \"Today in Focus\", \"description\": \"Daily news.\", \"author\": \"The Guardian\", \"episodes\": [{\"id\": \"e\"}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: todayinfocus: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "acast",
+   "name": "channel missing",
+   "url": "https://www.acast.com/todayinfocus",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://feeder.acast.com/api/v1/shows/todayinfocus"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [acast:channel] todayinfocus: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "archiveorg",
    "name": "video",
    "url": "https://archive.org/details/Cops1922",

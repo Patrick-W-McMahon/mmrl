@@ -867,6 +867,12 @@ Known differences from yt-dlp:
 - A video in a playlist may now set its own `extractor_key`, as yt-dlp's show episodes do.
 - Checked by replay against yt-dlp 2026.12.12 on 22 cases. All 1127 site cases match.
 
+#### 9zp. Acast (done)
+
+- `adapters/acast.lua` and `adapters/acast-channel.lua`, following yt-dlp's acast.py: episodes from `shows.acast.com/<show>/episodes/<episode>`, `www.acast.com/<show>/<episode>`, `embed.acast.com` and `play.acast.com/s/<show>/<episode>`, and whole shows from `www.acast.com/<show>` and the other show links, both read from Acast's feeder API, with the tracking prefixes taken off the audio's address as yt-dlp's `clean_podcast_url` does.
+- A video with a `season_number`, `episode_number` or `chapter_number` and no name for it now gets "Season 4" and the like, as yt-dlp names them.
+- Checked by replay against yt-dlp 2026.12.12 on 20 cases. All 1147 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
