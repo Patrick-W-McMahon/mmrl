@@ -931,6 +931,16 @@ Known differences from yt-dlp:
 - `adapters/masters.lua`, following yt-dlp's masters.py: tournament videos at `masters.com/en_US/watch/<date>/<id>`, with the HLS stream, subtitles and named pictures from the site's content API.
 - Checked by replay against yt-dlp 2026.12.12 on 7 cases. All 1264 site cases match.
 
+#### 9zzb. Player FM (done)
+
+- `adapters/playerfm.lua`, following yt-dlp's playerfm.py: episodes at `player.fm/series/<show>/<episode>`, from the JSON Player FM serves at the page's address, with podcast trackers taken off the audio's address.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases.
+
+#### 9zzc. HitRecord (done)
+
+- `adapters/hitrecord.lua`, following yt-dlp's hitrecord.py: records at `hitrecord.org/records/<id>`, from HitRecord's API.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1278 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

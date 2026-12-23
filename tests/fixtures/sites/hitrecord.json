@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "name": "record",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"A Very Different World (HITRECORD x ACLU)\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/2954362.mp4\"}, \"body\": \"<p>A short film</p>\", \"duration\": 139327, \"created_at_i\": 1471557582, \"user\": {\"username\": \"Zuzi.C12\", \"id\": 362811}, \"total_views_count\": 1000, \"hearts_count\": \"12\", \"comments_count\": 3, \"tags\": [{\"text\": \"aclu\"}, {\"text\": \"\"}, {\"text\": 5}, \"x\", {\"text\": \"short film\"}]}"
+    }
+   ]
+  },
+  {
+   "name": "record json",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"A Very Different World (HITRECORD x ACLU)\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/2954362.mp4\"}, \"body\": \"<p>A short film</p>\", \"duration\": 139327, \"created_at_i\": 1471557582, \"user\": {\"username\": \"Zuzi.C12\", \"id\": 362811}, \"total_views_count\": 1000, \"hearts_count\": \"12\", \"comments_count\": 3, \"tags\": [{\"text\": \"aclu\"}, {\"text\": \"\"}, {\"text\": 5}, \"x\", {\"text\": \"short film\"}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "record formats",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"A Very Different World (HITRECORD x ACLU)\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/2954362.mp4\"}, \"body\": \"<p>A short film</p>\", \"duration\": 139327, \"created_at_i\": 1471557582, \"user\": {\"username\": \"Zuzi.C12\", \"id\": 362811}, \"total_views_count\": 1000, \"hearts_count\": \"12\", \"comments_count\": 3, \"tags\": [{\"text\": \"aclu\"}, {\"text\": \"\"}, {\"text\": 5}, \"x\", {\"text\": \"short film\"}]}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "sparse",
+   "url": "https://www.hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"T\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/x.mp4\"}, \"tags\": [], \"user\": {\"id\": null}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "tags none valid",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"T\", \"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/x.mp4\"}, \"tags\": [{\"text\": \"\"}], \"user\": {\"id\": \"abc\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"source_url\": {\"mp4_url\": \"https://cdn.hitrecord.example/x.mp4\"}}"
+    }
+   ]
+  },
+  {
+   "name": "no mp4",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": [
+    {
+     "url": "https://hitrecord.org/api/web/records/2954362",
+     "body": "{\"title\": \"T\", \"source_url\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://hitrecord.org/records/2954362",
+   "responses": []
+  }
+ ]
+}
