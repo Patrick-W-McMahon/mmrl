@@ -891,6 +891,21 @@ Known differences from yt-dlp:
 - `adapters/audiodraft-custom.lua` and `adapters/audiodraft-generic.lua`, following yt-dlp's audiodraft.py: contest entries at `<contest>.audiodraft.com/entry/<id>`, through the player entry the page plays, and `www.audiodraft.com/contests/<contest>#entries&eid=<id>` links, both read from Audiodraft's player API.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1198 site cases match.
 
+#### 9zt. Livestreamfails (done)
+
+- `adapters/livestreamfails.lua`, following yt-dlp's livestreamfails.py: clips at `livestreamfails.com/clip/<id>` and `/post/<id>`, from the site's clip API.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases.
+
+#### 9zu. SEN (done)
+
+- `adapters/sen.lua`, following yt-dlp's sen.py: videos at `sen.com/video/<id>`, with the HLS stream the API's player names (or SEN's default manifest) and the title, description and tags from its details.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases.
+
+#### 9zv. Graspop (done)
+
+- `adapters/graspop.lua`, following yt-dlp's graspop.py: festival videos at `vod.graspop.be/<lang>/<id>/`, from Proximus's video centre, with the manifest asked for over plain HTTP as yt-dlp does.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases. All 1222 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

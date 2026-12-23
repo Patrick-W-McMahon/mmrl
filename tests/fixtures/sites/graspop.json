@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "name": "concert",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"Thy Art Is Murder\", \"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\"}}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "concert json",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"Thy Art Is Murder\", \"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\"}}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "concert formats",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"Thy Art Is Murder\", \"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\"}}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "sparse",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"nope\"}, \"name\": 7}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no source",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "name": "no asset",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"source\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": []
+  }
+ ]
+}
