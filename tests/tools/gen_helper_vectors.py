@@ -172,8 +172,9 @@ def record(fn, *args):
     try:
         value = call(fn, list(args))
     except ExtractorError as e:
-        # _parse_json's error keeps the JSON reader's message as its cause.
-        case['error'] = e.orig_msg if fn != 'parse_json' else '%s (caused by %r)' % (e.orig_msg, e.cause)
+        # _parse_json's error keeps the JSON reader's message as its cause, and _search_json passes that cause on.
+        caused = fn == 'parse_json' or (fn == 'search_json' and e.cause is not None)
+        case['error'] = '%s (caused by %r)' % (e.orig_msg, e.cause) if caused else e.orig_msg
     except (binascii.Error, ValueError, TypeError, OverflowError, AttributeError, IndexError, StopIteration, RuntimeError,
             ZeroDivisionError):
         case['raises'] = True

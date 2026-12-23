@@ -845,6 +845,12 @@ Known differences from yt-dlp:
 - `adapters/megaphone.lua`, following yt-dlp's megaphone.py: podcast episodes from `player.megaphone.fm/<id>` players, read from the player's page, with the show as the creator, the picture and the length. A player embedded in another page is found by generic discovery's iframe search rather than yt-dlp's embed pattern.
 - Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1065 site cases match.
 
+#### 9zl. Audioboom (done)
+
+- `adapters/audioboom.lua`, following yt-dlp's audioboom.py: podcast episodes from `audioboom.com/posts/<id>` (and the older `/boos/` links), read from the episode page's player data, with the page's meta tags filling in what the player data leaves out.
+- `mmrl.search_json` now words a JSON parse failure as yt-dlp does, with the JSON reader's own message as the cause, in both its warning and its error.
+- Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1077 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

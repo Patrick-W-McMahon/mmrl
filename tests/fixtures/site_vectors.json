@@ -1192,6 +1192,291 @@
    ]
   },
   {
+   "site": "audioboom",
+   "name": "post",
+   "url": "https://audioboom.com/posts/7398103-asim-chaudhry",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [{&quot;clipURLPriorToLoading&quot;: &quot;https://audioboom.com/posts/7398103.mp3?source=player&quot;, &quot;title&quot;: &quot;Asim Chaudhry&quot;, &quot;description&quot;: &quot;Sue talks to Asim.&quot;, &quot;duration&quot;: 4000.99, &quot;author&quot;: &quot;Sue Perkins: An hour or so with...&quot;, &quot;author_url&quot;: &quot;https://audioboom.com/channel/perkins&quot;}]}\"></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=player\", \"title\": \"Asim Chaudhry\", \"description\": \"Sue talks to Asim.\", \"duration\": 4000.99, \"uploader\": \"Sue Perkins: An hour or so with...\", \"uploader_url\": \"https://audioboom.com/channel/perkins\", \"webpage_url\": \"https://audioboom.com/posts/7398103-asim-chaudhry\", \"original_url\": \"https://audioboom.com/posts/7398103-asim-chaudhry\", \"webpage_url_basename\": \"7398103-asim-chaudhry\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Asim Chaudhry [7398103].mp3\", \"filename\": \"Asim Chaudhry [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audioboom",
+   "name": "post json",
+   "url": "https://audioboom.com/posts/7398103-asim-chaudhry",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [{&quot;clipURLPriorToLoading&quot;: &quot;https://audioboom.com/posts/7398103.mp3?source=player&quot;, &quot;title&quot;: &quot;Asim Chaudhry&quot;, &quot;description&quot;: &quot;Sue talks to Asim.&quot;, &quot;duration&quot;: 4000.99, &quot;author&quot;: &quot;Sue Perkins: An hour or so with...&quot;, &quot;author_url&quot;: &quot;https://audioboom.com/channel/perkins&quot;}]}\"></div></body></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=player\", \"title\": \"Asim Chaudhry\", \"description\": \"Sue talks to Asim.\", \"duration\": 4000.99, \"uploader\": \"Sue Perkins: An hour or so with...\", \"uploader_url\": \"https://audioboom.com/channel/perkins\", \"webpage_url\": \"https://audioboom.com/posts/7398103-asim-chaudhry\", \"original_url\": \"https://audioboom.com/posts/7398103-asim-chaudhry\", \"webpage_url_basename\": \"7398103-asim-chaudhry\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Asim Chaudhry [7398103].mp3\", \"filename\": \"Asim Chaudhry [7398103].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audioboom",
+   "name": "post formats",
+   "url": "https://audioboom.com/posts/7398103-asim-chaudhry",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [{&quot;clipURLPriorToLoading&quot;: &quot;https://audioboom.com/posts/7398103.mp3?source=player&quot;, &quot;title&quot;: &quot;Asim Chaudhry&quot;, &quot;description&quot;: &quot;Sue talks to Asim.&quot;, &quot;duration&quot;: 4000.99, &quot;author&quot;: &quot;Sue Perkins: An hour or so with...&quot;, &quot;author_url&quot;: &quot;https://audioboom.com/channel/perkins&quot;}]}\"></div></body></html>"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "[AudioBoom] Extracting URL: https://audioboom.com/posts/7398103-asim-chaudhry",
+    "[AudioBoom] 7398103: Downloading webpage",
+    "[info] Available formats for 7398103:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "------------------------------------------",
+    "0  mp3 unknown    | https | unknown mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audioboom",
+   "name": "mp3 link",
+   "url": "https://audioboom.com/posts/7398103.mp3",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [{&quot;clipURLPriorToLoading&quot;: &quot;https://audioboom.com/posts/7398103.mp3?source=player&quot;, &quot;title&quot;: &quot;Asim Chaudhry&quot;, &quot;description&quot;: &quot;Sue talks to Asim.&quot;, &quot;duration&quot;: 4000.99, &quot;author&quot;: &quot;Sue Perkins: An hour or so with...&quot;, &quot;author_url&quot;: &quot;https://audioboom.com/channel/perkins&quot;}]}\"></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=player\", \"title\": \"Asim Chaudhry\", \"description\": \"Sue talks to Asim.\", \"duration\": 4000.99, \"uploader\": \"Sue Perkins: An hour or so with...\", \"uploader_url\": \"https://audioboom.com/channel/perkins\", \"webpage_url\": \"https://audioboom.com/posts/7398103.mp3\", \"original_url\": \"https://audioboom.com/posts/7398103.mp3\", \"webpage_url_basename\": \"7398103.mp3\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Asim Chaudhry [7398103].mp3\", \"filename\": \"Asim Chaudhry [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audioboom",
+   "name": "boos path",
+   "url": "https://www.audioboom.com/boos/7398103?t=0",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [{&quot;clipURLPriorToLoading&quot;: &quot;https://audioboom.com/posts/7398103.mp3?source=player&quot;, &quot;title&quot;: &quot;Asim Chaudhry&quot;, &quot;description&quot;: &quot;Sue talks to Asim.&quot;, &quot;duration&quot;: 4000.99, &quot;author&quot;: &quot;Sue Perkins: An hour or so with...&quot;, &quot;author_url&quot;: &quot;https://audioboom.com/channel/perkins&quot;}]}\"></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=player\", \"title\": \"Asim Chaudhry\", \"description\": \"Sue talks to Asim.\", \"duration\": 4000.99, \"uploader\": \"Sue Perkins: An hour or so with...\", \"uploader_url\": \"https://audioboom.com/channel/perkins\", \"webpage_url\": \"https://www.audioboom.com/boos/7398103?t=0\", \"original_url\": \"https://www.audioboom.com/boos/7398103?t=0\", \"webpage_url_basename\": \"7398103\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Asim Chaudhry [7398103].mp3\", \"filename\": \"Asim Chaudhry [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audioboom",
+   "name": "meta only",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=meta\", \"title\": \"Asim Chaudhry (meta)\", \"description\": \"Meta description\", \"duration\": 4000.99, \"uploader\": \"Meta Artist\", \"uploader_url\": \"https://audioboom.com/channels/4954446\", \"webpage_url\": \"https://audioboom.com/posts/7398103\", \"original_url\": \"https://audioboom.com/posts/7398103\", \"webpage_url_basename\": \"7398103\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry (meta)\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Asim Chaudhry (meta) [7398103].mp3\", \"filename\": \"Asim Chaudhry (meta) [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [AudioBoom] unable to extract clip store; please report this issue"
+   ]
+  },
+  {
+   "site": "audioboom",
+   "name": "formatted description",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [{&quot;clipURLPriorToLoading&quot;: &quot;https://a/x.mp3&quot;, &quot;title&quot;: &quot;T&quot;, &quot;formattedDescription&quot;: &quot;&lt;p&gt;Hello &lt;b&gt;there&lt;/b&gt;&lt;/p&gt;&quot;, &quot;duration&quot;: 0}]}\"></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://a/x.mp3\", \"title\": \"T\", \"description\": \"Hello there\", \"duration\": 4000.99, \"uploader\": \"Meta Artist\", \"uploader_url\": \"https://audioboom.com/channels/4954446\", \"webpage_url\": \"https://audioboom.com/posts/7398103\", \"original_url\": \"https://audioboom.com/posts/7398103\", \"webpage_url_basename\": \"7398103\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"T\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"T [7398103].mp3\", \"filename\": \"T [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audioboom",
+   "name": "bare page",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:audio\" content=\"https://a/y.mp3\"></head></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://a/y.mp3\", \"title\": \"AudioBoom video #7398103\", \"description\": null, \"uploader\": null, \"uploader_url\": null, \"webpage_url\": \"https://audioboom.com/posts/7398103\", \"original_url\": \"https://audioboom.com/posts/7398103\", \"webpage_url_basename\": \"7398103\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"AudioBoom video #7398103 [7398103].mp3\", \"filename\": \"AudioBoom video #7398103 [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [AudioBoom] unable to extract clip store; please report this issue",
+    "WARNING: [AudioBoom] unable to extract og:title; please report this issue",
+    "WARNING: [AudioBoom] unable to extract OpenGraph description; please report this issue",
+    "WARNING: [AudioBoom] unable to extract weibo:audio:duration; please report this issue",
+    "WARNING: [AudioBoom] unable to extract uploader; please report this issue",
+    "WARNING: [AudioBoom] unable to extract uploader url; please report this issue",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "audioboom",
+   "name": "bad props",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div class=\"avatar flex-shrink-0\">\n <a href=\"https://audioboom.com/channels/4954446\">x</a></div><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: [}\"></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=meta\", \"title\": \"Asim Chaudhry (meta)\", \"description\": \"Meta description\", \"duration\": 4000.99, \"uploader\": \"Meta Artist\", \"uploader_url\": \"https://audioboom.com/channels/4954446\", \"webpage_url\": \"https://audioboom.com/posts/7398103\", \"original_url\": \"https://audioboom.com/posts/7398103\", \"webpage_url_basename\": \"7398103\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry (meta)\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Asim Chaudhry (meta) [7398103].mp3\", \"filename\": \"Asim Chaudhry (meta) [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [AudioBoom] 7398103: Unable to extract clip store - Failed to parse JSON: 7398103: Failed to parse JSON (caused by JSONDecodeError('Expecting value in \\'\"clips\": [}\\': line 1 column 12 (char 11)')); please report this issue"
+   ]
+  },
+  {
+   "site": "audioboom",
+   "name": "empty clips",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html><head><meta property=\"og:title\" content=\"Asim Chaudhry (meta)\"><meta property=\"og:description\" content=\"Meta description\"><meta property=\"og:audio\" content=\"https://audioboom.com/posts/7398103.mp3?source=meta\"><meta property=\"og:audio:artist\" content=\"Meta Artist\"><meta name=\"weibo:audio:duration\" content=\"4000.99\"></head><body><div data-react-class=\"V5DetailPagePlayer\" data-react-props=\"{&quot;clips&quot;: []}\"></div></body></html>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"7398103\", \"url\": \"https://audioboom.com/posts/7398103.mp3?source=meta\", \"title\": \"Asim Chaudhry (meta)\", \"description\": \"Meta description\", \"duration\": 4000.99, \"uploader\": \"Meta Artist\", \"uploader_url\": null, \"webpage_url\": \"https://audioboom.com/posts/7398103\", \"original_url\": \"https://audioboom.com/posts/7398103\", \"webpage_url_basename\": \"7398103\", \"webpage_url_domain\": \"audioboom.com\", \"extractor\": \"AudioBoom\", \"extractor_key\": \"AudioBoom\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"7398103\", \"fulltitle\": \"Asim Chaudhry (meta)\", \"duration_string\": \"1:06:40\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Asim Chaudhry (meta) [7398103].mp3\", \"filename\": \"Asim Chaudhry (meta) [7398103].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [AudioBoom] unable to extract uploader url; please report this issue"
+   ]
+  },
+  {
+   "site": "audioboom",
+   "name": "no audio",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [
+    {
+     "url": "https://audioboom.com/posts/7398103",
+     "body": "<html></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [AudioBoom] unable to extract clip store; please report this issue",
+    "ERROR: [AudioBoom] 7398103: Unable to extract audio url; please report this issue"
+   ]
+  },
+  {
+   "site": "audioboom",
+   "name": "missing",
+   "url": "https://audioboom.com/posts/7398103",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://audioboom.com/posts/7398103"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [AudioBoom] 7398103: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "audiomack",
    "name": "song",
    "url": "http://www.audiomack.com/song/roosh-williams/extraordinary",

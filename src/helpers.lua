@@ -612,9 +612,16 @@ function mmrl.search_json(start_pattern, text, name, options)
   if o.transform_source then json_string = o.transform_source(json_string) end
   local ok, value = pcall(mmrl.json_decode, json_string, {ignore_extra = true, strict = false})
   if ok then return value end
-  if fatal then mmrl.fail('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON', o.video_id, UNEXPECTED) end
+  -- yt-dlp's _parse_json raised an ExtractorError caused by Python's JSONDecodeError; its text is that error's.
+  local why = json_error_text((json_string:gsub('^%s+', ''))) or tostring(value)
+  local cause = ' (caused by JSONDecodeError(' .. py_repr(why) .. '))'
+  if fatal then
+    mmrl.fail('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON' .. cause, o.video_id, UNEXPECTED)
+  end
   if not has_default then
-    mmrl.warn('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON: ' .. tostring(value), o.video_id)
+    local inner = 'Failed to parse JSON' .. cause .. mmrl.bug_reports_message()
+    if o.video_id ~= nil and o.video_id ~= null then inner = tostring(o.video_id) .. ': ' .. inner end
+    mmrl.warn('Unable to extract ' .. tostring(name) .. ' - Failed to parse JSON: ' .. inner, o.video_id)
   end
   return default()
 end
