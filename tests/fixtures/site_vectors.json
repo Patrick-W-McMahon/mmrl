@@ -70669,6 +70669,326 @@
    "stderr": []
   },
   {
+   "site": "telewebion",
+   "name": "episode",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627\", \"view_count\": 120, \"duration\": 420, \"tags\": [\"\\u0648\\u0631\\u0632\\u0634\\u06cc\", \"\\u0627\\u0631\\u0648\\u067e\\u0627\"], \"release_timestamp\": 1425520620, \"timestamp\": 1425526014, \"series\": \"+ \\u0641\\u0648\\u062a\\u0628\\u0627\\u0644\", \"series_id\": \"0x1b2505c\", \"channel\": \"\\u0634\\u0628\\u06a9\\u0647 3\", \"channel_id\": \"0x1b1a761\", \"channel_url\": \"https://telewebion.ir/live/tv3\", \"thumbnail\": \"https://static.telewebion.ir/episodeImages/YjFh/default\", \"formats\": [{\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/low.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}], \"id\": \"0x1b3139c\", \"webpage_url\": \"http://www.telewebion.ir/episode/0x1b3139c/\", \"original_url\": \"http://www.telewebion.ir/episode/0x1b3139c/\", \"webpage_url_basename\": \"0x1b3139c\", \"webpage_url_domain\": \"telewebion.ir\", \"extractor\": \"Telewebion\", \"extractor_key\": \"Telewebion\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://static.telewebion.ir/episodeImages/YjFh/default\", \"id\": \"0\"}], \"display_id\": \"0x1b3139c\", \"fulltitle\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627\", \"duration_string\": \"7:00\", \"upload_date\": \"20150305\", \"release_date\": \"20150305\", \"release_year\": 2015, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_filename\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627 [0x1b3139c].mp4\", \"filename\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627 [0x1b3139c].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "telewebion",
+   "name": "episode json",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627\", \"view_count\": 120, \"duration\": 420, \"tags\": [\"\\u0648\\u0631\\u0632\\u0634\\u06cc\", \"\\u0627\\u0631\\u0648\\u067e\\u0627\"], \"release_timestamp\": 1425520620, \"timestamp\": 1425526014, \"series\": \"+ \\u0641\\u0648\\u062a\\u0628\\u0627\\u0644\", \"series_id\": \"0x1b2505c\", \"channel\": \"\\u0634\\u0628\\u06a9\\u0647 3\", \"channel_id\": \"0x1b1a761\", \"channel_url\": \"https://telewebion.ir/live/tv3\", \"thumbnail\": \"https://static.telewebion.ir/episodeImages/YjFh/default\", \"formats\": [{\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/low.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}], \"id\": \"0x1b3139c\", \"webpage_url\": \"http://www.telewebion.ir/episode/0x1b3139c/\", \"original_url\": \"http://www.telewebion.ir/episode/0x1b3139c/\", \"webpage_url_basename\": \"0x1b3139c\", \"webpage_url_domain\": \"telewebion.ir\", \"extractor\": \"Telewebion\", \"extractor_key\": \"Telewebion\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://static.telewebion.ir/episodeImages/YjFh/default\", \"id\": \"0\"}], \"display_id\": \"0x1b3139c\", \"fulltitle\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627\", \"duration_string\": \"7:00\", \"upload_date\": \"20150305\", \"release_date\": \"20150305\", \"release_year\": 2015, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-2000\", \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_filename\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627 [0x1b3139c].mp4\", \"filename\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627 [0x1b3139c].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "telewebion",
+   "name": "episode formats",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Telewebion] Extracting URL: http://www.telewebion.ir/episode/0x1b3139c/",
+    "[Telewebion] 0x1b3139c: Downloading GraphQL JSON metadata",
+    "[Telewebion] 0x1b3139c: Downloading m3u8 information",
+    "[info] Available formats for 0x1b3139c:",
+    "ID       EXT RESOLUTION |   FILESIZE   TBR PROTO | VCODEC  ACODEC",
+    "------------------------------------------------------------------",
+    "hls-800  mp4 640x360    | ~ 40.05MiB  800k m3u8  | unknown unknown",
+    "hls-2000 mp4 1280x720   | ~100.14MiB 2000k m3u8  | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "telewebion",
+   "name": "decimal id",
+   "url": "https://telewebion.ir/episode/28512668",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3119c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": null, \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"descriptor\": \"tv2\"}, \"tags\": null}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3119c\"}}"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627\", \"view_count\": 120, \"duration\": 420, \"release_timestamp\": 1425520620, \"timestamp\": 1425526014, \"series\": \"+ \\u0641\\u0648\\u062a\\u0628\\u0627\\u0644\", \"series_id\": \"0x1b2505c\", \"channel_url\": \"https://telewebion.ir/live/tv2\", \"formats\": [{\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/low.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}], \"id\": \"0x1b3119c\", \"webpage_url\": \"https://telewebion.ir/episode/28512668\", \"original_url\": \"https://telewebion.ir/episode/28512668\", \"webpage_url_basename\": \"28512668\", \"webpage_url_domain\": \"telewebion.ir\", \"extractor\": \"Telewebion\", \"extractor_key\": \"Telewebion\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"0x1b3119c\", \"fulltitle\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627\", \"duration_string\": \"7:00\", \"upload_date\": \"20150305\", \"release_date\": \"20150305\", \"release_year\": 2015, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-2000\", \"url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_filename\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627 [0x1b3119c].mp4\", \"filename\": \"\\u0642\\u0631\\u0639\\u0647\\u200c\\u06a9\\u0634\\u06cc \\u0644\\u06cc\\u06af \\u0642\\u0647\\u0631\\u0645\\u0627\\u0646\\u0627\\u0646 \\u0627\\u0631\\u0648\\u067e\\u0627 [0x1b3119c].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/high.m3u8\", \"manifest_url\": \"https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "telewebion",
+   "name": "empty descriptor",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"descriptor\": \"\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Telewebion] 0x1b3139c: Failed to obtain m3u8 URL; please report this issue"
+   ]
+  },
+  {
+   "site": "telewebion",
+   "name": "no episode",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": []}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Telewebion] 0x1b3139c: Failed to obtain m3u8 URL; please report this issue"
+   ]
+  },
+  {
+   "site": "telewebion",
+   "name": "errors",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"errors\": [{\"message\": \"Bad request\"}, {\"message\": \"Nope\"}, {}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Telewebion] 0x1b3139c: Bad request, Nope; please report this issue"
+   ]
+  },
+  {
+   "site": "telewebion",
+   "name": "empty reply",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Telewebion] 0x1b3139c: Unknown GraphQL API error; please report this issue"
+   ]
+  },
+  {
+   "site": "telewebion",
+   "name": "no data",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"x\": 1}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 0x1b3139c: An extractor error has occurred. (caused by KeyError('data')); please report this issue"
+   ]
+  },
+  {
+   "site": "telewebion",
+   "name": "m3u8 missing",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Telewebion] 0x1b3139c: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "telewebion",
+   "name": "missing",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graph.telewebion.ir/graphql",
+     "body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Telewebion] 0x1b3139c: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "truth",
    "name": "post",
    "url": "https://truthsocial.com/@realDonaldTrump/108779000807761862",

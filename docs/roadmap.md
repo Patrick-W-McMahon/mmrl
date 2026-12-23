@@ -1125,6 +1125,11 @@ Known differences from yt-dlp:
 - A media item's `duration` may be `mmrl.null`, yt-dlp's None, which clears the video's duration when that format is chosen alone.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1619 site cases match.
 
+#### 9zzzn. Telewebion (done)
+
+- `adapters/telewebion.lua`, following yt-dlp's telewebion.py: an episode from Telewebion's GraphQL API, with decimal ids turned to hex, and its channel's HLS playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1630 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
