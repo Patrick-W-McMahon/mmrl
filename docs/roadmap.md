@@ -1058,6 +1058,11 @@ Known differences from yt-dlp:
 - `adapters/flextv.lua`, following yt-dlp's flextv.py: TTingLive live channels (once FlexTV), with the IVS, HLS and FLV streams from the channel API. A 400 from the API means the channel is not live.
 - Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1466 site cases match.
 
+#### 9zzza. De Telegraaf (done)
+
+- `adapters/telegraaf.lua`, following yt-dlp's telegraaf.py: the article's video id from the app's GraphQL API, then the HLS, DASH and progressive files from TMG's playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1477 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
