@@ -34296,6 +34296,320 @@
    ]
   },
   {
+   "site": "mixlr-recording",
+   "name": "recording",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"file_format\": \"mp3\", \"url\": \"https://mixlr.example/r.mp3\", \"title\": \"God's Jewels\", \"description\": \"Preached\", \"created_at\": \"2024-02-21T19:42:22Z\", \"duration\": \"10968\", \"artwork_url\": \"https://imagecdn.mixlr.example/c.jpg\", \"user_id\": \"8659190\"}}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2375193\", \"ext\": \"mp3\", \"url\": \"https://mixlr.example/r.mp3\", \"title\": \"God's Jewels\", \"description\": \"Preached\", \"timestamp\": 1708544542, \"duration\": 10968, \"thumbnail\": \"https://imagecdn.mixlr.example/c.jpg\", \"uploader_id\": \"8659190\", \"webpage_url\": \"https://biblewayng.mixlr.com/recordings/2375193\", \"original_url\": \"https://biblewayng.mixlr.com/recordings/2375193\", \"webpage_url_basename\": \"2375193\", \"webpage_url_domain\": \"biblewayng.mixlr.com\", \"extractor\": \"MixlrRecoring\", \"extractor_key\": \"MixlrRecoring\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://imagecdn.mixlr.example/c.jpg\", \"id\": \"0\"}], \"display_id\": \"2375193\", \"fulltitle\": \"God's Jewels\", \"duration_string\": \"3:02:48\", \"upload_date\": \"20240221\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"God's Jewels [2375193].mp3\", \"filename\": \"God's Jewels [2375193].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mixlr-recording",
+   "name": "recording json",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"file_format\": \"mp3\", \"url\": \"https://mixlr.example/r.mp3\", \"title\": \"God's Jewels\", \"description\": \"Preached\", \"created_at\": \"2024-02-21T19:42:22Z\", \"duration\": \"10968\", \"artwork_url\": \"https://imagecdn.mixlr.example/c.jpg\", \"user_id\": \"8659190\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2375193\", \"ext\": \"mp3\", \"url\": \"https://mixlr.example/r.mp3\", \"title\": \"God's Jewels\", \"description\": \"Preached\", \"timestamp\": 1708544542, \"duration\": 10968, \"thumbnail\": \"https://imagecdn.mixlr.example/c.jpg\", \"uploader_id\": \"8659190\", \"webpage_url\": \"https://biblewayng.mixlr.com/recordings/2375193\", \"original_url\": \"https://biblewayng.mixlr.com/recordings/2375193\", \"webpage_url_basename\": \"2375193\", \"webpage_url_domain\": \"biblewayng.mixlr.com\", \"extractor\": \"MixlrRecoring\", \"extractor_key\": \"MixlrRecoring\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://imagecdn.mixlr.example/c.jpg\", \"id\": \"0\"}], \"display_id\": \"2375193\", \"fulltitle\": \"God's Jewels\", \"duration_string\": \"3:02:48\", \"upload_date\": \"20240221\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"God's Jewels [2375193].mp3\", \"filename\": \"God's Jewels [2375193].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mixlr-recording",
+   "name": "no format",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"url\": \"https://mixlr.example/r.m4a\", \"user_id\": 8659190, \"duration\": \"x\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"2375193\", \"url\": \"https://mixlr.example/r.m4a\", \"webpage_url\": \"https://biblewayng.mixlr.com/recordings/2375193\", \"original_url\": \"https://biblewayng.mixlr.com/recordings/2375193\", \"webpage_url_basename\": \"2375193\", \"webpage_url_domain\": \"biblewayng.mixlr.com\", \"extractor\": \"MixlrRecoring\", \"extractor_key\": \"MixlrRecoring\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"2375193\", \"fulltitle\": null, \"title\": \"MixlrRecoring video #2375193\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"m4a\", \"video_ext\": \"m4a\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"MixlrRecoring video #2375193 [2375193].m4a\", \"filename\": \"MixlrRecoring video #2375193 [2375193].m4a\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "mixlr-recording",
+   "name": "no url",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"t\"}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MixlrRecoring] 2375193: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "mixlr-recording",
+   "name": "missing",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MixlrRecoring] 2375193: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "mixlr",
+   "name": "event",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://edge.mixlr.example/channel/abc"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"4387115\", \"uploader\": \"suncity-104-9fm\", \"formats\": [{\"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\"}], \"release_timestamp\": 1751943764, \"title\": \"SUNCITY live 2023-11-14 22:13\", \"timestamp\": 1751943773, \"like_count\": 12, \"is_live\": true, \"description\": \"Radio\", \"concurrent_view_count\": 3, \"thumbnail\": \"https://imagecdn.mixlr.example/a.png\", \"uploader_id\": \"42\", \"webpage_url\": \"https://suncity-104-9fm.mixlr.com/events/4387115\", \"original_url\": \"https://suncity-104-9fm.mixlr.com/events/4387115\", \"webpage_url_basename\": \"4387115\", \"webpage_url_domain\": \"suncity-104-9fm.mixlr.com\", \"extractor\": \"Mixlr\", \"extractor_key\": \"Mixlr\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://imagecdn.mixlr.example/a.png\", \"id\": \"0\"}], \"display_id\": \"4387115\", \"fulltitle\": \"SUNCITY live\", \"upload_date\": \"20250708\", \"release_date\": \"20250708\", \"release_year\": 2025, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"_filename\": \"SUNCITY live 2023-11-14 22_13 [4387115].mp3\", \"filename\": \"SUNCITY live 2023-11-14 22_13 [4387115].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mixlr",
+   "name": "event json",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "headers": {
+      "Content-Type": "audio/aac"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://edge.mixlr.example/channel/abc"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"4387115\", \"uploader\": \"suncity-104-9fm\", \"formats\": [{\"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"aac\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"aac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"aac\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\"}], \"release_timestamp\": 1751943764, \"title\": \"SUNCITY live 2023-11-14 22:13\", \"timestamp\": 1751943773, \"like_count\": 12, \"is_live\": true, \"description\": \"Radio\", \"concurrent_view_count\": 3, \"thumbnail\": \"https://imagecdn.mixlr.example/a.png\", \"uploader_id\": \"42\", \"webpage_url\": \"https://suncity-104-9fm.mixlr.com/events/4387115\", \"original_url\": \"https://suncity-104-9fm.mixlr.com/events/4387115\", \"webpage_url_basename\": \"4387115\", \"webpage_url_domain\": \"suncity-104-9fm.mixlr.com\", \"extractor\": \"Mixlr\", \"extractor_key\": \"Mixlr\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://imagecdn.mixlr.example/a.png\", \"id\": \"0\"}], \"display_id\": \"4387115\", \"fulltitle\": \"SUNCITY live\", \"upload_date\": \"20250708\", \"release_date\": \"20250708\", \"release_year\": 2025, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"aac\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"aac\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"aac\", \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"_filename\": \"SUNCITY live 2023-11-14 22_13 [4387115].aac\", \"filename\": \"SUNCITY live 2023-11-14 22_13 [4387115].aac\", \"__write_download_archive\": false}], \"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"aac\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"aac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"aac\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "mixlr",
+   "name": "octet",
+   "url": "https://www.suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "headers": {
+      "Content-Type": "application/octet-stream"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://edge.mixlr.example/channel/abc"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"4387115\", \"uploader\": \"suncity-104-9fm\", \"formats\": [{\"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\"}], \"release_timestamp\": 1751943764, \"title\": \"SUNCITY live 2023-11-14 22:13\", \"timestamp\": 1751943773, \"like_count\": 12, \"is_live\": true, \"description\": \"Radio\", \"concurrent_view_count\": 3, \"thumbnail\": \"https://imagecdn.mixlr.example/a.png\", \"uploader_id\": \"42\", \"webpage_url\": \"https://www.suncity-104-9fm.mixlr.com/events/4387115\", \"original_url\": \"https://www.suncity-104-9fm.mixlr.com/events/4387115\", \"webpage_url_basename\": \"4387115\", \"webpage_url_domain\": \"suncity-104-9fm.mixlr.com\", \"extractor\": \"Mixlr\", \"extractor_key\": \"Mixlr\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://imagecdn.mixlr.example/a.png\", \"id\": \"0\"}], \"display_id\": \"4387115\", \"fulltitle\": \"SUNCITY live\", \"upload_date\": \"20250708\", \"release_date\": \"20250708\", \"release_year\": 2025, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"_filename\": \"SUNCITY live 2023-11-14 22_13 [4387115].mp3\", \"filename\": \"SUNCITY live 2023-11-14 22_13 [4387115].mp3\", \"__write_download_archive\": false}], \"url\": \"https://edge.mixlr.example/channel/abc\", \"ext\": \"mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Mixlr] The server did not return a valid file extension for the stream URL. Assuming an mp3 stream; postprocessing may fail if this is incorrect"
+   ]
+  },
+  {
+   "site": "mixlr",
+   "name": "head fails",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "status": 404
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    },
+    {
+     "method": "HEAD",
+     "url": "https://edge.mixlr.example/channel/abc"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [Mixlr] 4387115: Unable to download webpage: HTTP Error 404: Not Found",
+    "ERROR: [Mixlr] 4387115: This event will start at 2025-07-08T03:02:44Z"
+   ]
+  },
+  {
+   "site": "mixlr",
+   "name": "not live",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"Later\", \"starts_at\": \"2025-07-09T10:00:00Z\"}}, \"included\": []}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Mixlr] 4387115: This event will start at 2025-07-09T10:00:00Z"
+   ]
+  },
+  {
+   "site": "mixlr",
+   "name": "nothing",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"included\": [{\"attributes\": {\"live\": false, \"title\": 5}}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "ERROR: [Mixlr] 4387115: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "mixlr",
+   "name": "missing",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Mixlr] 4387115: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "mocha",
    "name": "video",
    "url": "http://video.mocha.com.vn/chuyen-meo-gia-su-tu-nhan-lam-vua-1-video-24277",

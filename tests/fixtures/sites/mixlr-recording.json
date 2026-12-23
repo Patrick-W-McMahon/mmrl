@@ -1,0 +1,55 @@
+{
+ "cases": [
+  {
+   "name": "recording",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"file_format\": \"mp3\", \"url\": \"https://mixlr.example/r.mp3\", \"title\": \"God's Jewels\", \"description\": \"Preached\", \"created_at\": \"2024-02-21T19:42:22Z\", \"duration\": \"10968\", \"artwork_url\": \"https://imagecdn.mixlr.example/c.jpg\", \"user_id\": \"8659190\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "recording json",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"file_format\": \"mp3\", \"url\": \"https://mixlr.example/r.mp3\", \"title\": \"God's Jewels\", \"description\": \"Preached\", \"created_at\": \"2024-02-21T19:42:22Z\", \"duration\": \"10968\", \"artwork_url\": \"https://imagecdn.mixlr.example/c.jpg\", \"user_id\": \"8659190\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no format",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"url\": \"https://mixlr.example/r.m4a\", \"user_id\": 8659190, \"duration\": \"x\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no url",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/biblewayng/recordings/2375193",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"t\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://biblewayng.mixlr.com/recordings/2375193",
+   "responses": []
+  }
+ ]
+}
