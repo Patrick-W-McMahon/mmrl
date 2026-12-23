@@ -906,6 +906,21 @@ Known differences from yt-dlp:
 - `adapters/graspop.lua`, following yt-dlp's graspop.py: festival videos at `vod.graspop.be/<lang>/<id>/`, from Proximus's video centre, with the manifest asked for over plain HTTP as yt-dlp does.
 - Checked by replay against yt-dlp 2026.12.12 on 7 cases. All 1222 site cases match.
 
+#### 9zw. Cozy.tv (done)
+
+- `adapters/cozytv.lua`, following yt-dlp's cozytv.py: replays at `cozy.tv/<user>/replays/<date>`, with the details from Cozy's API and the replay's HLS stream and subtitles.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases.
+
+#### 9zx. KommuneTV (done)
+
+- `adapters/kommunetv.lua`, following yt-dlp's kommunetv.py: council meetings at `<town>.kommunetv.no/archive/<id>`, with the HLS stream KommuneTV's API names, its query and fragment taken off.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases.
+
+#### 9zy. Bigo Live (done)
+
+- `adapters/bigo.lua`, following yt-dlp's bigo.py: live rooms at `bigo.tv/<user>`, from Bigo's studio API, with the stream handed to ffmpeg as yt-dlp does, Bigo's own error codes, and the not-live error.
+- Checked by replay against yt-dlp 2026.12.12 on 10 cases. All 1248 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

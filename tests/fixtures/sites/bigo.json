@@ -1,0 +1,149 @@
+{
+ "cases": [
+  {
+   "name": "live",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"alive\": 1, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"roomId\": \"6576287577575737440\", \"roomTopic\": \"00\", \"nick_name\": \"\\u2728Shiko\\u2728\", \"snapshot\": \"https://img.bigo.example/s.jpg\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "live json",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"alive\": 1, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"roomId\": \"6576287577575737440\", \"roomTopic\": \"00\", \"nick_name\": \"\\u2728Shiko\\u2728\", \"snapshot\": \"https://img.bigo.example/s.jpg\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "live formats",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"alive\": 1, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"roomId\": \"6576287577575737440\", \"roomTopic\": \"00\", \"nick_name\": \"\\u2728Shiko\\u2728\", \"snapshot\": \"https://img.bigo.example/s.jpg\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "name only",
+   "url": "https://bigo.tv/shiko",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=shiko",
+     "body": "{\"data\": {\"alive\": true, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"nick_name\": \"Shiko\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://bigo.tv/shiko",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=shiko",
+     "body": "{\"data\": {\"alive\": true, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "not live",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"data\": {\"alive\": 0}}"
+    }
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0}"
+    }
+   ]
+  },
+  {
+   "name": "error code",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 400, \"msg\": \"bad site id\"}"
+    }
+   ]
+  },
+  {
+   "name": "list json",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": []
+  }
+ ]
+}
