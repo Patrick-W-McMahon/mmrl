@@ -1018,6 +1018,10 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             Value headers = Value::object();
             for (auto &[name, value] : read_headers(L, p)) headers.set(name, Value::string(value));
             out.info.set("http_headers", std::move(headers));
+        } else if (key == "id" && is_lua_null(L, value)) {
+            /* yt-dlp's playlist_result with no id leaves the playlist without one: it takes none from the link. */
+            if (out.type != Extraction::Type::Playlist) bad(L, p, "may be mmrl.null only on a playlist");
+            out.no_id = true;
         } else if (key == "webpage_url" && is_lua_null(L, value)) {
             /* yt-dlp's 'webpage_url': None from an extractor: it stays None, and the page fields that come from
                it are left out, as a Simplecast episode with no page of its own. */

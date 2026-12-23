@@ -99,7 +99,7 @@ Any result or entry may carry these fields. Text is valid UTF-8 on one line unle
 
 | Field | Type |
 | --- | --- |
-| `id`, `display_id` | Text, at most 256 bytes. When `id` is missing, MMRL uses the last part of the page URL without its extension, as yt-dlp does. |
+| `id`, `display_id` | Text, at most 256 bytes. When `id` is missing, MMRL uses the last part of the page URL without its extension, as yt-dlp does. A playlist's `id` may be `mmrl.null`: it then has none, as yt-dlp's `playlist_result` with no id. |
 | `title`, `alt_title` | Text, at most 4096 bytes |
 | `description` | Text with line breaks, at most 64 KiB |
 | `uploader`, `uploader_id`, `channel`, `channel_id`, `creator`, `location`, `license`, `series`, `series_id`, `season`, `episode`, `episode_id`, `season_id`, `track`, `track_id`, `artist`, `album`, `album_artist`, `album_type`, `composer`, `genre` | Text, at most 1024 bytes |

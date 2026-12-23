@@ -38932,6 +38932,315 @@
    ]
   },
   {
+   "site": "palcomp3-artist",
+   "name": "artist",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"artistID\": 358396, \"name\": \"Conde do Forró\", \"musics\": {\"nodes\": [{\"musicID\": 1, \"title\": \"Um\", \"mp3File\": \"https://cdn.example/1.mp3\"}, {\"musicID\": 2, \"title\": \"Dois\", \"hls\": \"https://cdn.example/2.m3u8\", \"plays\": \"9\"}]}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"358396\", \"title\": \"Conde do Forr\\u00f3\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"1\", \"title\": \"Um\", \"formats\": [{\"url\": \"https://cdn.example/1.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"view_count\": null, \"playlist_count\": 2, \"playlist\": \"Conde do Forr\\u00f3\", \"playlist_id\": \"358396\", \"playlist_title\": \"Conde do Forr\\u00f3\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"n_entries\": 2, \"webpage_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"webpage_url_basename\": \"condedoforro\", \"webpage_url_domain\": \"palcomp3.com.br\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"extractor\": \"PalcoMP3:artist\", \"extractor_key\": \"PalcoMP3Artist\", \"playlist_autonumber\": 1, \"display_id\": \"1\", \"fulltitle\": \"Um\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://cdn.example/1.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_filename\": \"Um [1].mp3\", \"filename\": \"Um [1].mp3\", \"__write_download_archive\": false}], \"url\": \"https://cdn.example/1.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"id\": \"2\", \"title\": \"Dois\", \"formats\": [{\"url\": \"https://cdn.example/2.m3u8\", \"protocol\": \"m3u8_native\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"view_count\": 9, \"playlist_count\": 2, \"playlist\": \"Conde do Forr\\u00f3\", \"playlist_id\": \"358396\", \"playlist_title\": \"Conde do Forr\\u00f3\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"n_entries\": 2, \"webpage_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"webpage_url_basename\": \"condedoforro\", \"webpage_url_domain\": \"palcomp3.com.br\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"extractor\": \"PalcoMP3:artist\", \"extractor_key\": \"PalcoMP3Artist\", \"playlist_autonumber\": 2, \"display_id\": \"2\", \"fulltitle\": \"Dois\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://cdn.example/2.m3u8\", \"protocol\": \"m3u8_native\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_filename\": \"Dois [2].mp4\", \"filename\": \"Dois [2].mp4\", \"__write_download_archive\": false}], \"url\": \"https://cdn.example/2.m3u8\", \"protocol\": \"m3u8_native\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"webpage_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"original_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"webpage_url_basename\": \"condedoforro\", \"webpage_url_domain\": \"palcomp3.com.br\", \"extractor\": \"PalcoMP3:artist\", \"extractor_key\": \"PalcoMP3Artist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "palcomp3-artist",
+   "name": "artist flat",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"artistID\": 358396, \"name\": \"Conde\", \"musics\": {\"nodes\": [{\"musicID\": 1, \"title\": \"Um\", \"mp3File\": \"https://cdn.example/1.mp3\"}, {\"musicID\": 2, \"title\": \"Dois\", \"hls\": \"https://cdn.example/2.m3u8\", \"plays\": \"9\"}]}}}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "id",
+    "--print",
+    "title"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [
+    "1",
+    "Um",
+    "2",
+    "Dois"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "palcomp3-artist",
+   "name": "no nodes",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"name\": \"X\", \"musics\": {\"nodes\": \"x\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"X\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"original_url\": \"https://www.palcomp3.com.br/condedoforro/\", \"webpage_url_basename\": \"condedoforro\", \"webpage_url_domain\": \"palcomp3.com.br\", \"extractor\": \"PalcoMP3:artist\", \"extractor_key\": \"PalcoMP3Artist\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "palcomp3-artist",
+   "name": "no artist",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: condedoforro: An extractor error has occurred. (caused by KeyError('artist')); please report this issue"
+   ]
+  },
+  {
+   "site": "palcomp3-video",
+   "name": "video missing",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg/#clipe",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg%22%29+%7B%0A++++++youtubeID%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [PalcoMP3:video] maiaraemaraisaoficial: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "palcomp3-video",
+   "name": "no youtube id",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg/#clipe",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg%22%29+%7B%0A++++++youtubeID%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {}}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg%22%29+%7B%0A++++++youtubeID%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg: An extractor error has occurred. (caused by KeyError('youtubeID')); please report this issue"
+   ]
+  },
+  {
+   "site": "palcomp3",
+   "name": "song",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": 3162927, \"title\": \"Nossas Composições - CUIDA BEM DELA\", \"duration\": \"210\", \"plays\": 54, \"hls\": \"https://cdn.example/a.m3u8\", \"mp3File\": \"https://cdn.example/a.mp3\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3162927\", \"title\": \"Nossas Composi\\u00e7\\u00f5es - CUIDA BEM DELA\", \"formats\": [{\"url\": \"https://cdn.example/a.m3u8\", \"protocol\": \"m3u8_native\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"url\": \"https://cdn.example/a.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\"}], \"duration\": 210, \"view_count\": 54, \"webpage_url\": \"https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/\", \"original_url\": \"https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/\", \"webpage_url_basename\": \"nossas-composicoes-cuida-bem-dela\", \"webpage_url_domain\": \"palcomp3.com.br\", \"extractor\": \"PalcoMP3:song\", \"extractor_key\": \"PalcoMP3\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3162927\", \"fulltitle\": \"Nossas Composi\\u00e7\\u00f5es - CUIDA BEM DELA\", \"duration_string\": \"3:30\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://cdn.example/a.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\", \"_filename\": \"Nossas Composi\\u00e7\\u00f5es - CUIDA BEM DELA [3162927].mp3\", \"filename\": \"Nossas Composi\\u00e7\\u00f5es - CUIDA BEM DELA [3162927].mp3\", \"__write_download_archive\": false}], \"url\": \"https://cdn.example/a.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"1\", \"format\": \"1 - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "palcomp3",
+   "name": "song print",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": 3162927, \"title\": \"Nossas Composições - CUIDA BEM DELA\", \"duration\": \"210\", \"plays\": 54, \"hls\": \"https://cdn.example/a.m3u8\", \"mp3File\": \"https://cdn.example/a.mp3\"}}}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id",
+    "--print",
+    "duration",
+    "-f",
+    "1"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [
+    "3162927",
+    "210"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "palcomp3",
+   "name": "mp3 only",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": \"x1\", \"title\": null, \"mp3File\": \"https://cdn.example/b.mp3\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"x1\", \"title\": \"PalcoMP3-song video #x1\", \"formats\": [{\"url\": \"https://cdn.example/b.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"view_count\": null, \"webpage_url\": \"https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/\", \"original_url\": \"https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/\", \"webpage_url_basename\": \"nossas-composicoes-cuida-bem-dela\", \"webpage_url_domain\": \"palcomp3.com.br\", \"extractor\": \"PalcoMP3:song\", \"extractor_key\": \"PalcoMP3\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"x1\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://cdn.example/b.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"acodec\": \"mp3\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_filename\": \"PalcoMP3-song video #x1 [x1].mp3\", \"filename\": \"PalcoMP3-song video #x1 [x1].mp3\", \"__write_download_archive\": false}], \"url\": \"https://cdn.example/b.mp3\", \"protocol\": \"https\", \"ext\": \"mp3\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "palcomp3",
+   "name": "no music",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: nossas-composicoes-cuida-bem-dela: An extractor error has occurred. (caused by KeyError('music')); please report this issue"
+   ]
+  },
+  {
+   "site": "palcomp3",
+   "name": "no title",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": 1}}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: nossas-composicoes-cuida-bem-dela: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "palcomp3",
+   "name": "no data",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"errors\": []}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: nossas-composicoes-cuida-bem-dela: An extractor error has occurred. (caused by KeyError('data')); please report this issue"
+   ]
+  },
+  {
+   "site": "palcomp3",
+   "name": "missing",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [PalcoMP3:song] maiaraemaraisaoficial: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "parlview",
    "name": "video",
    "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",

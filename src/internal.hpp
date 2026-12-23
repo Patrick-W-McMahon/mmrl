@@ -362,6 +362,7 @@ struct Extraction {
     std::optional<std::string> extractor_key; /* Video only: an extractor_key of its own, as yt-dlp's entries may set. */
     bool transparent = false;             /* Url only: yt-dlp's url_transparent, whose fields go over the page's. */
     std::optional<std::string> next_page; /* Playlist only: token for the adapter's page function. */
+    bool no_id = false;                   /* Playlist only: id = mmrl.null, yt-dlp's playlist_result(id=None). */
 };
 
 /* Reads the table at the top of the Lua stack. Raises a Lua error if it is not a valid result. */

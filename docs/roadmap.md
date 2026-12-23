@@ -1160,6 +1160,12 @@ Known differences from yt-dlp:
 - `adapters/audius.lua`, `adapters/audius-track.lua`, `adapters/audius-playlist.lua` and `adapters/audius-artist.lua`, following yt-dlp's audius.py: one of the API hosts that api.audius.co lists, then a track's stream, or an album's, playlist's or artist's tracks as `audius:` links, with the API's own errors.
 - Checked by replay against yt-dlp 2026.12.12 on 29 cases. All 1712 site cases match.
 
+#### 9zzzu. Palco MP3 (done)
+
+- `adapters/palcomp3.lua`, `adapters/palcomp3-artist.lua` and `adapters/palcomp3-video.lua`, following yt-dlp's palcomp3.py: a song's HLS playlist and MP3 file, an artist's songs, and a song's YouTube video, from the site's GraphQL API. Each pattern leaves out the links the next one takes, as yt-dlp's `suitable()` does. A video hands on YouTube's watch page where yt-dlp hands on the bare id.
+- A playlist's `id` may now be `mmrl.null`, for yt-dlp's `playlist_result` with no id: the playlist then has none.
+- Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 1725 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

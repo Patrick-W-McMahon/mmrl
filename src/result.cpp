@@ -499,7 +499,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         result->url = own->as_string();
         page = own->as_string();
     }
-    if (!info.find("id")) {
+    if (!info.find("id") && !ext.no_id) {
         if (!page) {
             if (top) info.set("id", Value::string(origin.url));
         } else {
