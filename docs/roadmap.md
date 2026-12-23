@@ -961,6 +961,21 @@ Known differences from yt-dlp:
 - `adapters/goodgame.lua`, following yt-dlp's goodgame.py: live channels at `goodgame.ru/<channel>`, with the stream and channel details from GoodGame's API, and yt-dlp's offline error, which `--ignore-no-formats-error` turns into a warning.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1310 site cases match.
 
+#### 9zzh. Maariv (done)
+
+- `adapters/maariv.lua`, following yt-dlp's maariv.py: videos in Maariv's player, `player.maariv.co.il/public/player.html?media=<id>`, with the HLS stream and MP4 files from Walla's media API.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases.
+
+#### 9zzi. ettu.tv (done)
+
+- `adapters/ettutv.lua`, following yt-dlp's ettutv.py: table tennis videos at `ettu.tv/.../playerpage/<id>`, with the stream that the player settings' stream access gives.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases.
+
+#### 9zzj. Monster Siren (done)
+
+- `adapters/monstersiren.lua`, following yt-dlp's hypergryph.py: songs at `monster-siren.hypergryph.com/music/<id>`, with the lyrics as English subtitles and the album's name, notes and cover, which may fail without stopping.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1332 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

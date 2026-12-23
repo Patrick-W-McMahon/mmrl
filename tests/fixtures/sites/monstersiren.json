@@ -1,0 +1,103 @@
+{
+ "cases": [
+  {
+   "name": "song",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    },
+    {
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"Untitled World\", \"intro\": \"<p>An album</p>\", \"coverUrl\": \"https://res.siren.example/6421.jpg\"}}"
+    }
+   ]
+  },
+  {
+   "name": "song json",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    },
+    {
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"Untitled World\", \"intro\": \"<p>An album</p>\", \"coverUrl\": \"https://res.siren.example/6421.jpg\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "song formats",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    },
+    {
+     "url": "https://monster-siren.hypergryph.com/api/album/6421/detail",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"Untitled World\", \"intro\": \"<p>An album</p>\", \"coverUrl\": \"https://res.siren.example/6421.jpg\"}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "no album",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"data\": {\"name\": \"X\", \"sourceUrl\": \"https://res.siren.example/x.mp3\", \"albumCid\": \"\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "album missing",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 0, \"msg\": \"\", \"data\": {\"name\": \"Untitled World\", \"artists\": [\"\\u585e\\u58ec\\u5531\\u7247-MSR\", 5], \"lyricUrl\": \"https://res.siren.example/514562.lrc\", \"sourceUrl\": \"https://res.siren.example/514562.wav\", \"albumCid\": \"6421\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "api error",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 1, \"msg\": \"not found\"}"
+    }
+   ]
+  },
+  {
+   "name": "api error no msg",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": [
+    {
+     "url": "https://monster-siren.hypergryph.com/api/song/514562",
+     "body": "{\"code\": 1}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://monster-siren.hypergryph.com/music/514562",
+   "responses": []
+  }
+ ]
+}
