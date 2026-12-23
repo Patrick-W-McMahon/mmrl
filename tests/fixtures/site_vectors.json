@@ -18468,6 +18468,238 @@
    "stderr": []
   },
   {
+   "site": "digiteka",
+   "name": "video",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    },
+    {
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3x5x55k\", \"formats\": [{\"url\": \"https://mp4.ultimedia.example/a.mp4\", \"format_id\": \"auto\", \"height\": null, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"auto - unknown\"}, {\"url\": \"https://mp4.ultimedia.example/240.mp4\", \"format_id\": \"mp4_240\", \"height\": 240, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"240p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_240 - 240p\"}, {\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://hls.ultimedia.example/v/3x5x55k/low.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"url\": \"https://mp4.ultimedia.example/720.mp4\", \"format_id\": \"mp4_720\", \"height\": 720, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_720 - 720p\"}, {\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://hls.ultimedia.example/v/3x5x55k/high.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Il est passionn\\u00e9 de DS\", \"thumbnail\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": 208, \"timestamp\": 1453208101, \"uploader_id\": \"x5x55k\", \"webpage_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"original_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"webpage_url_basename\": \"3x5x55k\", \"webpage_url_domain\": \"ultimedia.com\", \"extractor\": \"Digiteka\", \"extractor_key\": \"Digiteka\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://medias.ultimedia.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"3x5x55k\", \"fulltitle\": \"Il est passionn\\u00e9 de DS\", \"duration_string\": \"3:28\", \"upload_date\": \"20160119\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://hls.ultimedia.example/v/3x5x55k/high.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_filename\": \"Il est passionn\\u00e9 de DS [3x5x55k].mp4\", \"filename\": \"Il est passionn\\u00e9 de DS [3x5x55k].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "digiteka",
+   "name": "video json",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    },
+    {
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3x5x55k\", \"formats\": [{\"url\": \"https://mp4.ultimedia.example/a.mp4\", \"format_id\": \"auto\", \"height\": null, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"auto - unknown\"}, {\"url\": \"https://mp4.ultimedia.example/240.mp4\", \"format_id\": \"mp4_240\", \"height\": 240, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"240p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_240 - 240p\"}, {\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://hls.ultimedia.example/v/3x5x55k/low.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"url\": \"https://mp4.ultimedia.example/720.mp4\", \"format_id\": \"mp4_720\", \"height\": 720, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_720 - 720p\"}, {\"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://hls.ultimedia.example/v/3x5x55k/high.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Il est passionn\\u00e9 de DS\", \"thumbnail\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": 208, \"timestamp\": 1453208101, \"uploader_id\": \"x5x55k\", \"webpage_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"original_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"webpage_url_basename\": \"3x5x55k\", \"webpage_url_domain\": \"ultimedia.com\", \"extractor\": \"Digiteka\", \"extractor_key\": \"Digiteka\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://medias.ultimedia.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"3x5x55k\", \"fulltitle\": \"Il est passionn\\u00e9 de DS\", \"duration_string\": \"3:28\", \"upload_date\": \"20160119\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-2000\", \"url\": \"https://hls.ultimedia.example/v/3x5x55k/high.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_filename\": \"Il est passionn\\u00e9 de DS [3x5x55k].mp4\", \"filename\": \"Il est passionn\\u00e9 de DS [3x5x55k].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-2000\", \"format_index\": null, \"url\": \"https://hls.ultimedia.example/v/3x5x55k/high.m3u8\", \"manifest_url\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-2000 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "digiteka",
+   "name": "video formats",
+   "url": "https://www.ultimedia.com/deliver/generic/iframe/mdtk/01601930/zone/1/src/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    },
+    {
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Digiteka] Extracting URL: https://www.ultimedia.com/deliver/generic/iframe/mdtk/01601930/zone/1/src/3x5x55k",
+    "[Digiteka] 3x5x55k: Downloading player configuration",
+    "[Digiteka] 3x5x55k: Downloading m3u8 information",
+    "[info] Available formats for 3x5x55k:",
+    "ID       EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC  ACODEC",
+    "-----------------------------------------------------------------",
+    "auto     mp4 unknown    |                 https | unknown unknown",
+    "mp4_240  mp4 240p       |                 https | unknown unknown",
+    "hls-800  mp4 640x360    | ~19.84MiB  800k m3u8  | unknown unknown",
+    "mp4_720  mp4 720p       |                 https | unknown unknown",
+    "hls-2000 mp4 1280x720   | ~49.59MiB 2000k m3u8  | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "digiteka",
+   "name": "hls down",
+   "url": "https://www.digiteka.net/deliver/musique/iframe/article/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3x5x55k\", \"formats\": [{\"url\": \"https://mp4.ultimedia.example/a.mp4\", \"format_id\": \"auto\", \"height\": null, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"auto - unknown\"}, {\"url\": \"https://mp4.ultimedia.example/240.mp4\", \"format_id\": \"mp4_240\", \"height\": 240, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"240p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_240 - 240p\"}, {\"url\": \"https://mp4.ultimedia.example/720.mp4\", \"format_id\": \"mp4_720\", \"height\": 720, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_720 - 720p\"}], \"subtitles\": {}, \"title\": \"Il est passionn\\u00e9 de DS\", \"thumbnail\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": 208, \"timestamp\": 1453208101, \"uploader_id\": \"x5x55k\", \"webpage_url\": \"https://www.digiteka.net/deliver/musique/iframe/article/3x5x55k\", \"original_url\": \"https://www.digiteka.net/deliver/musique/iframe/article/3x5x55k\", \"webpage_url_basename\": \"3x5x55k\", \"webpage_url_domain\": \"digiteka.net\", \"extractor\": \"Digiteka\", \"extractor_key\": \"Digiteka\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://medias.ultimedia.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"3x5x55k\", \"fulltitle\": \"Il est passionn\\u00e9 de DS\", \"duration_string\": \"3:28\", \"upload_date\": \"20160119\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://mp4.ultimedia.example/720.mp4\", \"format_id\": \"mp4_720\", \"height\": 720, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_720 - 720p\", \"_filename\": \"Il est passionn\\u00e9 de DS [3x5x55k].mp4\", \"filename\": \"Il est passionn\\u00e9 de DS [3x5x55k].mp4\", \"__write_download_archive\": false}], \"url\": \"https://mp4.ultimedia.example/720.mp4\", \"format_id\": \"mp4_720\", \"height\": 720, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"720p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_720 - 720p\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [Digiteka] 3x5x55k: Failed to download m3u8 information: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "digiteka",
+   "name": "mp4 only",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": 5, \"ownerId\": 7, \"image\": \"nope\", \"media_sources\": {\"mp4\": {\"mp4_480\": \"https://mp4.ultimedia.example/480.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3x5x55k\", \"formats\": [{\"url\": \"https://mp4.ultimedia.example/480.mp4\", \"format_id\": \"mp4_480\", \"height\": 480, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_480 - 480p\"}], \"subtitles\": {}, \"webpage_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"original_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"webpage_url_basename\": \"3x5x55k\", \"webpage_url_domain\": \"ultimedia.com\", \"extractor\": \"Digiteka\", \"extractor_key\": \"Digiteka\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3x5x55k\", \"fulltitle\": null, \"title\": \"Digiteka video #3x5x55k\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://mp4.ultimedia.example/480.mp4\", \"format_id\": \"mp4_480\", \"height\": 480, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_480 - 480p\", \"_filename\": \"Digiteka video #3x5x55k [3x5x55k].mp4\", \"filename\": \"Digiteka video #3x5x55k [3x5x55k].mp4\", \"__write_download_archive\": false}], \"url\": \"https://mp4.ultimedia.example/480.mp4\", \"format_id\": \"mp4_480\", \"height\": 480, \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"480p\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp4_480 - 480p\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "digiteka",
+   "name": "no sources",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"T\", \"media_sources\": {\"mp4\": [\"x\"], \"hls\": {\"hls_auto\": \"notaurl\"}}}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3x5x55k\", \"formats\": [], \"subtitles\": {}, \"title\": \"T\", \"webpage_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"original_url\": \"https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k\", \"webpage_url_basename\": \"3x5x55k\", \"webpage_url_domain\": \"ultimedia.com\", \"extractor\": \"Digiteka\", \"extractor_key\": \"Digiteka\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"3x5x55k\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [3x5x55k].NA\", \"filename\": \"T [3x5x55k].NA\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "digiteka",
+   "name": "no video",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 3x5x55k: An extractor error has occurred. (caused by KeyError('video')); please report this issue"
+   ]
+  },
+  {
+   "site": "digiteka",
+   "name": "conf missing",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Digiteka] 3x5x55k: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "dlive",
    "name": "vod",
    "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
