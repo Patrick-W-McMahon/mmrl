@@ -1,0 +1,104 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "fallback title",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": 5, \"title\": \"Other\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"1:2:3\"}}, \"thumbUrl\": \"x\"}}"
+    },
+    {
+     "url": "https://vod.aph.example/3406614/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no details",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no file url",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"files\": {\"file\": {}}}}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": [
+    {
+     "url": "https://vodapi.aph.gov.au/api/search/parlview/3406614",
+     "body": "{\"videoDetails\": {\"parlViewTitle\": \"Senate Chamber\", \"title\": \"Other\", \"parlViewDescription\": \"Official Recording of Senate Proceedings\", \"files\": {\"file\": {\"url\": \"https://vod.aph.example/3406614/master.m3u8\", \"duration\": \"02:03:04:12\"}}, \"recordingFrom\": \"2022-07-26T09:30:00+10:00\", \"thumbUrl\": \"https://img.aph.example/t.jpg\"}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.aph.gov.au/News_and_Events/Watch_Read_Listen/ParlView/video/3406614",
+   "responses": []
+  }
+ ]
+}
