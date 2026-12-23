@@ -626,6 +626,12 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
         std::optional<mmrl::Url> parsed = mmrl::parse_target_url(instance->adapters, input);
         if (!parsed) throw mmrl::Error(MMRL_ERR_INVALID_ARGUMENT, "not an absolute http(s), file: or data: URL or a search");
         std::string page = parsed->str();
+        /* yt-dlp hands the extractor the URL as it was given, and webpage_url and original_url keep it:
+           "https://x.simplecast.com" gets no slash added. A URL that reads otherwise once parsed (an uppercase
+           scheme or host, say) goes on in its parsed form, as mmrl's adapters match it. */
+        const bool given_as_is = page == input ||
+            (page.size() == input.size() + 1 && page.back() == '/' && page.compare(0, input.size(), input) == 0);
+        const std::string given = given_as_is ? input : page;
         std::set<std::string> visited;
         /* After a url_transparent result: its fields, which go over what the page over there gives, and its page. */
         std::optional<mmrl::Value> overlay;
@@ -652,9 +658,8 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             match->initialize(context, page);
             /* yt-dlp's InfoExtractor.extract says it for the page a url result led to; the host says it for the first. */
             if (hop > 0) context.log(MMRL_LOG_INFO, "[" + match->name() + "] Extracting URL: " + page);
-            /* yt-dlp hands the extractor the URL as it was given ("https://x.simplecast.com", with no slash added);
-               a page a url result led to is the one that result named. */
-            std::optional<mmrl::Extraction> ext = match->extract(hop == 0 ? input : page, context);
+            /* A page a url result led to is the one that result named. */
+            std::optional<mmrl::Extraction> ext = match->extract(hop == 0 ? given : page, context);
             bool empty = !ext ||
                          (ext->type == mmrl::Extraction::Type::Video && ext->media.empty() &&
                           (generic || !instance->keep_videos_without_media)) ||
@@ -698,9 +703,8 @@ mmrl_status discover(mmrl_instance *instance, const char *target, const mmrl::Va
             mmrl::ResultOrigin origin;
             origin.adapter = match->name();
             origin.url = parsed->str();
-            /* The URL as it was given, as yt-dlp's webpage_url and original_url keep it. */
-            origin.webpage_url = hop == 0 ? input : page;
-            origin.original_url = input;
+            origin.webpage_url = hop == 0 ? given : page;
+            origin.original_url = given;
             if (overlay) {
                 /* yt-dlp's url_transparent: the result keeps its id and extractor unless the transparent result
                    cut a section, and takes every other field the transparent result gave, its page included. */

@@ -876,7 +876,7 @@ Known differences from yt-dlp:
 #### 9zq. Simplecast (done)
 
 - `adapters/simplecast.lua`, `adapters/simplecast-episode.lua` and `adapters/simplecast-podcast.lua`, following yt-dlp's simplecast.py: episodes from `api.simplecast.com/episodes/<uuid>` and `player.simplecast.com/<uuid>`, episode pages at `<show>.simplecast.com/episodes/<slug>` found through Simplecast's search, and whole shows from `<show>.simplecast.com`, whose episodes are read only as the list is read.
-- An adapter now gets the URL as it was given, and `webpage_url` and `original_url` keep it, as yt-dlp keeps `https://x.simplecast.com` with no slash added.
+- An adapter now gets the URL as it was given when only the slash after the host is missing, and `webpage_url` and `original_url` keep it, as yt-dlp keeps `https://x.simplecast.com` with no slash added.
 - A video may set `webpage_url = mmrl.null`, as yt-dlp keeps an extractor's `None`.
 - Checked by replay against yt-dlp 2026.12.12 on 22 cases. All 1169 site cases match.
 
