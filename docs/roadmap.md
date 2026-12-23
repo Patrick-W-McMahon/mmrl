@@ -1119,6 +1119,12 @@ Known differences from yt-dlp:
 - Results take a `series_id` field, as yt-dlp's do.
 - Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1610 site cases match.
 
+#### 9zzzm. Stream.cz and Televize Seznam (done)
+
+- `adapters/streamcz.lua`, following yt-dlp's streamcz.py: an episode from Seznam's GraphQL API, then its SPL playlist's TS and MP4 streams and subtitles, following a redirected playlist.
+- A media item's `duration` may be `mmrl.null`, yt-dlp's None, which clears the video's duration when that format is chosen alone.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1619 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

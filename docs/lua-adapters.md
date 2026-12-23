@@ -154,7 +154,7 @@ Each entry in `media`:
 | `asr` | integer, optional | Audio sample rate in Hz |
 | `audio_channels` | integer, optional | |
 | `filesize`, `filesize_approx` | integer, optional | Bytes, exact or estimated |
-| `duration` | number, optional | Seconds, when one format's length differs from the video's. A whole number given as an integer is written as one. |
+| `duration` | number or `mmrl.null`, optional | Seconds, when one format's length differs from the video's. A whole number given as an integer is written as one. `mmrl.null` is yt-dlp's None, which clears the video's duration when this format is chosen alone. |
 | `format_note` | string, optional | Free text such as `"720p"` or `"DASH audio"` |
 | `format` | string, optional | yt-dlp's `format`, shown as given, such as `"VBR MP3"`. Without it, MMRL writes `"<format_id> - <resolution> (<format_note>)"`. |
 | `language` | string, optional | Language tag |

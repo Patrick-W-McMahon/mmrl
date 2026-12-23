@@ -850,8 +850,12 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
         } else if (key == "ffmpeg_args" || key == "ffmpeg_args_out") {
             (key == "ffmpeg_args" ? m.ffmpeg_args : m.ffmpeg_args_out) = read_ffmpeg_args(L, p, key == "ffmpeg_args_out");
         } else if (key == "duration") {
-            m.duration = expect_number(L, p, 0, 1e12);
-            m.duration_integer = lua_isinteger(L, -1) != 0;
+            if (is_lua_null(L, -1)) {
+                m.duration_none = true;
+            } else {
+                m.duration = expect_number(L, p, 0, 1e12);
+                m.duration_integer = lua_isinteger(L, -1) != 0;
+            }
         } else if (key == "rows" || key == "columns") {
             int n = static_cast<int>(expect_integer(L, p, 1, 1000));
             (key == "rows" ? m.rows : m.columns) = n;
