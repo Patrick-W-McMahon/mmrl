@@ -1135,6 +1135,11 @@ Known differences from yt-dlp:
 - `adapters/whowatch.lua`, following yt-dlp's whowatch.py: a live broadcast's or an archive's HLS playlist, with each rendition's size and frame rate read from its address, and the API's own errors.
 - Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1642 site cases match.
 
+#### 9zzzp. href.li (done)
+
+- `adapters/hrefli.lua`, following yt-dlp's hrefli.py: the address after href.li's question mark, handed on to whatever reads it.
+- Checked by replay against yt-dlp 2026.12.12 on 3 cases. All 1645 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

@@ -1,0 +1,32 @@
+{
+ "cases": [
+  {
+   "name": "redirect",
+   "url": "https://href.li/?https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"stream_url\": \"https://hearthis.example/s.mp3\"}"
+    }
+   ]
+  },
+  {
+   "name": "redirect json",
+   "url": "https://href.li/?https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"stream_url\": \"https://hearthis.example/s.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "redirect missing",
+   "url": "https://href.li/?https://hearthis.at/moofi/dr-kreep",
+   "responses": []
+  }
+ ]
+}

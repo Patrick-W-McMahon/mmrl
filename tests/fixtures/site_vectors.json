@@ -25258,6 +25258,70 @@
    ]
   },
   {
+   "site": "hrefli",
+   "name": "redirect",
+   "url": "https://href.li/?https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"stream_url\": \"https://hearthis.example/s.mp3\"}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"150939\", \"display_id\": \"moofi - dr-kreep\", \"title\": \"Moofi - Dr. Kreep\", \"formats\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\"}], \"thumbnail\": null, \"description\": null, \"timestamp\": null, \"view_count\": null, \"genre\": null, \"original_url\": \"https://href.li/?https://hearthis.at/moofi/dr-kreep\", \"webpage_url\": \"https://hearthis.at/moofi/dr-kreep\", \"webpage_url_basename\": \"dr-kreep\", \"webpage_url_domain\": \"hearthis.at\", \"extractor\": \"HearThisAt\", \"extractor_key\": \"HearThisAt\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Moofi - Dr. Kreep\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_filename\": \"Moofi - Dr. Kreep [150939].mp3\", \"filename\": \"Moofi - Dr. Kreep [150939].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hrefli",
+   "name": "redirect json",
+   "url": "https://href.li/?https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"stream_url\": \"https://hearthis.example/s.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"150939\", \"display_id\": \"moofi - dr-kreep\", \"title\": \"Moofi - Dr. Kreep\", \"formats\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\"}], \"thumbnail\": null, \"description\": null, \"timestamp\": null, \"view_count\": null, \"genre\": null, \"original_url\": \"https://href.li/?https://hearthis.at/moofi/dr-kreep\", \"webpage_url\": \"https://hearthis.at/moofi/dr-kreep\", \"webpage_url_basename\": \"dr-kreep\", \"webpage_url_domain\": \"hearthis.at\", \"extractor\": \"HearThisAt\", \"extractor_key\": \"HearThisAt\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"Moofi - Dr. Kreep\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_filename\": \"Moofi - Dr. Kreep [150939].mp3\", \"filename\": \"Moofi - Dr. Kreep [150939].mp3\", \"__write_download_archive\": false}], \"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hrefli",
+   "name": "redirect missing",
+   "url": "https://href.li/?https://hearthis.at/moofi/dr-kreep",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [HearThisAt] moofi - dr-kreep: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "hypem",
    "name": "track",
    "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
