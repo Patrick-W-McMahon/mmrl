@@ -1,0 +1,73 @@
+{
+ "cases": [
+  {
+   "name": "feed",
+   "url": "https://gronkh.tv/feed",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{\"discovery\": [{\"episode\": 900, \"title\": \"GTV0900\"}, {\"episode\": 899}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/views",
+     "body": "{\"discovery\": [{\"episode\": 536, \"title\": \"GTV0536\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "feed print",
+   "url": "https://gronkh.tv",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{\"discovery\": [{\"episode\": 900, \"title\": \"GTV0900\"}, {\"episode\": 899}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/views",
+     "body": "{\"discovery\": [{\"episode\": 536, \"title\": \"GTV0536\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "empty",
+   "url": "https://www.gronkh.tv/",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/views",
+     "body": "{\"discovery\": null}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "views missing",
+   "url": "https://gronkh.tv/feed",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{\"discovery\": [{\"episode\": 900, \"title\": \"GTV0900\"}, {\"episode\": 899}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

@@ -23693,6 +23693,539 @@
    ]
   },
   {
+   "site": "gronkh-feed",
+   "name": "feed",
+   "url": "https://gronkh.tv/feed",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{\"discovery\": [{\"episode\": 900, \"title\": \"GTV0900\"}, {\"episode\": 899}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/views",
+     "body": "{\"discovery\": [{\"episode\": 536, \"title\": \"GTV0536\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/views"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"feed\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Gronkh\", \"id\": \"GTV0900\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/900\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/899\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"GTV0536\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/536\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://gronkh.tv/feed\", \"original_url\": \"https://gronkh.tv/feed\", \"webpage_url_basename\": \"feed\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"gronkh:feed\", \"extractor_key\": \"GronkhFeed\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh-feed",
+   "name": "feed print",
+   "url": "https://gronkh.tv",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{\"discovery\": [{\"episode\": 900, \"title\": \"GTV0900\"}, {\"episode\": 899}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/views",
+     "body": "{\"discovery\": [{\"episode\": 536, \"title\": \"GTV0536\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/views"
+    }
+   ],
+   "stdout": [
+    "https://gronkh.tv/watch/stream/900",
+    "https://gronkh.tv/watch/stream/899",
+    "https://gronkh.tv/watch/stream/536"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh-feed",
+   "name": "empty",
+   "url": "https://www.gronkh.tv/",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/views",
+     "body": "{\"discovery\": null}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/views"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"feed\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://www.gronkh.tv/\", \"original_url\": \"https://www.gronkh.tv/\", \"webpage_url_basename\": \"\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"gronkh:feed\", \"extractor_key\": \"GronkhFeed\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh-feed",
+   "name": "views missing",
+   "url": "https://gronkh.tv/feed",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent",
+     "body": "{\"discovery\": [{\"episode\": 900, \"title\": \"GTV0900\"}, {\"episode\": 899}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/recent"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/discovery/views"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"feed\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Gronkh\", \"id\": \"GTV0900\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/900\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/899\", \"__x_forwarded_for_ip\": null}, null], \"webpage_url\": \"https://gronkh.tv/feed\", \"original_url\": \"https://gronkh.tv/feed\", \"webpage_url_basename\": \"feed\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"gronkh:feed\", \"extractor_key\": \"GronkhFeed\", \"release_year\": null, \"requested_entries\": [1, 2, 3], \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: feed: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "gronkh-vods",
+   "name": "vods",
+   "url": "https://gronkh.tv/vods/streams",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"900\", \"title\": \"GTV900\"}, {\"episode\": \"899\", \"title\": \"GTV899\"}, {\"episode\": \"898\", \"title\": \"GTV898\"}, {\"episode\": \"897\", \"title\": \"GTV897\"}, {\"episode\": \"896\", \"title\": \"GTV896\"}, {\"episode\": \"895\", \"title\": \"GTV895\"}, {\"episode\": \"894\", \"title\": \"GTV894\"}, {\"episode\": \"893\", \"title\": \"GTV893\"}, {\"episode\": \"892\", \"title\": \"GTV892\"}, {\"episode\": \"891\", \"title\": \"GTV891\"}, {\"episode\": \"890\", \"title\": \"GTV890\"}, {\"episode\": \"889\", \"title\": \"GTV889\"}, {\"episode\": \"888\", \"title\": \"GTV888\"}, {\"episode\": \"887\", \"title\": \"GTV887\"}, {\"episode\": \"886\", \"title\": \"GTV886\"}, {\"episode\": \"885\", \"title\": \"GTV885\"}, {\"episode\": \"884\", \"title\": \"GTV884\"}, {\"episode\": \"883\", \"title\": \"GTV883\"}, {\"episode\": \"882\", \"title\": \"GTV882\"}, {\"episode\": \"881\", \"title\": \"GTV881\"}, {\"episode\": \"880\", \"title\": \"GTV880\"}, {\"episode\": \"879\", \"title\": \"GTV879\"}, {\"episode\": \"878\", \"title\": \"GTV878\"}, {\"episode\": \"877\", \"title\": \"GTV877\"}, {\"episode\": \"876\", \"title\": \"GTV876\"}]}}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"1\"}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"vods\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Gronkh\", \"id\": \"900\", \"title\": \"GTV900\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/900\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"899\", \"title\": \"GTV899\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/899\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"898\", \"title\": \"GTV898\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/898\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"897\", \"title\": \"GTV897\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/897\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"896\", \"title\": \"GTV896\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/896\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"895\", \"title\": \"GTV895\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/895\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"894\", \"title\": \"GTV894\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/894\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"893\", \"title\": \"GTV893\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/893\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"892\", \"title\": \"GTV892\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/892\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"891\", \"title\": \"GTV891\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/891\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"890\", \"title\": \"GTV890\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/890\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"889\", \"title\": \"GTV889\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/889\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"888\", \"title\": \"GTV888\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/888\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"887\", \"title\": \"GTV887\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/887\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"886\", \"title\": \"GTV886\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/886\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"885\", \"title\": \"GTV885\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/885\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"884\", \"title\": \"GTV884\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/884\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"883\", \"title\": \"GTV883\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/883\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"882\", \"title\": \"GTV882\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/882\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"881\", \"title\": \"GTV881\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/881\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"880\", \"title\": \"GTV880\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/880\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"879\", \"title\": \"GTV879\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/879\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"878\", \"title\": \"GTV878\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/878\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"877\", \"title\": \"GTV877\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/877\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"876\", \"title\": \"GTV876\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/876\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"1\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/1\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://gronkh.tv/vods/streams\", \"original_url\": \"https://gronkh.tv/vods/streams\", \"webpage_url_basename\": \"streams\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"gronkh:vods\", \"extractor_key\": \"GronkhVods\", \"release_year\": null, \"playlist_count\": 26, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh-vods",
+   "name": "vods print",
+   "url": "https://gronkh.tv/vods/streams/",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"5\", \"title\": \"T\"}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25"
+    }
+   ],
+   "stdout": [
+    "https://gronkh.tv/watch/stream/5"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh-vods",
+   "name": "vods end",
+   "url": "https://www.gronkh.tv/vods/streams",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"900\", \"title\": \"GTV900\"}, {\"episode\": \"899\", \"title\": \"GTV899\"}, {\"episode\": \"898\", \"title\": \"GTV898\"}, {\"episode\": \"897\", \"title\": \"GTV897\"}, {\"episode\": \"896\", \"title\": \"GTV896\"}, {\"episode\": \"895\", \"title\": \"GTV895\"}, {\"episode\": \"894\", \"title\": \"GTV894\"}, {\"episode\": \"893\", \"title\": \"GTV893\"}, {\"episode\": \"892\", \"title\": \"GTV892\"}, {\"episode\": \"891\", \"title\": \"GTV891\"}, {\"episode\": \"890\", \"title\": \"GTV890\"}, {\"episode\": \"889\", \"title\": \"GTV889\"}, {\"episode\": \"888\", \"title\": \"GTV888\"}, {\"episode\": \"887\", \"title\": \"GTV887\"}, {\"episode\": \"886\", \"title\": \"GTV886\"}, {\"episode\": \"885\", \"title\": \"GTV885\"}, {\"episode\": \"884\", \"title\": \"GTV884\"}, {\"episode\": \"883\", \"title\": \"GTV883\"}, {\"episode\": \"882\", \"title\": \"GTV882\"}, {\"episode\": \"881\", \"title\": \"GTV881\"}, {\"episode\": \"880\", \"title\": \"GTV880\"}, {\"episode\": \"879\", \"title\": \"GTV879\"}, {\"episode\": \"878\", \"title\": \"GTV878\"}, {\"episode\": \"877\", \"title\": \"GTV877\"}, {\"episode\": \"876\", \"title\": \"GTV876\"}]}}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"vods\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Gronkh\", \"id\": \"900\", \"title\": \"GTV900\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/900\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"899\", \"title\": \"GTV899\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/899\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"898\", \"title\": \"GTV898\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/898\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"897\", \"title\": \"GTV897\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/897\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"896\", \"title\": \"GTV896\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/896\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"895\", \"title\": \"GTV895\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/895\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"894\", \"title\": \"GTV894\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/894\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"893\", \"title\": \"GTV893\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/893\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"892\", \"title\": \"GTV892\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/892\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"891\", \"title\": \"GTV891\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/891\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"890\", \"title\": \"GTV890\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/890\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"889\", \"title\": \"GTV889\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/889\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"888\", \"title\": \"GTV888\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/888\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"887\", \"title\": \"GTV887\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/887\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"886\", \"title\": \"GTV886\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/886\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"885\", \"title\": \"GTV885\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/885\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"884\", \"title\": \"GTV884\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/884\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"883\", \"title\": \"GTV883\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/883\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"882\", \"title\": \"GTV882\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/882\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"881\", \"title\": \"GTV881\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/881\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"880\", \"title\": \"GTV880\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/880\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"879\", \"title\": \"GTV879\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/879\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"878\", \"title\": \"GTV878\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/878\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"877\", \"title\": \"GTV877\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/877\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"876\", \"title\": \"GTV876\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/876\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.gronkh.tv/vods/streams\", \"original_url\": \"https://www.gronkh.tv/vods/streams\", \"webpage_url_basename\": \"streams\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"gronkh:vods\", \"extractor_key\": \"GronkhVods\", \"release_year\": null, \"playlist_count\": 25, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh-vods",
+   "name": "vods page missing",
+   "url": "https://gronkh.tv/vods/streams",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"900\", \"title\": \"GTV900\"}, {\"episode\": \"899\", \"title\": \"GTV899\"}, {\"episode\": \"898\", \"title\": \"GTV898\"}, {\"episode\": \"897\", \"title\": \"GTV897\"}, {\"episode\": \"896\", \"title\": \"GTV896\"}, {\"episode\": \"895\", \"title\": \"GTV895\"}, {\"episode\": \"894\", \"title\": \"GTV894\"}, {\"episode\": \"893\", \"title\": \"GTV893\"}, {\"episode\": \"892\", \"title\": \"GTV892\"}, {\"episode\": \"891\", \"title\": \"GTV891\"}, {\"episode\": \"890\", \"title\": \"GTV890\"}, {\"episode\": \"889\", \"title\": \"GTV889\"}, {\"episode\": \"888\", \"title\": \"GTV888\"}, {\"episode\": \"887\", \"title\": \"GTV887\"}, {\"episode\": \"886\", \"title\": \"GTV886\"}, {\"episode\": \"885\", \"title\": \"GTV885\"}, {\"episode\": \"884\", \"title\": \"GTV884\"}, {\"episode\": \"883\", \"title\": \"GTV883\"}, {\"episode\": \"882\", \"title\": \"GTV882\"}, {\"episode\": \"881\", \"title\": \"GTV881\"}, {\"episode\": \"880\", \"title\": \"GTV880\"}, {\"episode\": \"879\", \"title\": \"GTV879\"}, {\"episode\": \"878\", \"title\": \"GTV878\"}, {\"episode\": \"877\", \"title\": \"GTV877\"}, {\"episode\": \"876\", \"title\": \"GTV876\"}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"vods\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Gronkh\", \"id\": \"900\", \"title\": \"GTV900\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/900\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"899\", \"title\": \"GTV899\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/899\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"898\", \"title\": \"GTV898\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/898\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"897\", \"title\": \"GTV897\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/897\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"896\", \"title\": \"GTV896\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/896\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"895\", \"title\": \"GTV895\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/895\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"894\", \"title\": \"GTV894\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/894\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"893\", \"title\": \"GTV893\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/893\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"892\", \"title\": \"GTV892\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/892\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"891\", \"title\": \"GTV891\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/891\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"890\", \"title\": \"GTV890\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/890\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"889\", \"title\": \"GTV889\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/889\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"888\", \"title\": \"GTV888\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/888\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"887\", \"title\": \"GTV887\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/887\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"886\", \"title\": \"GTV886\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/886\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"885\", \"title\": \"GTV885\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/885\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"884\", \"title\": \"GTV884\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/884\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"883\", \"title\": \"GTV883\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/883\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"882\", \"title\": \"GTV882\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/882\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"881\", \"title\": \"GTV881\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/881\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"880\", \"title\": \"GTV880\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/880\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"879\", \"title\": \"GTV879\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/879\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"878\", \"title\": \"GTV878\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/878\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"877\", \"title\": \"GTV877\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/877\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Gronkh\", \"id\": \"876\", \"title\": \"GTV876\", \"_type\": \"url\", \"url\": \"https://gronkh.tv/watch/stream/876\", \"__x_forwarded_for_ip\": null}, null], \"webpage_url\": \"https://gronkh.tv/vods/streams\", \"original_url\": \"https://gronkh.tv/vods/streams\", \"webpage_url_basename\": \"streams\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"gronkh:vods\", \"extractor_key\": \"GronkhVods\", \"release_year\": null, \"requested_entries\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], \"playlist_count\": 25, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: vods: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "gronkh-vods",
+   "name": "vods missing",
+   "url": "https://gronkh.tv/vods/streams",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: vods: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "gronkh",
+   "name": "stream",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"536\", \"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"view_count\": 19000, \"thumbnail\": \"https://gronkh.example/p.jpg\", \"upload_date\": \"20211001\", \"formats\": [{\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/low.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"6000\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\"}], \"subtitles\": {\"en\": [{\"url\": \"https://gronkh.example/s.vtt\", \"ext\": \"vtt\"}]}, \"duration\": 23231.0, \"chapters\": [{\"title\": \"Intro\", \"start_time\": 0.0, \"end_time\": 600.0}, {\"title\": \"Spiel\", \"start_time\": 600.0, \"end_time\": 9000.0}, {\"start_time\": 9000.0, \"end_time\": 23231.0, \"title\": \"<Untitled Chapter 3>\"}], \"webpage_url\": \"https://gronkh.tv/watch/stream/536\", \"original_url\": \"https://gronkh.tv/watch/stream/536\", \"webpage_url_basename\": \"536\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"Gronkh\", \"extractor_key\": \"Gronkh\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://gronkh.example/p.jpg\", \"id\": \"0\"}], \"display_id\": \"536\", \"fulltitle\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"duration_string\": \"6:27:11\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"6000\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\", \"_filename\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD [536].mp4\", \"filename\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD [536].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh",
+   "name": "stream json",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"536\", \"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"view_count\": 19000, \"thumbnail\": \"https://gronkh.example/p.jpg\", \"upload_date\": \"20211001\", \"formats\": [{\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/low.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"6000\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\"}], \"subtitles\": {\"en\": [{\"url\": \"https://gronkh.example/s.vtt\", \"ext\": \"vtt\"}]}, \"duration\": 23231.0, \"chapters\": [{\"title\": \"Intro\", \"start_time\": 0.0, \"end_time\": 600.0}, {\"title\": \"Spiel\", \"start_time\": 600.0, \"end_time\": 9000.0}, {\"start_time\": 9000.0, \"end_time\": 23231.0, \"title\": \"<Untitled Chapter 3>\"}], \"webpage_url\": \"https://gronkh.tv/watch/stream/536\", \"original_url\": \"https://gronkh.tv/watch/stream/536\", \"webpage_url_basename\": \"536\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"Gronkh\", \"extractor_key\": \"Gronkh\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://gronkh.example/p.jpg\", \"id\": \"0\"}], \"display_id\": \"536\", \"fulltitle\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"duration_string\": \"6:27:11\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"6000\", \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\", \"_filename\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD [536].mp4\", \"filename\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD [536].mp4\", \"__write_download_archive\": false}], \"format_id\": \"6000\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh",
+   "name": "stream formats",
+   "url": "https://gronkh.tv/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Gronkh] Extracting URL: https://gronkh.tv/stream/536",
+    "[Gronkh] 536: Downloading JSON metadata",
+    "[Gronkh] 536: Downloading JSON metadata",
+    "[Gronkh] 536: Downloading m3u8 information",
+    "[info] Available formats for 536:",
+    "ID   EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC  ACODEC",
+    "-------------------------------------------------------------",
+    "800  mp4 640x360    | ~ 2.16GiB  800k m3u8  | unknown unknown",
+    "6000 mp4 1920x1080  | ~16.23GiB 6000k m3u8  | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "gronkh",
+   "name": "bare",
+   "url": "https://www.gronkh.tv/streams/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"536\", \"title\": \"Gronkh video #536\", \"view_count\": null, \"thumbnail\": null, \"upload_date\": null, \"formats\": [{\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/low.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"6000\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\"}], \"subtitles\": {}, \"chapters\": null, \"webpage_url\": \"https://www.gronkh.tv/streams/536\", \"original_url\": \"https://www.gronkh.tv/streams/536\", \"webpage_url_basename\": \"536\", \"webpage_url_domain\": \"gronkh.tv\", \"extractor\": \"Gronkh\", \"extractor_key\": \"Gronkh\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"536\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"6000\", \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\", \"_filename\": \"Gronkh video #536 [536].mp4\", \"filename\": \"Gronkh video #536 [536].mp4\", \"__write_download_archive\": false}], \"format_id\": \"6000\", \"format_index\": null, \"url\": \"https://01.cdn.vod.farm/transcode/abc/high.m3u8\", \"manifest_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\", \"tbr\": 6000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"6000 - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "gronkh",
+   "name": "no playlist url",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 536: An extractor error has occurred. (caused by KeyError('playlist_url')); please report this issue"
+   ]
+  },
+  {
+   "site": "gronkh",
+   "name": "m3u8 missing",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536"
+    },
+    {
+     "method": "GET",
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Gronkh] 536: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "gronkh",
+   "name": "info missing",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Gronkh] 536: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "hitrecord",
    "name": "record",
    "url": "https://hitrecord.org/records/2954362",

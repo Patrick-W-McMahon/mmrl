@@ -1088,6 +1088,11 @@ Known differences from yt-dlp:
 - `adapters/crowdbunker.lua` and `adapters/crowdbunker-channel.lua`, following yt-dlp's crowdbunker.py: videos with their DASH and HLS streams and captions from the divulg.org API, and channels as playlists read page by page.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1539 site cases match.
 
+#### 9zzzg. Gronkh.tv (done)
+
+- `adapters/gronkh.lua`, `adapters/gronkh-feed.lua` and `adapters/gronkh-vods.lua`, following yt-dlp's gronkh.py: streams with their HLS playlist, subtitles and chapters, the feed of recent and most-viewed streams, and the stream archive read 25 to a page.
+- Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 1555 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
