@@ -1666,6 +1666,196 @@
    ]
   },
   {
+   "site": "arnes",
+   "name": "video",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{\"data\": {\"title\": \"Linearna neodvisnost, definicija\", \"description\": \"Linearna neodvisnost, definicija\", \"license\": \"PRIVATE\", \"author\": \"Polona Oblak\", \"creationTime\": \"2020-07-22T20:15:30.000Z\", \"channel\": {\"name\": \"Polona Oblak\", \"url\": \"q6pc04hw24cj\"}, \"duration\": 596111, \"views\": \"72\", \"hashtags\": [\"linearna_algebra\"], \"thumbnailUrl\": \"/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"media\": [{\"url\": \"/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format\": \"FORMAT_1080P\", \"formatTranslation\": \"1080p\", \"width\": 1920, \"height\": \"1080\"}, {\"url\": \"/api/public/video/a1qrWTOQfVoU/media/480p.mp4\", \"format\": \"SD\", \"width\": 854, \"height\": 480}, {\"format\": \"FORMAT_NONE\"}]}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"a1qrWTOQfVoU\", \"title\": \"Linearna neodvisnost, definicija\", \"formats\": [{\"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/480p.mp4\", \"format_id\": \"SD\", \"format_note\": null, \"width\": 854, \"height\": 480, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"854x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SD - 854x480\"}, {\"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format_id\": \"1080P\", \"format_note\": \"1080p\", \"width\": 1920, \"height\": 1080, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080P - 1920x1080 (1080p)\"}], \"thumbnail\": \"https://video.arnes.si/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"description\": \"Linearna neodvisnost, definicija\", \"license\": \"PRIVATE\", \"creator\": \"Polona Oblak\", \"timestamp\": 1595448930, \"channel\": \"Polona Oblak\", \"channel_id\": \"q6pc04hw24cj\", \"channel_url\": \"https://video.arnes.si/?channel=q6pc04hw24cj\", \"duration\": 596.111, \"view_count\": 72, \"tags\": [\"linearna_algebra\"], \"start_time\": 10, \"webpage_url\": \"https://video.arnes.si/watch/a1qrWTOQfVoU?t=10\", \"original_url\": \"https://video.arnes.si/watch/a1qrWTOQfVoU?t=10\", \"webpage_url_basename\": \"a1qrWTOQfVoU\", \"webpage_url_domain\": \"video.arnes.si\", \"extractor\": \"video.arnes.si\", \"extractor_key\": \"Arnes\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://video.arnes.si/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"id\": \"0\"}], \"display_id\": \"a1qrWTOQfVoU\", \"fulltitle\": \"Linearna neodvisnost, definicija\", \"duration_string\": \"9:56\", \"upload_date\": \"20200722\", \"release_year\": null, \"creators\": [\"Polona Oblak\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format_id\": \"1080P\", \"format_note\": \"1080p\", \"width\": 1920, \"height\": 1080, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080P - 1920x1080 (1080p)\", \"_filename\": \"Linearna neodvisnost, definicija [a1qrWTOQfVoU].mp4\", \"filename\": \"Linearna neodvisnost, definicija [a1qrWTOQfVoU].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "arnes",
+   "name": "video json",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{\"data\": {\"title\": \"Linearna neodvisnost, definicija\", \"description\": \"Linearna neodvisnost, definicija\", \"license\": \"PRIVATE\", \"author\": \"Polona Oblak\", \"creationTime\": \"2020-07-22T20:15:30.000Z\", \"channel\": {\"name\": \"Polona Oblak\", \"url\": \"q6pc04hw24cj\"}, \"duration\": 596111, \"views\": \"72\", \"hashtags\": [\"linearna_algebra\"], \"thumbnailUrl\": \"/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"media\": [{\"url\": \"/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format\": \"FORMAT_1080P\", \"formatTranslation\": \"1080p\", \"width\": 1920, \"height\": \"1080\"}, {\"url\": \"/api/public/video/a1qrWTOQfVoU/media/480p.mp4\", \"format\": \"SD\", \"width\": 854, \"height\": 480}, {\"format\": \"FORMAT_NONE\"}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"a1qrWTOQfVoU\", \"title\": \"Linearna neodvisnost, definicija\", \"formats\": [{\"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/480p.mp4\", \"format_id\": \"SD\", \"format_note\": null, \"width\": 854, \"height\": 480, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"854x480\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"SD - 854x480\"}, {\"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format_id\": \"1080P\", \"format_note\": \"1080p\", \"width\": 1920, \"height\": 1080, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080P - 1920x1080 (1080p)\"}], \"thumbnail\": \"https://video.arnes.si/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"description\": \"Linearna neodvisnost, definicija\", \"license\": \"PRIVATE\", \"creator\": \"Polona Oblak\", \"timestamp\": 1595448930, \"channel\": \"Polona Oblak\", \"channel_id\": \"q6pc04hw24cj\", \"channel_url\": \"https://video.arnes.si/?channel=q6pc04hw24cj\", \"duration\": 596.111, \"view_count\": 72, \"tags\": [\"linearna_algebra\"], \"start_time\": 10, \"webpage_url\": \"https://video.arnes.si/watch/a1qrWTOQfVoU?t=10\", \"original_url\": \"https://video.arnes.si/watch/a1qrWTOQfVoU?t=10\", \"webpage_url_basename\": \"a1qrWTOQfVoU\", \"webpage_url_domain\": \"video.arnes.si\", \"extractor\": \"video.arnes.si\", \"extractor_key\": \"Arnes\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://video.arnes.si/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"id\": \"0\"}], \"display_id\": \"a1qrWTOQfVoU\", \"fulltitle\": \"Linearna neodvisnost, definicija\", \"duration_string\": \"9:56\", \"upload_date\": \"20200722\", \"release_year\": null, \"creators\": [\"Polona Oblak\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format_id\": \"1080P\", \"format_note\": \"1080p\", \"width\": 1920, \"height\": 1080, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080P - 1920x1080 (1080p)\", \"_filename\": \"Linearna neodvisnost, definicija [a1qrWTOQfVoU].mp4\", \"filename\": \"Linearna neodvisnost, definicija [a1qrWTOQfVoU].mp4\", \"__write_download_archive\": false}], \"url\": \"https://video.arnes.si/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format_id\": \"1080P\", \"format_note\": \"1080p\", \"width\": 1920, \"height\": 1080, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1080P - 1920x1080 (1080p)\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "arnes",
+   "name": "video formats",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{\"data\": {\"title\": \"Linearna neodvisnost, definicija\", \"description\": \"Linearna neodvisnost, definicija\", \"license\": \"PRIVATE\", \"author\": \"Polona Oblak\", \"creationTime\": \"2020-07-22T20:15:30.000Z\", \"channel\": {\"name\": \"Polona Oblak\", \"url\": \"q6pc04hw24cj\"}, \"duration\": 596111, \"views\": \"72\", \"hashtags\": [\"linearna_algebra\"], \"thumbnailUrl\": \"/attachments/video/a1qrWTOQfVoU/thumbnail.jpg\", \"media\": [{\"url\": \"/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format\": \"FORMAT_1080P\", \"formatTranslation\": \"1080p\", \"width\": 1920, \"height\": \"1080\"}, {\"url\": \"/api/public/video/a1qrWTOQfVoU/media/480p.mp4\", \"format\": \"SD\", \"width\": 854, \"height\": 480}, {\"format\": \"FORMAT_NONE\"}]}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [
+    "[video.arnes.si] Extracting URL: https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+    "[video.arnes.si] a1qrWTOQfVoU: Downloading JSON metadata",
+    "[info] Available formats for a1qrWTOQfVoU:",
+    "ID    EXT RESOLUTION | PROTO | VCODEC  ACODEC  MORE INFO",
+    "--------------------------------------------------------",
+    "SD    mp4 854x480    | https | unknown unknown",
+    "1080P mp4 1920x1080  | https | unknown unknown 1080p"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "arnes",
+   "name": "embed bare",
+   "url": "https://video.arnes.si/embed/a1qrWTOQfVoU",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{\"data\": {\"title\": \"T\", \"thumbnailUrl\": \"/t.jpg\", \"channel\": null, \"media\": null}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"a1qrWTOQfVoU\", \"title\": \"T\", \"formats\": [], \"thumbnail\": \"https://video.arnes.si/t.jpg\", \"description\": null, \"license\": null, \"creator\": null, \"timestamp\": null, \"channel\": null, \"channel_id\": null, \"channel_url\": \"\", \"view_count\": null, \"tags\": null, \"start_time\": null, \"webpage_url\": \"https://video.arnes.si/embed/a1qrWTOQfVoU\", \"original_url\": \"https://video.arnes.si/embed/a1qrWTOQfVoU\", \"webpage_url_basename\": \"a1qrWTOQfVoU\", \"webpage_url_domain\": \"video.arnes.si\", \"extractor\": \"video.arnes.si\", \"extractor_key\": \"Arnes\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://video.arnes.si/t.jpg\", \"id\": \"0\"}], \"display_id\": \"a1qrWTOQfVoU\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [a1qrWTOQfVoU].NA\", \"filename\": \"T [a1qrWTOQfVoU].NA\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "arnes",
+   "name": "no thumbnail",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{\"data\": {\"title\": \"T\", \"media\": [{\"url\": \"/api/public/video/a1qrWTOQfVoU/media/1080p.mp4\", \"format\": \"FORMAT_1080P\", \"formatTranslation\": \"1080p\", \"width\": 1920, \"height\": \"1080\"}, {\"url\": \"/api/public/video/a1qrWTOQfVoU/media/480p.mp4\", \"format\": \"SD\", \"width\": 854, \"height\": 480}, {\"format\": \"FORMAT_NONE\"}]}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: can only concatenate str (not \"NoneType\") to str"
+   ]
+  },
+  {
+   "site": "arnes",
+   "name": "no title",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{\"data\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: a1qrWTOQfVoU: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "arnes",
+   "name": "no data",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [
+    {
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: a1qrWTOQfVoU: An extractor error has occurred. (caused by KeyError('data')); please report this issue"
+   ]
+  },
+  {
+   "site": "arnes",
+   "name": "api missing",
+   "url": "https://video.arnes.si/watch/a1qrWTOQfVoU?t=10",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://video.arnes.si/api/public/video/a1qrWTOQfVoU"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [video.arnes.si] a1qrWTOQfVoU: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "audioboom",
    "name": "post",
    "url": "https://audioboom.com/posts/7398103-asim-chaudhry",
