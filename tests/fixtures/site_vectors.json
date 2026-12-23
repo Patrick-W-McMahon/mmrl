@@ -3222,6 +3222,1012 @@
    ]
   },
   {
+   "site": "audius-artist",
+   "name": "artist",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "body": "{\"data\": [{\"id\": \"U1\", \"bio\": \"Bio\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami/tracks",
+     "body": "{\"data\": [{\"id\": \"a\"}, {\"id\": \"b\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami/tracks"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"U1\", \"title\": \"kami\", \"description\": \"Bio\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"AudiusTrack\", \"id\": \"a\", \"_type\": \"url\", \"url\": \"audius:a\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"AudiusTrack\", \"id\": \"b\", \"_type\": \"url\", \"url\": \"audius:b\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://audius.co/kami\", \"original_url\": \"https://audius.co/kami\", \"webpage_url_basename\": \"kami\", \"webpage_url_domain\": \"audius.co\", \"extractor\": \"audius:artist\", \"extractor_key\": \"AudiusProfile\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius-artist",
+   "name": "artist message",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "body": "{\"message\": \"no user\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:artist] kami: Could not download profile info; API error: no user; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-artist",
+   "name": "artist unexpected",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "body": "{\"a\": 1, \"b\": 2}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:artist] kami: Could not download profile info; Unexpected API response; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-artist",
+   "name": "artist 500",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "status": 500,
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:artist] kami: Could not download profile info; kami: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>); please report this issue"
+   ]
+  },
+  {
+   "site": "audius-playlist",
+   "name": "playlist",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": [{\"id\": \"a\"}, {\"id\": \"b\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"PL1\", \"title\": \"Mix\", \"description\": \"d\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"AudiusTrack\", \"id\": \"a\", \"_type\": \"url\", \"url\": \"audius:a\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"AudiusTrack\", \"id\": \"b\", \"_type\": \"url\", \"url\": \"audius:b\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://audius.co/kami/playlist/mix-123\", \"original_url\": \"https://audius.co/kami/playlist/mix-123\", \"webpage_url_basename\": \"mix-123\", \"webpage_url_domain\": \"audius.co\", \"extractor\": \"audius:playlist\", \"extractor_key\": \"AudiusPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius-playlist",
+   "name": "album print",
+   "url": "https://audius.co/kami/album/al-1",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/album/al-1",
+     "body": "{\"data\": [{\"id\": 7}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/7/tracks",
+     "body": "{\"data\": [{\"id\": \"a\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url",
+    "--print",
+    "playlist_title"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/album/al-1"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/playlists/7/tracks"
+    }
+   ],
+   "stdout": [
+    "audius:a",
+    "al-1"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius-playlist",
+   "name": "two",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}, {\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:playlist] Unexpected API response; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-playlist",
+   "name": "no id",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"x\": 1}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:playlist] Unable to get playlist ID; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-playlist",
+   "name": "track not dict",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": [\"a\"]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:playlist] Unexpected API response; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-playlist",
+   "name": "track no id",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": [{\"id\": \"\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:playlist] Unable to get track ID from playlist; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-playlist",
+   "name": "tracks dict",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": {\"a\": 1}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "ERROR: [audius:playlist] Unexpected API response; please report this issue"
+   ]
+  },
+  {
+   "site": "audius-track",
+   "name": "id",
+   "url": "audius:xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/tracks/xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/tracks/xd8gY"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"xd8gY\", \"title\": \"Tensei\", \"url\": \"https://dn1.audius.example/v1/tracks/xd8gY/stream\", \"ext\": \"mp3\", \"description\": \"A track\", \"duration\": 245, \"track\": \"Tensei\", \"artist\": \"Kami\", \"genre\": \"Electronic\", \"thumbnails\": [{\"url\": \"https://img/b.jpg\", \"id\": \"0\"}, {\"url\": \"https://img/150.jpg\", \"preference\": 150, \"id\": \"1\"}, {\"url\": \"https://img/480.jpg\", \"preference\": 480, \"id\": \"2\"}], \"view_count\": 10, \"like_count\": 2, \"repost_count\": 1, \"webpage_url\": \"audius:xd8gY\", \"original_url\": \"audius:xd8gY\", \"webpage_url_basename\": \"xd8gY\", \"webpage_url_domain\": null, \"extractor\": \"audius:track\", \"extractor_key\": \"AudiusTrack\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img/480.jpg\", \"display_id\": \"xd8gY\", \"fulltitle\": \"Tensei\", \"duration_string\": \"4:05\", \"release_year\": null, \"artists\": [\"Kami\"], \"genres\": [\"Electronic\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Tensei [xd8gY].mp3\", \"filename\": \"Tensei [xd8gY].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius-track",
+   "name": "api link",
+   "url": "audius:https://discoveryprovider.audius.co/v1/tracks/xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/tracks/xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": null, \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/tracks/xd8gY"
+    }
+   ],
+   "stdout": [
+    "audius-track video #xd8gY",
+    "xd8gY"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "audius-track",
+   "name": "404",
+   "url": "audius:abc",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/tracks/abc",
+     "status": 404,
+     "body": "{\"message\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/tracks/abc"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [audius:track] abc: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "track",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"xd8gY\", \"title\": \"Tensei\", \"url\": \"https://dn1.audius.example/v1/tracks/xd8gY/stream\", \"ext\": \"mp3\", \"description\": \"A track\", \"duration\": 245, \"track\": \"Tensei\", \"artist\": \"Kami\", \"genre\": \"Electronic\", \"thumbnails\": [{\"url\": \"https://img/b.jpg\", \"id\": \"0\"}, {\"url\": \"https://img/150.jpg\", \"preference\": 150, \"id\": \"1\"}, {\"url\": \"https://img/480.jpg\", \"preference\": 480, \"id\": \"2\"}], \"view_count\": 10, \"like_count\": 2, \"repost_count\": 1, \"webpage_url\": \"https://audius.co/kami/tensei-xd8gY\", \"original_url\": \"https://audius.co/kami/tensei-xd8gY\", \"webpage_url_basename\": \"tensei-xd8gY\", \"webpage_url_domain\": \"audius.co\", \"extractor\": \"Audius\", \"extractor_key\": \"Audius\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img/480.jpg\", \"display_id\": \"xd8gY\", \"fulltitle\": \"Tensei\", \"duration_string\": \"4:05\", \"release_year\": null, \"artists\": [\"Kami\"], \"genres\": [\"Electronic\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"video_ext\": \"mp3\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Tensei [xd8gY].mp3\", \"filename\": \"Tensei [xd8gY].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius",
+   "name": "track print",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "artist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [
+    "Tensei",
+    "Kami",
+    "https://dn1.audius.example/v1/tracks/xd8gY/stream"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius",
+   "name": "no title key",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"a1\"}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [
+    "tensei-xd8gY"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius",
+   "name": "null title",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"a1\", \"title\": null}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [
+    "a1"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "slash title",
+   "url": "https://audius.co/kami/foo/bar-1",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/foo%5Cbar-1",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/foo%5Cbar-1"
+    }
+   ],
+   "stdout": [
+    "xd8gY"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "audius",
+   "name": "encoded",
+   "url": "https://audius.co/kami/t%D0%B5st-1",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tеst-1",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/t%D0%B5st-1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] An error occurred while receiving data. Try again"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "api message",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "status": 404,
+     "body": "{\"message\": \"not found\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] API error: not found"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "unexpected",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"other\": 1, \"x\": 2}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] Unexpected API response; please report this issue"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "not dict",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": [\"a\"]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] Unexpected API response; please report this issue"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "no id",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"title\": \"T\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] Unable to get ID of the track; please report this issue"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "html",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "<html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] An error occurred while receiving data. Try again"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "hosts not list",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] Unable to get available API hosts; please report this issue"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "hosts message",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"message\": \"down\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] API error: down"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "hosts fail",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "status": 500,
+     "body": ""
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] Unable to request available API hosts: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
+   "site": "audius",
+   "name": "resolve 500",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "status": 500,
+     "body": ""
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.audius.co/"
+    },
+    {
+     "method": "GET",
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Audius] tensei-xd8gY: Unable to download JSON metadata: HTTP Error 500: Internal Server Error (caused by <HTTPError 500: Internal Server Error>)"
+   ]
+  },
+  {
    "site": "bandcamp",
    "name": "track",
    "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",

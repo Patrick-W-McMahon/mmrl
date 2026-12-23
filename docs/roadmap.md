@@ -1155,6 +1155,11 @@ Known differences from yt-dlp:
 - `adapters/threespeak.lua` and `adapters/threespeak-user.lua`, following yt-dlp's threespeak.py: a video's HLS playlists from the page and from IPFS and its original file, read from the page's twice-escaped JSON, and a channel's videos.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1683 site cases match.
 
+#### 9zzzt. Audius (done)
+
+- `adapters/audius.lua`, `adapters/audius-track.lua`, `adapters/audius-playlist.lua` and `adapters/audius-artist.lua`, following yt-dlp's audius.py: one of the API hosts that api.audius.co lists, then a track's stream, or an album's, playlist's or artist's tracks as `audius:` links, with the API's own errors.
+- Checked by replay against yt-dlp 2026.12.12 on 29 cases. All 1712 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

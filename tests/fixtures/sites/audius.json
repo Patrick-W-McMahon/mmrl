@@ -1,0 +1,232 @@
+{
+ "cases": [
+  {
+   "name": "track",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "track print",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "artist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "no title key",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"a1\"}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "null title",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"id\": \"a1\", \"title\": null}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "slash title",
+   "url": "https://audius.co/kami/foo/bar-1",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/foo%5Cbar-1",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "encoded",
+   "url": "https://audius.co/kami/t%D0%B5st-1",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tеst-1",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "api message",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "status": 404,
+     "body": "{\"message\": \"not found\"}"
+    }
+   ]
+  },
+  {
+   "name": "unexpected",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"other\": 1, \"x\": 2}"
+    }
+   ]
+  },
+  {
+   "name": "not dict",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": [\"a\"]}"
+    }
+   ]
+  },
+  {
+   "name": "no id",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "{\"data\": {\"title\": \"T\"}}"
+    }
+   ]
+  },
+  {
+   "name": "html",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "body": "<html>"
+    }
+   ]
+  },
+  {
+   "name": "hosts not list",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "name": "hosts message",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"message\": \"down\"}"
+    }
+   ]
+  },
+  {
+   "name": "hosts fail",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "status": 500,
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "resolve 500",
+   "url": "https://audius.co/kami/tensei-xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/tensei-xd8gY",
+     "status": 500,
+     "body": ""
+    }
+   ]
+  }
+ ]
+}
