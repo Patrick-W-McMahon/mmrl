@@ -1043,6 +1043,11 @@ Known differences from yt-dlp:
 - `adapters/zhihu.lua`, following yt-dlp's zhihu.py: videos at `www.zhihu.com/zvideo/<id>`, with the files and details from Zhihu's API.
 - Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1442 site cases match.
 
+#### 9zzx. Truth Social (done)
+
+- `adapters/truth.lua`, following yt-dlp's truth.py: a post's first attachment and its details from Truth Social's status API. yt-dlp asks to impersonate a browser here; mmrl gives the same warning and sends the request as usual.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1450 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
