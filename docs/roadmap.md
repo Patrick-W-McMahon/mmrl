@@ -1013,6 +1013,11 @@ Known differences from yt-dlp:
 - `webpage_url_basename` now leaves out a `;params` part at the end of an http(s) path, as Python's `urlparse` does, so this page's is `film`.
 - Checked by replay against yt-dlp 2026.12.12 on 10 cases. All 1395 site cases match.
 
+#### 9zzr. Premiership Rugby (done)
+
+- `adapters/premiershiprugby.lua`, following yt-dlp's premiershiprugby.py: videos at `www.premiershiprugby.com/watch/<slug>`, from InCrowd Sports' article API and the video's HLS playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1404 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

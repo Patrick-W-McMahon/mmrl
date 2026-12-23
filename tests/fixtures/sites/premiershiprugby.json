@@ -1,0 +1,118 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"title\": \"FULL MATCH: Harlequins v Newcastle Falcons\", \"content\": {\"videoLink\": \"https://hls.prl.example/0_mbkb7ldt/master.m3u8\", \"sourceSystemId\": \"0_mbkb7ldt\", \"videoThumbnail\": \"https://img.prl.example/t.jpg\", \"metadata\": {\"msDuration\": 6577000}}}, \"tags\": [\"Harlequins\"], \"categories\": [{\"text\": \"Full Match\"}, {\"text\": \"Round 1\"}, {}]}}}"
+    },
+    {
+     "url": "https://hls.prl.example/0_mbkb7ldt/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"title\": \"FULL MATCH: Harlequins v Newcastle Falcons\", \"content\": {\"videoLink\": \"https://hls.prl.example/0_mbkb7ldt/master.m3u8\", \"sourceSystemId\": \"0_mbkb7ldt\", \"videoThumbnail\": \"https://img.prl.example/t.jpg\", \"metadata\": {\"msDuration\": 6577000}}}, \"tags\": [\"Harlequins\"], \"categories\": [{\"text\": \"Full Match\"}, {\"text\": \"Round 1\"}, {}]}}}"
+    },
+    {
+     "url": "https://hls.prl.example/0_mbkb7ldt/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"title\": \"FULL MATCH: Harlequins v Newcastle Falcons\", \"content\": {\"videoLink\": \"https://hls.prl.example/0_mbkb7ldt/master.m3u8\", \"sourceSystemId\": \"0_mbkb7ldt\", \"videoThumbnail\": \"https://img.prl.example/t.jpg\", \"metadata\": {\"msDuration\": 6577000}}}, \"tags\": [\"Harlequins\"], \"categories\": [{\"text\": \"Full Match\"}, {\"text\": \"Round 1\"}, {}]}}}"
+    },
+    {
+     "url": "https://hls.prl.example/0_mbkb7ldt/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"content\": {\"videoLink\": \"https://hls.prl.example/0_mbkb7ldt/master.m3u8\", \"sourceSystemId\": \"0_x\"}}}}}"
+    },
+    {
+     "url": "https://hls.prl.example/0_mbkb7ldt/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no id",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"content\": {\"videoLink\": \"https://hls.prl.example/0_mbkb7ldt/master.m3u8\"}}}}}"
+    },
+    {
+     "url": "https://hls.prl.example/0_mbkb7ldt/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "no link",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"content\": {}}}}}"
+    }
+   ]
+  },
+  {
+   "name": "no article",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": [
+    {
+     "url": "https://article-cms-api.incrowdsports.com/v2/articles/slug/full-match-harlequins-v-newcastle-falcons?clientId=PRL",
+     "body": "{\"data\": {\"article\": {\"heroMedia\": {\"title\": \"FULL MATCH: Harlequins v Newcastle Falcons\", \"content\": {\"videoLink\": \"https://hls.prl.example/0_mbkb7ldt/master.m3u8\", \"sourceSystemId\": \"0_mbkb7ldt\", \"videoThumbnail\": \"https://img.prl.example/t.jpg\", \"metadata\": {\"msDuration\": 6577000}}}, \"tags\": [\"Harlequins\"], \"categories\": [{\"text\": \"Full Match\"}, {\"text\": \"Round 1\"}, {}]}}}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.premiershiprugby.com/watch/full-match-harlequins-v-newcastle-falcons",
+   "responses": []
+  }
+ ]
+}
