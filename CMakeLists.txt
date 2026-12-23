@@ -381,6 +381,9 @@ if(BUILD_TESTING)
         target_compile_options(mmrl_site_test PRIVATE /EHsc /utf-8)
     endif()
     add_test(NAME mmrl_site_test COMMAND mmrl_site_test)
+    # The replay of every site case grows with each adapter, and sanitizer builds run it several times slower than
+    # a plain build, past CTest's default limit of 1500 seconds.
+    set_tests_properties(mmrl_site_test PROPERTIES TIMEOUT 3600)
 
     add_executable(mmrl_cli_style_test tests/cli_style_test.cpp)
     target_link_libraries(mmrl_cli_style_test PRIVATE mmrl_cli)
