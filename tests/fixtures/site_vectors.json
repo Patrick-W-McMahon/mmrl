@@ -19556,6 +19556,205 @@
    ]
   },
   {
+   "site": "graspop",
+   "name": "concert",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"Thy Art Is Murder\", \"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\"}}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    },
+    {
+     "method": "GET",
+     "url": "http://cdn.graspop.example/101556/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"101556\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/360.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"title\": \"Thy Art Is Murder\", \"thumbnail\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\", \"webpage_url\": \"https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/\", \"original_url\": \"https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/\", \"webpage_url_basename\": \"thy-art-is-murder-concert\", \"webpage_url_domain\": \"vod.graspop.be\", \"extractor\": \"Graspop\", \"extractor_key\": \"Graspop\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\", \"id\": \"0\"}], \"display_id\": \"101556\", \"fulltitle\": \"Thy Art Is Murder\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Thy Art Is Murder [101556].mp4\", \"filename\": \"Thy Art Is Murder [101556].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "graspop",
+   "name": "concert json",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"Thy Art Is Murder\", \"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\"}}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    },
+    {
+     "method": "GET",
+     "url": "http://cdn.graspop.example/101556/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"101556\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/360.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"title\": \"Thy Art Is Murder\", \"thumbnail\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\", \"webpage_url\": \"https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/\", \"original_url\": \"https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/\", \"webpage_url_basename\": \"thy-art-is-murder-concert\", \"webpage_url_domain\": \"vod.graspop.be\", \"extractor\": \"Graspop\", \"extractor_key\": \"Graspop\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\", \"id\": \"0\"}], \"display_id\": \"101556\", \"fulltitle\": \"Thy Art Is Murder\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Thy Art Is Murder [101556].mp4\", \"filename\": \"Thy Art Is Murder [101556].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "graspop",
+   "name": "concert formats",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"Thy Art Is Murder\", \"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"https://cdn-mds.pickx.example/festivals/101556.jpg\"}}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    },
+    {
+     "method": "GET",
+     "url": "http://cdn.graspop.example/101556/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Graspop] Extracting URL: https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+    "[Graspop] 101556: Downloading JSON metadata",
+    "[Graspop] 101556: Downloading m3u8 information",
+    "[info] Available formats for 101556:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "graspop",
+   "name": "sparse",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"source\": {\"assetUri\": \"https://cdn.graspop.example/101556/master.m3u8\", \"poster\": \"nope\"}, \"name\": 7}"
+    },
+    {
+     "url": "http://cdn.graspop.example/101556/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    },
+    {
+     "method": "GET",
+     "url": "http://cdn.graspop.example/101556/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"101556\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/360.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"webpage_url\": \"https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/\", \"original_url\": \"https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/\", \"webpage_url_basename\": \"thy-art-is-murder-concert\", \"webpage_url_domain\": \"vod.graspop.be\", \"extractor\": \"Graspop\", \"extractor_key\": \"Graspop\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"101556\", \"fulltitle\": null, \"title\": \"Graspop video #101556\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Graspop video #101556 [101556].mp4\", \"filename\": \"Graspop video #101556 [101556].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"http://cdn.graspop.example/101556/720.m3u8\", \"manifest_url\": \"http://cdn.graspop.example/101556/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "graspop",
+   "name": "no source",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"name\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 101556: An extractor error has occurred. (caused by KeyError('source')); please report this issue"
+   ]
+  },
+  {
+   "site": "graspop",
+   "name": "no asset",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [
+    {
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream",
+     "body": "{\"source\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 101556: An extractor error has occurred. (caused by KeyError('assetUri')); please report this issue"
+   ]
+  },
+  {
+   "site": "graspop",
+   "name": "api missing",
+   "url": "https://vod.graspop.be/fr/101556/thy-art-is-murder-concert/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://tv.proximus.be/MWC/videocenter/festivals/101556/stream"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Graspop] 101556: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "hypem",
    "name": "track",
    "url": "http://hypem.com/track/1v6ga/BODYWORK+-+TAME",
@@ -26062,6 +26261,223 @@
    "stdout": [],
    "stderr": [
     "ERROR: [Libsyn] 6385796: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "livestreamfails",
+   "name": "clip",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"139200\", \"display_id\": \"ConcernedLitigiousSalmon\", \"timestamp\": 1656271785, \"url\": \"https://livestreamfails-video-prod.b-cdn.net/video/abc123.mp4\", \"title\": \"Streamer jumps off a trampoline\", \"creator\": \"paradeev1ch\", \"thumbnail\": \"https://livestreamfails-image-prod.b-cdn.net/image/img77.jpg\", \"webpage_url\": \"https://livestreamfails.com/clip/139200\", \"original_url\": \"https://livestreamfails.com/clip/139200\", \"webpage_url_basename\": \"139200\", \"webpage_url_domain\": \"livestreamfails.com\", \"extractor\": \"Livestreamfails\", \"extractor_key\": \"Livestreamfails\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://livestreamfails-image-prod.b-cdn.net/image/img77.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Streamer jumps off a trampoline\", \"upload_date\": \"20220626\", \"release_year\": null, \"creators\": [\"paradeev1ch\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Streamer jumps off a trampoline [139200].mp4\", \"filename\": \"Streamer jumps off a trampoline [139200].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "livestreamfails",
+   "name": "clip json",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"139200\", \"display_id\": \"ConcernedLitigiousSalmon\", \"timestamp\": 1656271785, \"url\": \"https://livestreamfails-video-prod.b-cdn.net/video/abc123.mp4\", \"title\": \"Streamer jumps off a trampoline\", \"creator\": \"paradeev1ch\", \"thumbnail\": \"https://livestreamfails-image-prod.b-cdn.net/image/img77.jpg\", \"webpage_url\": \"https://livestreamfails.com/clip/139200\", \"original_url\": \"https://livestreamfails.com/clip/139200\", \"webpage_url_basename\": \"139200\", \"webpage_url_domain\": \"livestreamfails.com\", \"extractor\": \"Livestreamfails\", \"extractor_key\": \"Livestreamfails\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://livestreamfails-image-prod.b-cdn.net/image/img77.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Streamer jumps off a trampoline\", \"upload_date\": \"20220626\", \"release_year\": null, \"creators\": [\"paradeev1ch\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Streamer jumps off a trampoline [139200].mp4\", \"filename\": \"Streamer jumps off a trampoline [139200].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "livestreamfails",
+   "name": "clip formats",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [
+    "[Livestreamfails] Extracting URL: https://livestreamfails.com/clip/139200",
+    "[Livestreamfails] 139200: Downloading JSON metadata",
+    "[info] Available formats for 139200:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "-------------------------------------------",
+    "0  mp4 unknown    | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "livestreamfails",
+   "name": "post link",
+   "url": "https://www.livestreamfails.com/post/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"139200\", \"display_id\": \"ConcernedLitigiousSalmon\", \"timestamp\": 1656271785, \"url\": \"https://livestreamfails-video-prod.b-cdn.net/video/abc123.mp4\", \"title\": \"Streamer jumps off a trampoline\", \"creator\": \"paradeev1ch\", \"thumbnail\": \"https://livestreamfails-image-prod.b-cdn.net/image/img77.jpg\", \"webpage_url\": \"https://www.livestreamfails.com/post/139200\", \"original_url\": \"https://www.livestreamfails.com/post/139200\", \"webpage_url_basename\": \"139200\", \"webpage_url_domain\": \"livestreamfails.com\", \"extractor\": \"Livestreamfails\", \"extractor_key\": \"Livestreamfails\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://livestreamfails-image-prod.b-cdn.net/image/img77.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Streamer jumps off a trampoline\", \"upload_date\": \"20220626\", \"release_year\": null, \"creators\": [\"paradeev1ch\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Streamer jumps off a trampoline [139200].mp4\", \"filename\": \"Streamer jumps off a trampoline [139200].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "livestreamfails",
+   "name": "sparse clip",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"videoId\": 77}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"139200\", \"display_id\": \"139200\", \"timestamp\": null, \"url\": \"https://livestreamfails-video-prod.b-cdn.net/video/77\", \"title\": \"Livestreamfails video #139200\", \"creator\": null, \"thumbnail\": \"\", \"webpage_url\": \"https://livestreamfails.com/clip/139200\", \"original_url\": \"https://livestreamfails.com/clip/139200\", \"webpage_url_basename\": \"139200\", \"webpage_url_domain\": \"livestreamfails.com\", \"extractor\": \"Livestreamfails\", \"extractor_key\": \"Livestreamfails\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Livestreamfails video #139200 [139200].unknown_video\", \"filename\": \"Livestreamfails video #139200 [139200].unknown_video\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "livestreamfails",
+   "name": "null fields",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"videoId\": null, \"imageId\": \"\", \"streamer\": null, \"label\": null}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"139200\", \"display_id\": \"139200\", \"timestamp\": null, \"url\": \"https://livestreamfails-video-prod.b-cdn.net/video/None\", \"title\": \"Livestreamfails video #139200\", \"creator\": null, \"thumbnail\": \"\", \"webpage_url\": \"https://livestreamfails.com/clip/139200\", \"original_url\": \"https://livestreamfails.com/clip/139200\", \"webpage_url_basename\": \"139200\", \"webpage_url_domain\": \"livestreamfails.com\", \"extractor\": \"Livestreamfails\", \"extractor_key\": \"Livestreamfails\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"unknown_video\", \"video_ext\": \"unknown_video\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Livestreamfails video #139200 [139200].unknown_video\", \"filename\": \"Livestreamfails video #139200 [139200].unknown_video\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "livestreamfails",
+   "name": "no video id",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"label\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 139200: An extractor error has occurred. (caused by KeyError('videoId')); please report this issue"
+   ]
+  },
+  {
+   "site": "livestreamfails",
+   "name": "api missing",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Livestreamfails] 139200: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "livestreamfails",
+   "name": "bad json",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "not json"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.livestreamfails.com/clip/139200"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Livestreamfails] 139200: Failed to parse JSON (caused by JSONDecodeError(\"Expecting value in 'not json': line 1 column 1 (char 0)\")); please report this issue"
    ]
   },
   {
@@ -38516,6 +38932,255 @@
     "{\"id\": \"nobody\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://rumble.com/user/nobody\", \"original_url\": \"https://rumble.com/user/nobody\", \"webpage_url_basename\": \"nobody\", \"webpage_url_domain\": \"rumble.com\", \"extractor\": \"RumbleChannel\", \"extractor_key\": \"RumbleChannel\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
    ],
    "stderr": []
+  },
+  {
+   "site": "sen",
+   "name": "video",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{\"data\": {\"nodes\": [{\"id\": \"player\", \"video\": {\"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\"}}, {\"id\": \"details\", \"content\": {\"title\": {\"text\": \"Hurricane Ian\"}, \"descriptions\": [{\"text\": \"Florida, 28 Sep 2022\"}], \"badges\": [{\"text\": \"North America\"}, {\"text\": \"Storm\"}, {\"text\": 5}, {\"text\": \"Weather\"}]}}]}}"
+    },
+    {
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/360.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"title\": \"Hurricane Ian\", \"description\": \"Florida, 28 Sep 2022\", \"tags\": [\"North America\", \"Storm\", \"Weather\"], \"webpage_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"original_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_basename\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_domain\": \"sen.com\", \"extractor\": \"Sen\", \"extractor_key\": \"Sen\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"fulltitle\": \"Hurricane Ian\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Hurricane Ian [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"filename\": \"Hurricane Ian [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "sen",
+   "name": "video json",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{\"data\": {\"nodes\": [{\"id\": \"player\", \"video\": {\"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\"}}, {\"id\": \"details\", \"content\": {\"title\": {\"text\": \"Hurricane Ian\"}, \"descriptions\": [{\"text\": \"Florida, 28 Sep 2022\"}], \"badges\": [{\"text\": \"North America\"}, {\"text\": \"Storm\"}, {\"text\": 5}, {\"text\": \"Weather\"}]}}]}}"
+    },
+    {
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/360.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"title\": \"Hurricane Ian\", \"description\": \"Florida, 28 Sep 2022\", \"tags\": [\"North America\", \"Storm\", \"Weather\"], \"webpage_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"original_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_basename\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_domain\": \"sen.com\", \"extractor\": \"Sen\", \"extractor_key\": \"Sen\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"fulltitle\": \"Hurricane Ian\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Hurricane Ian [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"filename\": \"Hurricane Ian [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "sen",
+   "name": "video formats",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{\"data\": {\"nodes\": [{\"id\": \"player\", \"video\": {\"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\"}}, {\"id\": \"details\", \"content\": {\"title\": {\"text\": \"Hurricane Ian\"}, \"descriptions\": [{\"text\": \"Florida, 28 Sep 2022\"}], \"badges\": [{\"text\": \"North America\"}, {\"text\": \"Storm\"}, {\"text\": 5}, {\"text\": \"Weather\"}]}}]}}"
+    },
+    {
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Sen] Extracting URL: https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+    "[Sen] eef46eb1-4d79-4e28-be9d-bd937767f8c4: Downloading JSON metadata",
+    "[Sen] eef46eb1-4d79-4e28-be9d-bd937767f8c4: Downloading m3u8 information",
+    "[info] Available formats for eef46eb1-4d79-4e28-be9d-bd937767f8c4:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "sen",
+   "name": "default manifest",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{\"data\": {\"nodes\": [{\"id\": \"player\", \"video\": {\"url\": \"not a url\"}}]}}"
+    },
+    {
+     "url": "https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/360.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"webpage_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"original_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_basename\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_domain\": \"sen.com\", \"extractor\": \"Sen\", \"extractor_key\": \"Sen\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"fulltitle\": null, \"title\": \"Sen video #eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Sen video #eef46eb1-4d79-4e28-be9d-bd937767f8c4 [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"filename\": \"Sen video #eef46eb1-4d79-4e28-be9d-bd937767f8c4 [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "sen",
+   "name": "no nodes",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{}"
+    },
+    {
+     "url": "https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/360.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"webpage_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"original_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_basename\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_domain\": \"sen.com\", \"extractor\": \"Sen\", \"extractor_key\": \"Sen\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"fulltitle\": null, \"title\": \"Sen video #eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Sen video #eef46eb1-4d79-4e28-be9d-bd937767f8c4 [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"filename\": \"Sen video #eef46eb1-4d79-4e28-be9d-bd937767f8c4 [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "sen",
+   "name": "no badges",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{\"data\": {\"nodes\": [{\"id\": \"details\", \"content\": {\"title\": {\"text\": \"T\"}}}]}}"
+    },
+    {
+     "url": "https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/360.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"title\": \"T\", \"webpage_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"original_url\": \"https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_basename\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"webpage_url_domain\": \"sen.com\", \"extractor\": \"Sen\", \"extractor_key\": \"Sen\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"eef46eb1-4d79-4e28-be9d-bd937767f8c4\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"T [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"filename\": \"T [eef46eb1-4d79-4e28-be9d-bd937767f8c4].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/720.m3u8\", \"manifest_url\": \"https://vod.sen.com/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/manifest.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "sen",
+   "name": "manifest missing",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [
+    {
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+     "body": "{\"data\": {\"nodes\": [{\"id\": \"player\", \"video\": {\"url\": \"https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8\"}}, {\"id\": \"details\", \"content\": {\"title\": {\"text\": \"Hurricane Ian\"}, \"descriptions\": [{\"text\": \"Florida, 28 Sep 2022\"}], \"badges\": [{\"text\": \"North America\"}, {\"text\": \"Storm\"}, {\"text\": 5}, {\"text\": \"Weather\"}]}}]}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    },
+    {
+     "method": "GET",
+     "url": "https://vod.sen.example/videos/eef46eb1-4d79-4e28-be9d-bd937767f8c4/player.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Sen] eef46eb1-4d79-4e28-be9d-bd937767f8c4: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "sen",
+   "name": "api missing",
+   "url": "https://www.sen.com/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.sen.com/content/public/video/eef46eb1-4d79-4e28-be9d-bd937767f8c4"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Sen] eef46eb1-4d79-4e28-be9d-bd937767f8c4: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
   },
   {
    "site": "simplecast",

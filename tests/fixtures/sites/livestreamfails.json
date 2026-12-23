@@ -1,0 +1,104 @@
+{
+ "cases": [
+  {
+   "name": "clip",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ]
+  },
+  {
+   "name": "clip json",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "clip formats",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "post link",
+   "url": "https://www.livestreamfails.com/post/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"sourceId\": \"ConcernedLitigiousSalmon\", \"createdAt\": \"2022-06-26T19:29:45.000Z\", \"videoId\": \"abc123.mp4\", \"label\": \"Streamer jumps off a trampoline\", \"streamer\": {\"label\": \"paradeev1ch\"}, \"imageId\": \"img77.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "sparse clip",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"videoId\": 77}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "null fields",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"videoId\": null, \"imageId\": \"\", \"streamer\": null, \"label\": null}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no video id",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "{\"label\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": []
+  },
+  {
+   "name": "bad json",
+   "url": "https://livestreamfails.com/clip/139200",
+   "responses": [
+    {
+     "url": "https://api.livestreamfails.com/clip/139200",
+     "body": "not json"
+    }
+   ]
+  }
+ ]
+}
