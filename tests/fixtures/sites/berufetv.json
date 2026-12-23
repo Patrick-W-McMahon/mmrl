@@ -1,0 +1,171 @@
+{
+ "cases": [
+  {
+   "name": "film",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "film json",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "film formats",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "film subs",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "--list-subs"
+   ]
+  },
+  {
+   "name": "no metadata",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "mp4 only",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": []}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"videoSources\": {\"html\": {\"hd\": [{\"source\": \"https://mp4.video-cdn.example/hd.mp4\", \"mimeType\": \"video/mp4\"}]}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "empty source",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"videoSources\": {\"html\": {\"hd\": []}}}"
+    }
+   ]
+  },
+  {
+   "name": "no mime",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"videoSources\": {\"html\": {\"hd\": [{\"source\": \"https://mp4.video-cdn.example/hd.mp4\"}]}}}"
+    }
+   ]
+  },
+  {
+   "name": "no sources",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "video missing",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    }
+   ]
+  }
+ ]
+}

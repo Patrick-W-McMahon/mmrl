@@ -1007,6 +1007,12 @@ Known differences from yt-dlp:
 - `adapters/melonvod.lua`, following yt-dlp's melonvod.py: music videos at `vod.melon.com/video/detail2.htm?mvId=<id>`, from Melon's player and streaming JSON and its HLS playlist.
 - Checked by replay against yt-dlp 2026.12.12 on 10 cases. All 1385 site cases match.
 
+#### 9zzq. BerufeTV (done)
+
+- `adapters/berufetv.lua`, following yt-dlp's berufetv.py: films at `web.arbeitsagentur.de/berufetv/.../film;filmId=<id>`, with their HLS and MP4 files and subtitles from the video CDN and the agency's own titles and descriptions where its API has them.
+- `webpage_url_basename` now leaves out a `;params` part at the end of an http(s) path, as Python's `urlparse` does, so this page's is `film`.
+- Checked by replay against yt-dlp 2026.12.12 on 10 cases. All 1395 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

@@ -3627,6 +3627,372 @@
    ]
   },
   {
+   "site": "berufetv",
+   "name": "film",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"title\": \"Volkswirtschaftslehre\", \"description\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"duration\": 162.0, \"categories\": [\"Studien\\u00adberufe\"], \"tags\": [\"Wirtschaft\"], \"subtitles\": {\"de\": [{\"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/subs/de.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}, {\"url\": \"https://sub.video-cdn.example/de.vtt\", \"name\": \"Deutsch\", \"ext\": \"vtt\"}]}, \"formats\": [{\"url\": \"https://mp4.video-cdn.example/720.mp4\", \"ext\": \"mp4\", \"format_id\": \"720p\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"720p - unknown\"}, {\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/360.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"webpage_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"original_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"webpage_url_basename\": \"film\", \"webpage_url_domain\": \"web.arbeitsagentur.de\", \"extractor\": \"BerufeTV\", \"extractor_key\": \"BerufeTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.arbeitsagentur.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"fulltitle\": \"Volkswirtschaftslehre\", \"duration_string\": \"2:42\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Volkswirtschaftslehre [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"filename\": \"Volkswirtschaftslehre [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "berufetv",
+   "name": "film json",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"title\": \"Volkswirtschaftslehre\", \"description\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"duration\": 162.0, \"categories\": [\"Studien\\u00adberufe\"], \"tags\": [\"Wirtschaft\"], \"subtitles\": {\"de\": [{\"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/subs/de.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}, {\"url\": \"https://sub.video-cdn.example/de.vtt\", \"name\": \"Deutsch\", \"ext\": \"vtt\"}]}, \"formats\": [{\"url\": \"https://mp4.video-cdn.example/720.mp4\", \"ext\": \"mp4\", \"format_id\": \"720p\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"720p - unknown\"}, {\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/360.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"webpage_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"original_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"webpage_url_basename\": \"film\", \"webpage_url_domain\": \"web.arbeitsagentur.de\", \"extractor\": \"BerufeTV\", \"extractor_key\": \"BerufeTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.arbeitsagentur.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"fulltitle\": \"Volkswirtschaftslehre\", \"duration_string\": \"2:42\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Volkswirtschaftslehre [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"filename\": \"Volkswirtschaftslehre [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "berufetv",
+   "name": "film formats",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[BerufeTV] Extracting URL: https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissens...KC3DUpMKvUZ_6fEnfg3u",
+    "[BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Downloading JSON metadata",
+    "[BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Downloading video JSON",
+    "[BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Downloading m3u8 information",
+    "[info] Available formats for DvKC3DUpMKvUZ_6fEnfg3u:",
+    "ID   EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------------",
+    "720p mp4 unknown    |                 https | unknown     unknown",
+    "640  mp4 640x360    | ~12.36MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | ~24.72MiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "berufetv",
+   "name": "film subs",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "--list-subs"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[BerufeTV] Extracting URL: https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissens...KC3DUpMKvUZ_6fEnfg3u",
+    "[BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Downloading JSON metadata",
+    "[BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Downloading video JSON",
+    "[BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Downloading m3u8 information",
+    "[info] Available subtitles for DvKC3DUpMKvUZ_6fEnfg3u:",
+    "Language Name             Formats",
+    "de       Deutsch, unknown vtt, vtt"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "berufetv",
+   "name": "no metadata",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"duration\": 162000, \"videoMetaData\": {\"title\": \"VWL film\"}, \"videoSources\": {\"html\": {\"auto\": [{\"source\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"mimeType\": \"application/x-mpegURL\"}], \"720p\": [{\"source\": \"https://mp4.video-cdn.example/720.mp4\", \"mimeType\": \"video/mp4\"}]}}, \"videoTracks\": [{\"type\": \"SUBTITLES\", \"language\": \"de\", \"source\": \"https://sub.video-cdn.example/de.vtt\", \"label\": \"Deutsch\"}, {\"type\": \"AUDIO\"}]}"
+    },
+    {
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"Deutsch\",LANGUAGE=\"de\",URI=\"subs/de.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\",SUBTITLES=\"subs\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\",SUBTITLES=\"subs\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"title\": \"VWL film\", \"description\": null, \"thumbnail\": \"https://asset-out-cdn.video-cdn.net/private/videos/DvKC3DUpMKvUZ_6fEnfg3u/thumbnails/active\", \"duration\": 162.0, \"categories\": null, \"tags\": null, \"subtitles\": {\"de\": [{\"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/subs/de.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}, {\"url\": \"https://sub.video-cdn.example/de.vtt\", \"name\": \"Deutsch\", \"ext\": \"vtt\"}]}, \"formats\": [{\"url\": \"https://mp4.video-cdn.example/720.mp4\", \"ext\": \"mp4\", \"format_id\": \"720p\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"720p - unknown\"}, {\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/360.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"webpage_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"original_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"webpage_url_basename\": \"film\", \"webpage_url_domain\": \"web.arbeitsagentur.de\", \"extractor\": \"BerufeTV\", \"extractor_key\": \"BerufeTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://asset-out-cdn.video-cdn.net/private/videos/DvKC3DUpMKvUZ_6fEnfg3u/thumbnails/active\", \"id\": \"0\"}], \"display_id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"fulltitle\": \"VWL film\", \"duration_string\": \"2:42\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"VWL film [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"filename\": \"VWL film [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/720.m3u8\", \"manifest_url\": \"https://hls.video-cdn.example/DvKC3DUpMKvUZ_6fEnfg3u/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "berufetv",
+   "name": "mp4 only",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": []}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"videoSources\": {\"html\": {\"hd\": [{\"source\": \"https://mp4.video-cdn.example/hd.mp4\", \"mimeType\": \"video/mp4\"}]}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"title\": \"BerufeTV video #DvKC3DUpMKvUZ_6fEnfg3u\", \"description\": null, \"thumbnail\": \"https://asset-out-cdn.video-cdn.net/private/videos/DvKC3DUpMKvUZ_6fEnfg3u/thumbnails/active\", \"categories\": null, \"tags\": null, \"subtitles\": {}, \"formats\": [{\"url\": \"https://mp4.video-cdn.example/hd.mp4\", \"ext\": \"mp4\", \"format_id\": \"hd\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - unknown\"}], \"webpage_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"original_url\": \"https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u\", \"webpage_url_basename\": \"film\", \"webpage_url_domain\": \"web.arbeitsagentur.de\", \"extractor\": \"BerufeTV\", \"extractor_key\": \"BerufeTV\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://asset-out-cdn.video-cdn.net/private/videos/DvKC3DUpMKvUZ_6fEnfg3u/thumbnails/active\", \"id\": \"0\"}], \"display_id\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://mp4.video-cdn.example/hd.mp4\", \"ext\": \"mp4\", \"format_id\": \"hd\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - unknown\", \"_filename\": \"BerufeTV video #DvKC3DUpMKvUZ_6fEnfg3u [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"filename\": \"BerufeTV video #DvKC3DUpMKvUZ_6fEnfg3u [DvKC3DUpMKvUZ_6fEnfg3u].mp4\", \"__write_download_archive\": false}], \"url\": \"https://mp4.video-cdn.example/hd.mp4\", \"ext\": \"mp4\", \"format_id\": \"hd\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hd - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "berufetv",
+   "name": "empty source",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"videoSources\": {\"html\": {\"hd\": []}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: list index out of range"
+   ]
+  },
+  {
+   "site": "berufetv",
+   "name": "no mime",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{\"videoSources\": {\"html\": {\"hd\": [{\"source\": \"https://mp4.video-cdn.example/hd.mp4\"}]}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: DvKC3DUpMKvUZ_6fEnfg3u: An extractor error has occurred. (caused by KeyError('mimeType')); please report this issue"
+   ]
+  },
+  {
+   "site": "berufetv",
+   "name": "no sources",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    },
+    {
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: DvKC3DUpMKvUZ_6fEnfg3u: An extractor error has occurred. (caused by KeyError('videoSources')); please report this issue"
+   ]
+  },
+  {
+   "site": "berufetv",
+   "name": "video missing",
+   "url": "https://web.arbeitsagentur.de/berufetv/studienberufe/wirtschaftswissenschaften/wirtschaftswissenschaften-volkswirtschaft/film;filmId=DvKC3DUpMKvUZ_6fEnfg3u",
+   "responses": [
+    {
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata",
+     "body": "{\"metadaten\": [{\"miId\": \"other\", \"titel\": \"Nope\"}, {\"miId\": \"DvKC3DUpMKvUZ_6fEnfg3u\", \"titel\": \"Volkswirtschaftslehre\", \"beschreibung\": \"Paula studiert Volkswirtschaftslehre\", \"thumbnail\": \"https://img.arbeitsagentur.example/t.jpg\", \"kategorie\": \"Studien­berufe\", \"themengebiete\": [\"Wirtschaft\"]}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rest.arbeitsagentur.de/infosysbub/berufetv/pc/v1/film-metadata"
+    },
+    {
+     "method": "GET",
+     "url": "https://d.video-cdn.net/play/player/8YRzUk6pTzmBdrsLe9Y88W/video/DvKC3DUpMKvUZ_6fEnfg3u"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [BerufeTV] DvKC3DUpMKvUZ_6fEnfg3u: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "bigo",
    "name": "live",
    "url": "https://www.bigo.tv/ja/221338632",
