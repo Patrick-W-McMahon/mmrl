@@ -1068,6 +1068,11 @@ Known differences from yt-dlp:
 - `adapters/israelnationalnews.lua`, following yt-dlp's israelnationalnews.py: an article's embedded YouTube videos, from the site's item API, as a playlist for the YouTube adapter.
 - Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1483 site cases match.
 
+#### 9zzzc. 2M (done)
+
+- `adapters/deuxm.lua` and `adapters/deuxm-news.lua`, following yt-dlp's deuxm.py: 2M replays from the watch API, and news articles' videos from the articles API.
+- Checked by replay against yt-dlp 2026.12.12 on 15 cases. All 1498 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

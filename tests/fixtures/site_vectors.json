@@ -18468,6 +18468,342 @@
    "stderr": []
   },
   {
+   "site": "deuxm-news",
+   "name": "news",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"13497\", \"title\": \"Kan Ya Mkan\", \"image\": [\"https://videos.2m.example/k.mp4\"], \"content\": \"Le phare.\", \"cover\": \"https://2m.example/c.jpg\"}]}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"13497\", \"title\": \"Kan Ya Mkan\", \"url\": \"https://videos.2m.example/k.mp4\", \"description\": \"Le phare.\", \"thumbnail\": \"https://2m.example/c.jpg\", \"webpage_url\": \"https://2m.ma/fr/news/Kan-Ya-Mkan-20221028\", \"original_url\": \"https://2m.ma/fr/news/Kan-Ya-Mkan-20221028\", \"webpage_url_basename\": \"Kan-Ya-Mkan-20221028\", \"webpage_url_domain\": \"2m.ma\", \"extractor\": \"DeuxMNews\", \"extractor_key\": \"DeuxMNews\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://2m.example/c.jpg\", \"id\": \"0\"}], \"display_id\": \"13497\", \"fulltitle\": \"Kan Ya Mkan\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Kan Ya Mkan [13497].mp4\", \"filename\": \"Kan Ya Mkan [13497].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "deuxm-news",
+   "name": "news json",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"13497\", \"title\": \"Kan Ya Mkan\", \"image\": [\"https://videos.2m.example/k.mp4\"], \"content\": \"Le phare.\", \"cover\": \"https://2m.example/c.jpg\"}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"13497\", \"title\": \"Kan Ya Mkan\", \"url\": \"https://videos.2m.example/k.mp4\", \"description\": \"Le phare.\", \"thumbnail\": \"https://2m.example/c.jpg\", \"webpage_url\": \"https://2m.ma/fr/news/Kan-Ya-Mkan-20221028\", \"original_url\": \"https://2m.ma/fr/news/Kan-Ya-Mkan-20221028\", \"webpage_url_basename\": \"Kan-Ya-Mkan-20221028\", \"webpage_url_domain\": \"2m.ma\", \"extractor\": \"DeuxMNews\", \"extractor_key\": \"DeuxMNews\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://2m.example/c.jpg\", \"id\": \"0\"}], \"display_id\": \"13497\", \"fulltitle\": \"Kan Ya Mkan\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Kan Ya Mkan [13497].mp4\", \"filename\": \"Kan Ya Mkan [13497].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "deuxm-news",
+   "name": "bare",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"1\", \"image\": [\"https://videos.2m.example/k.mp4\"]}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"title\": \"DeuxMNews video #1\", \"url\": \"https://videos.2m.example/k.mp4\", \"description\": null, \"thumbnail\": null, \"webpage_url\": \"https://2m.ma/fr/news/Kan-Ya-Mkan-20221028\", \"original_url\": \"https://2m.ma/fr/news/Kan-Ya-Mkan-20221028\", \"webpage_url_basename\": \"Kan-Ya-Mkan-20221028\", \"webpage_url_domain\": \"2m.ma\", \"extractor\": \"DeuxMNews\", \"extractor_key\": \"DeuxMNews\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"1\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"DeuxMNews video #1 [1].mp4\", \"filename\": \"DeuxMNews video #1 [1].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "deuxm-news",
+   "name": "no image",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"1\", \"image\": []}]}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: list index out of range"
+   ]
+  },
+  {
+   "site": "deuxm-news",
+   "name": "no id",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{}]}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: Kan-Ya-Mkan-20221028: An extractor error has occurred. (caused by KeyError('id')); please report this issue"
+   ]
+  },
+  {
+   "site": "deuxm-news",
+   "name": "no articles",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": []}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: list index out of range"
+   ]
+  },
+  {
+   "site": "deuxm-news",
+   "name": "no response",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: Kan-Ya-Mkan-20221028: An extractor error has occurred. (caused by KeyError('response')); please report this issue"
+   ]
+  },
+  {
+   "site": "deuxm-news",
+   "name": "api missing",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [DeuxMNews] Kan-Ya-Mkan-20221028: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "deuxm",
+   "name": "replay",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {\"titre\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": \"Grand Angle.\", \"image\": \"https://2m.example/i.jpg\"}}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"6351d439b15e1a613b3debe8\", \"title\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": \"Grand Angle.\", \"thumbnail\": \"https://2m.example/i.jpg\", \"webpage_url\": \"https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8\", \"original_url\": \"https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8\", \"webpage_url_basename\": \"6351d439b15e1a613b3debe8\", \"webpage_url_domain\": \"2m.ma\", \"extractor\": \"DeuxM\", \"extractor_key\": \"DeuxM\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://2m.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"6351d439b15e1a613b3debe8\", \"fulltitle\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"Grand Angle \\uff1a Jeudi 20 Octobre 2022 [6351d439b15e1a613b3debe8].mp4\", \"filename\": \"Grand Angle \\uff1a Jeudi 20 Octobre 2022 [6351d439b15e1a613b3debe8].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "deuxm",
+   "name": "replay json",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {\"titre\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": \"Grand Angle.\", \"image\": \"https://2m.example/i.jpg\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"6351d439b15e1a613b3debe8\", \"title\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": \"Grand Angle.\", \"thumbnail\": \"https://2m.example/i.jpg\", \"webpage_url\": \"https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8\", \"original_url\": \"https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8\", \"webpage_url_basename\": \"6351d439b15e1a613b3debe8\", \"webpage_url_domain\": \"2m.ma\", \"extractor\": \"DeuxM\", \"extractor_key\": \"DeuxM\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://2m.example/i.jpg\", \"id\": \"0\"}], \"display_id\": \"6351d439b15e1a613b3debe8\", \"fulltitle\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Grand Angle \\uff1a Jeudi 20 Octobre 2022 [6351d439b15e1a613b3debe8].mp4\", \"filename\": \"Grand Angle \\uff1a Jeudi 20 Octobre 2022 [6351d439b15e1a613b3debe8].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "deuxm",
+   "name": "bare",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {\"url\": \"https://videos.2m.example/g.mp4\", \"image\": \"notaurl\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"6351d439b15e1a613b3debe8\", \"title\": \"DeuxM video #6351d439b15e1a613b3debe8\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": null, \"thumbnail\": null, \"webpage_url\": \"https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8\", \"original_url\": \"https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8\", \"webpage_url_basename\": \"6351d439b15e1a613b3debe8\", \"webpage_url_domain\": \"2m.ma\", \"extractor\": \"DeuxM\", \"extractor_key\": \"DeuxM\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"6351d439b15e1a613b3debe8\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"DeuxM video #6351d439b15e1a613b3debe8 [6351d439b15e1a613b3debe8].mp4\", \"filename\": \"DeuxM video #6351d439b15e1a613b3debe8 [6351d439b15e1a613b3debe8].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "deuxm",
+   "name": "no url",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 6351d439b15e1a613b3debe8: An extractor error has occurred. (caused by KeyError('url')); please report this issue"
+   ]
+  },
+  {
+   "site": "deuxm",
+   "name": "no news",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": null}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'NoneType' object is not subscriptable"
+   ]
+  },
+  {
+   "site": "deuxm",
+   "name": "no response",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 6351d439b15e1a613b3debe8: An extractor error has occurred. (caused by KeyError('response')); please report this issue"
+   ]
+  },
+  {
+   "site": "deuxm",
+   "name": "api missing",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [DeuxM] 6351d439b15e1a613b3debe8: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "digiteka",
    "name": "video",
    "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
