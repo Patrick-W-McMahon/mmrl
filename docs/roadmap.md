@@ -856,6 +856,11 @@ Known differences from yt-dlp:
 - `adapters/podbayfm.lua` and `adapters/podbayfm-channel.lua`, following yt-dlp's podbayfm.py: podcast episodes from `podbay.fm/p/<show>/e/<number>`, read from the page's Next.js data, and whole shows from `podbay.fm/p/<show>`, ten episodes to a page from Podbay's API. A show's episodes are Podbay episodes, with each episode's own page as its address.
 - Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 1093 site cases match.
 
+#### 9zn. Libsyn (done)
+
+- `adapters/libsyn.lua`, following yt-dlp's libsyn.py: podcast episodes from Libsyn's player at `html5-player.libsyn.com/embed/episode/id/<id>`, with the show and episode titles, description, picture, release date, length and each of the player's audio links as a format. A player embedded in another page is found by generic discovery's iframe search rather than yt-dlp's embed pattern.
+- Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1105 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
