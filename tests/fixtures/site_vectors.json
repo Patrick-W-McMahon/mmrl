@@ -30366,6 +30366,346 @@
    ]
   },
   {
+   "site": "melonvod",
+   "name": "video",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    },
+    {
+     "method": "GET",
+     "url": "https://mvod.melon.example/50158734/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"50158734\", \"title\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8\", \"artist\": \"Jessica (\\uc815\\uc81c\\uc2dc\\uce74), \\uc18c\\ub140\\uc2dc\\ub300\", \"thumbnail\": \"http://cdnimg.melon.example/cm/mv/images/50158734.jpg\", \"upload_date\": \"20160111\", \"duration\": 161, \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/360.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"webpage_url\": \"http://vod.melon.com/video/detail2.htm?mvId=50158734\", \"original_url\": \"http://vod.melon.com/video/detail2.htm?mvId=50158734\", \"webpage_url_basename\": \"detail2.htm\", \"webpage_url_domain\": \"vod.melon.com\", \"extractor\": \"MelonVOD\", \"extractor_key\": \"MelonVOD\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"http://cdnimg.melon.example/cm/mv/images/50158734.jpg\", \"id\": \"0\"}], \"display_id\": \"50158734\", \"fulltitle\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8\", \"duration_string\": \"2:41\", \"release_year\": null, \"artists\": [\"Jessica (\\uc815\\uc81c\\uc2dc\\uce74)\", \"\\uc18c\\ub140\\uc2dc\\ub300\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8 [50158734].mp4\", \"filename\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8 [50158734].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "melonvod",
+   "name": "video json",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    },
+    {
+     "method": "GET",
+     "url": "https://mvod.melon.example/50158734/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"50158734\", \"title\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8\", \"artist\": \"Jessica (\\uc815\\uc81c\\uc2dc\\uce74), \\uc18c\\ub140\\uc2dc\\ub300\", \"thumbnail\": \"http://cdnimg.melon.example/cm/mv/images/50158734.jpg\", \"upload_date\": \"20160111\", \"duration\": 161, \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/360.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"webpage_url\": \"http://vod.melon.com/video/detail2.htm?mvId=50158734\", \"original_url\": \"http://vod.melon.com/video/detail2.htm?mvId=50158734\", \"webpage_url_basename\": \"detail2.htm\", \"webpage_url_domain\": \"vod.melon.com\", \"extractor\": \"MelonVOD\", \"extractor_key\": \"MelonVOD\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"http://cdnimg.melon.example/cm/mv/images/50158734.jpg\", \"id\": \"0\"}], \"display_id\": \"50158734\", \"fulltitle\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8\", \"duration_string\": \"2:41\", \"release_year\": null, \"artists\": [\"Jessica (\\uc815\\uc81c\\uc2dc\\uce74)\", \"\\uc18c\\ub140\\uc2dc\\ub300\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1280\", \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8 [50158734].mp4\", \"filename\": \"Jessica \\uc18c\\ub140\\uc758 \\uacf5\\uc2dd\\uc5d0 \\uc5c6\\ub294 \\ud14c\\uc2a4\\ud2b8 [50158734].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "melonvod",
+   "name": "video formats",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    },
+    {
+     "method": "GET",
+     "url": "https://mvod.melon.example/50158734/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[MelonVOD] Extracting URL: http://vod.melon.com/video/detail2.htm?mvId=50158734",
+    "[MelonVOD] 50158734: Downloading player info JSON",
+    "[MelonVOD] 50158734: Downloading streaming info JSON",
+    "[MelonVOD] 50158734: Downloading m3u8 information",
+    "[info] Available formats for 50158734:",
+    "ID       EXT RESOLUTION |  FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "-----------------------------------------------------------------------",
+    "hls-640  mp4 640x360    | ~12.28MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "hls-1280 mp4 1280x720   | ~24.57MiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "melonvod",
+   "name": "bare",
+   "url": "http://vod.melon.com/video/detail2.html?a=1&mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"T\"}, \"artistList\": []}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"https://img.example/x.jpg\"}}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    },
+    {
+     "method": "GET",
+     "url": "https://mvod.melon.example/50158734/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"50158734\", \"title\": \"T\", \"artist\": \"\", \"thumbnail\": \"https://img.example/x.jpg\", \"upload_date\": null, \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/360.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"webpage_url\": \"http://vod.melon.com/video/detail2.html?a=1&mvId=50158734\", \"original_url\": \"http://vod.melon.com/video/detail2.html?a=1&mvId=50158734\", \"webpage_url_basename\": \"detail2.html\", \"webpage_url_domain\": \"vod.melon.com\", \"extractor\": \"MelonVOD\", \"extractor_key\": \"MelonVOD\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.example/x.jpg\", \"id\": \"0\"}], \"display_id\": \"50158734\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1280\", \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"T [50158734].mp4\", \"filename\": \"T [50158734].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://mvod.melon.example/50158734/720.m3u8\", \"manifest_url\": \"https://mvod.melon.example/50158734/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "melonvod",
+   "name": "null date",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"mvSvcOpenDt\": null}}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    },
+    {
+     "method": "GET",
+     "url": "https://mvod.melon.example/50158734/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'NoneType' object is not subscriptable"
+   ]
+  },
+  {
+   "site": "melonvod",
+   "name": "no title",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 50158734: An extractor error has occurred. (caused by KeyError('MVTITLE')); please report this issue"
+   ]
+  },
+  {
+   "site": "melonvod",
+   "name": "no stream info",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 50158734: An extractor error has occurred. (caused by KeyError('streamingInfo')); please report this issue"
+   ]
+  },
+  {
+   "site": "melonvod",
+   "name": "no enc url",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 50158734: An extractor error has occurred. (caused by KeyError('encUrl')); please report this issue"
+   ]
+  },
+  {
+   "site": "melonvod",
+   "name": "manifest missing",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    },
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO"
+    },
+    {
+     "method": "GET",
+     "url": "https://mvod.melon.example/50158734/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MelonVOD] 50158734: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "melonvod",
+   "name": "player missing",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [MelonVOD] 50158734: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "monstersiren",
    "name": "song",
    "url": "https://monster-siren.hypergryph.com/music/514562",

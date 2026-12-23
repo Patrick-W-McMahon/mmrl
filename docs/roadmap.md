@@ -1002,6 +1002,11 @@ Known differences from yt-dlp:
 - A video may now set `webpage_url = ""`, which stays empty with no page fields, as yt-dlp keeps it.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1375 site cases match.
 
+#### 9zzp. Melon (done)
+
+- `adapters/melonvod.lua`, following yt-dlp's melonvod.py: music videos at `vod.melon.com/video/detail2.htm?mvId=<id>`, from Melon's player and streaming JSON and its HLS playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 10 cases. All 1385 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

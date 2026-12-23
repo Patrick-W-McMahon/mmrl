@@ -1,0 +1,160 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "http://vod.melon.com/video/detail2.html?a=1&mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"T\"}, \"artistList\": []}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"https://img.example/x.jpg\"}}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "null date",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"mvSvcOpenDt\": null}}"
+    },
+    {
+     "url": "https://mvod.melon.example/50158734/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "no stream info",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no enc url",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": [
+    {
+     "url": "http://vod.melon.com/video/playerInfo.json?mvId=50158734",
+     "body": "{\"mvInfo\": {\"MVTITLE\": \"Jessica 소녀의 공식에 없는 테스트\"}, \"artistList\": [{\"ARTISTNAMEWEBLIST\": \"Jessica (정제시카)\"}, {\"ARTISTNAMEWEBLIST\": \"\"}, {\"ARTISTNAMEWEBLIST\": \"소녀시대\"}]}"
+    },
+    {
+     "url": "http://vod.melon.com/delivery/streamingInfo.json?contsId=50158734&contsType=VIDEO",
+     "body": "{\"streamingInfo\": {\"encUrl\": \"https://mvod.melon.example/50158734/master.m3u8\", \"imgPath\": \"/cm/mv/images/50158734.jpg\", \"playTime\": \"161\", \"mvSvcOpenDt\": \"20160111095030\"}, \"staticDomain\": \"http://cdnimg.melon.example\"}"
+    }
+   ]
+  },
+  {
+   "name": "player missing",
+   "url": "http://vod.melon.com/video/detail2.htm?mvId=50158734",
+   "responses": []
+  }
+ ]
+}
