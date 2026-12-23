@@ -1140,6 +1140,11 @@ Known differences from yt-dlp:
 - `adapters/hrefli.lua`, following yt-dlp's hrefli.py: the address after href.li's question mark, handed on to whatever reads it.
 - Checked by replay against yt-dlp 2026.12.12 on 3 cases. All 1645 site cases match.
 
+#### 9zzzq. Last.fm (done)
+
+- `adapters/lastfm.lua`, `adapters/lastfm-playlist.lua` and `adapters/lastfm-user.lua`, following yt-dlp's lastfm.py: a track page hands on the YouTube video it plays, and artist, tag and user playlist pages give their YouTube links page by page, or only the page that `?page=` names.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. A track's YouTube link is not replayed, since yt-dlp goes on to read YouTube itself. All 1654 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

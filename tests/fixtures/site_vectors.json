@@ -30189,6 +30189,264 @@
    ]
   },
   {
+   "site": "lastfm-playlist",
+   "name": "tracks",
+   "url": "https://www.last.fm/music/Oasis/+tracks",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a1\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a3\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=3",
+     "body": "<html></html>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=3"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"Oasis\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a1\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a2\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a3\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.last.fm/music/Oasis/+tracks\", \"original_url\": \"https://www.last.fm/music/Oasis/+tracks\", \"webpage_url_basename\": \"+tracks\", \"webpage_url_domain\": \"last.fm\", \"extractor\": \"LastFMPlaylist\", \"extractor_key\": \"LastFMPlaylist\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lastfm-playlist",
+   "name": "tracks print",
+   "url": "https://www.last.fm/music/Oasis/+tracks",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a1\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2",
+     "body": "<html></html>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2"
+    }
+   ],
+   "stdout": [
+    "https://www.youtube.com/watch?v=a1",
+    "https://www.youtube.com/watch?v=a2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lastfm-playlist",
+   "name": "one page",
+   "url": "https://www.last.fm/tag/rock?page=2",
+   "responses": [
+    {
+     "url": "https://www.last.fm/tag/rock?page=2",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a3\"></a>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/tag/rock?page=2"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"rock?page=2\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a2\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a3\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.last.fm/tag/rock?page=2\", \"original_url\": \"https://www.last.fm/tag/rock?page=2\", \"webpage_url_basename\": \"rock\", \"webpage_url_domain\": \"last.fm\", \"extractor\": \"LastFMPlaylist\", \"extractor_key\": \"LastFMPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lastfm-playlist",
+   "name": "page missing",
+   "url": "https://www.last.fm/music/Oasis/+tracks",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a1\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"Oasis\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a1\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=a2\", \"__x_forwarded_for_ip\": null}, null], \"webpage_url\": \"https://www.last.fm/music/Oasis/+tracks\", \"original_url\": \"https://www.last.fm/music/Oasis/+tracks\", \"webpage_url_basename\": \"+tracks\", \"webpage_url_domain\": \"last.fm\", \"extractor\": \"LastFMPlaylist\", \"extractor_key\": \"LastFMPlaylist\", \"release_year\": null, \"requested_entries\": [1, 2, 3], \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: Oasis: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "lastfm-playlist",
+   "name": "empty",
+   "url": "https://last.fm/tag/jazz/",
+   "responses": [
+    {
+     "url": "https://last.fm/tag/jazz/?page=1",
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://last.fm/tag/jazz/?page=1"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"jazz\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://last.fm/tag/jazz/\", \"original_url\": \"https://last.fm/tag/jazz/\", \"webpage_url_basename\": \"jazz\", \"webpage_url_domain\": \"last.fm\", \"extractor\": \"LastFMPlaylist\", \"extractor_key\": \"LastFMPlaylist\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lastfm-user",
+   "name": "user",
+   "url": "https://www.last.fm/user/mehq/playlists/12319471",
+   "responses": [
+    {
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=u1\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=2",
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=1"
+    },
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=2"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"12319471\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=u1\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.last.fm/user/mehq/playlists/12319471\", \"original_url\": \"https://www.last.fm/user/mehq/playlists/12319471\", \"webpage_url_basename\": \"12319471\", \"webpage_url_domain\": \"last.fm\", \"extractor\": \"LastFMUser\", \"extractor_key\": \"LastFMUser\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "lastfm-user",
+   "name": "user missing",
+   "url": "https://www.last.fm/user/mehq/playlists/12319471",
+   "responses": [],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=1"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"12319471\", \"_type\": \"playlist\", \"entries\": [null], \"webpage_url\": \"https://www.last.fm/user/mehq/playlists/12319471\", \"original_url\": \"https://www.last.fm/user/mehq/playlists/12319471\", \"webpage_url_basename\": \"12319471\", \"webpage_url_domain\": \"last.fm\", \"extractor\": \"LastFMUser\", \"extractor_key\": \"LastFMUser\", \"release_year\": null, \"requested_entries\": [1], \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": [
+    "ERROR: 12319471: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "lastfm",
+   "name": "no player",
+   "url": "https://www.last.fm/music/Oasis/(What%27s+the+Story)+Morning+Glory%3F/Wonderwall",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/(What%27s+the+Story)+Morning+Glory%3F/Wonderwall",
+     "body": "<html></html>"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/(What%27s+the+Story)+Morning+Glory%3F/Wonderwall"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [LastFM] Wonderwall: Unable to extract player_url; please report this issue"
+   ]
+  },
+  {
+   "site": "lastfm",
+   "name": "missing",
+   "url": "https://www.last.fm/music/Oasis/(What%27s+the+Story)+Morning+Glory%3F/Wonderwall",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.last.fm/music/Oasis/(What%27s+the+Story)+Morning+Glory%3F/Wonderwall"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [LastFM] Wonderwall: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "lbry",
    "name": "video",
    "url": "https://odysee.com/@MakerSpace:3/First-day-build:1",
