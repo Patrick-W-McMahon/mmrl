@@ -113594,6 +113594,375 @@
    ]
   },
   {
+   "site": "whowatch",
+   "name": "live",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"live\": {\"live_status\": \"PUBLISHING\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"雑談\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:pikari\", \"name\": \"よるの⭐️ひかり\", \"account_name\": \"ふ:pikari\"}}, \"comment_count\": \"42\"}"
+    },
+    {
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true",
+     "body": "{\"hls_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nhls_360p30.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nsrc_1920x1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nplain.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"74386035\", \"comment_count\": 42, \"formats\": [{\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/plain.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - unknown\"}, {\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/hls_360p30.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": 30, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\"}], \"live_status\": \"is_live\", \"uploader_url\": \"https://whowatch.tv/profile/w:pikari\", \"concurrent_view_count\": 15, \"view_count\": 300, \"title\": \"\\u96d1\\u8ac7 2023-11-14 22:13\", \"categories\": [\"\\u96d1\\u8ac7\"], \"description\": \"\\u6bcd\\u696d\", \"like_count\": 7, \"thumbnail\": \"https://img.whowatch.example/t.jpg\", \"timestamp\": 1784016434, \"uploader\": \"\\u3088\\u308b\\u306e\\u2b50\\ufe0f\\u3072\\u304b\\u308a\", \"uploader_id\": \"\\u3075:pikari\", \"webpage_url\": \"https://whowatch.tv/viewer/74386035\", \"original_url\": \"https://whowatch.tv/viewer/74386035\", \"webpage_url_basename\": \"74386035\", \"webpage_url_domain\": \"whowatch.tv\", \"extractor\": \"whowatch\", \"extractor_key\": \"WhoWatch\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.whowatch.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"74386035\", \"fulltitle\": \"\\u96d1\\u8ac7\", \"upload_date\": \"20260714\", \"release_year\": null, \"is_live\": true, \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_filename\": \"\\u96d1\\u8ac7 2023-11-14 22_13 [74386035].mp4\", \"filename\": \"\\u96d1\\u8ac7 2023-11-14 22_13 [74386035].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "whowatch",
+   "name": "live json",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"live\": {\"live_status\": \"PUBLISHING\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"雑談\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:pikari\", \"name\": \"よるの⭐️ひかり\", \"account_name\": \"ふ:pikari\"}}, \"comment_count\": \"42\"}"
+    },
+    {
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true",
+     "body": "{\"hls_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nhls_360p30.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nsrc_1920x1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nplain.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"74386035\", \"comment_count\": 42, \"formats\": [{\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/plain.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - unknown\"}, {\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/hls_360p30.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": 30, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\"}], \"live_status\": \"is_live\", \"uploader_url\": \"https://whowatch.tv/profile/w:pikari\", \"concurrent_view_count\": 15, \"view_count\": 300, \"title\": \"\\u96d1\\u8ac7 2023-11-14 22:13\", \"categories\": [\"\\u96d1\\u8ac7\"], \"description\": \"\\u6bcd\\u696d\", \"like_count\": 7, \"thumbnail\": \"https://img.whowatch.example/t.jpg\", \"timestamp\": 1784016434, \"uploader\": \"\\u3088\\u308b\\u306e\\u2b50\\ufe0f\\u3072\\u304b\\u308a\", \"uploader_id\": \"\\u3075:pikari\", \"webpage_url\": \"https://whowatch.tv/viewer/74386035\", \"original_url\": \"https://whowatch.tv/viewer/74386035\", \"webpage_url_basename\": \"74386035\", \"webpage_url_domain\": \"whowatch.tv\", \"extractor\": \"whowatch\", \"extractor_key\": \"WhoWatch\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.whowatch.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"74386035\", \"fulltitle\": \"\\u96d1\\u8ac7\", \"upload_date\": \"20260714\", \"release_year\": null, \"is_live\": true, \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"2000\", \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_filename\": \"\\u96d1\\u8ac7 2023-11-14 22_13 [74386035].mp4\", \"filename\": \"\\u96d1\\u8ac7 2023-11-14 22_13 [74386035].mp4\", \"__write_download_archive\": false}], \"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "whowatch",
+   "name": "live formats",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"live\": {\"live_status\": \"PUBLISHING\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"雑談\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:pikari\", \"name\": \"よるの⭐️ひかり\", \"account_name\": \"ふ:pikari\"}}, \"comment_count\": \"42\"}"
+    },
+    {
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true",
+     "body": "{\"hls_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nhls_360p30.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nsrc_1920x1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nplain.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "[whowatch] Extracting URL: https://whowatch.tv/viewer/74386035",
+    "[whowatch] 74386035: Downloading JSON metadata",
+    "[whowatch] 74386035: Downloading JSON metadata",
+    "[whowatch] 74386035: Downloading m3u8 information",
+    "[info] Available formats for 74386035:",
+    "ID   EXT RESOLUTION FPS |   TBR PROTO | VCODEC  ACODEC",
+    "-------------------------------------------------------",
+    "900  mp4 unknown        |  900k m3u8  | unknown unknown",
+    "800  mp4 640x360     30 |  800k m3u8  | unknown unknown",
+    "2000 mp4 1920x1080      | 2000k m3u8  | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "whowatch",
+   "name": "live from start",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"live\": {\"live_status\": \"PUBLISHING\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"雑談\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:pikari\", \"name\": \"よるの⭐️ひかり\", \"account_name\": \"ふ:pikari\"}}, \"comment_count\": \"42\"}"
+    },
+    {
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true",
+     "body": "{\"hls_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nhls_360p30.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nsrc_1920x1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nplain.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J",
+    "--live-from-start"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035/watch_info?hls=true"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"74386035\", \"comment_count\": 42, \"formats\": [{\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/plain.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"downloader_options\": {\"ffmpeg_args\": [\"-live_start_index\", \"0\"]}, \"is_from_start\": true, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - unknown\"}, {\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/hls_360p30.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": 30, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"downloader_options\": {\"ffmpeg_args\": [\"-live_start_index\", \"0\"]}, \"is_from_start\": true, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"downloader_options\": {\"ffmpeg_args\": [\"-live_start_index\", \"0\"]}, \"is_from_start\": true, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\"}], \"live_status\": \"is_live\", \"uploader_url\": \"https://whowatch.tv/profile/w:pikari\", \"concurrent_view_count\": 15, \"view_count\": 300, \"title\": \"\\u96d1\\u8ac7\", \"categories\": [\"\\u96d1\\u8ac7\"], \"description\": \"\\u6bcd\\u696d\", \"like_count\": 7, \"thumbnail\": \"https://img.whowatch.example/t.jpg\", \"timestamp\": 1784016434, \"uploader\": \"\\u3088\\u308b\\u306e\\u2b50\\ufe0f\\u3072\\u304b\\u308a\", \"uploader_id\": \"\\u3075:pikari\", \"webpage_url\": \"https://whowatch.tv/viewer/74386035\", \"original_url\": \"https://whowatch.tv/viewer/74386035\", \"webpage_url_basename\": \"74386035\", \"webpage_url_domain\": \"whowatch.tv\", \"extractor\": \"whowatch\", \"extractor_key\": \"WhoWatch\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.whowatch.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"74386035\", \"fulltitle\": \"\\u96d1\\u8ac7\", \"upload_date\": \"20260714\", \"release_year\": null, \"is_live\": true, \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"2000\", \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"downloader_options\": {\"ffmpeg_args\": [\"-live_start_index\", \"0\"]}, \"is_from_start\": true, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_filename\": \"\\u96d1\\u8ac7 [74386035].mp4\", \"filename\": \"\\u96d1\\u8ac7 [74386035].mp4\", \"__write_download_archive\": false}], \"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"downloader_options\": {\"ffmpeg_args\": [\"-live_start_index\", \"0\"]}, \"is_from_start\": true, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "whowatch",
+   "name": "archive",
+   "url": "https://whowatch.tv/archives/73287032",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/73287032",
+     "body": "{\"live\": {\"live_status\": \"FINISHED\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:yossan\"}}, \"comment_count\": \"42\", \"archive_play_count\": \"99\"}"
+    },
+    {
+     "url": "https://api.whowatch.tv/lives/73287032/play_archive",
+     "body": "{\"hls_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nhls_360p30.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nsrc_1920x1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nplain.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/73287032"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/73287032/play_archive"
+    },
+    {
+     "method": "GET",
+     "url": "https://hls.whowatch.example/live/abc/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"73287032\", \"comment_count\": 42, \"formats\": [{\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/plain.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - unknown\"}, {\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/hls_360p30.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": 30, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\"}], \"live_status\": \"was_live\", \"uploader_url\": \"https://whowatch.tv/profile/w:yossan\", \"duration\": 10802, \"view_count\": 99, \"title\": \"\\u96d1\\u8ac7\", \"description\": \"\\u6bcd\\u696d\", \"like_count\": 7, \"thumbnail\": \"https://img.whowatch.example/t.jpg\", \"timestamp\": 1784016434, \"webpage_url\": \"https://whowatch.tv/archives/73287032\", \"original_url\": \"https://whowatch.tv/archives/73287032\", \"webpage_url_basename\": \"73287032\", \"webpage_url_domain\": \"whowatch.tv\", \"extractor\": \"whowatch\", \"extractor_key\": \"WhoWatch\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.whowatch.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"73287032\", \"fulltitle\": \"\\u96d1\\u8ac7\", \"duration_string\": \"3:00:02\", \"upload_date\": \"20260714\", \"release_year\": null, \"is_live\": false, \"was_live\": true, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"2000\", \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_filename\": \"\\u96d1\\u8ac7 [73287032].mp4\", \"filename\": \"\\u96d1\\u8ac7 [73287032].mp4\", \"__write_download_archive\": false}], \"format_id\": \"2000\", \"format_index\": null, \"url\": \"https://hls.whowatch.example/live/abc/src_1920x1080.m3u8\", \"manifest_url\": \"https://hls.whowatch.example/live/abc/playlist.m3u8\", \"tbr\": 2000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1920, \"height\": 1080, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"2000 - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "whowatch",
+   "name": "archive deleted",
+   "url": "https://whowatch.tv/archives/73287032",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/73287032",
+     "body": "{\"live\": {\"live_status\": \"DELETED\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:yossan\"}}, \"comment_count\": \"42\", \"archive_play_count\": \"99\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/73287032"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] 73287032: This video is no longer available"
+   ]
+  },
+  {
+   "site": "whowatch",
+   "name": "not live",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"live\": {\"live_status\": \"FINISHED\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:yossan\"}}, \"comment_count\": \"42\", \"archive_play_count\": \"99\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] w:yossan: The channel is not currently live"
+   ]
+  },
+  {
+   "site": "whowatch",
+   "name": "not live no user",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] 74386035: The channel is not currently live"
+   ]
+  },
+  {
+   "site": "whowatch",
+   "name": "api error",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"error_code\": \"E404\", \"error_message\": \"<p>Not found</p>\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] 74386035: E404: Not found; please report this issue"
+   ]
+  },
+  {
+   "site": "whowatch",
+   "name": "api error code only",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/74386035",
+     "body": "{\"error_code\": \"E500\", \"error_message\": \"\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] 74386035: E500; please report this issue"
+   ]
+  },
+  {
+   "site": "whowatch",
+   "name": "no hls",
+   "url": "https://whowatch.tv/archives/73287032",
+   "responses": [
+    {
+     "url": "https://api.whowatch.tv/lives/73287032",
+     "body": "{\"live\": {\"live_status\": \"FINISHED\", \"title\": \"<b>雑談</b>\", \"category\": {\"name\": \"\"}, \"telop\": \"母業\", \"nice_info\": {\"total_count\": \"7\"}, \"latest_thumbnail_url\": \"https://img.whowatch.example/t.jpg\", \"started_at\": 1784016434123, \"view_count\": 15, \"total_view_count\": 300, \"running_time\": 10802, \"user\": {\"user_path\": \"w:yossan\"}}, \"comment_count\": \"42\", \"archive_play_count\": \"99\"}"
+    },
+    {
+     "url": "https://api.whowatch.tv/lives/73287032/play_archive",
+     "body": "{\"hls_url\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/73287032"
+    },
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/73287032/play_archive"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] 73287032: Unable to extract m3u8 URL; please report this issue"
+   ]
+  },
+  {
+   "site": "whowatch",
+   "name": "missing",
+   "url": "https://whowatch.tv/viewer/74386035",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.whowatch.tv/lives/74386035"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [whowatch] 74386035: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "wistia",
    "name": "media",
    "url": "wistia:807fafadvk",

@@ -1130,6 +1130,11 @@ Known differences from yt-dlp:
 - `adapters/telewebion.lua`, following yt-dlp's telewebion.py: an episode from Telewebion's GraphQL API, with decimal ids turned to hex, and its channel's HLS playlist.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1630 site cases match.
 
+#### 9zzzo. whowatch (done)
+
+- `adapters/whowatch.lua`, following yt-dlp's whowatch.py: a live broadcast's or an archive's HLS playlist, with each rendition's size and frame rate read from its address, and the API's own errors.
+- Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1642 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
