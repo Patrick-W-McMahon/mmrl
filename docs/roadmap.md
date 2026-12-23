@@ -1108,6 +1108,11 @@ Known differences from yt-dlp:
 - `adapters/mixlr.lua` and `adapters/mixlr-recording.lua`, following yt-dlp's mixlr.py: a live event's progressive stream, checked with a HEAD request and typed by its reply, or the time a coming event starts; and a recording's file.
 - Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1590 site cases match.
 
+#### 9zzzk. CloudyCDN and Backscreen (done)
+
+- `adapters/cloudycdn.lua`, following yt-dlp's cloudycdn.py: an embed's HLS sources, posted for as the embed does, with video-only renditions marked as having no audio.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1596 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

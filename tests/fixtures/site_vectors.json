@@ -12305,6 +12305,223 @@
    ]
   },
   {
+   "site": "cloudycdn",
+   "name": "media",
+   "url": "https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+   "responses": [
+    {
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F",
+     "body": "{\"name\": \"D23-6000-105_cetstud\", \"duration\": \"1442\", \"upload_date\": \"2023-11-21T17:52:31+00:00\", \"source\": {\"poster\": \"https://store.bstrm.example/p.jpg\", \"sources\": [{\"src\": \"https://cdn.cloudy.example/a/playlist.m3u8\"}, {\"src\": \"nope\"}, {\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    },
+    {
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"lv\",NAME=\"LV\",URI=\"subs.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b800000_vo_x.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b900000.m3u8\n"
+    },
+    {
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhd.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"46k_d23-6000-105\", \"formats\": [{\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/a/chunklist_b800000_vo_x.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/a/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"acodec\": \"none\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 800.0, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/a/chunklist_b900000.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/a/playlist.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 640x360\"}, {\"format_id\": \"3000\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/b/hd.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/b/playlist.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3000 - 1280x720\"}], \"subtitles\": {\"lv\": [{\"url\": \"https://cdn.cloudy.example/a/subs.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"title\": \"D23-6000-105_cetstud\", \"duration\": 1442, \"timestamp\": 1700589151, \"thumbnail\": \"https://store.bstrm.example/p.jpg\", \"webpage_url\": \"https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?\", \"original_url\": \"https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?\", \"webpage_url_basename\": \"46k_d23-6000-105\", \"webpage_url_domain\": \"embed.cloudycdn.services\", \"extractor\": \"CloudyCDN\", \"extractor_key\": \"CloudyCDN\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://store.bstrm.example/p.jpg\", \"id\": \"0\"}], \"display_id\": \"46k_d23-6000-105\", \"fulltitle\": \"D23-6000-105_cetstud\", \"duration_string\": \"24:02\", \"upload_date\": \"20231121\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"3000\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/b/hd.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/b/playlist.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3000 - 1280x720\", \"_filename\": \"D23-6000-105_cetstud [46k_d23-6000-105].mp4\", \"filename\": \"D23-6000-105_cetstud [46k_d23-6000-105].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cloudycdn",
+   "name": "media json",
+   "url": "https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+   "responses": [
+    {
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F",
+     "body": "{\"name\": \"D23-6000-105_cetstud\", \"duration\": \"1442\", \"upload_date\": \"2023-11-21T17:52:31+00:00\", \"source\": {\"poster\": \"https://store.bstrm.example/p.jpg\", \"sources\": [{\"src\": \"https://cdn.cloudy.example/a/playlist.m3u8\"}, {\"src\": \"nope\"}, {\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    },
+    {
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"lv\",NAME=\"LV\",URI=\"subs.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b800000_vo_x.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b900000.m3u8\n"
+    },
+    {
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhd.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"46k_d23-6000-105\", \"formats\": [{\"format_id\": \"800\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/a/chunklist_b800000_vo_x.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/a/playlist.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"acodec\": \"none\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 800.0, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"800 - 640x360\"}, {\"format_id\": \"900\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/a/chunklist_b900000.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/a/playlist.m3u8\", \"tbr\": 900.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"900 - 640x360\"}, {\"format_id\": \"3000\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/b/hd.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/b/playlist.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3000 - 1280x720\"}], \"subtitles\": {\"lv\": [{\"url\": \"https://cdn.cloudy.example/a/subs.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"title\": \"D23-6000-105_cetstud\", \"duration\": 1442, \"timestamp\": 1700589151, \"thumbnail\": \"https://store.bstrm.example/p.jpg\", \"webpage_url\": \"https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?\", \"original_url\": \"https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?\", \"webpage_url_basename\": \"46k_d23-6000-105\", \"webpage_url_domain\": \"embed.cloudycdn.services\", \"extractor\": \"CloudyCDN\", \"extractor_key\": \"CloudyCDN\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://store.bstrm.example/p.jpg\", \"id\": \"0\"}], \"display_id\": \"46k_d23-6000-105\", \"fulltitle\": \"D23-6000-105_cetstud\", \"duration_string\": \"24:02\", \"upload_date\": \"20231121\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"3000\", \"url\": \"https://cdn.cloudy.example/b/hd.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/b/playlist.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3000 - 1280x720\", \"_filename\": \"D23-6000-105_cetstud [46k_d23-6000-105].mp4\", \"filename\": \"D23-6000-105_cetstud [46k_d23-6000-105].mp4\", \"__write_download_archive\": false}], \"format_id\": \"3000\", \"format_index\": null, \"url\": \"https://cdn.cloudy.example/b/hd.m3u8\", \"manifest_url\": \"https://cdn.cloudy.example/b/playlist.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"3000 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cloudycdn",
+   "name": "media formats",
+   "url": "https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+   "responses": [
+    {
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F",
+     "body": "{\"name\": \"D23-6000-105_cetstud\", \"duration\": \"1442\", \"upload_date\": \"2023-11-21T17:52:31+00:00\", \"source\": {\"poster\": \"https://store.bstrm.example/p.jpg\", \"sources\": [{\"src\": \"https://cdn.cloudy.example/a/playlist.m3u8\"}, {\"src\": \"nope\"}, {\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    },
+    {
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"lv\",NAME=\"LV\",URI=\"subs.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b800000_vo_x.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b900000.m3u8\n"
+    },
+    {
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhd.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "[CloudyCDN] Extracting URL: https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+    "[CloudyCDN] 46k_d23-6000-105: Downloading JSON metadata",
+    "[CloudyCDN] 46k_d23-6000-105: Downloading m3u8 information",
+    "[CloudyCDN] 46k_d23-6000-105: Downloading m3u8 information",
+    "[info] Available formats for 46k_d23-6000-105:",
+    "ID   EXT RESOLUTION |   FILESIZE   TBR PROTO | VCODEC   VBR ACODEC",
+    "----------------------------------------------------------------------",
+    "800  mp4 640x360    | ~137.52MiB  800k m3u8  | unknown 800k video only",
+    "900  mp4 640x360    | ~154.71MiB  900k m3u8  | unknown      unknown",
+    "3000 mp4 1280x720   | ~515.70MiB 3000k m3u8  | unknown      unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cloudycdn",
+   "name": "backscreen",
+   "url": "https://embed.backscreen.com/ltv/media/32j_z25-0600-127",
+   "responses": [
+    {
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127",
+     "body": "{\"name\": 5, \"source\": {\"sources\": [{\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127"
+    },
+    {
+     "method": "GET",
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [CloudyCDN] 32j_z25-0600-127: Failed to download m3u8 information: HTTP Error 404: Not Found",
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "ERROR: [CloudyCDN] 32j_z25-0600-127: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "cloudycdn",
+   "name": "no sources",
+   "url": "https://embed.backscreen.com/ltv/media/32j_z25-0600-127",
+   "responses": [
+    {
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127",
+     "body": "{\"name\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [CloudyCDN] 32j_z25-0600-127: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "cloudycdn",
+   "name": "missing",
+   "url": "https://embed.backscreen.com/ltv/media/32j_z25-0600-127",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [CloudyCDN] 32j_z25-0600-127: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "clyp",
    "name": "audio",
    "url": "https://clyp.it/iynkjk4b",
