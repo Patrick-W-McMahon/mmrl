@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "name": "track",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"dr-kreep.wav\"}"
+    }
+   ]
+  },
+  {
+   "name": "track json",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"dr-kreep.wav\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "track formats",
+   "url": "https://www.hearthis.at/moofi/dr-kreep/",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep/",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"dr-kreep.wav\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "download not media",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Dance, House\", \"description\": \"A track\", \"artwork_url\": null, \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"page.html\", \"thumb\": \"https://hearthis.example/t.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no filename",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\"}"
+    }
+   ]
+  },
+  {
+   "name": "no user",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"1\", \"title\": \"x\", \"stream_url\": \"https://hearthis.example/s.mp3\"}"
+    }
+   ]
+  },
+  {
+   "name": "bare user",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"1\", \"user\": {}, \"stream_url\": \"https://hearthis.example/s.mp3\", \"playback_count\": 5, \"duration\": 1.5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no formats",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"1\", \"user\": {\"username\": \"a\"}, \"title\": \"b\"}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": []
+  }
+ ]
+}

@@ -24226,6 +24226,217 @@
    ]
   },
   {
+   "site": "hearthisat",
+   "name": "track",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"dr-kreep.wav\"}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"150939\", \"display_id\": \"moofi - dr-kreep\", \"title\": \"Moofi - Dr. Kreep\", \"formats\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\"}, {\"format_id\": \"wav\", \"vcodec\": \"none\", \"ext\": \"wav\", \"url\": \"https://hearthis.example/d\", \"acodec\": \"wav\", \"quality\": 2, \"protocol\": \"https\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wav - audio only\"}], \"thumbnail\": \"https://hearthis.example/a.jpg\", \"description\": \"A track\", \"duration\": 70, \"timestamp\": 1421564134, \"view_count\": 1234, \"genre\": \"Experimental\", \"webpage_url\": \"https://hearthis.at/moofi/dr-kreep\", \"original_url\": \"https://hearthis.at/moofi/dr-kreep\", \"webpage_url_basename\": \"dr-kreep\", \"webpage_url_domain\": \"hearthis.at\", \"extractor\": \"HearThisAt\", \"extractor_key\": \"HearThisAt\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://hearthis.example/a.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Moofi - Dr. Kreep\", \"duration_string\": \"1:10\", \"upload_date\": \"20150118\", \"release_year\": null, \"genres\": [\"Experimental\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"wav\", \"vcodec\": \"none\", \"ext\": \"wav\", \"url\": \"https://hearthis.example/d\", \"acodec\": \"wav\", \"quality\": 2, \"protocol\": \"https\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wav - audio only\", \"_filename\": \"Moofi - Dr. Kreep [150939].wav\", \"filename\": \"Moofi - Dr. Kreep [150939].wav\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hearthisat",
+   "name": "track json",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"dr-kreep.wav\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"150939\", \"display_id\": \"moofi - dr-kreep\", \"title\": \"Moofi - Dr. Kreep\", \"formats\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\"}, {\"format_id\": \"wav\", \"vcodec\": \"none\", \"ext\": \"wav\", \"url\": \"https://hearthis.example/d\", \"acodec\": \"wav\", \"quality\": 2, \"protocol\": \"https\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wav - audio only\"}], \"thumbnail\": \"https://hearthis.example/a.jpg\", \"description\": \"A track\", \"duration\": 70, \"timestamp\": 1421564134, \"view_count\": 1234, \"genre\": \"Experimental\", \"webpage_url\": \"https://hearthis.at/moofi/dr-kreep\", \"original_url\": \"https://hearthis.at/moofi/dr-kreep\", \"webpage_url_basename\": \"dr-kreep\", \"webpage_url_domain\": \"hearthis.at\", \"extractor\": \"HearThisAt\", \"extractor_key\": \"HearThisAt\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://hearthis.example/a.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Moofi - Dr. Kreep\", \"duration_string\": \"1:10\", \"upload_date\": \"20150118\", \"release_year\": null, \"genres\": [\"Experimental\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"wav\", \"vcodec\": \"none\", \"ext\": \"wav\", \"url\": \"https://hearthis.example/d\", \"acodec\": \"wav\", \"quality\": 2, \"protocol\": \"https\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wav - audio only\", \"_filename\": \"Moofi - Dr. Kreep [150939].wav\", \"filename\": \"Moofi - Dr. Kreep [150939].wav\", \"__write_download_archive\": false}], \"format_id\": \"wav\", \"vcodec\": \"none\", \"ext\": \"wav\", \"url\": \"https://hearthis.example/d\", \"acodec\": \"wav\", \"quality\": 2, \"protocol\": \"https\", \"audio_ext\": \"wav\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"wav - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hearthisat",
+   "name": "track formats",
+   "url": "https://www.hearthis.at/moofi/dr-kreep/",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep/",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"dr-kreep.wav\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep/"
+    }
+   ],
+   "stdout": [
+    "[HearThisAt] Extracting URL: https://www.hearthis.at/moofi/dr-kreep/",
+    "[HearThisAt] moofi - dr-kreep: Downloading JSON metadata",
+    "[info] Available formats for 150939:",
+    "ID  EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "----------------------------------------------",
+    "mp3 mp3 audio only | https | audio only mp3",
+    "wav wav audio only | https | audio only wav"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hearthisat",
+   "name": "download not media",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Dance, House\", \"description\": \"A track\", \"artwork_url\": null, \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\", \"download_filename\": \"page.html\", \"thumb\": \"https://hearthis.example/t.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"150939\", \"display_id\": \"moofi - dr-kreep\", \"title\": \"Moofi - Dr. Kreep\", \"formats\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\"}], \"thumbnail\": \"https://hearthis.example/t.jpg\", \"description\": \"A track\", \"duration\": 70, \"timestamp\": 1421564134, \"view_count\": 1234, \"genre\": \"Dance, House\", \"webpage_url\": \"https://hearthis.at/moofi/dr-kreep\", \"original_url\": \"https://hearthis.at/moofi/dr-kreep\", \"webpage_url_basename\": \"dr-kreep\", \"webpage_url_domain\": \"hearthis.at\", \"extractor\": \"HearThisAt\", \"extractor_key\": \"HearThisAt\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://hearthis.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Moofi - Dr. Kreep\", \"duration_string\": \"1:10\", \"upload_date\": \"20150118\", \"release_year\": null, \"genres\": [\"Dance\", \"House\"], \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_filename\": \"Moofi - Dr. Kreep [150939].mp3\", \"filename\": \"Moofi - Dr. Kreep [150939].mp3\", \"__write_download_archive\": false}], \"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hearthisat",
+   "name": "no filename",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"150939\", \"user\": {\"username\": \"Moofi\"}, \"title\": \"Dr. Kreep\", \"genre\": \"Experimental\", \"description\": \"A track\", \"artwork_url\": \"https://hearthis.example/a.jpg\", \"playback_count\": \"1,234\", \"duration\": \"70\", \"release_timestamp\": 1421564134, \"stream_url\": \"https://hearthis.example/s.mp3\", \"download_url\": \"https://hearthis.example/d\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: An extractor error has occurred. (caused by KeyError('download_filename')); please report this issue"
+   ]
+  },
+  {
+   "site": "hearthisat",
+   "name": "no user",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"1\", \"title\": \"x\", \"stream_url\": \"https://hearthis.example/s.mp3\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'NoneType' object has no attribute 'get'"
+   ]
+  },
+  {
+   "site": "hearthisat",
+   "name": "bare user",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"1\", \"user\": {}, \"stream_url\": \"https://hearthis.example/s.mp3\", \"playback_count\": 5, \"duration\": 1.5}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1\", \"display_id\": \"moofi - dr-kreep\", \"title\": \"None - None\", \"formats\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\"}], \"thumbnail\": null, \"description\": null, \"timestamp\": null, \"view_count\": 5, \"genre\": null, \"webpage_url\": \"https://hearthis.at/moofi/dr-kreep\", \"original_url\": \"https://hearthis.at/moofi/dr-kreep\", \"webpage_url_basename\": \"dr-kreep\", \"webpage_url_domain\": \"hearthis.at\", \"extractor\": \"HearThisAt\", \"extractor_key\": \"HearThisAt\", \"playlist\": null, \"playlist_index\": null, \"fulltitle\": \"None - None\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_filename\": \"None - None [1].mp3\", \"filename\": \"None - None [1].mp3\", \"__write_download_archive\": false}], \"format_id\": \"mp3\", \"vcodec\": \"none\", \"acodec\": \"mp3\", \"url\": \"https://hearthis.example/s.mp3\", \"ext\": \"mp3\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mp3 - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "hearthisat",
+   "name": "no formats",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [
+    {
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep",
+     "body": "{\"id\": \"1\", \"user\": {\"username\": \"a\"}, \"title\": \"b\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [HearThisAt] 1: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "hearthisat",
+   "name": "missing",
+   "url": "https://hearthis.at/moofi/dr-kreep",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api-v2.hearthis.at/moofi/dr-kreep"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [HearThisAt] moofi - dr-kreep: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "hitrecord",
    "name": "record",
    "url": "https://hitrecord.org/records/2954362",
