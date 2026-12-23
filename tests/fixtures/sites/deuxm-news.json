@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "name": "news",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"13497\", \"title\": \"Kan Ya Mkan\", \"image\": [\"https://videos.2m.example/k.mp4\"], \"content\": \"Le phare.\", \"cover\": \"https://2m.example/c.jpg\"}]}}"
+    }
+   ]
+  },
+  {
+   "name": "news json",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"13497\", \"title\": \"Kan Ya Mkan\", \"image\": [\"https://videos.2m.example/k.mp4\"], \"content\": \"Le phare.\", \"cover\": \"https://2m.example/c.jpg\"}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"1\", \"image\": [\"https://videos.2m.example/k.mp4\"]}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no image",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{\"id\": \"1\", \"image\": []}]}}"
+    }
+   ]
+  },
+  {
+   "name": "no id",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": [{}]}}"
+    }
+   ]
+  },
+  {
+   "name": "no articles",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{\"response\": {\"article\": []}}"
+    }
+   ]
+  },
+  {
+   "name": "no response",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/articlesByUrl?lang=fr&url=/news/Kan-Ya-Mkan-20221028",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://2m.ma/fr/news/Kan-Ya-Mkan-20221028",
+   "responses": []
+  }
+ ]
+}

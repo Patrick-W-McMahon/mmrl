@@ -499,7 +499,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
         result->url = own->as_string();
         page = own->as_string();
     }
-    if (!info.find("id")) {
+    if (!info.find("id") && !ext.no_id) {
         if (!page) {
             if (top) info.set("id", Value::string(origin.url));
         } else {
@@ -647,6 +647,8 @@ Value format_json_impl(const MediaCandidate &m, std::optional<double> duration) 
     if (m.is_from_start) f.set("is_from_start", Value::boolean(true));
     if (m.duration) {
         f.set("duration", m.duration_integer ? Value::integer(static_cast<std::int64_t>(*m.duration)) : Value::number(*m.duration));
+    } else if (m.duration_none) {
+        f.set("duration", Value());
     }
     if (m.rows) f.set("rows", Value::integer(m.rows));
     if (m.columns) f.set("columns", Value::integer(m.columns));

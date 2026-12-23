@@ -1,0 +1,102 @@
+{
+ "cases": [
+  {
+   "name": "media",
+   "url": "https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+   "responses": [
+    {
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F",
+     "body": "{\"name\": \"D23-6000-105_cetstud\", \"duration\": \"1442\", \"upload_date\": \"2023-11-21T17:52:31+00:00\", \"source\": {\"poster\": \"https://store.bstrm.example/p.jpg\", \"sources\": [{\"src\": \"https://cdn.cloudy.example/a/playlist.m3u8\"}, {\"src\": \"nope\"}, {\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    },
+    {
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"lv\",NAME=\"LV\",URI=\"subs.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b800000_vo_x.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b900000.m3u8\n"
+    },
+    {
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhd.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "media json",
+   "url": "https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+   "responses": [
+    {
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F",
+     "body": "{\"name\": \"D23-6000-105_cetstud\", \"duration\": \"1442\", \"upload_date\": \"2023-11-21T17:52:31+00:00\", \"source\": {\"poster\": \"https://store.bstrm.example/p.jpg\", \"sources\": [{\"src\": \"https://cdn.cloudy.example/a/playlist.m3u8\"}, {\"src\": \"nope\"}, {\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    },
+    {
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"lv\",NAME=\"LV\",URI=\"subs.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b800000_vo_x.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b900000.m3u8\n"
+    },
+    {
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhd.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "media formats",
+   "url": "https://embed.cloudycdn.services/ltv/media/46k_d23-6000-105?",
+   "responses": [
+    {
+     "url": "https://player.cloudycdn.services/player/ltv/media/46k_d23-6000-105/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.cloudycdn.services%2Fltv%2Fmedia%2F46k_d23-6000-105%3F",
+     "body": "{\"name\": \"D23-6000-105_cetstud\", \"duration\": \"1442\", \"upload_date\": \"2023-11-21T17:52:31+00:00\", \"source\": {\"poster\": \"https://store.bstrm.example/p.jpg\", \"sources\": [{\"src\": \"https://cdn.cloudy.example/a/playlist.m3u8\"}, {\"src\": \"nope\"}, {\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    },
+    {
+     "url": "https://cdn.cloudy.example/a/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"lv\",NAME=\"LV\",URI=\"subs.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b800000_vo_x.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000,RESOLUTION=640x360,SUBTITLES=\"s\"\nchunklist_b900000.m3u8\n"
+    },
+    {
+     "url": "https://cdn.cloudy.example/b/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhd.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "backscreen",
+   "url": "https://embed.backscreen.com/ltv/media/32j_z25-0600-127",
+   "responses": [
+    {
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127",
+     "body": "{\"name\": 5, \"source\": {\"sources\": [{\"src\": \"https://cdn.cloudy.example/b/playlist.m3u8\"}]}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no sources",
+   "url": "https://embed.backscreen.com/ltv/media/32j_z25-0600-127",
+   "responses": [
+    {
+     "url": "https://player.backscreen.com/player/ltv/media/32j_z25-0600-127/",
+     "method": "POST",
+     "request_body": "version=6.4.0&referer=https%3A%2F%2Fembed.backscreen.com%2Fltv%2Fmedia%2F32j_z25-0600-127",
+     "body": "{\"name\": \"x\"}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://embed.backscreen.com/ltv/media/32j_z25-0600-127",
+   "responses": []
+  }
+ ]
+}

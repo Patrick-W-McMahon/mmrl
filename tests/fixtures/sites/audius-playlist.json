@@ -1,0 +1,153 @@
+{
+ "cases": [
+  {
+   "name": "playlist",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": [{\"id\": \"a\"}, {\"id\": \"b\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "album print",
+   "url": "https://audius.co/kami/album/al-1",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/album/al-1",
+     "body": "{\"data\": [{\"id\": 7}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/7/tracks",
+     "body": "{\"data\": [{\"id\": \"a\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url",
+    "--print",
+    "playlist_title"
+   ]
+  },
+  {
+   "name": "two",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}, {\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "no id",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"x\": 1}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "track not dict",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": [\"a\"]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "track no id",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": [{\"id\": \"\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "tracks dict",
+   "url": "https://audius.co/kami/playlist/mix-123",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/resolve?url=https://audius.co/kami/playlist/mix-123",
+     "body": "{\"data\": [{\"id\": \"PL1\", \"playlist_name\": \"Mix\", \"description\": \"d\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/playlists/PL1/tracks",
+     "body": "{\"data\": {\"a\": 1}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

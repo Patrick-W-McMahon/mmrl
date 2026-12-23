@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "name": "episode",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"id\": 36924, \"title\": \"The Adam Friedland Show Podcast\", \"slug\": \"the-adam-friedland-show-podcast-extra-long\", \"description\": \"Comedy\", \"summary\": {\"categories\": [{\"text\": \"Comedy\"}, {\"text\": \"News\"}, {\"text\": \"\"}]}, \"categories\": [{\"text\": \"News\"}, {\"text\": \"Arts\"}, {\"text\": 3}], \"tags\": [{\"text\": \"comedy\"}, {\"text\": \"dark humor\"}, {}]}"
+    },
+    {
+     "url": "https://api.podchaser.com/podcasts/36924/episodes/104365585/player_ids",
+     "body": "{\"id\": 104365585, \"title\": \"Ep. 285 – freeze me off\", \"description\": \"cam ahn\", \"audio_url\": \"https://podchaser.example/a.mp3\", \"image_url\": \"https://podchaser.example/i.jpg\", \"length\": \"3708\", \"air_date\": \"2021-11-10 08:00:59\", \"rating\": \"4\", \"slug\": \"ep-285-freeze-me-off\"}"
+    }
+   ]
+  },
+  {
+   "name": "episode json",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"id\": 36924, \"title\": \"The Adam Friedland Show Podcast\", \"slug\": \"the-adam-friedland-show-podcast-extra-long\", \"description\": \"Comedy\", \"summary\": {\"categories\": [{\"text\": \"Comedy\"}, {\"text\": \"News\"}, {\"text\": \"\"}]}, \"categories\": [{\"text\": \"News\"}, {\"text\": \"Arts\"}, {\"text\": 3}], \"tags\": [{\"text\": \"comedy\"}, {\"text\": \"dark humor\"}, {}]}"
+    },
+    {
+     "url": "https://api.podchaser.com/podcasts/36924/episodes/104365585/player_ids",
+     "body": "{\"id\": 104365585, \"title\": \"Ep. 285 – freeze me off\", \"description\": \"cam ahn\", \"audio_url\": \"https://podchaser.example/a.mp3\", \"image_url\": \"https://podchaser.example/i.jpg\", \"length\": \"3708\", \"air_date\": \"2021-11-10 08:00:59\", \"rating\": \"4\", \"slug\": \"ep-285-freeze-me-off\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode bare podcast",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"title\": 5}"
+    },
+    {
+     "url": "https://api.podchaser.com/podcasts/36924/episodes/104365585/player_ids",
+     "body": "{\"id\": 104365585, \"title\": \"Ep. 285 – freeze me off\", \"description\": \"cam ahn\", \"audio_url\": \"https://podchaser.example/a.mp3\", \"image_url\": \"https://podchaser.example/i.jpg\", \"length\": \"3708\", \"air_date\": \"2021-11-10 08:00:59\", \"rating\": \"4\", \"slug\": null}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode no slugs",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"id\": 36924}"
+    },
+    {
+     "url": "https://api.podchaser.com/podcasts/36924/episodes/104365585/player_ids",
+     "body": "{\"id\": 104365585, \"audio_url\": \"https://podchaser.example/a.m4a\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode string id",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"id\": 36924, \"title\": \"The Adam Friedland Show Podcast\", \"slug\": \"the-adam-friedland-show-podcast-extra-long\", \"description\": \"Comedy\", \"summary\": {\"categories\": [{\"text\": \"Comedy\"}, {\"text\": \"News\"}, {\"text\": \"\"}]}, \"categories\": [{\"text\": \"News\"}, {\"text\": \"Arts\"}, {\"text\": 3}], \"tags\": [{\"text\": \"comedy\"}, {\"text\": \"dark humor\"}, {}]}"
+    },
+    {
+     "url": "https://api.podchaser.com/podcasts/36924/episodes/104365585/player_ids",
+     "body": "{\"id\": \"104365585\", \"title\": \"Ep. 285 – freeze me off\", \"description\": \"cam ahn\", \"audio_url\": \"https://podchaser.example/a.mp3\", \"image_url\": \"https://podchaser.example/i.jpg\", \"length\": \"3708\", \"air_date\": \"2021-11-10 08:00:59\", \"rating\": \"4\", \"slug\": \"ep-285-freeze-me-off\"}"
+    }
+   ]
+  },
+  {
+   "name": "episode no audio",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"id\": 36924, \"title\": \"The Adam Friedland Show Podcast\", \"slug\": \"the-adam-friedland-show-podcast-extra-long\", \"description\": \"Comedy\", \"summary\": {\"categories\": [{\"text\": \"Comedy\"}, {\"text\": \"News\"}, {\"text\": \"\"}]}, \"categories\": [{\"text\": \"News\"}, {\"text\": \"Arts\"}, {\"text\": 3}], \"tags\": [{\"text\": \"comedy\"}, {\"text\": \"dark humor\"}, {}]}"
+    },
+    {
+     "url": "https://api.podchaser.com/podcasts/36924/episodes/104365585/player_ids",
+     "body": "{\"id\": 104365585, \"title\": \"Ep. 285 – freeze me off\", \"description\": \"cam ahn\", \"audio_url\": null, \"image_url\": \"https://podchaser.example/i.jpg\", \"length\": \"3708\", \"air_date\": \"2021-11-10 08:00:59\", \"rating\": \"4\", \"slug\": \"ep-285-freeze-me-off\"}"
+    }
+   ]
+  },
+  {
+   "name": "episode missing",
+   "url": "https://www.podchaser.com/podcasts/cum-town-36924/episodes/ep-285-freeze-me-off-104365585",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/36924",
+     "body": "{\"id\": 36924, \"title\": \"The Adam Friedland Show Podcast\", \"slug\": \"the-adam-friedland-show-podcast-extra-long\", \"description\": \"Comedy\", \"summary\": {\"categories\": [{\"text\": \"Comedy\"}, {\"text\": \"News\"}, {\"text\": \"\"}]}, \"categories\": [{\"text\": \"News\"}, {\"text\": \"Arts\"}, {\"text\": 3}], \"tags\": [{\"text\": \"comedy\"}, {\"text\": \"dark humor\"}, {}]}"
+    }
+   ]
+  },
+  {
+   "name": "podcast",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/28853",
+     "body": "{\"id\": 28853, \"title\": \"The Bone Zone\", \"description\": \"The official home\", \"slug\": \"the-bone-zone\"}"
+    },
+    {
+     "url": "https://api.podchaser.com/list/episode",
+     "method": "POST",
+     "request_body": "{\"start\": 0, \"count\": 100, \"sort_order\": \"SORT_ORDER_RECENT\", \"filters\": {\"podcast_id\": \"28853\"}, \"options\": {}}",
+     "body": "{\"entities\": [{\"id\": 1000, \"title\": \"E0\", \"audio_url\": \"https://podchaser.example/0.mp3\", \"slug\": \"e0\"}, {\"id\": 1001, \"title\": \"E1\", \"audio_url\": \"https://podchaser.example/1.mp3\", \"slug\": \"e1\"}, {\"id\": 1002, \"title\": \"E2\", \"audio_url\": \"https://podchaser.example/2.mp3\", \"slug\": \"e2\"}, {\"id\": 1003, \"title\": \"E3\", \"audio_url\": \"https://podchaser.example/3.mp3\", \"slug\": \"e3\"}, {\"id\": 1004, \"title\": \"E4\", \"audio_url\": \"https://podchaser.example/4.mp3\", \"slug\": \"e4\"}, {\"id\": 1005, \"title\": \"E5\", \"audio_url\": \"https://podchaser.example/5.mp3\", \"slug\": \"e5\"}, {\"id\": 1006, \"title\": \"E6\", \"audio_url\": \"https://podchaser.example/6.mp3\", \"slug\": \"e6\"}, {\"id\": 1007, \"title\": \"E7\", \"audio_url\": \"https://podchaser.example/7.mp3\", \"slug\": \"e7\"}, {\"id\": 1008, \"title\": \"E8\", \"audio_url\": \"https://podchaser.example/8.mp3\", \"slug\": \"e8\"}, {\"id\": 1009, \"title\": \"E9\", \"audio_url\": \"https://podchaser.example/9.mp3\", \"slug\": \"e9\"}, {\"id\": 1010, \"title\": \"E10\", \"audio_url\": \"https://podchaser.example/10.mp3\", \"slug\": \"e10\"}, {\"id\": 1011, \"title\": \"E11\", \"audio_url\": \"https://podchaser.example/11.mp3\", \"slug\": \"e11\"}, {\"id\": 1012, \"title\": \"E12\", \"audio_url\": \"https://podchaser.example/12.mp3\", \"slug\": \"e12\"}, {\"id\": 1013, \"title\": \"E13\", \"audio_url\": \"https://podchaser.example/13.mp3\", \"slug\": \"e13\"}, {\"id\": 1014, \"title\": \"E14\", \"audio_url\": \"https://podchaser.example/14.mp3\", \"slug\": \"e14\"}, {\"id\": 1015, \"title\": \"E15\", \"audio_url\": \"https://podchaser.example/15.mp3\", \"slug\": \"e15\"}, {\"id\": 1016, \"title\": \"E16\", \"audio_url\": \"https://podchaser.example/16.mp3\", \"slug\": \"e16\"}, {\"id\": 1017, \"title\": \"E17\", \"audio_url\": \"https://podchaser.example/17.mp3\", \"slug\": \"e17\"}, {\"id\": 1018, \"title\": \"E18\", \"audio_url\": \"https://podchaser.example/18.mp3\", \"slug\": \"e18\"}, {\"id\": 1019, \"title\": \"E19\", \"audio_url\": \"https://podchaser.example/19.mp3\", \"slug\": \"e19\"}, {\"id\": 1020, \"title\": \"E20\", \"audio_url\": \"https://podchaser.example/20.mp3\", \"slug\": \"e20\"}, {\"id\": 1021, \"title\": \"E21\", \"audio_url\": \"https://podchaser.example/21.mp3\", \"slug\": \"e21\"}, {\"id\": 1022, \"title\": \"E22\", \"audio_url\": \"https://podchaser.example/22.mp3\", \"slug\": \"e22\"}, {\"id\": 1023, \"title\": \"E23\", \"audio_url\": \"https://podchaser.example/23.mp3\", \"slug\": \"e23\"}, {\"id\": 1024, \"title\": \"E24\", \"audio_url\": \"https://podchaser.example/24.mp3\", \"slug\": \"e24\"}, {\"id\": 1025, \"title\": \"E25\", \"audio_url\": \"https://podchaser.example/25.mp3\", \"slug\": \"e25\"}, {\"id\": 1026, \"title\": \"E26\", \"audio_url\": \"https://podchaser.example/26.mp3\", \"slug\": \"e26\"}, {\"id\": 1027, \"title\": \"E27\", \"audio_url\": \"https://podchaser.example/27.mp3\", \"slug\": \"e27\"}, {\"id\": 1028, \"title\": \"E28\", \"audio_url\": \"https://podchaser.example/28.mp3\", \"slug\": \"e28\"}, {\"id\": 1029, \"title\": \"E29\", \"audio_url\": \"https://podchaser.example/29.mp3\", \"slug\": \"e29\"}, {\"id\": 1030, \"title\": \"E30\", \"audio_url\": \"https://podchaser.example/30.mp3\", \"slug\": \"e30\"}, {\"id\": 1031, \"title\": \"E31\", \"audio_url\": \"https://podchaser.example/31.mp3\", \"slug\": \"e31\"}, {\"id\": 1032, \"title\": \"E32\", \"audio_url\": \"https://podchaser.example/32.mp3\", \"slug\": \"e32\"}, {\"id\": 1033, \"title\": \"E33\", \"audio_url\": \"https://podchaser.example/33.mp3\", \"slug\": \"e33\"}, {\"id\": 1034, \"title\": \"E34\", \"audio_url\": \"https://podchaser.example/34.mp3\", \"slug\": \"e34\"}, {\"id\": 1035, \"title\": \"E35\", \"audio_url\": \"https://podchaser.example/35.mp3\", \"slug\": \"e35\"}, {\"id\": 1036, \"title\": \"E36\", \"audio_url\": \"https://podchaser.example/36.mp3\", \"slug\": \"e36\"}, {\"id\": 1037, \"title\": \"E37\", \"audio_url\": \"https://podchaser.example/37.mp3\", \"slug\": \"e37\"}, {\"id\": 1038, \"title\": \"E38\", \"audio_url\": \"https://podchaser.example/38.mp3\", \"slug\": \"e38\"}, {\"id\": 1039, \"title\": \"E39\", \"audio_url\": \"https://podchaser.example/39.mp3\", \"slug\": \"e39\"}, {\"id\": 1040, \"title\": \"E40\", \"audio_url\": \"https://podchaser.example/40.mp3\", \"slug\": \"e40\"}, {\"id\": 1041, \"title\": \"E41\", \"audio_url\": \"https://podchaser.example/41.mp3\", \"slug\": \"e41\"}, {\"id\": 1042, \"title\": \"E42\", \"audio_url\": \"https://podchaser.example/42.mp3\", \"slug\": \"e42\"}, {\"id\": 1043, \"title\": \"E43\", \"audio_url\": \"https://podchaser.example/43.mp3\", \"slug\": \"e43\"}, {\"id\": 1044, \"title\": \"E44\", \"audio_url\": \"https://podchaser.example/44.mp3\", \"slug\": \"e44\"}, {\"id\": 1045, \"title\": \"E45\", \"audio_url\": \"https://podchaser.example/45.mp3\", \"slug\": \"e45\"}, {\"id\": 1046, \"title\": \"E46\", \"audio_url\": \"https://podchaser.example/46.mp3\", \"slug\": \"e46\"}, {\"id\": 1047, \"title\": \"E47\", \"audio_url\": \"https://podchaser.example/47.mp3\", \"slug\": \"e47\"}, {\"id\": 1048, \"title\": \"E48\", \"audio_url\": \"https://podchaser.example/48.mp3\", \"slug\": \"e48\"}, {\"id\": 1049, \"title\": \"E49\", \"audio_url\": \"https://podchaser.example/49.mp3\", \"slug\": \"e49\"}, {\"id\": 1050, \"title\": \"E50\", \"audio_url\": \"https://podchaser.example/50.mp3\", \"slug\": \"e50\"}, {\"id\": 1051, \"title\": \"E51\", \"audio_url\": \"https://podchaser.example/51.mp3\", \"slug\": \"e51\"}, {\"id\": 1052, \"title\": \"E52\", \"audio_url\": \"https://podchaser.example/52.mp3\", \"slug\": \"e52\"}, {\"id\": 1053, \"title\": \"E53\", \"audio_url\": \"https://podchaser.example/53.mp3\", \"slug\": \"e53\"}, {\"id\": 1054, \"title\": \"E54\", \"audio_url\": \"https://podchaser.example/54.mp3\", \"slug\": \"e54\"}, {\"id\": 1055, \"title\": \"E55\", \"audio_url\": \"https://podchaser.example/55.mp3\", \"slug\": \"e55\"}, {\"id\": 1056, \"title\": \"E56\", \"audio_url\": \"https://podchaser.example/56.mp3\", \"slug\": \"e56\"}, {\"id\": 1057, \"title\": \"E57\", \"audio_url\": \"https://podchaser.example/57.mp3\", \"slug\": \"e57\"}, {\"id\": 1058, \"title\": \"E58\", \"audio_url\": \"https://podchaser.example/58.mp3\", \"slug\": \"e58\"}, {\"id\": 1059, \"title\": \"E59\", \"audio_url\": \"https://podchaser.example/59.mp3\", \"slug\": \"e59\"}, {\"id\": 1060, \"title\": \"E60\", \"audio_url\": \"https://podchaser.example/60.mp3\", \"slug\": \"e60\"}, {\"id\": 1061, \"title\": \"E61\", \"audio_url\": \"https://podchaser.example/61.mp3\", \"slug\": \"e61\"}, {\"id\": 1062, \"title\": \"E62\", \"audio_url\": \"https://podchaser.example/62.mp3\", \"slug\": \"e62\"}, {\"id\": 1063, \"title\": \"E63\", \"audio_url\": \"https://podchaser.example/63.mp3\", \"slug\": \"e63\"}, {\"id\": 1064, \"title\": \"E64\", \"audio_url\": \"https://podchaser.example/64.mp3\", \"slug\": \"e64\"}, {\"id\": 1065, \"title\": \"E65\", \"audio_url\": \"https://podchaser.example/65.mp3\", \"slug\": \"e65\"}, {\"id\": 1066, \"title\": \"E66\", \"audio_url\": \"https://podchaser.example/66.mp3\", \"slug\": \"e66\"}, {\"id\": 1067, \"title\": \"E67\", \"audio_url\": \"https://podchaser.example/67.mp3\", \"slug\": \"e67\"}, {\"id\": 1068, \"title\": \"E68\", \"audio_url\": \"https://podchaser.example/68.mp3\", \"slug\": \"e68\"}, {\"id\": 1069, \"title\": \"E69\", \"audio_url\": \"https://podchaser.example/69.mp3\", \"slug\": \"e69\"}, {\"id\": 1070, \"title\": \"E70\", \"audio_url\": \"https://podchaser.example/70.mp3\", \"slug\": \"e70\"}, {\"id\": 1071, \"title\": \"E71\", \"audio_url\": \"https://podchaser.example/71.mp3\", \"slug\": \"e71\"}, {\"id\": 1072, \"title\": \"E72\", \"audio_url\": \"https://podchaser.example/72.mp3\", \"slug\": \"e72\"}, {\"id\": 1073, \"title\": \"E73\", \"audio_url\": \"https://podchaser.example/73.mp3\", \"slug\": \"e73\"}, {\"id\": 1074, \"title\": \"E74\", \"audio_url\": \"https://podchaser.example/74.mp3\", \"slug\": \"e74\"}, {\"id\": 1075, \"title\": \"E75\", \"audio_url\": \"https://podchaser.example/75.mp3\", \"slug\": \"e75\"}, {\"id\": 1076, \"title\": \"E76\", \"audio_url\": \"https://podchaser.example/76.mp3\", \"slug\": \"e76\"}, {\"id\": 1077, \"title\": \"E77\", \"audio_url\": \"https://podchaser.example/77.mp3\", \"slug\": \"e77\"}, {\"id\": 1078, \"title\": \"E78\", \"audio_url\": \"https://podchaser.example/78.mp3\", \"slug\": \"e78\"}, {\"id\": 1079, \"title\": \"E79\", \"audio_url\": \"https://podchaser.example/79.mp3\", \"slug\": \"e79\"}, {\"id\": 1080, \"title\": \"E80\", \"audio_url\": \"https://podchaser.example/80.mp3\", \"slug\": \"e80\"}, {\"id\": 1081, \"title\": \"E81\", \"audio_url\": \"https://podchaser.example/81.mp3\", \"slug\": \"e81\"}, {\"id\": 1082, \"title\": \"E82\", \"audio_url\": \"https://podchaser.example/82.mp3\", \"slug\": \"e82\"}, {\"id\": 1083, \"title\": \"E83\", \"audio_url\": \"https://podchaser.example/83.mp3\", \"slug\": \"e83\"}, {\"id\": 1084, \"title\": \"E84\", \"audio_url\": \"https://podchaser.example/84.mp3\", \"slug\": \"e84\"}, {\"id\": 1085, \"title\": \"E85\", \"audio_url\": \"https://podchaser.example/85.mp3\", \"slug\": \"e85\"}, {\"id\": 1086, \"title\": \"E86\", \"audio_url\": \"https://podchaser.example/86.mp3\", \"slug\": \"e86\"}, {\"id\": 1087, \"title\": \"E87\", \"audio_url\": \"https://podchaser.example/87.mp3\", \"slug\": \"e87\"}, {\"id\": 1088, \"title\": \"E88\", \"audio_url\": \"https://podchaser.example/88.mp3\", \"slug\": \"e88\"}, {\"id\": 1089, \"title\": \"E89\", \"audio_url\": \"https://podchaser.example/89.mp3\", \"slug\": \"e89\"}, {\"id\": 1090, \"title\": \"E90\", \"audio_url\": \"https://podchaser.example/90.mp3\", \"slug\": \"e90\"}, {\"id\": 1091, \"title\": \"E91\", \"audio_url\": \"https://podchaser.example/91.mp3\", \"slug\": \"e91\"}, {\"id\": 1092, \"title\": \"E92\", \"audio_url\": \"https://podchaser.example/92.mp3\", \"slug\": \"e92\"}, {\"id\": 1093, \"title\": \"E93\", \"audio_url\": \"https://podchaser.example/93.mp3\", \"slug\": \"e93\"}, {\"id\": 1094, \"title\": \"E94\", \"audio_url\": \"https://podchaser.example/94.mp3\", \"slug\": \"e94\"}, {\"id\": 1095, \"title\": \"E95\", \"audio_url\": \"https://podchaser.example/95.mp3\", \"slug\": \"e95\"}, {\"id\": 1096, \"title\": \"E96\", \"audio_url\": \"https://podchaser.example/96.mp3\", \"slug\": \"e96\"}, {\"id\": 1097, \"title\": \"E97\", \"audio_url\": \"https://podchaser.example/97.mp3\", \"slug\": \"e97\"}, {\"id\": 1098, \"title\": \"E98\", \"audio_url\": \"https://podchaser.example/98.mp3\", \"slug\": \"e98\"}, {\"id\": 1099, \"title\": \"E99\", \"audio_url\": \"https://podchaser.example/99.mp3\", \"slug\": \"e99\"}]}"
+    },
+    {
+     "url": "https://api.podchaser.com/list/episode",
+     "method": "POST",
+     "request_body": "{\"start\": 100, \"count\": 100, \"sort_order\": \"SORT_ORDER_RECENT\", \"filters\": {\"podcast_id\": \"28853\"}, \"options\": {}}",
+     "body": "{\"entities\": [{\"id\": 7, \"audio_url\": \"https://podchaser.example/7.mp3\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "podcast print",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853/episodes",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/28853",
+     "body": "{\"id\": 28853, \"title\": \"The Bone Zone\", \"description\": \"The official home\", \"slug\": \"the-bone-zone\"}"
+    },
+    {
+     "url": "https://api.podchaser.com/list/episode",
+     "method": "POST",
+     "request_body": "{\"start\": 0, \"count\": 100, \"sort_order\": \"SORT_ORDER_RECENT\", \"filters\": {\"podcast_id\": \"28853\"}, \"options\": {}}",
+     "body": "{\"entities\": [{\"id\": 7, \"title\": \"T\", \"audio_url\": \"https://podchaser.example/7.mp3\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "webpage_url"
+   ]
+  },
+  {
+   "name": "podcast bad entry",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/28853",
+     "body": "{\"id\": 28853, \"title\": \"The Bone Zone\", \"description\": \"The official home\", \"slug\": \"the-bone-zone\"}"
+    },
+    {
+     "url": "https://api.podchaser.com/list/episode",
+     "method": "POST",
+     "request_body": "{\"start\": 0, \"count\": 100, \"sort_order\": \"SORT_ORDER_RECENT\", \"filters\": {\"podcast_id\": \"28853\"}, \"options\": {}}",
+     "body": "{\"entities\": [{\"id\": 7}, {\"title\": \"x\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "podcast no entities",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/28853",
+     "body": "{\"id\": 28853, \"title\": \"The Bone Zone\", \"description\": \"The official home\", \"slug\": \"the-bone-zone\"}"
+    },
+    {
+     "url": "https://api.podchaser.com/list/episode",
+     "method": "POST",
+     "request_body": "{\"start\": 0, \"count\": 100, \"sort_order\": \"SORT_ORDER_RECENT\", \"filters\": {\"podcast_id\": \"28853\"}, \"options\": {}}",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "podcast page missing",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/28853",
+     "body": "{\"id\": 28853, \"title\": \"The Bone Zone\", \"description\": \"The official home\", \"slug\": \"the-bone-zone\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "podcast list",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853",
+   "responses": [
+    {
+     "url": "https://api.podchaser.com/podcasts/28853",
+     "body": "[1]"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "podcast missing",
+   "url": "https://www.podchaser.com/podcasts/the-bone-zone-28853",
+   "responses": []
+  }
+ ]
+}

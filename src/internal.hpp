@@ -332,6 +332,7 @@ struct MediaCandidate {
     /* Milestone 9w: a storyboard's grid (yt-dlp's rows and columns), the thumbnails in each of its images. */
     std::optional<double> duration; /* The format's own duration in seconds, as some yt-dlp extractors give it. */
     bool duration_integer = false;  /* Given as a whole number, so written without ".0". */
+    bool duration_none = false;     /* Given as mmrl.null: yt-dlp's None, which a lone format's merge carries over. */
     int rows = 0;
     int columns = 0;
     std::optional<double> aspect_ratio; /* As the adapter gave it; otherwise width / height. */
@@ -361,6 +362,7 @@ struct Extraction {
     std::optional<std::string> extractor_key; /* Video only: an extractor_key of its own, as yt-dlp's entries may set. */
     bool transparent = false;             /* Url only: yt-dlp's url_transparent, whose fields go over the page's. */
     std::optional<std::string> next_page; /* Playlist only: token for the adapter's page function. */
+    bool no_id = false;                   /* Playlist only: id = mmrl.null, yt-dlp's playlist_result(id=None). */
 };
 
 /* Reads the table at the top of the Lua stack. Raises a Lua error if it is not a valid result. */

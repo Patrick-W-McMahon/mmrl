@@ -1038,6 +1038,134 @@ Known differences from yt-dlp:
 - `adapters/mocha.lua`, following yt-dlp's mocha.py: videos at `video.mocha.com.vn/<slug>`, with the MP4 files and HLS streams from Mocha's video API. A channel id the API gives as a number is written as text, since mmrl keeps channel ids as text.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1436 site cases match.
 
+#### 9zzw. Zhihu (done)
+
+- `adapters/zhihu.lua`, following yt-dlp's zhihu.py: videos at `www.zhihu.com/zvideo/<id>`, with the files and details from Zhihu's API.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1442 site cases match.
+
+#### 9zzx. Truth Social (done)
+
+- `adapters/truth.lua`, following yt-dlp's truth.py: a post's first attachment and its details from Truth Social's status API. yt-dlp asks to impersonate a browser here; mmrl gives the same warning and sends the request as usual.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1450 site cases match.
+
+#### 9zzy. Digiteka (done)
+
+- `adapters/digiteka.lua`, following yt-dlp's digiteka.py: Ultimedia and Digiteka player links, with the HLS stream and MP4 files from the player configuration.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1458 site cases match.
+
+#### 9zzz. TTingLive (done)
+
+- `adapters/flextv.lua`, following yt-dlp's flextv.py: TTingLive live channels (once FlexTV), with the IVS, HLS and FLV streams from the channel API. A 400 from the API means the channel is not live.
+- Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1466 site cases match.
+
+#### 9zzza. De Telegraaf (done)
+
+- `adapters/telegraaf.lua`, following yt-dlp's telegraaf.py: the article's video id from the app's GraphQL API, then the HLS, DASH and progressive files from TMG's playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1477 site cases match.
+
+#### 9zzzb. Israel National News (done)
+
+- `adapters/israelnationalnews.lua`, following yt-dlp's israelnationalnews.py: an article's embedded YouTube videos, from the site's item API, as a playlist for the YouTube adapter.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1483 site cases match.
+
+#### 9zzzc. 2M (done)
+
+- `adapters/deuxm.lua` and `adapters/deuxm-news.lua`, following yt-dlp's deuxm.py: 2M replays from the watch API, and news articles' videos from the articles API.
+- Checked by replay against yt-dlp 2026.12.12 on 15 cases. All 1498 site cases match.
+
+#### 9zzzd. TV2 Play (done)
+
+- `adapters/tv2hu.lua` and `adapters/tv2hu-series.lua`, following yt-dlp's tv2hu.py: videos with their HLS stream from TV2 Play's search and streaming APIs, show pages as playlists of their ribbons, and ribbons as playlists of their videos.
+- Checked by replay against yt-dlp 2026.12.12 on 19 cases. All 1517 site cases match.
+
+#### 9zzze. Dumpert (done)
+
+- `adapters/dumpert.lua`, following yt-dlp's dumpert.py: items, mediabase and embed links, with the video's files, HLS streams and stills from Dumpert's mobile API.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1528 site cases match.
+
+#### 9zzzf. CrowdBunker (done)
+
+- `adapters/crowdbunker.lua` and `adapters/crowdbunker-channel.lua`, following yt-dlp's crowdbunker.py: videos with their DASH and HLS streams and captions from the divulg.org API, and channels as playlists read page by page.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1539 site cases match.
+
+#### 9zzzg. Gronkh.tv (done)
+
+- `adapters/gronkh.lua`, `adapters/gronkh-feed.lua` and `adapters/gronkh-vods.lua`, following yt-dlp's gronkh.py: streams with their HLS playlist, subtitles and chapters, the feed of recent and most-viewed streams, and the stream archive read 25 to a page.
+- Checked by replay against yt-dlp 2026.12.12 on 16 cases. All 1555 site cases match.
+
+#### 9zzzh. hearthis.at (done)
+
+- `adapters/hearthisat.lua`, following yt-dlp's hearthisat.py: a track's stream and, when its file is a known media type, its download, from hearthis.at's API.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1564 site cases match.
+
+#### 9zzzi. egghead.io (done)
+
+- `adapters/egghead-lesson.lua` and `adapters/egghead-course.lua`, following yt-dlp's egghead.py: a lesson's HLS, DASH and plain media, and a course's lessons as a playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1578 site cases match.
+
+#### 9zzzj. Mixlr (done)
+
+- `adapters/mixlr.lua` and `adapters/mixlr-recording.lua`, following yt-dlp's mixlr.py: a live event's progressive stream, checked with a HEAD request and typed by its reply, or the time a coming event starts; and a recording's file.
+- Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1590 site cases match.
+
+#### 9zzzk. CloudyCDN and Backscreen (done)
+
+- `adapters/cloudycdn.lua`, following yt-dlp's cloudycdn.py: an embed's HLS sources, posted for as the embed does, with video-only renditions marked as having no audio.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1596 site cases match.
+
+#### 9zzzl. Podchaser (done)
+
+- `adapters/podchaser.lua`, following yt-dlp's podchaser.py: an episode's audio and details with its podcast's categories and tags, or a podcast's episodes, 100 to a page.
+- Results take a `series_id` field, as yt-dlp's do.
+- Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1610 site cases match.
+
+#### 9zzzm. Stream.cz and Televize Seznam (done)
+
+- `adapters/streamcz.lua`, following yt-dlp's streamcz.py: an episode from Seznam's GraphQL API, then its SPL playlist's TS and MP4 streams and subtitles, following a redirected playlist.
+- A media item's `duration` may be `mmrl.null`, yt-dlp's None, which clears the video's duration when that format is chosen alone.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1619 site cases match.
+
+#### 9zzzn. Telewebion (done)
+
+- `adapters/telewebion.lua`, following yt-dlp's telewebion.py: an episode from Telewebion's GraphQL API, with decimal ids turned to hex, and its channel's HLS playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1630 site cases match.
+
+#### 9zzzo. whowatch (done)
+
+- `adapters/whowatch.lua`, following yt-dlp's whowatch.py: a live broadcast's or an archive's HLS playlist, with each rendition's size and frame rate read from its address, and the API's own errors.
+- Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1642 site cases match.
+
+#### 9zzzp. href.li (done)
+
+- `adapters/hrefli.lua`, following yt-dlp's hrefli.py: the address after href.li's question mark, handed on to whatever reads it.
+- Checked by replay against yt-dlp 2026.12.12 on 3 cases. All 1645 site cases match.
+
+#### 9zzzq. Last.fm (done)
+
+- `adapters/lastfm.lua`, `adapters/lastfm-playlist.lua` and `adapters/lastfm-user.lua`, following yt-dlp's lastfm.py: a track page hands on the YouTube video it plays, and artist, tag and user playlist pages give their YouTube links page by page, or only the page that `?page=` names.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. A track's YouTube link is not replayed, since yt-dlp goes on to read YouTube itself. All 1654 site cases match.
+
+#### 9zzzr. Mx3 (done)
+
+- `adapters/mx3.lua`, `adapters/mx3-neo.lua` and `adapters/mx3-volksmusik.lua`, following yt-dlp's mx3.py: each of a track's four files that answers a HEAD request, with the genre, description and tags from the page and the rest from the track's JSON.
+- Checked by replay against yt-dlp 2026.12.12 on 18 cases. All 1672 site cases match.
+
+#### 9zzzs. 3Speak (done)
+
+- `adapters/threespeak.lua` and `adapters/threespeak-user.lua`, following yt-dlp's threespeak.py: a video's HLS playlists from the page and from IPFS and its original file, read from the page's twice-escaped JSON, and a channel's videos.
+- Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1683 site cases match.
+
+#### 9zzzt. Audius (done)
+
+- `adapters/audius.lua`, `adapters/audius-track.lua`, `adapters/audius-playlist.lua` and `adapters/audius-artist.lua`, following yt-dlp's audius.py: one of the API hosts that api.audius.co lists, then a track's stream, or an album's, playlist's or artist's tracks as `audius:` links, with the API's own errors.
+- Checked by replay against yt-dlp 2026.12.12 on 29 cases. All 1712 site cases match.
+
+#### 9zzzu. Palco MP3 (done)
+
+- `adapters/palcomp3.lua`, `adapters/palcomp3-artist.lua` and `adapters/palcomp3-video.lua`, following yt-dlp's palcomp3.py: a song's HLS playlist and MP3 file, an artist's songs, and a song's YouTube video, from the site's GraphQL API. Each pattern leaves out the links the next one takes, as yt-dlp's `suitable()` does. A video hands on YouTube's watch page where yt-dlp hands on the bare id.
+- A playlist's `id` may now be `mmrl.null`, for yt-dlp's `playlist_result` with no id: the playlist then has none.
+- Checked by replay against yt-dlp 2026.12.12 on 13 cases. All 1725 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

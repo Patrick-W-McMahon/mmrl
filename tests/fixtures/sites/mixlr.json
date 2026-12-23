@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "name": "event",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ]
+  },
+  {
+   "name": "event json",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "headers": {
+      "Content-Type": "audio/aac"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "octet",
+   "url": "https://www.suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "headers": {
+      "Content-Type": "application/octet-stream"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "head fails",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"SUNCITY live\", \"description\": \"Radio\", \"started_at\": \"2025-07-08T03:02:53Z\", \"starts_at\": \"2025-07-08T03:02:44Z\", \"heart_count\": \"12\", \"concurrent_view_count\": 3, \"artwork_url\": \"https://imagecdn.mixlr.example/a.png\", \"broadcaster_id\": \"42\"}}, \"included\": [{\"attributes\": {\"progressive_stream_url\": \"https://edge.mixlr.example/channel/abc\", \"title\": \"Inner title\", \"live\": true, \"heart_count\": 5, \"started_at\": \"2025-07-08T03:02:50Z\"}}]}"
+    },
+    {
+     "url": "https://edge.mixlr.example/channel/abc",
+     "method": "HEAD",
+     "status": 404
+    }
+   ]
+  },
+  {
+   "name": "not live",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"data\": {\"attributes\": {\"title\": \"Later\", \"starts_at\": \"2025-07-09T10:00:00Z\"}}, \"included\": []}"
+    }
+   ]
+  },
+  {
+   "name": "nothing",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": [
+    {
+     "url": "https://api.mixlr.com/v3/channels/suncity-104-9fm/events/4387115",
+     "body": "{\"included\": [{\"attributes\": {\"live\": false, \"title\": 5}}]}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://suncity-104-9fm.mixlr.com/events/4387115",
+   "responses": []
+  }
+ ]
+}

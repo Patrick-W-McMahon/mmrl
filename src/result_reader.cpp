@@ -127,6 +127,7 @@ const FieldSpec kMetadata[] = {
     {"subtitles", Kind::Subtitles},
     {"automatic_captions", Kind::Subtitles},
     {"series", Kind::Text},
+    {"series_id", Kind::Text},
     {"season", Kind::Text},
     {"season_number", Kind::SmallInt},
     {"episode", Kind::Text},
@@ -849,8 +850,12 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
         } else if (key == "ffmpeg_args" || key == "ffmpeg_args_out") {
             (key == "ffmpeg_args" ? m.ffmpeg_args : m.ffmpeg_args_out) = read_ffmpeg_args(L, p, key == "ffmpeg_args_out");
         } else if (key == "duration") {
-            m.duration = expect_number(L, p, 0, 1e12);
-            m.duration_integer = lua_isinteger(L, -1) != 0;
+            if (is_lua_null(L, -1)) {
+                m.duration_none = true;
+            } else {
+                m.duration = expect_number(L, p, 0, 1e12);
+                m.duration_integer = lua_isinteger(L, -1) != 0;
+            }
         } else if (key == "rows" || key == "columns") {
             int n = static_cast<int>(expect_integer(L, p, 1, 1000));
             (key == "rows" ? m.rows : m.columns) = n;
@@ -1013,6 +1018,10 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             Value headers = Value::object();
             for (auto &[name, value] : read_headers(L, p)) headers.set(name, Value::string(value));
             out.info.set("http_headers", std::move(headers));
+        } else if (key == "id" && is_lua_null(L, value)) {
+            /* yt-dlp's playlist_result with no id leaves the playlist without one: it takes none from the link. */
+            if (out.type != Extraction::Type::Playlist) bad(L, p, "may be mmrl.null only on a playlist");
+            out.no_id = true;
         } else if (key == "webpage_url" && is_lua_null(L, value)) {
             /* yt-dlp's 'webpage_url': None from an extractor: it stays None, and the page fields that come from
                it are left out, as a Simplecast episode with no page of its own. */

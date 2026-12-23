@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "name": "ribbon",
+   "url": "https://tv2play.hu/szalag/59?rendezes=nepszeruseg",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/ribbons/59/0?size=100000",
+     "body": "{\"cards\": [{\"slug\": \"mintaapak/mintaapak-213-epizod-resz\"}, {\"slug\": \"\"}, {}, {\"slug\": \"mintaapak/mintaapak-212-epizod-resz\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "ribbon print",
+   "url": "https://tv2play.hu/szalag/59?rendezes=nepszeruseg",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/ribbons/59/0?size=100000",
+     "body": "{\"cards\": [{\"slug\": \"mintaapak/mintaapak-213-epizod-resz\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "empty",
+   "url": "https://www.tv2play.hu/szalag/59",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/ribbons/59/0?size=100000",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://tv2play.hu/szalag/59?rendezes=nepszeruseg",
+   "responses": []
+  }
+ ]
+}

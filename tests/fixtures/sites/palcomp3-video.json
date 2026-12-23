@@ -1,0 +1,19 @@
+{
+ "cases": [
+  {
+   "name": "video missing",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg/#clipe",
+   "responses": []
+  },
+  {
+   "name": "no youtube id",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg/#clipe",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22maiara-e-maraisa-voce-faz-falta-aqui-ao-vivo-em-vicosa-mg%22%29+%7B%0A++++++youtubeID%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {}}}}"
+    }
+   ]
+  }
+ ]
+}
