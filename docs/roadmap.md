@@ -1028,6 +1028,11 @@ Known differences from yt-dlp:
 - `adapters/arnes.lua`, following yt-dlp's arnes.py: videos at `video.arnes.si/watch/<id>`, with the files and details from Arnes' public video API and the start time from the link's `t=`.
 - Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1421 site cases match.
 
+#### 9zzu. Veo (done)
+
+- `adapters/veo.lua`, following yt-dlp's veo.py: matches at `app.veo.co/matches/<id>`, with the video files from Veo's app API. A panoramic file is listed only once a request for it succeeds, as yt-dlp checks it.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1427 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

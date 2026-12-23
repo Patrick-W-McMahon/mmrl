@@ -92383,6 +92383,230 @@
    "stderr": []
   },
   {
+   "site": "veo",
+   "name": "match",
+   "url": "https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+   "responses": [
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+     "body": "{\"title\": \"2022-03-13 U15M PLSJQ vs CSL\", \"thumbnail\": \"https://c.veocdn.example/thumb.jpg\", \"created\": \"2022-03-13T16:42:12Z\", \"view_count\": \"5\", \"duration\": 4504}"
+    },
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos",
+     "body": "[{\"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"mime_type\": \"video/mp4\", \"height\": 1080, \"width\": 1920, \"render_type\": \"standard\", \"bit_rate\": 6000000}, {\"url\": \"https://c.veocdn.example/pano.mp4\", \"mime_type\": \"video/mp4\", \"height\": 1024, \"width\": 4096, \"render_type\": \"panorama\"}, {\"url\": \"https://c.veocdn.example/pano2.mp4\", \"mime_type\": \"video/mp4\", \"render_type\": \"panorama\"}, {\"url\": \"https://c.veocdn.example/x.ts\", \"mime_type\": \"video/mp2t\"}, {\"mime_type\": \"video/mp4\"}, {\"url\": \"https://c.veocdn.example/plain.mp4\"}]"
+    },
+    {
+     "url": "https://c.veocdn.example/pano2.mp4",
+     "body": "xx"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos"
+    },
+    {
+     "method": "GET",
+     "url": "https://c.veocdn.example/pano.mp4"
+    },
+    {
+     "method": "GET",
+     "url": "https://c.veocdn.example/pano2.mp4"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"title\": \"2022-03-13 U15M PLSJQ vs CSL\", \"formats\": [{\"url\": \"https://c.veocdn.example/pano2.mp4\", \"format_id\": \"0\", \"ext\": \"mp4\", \"width\": null, \"height\": null, \"vbr\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - unknown\"}, {\"url\": \"https://c.veocdn.example/plain.mp4\", \"format_id\": \"1\", \"ext\": \"mp4\", \"width\": null, \"height\": null, \"vbr\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - unknown\"}, {\"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"format_id\": \"standard-1080p\", \"ext\": \"mp4\", \"width\": 1920, \"height\": 1080, \"vbr\": 6000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"standard-1080p - 1920x1080\"}], \"thumbnail\": \"https://c.veocdn.example/thumb.jpg\", \"timestamp\": 1647189732, \"view_count\": 5, \"duration\": 4504, \"webpage_url\": \"https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl\", \"original_url\": \"https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl\", \"webpage_url_basename\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"webpage_url_domain\": \"app.veo.co\", \"extractor\": \"Veo\", \"extractor_key\": \"Veo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://c.veocdn.example/thumb.jpg\", \"id\": \"0\"}], \"display_id\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"fulltitle\": \"2022-03-13 U15M PLSJQ vs CSL\", \"duration_string\": \"1:15:04\", \"upload_date\": \"20220313\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"format_id\": \"standard-1080p\", \"ext\": \"mp4\", \"width\": 1920, \"height\": 1080, \"vbr\": 6000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"standard-1080p - 1920x1080\", \"_filename\": \"2022-03-13 U15M PLSJQ vs CSL [20220313-2022-03-13_u15m-plsjq-vs-csl].mp4\", \"filename\": \"2022-03-13 U15M PLSJQ vs CSL [20220313-2022-03-13_u15m-plsjq-vs-csl].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "veo",
+   "name": "match json",
+   "url": "https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+   "responses": [
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+     "body": "{\"title\": \"2022-03-13 U15M PLSJQ vs CSL\", \"thumbnail\": \"https://c.veocdn.example/thumb.jpg\", \"created\": \"2022-03-13T16:42:12Z\", \"view_count\": \"5\", \"duration\": 4504}"
+    },
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos",
+     "body": "[{\"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"mime_type\": \"video/mp4\", \"height\": 1080, \"width\": 1920, \"render_type\": \"standard\", \"bit_rate\": 6000000}, {\"url\": \"https://c.veocdn.example/pano.mp4\", \"mime_type\": \"video/mp4\", \"height\": 1024, \"width\": 4096, \"render_type\": \"panorama\"}, {\"url\": \"https://c.veocdn.example/pano2.mp4\", \"mime_type\": \"video/mp4\", \"render_type\": \"panorama\"}, {\"url\": \"https://c.veocdn.example/x.ts\", \"mime_type\": \"video/mp2t\"}, {\"mime_type\": \"video/mp4\"}, {\"url\": \"https://c.veocdn.example/plain.mp4\"}]"
+    },
+    {
+     "url": "https://c.veocdn.example/pano2.mp4",
+     "body": "xx"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos"
+    },
+    {
+     "method": "GET",
+     "url": "https://c.veocdn.example/pano.mp4"
+    },
+    {
+     "method": "GET",
+     "url": "https://c.veocdn.example/pano2.mp4"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"title\": \"2022-03-13 U15M PLSJQ vs CSL\", \"formats\": [{\"url\": \"https://c.veocdn.example/pano2.mp4\", \"format_id\": \"0\", \"ext\": \"mp4\", \"width\": null, \"height\": null, \"vbr\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - unknown\"}, {\"url\": \"https://c.veocdn.example/plain.mp4\", \"format_id\": \"1\", \"ext\": \"mp4\", \"width\": null, \"height\": null, \"vbr\": null, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - unknown\"}, {\"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"format_id\": \"standard-1080p\", \"ext\": \"mp4\", \"width\": 1920, \"height\": 1080, \"vbr\": 6000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"standard-1080p - 1920x1080\"}], \"thumbnail\": \"https://c.veocdn.example/thumb.jpg\", \"timestamp\": 1647189732, \"view_count\": 5, \"duration\": 4504, \"webpage_url\": \"https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl\", \"original_url\": \"https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl\", \"webpage_url_basename\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"webpage_url_domain\": \"app.veo.co\", \"extractor\": \"Veo\", \"extractor_key\": \"Veo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://c.veocdn.example/thumb.jpg\", \"id\": \"0\"}], \"display_id\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"fulltitle\": \"2022-03-13 U15M PLSJQ vs CSL\", \"duration_string\": \"1:15:04\", \"upload_date\": \"20220313\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"format_id\": \"standard-1080p\", \"ext\": \"mp4\", \"width\": 1920, \"height\": 1080, \"vbr\": 6000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"standard-1080p - 1920x1080\", \"_filename\": \"2022-03-13 U15M PLSJQ vs CSL [20220313-2022-03-13_u15m-plsjq-vs-csl].mp4\", \"filename\": \"2022-03-13 U15M PLSJQ vs CSL [20220313-2022-03-13_u15m-plsjq-vs-csl].mp4\", \"__write_download_archive\": false}], \"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"format_id\": \"standard-1080p\", \"ext\": \"mp4\", \"width\": 1920, \"height\": 1080, \"vbr\": 6000, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": null, \"tbr\": null, \"resolution\": \"1920x1080\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"standard-1080p - 1920x1080\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "veo",
+   "name": "match formats",
+   "url": "https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+   "responses": [
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+     "body": "{\"title\": \"2022-03-13 U15M PLSJQ vs CSL\", \"thumbnail\": \"https://c.veocdn.example/thumb.jpg\", \"created\": \"2022-03-13T16:42:12Z\", \"view_count\": \"5\", \"duration\": 4504}"
+    },
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos",
+     "body": "[{\"url\": \"https://c.veocdn.example/standard-1080.mp4\", \"mime_type\": \"video/mp4\", \"height\": 1080, \"width\": 1920, \"render_type\": \"standard\", \"bit_rate\": 6000000}, {\"url\": \"https://c.veocdn.example/pano.mp4\", \"mime_type\": \"video/mp4\", \"height\": 1024, \"width\": 4096, \"render_type\": \"panorama\"}, {\"url\": \"https://c.veocdn.example/pano2.mp4\", \"mime_type\": \"video/mp4\", \"render_type\": \"panorama\"}, {\"url\": \"https://c.veocdn.example/x.ts\", \"mime_type\": \"video/mp2t\"}, {\"mime_type\": \"video/mp4\"}, {\"url\": \"https://c.veocdn.example/plain.mp4\"}]"
+    },
+    {
+     "url": "https://c.veocdn.example/pano2.mp4",
+     "body": "xx"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos"
+    },
+    {
+     "method": "GET",
+     "url": "https://c.veocdn.example/pano.mp4"
+    },
+    {
+     "method": "GET",
+     "url": "https://c.veocdn.example/pano2.mp4"
+    }
+   ],
+   "stdout": [
+    "[Veo] Extracting URL: https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+    "[Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: Downloading JSON metadata",
+    "[Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: Downloading video data",
+    "[Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: Checking panorama-1024p URL",
+    "[Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: panorama-1024p URL is invalid, skipping: HTTP Error 404: Not Found",
+    "[Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: Checking None URL",
+    "[info] Available formats for 20220313-2022-03-13_u15m-plsjq-vs-csl:",
+    "ID             EXT RESOLUTION | PROTO | VCODEC    VBR ACODEC",
+    "-------------------------------------------------------------",
+    "0              mp4 unknown    | https | unknown       unknown",
+    "1              mp4 unknown    | https | unknown       unknown",
+    "standard-1080p mp4 1920x1080  | https | unknown 6000k unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "veo",
+   "name": "empty",
+   "url": "https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+   "responses": [
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+     "body": "{}"
+    },
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos",
+     "body": "[]"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"title\": \"Veo video #20220313-2022-03-13_u15m-plsjq-vs-csl\", \"formats\": [], \"thumbnail\": null, \"timestamp\": null, \"view_count\": null, \"webpage_url\": \"https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl\", \"original_url\": \"https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl\", \"webpage_url_basename\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"webpage_url_domain\": \"app.veo.co\", \"extractor\": \"Veo\", \"extractor_key\": \"Veo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"20220313-2022-03-13_u15m-plsjq-vs-csl\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Veo video #20220313-2022-03-13_u15m-plsjq-vs-csl [20220313-2022-03-13_u15m-plsjq-vs-csl].NA\", \"filename\": \"Veo video #20220313-2022-03-13_u15m-plsjq-vs-csl [20220313-2022-03-13_u15m-plsjq-vs-csl].NA\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead",
+    "WARNING: No video formats found!",
+    "WARNING: Requested format is not available"
+   ]
+  },
+  {
+   "site": "veo",
+   "name": "videos missing",
+   "url": "https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+   "responses": [
+    {
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+     "body": "{\"title\": \"2022-03-13 U15M PLSJQ vs CSL\", \"thumbnail\": \"https://c.veocdn.example/thumb.jpg\", \"created\": \"2022-03-13T16:42:12Z\", \"view_count\": \"5\", \"duration\": 4504}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl/videos"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "veo",
+   "name": "match missing",
+   "url": "https://app.veo.co/matches/20220313-2022-03-13_u15m-plsjq-vs-csl",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.veo.co/api/app/matches/20220313-2022-03-13_u15m-plsjq-vs-csl"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Veo] 20220313-2022-03-13_u15m-plsjq-vs-csl: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "vimeo-lists",
    "name": "channel one page",
    "url": "https://vimeo.com/channels/staffpicks",
