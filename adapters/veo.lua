@@ -51,8 +51,6 @@ local function truthy(v)
   return true
 end
 
--- yt-dlp's parse_resolution.
-
 return {
   name = "Veo",
   hosts = { "app.veo.co" },

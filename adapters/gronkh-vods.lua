@@ -63,8 +63,6 @@ local function truthy(v)
   return true
 end
 
--- yt-dlp's parse_resolution.
-
 -- _merge_subtitles: each language's tracks after the ones already there.
 local function merge_subs(target, subs)
   for _, lang in ipairs(subs and mmrl.keys(subs) or {}) do

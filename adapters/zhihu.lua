@@ -51,8 +51,6 @@ local function truthy(v)
   return true
 end
 
--- yt-dlp's parse_resolution.
-
 local function or_empty(v) if truthy(v) then return v end return {} end
 
 return {
