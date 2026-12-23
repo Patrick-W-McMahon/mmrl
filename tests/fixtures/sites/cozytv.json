@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "name": "replay",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "replay json",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "replay formats",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "subtitles",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,SUBTITLES=\"subs\"\n720.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "float duration",
+   "url": "https://www.cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"duration\": 12.5, \"user\": \"\"}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "manifest missing",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": []
+  }
+ ]
+}

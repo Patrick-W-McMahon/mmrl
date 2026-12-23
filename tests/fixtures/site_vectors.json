@@ -3627,6 +3627,308 @@
    ]
   },
   {
+   "site": "bigo",
+   "name": "live",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"alive\": 1, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"roomId\": \"6576287577575737440\", \"roomTopic\": \"00\", \"nick_name\": \"\\u2728Shiko\\u2728\", \"snapshot\": \"https://img.bigo.example/s.jpg\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.bigo.example/221338632/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"6576287577575737440\", \"title\": \"00 2023-11-14 22:13\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/360.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"thumbnail\": \"https://img.bigo.example/s.jpg\", \"uploader\": \"\\u2728Shiko\\u2728\", \"uploader_id\": \"221338632\", \"is_live\": true, \"webpage_url\": \"https://www.bigo.tv/ja/221338632\", \"original_url\": \"https://www.bigo.tv/ja/221338632\", \"webpage_url_basename\": \"221338632\", \"webpage_url_domain\": \"bigo.tv\", \"extractor\": \"Bigo\", \"extractor_key\": \"Bigo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.bigo.example/s.jpg\", \"id\": \"0\"}], \"display_id\": \"6576287577575737440\", \"fulltitle\": \"00\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"00 2023-11-14 22_13 [6576287577575737440].mp4\", \"filename\": \"00 2023-11-14 22_13 [6576287577575737440].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bigo",
+   "name": "live json",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"alive\": 1, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"roomId\": \"6576287577575737440\", \"roomTopic\": \"00\", \"nick_name\": \"\\u2728Shiko\\u2728\", \"snapshot\": \"https://img.bigo.example/s.jpg\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.bigo.example/221338632/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"6576287577575737440\", \"title\": \"00 2023-11-14 22:13\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/360.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"thumbnail\": \"https://img.bigo.example/s.jpg\", \"uploader\": \"\\u2728Shiko\\u2728\", \"uploader_id\": \"221338632\", \"is_live\": true, \"webpage_url\": \"https://www.bigo.tv/ja/221338632\", \"original_url\": \"https://www.bigo.tv/ja/221338632\", \"webpage_url_basename\": \"221338632\", \"webpage_url_domain\": \"bigo.tv\", \"extractor\": \"Bigo\", \"extractor_key\": \"Bigo\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.bigo.example/s.jpg\", \"id\": \"0\"}], \"display_id\": \"6576287577575737440\", \"fulltitle\": \"00\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"00 2023-11-14 22_13 [6576287577575737440].mp4\", \"filename\": \"00 2023-11-14 22_13 [6576287577575737440].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bigo",
+   "name": "live formats",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"alive\": 1, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"roomId\": \"6576287577575737440\", \"roomTopic\": \"00\", \"nick_name\": \"\\u2728Shiko\\u2728\", \"snapshot\": \"https://img.bigo.example/s.jpg\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.bigo.example/221338632/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Bigo] Extracting URL: https://www.bigo.tv/ja/221338632",
+    "[Bigo] 221338632: Downloading JSON metadata",
+    "[Bigo] 221338632: Downloading m3u8 information",
+    "[info] Available formats for 6576287577575737440:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8F | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8F | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bigo",
+   "name": "name only",
+   "url": "https://bigo.tv/shiko",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=shiko",
+     "body": "{\"data\": {\"alive\": true, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\", \"nick_name\": \"Shiko\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=shiko"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.bigo.example/221338632/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"shiko\", \"title\": \"Shiko 2023-11-14 22:13\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/360.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"thumbnail\": null, \"uploader\": \"Shiko\", \"uploader_id\": \"shiko\", \"is_live\": true, \"webpage_url\": \"https://bigo.tv/shiko\", \"original_url\": \"https://bigo.tv/shiko\", \"webpage_url_basename\": \"shiko\", \"webpage_url_domain\": \"bigo.tv\", \"extractor\": \"Bigo\", \"extractor_key\": \"Bigo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"shiko\", \"fulltitle\": \"Shiko\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Shiko 2023-11-14 22_13 [shiko].mp4\", \"filename\": \"Shiko 2023-11-14 22_13 [shiko].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bigo",
+   "name": "bare",
+   "url": "https://bigo.tv/shiko",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=shiko",
+     "body": "{\"data\": {\"alive\": true, \"hls_src\": \"https://live.bigo.example/221338632/index.m3u8\"}}"
+    },
+    {
+     "url": "https://live.bigo.example/221338632/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=shiko"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.bigo.example/221338632/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"shiko\", \"title\": \"shiko 2023-11-14 22:13\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/360.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"thumbnail\": null, \"uploader\": null, \"uploader_id\": \"shiko\", \"is_live\": true, \"webpage_url\": \"https://bigo.tv/shiko\", \"original_url\": \"https://bigo.tv/shiko\", \"webpage_url_basename\": \"shiko\", \"webpage_url_domain\": \"bigo.tv\", \"extractor\": \"Bigo\", \"extractor_key\": \"Bigo\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"shiko\", \"fulltitle\": \"shiko\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"shiko 2023-11-14 22_13 [shiko].mp4\", \"filename\": \"shiko 2023-11-14 22_13 [shiko].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.bigo.example/221338632/720.m3u8\", \"manifest_url\": \"https://live.bigo.example/221338632/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "bigo",
+   "name": "not live",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0, \"data\": {\"alive\": 0}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bigo] 221338632: The channel is not currently live"
+   ]
+  },
+  {
+   "site": "bigo",
+   "name": "no data",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 0}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bigo] 221338632: The channel is not currently live"
+   ]
+  },
+  {
+   "site": "bigo",
+   "name": "error code",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "{\"code\": 400, \"msg\": \"bad site id\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bigo] 221338632: Bigo says: bad site id (code 400)"
+   ]
+  },
+  {
+   "site": "bigo",
+   "name": "list json",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [
+    {
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "method": "POST",
+     "request_body": "siteId=221338632",
+     "body": "[1, 2]"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bigo] 221338632: Received invalid JSON data; please report this issue"
+   ]
+  },
+  {
+   "site": "bigo",
+   "name": "api missing",
+   "url": "https://www.bigo.tv/ja/221338632",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://ta.bigo.tv/official_website/studio/getInternalStudioInfo",
+     "body": "siteId=221338632"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Bigo] 221338632: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "bitchute",
    "name": "video",
    "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
@@ -13359,6 +13661,222 @@
     "{\"id\": \"5u5n1\", \"title\": \"The Matrix Moonwalk\", \"thumbnail\": null, \"timestamp\": 1428530172, \"uploader\": \"Artyom Loskutnikov\", \"uploader_id\": \"artyom.loskutnikov\", \"view_count\": 12345, \"like_count\": 5, \"repost_count\": null, \"age_limit\": 0, \"formats\": [{\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_audio/med.mp3\", \"format_id\": \"html5-audio-med\", \"filesize\": null, \"vcodec\": \"none\", \"acodec\": \"mp3\", \"quality\": 1, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-audio-med - audio only\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_audio/high.mp3\", \"format_id\": \"html5-audio-high\", \"filesize\": 700000, \"vcodec\": \"none\", \"acodec\": \"mp3\", \"quality\": 2, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-audio-high - audio only\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_mobile/audio.m4a\", \"format_id\": \"mobile-audio\", \"source_preference\": 0, \"protocol\": \"https\", \"ext\": \"m4a\", \"video_ext\": \"m4a\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"mobile-audio - unknown\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_iphone/iphone.mp4\", \"format_id\": \"iphone\", \"source_preference\": 1, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"iphone - unknown\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_file/med.mp4\", \"format_id\": \"html5-video-med\", \"filesize\": 1100000, \"vcodec\": null, \"acodec\": \"none\", \"quality\": 1, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-video-med - unknown\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_file/high.mp4\", \"format_id\": \"html5-video-high\", \"filesize\": 2200000, \"vcodec\": null, \"acodec\": \"none\", \"quality\": 2, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-video-high - unknown\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_video_for_sharing/higher.mp4\", \"format_id\": \"html5-video-higher\", \"filesize\": 4400000, \"vcodec\": null, \"acodec\": \"none\", \"quality\": 3, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-video-higher - unknown\"}], \"webpage_url\": \"coub:5u5n1\", \"original_url\": \"coub:5u5n1\", \"webpage_url_basename\": \"5u5n1\", \"webpage_url_domain\": null, \"extractor\": \"Coub\", \"extractor_key\": \"Coub\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5u5n1\", \"fulltitle\": \"The Matrix Moonwalk\", \"upload_date\": \"20150408\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_formats\": [{\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_video_for_sharing/higher.mp4\", \"format_id\": \"html5-video-higher\", \"filesize\": 4400000, \"vcodec\": null, \"acodec\": \"none\", \"quality\": 3, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-video-higher - unknown\"}, {\"url\": \"https://coub-attachments.akamaized.net/coub_storage/coub/simple/cw_audio/high.mp3\", \"format_id\": \"html5-audio-high\", \"filesize\": 700000, \"vcodec\": \"none\", \"acodec\": \"mp3\", \"quality\": 2, \"source_preference\": 2, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"html5-audio-high - audio only\"}], \"format\": \"html5-video-higher - unknown+html5-audio-high - audio only\", \"format_id\": \"html5-video-higher+html5-audio-high\", \"ext\": \"mp4\", \"protocol\": \"https+https\", \"language\": null, \"format_note\": null, \"filesize_approx\": 5100000, \"tbr\": 0, \"width\": null, \"height\": null, \"resolution\": \"unknown\", \"fps\": null, \"dynamic_range\": \"SDR\", \"vcodec\": null, \"vbr\": null, \"stretched_ratio\": null, \"aspect_ratio\": null, \"acodec\": \"mp3\", \"abr\": null, \"asr\": null, \"audio_channels\": null, \"_filename\": \"The Matrix Moonwalk [5u5n1].mp4\", \"filename\": \"The Matrix Moonwalk [5u5n1].mp4\", \"_type\": \"video\", \"_version\": {}}"
    ],
    "stderr": []
+  },
+  {
+   "site": "cozytv",
+   "name": "replay",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    },
+    {
+     "method": "GET",
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"beardson-2021-11-19_1\", \"title\": \"pokemon pt2\", \"uploader\": \"beardson\", \"upload_date\": \"20211119\", \"was_live\": true, \"duration\": 7981, \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/360.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"webpage_url\": \"https://cozy.tv/beardson/replays/2021-11-19_1\", \"original_url\": \"https://cozy.tv/beardson/replays/2021-11-19_1\", \"webpage_url_basename\": \"2021-11-19_1\", \"webpage_url_domain\": \"cozy.tv\", \"extractor\": \"CozyTV\", \"extractor_key\": \"CozyTV\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"beardson-2021-11-19_1\", \"fulltitle\": \"pokemon pt2\", \"duration_string\": \"2:13:01\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"pokemon pt2 [beardson-2021-11-19_1].mp4\", \"filename\": \"pokemon pt2 [beardson-2021-11-19_1].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cozytv",
+   "name": "replay json",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    },
+    {
+     "method": "GET",
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"beardson-2021-11-19_1\", \"title\": \"pokemon pt2\", \"uploader\": \"beardson\", \"upload_date\": \"20211119\", \"was_live\": true, \"duration\": 7981, \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/360.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"webpage_url\": \"https://cozy.tv/beardson/replays/2021-11-19_1\", \"original_url\": \"https://cozy.tv/beardson/replays/2021-11-19_1\", \"webpage_url_basename\": \"2021-11-19_1\", \"webpage_url_domain\": \"cozy.tv\", \"extractor\": \"CozyTV\", \"extractor_key\": \"CozyTV\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"beardson-2021-11-19_1\", \"fulltitle\": \"pokemon pt2\", \"duration_string\": \"2:13:01\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"pokemon pt2 [beardson-2021-11-19_1].mp4\", \"filename\": \"pokemon pt2 [beardson-2021-11-19_1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cozytv",
+   "name": "replay formats",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    },
+    {
+     "method": "GET",
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "[CozyTV] Extracting URL: https://cozy.tv/beardson/replays/2021-11-19_1",
+    "[CozyTV] beardson-2021-11-19_1: Downloading JSON metadata",
+    "[CozyTV] beardson-2021-11-19_1: Downloading m3u8 information",
+    "[info] Available formats for beardson-2021-11-19_1:",
+    "ID   EXT RESOLUTION |   FILESIZE   TBR PROTO | VCODEC      ACODEC",
+    "--------------------------------------------------------------------",
+    "640  mp4 640x360    | ~608.90MiB  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | ~  1.19GiB 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cozytv",
+   "name": "subtitles",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",LANGUAGE=\"en\",URI=\"subs/en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,SUBTITLES=\"subs\"\n720.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    },
+    {
+     "method": "GET",
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"beardson-2021-11-19_1\", \"title\": \"CozyTV video #beardson-2021-11-19_1\", \"uploader\": \"beardson\", \"upload_date\": null, \"was_live\": true, \"formats\": [{\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {\"en\": [{\"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/subs/en.m3u8\", \"ext\": \"vtt\", \"protocol\": \"m3u8_native\"}]}, \"webpage_url\": \"https://cozy.tv/beardson/replays/2021-11-19_1\", \"original_url\": \"https://cozy.tv/beardson/replays/2021-11-19_1\", \"webpage_url_basename\": \"2021-11-19_1\", \"webpage_url_domain\": \"cozy.tv\", \"extractor\": \"CozyTV\", \"extractor_key\": \"CozyTV\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"beardson-2021-11-19_1\", \"fulltitle\": null, \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"CozyTV video #beardson-2021-11-19_1 [beardson-2021-11-19_1].mp4\", \"filename\": \"CozyTV video #beardson-2021-11-19_1 [beardson-2021-11-19_1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "cozytv",
+   "name": "float duration",
+   "url": "https://www.cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"duration\": 12.5, \"user\": \"\"}"
+    },
+    {
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    },
+    {
+     "method": "GET",
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"beardson-2021-11-19_1\", \"title\": \"CozyTV video #beardson-2021-11-19_1\", \"uploader\": \"beardson\", \"upload_date\": null, \"was_live\": true, \"duration\": 12.5, \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/360.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"webpage_url\": \"https://www.cozy.tv/beardson/replays/2021-11-19_1\", \"original_url\": \"https://www.cozy.tv/beardson/replays/2021-11-19_1\", \"webpage_url_basename\": \"2021-11-19_1\", \"webpage_url_domain\": \"cozy.tv\", \"extractor\": \"CozyTV\", \"extractor_key\": \"CozyTV\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"beardson-2021-11-19_1\", \"fulltitle\": null, \"duration_string\": \"12\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"CozyTV video #beardson-2021-11-19_1 [beardson-2021-11-19_1].mp4\", \"filename\": \"CozyTV video #beardson-2021-11-19_1 [beardson-2021-11-19_1].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/720.m3u8\", \"manifest_url\": \"https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: Extractor failed to obtain \"title\". Creating a generic title instead"
+   ]
+  },
+  {
+   "site": "cozytv",
+   "name": "manifest missing",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [
+    {
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1",
+     "body": "{\"title\": \"pokemon pt2\", \"user\": \"beardson\", \"date\": \"2021-11-19T23:31:42.000Z\", \"duration\": 7981}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    },
+    {
+     "method": "GET",
+     "url": "https://cozycdn.foxtrotstream.xyz/replays/beardson/2021-11-19_1/index.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [CozyTV] beardson-2021-11-19_1: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "cozytv",
+   "name": "api missing",
+   "url": "https://cozy.tv/beardson/replays/2021-11-19_1",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.cozy.tv/cache/beardson/replay/2021-11-19_1"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [CozyTV] beardson-2021-11-19_1: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
   },
   {
    "site": "dailymotion",
@@ -24227,6 +24745,257 @@
    "stderr": [
     "WARNING: [Instagram] A: Instagram API is not granting access",
     "ERROR: [Instagram] A: Gone"
+   ]
+  },
+  {
+   "site": "kommunetv",
+   "name": "meeting",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"921\", \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/360.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"title\": \"Bystyrem\\u00f8te\", \"webpage_url\": \"https://oslo.kommunetv.no/archive/921\", \"original_url\": \"https://oslo.kommunetv.no/archive/921\", \"webpage_url_basename\": \"921\", \"webpage_url_domain\": \"oslo.kommunetv.no\", \"extractor\": \"Kommunetv\", \"extractor_key\": \"Kommunetv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"921\", \"fulltitle\": \"Bystyrem\\u00f8te\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"Bystyrem\\u00f8te [921].mp4\", \"filename\": \"Bystyrem\\u00f8te [921].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "kommunetv",
+   "name": "meeting json",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"921\", \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/360.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"title\": \"Bystyrem\\u00f8te\", \"webpage_url\": \"https://oslo.kommunetv.no/archive/921\", \"original_url\": \"https://oslo.kommunetv.no/archive/921\", \"webpage_url_basename\": \"921\", \"webpage_url_domain\": \"oslo.kommunetv.no\", \"extractor\": \"Kommunetv\", \"extractor_key\": \"Kommunetv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"921\", \"fulltitle\": \"Bystyrem\\u00f8te\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1280\", \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"Bystyrem\\u00f8te [921].mp4\", \"filename\": \"Bystyrem\\u00f8te [921].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "kommunetv",
+   "name": "meeting formats",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "[Kommunetv] Extracting URL: https://oslo.kommunetv.no/archive/921",
+    "[Kommunetv] 921: Downloading JSON metadata",
+    "[Kommunetv] 921: Downloading m3u8 information",
+    "[info] Available formats for 921:",
+    "ID       EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "-------------------------------------------------------------",
+    "hls-640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "hls-1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "kommunetv",
+   "name": "other town",
+   "url": "https://bodo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    },
+    {
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"921\", \"formats\": [{\"format_id\": \"hls-640\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/360.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-640 - 640x360\"}, {\"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\"}], \"title\": \"Bystyrem\\u00f8te\", \"webpage_url\": \"https://bodo.kommunetv.no/archive/921\", \"original_url\": \"https://bodo.kommunetv.no/archive/921\", \"webpage_url_basename\": \"921\", \"webpage_url_domain\": \"bodo.kommunetv.no\", \"extractor\": \"Kommunetv\", \"extractor_key\": \"Kommunetv\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"921\", \"fulltitle\": \"Bystyrem\\u00f8te\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-1280\", \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_filename\": \"Bystyrem\\u00f8te [921].mp4\", \"filename\": \"Bystyrem\\u00f8te [921].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-1280\", \"format_index\": null, \"url\": \"https://stream.kommunetv.example/921/720.m3u8\", \"manifest_url\": \"https://stream.kommunetv.example/921/playlist.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "kommunetv",
+   "name": "manifest missing",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"Bystyrem\\u00f8te\"}, \"playlist\": [{\"playlist\": [{\"file\": \"https://stream.kommunetv.example/921/playlist.m3u8?token=abc#t=1\"}]}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.kommunetv.example/921/playlist.m3u8"
+    }
+   ],
+   "stdout": [
+    "null"
+   ],
+   "stderr": [
+    "WARNING: [Kommunetv] 921: Failed to download m3u8 information: HTTP Error 404: Not Found",
+    "ERROR: [Kommunetv] 921: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "kommunetv",
+   "name": "no title",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {}, \"playlist\": []}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 921: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "kommunetv",
+   "name": "empty playlist",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"x\"}, \"playlist\": []}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: list index out of range"
+   ]
+  },
+  {
+   "site": "kommunetv",
+   "name": "no file",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [
+    {
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921",
+     "body": "{\"stream\": {\"title\": \"x\"}, \"playlist\": [{\"playlist\": [{}]}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 921: An extractor error has occurred. (caused by KeyError('file')); please report this issue"
+   ]
+  },
+  {
+   "site": "kommunetv",
+   "name": "api missing",
+   "url": "https://oslo.kommunetv.no/archive/921",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://oslo.kommunetv.no/api/streams?streamType=1&id=921"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [Kommunetv] 921: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {
