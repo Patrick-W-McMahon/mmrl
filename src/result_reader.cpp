@@ -976,6 +976,17 @@ void read_table(lua_State *L, int t, const std::string &path, Level level, Extra
             } else {
                 bad(L, p, "must be an adapter name or false");
             }
+        } else if (key == "extractor_key") {
+            /* yt-dlp's entry that sets 'extractor_key' itself, keeping the list's 'extractor', as a show's episodes
+               keep the show's extractor name and the episode extractor's key. */
+            if (out.type != Extraction::Type::Video) bad(L, p, "is only allowed on a video");
+            std::string k = expect_string(L, p);
+            bool ok = !k.empty() && k.size() <= 64;
+            for (char c : k) {
+                if (!(std::isalnum(static_cast<unsigned char>(c)) || c == '_')) ok = false;
+            }
+            if (!ok) bad(L, p, "must be 1 to 64 letters, digits or _");
+            out.extractor_key = std::move(k);
         } else if (key == "single_format") {
             /* yt-dlp's video that is its own one format, with url and the format's fields on the video itself:
                its JSON has no "formats" list. */

@@ -470,6 +470,7 @@ std::unique_ptr<mmrl_result> build(Extraction &&ext, const ResultOrigin &origin,
        of a list. */
     result->adapter = ext.ie ? named_adapter(*ext.ie, instance) : origin.adapter;
     result->adapter_key = adapter_key(result->adapter, instance);
+    if (ext.extractor_key) result->adapter_key = *ext.extractor_key;
 
     std::optional<std::string> page;
     if (top) {

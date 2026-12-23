@@ -1,0 +1,235 @@
+{
+ "cases": [
+  {
+   "name": "episode",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"episode_id\": 12534508, \"title\": \"EP:15 | Music Marketing (Likes) - Part 2\", \"download_url\": \"https://api.spreaker.com/download/episode/12534508/swm.mp3\", \"permalink\": \"swm-ep15-how-to-market-your-music-part-2\", \"description\": \"All about likes.\", \"published_at\": \"2017-08-09 03:45:36\", \"author\": {\"fullname\": \"SWM\"}, \"author_id\": 9780658, \"show\": {\"title\": \"Success With Music | SWM\"}, \"image_original_url\": \"https://d3wo5wojvuv7l.example/orig.jpg\", \"image_medium_url\": \"https://d3wo5wojvuv7l.example/med.jpg\", \"image_url\": \"not a url\", \"duration\": 1063420, \"plays_count\": 1200, \"likes_count\": 30, \"messages_count\": 2}}}"
+    }
+   ]
+  },
+  {
+   "name": "episode json",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"episode_id\": 12534508, \"title\": \"EP:15 | Music Marketing (Likes) - Part 2\", \"download_url\": \"https://api.spreaker.com/download/episode/12534508/swm.mp3\", \"permalink\": \"swm-ep15-how-to-market-your-music-part-2\", \"description\": \"All about likes.\", \"published_at\": \"2017-08-09 03:45:36\", \"author\": {\"fullname\": \"SWM\"}, \"author_id\": 9780658, \"show\": {\"title\": \"Success With Music | SWM\"}, \"image_original_url\": \"https://d3wo5wojvuv7l.example/orig.jpg\", \"image_medium_url\": \"https://d3wo5wojvuv7l.example/med.jpg\", \"image_url\": \"not a url\", \"duration\": 1063420, \"plays_count\": 1200, \"likes_count\": 30, \"messages_count\": 2}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode formats",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"episode_id\": 12534508, \"title\": \"EP:15 | Music Marketing (Likes) - Part 2\", \"download_url\": \"https://api.spreaker.com/download/episode/12534508/swm.mp3\", \"permalink\": \"swm-ep15-how-to-market-your-music-part-2\", \"description\": \"All about likes.\", \"published_at\": \"2017-08-09 03:45:36\", \"author\": {\"fullname\": \"SWM\"}, \"author_id\": 9780658, \"show\": {\"title\": \"Success With Music | SWM\"}, \"image_original_url\": \"https://d3wo5wojvuv7l.example/orig.jpg\", \"image_medium_url\": \"https://d3wo5wojvuv7l.example/med.jpg\", \"image_url\": \"not a url\", \"duration\": 1063420, \"plays_count\": 1200, \"likes_count\": 30, \"messages_count\": 2}}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "download link",
+   "url": "https://api.spreaker.com/download/episode/12534508/swm_ep15.mp3",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"episode_id\": 12534508, \"title\": \"EP:15 | Music Marketing (Likes) - Part 2\", \"download_url\": \"https://api.spreaker.com/download/episode/12534508/swm.mp3\", \"permalink\": \"swm-ep15-how-to-market-your-music-part-2\", \"description\": \"All about likes.\", \"published_at\": \"2017-08-09 03:45:36\", \"author\": {\"fullname\": \"SWM\"}, \"author_id\": 9780658, \"show\": {\"title\": \"Success With Music | SWM\"}, \"image_original_url\": \"https://d3wo5wojvuv7l.example/orig.jpg\", \"image_medium_url\": \"https://d3wo5wojvuv7l.example/med.jpg\", \"image_url\": \"not a url\", \"duration\": 1063420, \"plays_count\": 1200, \"likes_count\": 30, \"messages_count\": 2}}}"
+    }
+   ]
+  },
+  {
+   "name": "v2 link with key",
+   "url": "https://api.spreaker.com/v2/episodes/12534508?export=episode_segments&key=abc",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508?key=abc",
+     "body": "{\"response\": {\"episode\": {\"episode_id\": 12534508, \"title\": \"EP:15 | Music Marketing (Likes) - Part 2\", \"download_url\": \"https://api.spreaker.com/download/episode/12534508/swm.mp3\", \"permalink\": \"swm-ep15-how-to-market-your-music-part-2\", \"description\": \"All about likes.\", \"published_at\": \"2017-08-09 03:45:36\", \"author\": {\"fullname\": \"SWM\"}, \"author_id\": 9780658, \"show\": {\"title\": \"Success With Music | SWM\"}, \"image_original_url\": \"https://d3wo5wojvuv7l.example/orig.jpg\", \"image_medium_url\": \"https://d3wo5wojvuv7l.example/med.jpg\", \"image_url\": \"not a url\", \"duration\": 1063420, \"plays_count\": 1200, \"likes_count\": 30, \"messages_count\": 2}}}"
+    }
+   ]
+  },
+  {
+   "name": "site link",
+   "url": "https://www.spreaker.com/episode/grunge-music-origins-the-raw-sound--12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"episode_id\": 12534508, \"title\": \"EP:15 | Music Marketing (Likes) - Part 2\", \"download_url\": \"https://api.spreaker.com/download/episode/12534508/swm.mp3\", \"permalink\": \"swm-ep15-how-to-market-your-music-part-2\", \"description\": \"All about likes.\", \"published_at\": \"2017-08-09 03:45:36\", \"author\": {\"fullname\": \"SWM\"}, \"author_id\": 9780658, \"show\": {\"title\": \"Success With Music | SWM\"}, \"image_original_url\": \"https://d3wo5wojvuv7l.example/orig.jpg\", \"image_medium_url\": \"https://d3wo5wojvuv7l.example/med.jpg\", \"image_url\": \"not a url\", \"duration\": 1063420, \"plays_count\": 1200, \"likes_count\": 30, \"messages_count\": 2}}}"
+    }
+   ]
+  },
+  {
+   "name": "stats object",
+   "url": "https://www.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"title\": \"T\", \"download_url\": \"https://a.example/x.mp3\", \"length\": 5000, \"duration\": 0, \"stats\": {\"plays\": 5, \"likes\": \"7\", \"messages\": null}, \"plays_count\": null}}}"
+    }
+   ]
+  },
+  {
+   "name": "sparse episode",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"title\": \"T\", \"download_url\": \"https://a.example/x.mp3\", \"author\": \"x\", \"show\": {\"title\": 5}}}}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"download_url\": \"https://a.example/x.mp3\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "no download",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {\"episode\": {\"title\": \"T\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "no episode",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/v2/episodes/12534508",
+     "body": "{\"response\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://api.spreaker.com/episode/12534508",
+   "responses": []
+  },
+  {
+   "name": "show",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}, {\"episode_id\": 2, \"title\": \"Episode 2\", \"download_url\": \"https://a.example/2.mp3\", \"duration\": 120000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 1}}}"
+    }
+   ]
+  },
+  {
+   "name": "show json",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}, {\"episode_id\": 2, \"title\": \"Episode 2\", \"download_url\": \"https://a.example/2.mp3\", \"duration\": 120000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 1}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "show flat",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}, {\"episode_id\": 2, \"title\": \"Episode 2\", \"download_url\": \"https://a.example/2.mp3\", \"duration\": 120000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 1}}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "show two pages",
+   "url": "https://www.spreaker.com/podcast/health-wealth--4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}, {\"episode_id\": 2, \"title\": \"Episode 2\", \"download_url\": \"https://a.example/2.mp3\", \"duration\": 120000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 2}}}"
+    },
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=2&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 3, \"title\": \"Episode 3\", \"download_url\": \"https://a.example/3.mp3\", \"duration\": 180000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 2}}}"
+    }
+   ]
+  },
+  {
+   "name": "show empty page ends",
+   "url": "https://www.spreaker.com/show/4652058/episodes/feed",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 5}}}"
+    },
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=2&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [], \"last_page\": 5}}}"
+    }
+   ]
+  },
+  {
+   "name": "show no pager",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "show skips non objects",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [5, \"x\", {\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 1}}}"
+    }
+   ]
+  },
+  {
+   "name": "show key",
+   "url": "https://api.spreaker.com/show/4652058?key=zz",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100&key=zz",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"episode_id\": 1, \"title\": \"Episode 1\", \"download_url\": \"https://a.example/1.mp3\", \"duration\": 60000, \"author\": {\"fullname\": \"Host\"}}], \"last_page\": 1}}}"
+    }
+   ]
+  },
+  {
+   "name": "show bad episode",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": [
+    {
+     "url": "https://api.spreaker.com/show/4652058/episodes?page=1&max_per_page=100",
+     "body": "{\"response\": {\"pager\": {\"results\": [{\"title\": \"no url\"}], \"last_page\": 1}}}"
+    }
+   ]
+  },
+  {
+   "name": "show missing",
+   "url": "https://api.spreaker.com/show/4652058",
+   "responses": []
+  }
+ ]
+}

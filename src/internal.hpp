@@ -358,6 +358,7 @@ struct Extraction {
     std::optional<std::string> url;       /* Url only: where the media is. */
     bool names_adapter = true;            /* Url only: false for ie = false, yt-dlp's url_result with no extractor. */
     std::optional<std::string> ie;        /* Url only: the adapter named with ie = "name". */
+    std::optional<std::string> extractor_key; /* Video only: an extractor_key of its own, as yt-dlp's entries may set. */
     bool transparent = false;             /* Url only: yt-dlp's url_transparent, whose fields go over the page's. */
     std::optional<std::string> next_page; /* Playlist only: token for the adapter's page function. */
 };

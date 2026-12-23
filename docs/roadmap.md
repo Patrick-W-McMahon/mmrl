@@ -861,6 +861,12 @@ Known differences from yt-dlp:
 - `adapters/libsyn.lua`, following yt-dlp's libsyn.py: podcast episodes from Libsyn's player at `html5-player.libsyn.com/embed/episode/id/<id>`, with the show and episode titles, description, picture, release date, length and each of the player's audio links as a format. A player embedded in another page is found by generic discovery's iframe search rather than yt-dlp's embed pattern.
 - Checked by replay against yt-dlp 2026.12.12 on 12 cases. All 1105 site cases match.
 
+#### 9zo. Spreaker (done)
+
+- `adapters/spreaker.lua` and `adapters/spreaker-show.lua`, following yt-dlp's spreaker.py: episodes from `api.spreaker.com/episode/<id>`, its download and v2 links, and `spreaker.com/episode/<slug>-<id>`, read from Spreaker's API with any `key=` the link carries; and whole shows from `api.spreaker.com/show/<id>`, `spreaker.com/podcast/<slug>--<id>` and `spreaker.com/show/<id>/episodes/feed`, a hundred episodes to a page, read only as the list is read.
+- A video in a playlist may now set its own `extractor_key`, as yt-dlp's show episodes do.
+- Checked by replay against yt-dlp 2026.12.12 on 22 cases. All 1127 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
