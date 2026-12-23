@@ -14111,6 +14111,169 @@
    ]
   },
   {
+   "site": "cultureunplugged",
+   "name": "film",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"synopsis\": \"Contrary to popular belief\", \"producer\": \"Coldstream Creative\", \"duration\": \"2203\", \"views\": 2000, \"small_thumb\": \"https://img.cu.example/s.jpg\", \"large_thumb\": \"https://img.cu.example/l.jpg\"}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"53662\", \"display_id\": \"The-Next--Best-West\", \"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"description\": \"Contrary to popular belief\", \"creator\": \"Coldstream Creative\", \"duration\": 2203, \"view_count\": 2000, \"thumbnails\": [{\"url\": \"https://img.cu.example/s.jpg\", \"id\": \"small\", \"preference\": 0}, {\"url\": \"https://img.cu.example/l.jpg\", \"id\": \"large\", \"preference\": 1}], \"webpage_url\": \"http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West\", \"original_url\": \"http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West\", \"webpage_url_basename\": \"The-Next--Best-West\", \"webpage_url_domain\": \"cultureunplugged.com\", \"extractor\": \"CultureUnplugged\", \"extractor_key\": \"CultureUnplugged\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img.cu.example/l.jpg\", \"fulltitle\": \"The Next, Best West\", \"duration_string\": \"36:43\", \"release_year\": null, \"creators\": [\"Coldstream Creative\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"_filename\": \"The Next, Best West [53662].mp4\", \"filename\": \"The Next, Best West [53662].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cultureunplugged",
+   "name": "film json",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"synopsis\": \"Contrary to popular belief\", \"producer\": \"Coldstream Creative\", \"duration\": \"2203\", \"views\": 2000, \"small_thumb\": \"https://img.cu.example/s.jpg\", \"large_thumb\": \"https://img.cu.example/l.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"53662\", \"display_id\": \"The-Next--Best-West\", \"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"description\": \"Contrary to popular belief\", \"creator\": \"Coldstream Creative\", \"duration\": 2203, \"view_count\": 2000, \"thumbnails\": [{\"url\": \"https://img.cu.example/s.jpg\", \"id\": \"small\", \"preference\": 0}, {\"url\": \"https://img.cu.example/l.jpg\", \"id\": \"large\", \"preference\": 1}], \"webpage_url\": \"http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West\", \"original_url\": \"http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West\", \"webpage_url_basename\": \"The-Next--Best-West\", \"webpage_url_domain\": \"cultureunplugged.com\", \"extractor\": \"CultureUnplugged\", \"extractor_key\": \"CultureUnplugged\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img.cu.example/l.jpg\", \"fulltitle\": \"The Next, Best West\", \"duration_string\": \"36:43\", \"release_year\": null, \"creators\": [\"Coldstream Creative\"], \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"The Next, Best West [53662].mp4\", \"filename\": \"The Next, Best West [53662].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cultureunplugged",
+   "name": "film formats",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"synopsis\": \"Contrary to popular belief\", \"producer\": \"Coldstream Creative\", \"duration\": \"2203\", \"views\": 2000, \"small_thumb\": \"https://img.cu.example/s.jpg\", \"large_thumb\": \"https://img.cu.example/l.jpg\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [
+    "[CultureUnplugged] Extracting URL: http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+    "[CultureUnplugged] The-Next--Best-West: Downloading JSON metadata",
+    "[info] Available formats for 53662:",
+    "ID EXT RESOLUTION | PROTO | VCODEC  ACODEC",
+    "-------------------------------------------",
+    "0  mp4 unknown    | https | unknown unknown"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cultureunplugged",
+   "name": "no name",
+   "url": "http://www.cultureunplugged.com/play/53662",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/x.mp4\", \"title\": \"T\", \"large_thumb\": \"https://img.cu.example/l.jpg\", \"small_thumb\": \"\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"53662\", \"display_id\": \"53662\", \"url\": \"https://cdn.cultureunplugged.example/x.mp4\", \"title\": \"T\", \"description\": null, \"creator\": null, \"view_count\": null, \"thumbnails\": [{\"url\": \"https://img.cu.example/l.jpg\", \"id\": \"large\", \"preference\": 1}], \"webpage_url\": \"http://www.cultureunplugged.com/play/53662\", \"original_url\": \"http://www.cultureunplugged.com/play/53662\", \"webpage_url_basename\": \"53662\", \"webpage_url_domain\": \"cultureunplugged.com\", \"extractor\": \"CultureUnplugged\", \"extractor_key\": \"CultureUnplugged\", \"playlist\": null, \"playlist_index\": null, \"thumbnail\": \"https://img.cu.example/l.jpg\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [53662].mp4\", \"filename\": \"T [53662].mp4\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "cultureunplugged",
+   "name": "no url",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"title\": \"T\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 53662: An extractor error has occurred. (caused by KeyError('url')); please report this issue"
+   ]
+  },
+  {
+   "site": "cultureunplugged",
+   "name": "no title",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/x.mp4\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 53662: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "cultureunplugged",
+   "name": "api missing",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [CultureUnplugged] The-Next--Best-West: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "dailymotion",
    "name": "video",
    "url": "https://www.dailymotion.com/video/x5kesuj_office-christmas-party-review_news",
@@ -17749,6 +17912,280 @@
    "stderr": []
   },
   {
+   "site": "dlive",
+   "name": "vod",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {\"content\": \"gaming\", \"createdAt\": \"1561490498000\", \"length\": 10, \"playbackUrl\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"title\": \"Minecraft with james charles epic\", \"thumbnailUrl\": \"https://img.dlive.example/t.jpg\", \"viewCount\": 7}}}"
+    },
+    {
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3mTzOl4WR\", \"title\": \"Minecraft with james charles epic\", \"uploader_id\": \"pdp\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/360.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/720.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"description\": \"gaming\", \"thumbnail\": \"https://img.dlive.example/t.jpg\", \"timestamp\": 1561490498, \"view_count\": 7, \"webpage_url\": \"https://dlive.tv/p/pdp+3mTzOl4WR\", \"original_url\": \"https://dlive.tv/p/pdp+3mTzOl4WR\", \"webpage_url_basename\": \"pdp+3mTzOl4WR\", \"webpage_url_domain\": \"dlive.tv\", \"extractor\": \"dlive:vod\", \"extractor_key\": \"DLiveVOD\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.dlive.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"3mTzOl4WR\", \"fulltitle\": \"Minecraft with james charles epic\", \"upload_date\": \"20190625\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/720.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Minecraft with james charles epic [3mTzOl4WR].mp4\", \"filename\": \"Minecraft with james charles epic [3mTzOl4WR].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dlive",
+   "name": "vod json",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {\"content\": \"gaming\", \"createdAt\": \"1561490498000\", \"length\": 10, \"playbackUrl\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"title\": \"Minecraft with james charles epic\", \"thumbnailUrl\": \"https://img.dlive.example/t.jpg\", \"viewCount\": 7}}}"
+    },
+    {
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"3mTzOl4WR\", \"title\": \"Minecraft with james charles epic\", \"uploader_id\": \"pdp\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/360.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/720.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"description\": \"gaming\", \"thumbnail\": \"https://img.dlive.example/t.jpg\", \"timestamp\": 1561490498, \"view_count\": 7, \"webpage_url\": \"https://dlive.tv/p/pdp+3mTzOl4WR\", \"original_url\": \"https://dlive.tv/p/pdp+3mTzOl4WR\", \"webpage_url_basename\": \"pdp+3mTzOl4WR\", \"webpage_url_domain\": \"dlive.tv\", \"extractor\": \"dlive:vod\", \"extractor_key\": \"DLiveVOD\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.dlive.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"3mTzOl4WR\", \"fulltitle\": \"Minecraft with james charles epic\", \"upload_date\": \"20190625\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/720.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Minecraft with james charles epic [3mTzOl4WR].mp4\", \"filename\": \"Minecraft with james charles epic [3mTzOl4WR].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/720.m3u8\", \"manifest_url\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dlive",
+   "name": "vod formats",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {\"content\": \"gaming\", \"createdAt\": \"1561490498000\", \"length\": 10, \"playbackUrl\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"title\": \"Minecraft with james charles epic\", \"thumbnailUrl\": \"https://img.dlive.example/t.jpg\", \"viewCount\": 7}}}"
+    },
+    {
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8"
+    }
+   ],
+   "stdout": [
+    "[dlive:vod] Extracting URL: https://dlive.tv/p/pdp+3mTzOl4WR",
+    "[dlive:vod] 3mTzOl4WR: Downloading JSON metadata",
+    "[dlive:vod] 3mTzOl4WR: Downloading m3u8 information",
+    "[info] Available formats for 3mTzOl4WR:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dlive",
+   "name": "vod no title",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 3mTzOl4WR: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "dlive",
+   "name": "vod missing",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [dlive:vod] 3mTzOl4WR: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "dlive",
+   "name": "stream",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {\"userByDisplayName\": {\"livestream\": {\"content\": \"live now\", \"createdAt\": 1561490498000, \"title\": \"Live!\", \"thumbnailUrl\": \"https://img.dlive.example/l.jpg\", \"watchingCount\": \"30\"}, \"username\": \"pdpuser\"}}}"
+    },
+    {
+     "url": "https://live.prd.dlive.tv/hls/live/pdpuser.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.prd.dlive.tv/hls/live/pdpuser.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pdp\", \"title\": \"Live! 2023-11-14 22:13\", \"uploader\": \"pdp\", \"uploader_id\": \"pdpuser\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.prd.dlive.tv/hls/live/360.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.prd.dlive.tv/hls/live/720.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"description\": \"live now\", \"thumbnail\": \"https://img.dlive.example/l.jpg\", \"is_live\": true, \"timestamp\": 1561490498, \"view_count\": 30, \"webpage_url\": \"https://dlive.tv/pdp\", \"original_url\": \"https://dlive.tv/pdp\", \"webpage_url_basename\": \"pdp\", \"webpage_url_domain\": \"dlive.tv\", \"extractor\": \"dlive:stream\", \"extractor_key\": \"DLiveStream\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.dlive.example/l.jpg\", \"id\": \"0\"}], \"display_id\": \"pdp\", \"fulltitle\": \"Live!\", \"upload_date\": \"20190625\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.prd.dlive.tv/hls/live/720.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Live! 2023-11-14 22_13 [pdp].mp4\", \"filename\": \"Live! 2023-11-14 22_13 [pdp].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dlive",
+   "name": "stream json",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {\"userByDisplayName\": {\"livestream\": {\"content\": \"live now\", \"createdAt\": 1561490498000, \"title\": \"Live!\", \"thumbnailUrl\": \"https://img.dlive.example/l.jpg\", \"watchingCount\": \"30\"}, \"username\": \"pdpuser\"}}}"
+    },
+    {
+     "url": "https://live.prd.dlive.tv/hls/live/pdpuser.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}"
+    },
+    {
+     "method": "GET",
+     "url": "https://live.prd.dlive.tv/hls/live/pdpuser.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"pdp\", \"title\": \"Live! 2023-11-14 22:13\", \"uploader\": \"pdp\", \"uploader_id\": \"pdpuser\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://live.prd.dlive.tv/hls/live/360.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.prd.dlive.tv/hls/live/720.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"description\": \"live now\", \"thumbnail\": \"https://img.dlive.example/l.jpg\", \"is_live\": true, \"timestamp\": 1561490498, \"view_count\": 30, \"webpage_url\": \"https://dlive.tv/pdp\", \"original_url\": \"https://dlive.tv/pdp\", \"webpage_url_basename\": \"pdp\", \"webpage_url_domain\": \"dlive.tv\", \"extractor\": \"dlive:stream\", \"extractor_key\": \"DLiveStream\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.dlive.example/l.jpg\", \"id\": \"0\"}], \"display_id\": \"pdp\", \"fulltitle\": \"Live!\", \"upload_date\": \"20190625\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://live.prd.dlive.tv/hls/live/720.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Live! 2023-11-14 22_13 [pdp].mp4\", \"filename\": \"Live! 2023-11-14 22_13 [pdp].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://live.prd.dlive.tv/hls/live/720.m3u8\", \"manifest_url\": \"https://live.prd.dlive.tv/hls/live/pdpuser.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "dlive",
+   "name": "stream offline",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {\"userByDisplayName\": {\"livestream\": null, \"username\": \"pdpuser\"}}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'NoneType' object is not subscriptable"
+   ]
+  },
+  {
+   "site": "dlive",
+   "name": "stream no user",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://graphigo.prd.dlive.tv/",
+     "body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: pdp: An extractor error has occurred. (caused by KeyError('userByDisplayName')); please report this issue"
+   ]
+  },
+  {
    "site": "dropbox",
    "name": "shared file",
    "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
@@ -20548,6 +20985,254 @@
    "stdout": [],
    "stderr": [
     "ERROR: [Freesound] 194503: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "godresource",
+   "name": "video",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"A01mTKjyf6w\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/360.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Sunday morning service\", \"is_live\": false, \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"view_count\": 12, \"channel\": \"Grace Church\", \"channel_id\": \"9\", \"timestamp\": 1722783600, \"modified_timestamp\": 1722790800, \"webpage_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"original_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"webpage_url_basename\": \"A01mTKjyf6w\", \"webpage_url_domain\": \"new.godresource.com\", \"extractor\": \"GodResource\", \"extractor_key\": \"GodResource\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.godresource.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"A01mTKjyf6w\", \"fulltitle\": \"Sunday morning service\", \"upload_date\": \"20240804\", \"modified_date\": \"20240804\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Sunday morning service [A01mTKjyf6w].mp4\", \"filename\": \"Sunday morning service [A01mTKjyf6w].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "godresource",
+   "name": "video json",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"A01mTKjyf6w\", \"formats\": [{\"format_id\": \"640\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/360.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"640 - 640x360\"}, {\"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Sunday morning service\", \"is_live\": false, \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"view_count\": 12, \"channel\": \"Grace Church\", \"channel_id\": \"9\", \"timestamp\": 1722783600, \"modified_timestamp\": 1722790800, \"webpage_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"original_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"webpage_url_basename\": \"A01mTKjyf6w\", \"webpage_url_domain\": \"new.godresource.com\", \"extractor\": \"GodResource\", \"extractor_key\": \"GodResource\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.godresource.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"A01mTKjyf6w\", \"fulltitle\": \"Sunday morning service\", \"upload_date\": \"20240804\", \"modified_date\": \"20240804\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1280\", \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_filename\": \"Sunday morning service [A01mTKjyf6w].mp4\", \"filename\": \"Sunday morning service [A01mTKjyf6w].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1280\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1280 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "godresource",
+   "name": "video formats",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "[GodResource] Extracting URL: https://new.godresource.com/video/A01mTKjyf6w",
+    "[GodResource] A01mTKjyf6w: Downloading JSON metadata",
+    "[GodResource] A01mTKjyf6w: Downloading m3u8 information",
+    "[info] Available formats for A01mTKjyf6w:",
+    "ID   EXT RESOLUTION |   TBR PROTO | VCODEC      ACODEC",
+    "---------------------------------------------------------",
+    "640  mp4 640x360    |  640k m3u8  | avc1.4d401e mp4a.40.2",
+    "1280 mp4 1280x720   | 1280k m3u8  | avc1.64001f mp4a.40.2"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "godresource",
+   "name": "live",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": true, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    },
+    {
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"A01mTKjyf6w\", \"formats\": [{\"format_id\": \"0\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/360.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 640.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"vcodec\": \"avc1.4d401e\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"0 - 640x360\"}, {\"format_id\": \"1\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\"}], \"subtitles\": {}, \"title\": \"Sunday morning service 2023-11-14 22:13\", \"is_live\": true, \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"view_count\": 12, \"channel\": \"Grace Church\", \"channel_id\": \"9\", \"timestamp\": 1722783600, \"modified_timestamp\": 1722790800, \"webpage_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"original_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"webpage_url_basename\": \"A01mTKjyf6w\", \"webpage_url_domain\": \"new.godresource.com\", \"extractor\": \"GodResource\", \"extractor_key\": \"GodResource\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.godresource.example/t.jpg\", \"id\": \"0\"}], \"display_id\": \"A01mTKjyf6w\", \"fulltitle\": \"Sunday morning service\", \"upload_date\": \"20240804\", \"modified_date\": \"20240804\", \"release_year\": null, \"live_status\": \"is_live\", \"was_live\": false, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"1\", \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_filename\": \"Sunday morning service 2023-11-14 22_13 [A01mTKjyf6w].mp4\", \"filename\": \"Sunday morning service 2023-11-14 22_13 [A01mTKjyf6w].mp4\", \"__write_download_archive\": false}], \"format_id\": \"1\", \"format_index\": null, \"url\": \"https://stream.godresource.example/A01mTKjyf6w/720.m3u8\", \"manifest_url\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"tbr\": 1280.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"vcodec\": \"avc1.64001f\", \"acodec\": \"mp4a.40.2\", \"dynamic_range\": \"SDR\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"1 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "godresource",
+   "name": "mp4",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/x.mp4\", \"views\": \"12\", \"thumbnail\": \"nope\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"A01mTKjyf6w\", \"formats\": [{\"url\": \"https://stream.godresource.example/x.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"subtitles\": {}, \"title\": \"GodResource video #A01mTKjyf6w\", \"is_live\": false, \"webpage_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"original_url\": \"https://new.godresource.com/video/A01mTKjyf6w\", \"webpage_url_basename\": \"A01mTKjyf6w\", \"webpage_url_domain\": \"new.godresource.com\", \"extractor\": \"GodResource\", \"extractor_key\": \"GodResource\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"A01mTKjyf6w\", \"fulltitle\": \"\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://stream.godresource.example/x.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_filename\": \"GodResource video #A01mTKjyf6w [A01mTKjyf6w].mp4\", \"filename\": \"GodResource video #A01mTKjyf6w [A01mTKjyf6w].mp4\", \"__write_download_archive\": false}], \"url\": \"https://stream.godresource.example/x.mp4\", \"ext\": \"mp4\", \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "godresource",
+   "name": "other format",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/x.webm\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [GodResource] A01mTKjyf6w: Unexpected video format webm; please report this issue"
+   ]
+  },
+  {
+   "site": "godresource",
+   "name": "no stream url",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: A01mTKjyf6w: An extractor error has occurred. (caused by KeyError('streamUrl')); please report this issue"
+   ]
+  },
+  {
+   "site": "godresource",
+   "name": "manifest missing",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [
+    {
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w",
+     "body": "{\"streamUrl\": \"https://stream.godresource.example/A01mTKjyf6w/master.m3u8\", \"isLive\": false, \"title\": \"Sunday morning service\", \"thumbnail\": \"https://img.godresource.example/t.jpg\", \"views\": 12, \"channelName\": \"Grace Church\", \"channelId\": 9, \"streamDateCreated\": \"2024-08-04T15:00:00Z\", \"streamDataModified\": \"2024-08-04T17:00:00Z\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    },
+    {
+     "method": "GET",
+     "url": "https://stream.godresource.example/A01mTKjyf6w/master.m3u8"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [GodResource] A01mTKjyf6w: Failed to download m3u8 information: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "godresource",
+   "name": "api missing",
+   "url": "https://new.godresource.com/video/A01mTKjyf6w",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://api.godresource.com/api/Streams/A01mTKjyf6w"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [GodResource] A01mTKjyf6w: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
    ]
   },
   {

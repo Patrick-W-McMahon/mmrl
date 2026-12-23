@@ -1,0 +1,78 @@
+{
+ "cases": [
+  {
+   "name": "film",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"synopsis\": \"Contrary to popular belief\", \"producer\": \"Coldstream Creative\", \"duration\": \"2203\", \"views\": 2000, \"small_thumb\": \"https://img.cu.example/s.jpg\", \"large_thumb\": \"https://img.cu.example/l.jpg\"}"
+    }
+   ]
+  },
+  {
+   "name": "film json",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"synopsis\": \"Contrary to popular belief\", \"producer\": \"Coldstream Creative\", \"duration\": \"2203\", \"views\": 2000, \"small_thumb\": \"https://img.cu.example/s.jpg\", \"large_thumb\": \"https://img.cu.example/l.jpg\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "film formats",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/53662.mp4\", \"title\": \"The Next, Best West\", \"synopsis\": \"Contrary to popular belief\", \"producer\": \"Coldstream Creative\", \"duration\": \"2203\", \"views\": 2000, \"small_thumb\": \"https://img.cu.example/s.jpg\", \"large_thumb\": \"https://img.cu.example/l.jpg\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "no name",
+   "url": "http://www.cultureunplugged.com/play/53662",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/x.mp4\", \"title\": \"T\", \"large_thumb\": \"https://img.cu.example/l.jpg\", \"small_thumb\": \"\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no url",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"title\": \"T\"}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": [
+    {
+     "url": "http://www.cultureunplugged.com/movie-data/cu-53662.json",
+     "body": "{\"url\": \"https://cdn.cultureunplugged.example/x.mp4\"}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "http://www.cultureunplugged.com/documentary/watch-online/play/53662/The-Next--Best-West",
+   "responses": []
+  }
+ ]
+}
