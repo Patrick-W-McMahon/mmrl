@@ -759,9 +759,12 @@ MediaCandidate read_media(lua_State *L, int item, const std::string &path) {
                 m.ext = std::move(ext);
                 return;
             }
-            if (ext.empty() || ext.size() > 16 ||
-                !std::all_of(ext.begin(), ext.end(), [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; })) {
-                bad(L, p, "must be 1 to 16 letters or digits");
+            /* mimetype2ext can give a type's own name with a hyphen, such as "x-unknown"; a hyphen is kept inside. */
+            if (ext.empty() || ext.size() > 16 || ext.front() == '-' || ext.back() == '-' ||
+                !std::all_of(ext.begin(), ext.end(), [](char c) {
+                    return std::isalnum(static_cast<unsigned char>(c)) != 0 || c == '-';
+                })) {
+                bad(L, p, "must be 1 to 16 letters, digits or inner hyphens");
             }
             for (char &c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
             m.ext = std::move(ext);

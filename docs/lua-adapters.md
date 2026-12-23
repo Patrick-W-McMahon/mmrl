@@ -142,7 +142,7 @@ Each entry in `media`:
 | `kind` | string | `"video"`, `"audio"` or `"image"` |
 | `url` | string | Absolute `http` or `https` URL. Use `mmrl.resolve_url` for relative links. |
 | `format_id` | string, optional | Letters, digits, `-`, `_`, `.`, `+`, `@`. Must be unique within the result. When it is missing, MMRL numbers the format as yt-dlp does: by its place in the list sorted worst first by the default order, `0`, `1` and so on. Formats that end up with the same id, given or numbered, become `<id>-0`, `<id>-1` and so on, in that order, as in yt-dlp. An id that is a common extension, such as `mp4`, other than the format's own `ext` gets an `f` in front (`fmp4`), so `-f` does not read it as an extension. |
-| `ext` | string, optional | File extension without the dot, letters and digits only, or yt-dlp's `unknown_video` or `unknown_audio` for a file it cannot name. MMRL lowercases it. |
+| `ext` | string, optional | File extension without the dot: letters and digits, with hyphens allowed inside (as `mimetype2ext` gives `"x-unknown"`), or yt-dlp's `unknown_video` or `unknown_audio` for a file it cannot name. MMRL lowercases it. |
 | `mime_type` | string, optional | For example `video/mp4` |
 | `width`, `height` | number, optional | Pixels. A `height` of 0 is kept, as yt-dlp keeps it for an audio-only rendition. |
 | `bitrate_kbps` | number, optional | Kilobits per second |
