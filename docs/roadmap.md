@@ -1038,6 +1038,11 @@ Known differences from yt-dlp:
 - `adapters/mocha.lua`, following yt-dlp's mocha.py: videos at `video.mocha.com.vn/<slug>`, with the MP4 files and HLS streams from Mocha's video API. A channel id the API gives as a number is written as text, since mmrl keeps channel ids as text.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1436 site cases match.
 
+#### 9zzw. Zhihu (done)
+
+- `adapters/zhihu.lua`, following yt-dlp's zhihu.py: videos at `www.zhihu.com/zvideo/<id>`, with the files and details from Zhihu's API.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1442 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
