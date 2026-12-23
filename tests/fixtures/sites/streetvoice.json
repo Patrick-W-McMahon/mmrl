@@ -1,0 +1,143 @@
+{
+ "cases": [
+  {
+   "name": "song",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3\"}"
+    }
+   ]
+  },
+  {
+   "name": "song json",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "song formats",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "only http",
+   "url": "http://tw.streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"T\", \"user\": null}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no files",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "not json"
+    }
+   ]
+  },
+  {
+   "name": "no name",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": []
+  }
+ ]
+}

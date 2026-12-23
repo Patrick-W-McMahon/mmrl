@@ -41146,6 +41146,268 @@
    ]
   },
   {
+   "site": "rinsefm",
+   "name": "episode",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/club-glow.mp3\", \"release_timestamp\": 1702598400, \"thumbnail\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"webpage_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000\", \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"original_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000/\", \"webpage_url_basename\": \"club-glow-15-12-2023-2000\", \"webpage_url_domain\": \"rinse.fm\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"id\": \"0\"}], \"display_id\": \"1536535\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "episode json",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/club-glow.mp3\", \"release_timestamp\": 1702598400, \"thumbnail\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"webpage_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000\", \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"original_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000/\", \"webpage_url_basename\": \"club-glow-15-12-2023-2000\", \"webpage_url_domain\": \"rinse.fm\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"id\": \"0\"}], \"display_id\": \"1536535\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "episode formats",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [
+    "[RinseFM] Extracting URL: https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+    "[RinseFM] club-glow-15-12-2023-2000: Downloading episode data from API",
+    "[info] Available formats for 1536535:",
+    "ID EXT RESOLUTION | PROTO | VCODEC     ACODEC",
+    "---------------------------------------------",
+    "0  mp3 audio only | https | audio only mp3"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "bare",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"5\", \"title\": \"T\", \"fileUrl\": \"https://media.rinse.example/x.m4a\", \"featuredImage\": [{\"filename\": \"\"}], \"slug\": \"\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"5\", \"title\": \"T\", \"url\": \"https://media.rinse.example/x.m4a\", \"thumbnail\": \"\", \"webpage_url\": \"\", \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"original_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000/\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"5\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"m4a\", \"audio_ext\": \"m4a\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"T [5].m4a\", \"filename\": \"T [5].m4a\", \"__write_download_archive\": false}], \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "no file",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{\"entry\": {\"id\": \"5\", \"title\": \"T\"}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [RinseFM] 5: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "rinsefm",
+   "name": "no entry",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: club-glow-15-12-2023-2000: An extractor error has occurred. (caused by KeyError('entry')); please report this issue"
+   ]
+  },
+  {
+   "site": "rinsefm",
+   "name": "api missing",
+   "url": "https://rinse.fm/episodes/club-glow-15-12-2023-2000/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/episodes/club-glow-15-12-2023-2000"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [RinseFM] club-glow-15-12-2023-2000: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "rinsefm",
+   "name": "show",
+   "url": "https://rinse.fm/shows/resources/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{\"entry\": {\"title\": \"[re]sources\", \"description\": \"A show\"}, \"episodes\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"2\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/v.mp4\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"3\", \"title\": \"No file\"}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/b.flac\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [], \"slug\": null}]}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/shows/resources"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/club-glow.mp3\", \"release_timestamp\": 1702598400, \"thumbnail\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"webpage_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000\", \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"playlist_count\": 2, \"playlist\": \"[re]sources\", \"playlist_id\": \"resources\", \"playlist_title\": \"[re]sources\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://rinse.fm/shows/resources/\", \"n_entries\": 2, \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"playlist_autonumber\": 1, \"thumbnails\": [{\"url\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"id\": \"0\"}], \"display_id\": \"1536535\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"_type\": \"video\", \"_version\": {}}",
+    "{\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/b.flac\", \"release_timestamp\": 1702598400, \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"playlist_count\": 2, \"playlist\": \"[re]sources\", \"playlist_id\": \"resources\", \"playlist_title\": \"[re]sources\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://rinse.fm/shows/resources/\", \"n_entries\": 2, \"webpage_url\": \"https://rinse.fm/shows/resources/\", \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"playlist_autonumber\": 2, \"display_id\": \"4\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"flac\", \"audio_ext\": \"flac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [4].flac\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [4].flac\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "show json",
+   "url": "https://rinse.fm/shows/resources/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{\"entry\": {\"title\": \"[re]sources\", \"description\": \"A show\"}, \"episodes\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"2\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/v.mp4\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"3\", \"title\": \"No file\"}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/b.flac\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [], \"slug\": null}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/shows/resources"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"[re]sources\", \"description\": \"A show\", \"id\": \"resources\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/club-glow.mp3\", \"release_timestamp\": 1702598400, \"thumbnail\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"webpage_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000\", \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"playlist_count\": 2, \"playlist\": \"[re]sources\", \"playlist_id\": \"resources\", \"playlist_title\": \"[re]sources\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://rinse.fm/shows/resources/\", \"n_entries\": 2, \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"playlist_autonumber\": 1, \"thumbnails\": [{\"url\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"id\": \"0\"}], \"display_id\": \"1536535\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/b.flac\", \"release_timestamp\": 1702598400, \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"playlist_count\": 2, \"playlist\": \"[re]sources\", \"playlist_id\": \"resources\", \"playlist_title\": \"[re]sources\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://rinse.fm/shows/resources/\", \"n_entries\": 2, \"webpage_url\": \"https://rinse.fm/shows/resources/\", \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"playlist_autonumber\": 2, \"display_id\": \"4\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"flac\", \"audio_ext\": \"flac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [4].flac\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [4].flac\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://rinse.fm/shows/resources/\", \"original_url\": \"https://rinse.fm/shows/resources/\", \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"extractor\": \"RinseFMArtistPlaylist\", \"extractor_key\": \"RinseFMArtistPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "show flat",
+   "url": "https://www.rinse.fm/shows/resources",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{\"entry\": {\"title\": \"[re]sources\", \"description\": \"A show\"}, \"episodes\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/club-glow.mp3\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"2\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/v.mp4\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [{\"filename\": \"club-glow.jpg\"}], \"slug\": \"club-glow-15-12-2023-2000\"}, {\"id\": \"3\", \"title\": \"No file\"}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"fileUrl\": \"https://media.rinse.example/b.flac\", \"episodeDate\": \"2023-12-15T00:00:00.000Z\", \"featuredImage\": [], \"slug\": null}]}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--flat-playlist"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/shows/resources"
+    }
+   ],
+   "stdout": [
+    "{\"title\": \"[re]sources\", \"description\": \"A show\", \"id\": \"resources\", \"_type\": \"playlist\", \"entries\": [{\"id\": \"1536535\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/club-glow.mp3\", \"release_timestamp\": 1702598400, \"thumbnail\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"webpage_url\": \"https://rinse.fm/episodes/club-glow-15-12-2023-2000\", \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"playlist_count\": 2, \"playlist\": \"[re]sources\", \"playlist_id\": \"resources\", \"playlist_title\": \"[re]sources\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.rinse.fm/shows/resources\", \"n_entries\": 2, \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"playlist_index\": 1, \"__last_playlist_index\": 2, \"playlist_autonumber\": 1, \"thumbnails\": [{\"url\": \"https://rinse.imgix.net/media/club-glow.jpg\", \"id\": \"0\"}], \"display_id\": \"1536535\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"mp3\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [1536535].mp3\", \"__write_download_archive\": false}]}, {\"id\": \"4\", \"title\": \"Club Glow - 15/12/2023 - 20:00\", \"url\": \"https://media.rinse.example/b.flac\", \"release_timestamp\": 1702598400, \"vcodec\": \"none\", \"extractor_key\": \"RinseFM\", \"extractor\": \"RinseFM\", \"playlist_count\": 2, \"playlist\": \"[re]sources\", \"playlist_id\": \"resources\", \"playlist_title\": \"[re]sources\", \"playlist_uploader\": null, \"playlist_uploader_id\": null, \"playlist_channel\": null, \"playlist_channel_id\": null, \"playlist_webpage_url\": \"https://www.rinse.fm/shows/resources\", \"n_entries\": 2, \"webpage_url\": \"https://www.rinse.fm/shows/resources\", \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"playlist_index\": 2, \"__last_playlist_index\": 2, \"playlist_autonumber\": 2, \"display_id\": \"4\", \"fulltitle\": \"Club Glow - 15/12/2023 - 20:00\", \"release_date\": \"20231215\", \"release_year\": 2023, \"requested_subtitles\": null, \"_has_drm\": null, \"protocol\": \"https\", \"ext\": \"flac\", \"audio_ext\": \"flac\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"flac\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - audio only\", \"epoch\": 0, \"requested_downloads\": [{\"_filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [4].flac\", \"filename\": \"Club Glow - 15\\u29f812\\u29f82023 - 20_00 [4].flac\", \"__write_download_archive\": false}]}], \"webpage_url\": \"https://www.rinse.fm/shows/resources\", \"original_url\": \"https://www.rinse.fm/shows/resources\", \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"extractor\": \"RinseFMArtistPlaylist\", \"extractor_key\": \"RinseFMArtistPlaylist\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "rinsefm",
+   "name": "show empty",
+   "url": "https://rinse.fm/shows/resources/",
+   "responses": [
+    {
+     "url": "https://rinse.fm/api/query/v1/shows/resources",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://rinse.fm/api/query/v1/shows/resources"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"resources\", \"_type\": \"playlist\", \"entries\": [], \"webpage_url\": \"https://rinse.fm/shows/resources/\", \"original_url\": \"https://rinse.fm/shows/resources/\", \"webpage_url_basename\": \"resources\", \"webpage_url_domain\": \"rinse.fm\", \"extractor\": \"RinseFMArtistPlaylist\", \"extractor_key\": \"RinseFMArtistPlaylist\", \"release_year\": null, \"playlist_count\": 0, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
    "site": "roya",
    "name": "live",
    "url": "https://roya.tv/live-stream/1",
@@ -63173,6 +63435,303 @@
     "Mikel Oiarzabal scores to make it 0-3 for La Real against Espanyol|20160208|1:01|mp4"
    ],
    "stderr": []
+  },
+  {
+   "site": "streetvoice",
+   "name": "song",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3\"}"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"123688\", \"formats\": [{\"ext\": \"mp3\", \"format_id\": \"original\", \"url\": \"https://cdn.sv.example/123688.mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - audio only\"}, {\"ext\": \"mp3\", \"format_id\": \"hls\", \"url\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\", \"vcodec\": \"none\", \"protocol\": \"m3u8_native\", \"abr\": 128, \"tbr\": 128, \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 4320000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls - audio only\"}, {\"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 10800000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\"}], \"title\": \"\\u6d41\\u6d6a\", \"description\": \"first single\", \"thumbnail\": \"https://img.streetvoice.example/s.jpg\", \"duration\": 270, \"timestamp\": 1285261661, \"uploader\": \"Crispy\\u8106\\u6a02\\u5718\", \"uploader_id\": \"627810\", \"uploader_url\": \"https://streetvoice.com/skippylu/\", \"view_count\": 1000, \"like_count\": 20, \"comment_count\": 3, \"repost_count\": null, \"track\": \"\\u6d41\\u6d6a\", \"track_id\": \"123688\", \"album\": \"2010\", \"webpage_url\": \"https://streetvoice.com/skippylu/songs/123688/\", \"original_url\": \"https://streetvoice.com/skippylu/songs/123688/\", \"webpage_url_basename\": \"123688\", \"webpage_url_domain\": \"streetvoice.com\", \"extractor\": \"StreetVoice\", \"extractor_key\": \"StreetVoice\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.streetvoice.example/s.jpg\", \"id\": \"0\"}], \"display_id\": \"123688\", \"fulltitle\": \"\\u6d41\\u6d6a\", \"duration_string\": \"4:30\", \"upload_date\": \"20100923\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 10800000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\", \"_filename\": \"\\u6d41\\u6d6a [123688].mp3\", \"filename\": \"\\u6d41\\u6d6a [123688].mp3\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streetvoice",
+   "name": "song json",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"123688\", \"formats\": [{\"ext\": \"mp3\", \"format_id\": \"original\", \"url\": \"https://cdn.sv.example/123688.mp3\", \"vcodec\": \"none\", \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"abr\": null, \"tbr\": null, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"original - audio only\"}, {\"ext\": \"mp3\", \"format_id\": \"hls\", \"url\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\", \"vcodec\": \"none\", \"protocol\": \"m3u8_native\", \"abr\": 128, \"tbr\": 128, \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 4320000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls - audio only\"}, {\"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 10800000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\"}], \"title\": \"\\u6d41\\u6d6a\", \"description\": \"first single\", \"thumbnail\": \"https://img.streetvoice.example/s.jpg\", \"duration\": 270, \"timestamp\": 1285261661, \"uploader\": \"Crispy\\u8106\\u6a02\\u5718\", \"uploader_id\": \"627810\", \"uploader_url\": \"https://streetvoice.com/skippylu/\", \"view_count\": 1000, \"like_count\": 20, \"comment_count\": 3, \"repost_count\": null, \"track\": \"\\u6d41\\u6d6a\", \"track_id\": \"123688\", \"album\": \"2010\", \"webpage_url\": \"https://streetvoice.com/skippylu/songs/123688/\", \"original_url\": \"https://streetvoice.com/skippylu/songs/123688/\", \"webpage_url_basename\": \"123688\", \"webpage_url_domain\": \"streetvoice.com\", \"extractor\": \"StreetVoice\", \"extractor_key\": \"StreetVoice\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://img.streetvoice.example/s.jpg\", \"id\": \"0\"}], \"display_id\": \"123688\", \"fulltitle\": \"\\u6d41\\u6d6a\", \"duration_string\": \"4:30\", \"upload_date\": \"20100923\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"filesize_approx\": 10800000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\", \"_filename\": \"\\u6d41\\u6d6a [123688].mp3\", \"filename\": \"\\u6d41\\u6d6a [123688].mp3\", \"__write_download_archive\": false}], \"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": 10800000, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streetvoice",
+   "name": "song formats",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.128k.m3u8\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3\"}"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/"
+    }
+   ],
+   "stdout": [
+    "[StreetVoice] Extracting URL: https://streetvoice.com/skippylu/songs/123688/",
+    "[StreetVoice] 123688: Downloading JSON metadata",
+    "[StreetVoice] 123688: Downloading hls format URL",
+    "[StreetVoice] 123688: Downloading http format URL",
+    "[StreetVoice] 123688: Downloading original format URL",
+    "[info] Available formats for 123688:",
+    "ID       EXT RESOLUTION |  FILESIZE  TBR PROTO | VCODEC     ACODEC  ABR",
+    "-----------------------------------------------------------------------",
+    "original mp3 audio only |                https | audio only mp3",
+    "hls      mp3 audio only | ≈ 4.12MiB 128k m3u8  | audio only mp3    128k",
+    "http     mp3 audio only | ≈10.30MiB 320k https | audio only mp3    320k"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "streetvoice",
+   "name": "only http",
+   "url": "http://tw.streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"T\", \"user\": null}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "{\"file\": \"https://cdn.sv.example/123688.mp3.320k.mp3\"}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/",
+     "method": "POST",
+     "body": "{\"file\": \"\"}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"123688\", \"formats\": [{\"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\"}], \"title\": \"T\", \"description\": null, \"thumbnail\": null, \"timestamp\": null, \"uploader\": null, \"uploader_id\": null, \"uploader_url\": null, \"view_count\": null, \"like_count\": null, \"comment_count\": null, \"repost_count\": null, \"track\": \"T\", \"track_id\": \"123688\", \"album\": null, \"webpage_url\": \"http://tw.streetvoice.com/skippylu/songs/123688/\", \"original_url\": \"http://tw.streetvoice.com/skippylu/songs/123688/\", \"webpage_url_basename\": \"123688\", \"webpage_url_domain\": \"tw.streetvoice.com\", \"extractor\": \"StreetVoice\", \"extractor_key\": \"StreetVoice\", \"playlist\": null, \"playlist_index\": null, \"display_id\": \"123688\", \"fulltitle\": \"T\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\", \"_filename\": \"T [123688].mp3\", \"filename\": \"T [123688].mp3\", \"__write_download_archive\": false}], \"ext\": \"mp3\", \"format_id\": \"http\", \"url\": \"https://cdn.sv.example/123688.mp3.320k.mp3\", \"vcodec\": \"none\", \"abr\": 320, \"tbr\": 320, \"protocol\": \"https\", \"audio_ext\": \"mp3\", \"video_ext\": \"none\", \"vbr\": 0, \"acodec\": \"mp3\", \"resolution\": \"audio only\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"http - audio only\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [StreetVoice] 123688: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "streetvoice",
+   "name": "no files",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{\"name\": \"流浪\", \"synopsis\": \"  first single  \", \"image\": \"https://img.streetvoice.example/s.jpg\", \"length\": 270, \"created_at\": \"2010-09-23T17:07:41+00:00\", \"user\": {\"id\": 627810, \"username\": \"skippylu\", \"profile\": {\"nickname\": \"Crispy脆樂團\"}}, \"plays_count\": 1000, \"likes_count\": \"20\", \"comments_count\": 3, \"share_count\": null, \"album\": {\"name\": \"2010\"}}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/",
+     "method": "POST",
+     "body": "{}"
+    },
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/file/",
+     "method": "POST",
+     "body": "not json"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/hls/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/"
+    },
+    {
+     "method": "POST",
+     "url": "https://streetvoice.com/api/v4/song/123688/file/original/"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "WARNING: [StreetVoice] 123688: Failed to parse JSON: Expecting value in 'not json': line 1 column 1 (char 0)",
+    "WARNING: [StreetVoice] 123688: Unable to download JSON metadata: HTTP Error 404: Not Found",
+    "ERROR: [StreetVoice] 123688: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "streetvoice",
+   "name": "no name",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [
+    {
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 123688: An extractor error has occurred. (caused by KeyError('name')); please report this issue"
+   ]
+  },
+  {
+   "site": "streetvoice",
+   "name": "api missing",
+   "url": "https://streetvoice.com/skippylu/songs/123688/",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://streetvoice.com/api/v4/song/123688/?fields=album%2Ccomments_count%2Ccreated_at%2Cid%2Cimage%2Clength%2Clikes_count%2Cname%2Cnickname%2Cplays_count%2Cprofile%2Cshare_count%2Csynopsis%2Cuser%2Cusername"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [StreetVoice] 123688: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
   },
   {
    "site": "ted",
