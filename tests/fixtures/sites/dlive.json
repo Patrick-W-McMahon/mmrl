@@ -1,0 +1,134 @@
+{
+ "cases": [
+  {
+   "name": "vod",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {\"content\": \"gaming\", \"createdAt\": \"1561490498000\", \"length\": 10, \"playbackUrl\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"title\": \"Minecraft with james charles epic\", \"thumbnailUrl\": \"https://img.dlive.example/t.jpg\", \"viewCount\": 7}}}"
+    },
+    {
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "vod json",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {\"content\": \"gaming\", \"createdAt\": \"1561490498000\", \"length\": 10, \"playbackUrl\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"title\": \"Minecraft with james charles epic\", \"thumbnailUrl\": \"https://img.dlive.example/t.jpg\", \"viewCount\": 7}}}"
+    },
+    {
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "vod formats",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {\"content\": \"gaming\", \"createdAt\": \"1561490498000\", \"length\": 10, \"playbackUrl\": \"https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8\", \"title\": \"Minecraft with james charles epic\", \"thumbnailUrl\": \"https://img.dlive.example/t.jpg\", \"viewCount\": 7}}}"
+    },
+    {
+     "url": "https://playback.prd.dlive.example/pdp/3mTzOl4WR/index.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "vod no title",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  pastBroadcast(permlink:\\\"pdp+3mTzOl4WR\\\") {\\n    content\\n    createdAt\\n    length\\n    playbackUrl\\n    title\\n    thumbnailUrl\\n    viewCount\\n  }\\n}\"}",
+     "body": "{\"data\": {\"pastBroadcast\": {}}}"
+    }
+   ]
+  },
+  {
+   "name": "vod missing",
+   "url": "https://dlive.tv/p/pdp+3mTzOl4WR",
+   "responses": []
+  },
+  {
+   "name": "stream",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {\"userByDisplayName\": {\"livestream\": {\"content\": \"live now\", \"createdAt\": 1561490498000, \"title\": \"Live!\", \"thumbnailUrl\": \"https://img.dlive.example/l.jpg\", \"watchingCount\": \"30\"}, \"username\": \"pdpuser\"}}}"
+    },
+    {
+     "url": "https://live.prd.dlive.tv/hls/live/pdpuser.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "stream json",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {\"userByDisplayName\": {\"livestream\": {\"content\": \"live now\", \"createdAt\": 1561490498000, \"title\": \"Live!\", \"thumbnailUrl\": \"https://img.dlive.example/l.jpg\", \"watchingCount\": \"30\"}, \"username\": \"pdpuser\"}}}"
+    },
+    {
+     "url": "https://live.prd.dlive.tv/hls/live/pdpuser.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720,CODECS=\"avc1.64001f,mp4a.40.2\"\n720.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=640000,RESOLUTION=640x360,CODECS=\"avc1.4d401e,mp4a.40.2\"\n360.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "stream offline",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {\"userByDisplayName\": {\"livestream\": null, \"username\": \"pdpuser\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "stream no user",
+   "url": "https://dlive.tv/pdp",
+   "responses": [
+    {
+     "url": "https://graphigo.prd.dlive.tv/",
+     "method": "POST",
+     "request_body": "{\"query\": \"query {\\n  userByDisplayName(displayname:\\\"pdp\\\") {\\n    livestream {\\n      content\\n      createdAt\\n      title\\n      thumbnailUrl\\n      watchingCount\\n    }\\n    username\\n  }\\n}\"}",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  }
+ ]
+}

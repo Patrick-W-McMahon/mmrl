@@ -976,6 +976,21 @@ Known differences from yt-dlp:
 - `adapters/monstersiren.lua`, following yt-dlp's hypergryph.py: songs at `monster-siren.hypergryph.com/music/<id>`, with the lyrics as English subtitles and the album's name, notes and cover, which may fail without stopping.
 - Checked by replay against yt-dlp 2026.12.12 on 8 cases. All 1332 site cases match.
 
+#### 9zzk. Culture Unplugged (done)
+
+- `adapters/cultureunplugged.lua`, following yt-dlp's cultureunplugged.py: documentaries at `cultureunplugged.com/documentary/watch-online/play/<id>/<name>`, from the JSON the site keeps for each film.
+- Checked by replay against yt-dlp 2026.12.12 on 7 cases.
+
+#### 9zzl. GodResource (done)
+
+- `adapters/godresource.lua`, following yt-dlp's godresource.py: videos and streams at `new.godresource.com/video/<id>`, as HLS or MP4 from GodResource's API.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases.
+
+#### 9zzm. DLive (done)
+
+- `adapters/dlive-vod.lua` and `adapters/dlive-stream.lua`, following yt-dlp's dlive.py: past broadcasts at `dlive.tv/p/<user>+<id>` and live channels at `dlive.tv/<name>`, from DLive's GraphQL API, with the query written as yt-dlp writes it.
+- Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1357 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
