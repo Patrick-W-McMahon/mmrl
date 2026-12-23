@@ -1098,6 +1098,11 @@ Known differences from yt-dlp:
 - `adapters/hearthisat.lua`, following yt-dlp's hearthisat.py: a track's stream and, when its file is a known media type, its download, from hearthis.at's API.
 - Checked by replay against yt-dlp 2026.12.12 on 9 cases. All 1564 site cases match.
 
+#### 9zzzi. egghead.io (done)
+
+- `adapters/egghead-lesson.lua` and `adapters/egghead-course.lua`, following yt-dlp's egghead.py: a lesson's HLS, DASH and plain media, and a course's lessons as a playlist.
+- Checked by replay against yt-dlp 2026.12.12 on 14 cases. All 1578 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.

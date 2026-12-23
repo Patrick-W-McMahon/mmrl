@@ -21040,6 +21040,422 @@
    ]
   },
   {
+   "site": "egghead-course",
+   "name": "course",
+   "url": "https://egghead.io/courses/professor-frisby-introduces-composable-functional-javascript",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons",
+     "body": "[{\"id\": 1196, \"http_url\": \"https://egghead.io/lessons/a\"}, {\"http_url\": \"https://egghead.io/lessons/b\"}, {\"http_url\": null}, {\"id\": \"x9\", \"http_url\": \"https://egghead.io/lessons/c\"}]"
+    },
+    {
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript",
+     "body": "{\"id\": 432655, \"title\": \"Professor Frisby\", \"description\": \"Course\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"432655\", \"title\": \"Professor Frisby\", \"description\": \"Course\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"EggheadLesson\", \"id\": \"1196\", \"_type\": \"url\", \"url\": \"https://egghead.io/lessons/a\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"EggheadLesson\", \"_type\": \"url\", \"url\": \"https://egghead.io/lessons/b\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"EggheadLesson\", \"id\": \"x9\", \"_type\": \"url\", \"url\": \"https://egghead.io/lessons/c\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://egghead.io/courses/professor-frisby-introduces-composable-functional-javascript\", \"original_url\": \"https://egghead.io/courses/professor-frisby-introduces-composable-functional-javascript\", \"webpage_url_basename\": \"professor-frisby-introduces-composable-functional-javascript\", \"webpage_url_domain\": \"egghead.io\", \"extractor\": \"egghead:course\", \"extractor_key\": \"EggheadCourse\", \"release_year\": null, \"playlist_count\": 3, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "egghead-course",
+   "name": "course print",
+   "url": "https://app.egghead.io/playlists/professor-frisby-introduces-composable-functional-javascript",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons",
+     "body": "[{\"id\": 1196, \"http_url\": \"https://egghead.io/lessons/a\"}, {\"http_url\": \"https://egghead.io/lessons/b\"}, {\"http_url\": null}, {\"id\": \"x9\", \"http_url\": \"https://egghead.io/lessons/c\"}]"
+    },
+    {
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript",
+     "body": "{\"id\": \"432655\", \"title\": \"P\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript"
+    }
+   ],
+   "stdout": [
+    "https://egghead.io/lessons/a",
+    "https://egghead.io/lessons/b",
+    "https://egghead.io/lessons/c"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "egghead-course",
+   "name": "course info missing",
+   "url": "https://egghead.io/courses/professor-frisby-introduces-composable-functional-javascript",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons",
+     "body": "[{\"id\": 1196, \"http_url\": \"https://egghead.io/lessons/a\"}, {\"http_url\": \"https://egghead.io/lessons/b\"}, {\"http_url\": null}, {\"id\": \"x9\", \"http_url\": \"https://egghead.io/lessons/c\"}]"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "id"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons"
+    },
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript"
+    }
+   ],
+   "stdout": [
+    "1196",
+    "b",
+    "x9"
+   ],
+   "stderr": [
+    "WARNING: [egghead:course] professor-frisby-introduces-composable-functional-javascript: Unable to download JSON metadata: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "egghead-course",
+   "name": "lessons missing",
+   "url": "https://egghead.io/courses/professor-frisby-introduces-composable-functional-javascript",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/series/professor-frisby-introduces-composable-functional-javascript/lessons"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [egghead:course] professor-frisby-introduces-composable-functional-javascript: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "lesson",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": 1196, \"title\": \"Create linear data flow with container style types (Box)\", \"summary\": \"A lesson\", \"thumb_nail\": \"https://egghead.example/t.jpg\", \"published_at\": \"2016-12-09T15:19:28.000Z\", \"duration\": 304, \"plays_count\": 0, \"tag_list\": [\"javascript\", \"box\"], \"series\": {\"title\": \"Composable JS\"}, \"media_urls\": {\"hls_url\": \"https://egghead.example/v/1196.m3u8\", \"dash_url\": \"https://egghead.example/v/1196.mpd\", \"mp4_url\": \"https://egghead.example/v/1196.mp4\", \"wistia_url\": null, \"bad\": \"not a url\"}}"
+    },
+    {
+     "url": "https://egghead.example/v/1196.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    },
+    {
+     "url": "https://egghead.example/v/1196.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT304S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"900000\" width=\"1280\" height=\"720\" codecs=\"avc1.64001f\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    }
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.mpd"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1196\", \"display_id\": \"javascript-linear-data-flow-with-container-style-types-box\", \"title\": \"Create linear data flow with container style types (Box)\", \"description\": \"A lesson\", \"thumbnail\": \"https://egghead.example/t.jpg\", \"timestamp\": 1481296768, \"duration\": 304, \"view_count\": 0, \"tags\": [\"javascript\", \"box\"], \"series\": \"Composable JS\", \"formats\": [{\"url\": \"https://egghead.example/v/1196.mp4\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://egghead.example/v/low.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"hls-3000\", \"format_index\": null, \"url\": \"https://egghead.example/v/high.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-3000 - 1280x720\"}, {\"format_id\": \"dash-v1\", \"manifest_url\": \"https://egghead.example/v/1196.mpd\", \"ext\": \"mp4\", \"width\": 1280, \"height\": 720, \"tbr\": 900.0, \"asr\": null, \"fps\": null, \"language\": null, \"format_note\": \"DASH video\", \"filesize\": null, \"container\": \"mp4_dash\", \"vcodec\": \"avc1.64001f\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"url\": \"https://egghead.example/v/v1.mp4\", \"manifest_stream_number\": 0, \"is_dash_periods\": true, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 900.0, \"resolution\": \"1280x720\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"dash-v1 - 1280x720 (DASH video)\"}], \"webpage_url\": \"https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box\", \"original_url\": \"https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box\", \"webpage_url_basename\": \"javascript-linear-data-flow-with-container-style-types-box\", \"webpage_url_domain\": \"egghead.io\", \"extractor\": \"egghead:lesson\", \"extractor_key\": \"EggheadLesson\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://egghead.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Create linear data flow with container style types (Box)\", \"duration_string\": \"5:04\", \"upload_date\": \"20161209\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"format_id\": \"hls-3000\", \"format_index\": null, \"url\": \"https://egghead.example/v/high.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-3000 - 1280x720\", \"_filename\": \"Create linear data flow with container style types (Box) [1196].mp4\", \"filename\": \"Create linear data flow with container style types (Box) [1196].mp4\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "lesson json",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": 1196, \"title\": \"Create linear data flow with container style types (Box)\", \"summary\": \"A lesson\", \"thumb_nail\": \"https://egghead.example/t.jpg\", \"published_at\": \"2016-12-09T15:19:28.000Z\", \"duration\": 304, \"plays_count\": 0, \"tag_list\": [\"javascript\", \"box\"], \"series\": {\"title\": \"Composable JS\"}, \"media_urls\": {\"hls_url\": \"https://egghead.example/v/1196.m3u8\", \"dash_url\": \"https://egghead.example/v/1196.mpd\", \"mp4_url\": \"https://egghead.example/v/1196.mp4\", \"wistia_url\": null, \"bad\": \"not a url\"}}"
+    },
+    {
+     "url": "https://egghead.example/v/1196.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    },
+    {
+     "url": "https://egghead.example/v/1196.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT304S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"900000\" width=\"1280\" height=\"720\" codecs=\"avc1.64001f\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.mpd"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1196\", \"display_id\": \"javascript-linear-data-flow-with-container-style-types-box\", \"title\": \"Create linear data flow with container style types (Box)\", \"description\": \"A lesson\", \"thumbnail\": \"https://egghead.example/t.jpg\", \"timestamp\": 1481296768, \"duration\": 304, \"view_count\": 0, \"tags\": [\"javascript\", \"box\"], \"series\": \"Composable JS\", \"formats\": [{\"url\": \"https://egghead.example/v/1196.mp4\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}, {\"format_id\": \"hls-800\", \"format_index\": null, \"url\": \"https://egghead.example/v/low.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 800.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 640, \"height\": 360, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"640x360\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-800 - 640x360\"}, {\"format_id\": \"hls-3000\", \"format_index\": null, \"url\": \"https://egghead.example/v/high.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-3000 - 1280x720\"}, {\"format_id\": \"dash-v1\", \"manifest_url\": \"https://egghead.example/v/1196.mpd\", \"ext\": \"mp4\", \"width\": 1280, \"height\": 720, \"tbr\": 900.0, \"asr\": null, \"fps\": null, \"language\": null, \"format_note\": \"DASH video\", \"filesize\": null, \"container\": \"mp4_dash\", \"vcodec\": \"avc1.64001f\", \"acodec\": \"none\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"url\": \"https://egghead.example/v/v1.mp4\", \"manifest_stream_number\": 0, \"is_dash_periods\": true, \"protocol\": \"https\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"abr\": 0, \"vbr\": 900.0, \"resolution\": \"1280x720\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"dash-v1 - 1280x720 (DASH video)\"}], \"webpage_url\": \"https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box\", \"original_url\": \"https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box\", \"webpage_url_basename\": \"javascript-linear-data-flow-with-container-style-types-box\", \"webpage_url_domain\": \"egghead.io\", \"extractor\": \"egghead:lesson\", \"extractor_key\": \"EggheadLesson\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://egghead.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Create linear data flow with container style types (Box)\", \"duration_string\": \"5:04\", \"upload_date\": \"20161209\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"format_id\": \"hls-3000\", \"url\": \"https://egghead.example/v/high.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"protocol\": \"m3u8_native\", \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-3000 - 1280x720\", \"_filename\": \"Create linear data flow with container style types (Box) [1196].mp4\", \"filename\": \"Create linear data flow with container style types (Box) [1196].mp4\", \"__write_download_archive\": false}], \"format_id\": \"hls-3000\", \"format_index\": null, \"url\": \"https://egghead.example/v/high.m3u8\", \"manifest_url\": \"https://egghead.example/v/1196.m3u8\", \"tbr\": 3000.0, \"ext\": \"mp4\", \"fps\": null, \"protocol\": \"m3u8_native\", \"preference\": null, \"quality\": null, \"has_drm\": false, \"width\": 1280, \"height\": 720, \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"resolution\": \"1280x720\", \"dynamic_range\": \"SDR\", \"aspect_ratio\": 1.78, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format\": \"hls-3000 - 1280x720\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "lesson formats",
+   "url": "https://app.egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": 1196, \"title\": \"Create linear data flow with container style types (Box)\", \"summary\": \"A lesson\", \"thumb_nail\": \"https://egghead.example/t.jpg\", \"published_at\": \"2016-12-09T15:19:28.000Z\", \"duration\": 304, \"plays_count\": 0, \"tag_list\": [\"javascript\", \"box\"], \"series\": {\"title\": \"Composable JS\"}, \"media_urls\": {\"hls_url\": \"https://egghead.example/v/1196.m3u8\", \"dash_url\": \"https://egghead.example/v/1196.mpd\", \"mp4_url\": \"https://egghead.example/v/1196.mp4\", \"wistia_url\": null, \"bad\": \"not a url\"}}"
+    },
+    {
+     "url": "https://egghead.example/v/1196.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    },
+    {
+     "url": "https://egghead.example/v/1196.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDuration=\"PT304S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"900000\" width=\"1280\" height=\"720\" codecs=\"avc1.64001f\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    }
+   ],
+   "args": [
+    "-F"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.mpd"
+    }
+   ],
+   "stdout": [
+    "[egghead:lesson] Extracting URL: https://app.egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+    "[egghead:lesson] javascript-linear-data-flow-with-container-style-types-box: Downloading lesson JSON",
+    "[egghead:lesson] 1196: Downloading m3u8 information",
+    "[egghead:lesson] 1196: Downloading MPD manifest",
+    "[info] Available formats for 1196:",
+    "ID       EXT RESOLUTION |   FILESIZE   TBR PROTO | VCODEC       VBR ACODEC     MORE INFO",
+    "---------------------------------------------------------------------------------------------------",
+    "0        mp4 unknown    |                  https | unknown          unknown",
+    "hls-800  mp4 640x360    | ~ 28.99MiB  800k m3u8  | unknown          unknown",
+    "hls-3000 mp4 1280x720   | ~108.72MiB 3000k m3u8  | unknown          unknown",
+    "dash-v1  mp4 1280x720   | ~ 32.62MiB  900k https | avc1.64001f 900k video only DASH video, mp4_dash"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "manifests fail",
+   "url": "https://egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": 1196, \"title\": \"Create linear data flow with container style types (Box)\", \"summary\": \"A lesson\", \"thumb_nail\": \"https://egghead.example/t.jpg\", \"published_at\": \"2016-12-09T15:19:28.000Z\", \"duration\": 304, \"plays_count\": 0, \"tag_list\": \"x\", \"series\": null, \"media_urls\": {\"hls_url\": \"https://egghead.example/v/1196.m3u8\", \"dash_url\": \"https://egghead.example/v/1196.mpd\", \"mp4_url\": \"https://egghead.example/v/1196.mp4\", \"wistia_url\": null, \"bad\": \"not a url\"}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.m3u8"
+    },
+    {
+     "method": "GET",
+     "url": "https://egghead.example/v/1196.mpd"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"1196\", \"display_id\": \"javascript-linear-data-flow-with-container-style-types-box\", \"title\": \"Create linear data flow with container style types (Box)\", \"description\": \"A lesson\", \"thumbnail\": \"https://egghead.example/t.jpg\", \"timestamp\": 1481296768, \"duration\": 304, \"view_count\": 0, \"tags\": null, \"series\": null, \"formats\": [{\"url\": \"https://egghead.example/v/1196.mp4\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\"}], \"webpage_url\": \"https://egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box\", \"original_url\": \"https://egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box\", \"webpage_url_basename\": \"javascript-linear-data-flow-with-container-style-types-box\", \"webpage_url_domain\": \"egghead.io\", \"extractor\": \"egghead:lesson\", \"extractor_key\": \"EggheadLesson\", \"playlist\": null, \"playlist_index\": null, \"thumbnails\": [{\"url\": \"https://egghead.example/t.jpg\", \"id\": \"0\"}], \"fulltitle\": \"Create linear data flow with container style types (Box)\", \"duration_string\": \"5:04\", \"upload_date\": \"20161209\", \"release_year\": null, \"requested_subtitles\": null, \"_has_drm\": null, \"epoch\": 0, \"requested_downloads\": [{\"url\": \"https://egghead.example/v/1196.mp4\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"dynamic_range\": \"SDR\", \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_filename\": \"Create linear data flow with container style types (Box) [1196].mp4\", \"filename\": \"Create linear data flow with container style types (Box) [1196].mp4\", \"__write_download_archive\": false}], \"url\": \"https://egghead.example/v/1196.mp4\", \"protocol\": \"https\", \"ext\": \"mp4\", \"video_ext\": \"mp4\", \"audio_ext\": \"none\", \"vbr\": null, \"abr\": null, \"tbr\": null, \"resolution\": null, \"dynamic_range\": \"SDR\", \"aspect_ratio\": null, \"filesize_approx\": null, \"http_headers\": {\"User-Agent\": \"UA\", \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"Accept-Language\": \"en-us,en;q=0.5\", \"Sec-Fetch-Mode\": \"navigate\"}, \"format_id\": \"0\", \"format\": \"0 - unknown\", \"_type\": \"video\", \"_version\": {}}"
+   ],
+   "stderr": [
+    "WARNING: [egghead:lesson] 1196: Failed to download m3u8 information: HTTP Error 404: Not Found",
+    "WARNING: [egghead:lesson] 1196: Failed to download MPD manifest: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "no media",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": \"7\", \"title\": \"t\", \"media_urls\": {}}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [egghead:lesson] 7: No video formats found!; please report this issue"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "media list",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": \"7\", \"title\": \"t\", \"media_urls\": [\"https://egghead.example/a.mp4\"]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'list' object has no attribute 'items'"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "media string",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": \"7\", \"title\": \"t\", \"media_urls\": \"x\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: 'str' object has no attribute 'items'"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "no title",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"id\": \"7\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: javascript-linear-data-flow-with-container-style-types-box: An extractor error has occurred. (caused by KeyError('title')); please report this issue"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "no id",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [
+    {
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box",
+     "body": "{\"title\": \"t\"}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: javascript-linear-data-flow-with-container-style-types-box: An extractor error has occurred. (caused by KeyError('id')); please report this issue"
+   ]
+  },
+  {
+   "site": "egghead-lesson",
+   "name": "missing",
+   "url": "https://egghead.io/lessons/javascript-linear-data-flow-with-container-style-types-box",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://app.egghead.io/api/v1/lessons/javascript-linear-data-flow-with-container-style-types-box"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [egghead:lesson] javascript-linear-data-flow-with-container-style-types-box: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "ettutv",
    "name": "video",
    "url": "https://www.ettu.tv/en-int/playerpage/1573849",
