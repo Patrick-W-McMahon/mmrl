@@ -27368,6 +27368,147 @@
    ]
   },
   {
+   "site": "israelnationalnews",
+   "name": "article",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": [{\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {}}, {\"type\": \"text\"}]}, {\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {\"src\": \"https://www.youtube.com/embed/Dc5Tb9yGAYA\"}}]}, {\"other\": 1}, \"x\"]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"354520\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/embed/jA84wQhVvg8\", \"__x_forwarded_for_ip\": null}, {\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/embed/Dc5Tb9yGAYA\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.israelnationalnews.com/news/354520\", \"original_url\": \"https://www.israelnationalnews.com/news/354520\", \"webpage_url_basename\": \"354520\", \"webpage_url_domain\": \"israelnationalnews.com\", \"extractor\": \"IsraelNationalNews\", \"extractor_key\": \"IsraelNationalNews\", \"release_year\": null, \"playlist_count\": 2, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "israelnationalnews",
+   "name": "article print",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": [{\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {}}, {\"type\": \"text\"}]}, {\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {\"src\": \"https://www.youtube.com/embed/Dc5Tb9yGAYA\"}}]}, {\"other\": 1}, \"x\"]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520"
+    }
+   ],
+   "stdout": [
+    "https://www.youtube.com/embed/jA84wQhVvg8",
+    "https://www.youtube.com/embed/Dc5Tb9yGAYA"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "israelnationalnews",
+   "name": "dict blocks",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": {\"a\": {\"content\": {\"b\": {\"attrs\": {\"src\": \"https://www.youtube.com/watch?v=Dc5Tb9yGAYA\"}}}}}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ],
+   "exit": 0,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520"
+    }
+   ],
+   "stdout": [
+    "{\"id\": \"354520\", \"_type\": \"playlist\", \"entries\": [{\"ie_key\": \"Youtube\", \"_type\": \"url\", \"url\": \"https://www.youtube.com/watch?v=Dc5Tb9yGAYA\", \"__x_forwarded_for_ip\": null}], \"webpage_url\": \"https://www.israelnationalnews.com/news/354520\", \"original_url\": \"https://www.israelnationalnews.com/news/354520\", \"webpage_url_basename\": \"354520\", \"webpage_url_domain\": \"israelnationalnews.com\", \"extractor\": \"IsraelNationalNews\", \"extractor_key\": \"IsraelNationalNews\", \"release_year\": null, \"playlist_count\": 1, \"epoch\": 0, \"__files_to_move\": {}, \"_version\": {}}"
+   ],
+   "stderr": []
+  },
+  {
+   "site": "israelnationalnews",
+   "name": "no videos",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": [{\"content\": []}]}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [IsraelNationalNews] 354520: This article does not have any videos"
+   ]
+  },
+  {
+   "site": "israelnationalnews",
+   "name": "no content",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{}"
+    }
+   ],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [IsraelNationalNews] 354520: This article does not have any videos"
+   ]
+  },
+  {
+   "site": "israelnationalnews",
+   "name": "api missing",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [],
+   "exit": 1,
+   "requests": [
+    {
+     "method": "GET",
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520"
+    }
+   ],
+   "stdout": [],
+   "stderr": [
+    "ERROR: [IsraelNationalNews] 354520: Unable to download JSON metadata: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   ]
+  },
+  {
    "site": "kommunetv",
    "name": "meeting",
    "url": "https://oslo.kommunetv.no/archive/921",

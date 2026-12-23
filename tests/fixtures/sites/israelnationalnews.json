@@ -1,0 +1,72 @@
+{
+ "cases": [
+  {
+   "name": "article",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": [{\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {}}, {\"type\": \"text\"}]}, {\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {\"src\": \"https://www.youtube.com/embed/Dc5Tb9yGAYA\"}}]}, {\"other\": 1}, \"x\"]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "article print",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": [{\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {}}, {\"type\": \"text\"}]}, {\"content\": [{\"attrs\": {\"src\": \"https://www.youtube.com/embed/jA84wQhVvg8\"}}, {\"attrs\": {\"src\": \"https://www.youtube.com/embed/Dc5Tb9yGAYA\"}}]}, {\"other\": 1}, \"x\"]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "dict blocks",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": {\"a\": {\"content\": {\"b\": {\"attrs\": {\"src\": \"https://www.youtube.com/watch?v=Dc5Tb9yGAYA\"}}}}}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "no videos",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{\"Content2\": [{\"content\": []}]}"
+    }
+   ]
+  },
+  {
+   "name": "no content",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": [
+    {
+     "url": "https://www.israelnationalnews.com/Generic/NewAPI/Item?type=0&Item=354520",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.israelnationalnews.com/news/354520",
+   "responses": []
+  }
+ ]
+}

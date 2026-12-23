@@ -1063,6 +1063,11 @@ Known differences from yt-dlp:
 - `adapters/telegraaf.lua`, following yt-dlp's telegraaf.py: the article's video id from the app's GraphQL API, then the HLS, DASH and progressive files from TMG's playlist.
 - Checked by replay against yt-dlp 2026.12.12 on 11 cases. All 1477 site cases match.
 
+#### 9zzzb. Israel National News (done)
+
+- `adapters/israelnationalnews.lua`, following yt-dlp's israelnationalnews.py: an article's embedded YouTube videos, from the site's item API, as a playlist for the YouTube adapter.
+- Checked by replay against yt-dlp 2026.12.12 on 6 cases. All 1483 site cases match.
+
 #### Still to come in milestone 9
 
 - Write adapters, most-used sites first, each with synthetic fixtures. Some large sites, YouTube among them, need site JavaScript to run before they give playable URLs. Running that safely needs a decision (an embedded JavaScript engine with the same sandbox and limits as Lua) before those adapters are built.
