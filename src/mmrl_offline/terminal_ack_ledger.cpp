@@ -109,6 +109,19 @@ TerminalAckOutcome TerminalAckLedger::acknowledge(std::uint32_t job_id, ResultKi
   }
 }
 
+TerminalAckOutcome TerminalAckLedger::acknowledge_collector_result(
+    std::uint32_t job_id, ResultKind kind, std::uint64_t value, std::int32_t error_code) noexcept {
+  // Match the existing Collector representation without modifying the exact
+  // raw acknowledgment contract or acquiring a second object's mutex.
+  switch (kind) {
+    case ResultKind::Completed: error_code = 0; break;
+    case ResultKind::Failed: value = 0; break;
+    case ResultKind::Cancelled: value = 0; error_code = 0; break;
+    case ResultKind::Pending: break;
+  }
+  return acknowledge(job_id, kind, value, error_code);
+}
+
 TerminalAckOutcome TerminalAckLedger::cleanup(std::uint32_t job_id) noexcept {
   try {
     std::lock_guard<std::mutex> lock(mu_);

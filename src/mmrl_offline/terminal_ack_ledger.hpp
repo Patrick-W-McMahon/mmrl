@@ -111,6 +111,15 @@ class TerminalAckLedger {
   TerminalAckOutcome expect(std::uint32_t job_id) noexcept;
   TerminalAckOutcome acknowledge(std::uint32_t job_id, ResultKind kind, std::uint64_t value,
                                  std::int32_t error_code) noexcept;
+  // Collector-compatible representation. Discards numeric fields unused by
+  // ResultCollector (Completed: error; Failed: value; Cancelled: both), then
+  // delegates to acknowledge() with its unchanged status precedence and
+  // first-tuple ownership. Unknown/invalid/pending are not promoted to a
+  // terminal. Choose a raw or canonical representation consistently per job.
+  // This does not resolve a collector ticket, release a lease, authenticate
+  // a caller or provide a cross-object transaction.
+  TerminalAckOutcome acknowledge_collector_result(std::uint32_t job_id, ResultKind kind,
+      std::uint64_t value, std::int32_t error_code) noexcept;
   TerminalAckOutcome cleanup(std::uint32_t job_id) noexcept;
   // Copies the record; false on null, unknown job or lock failure, leaving output unchanged.
   bool record(std::uint32_t job_id, TerminalAckRecord* out) const noexcept;
