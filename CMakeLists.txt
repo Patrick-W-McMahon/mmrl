@@ -66,6 +66,7 @@ set(MMRL_SOURCES
     src/mmrl.cpp
     src/mmrl_offline/checked_math.cpp
     src/mmrl_offline/weighted_progress.cpp
+    src/mmrl_offline/workload_config.cpp
     src/adapter.cpp
     src/result_reader.cpp
     src/result.cpp
@@ -212,8 +213,8 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME mmrl_local_url_test COMMAND mmrl_local_url_test)
 
-    # Synthetic offline progress arithmetic; no transport, adapter or media I/O.
-    foreach(component checked_math weighted_progress)
+    # Synthetic offline contracts; no transport, adapter or media I/O.
+    foreach(component checked_math weighted_progress workload_config)
         set(name mmrl_offline_${component}_test)
         add_executable(${name} tests/offline_${component}_test.cpp)
         target_include_directories(${name} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
