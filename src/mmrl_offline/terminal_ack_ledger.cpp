@@ -4,6 +4,7 @@
 #include "mmrl_offline/terminal_ack_ledger.hpp"
 
 #include <system_error>
+#include <limits>
 
 #include "mmrl_offline/checked_math.hpp"
 
@@ -22,6 +23,10 @@ const char* terminal_ack_outcome_name(TerminalAckOutcome o) noexcept {
     case TerminalAckOutcome::Full: return "Full";
     case TerminalAckOutcome::InvalidArgument: return "InvalidArgument";
     case TerminalAckOutcome::SystemError: return "SystemError";
+    case TerminalAckOutcome::ProjectionRequired: return "ProjectionRequired";
+    case TerminalAckOutcome::ProjectionNotEnabled: return "ProjectionNotEnabled";
+    case TerminalAckOutcome::SequenceMismatch: return "SequenceMismatch";
+    case TerminalAckOutcome::InvalidProjection: return "InvalidProjection";
   }
   return "?";
 }
@@ -44,15 +49,34 @@ int TerminalAckLedger::index_locked(std::uint32_t job_id) const noexcept {
 }
 
 TerminalAckOutcome TerminalAckLedger::expect(std::uint32_t job_id) noexcept {
+  return expect_impl(job_id, 0, false);
+}
+TerminalAckOutcome TerminalAckLedger::expect_collected(std::uint32_t job_id, std::uint64_t sequence) noexcept {
+  return expect_impl(job_id, sequence, true);
+}
+TerminalAckOutcome TerminalAckLedger::expect_impl(std::uint32_t job_id, std::uint64_t sequence, bool bound) noexcept {
   try {
     std::lock_guard<std::mutex> lock(mu_);
-    if (job_id == 0) {
+    if (job_id == 0 || (bound && sequence == 0)) {
       saturating_increment(&c_.invalid_expect);
       return TerminalAckOutcome::InvalidArgument;
     }
-    if (index_locked(job_id) >= 0) {
+    const int existing = index_locked(job_id);
+    if (existing >= 0) {
+      if (bound && jobs_[static_cast<std::size_t>(existing)].collector_sequence != sequence) {
+        saturating_increment(&c_.binding_conflicts);
+        return TerminalAckOutcome::Conflicting;
+      }
       saturating_increment(&c_.duplicate_expect);
       return TerminalAckOutcome::Duplicate;
+    }
+    if (bound) {
+      for (std::size_t i = 0; i < count_; ++i) {
+        if (jobs_[i].collector_sequence == sequence) {
+          saturating_increment(&c_.binding_conflicts);
+          return TerminalAckOutcome::Conflicting;
+        }
+      }
     }
     if (count_ == kMaxTerminalAckJobs) {
       saturating_increment(&c_.full_expect);
@@ -60,6 +84,7 @@ TerminalAckOutcome TerminalAckLedger::expect(std::uint32_t job_id) noexcept {
     }
     jobs_[count_] = TerminalAckRecord{};
     jobs_[count_].job_id = job_id;
+    jobs_[count_].collector_sequence = sequence;
     ++count_;
     saturating_increment(&c_.expected);
     return TerminalAckOutcome::Accepted;
@@ -70,6 +95,23 @@ TerminalAckOutcome TerminalAckLedger::expect(std::uint32_t job_id) noexcept {
 
 TerminalAckOutcome TerminalAckLedger::acknowledge(std::uint32_t job_id, ResultKind kind, std::uint64_t value,
                                                   std::int32_t error_code) noexcept {
+  return acknowledge_impl(job_id, kind, value, error_code, nullptr);
+}
+TerminalAckOutcome TerminalAckLedger::acknowledge_drained_result(const CollectedResult& result) noexcept {
+  if (result.submitter_tag == 0 || result.submitter_tag > (std::numeric_limits<std::uint32_t>::max)()) {
+    try {
+      std::lock_guard<std::mutex> lock(mu_);
+      saturating_increment(&c_.invalid_projection);
+      return TerminalAckOutcome::InvalidProjection;
+    } catch (const std::system_error&) {
+      return TerminalAckOutcome::SystemError;
+    }
+  }
+  return acknowledge_impl(static_cast<std::uint32_t>(result.submitter_tag), result.kind,
+      result.value, result.error_code, &result);
+}
+TerminalAckOutcome TerminalAckLedger::acknowledge_impl(std::uint32_t job_id, ResultKind kind,
+    std::uint64_t value, std::int32_t error_code, const CollectedResult* projection) noexcept {
   try {
     std::lock_guard<std::mutex> lock(mu_);
     const int i = index_locked(job_id);
@@ -82,6 +124,28 @@ TerminalAckOutcome TerminalAckLedger::acknowledge(std::uint32_t job_id, ResultKi
       saturating_increment(&c_.after_cleanup);
       return TerminalAckOutcome::AfterCleanup;
     }
+    if (r.collector_sequence != 0 && projection == nullptr) {
+      saturating_increment(&c_.projection_required);
+      return TerminalAckOutcome::ProjectionRequired;
+    }
+    if (r.collector_sequence == 0 && projection != nullptr) {
+      saturating_increment(&c_.projection_not_enabled);
+      return TerminalAckOutcome::ProjectionNotEnabled;
+    }
+    if (projection != nullptr) {
+      if (projection->sequence != r.collector_sequence) {
+        saturating_increment(&c_.sequence_mismatch);
+        return TerminalAckOutcome::SequenceMismatch;
+      }
+      const bool canonical = projection->attempt <= kMaxCollectorAttempts &&
+          ((kind == ResultKind::Completed && error_code == 0) ||
+           (kind == ResultKind::Failed && value == 0) ||
+           (kind == ResultKind::Cancelled && value == 0 && error_code == 0));
+      if (!canonical) {
+        saturating_increment(&c_.invalid_projection);
+        return TerminalAckOutcome::InvalidProjection;
+      }
+    }
     if (!result_kind_in_range(kind)) {  // R6
       saturating_increment(&c_.invalid_kind);
       return TerminalAckOutcome::InvalidArgument;
@@ -91,7 +155,8 @@ TerminalAckOutcome TerminalAckLedger::acknowledge(std::uint32_t job_id, ResultKi
       return TerminalAckOutcome::NotTerminal;
     }
     if (r.acknowledged) {
-      if (r.kind == kind && r.value == value && r.error_code == error_code) {
+      if (r.kind == kind && r.value == value && r.error_code == error_code &&
+          (projection == nullptr || r.collector_attempt == projection->attempt)) {
         saturating_increment(&c_.duplicates);
         return TerminalAckOutcome::Duplicate;
       }
@@ -102,6 +167,7 @@ TerminalAckOutcome TerminalAckLedger::acknowledge(std::uint32_t job_id, ResultKi
     r.kind = kind;
     r.value = value;
     r.error_code = error_code;
+    if (projection != nullptr) r.collector_attempt = projection->attempt;
     saturating_increment(&c_.accepted);
     return TerminalAckOutcome::Accepted;
   } catch (const std::system_error&) {

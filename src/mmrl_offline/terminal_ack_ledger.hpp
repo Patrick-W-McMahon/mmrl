@@ -73,7 +73,11 @@ enum class TerminalAckOutcome : std::uint8_t {
   NotAcknowledged,
   Full,
   InvalidArgument,
-  SystemError
+  SystemError,
+  ProjectionRequired,
+  ProjectionNotEnabled,
+  SequenceMismatch,
+  InvalidProjection
 };
 
 const char* terminal_ack_outcome_name(TerminalAckOutcome o) noexcept;
@@ -88,6 +92,8 @@ struct TerminalAckRecord {
   ResultKind kind = ResultKind::Pending;
   std::uint64_t value = 0;
   std::int32_t error_code = 0;
+  std::uint64_t collector_sequence = 0; // zero is legacy/unbound
+  std::uint64_t collector_attempt = 0; // recorded only from owner-drained result
 };
 
 struct TerminalAckCounters {
@@ -104,11 +110,30 @@ struct TerminalAckCounters {
   std::uint64_t duplicate_expect = 0;
   std::uint64_t full_expect = 0;
   std::uint64_t invalid_expect = 0;
+  std::uint64_t binding_conflicts = 0;
+  std::uint64_t projection_required = 0;
+  std::uint64_t projection_not_enabled = 0;
+  std::uint64_t sequence_mismatch = 0;
+  std::uint64_t invalid_projection = 0;
 };
 
 class TerminalAckLedger {
  public:
   TerminalAckOutcome expect(std::uint32_t job_id) noexcept;
+  // Opt-in binding for one owner-coordinated collector instance per ledger.
+  // sequence must be its already-reserved, nonzero identity, unique in this
+  // ledger; repeated identical binding is Duplicate, any mismatch Conflicting.
+  // Raw/legacy acknowledgments cannot occupy a bound job's terminal slot.
+  TerminalAckOutcome expect_collected(std::uint32_t job_id, std::uint64_t sequence) noexcept;
+  // Owner passes an actual result returned by drain_ready (and retains the
+  // copy until all explicitly coordinated effects finish). This is a value
+  // contract, NOT provenance authentication of arbitrary user-constructed
+  // structs, not a cross-object transaction and not a worker-report API.
+  // Reject zero/out-of-range tags, zero sequence, noncanonical terminal fields,
+  // out-of-range attempts, wrong sequence, or an unbound job. Attempt=0 is
+  // valid for a drained legacy collector reservation. Raw semantics for
+  // unbound jobs remain unchanged. AfterCleanup wins after valid tag lookup.
+  TerminalAckOutcome acknowledge_drained_result(const CollectedResult& result) noexcept;
   TerminalAckOutcome acknowledge(std::uint32_t job_id, ResultKind kind, std::uint64_t value,
                                  std::int32_t error_code) noexcept;
   // Collector-compatible representation. Discards numeric fields unused by
@@ -129,6 +154,9 @@ class TerminalAckLedger {
 
  private:
   int index_locked(std::uint32_t job_id) const noexcept;
+  TerminalAckOutcome expect_impl(std::uint32_t job_id, std::uint64_t sequence, bool bound) noexcept;
+  TerminalAckOutcome acknowledge_impl(std::uint32_t job_id, ResultKind kind, std::uint64_t value,
+      std::int32_t error_code, const CollectedResult* projection) noexcept;
   TerminalAckRecord jobs_[kMaxTerminalAckJobs];
   std::size_t count_ = 0;
   mutable std::mutex mu_;

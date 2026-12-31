@@ -6,6 +6,8 @@
 #include "mmrl_offline/retiring_lease_ledger.hpp"
 #include <array>
 #include <cstdint>
+#include <limits>
+#include "mmrl_offline/cancellable_ticket_queue.hpp"
 using namespace mmrl_offline;
 namespace {
 using A=TerminalAckOutcome;using K=ResultKind;using C=CollectorStatus;using L=RetiringLeaseStatus;
@@ -120,6 +122,102 @@ void canonical_acknowledgment_has_no_implicit_cross_object_effect(){
   TerminalAckRecord r;CHECK(a.record(7,&r)&&same_record(r,out));
   CHECK(a.cleanup(7)==A::Accepted&&leases.counters().outstanding==0);
 }
+void bound_projection_uses_owner_drained_terminal_after_retry(){
+  TerminalAckLedger a;ResultCollector collector(2);RetiringLeaseLedger leases({2,2,3});
+  RetiringLease first,second;CancellableTicketQueue queue(2);
+  QueueTicket old,current,other,popped;
+  CHECK(collector.reserve_attempt(101,3,&old)==C::Ok);
+  CHECK(collector.reserve_attempt(102,3,&other)==C::Ok);
+  CHECK(a.expect_collected(101,old.sequence)==A::Accepted);
+  CHECK(a.expect_collected(102,other.sequence)==A::Accepted);
+  CHECK(leases.acquire(101,1,&first)==L::Ok&&leases.acquire(102,1,&second)==L::Ok);
+  CHECK(queue.try_push(old)==QueueStatus::Ok);
+  CHECK(collector.retry_attempt(old,&current)==C::Ok);
+  CHECK(queue.try_push(other)==QueueStatus::Ok);
+  CHECK(queue.try_pop(&popped)==QueueStatus::Ok&&popped.attempt==old.attempt);
+  CHECK(a.acknowledge_collector_result(101,K::Completed,777,0)==A::ProjectionRequired);
+  CHECK(a.acknowledge(101,K::Cancelled,0,0)==A::ProjectionRequired);
+  CHECK(collector.complete_attempt(popped,777)==C::StaleAttempt);
+  CHECK(collector.complete_attempt(other,22)==C::Ok);
+  CollectedResult out[2]{};std::size_t n=99;
+  CHECK(collector.drain_ready(out,2,&n)==C::Ok&&n==0);
+  CHECK(!a.all_acknowledged()&&leases.counters().outstanding==2);
+  CHECK(queue.try_push(current)==QueueStatus::Ok);
+  CHECK(queue.try_pop(&popped)==QueueStatus::Ok&&popped.sequence==other.sequence);
+  CHECK(queue.try_pop(&popped)==QueueStatus::Ok&&popped.attempt==current.attempt);
+  CHECK(collector.complete_attempt(popped,42)==C::Ok);
+  CHECK(collector.drain_ready(out,2,&n)==C::Ok&&n==2);
+  CHECK(out[0].sequence==old.sequence&&out[0].attempt==2&&out[0].value==42);
+  CHECK(a.acknowledge_drained_result(out[0])==A::Accepted);
+  CHECK(a.acknowledge_drained_result(out[0])==A::Duplicate);
+  CHECK(first.release()==L::Ok);
+  CHECK(a.cleanup(101)==A::Accepted);
+  CHECK(a.acknowledge_drained_result(out[0])==A::AfterCleanup);
+  CHECK(a.acknowledge_drained_result(out[1])==A::Accepted);
+  CHECK(second.release()==L::Ok&&a.cleanup(102)==A::Accepted);
+  TerminalAckRecord r;
+  CHECK(a.record(101,&r)&&r.cleaned_up&&same_record(r,out[0])&&r.collector_sequence==old.sequence&&r.collector_attempt==2);
+  CHECK(a.record(102,&r)&&r.cleaned_up&&same_record(r,out[1]));
+  CHECK(leases.counters().released==2&&a.all_acknowledged());
+}
+void binding_refuses_identity_mismatches_and_legacy_bypasses(){
+  TerminalAckLedger a;TerminalAckRecord out;
+  CHECK(a.expect_collected(1,0)==A::InvalidArgument);
+  CHECK(a.expect_collected(0,5)==A::InvalidArgument);
+  CHECK(a.expect_collected(1,5)==A::Accepted);
+  CHECK(a.expect_collected(1,5)==A::Duplicate);
+  CHECK(a.expect_collected(1,6)==A::Conflicting);
+  CHECK(a.expect_collected(2,5)==A::Conflicting);
+  CHECK(a.expect(3)==A::Accepted);
+  CHECK(a.expect_collected(3,7)==A::Conflicting);
+  CHECK(a.acknowledge_collector_result(1,K::Completed,12,0)==A::ProjectionRequired);
+  CHECK(a.acknowledge_drained_result({5,3,K::Completed,12,0,1})==A::ProjectionNotEnabled);
+  CHECK(a.acknowledge_drained_result({5,2,K::Completed,12,0,1})==A::UnknownJob);
+  CHECK(a.acknowledge_drained_result({6,1,K::Completed,12,0,1})==A::SequenceMismatch);
+  CHECK(a.acknowledge_drained_result({0,1,K::Completed,12,0,1})==A::SequenceMismatch);
+  const auto aliased=(std::uint64_t{1}<<32)+1;
+  CHECK(a.acknowledge_drained_result({5,aliased,K::Completed,12,0,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,0,K::Completed,12,0,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,1,K::Completed,12,-2,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,1,K::Failed,12,-2,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,1,K::Cancelled,12,0,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,1,K::Pending,0,0,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,1,static_cast<K>(255),0,0,1})==A::InvalidProjection);
+  CHECK(a.acknowledge_drained_result({5,1,K::Completed,12,0,kMaxCollectorAttempts+1})==A::InvalidProjection);
+  CHECK(a.record(1,&out)&&!out.acknowledged&&out.collector_sequence==5&&out.collector_attempt==0);
+  const CollectedResult result{5,1,K::Completed,12,0,2};
+  CHECK(a.acknowledge_drained_result(result)==A::Accepted);
+  CHECK(a.acknowledge_drained_result(result)==A::Duplicate);
+  CHECK(a.acknowledge_drained_result({5,1,K::Completed,12,0,1})==A::Conflicting);
+  CHECK(a.acknowledge_drained_result({5,1,K::Completed,13,0,2})==A::Conflicting);
+  CHECK(a.record(1,&out)&&out.collector_attempt==2&&out.value==12);
+  CHECK(a.acknowledge(3,K::Cancelled,9,8)==A::Accepted);
+  CHECK(a.record(3,&out)&&out.collector_sequence==0&&out.collector_attempt==0&&out.value==9&&out.error_code==8);
+  CHECK(a.cleanup(1)==A::Accepted);
+  CHECK(a.acknowledge_drained_result({6,1,K::Pending,0,0,0})==A::AfterCleanup);
+  CHECK(a.acknowledge(1,K::Pending,0,0)==A::AfterCleanup);
+  CHECK(a.expect_collected(2,5)==A::Conflicting);
+  auto c=a.counters();
+  CHECK(c.binding_conflicts==4&&c.invalid_expect==2&&c.sequence_mismatch==2&&c.projection_required==1&&c.projection_not_enabled==1&&c.invalid_projection==8&&c.after_cleanup==2);
+}
+void legacy_drained_owner_result_and_capacity_are_supported(){
+  TerminalAckLedger a;ResultCollector collector(2);
+  const auto job=(std::numeric_limits<std::uint32_t>::max)();std::uint64_t ticket=0;
+  CHECK(collector.reserve(job,&ticket)==C::Ok&&a.expect_collected(job,ticket)==A::Accepted);
+  CHECK(collector.cancel(ticket)==C::Ok);
+  CollectedResult result;std::size_t n=0;
+  CHECK(collector.drain_ready(&result,1,&n)==C::Ok&&n==1&&result.attempt==0);
+  CHECK(a.acknowledge_drained_result(result)==A::Accepted);
+  TerminalAckRecord record;
+  CHECK(a.record(job,&record)&&record.collector_attempt==0&&record.kind==K::Cancelled);
+  for(std::uint32_t j=1;j<kMaxTerminalAckJobs;++j) {
+    CHECK(a.expect_collected(j,static_cast<std::uint64_t>(j)+1)==A::Accepted);
+  }
+  CHECK(a.expect_collected(100,100)==A::Full);
+  CHECK(a.cleanup(job)==A::Accepted);
+  CHECK(a.expect_collected(100,ticket)==A::Conflicting);
+  CHECK(a.registered()==kMaxTerminalAckJobs);
+}
 }
 int main(){
  const offline_test::TestCase cases[]={
@@ -128,6 +226,9 @@ int main(){
  OFFLINE_TEST(wrapper_preserves_unknown_stale_invalid_pending_precedence),
  OFFLINE_TEST(duplicate_admission_rolls_back_without_generation_loss),
  OFFLINE_TEST(ordered_collection_and_exact_once_lease_release),
- OFFLINE_TEST(canonical_acknowledgment_has_no_implicit_cross_object_effect)};
+ OFFLINE_TEST(canonical_acknowledgment_has_no_implicit_cross_object_effect),
+ OFFLINE_TEST(bound_projection_uses_owner_drained_terminal_after_retry),
+ OFFLINE_TEST(binding_refuses_identity_mismatches_and_legacy_bypasses),
+ OFFLINE_TEST(legacy_drained_owner_result_and_capacity_are_supported)};
  return offline_test::run_all(cases,sizeof cases/sizeof cases[0],"terminal_lease_integration");
 }
