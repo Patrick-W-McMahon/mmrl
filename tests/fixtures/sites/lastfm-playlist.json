@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "name": "tracks",
+   "url": "https://www.last.fm/music/Oasis/+tracks",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a1\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a3\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=3",
+     "body": "<html></html>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "tracks print",
+   "url": "https://www.last.fm/music/Oasis/+tracks",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a1\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=2",
+     "body": "<html></html>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "one page",
+   "url": "https://www.last.fm/tag/rock?page=2",
+   "responses": [
+    {
+     "url": "https://www.last.fm/tag/rock?page=2",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a3\"></a>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "page missing",
+   "url": "https://www.last.fm/music/Oasis/+tracks",
+   "responses": [
+    {
+     "url": "https://www.last.fm/music/Oasis/+tracks?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=a1\"></a><a data-youtube-url=\"https://www.youtube.com/watch?v=a2\"></a>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "empty",
+   "url": "https://last.fm/tag/jazz/",
+   "responses": [
+    {
+     "url": "https://last.fm/tag/jazz/?page=1",
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

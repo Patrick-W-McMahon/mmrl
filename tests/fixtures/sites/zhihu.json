@@ -1,0 +1,69 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.zhihu.com/zvideo/1342930761977176064",
+   "responses": [
+    {
+     "url": "https://www.zhihu.com/api/v4/zvideos/1342930761977176064",
+     "body": "{\"title\": \"写春联也太难了吧！\", \"image_url\": \"https://pic.zhimg.example/i.jpg\", \"published_at\": 1610962587, \"play_count\": \"1000\", \"liked_count\": 32, \"comment_count\": 4, \"author\": {\"name\": \"桥半舫\", \"id\": \"244ecb13b0fd7daf92235288c8ca3365\", \"url_token\": \"qiaobanfang\"}, \"video\": {\"thumbnail\": \"https://pic.zhimg.example/v.jpg\", \"duration\": 146.333, \"playlist\": {\"FHD\": {\"url\": \"https://vdn.zhimg.example/fhd.mp4\", \"sample_rate\": 44100, \"size\": 9000000, \"fps\": 30, \"height\": 1080, \"width\": 1920, \"bitrate\": 1500.5}, \"HD\": {\"play_url\": \"https://vdn.zhimg.example/hd.mp4\", \"height\": \"720\", \"width\": 1280}, \"LD\": {}}}}"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.zhihu.com/zvideo/1342930761977176064",
+   "responses": [
+    {
+     "url": "https://www.zhihu.com/api/v4/zvideos/1342930761977176064",
+     "body": "{\"title\": \"写春联也太难了吧！\", \"image_url\": \"https://pic.zhimg.example/i.jpg\", \"published_at\": 1610962587, \"play_count\": \"1000\", \"liked_count\": 32, \"comment_count\": 4, \"author\": {\"name\": \"桥半舫\", \"id\": \"244ecb13b0fd7daf92235288c8ca3365\", \"url_token\": \"qiaobanfang\"}, \"video\": {\"thumbnail\": \"https://pic.zhimg.example/v.jpg\", \"duration\": 146.333, \"playlist\": {\"FHD\": {\"url\": \"https://vdn.zhimg.example/fhd.mp4\", \"sample_rate\": 44100, \"size\": 9000000, \"fps\": 30, \"height\": 1080, \"width\": 1920, \"bitrate\": 1500.5}, \"HD\": {\"play_url\": \"https://vdn.zhimg.example/hd.mp4\", \"height\": \"720\", \"width\": 1280}, \"LD\": {}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.zhihu.com/zvideo/1342930761977176064",
+   "responses": [
+    {
+     "url": "https://www.zhihu.com/api/v4/zvideos/1342930761977176064",
+     "body": "{\"title\": \"写春联也太难了吧！\", \"image_url\": \"https://pic.zhimg.example/i.jpg\", \"published_at\": 1610962587, \"play_count\": \"1000\", \"liked_count\": 32, \"comment_count\": 4, \"author\": {\"name\": \"桥半舫\", \"id\": \"244ecb13b0fd7daf92235288c8ca3365\", \"url_token\": \"qiaobanfang\"}, \"video\": {\"thumbnail\": \"https://pic.zhimg.example/v.jpg\", \"duration\": 146.333, \"playlist\": {\"FHD\": {\"url\": \"https://vdn.zhimg.example/fhd.mp4\", \"sample_rate\": 44100, \"size\": 9000000, \"fps\": 30, \"height\": 1080, \"width\": 1920, \"bitrate\": 1500.5}, \"HD\": {\"play_url\": \"https://vdn.zhimg.example/hd.mp4\", \"height\": \"720\", \"width\": 1280}, \"LD\": {}}}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://zhihu.com/zvideo/1342930761977176064",
+   "responses": [
+    {
+     "url": "https://www.zhihu.com/api/v4/zvideos/1342930761977176064",
+     "body": "{\"title\": \"T\", \"image_url\": \"https://pic.zhimg.example/i.jpg\", \"video\": null, \"author\": {\"url_token\": \"\"}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://www.zhihu.com/zvideo/1342930761977176064",
+   "responses": [
+    {
+     "url": "https://www.zhihu.com/api/v4/zvideos/1342930761977176064",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.zhihu.com/zvideo/1342930761977176064",
+   "responses": []
+  }
+ ]
+}

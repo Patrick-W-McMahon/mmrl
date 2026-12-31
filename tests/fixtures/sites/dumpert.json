@@ -1,0 +1,138 @@
+{
+ "cases": [
+  {
+   "name": "item",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"Ik heb nieuws voor je\", \"description\": \"Niet schrikken hoor\", \"stats\": {\"kudos_total\": \"42\", \"views_total\": 1000}, \"stills\": {\"thumb\": \"https://media.dumpert.example/t.jpg\", \"still-large\": \"https://media.dumpert.example/sl.jpg\", \"thumb-medium\": \"\"}, \"media\": [{\"mediatype\": \"FOTO\"}, {\"mediatype\": \"VIDEO\", \"duration\": \"9\", \"variants\": [{\"version\": \"tablet\", \"uri\": \"https://media.dumpert.example/v/tablet.mp4\"}, {\"version\": \"720p\", \"uri\": \"https://media.dumpert.example/v/720.mp4\"}, {\"version\": \"stream\", \"uri\": \"https://media.dumpert.example/v/6646981/master.m3u8\"}, {\"version\": \"odd\", \"uri\": \"https://media.dumpert.example/v/odd.mp4\"}, {\"uri\": \"\"}]}]}]}"
+    },
+    {
+     "url": "https://media.dumpert.example/v/6646981/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "item json",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"Ik heb nieuws voor je\", \"description\": \"Niet schrikken hoor\", \"stats\": {\"kudos_total\": \"42\", \"views_total\": 1000}, \"stills\": {\"thumb\": \"https://media.dumpert.example/t.jpg\", \"still-large\": \"https://media.dumpert.example/sl.jpg\", \"thumb-medium\": \"\"}, \"media\": [{\"mediatype\": \"FOTO\"}, {\"mediatype\": \"VIDEO\", \"duration\": \"9\", \"variants\": [{\"version\": \"tablet\", \"uri\": \"https://media.dumpert.example/v/tablet.mp4\"}, {\"version\": \"720p\", \"uri\": \"https://media.dumpert.example/v/720.mp4\"}, {\"version\": \"stream\", \"uri\": \"https://media.dumpert.example/v/6646981/master.m3u8\"}, {\"version\": \"odd\", \"uri\": \"https://media.dumpert.example/v/odd.mp4\"}, {\"uri\": \"\"}]}]}]}"
+    },
+    {
+     "url": "https://media.dumpert.example/v/6646981/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "item formats",
+   "url": "https://www.dumpert.nl/mediabase/6646981/951bc60f/",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"Ik heb nieuws voor je\", \"description\": \"Niet schrikken hoor\", \"stats\": {\"kudos_total\": \"42\", \"views_total\": 1000}, \"stills\": {\"thumb\": \"https://media.dumpert.example/t.jpg\", \"still-large\": \"https://media.dumpert.example/sl.jpg\", \"thumb-medium\": \"\"}, \"media\": [{\"mediatype\": \"FOTO\"}, {\"mediatype\": \"VIDEO\", \"duration\": \"9\", \"variants\": [{\"version\": \"tablet\", \"uri\": \"https://media.dumpert.example/v/tablet.mp4\"}, {\"version\": \"720p\", \"uri\": \"https://media.dumpert.example/v/720.mp4\"}, {\"version\": \"stream\", \"uri\": \"https://media.dumpert.example/v/6646981/master.m3u8\"}, {\"version\": \"odd\", \"uri\": \"https://media.dumpert.example/v/odd.mp4\"}, {\"uri\": \"\"}]}]}]}"
+    },
+    {
+     "url": "https://media.dumpert.example/v/6646981/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "selected id",
+   "url": "https://www.dumpert.nl/toppers?selectedId=6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"Ik heb nieuws voor je\", \"description\": \"Niet schrikken hoor\", \"stats\": {\"kudos_total\": \"42\", \"views_total\": 1000}, \"stills\": {\"thumb\": \"https://media.dumpert.example/t.jpg\", \"still-large\": \"https://media.dumpert.example/sl.jpg\", \"thumb-medium\": \"\"}, \"media\": [{\"mediatype\": \"FOTO\"}, {\"mediatype\": \"VIDEO\", \"duration\": \"9\", \"variants\": [{\"version\": \"tablet\", \"uri\": \"https://media.dumpert.example/v/tablet.mp4\"}, {\"version\": \"720p\", \"uri\": \"https://media.dumpert.example/v/720.mp4\"}, {\"version\": \"stream\", \"uri\": \"https://media.dumpert.example/v/6646981/master.m3u8\"}, {\"version\": \"odd\", \"uri\": \"https://media.dumpert.example/v/odd.mp4\"}, {\"uri\": \"\"}]}]}]}"
+    },
+    {
+     "url": "https://media.dumpert.example/v/6646981/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://legacy.dumpert.nl/embed/6646981/951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"T\", \"media\": [{\"mediatype\": \"VIDEO\"}], \"stills\": null, \"stats\": null}]}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ]
+  },
+  {
+   "name": "no video",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"T\", \"media\": [{\"mediatype\": \"FOTO\"}]}]}"
+    }
+   ]
+  },
+  {
+   "name": "no media",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"T\"}]}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{}]}"
+    }
+   ]
+  },
+  {
+   "name": "no items",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": []}"
+    }
+   ]
+  },
+  {
+   "name": "m3u8 missing",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": [
+    {
+     "url": "http://api-live.dumpert.nl/mobile_api/json/info/6646981_951bc60f",
+     "body": "{\"items\": [{\"title\": \"Ik heb nieuws voor je\", \"description\": \"Niet schrikken hoor\", \"stats\": {\"kudos_total\": \"42\", \"views_total\": 1000}, \"stills\": {\"thumb\": \"https://media.dumpert.example/t.jpg\", \"still-large\": \"https://media.dumpert.example/sl.jpg\", \"thumb-medium\": \"\"}, \"media\": [{\"mediatype\": \"FOTO\"}, {\"mediatype\": \"VIDEO\", \"duration\": \"9\", \"variants\": [{\"version\": \"tablet\", \"uri\": \"https://media.dumpert.example/v/tablet.mp4\"}, {\"version\": \"720p\", \"uri\": \"https://media.dumpert.example/v/720.mp4\"}, {\"version\": \"stream\", \"uri\": \"https://media.dumpert.example/v/6646981/master.m3u8\"}, {\"version\": \"odd\", \"uri\": \"https://media.dumpert.example/v/odd.mp4\"}, {\"uri\": \"\"}]}]}]}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://www.dumpert.nl/item/6646981_951bc60f",
+   "responses": []
+  }
+ ]
+}

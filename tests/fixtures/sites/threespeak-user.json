@@ -1,0 +1,47 @@
+{
+ "cases": [
+  {
+   "name": "user",
+   "url": "https://3speak.tv/user/theycallmedan",
+   "responses": [
+    {
+     "url": "https://3speak.tv/user/theycallmedan",
+     "body": "<div data-payout=\"theycallmedan/abc\"></div><div data-payout = \"\">x</div><div data-payout=\"theycallmedan/def\"></div>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "user print",
+   "url": "https://3speak.tv/user/theycallmedan",
+   "responses": [
+    {
+     "url": "https://3speak.tv/user/theycallmedan",
+     "body": "<div data-payout=\"theycallmedan/abc\"></div><div data-payout = \"\">x</div><div data-payout=\"theycallmedan/def\"></div>"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "empty",
+   "url": "https://3speak.tv/user/theycallmedan",
+   "responses": [
+    {
+     "url": "https://3speak.tv/user/theycallmedan",
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

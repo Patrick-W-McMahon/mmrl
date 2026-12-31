@@ -1,0 +1,118 @@
+{
+ "cases": [
+  {
+   "name": "stream",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "stream json",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "stream formats",
+   "url": "https://gronkh.tv/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://www.gronkh.tv/streams/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    },
+    {
+     "url": "https://01.cdn.vod.farm/transcode/abc/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no playlist url",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "m3u8 missing",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/video/info?episode=536",
+     "body": "{\"title\": \"GTV0536, 2021-10-01 - MARTHA IS DEAD\", \"views\": 19000, \"preview_url\": \"https://gronkh.example/p.jpg\", \"created_at\": \"2021-10-01T17:31:12Z\", \"source_length\": 23231, \"vtt_url\": \"https://gronkh.example/s.vtt\", \"chapters\": [{\"title\": \"Intro\", \"offset\": 0}, {\"title\": \"Spiel\", \"offset\": \"600\"}, {\"title\": \"kaputt\", \"offset\": null}, {\"offset\": 9000}, {\"title\": \"x\"}]}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/video/playlist?episode=536",
+     "body": "{\"playlist_url\": \"https://01.cdn.vod.farm/transcode/abc/playlist.m3u8\"}"
+    }
+   ]
+  },
+  {
+   "name": "info missing",
+   "url": "https://gronkh.tv/watch/stream/536",
+   "responses": []
+  }
+ ]
+}

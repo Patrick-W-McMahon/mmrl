@@ -1,0 +1,107 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    },
+    {
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    },
+    {
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.ultimedia.com/deliver/generic/iframe/mdtk/01601930/zone/1/src/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    },
+    {
+     "url": "https://hls.ultimedia.example/v/3x5x55k/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "hls down",
+   "url": "https://www.digiteka.net/deliver/musique/iframe/article/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"Il est passionné de DS\", \"image\": \"https://medias.ultimedia.example/i.jpg\", \"duration\": \"208\", \"creationDate\": 1453208101, \"ownerId\": \"x5x55k\", \"media_sources\": {\"hls\": {\"hls_auto\": \"https://hls.ultimedia.example/v/3x5x55k/master.m3u8\"}, \"mp4\": {\"mp4_240\": \"https://mp4.ultimedia.example/240.mp4\", \"mp4_720\": \"https://mp4.ultimedia.example/720.mp4\", \"mp4_hd\": \"\", \"auto\": \"https://mp4.ultimedia.example/a.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "mp4 only",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": 5, \"ownerId\": 7, \"image\": \"nope\", \"media_sources\": {\"mp4\": {\"mp4_480\": \"https://mp4.ultimedia.example/480.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no sources",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{\"video\": {\"title\": \"T\", \"media_sources\": {\"mp4\": [\"x\"], \"hls\": {\"hls_auto\": \"notaurl\"}}}}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ]
+  },
+  {
+   "name": "no video",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": [
+    {
+     "url": "https://www.ultimedia.com/player/getConf/01836272/1/3x5x55k",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "conf missing",
+   "url": "https://www.ultimedia.com/default/index/videogeneric/id/3x5x55k",
+   "responses": []
+  }
+ ]
+}

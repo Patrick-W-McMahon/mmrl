@@ -1,0 +1,83 @@
+{
+ "cases": [
+  {
+   "name": "song",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": 3162927, \"title\": \"Nossas Composições - CUIDA BEM DELA\", \"duration\": \"210\", \"plays\": 54, \"hls\": \"https://cdn.example/a.m3u8\", \"mp3File\": \"https://cdn.example/a.mp3\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "song print",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": 3162927, \"title\": \"Nossas Composições - CUIDA BEM DELA\", \"duration\": \"210\", \"plays\": 54, \"hls\": \"https://cdn.example/a.m3u8\", \"mp3File\": \"https://cdn.example/a.mp3\"}}}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "id",
+    "--print",
+    "duration",
+    "-f",
+    "1"
+   ]
+  },
+  {
+   "name": "mp3 only",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": \"x1\", \"title\": null, \"mp3File\": \"https://cdn.example/b.mp3\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no music",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {}}}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"music\": {\"musicID\": 1}}}}"
+    }
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22maiaraemaraisaoficial%22%29+%7B%0A++++music%28slug%3A+%22nossas-composicoes-cuida-bem-dela%22%29+%7B%0A++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"errors\": []}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://www.palcomp3.com.br/maiaraemaraisaoficial/nossas-composicoes-cuida-bem-dela/",
+   "responses": []
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"PbhbGuX\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=PbhbGuX/playlist.json",
+     "body": "{\"items\": [{\"title\": \"Tikibad ontruimd wegens brand\", \"description\": \"Bij Tikibad brak brand uit.\", \"duration\": \"33\", \"poster\": \"https://tmg.example/p.jpg\", \"datecreated\": \"2017-03-01 12:30:00\", \"locations\": {\"adaptive\": [{\"src\": \"https://tmg.example/v/master.m3u8\"}, {\"src\": \"https://tmg.example/v/manifest.mpd\"}, {\"src\": \"https://tmg.example/v/x.ism\"}, {}], \"progressive\": [{\"label\": \"720p\", \"width\": 1280, \"height\": \"720\", \"sources\": [{\"src\": \"https://tmg.example/v/720.mp4\"}]}, {\"sources\": [{\"src\": \"https://tmg.example/v/def.mp4\"}]}, {\"sources\": []}, {}]}}]}"
+    },
+    {
+     "url": "https://tmg.example/v/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    },
+    {
+     "url": "https://tmg.example/v/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDurationtion=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"PbhbGuX\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=PbhbGuX/playlist.json",
+     "body": "{\"items\": [{\"title\": \"Tikibad ontruimd wegens brand\", \"description\": \"Bij Tikibad brak brand uit.\", \"duration\": \"33\", \"poster\": \"https://tmg.example/p.jpg\", \"datecreated\": \"2017-03-01 12:30:00\", \"locations\": {\"adaptive\": [{\"src\": \"https://tmg.example/v/master.m3u8\"}, {\"src\": \"https://tmg.example/v/manifest.mpd\"}, {\"src\": \"https://tmg.example/v/x.ism\"}, {}], \"progressive\": [{\"label\": \"720p\", \"width\": 1280, \"height\": \"720\", \"sources\": [{\"src\": \"https://tmg.example/v/720.mp4\"}]}, {\"sources\": [{\"src\": \"https://tmg.example/v/def.mp4\"}]}, {\"sources\": []}, {}]}}]}"
+    },
+    {
+     "url": "https://tmg.example/v/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    },
+    {
+     "url": "https://tmg.example/v/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDurationtion=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"PbhbGuX\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=PbhbGuX/playlist.json",
+     "body": "{\"items\": [{\"title\": \"Tikibad ontruimd wegens brand\", \"description\": \"Bij Tikibad brak brand uit.\", \"duration\": \"33\", \"poster\": \"https://tmg.example/p.jpg\", \"datecreated\": \"2017-03-01 12:30:00\", \"locations\": {\"adaptive\": [{\"src\": \"https://tmg.example/v/master.m3u8\"}, {\"src\": \"https://tmg.example/v/manifest.mpd\"}, {\"src\": \"https://tmg.example/v/x.ism\"}, {}], \"progressive\": [{\"label\": \"720p\", \"width\": 1280, \"height\": \"720\", \"sources\": [{\"src\": \"https://tmg.example/v/720.mp4\"}]}, {\"sources\": [{\"src\": \"https://tmg.example/v/def.mp4\"}]}, {\"sources\": []}, {}]}}]}"
+    },
+    {
+     "url": "https://tmg.example/v/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+    },
+    {
+     "url": "https://tmg.example/v/manifest.mpd",
+     "body": "<?xml version=\"1.0\"?><MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\" mediaPresentationDurationtion=\"PT10S\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v1\" bandwidth=\"500000\" width=\"640\" height=\"360\" codecs=\"avc1.4d401e\"><BaseURL>v1.mp4</BaseURL></Representation></AdaptationSet></Period></MPD>"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "manifests down",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"PbhbGuX\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=PbhbGuX/playlist.json",
+     "body": "{\"items\": [{\"title\": \"Tikibad ontruimd wegens brand\", \"description\": \"Bij Tikibad brak brand uit.\", \"duration\": \"33\", \"poster\": \"https://tmg.example/p.jpg\", \"datecreated\": \"2017-03-01 12:30:00\", \"locations\": {\"adaptive\": [{\"src\": \"https://tmg.example/v/master.m3u8\"}, {\"src\": \"https://tmg.example/v/manifest.mpd\"}, {\"src\": \"https://tmg.example/v/x.ism\"}, {}], \"progressive\": [{\"label\": \"720p\", \"width\": 1280, \"height\": \"720\", \"sources\": [{\"src\": \"https://tmg.example/v/720.mp4\"}]}, {\"sources\": [{\"src\": \"https://tmg.example/v/def.mp4\"}]}, {\"sources\": []}, {}]}}]}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"12345\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=12345/playlist.json",
+     "body": "{\"items\": [{\"title\": \"T\", \"locations\": null}]}"
+    }
+   ],
+   "args": [
+    "-J",
+    "--ignore-no-formats-error"
+   ]
+  },
+  {
+   "name": "no videos",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": []}}}"
+    }
+   ]
+  },
+  {
+   "name": "no article",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": null}}"
+    }
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no items",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"PbhbGuX\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=PbhbGuX/playlist.json",
+     "body": "{\"items\": []}"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": [
+    {
+     "url": "https://app.telegraaf.nl/graphql?query=%7B%0A++article%28uid%3A+3757653%29+%7B%0A++++videos+%7B%0A++++++videoId%0A++++%7D%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"article\": {\"videos\": [{\"videoId\": \"PbhbGuX\"}]}}}"
+    },
+    {
+     "url": "https://content.tmgvideo.nl/playlist/item=PbhbGuX/playlist.json",
+     "body": "{\"items\": [{}]}"
+    }
+   ]
+  },
+  {
+   "name": "graphql missing",
+   "url": "https://www.telegraaf.nl/video/3757653/tikibad-ontruimd-wegens-brand",
+   "responses": []
+  }
+ ]
+}

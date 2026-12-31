@@ -1,0 +1,142 @@
+{
+ "cases": [
+  {
+   "name": "episode",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"id\": 1, \"spl\": \"https://v39-a.sdn.example/vmd/abc/\", \"name\": \"B\\u016fh\", \"perex\": \"Popis\", \"duration\": 1020, \"views\": \"5000\"}}}"
+    },
+    {
+     "url": "https://v39-a.sdn.example/vmd/abc/spl2,3",
+     "body": "{\"data\": {\"subtitles\": {\"cs\": {\"language\": \"cs\", \"urls\": {\"vtt\": \"sub/cs.vtt\", \"srt\": \"sub/cs.srt\"}}, \"x\": {\"urls\": {\"vtt\": \"n.vtt\"}}}, \"http_stream\": {\"qualities\": {\"720p\": {\"url\": \"h/720.ts\", \"bandwidth\": 2500000, \"duration\": 1020000, \"resolution\": [1280, 720], \"codec\": \"avc1.64001f,mp4a.40.2\"}, \"360p\": {\"url\": \"\"}}}, \"mp4\": {\"1080p\": {\"url\": \"/m/1080.mp4\", \"resolution\": [1920, 0], \"codec\": \"avc1.640028\"}, \"audio\": {\"url\": \"a.mp4\"}}}}"
+    }
+   ]
+  },
+  {
+   "name": "episode json",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"id\": 1, \"spl\": \"https://v39-a.sdn.example/vmd/abc/\", \"name\": \"B\\u016fh\", \"perex\": \"Popis\", \"duration\": 1020, \"views\": \"5000\"}}}"
+    },
+    {
+     "url": "https://v39-a.sdn.example/vmd/abc/spl2,3",
+     "body": "{\"data\": {\"subtitles\": {\"cs\": {\"language\": \"cs\", \"urls\": {\"vtt\": \"sub/cs.vtt\", \"srt\": \"sub/cs.srt\"}}, \"x\": {\"urls\": {\"vtt\": \"n.vtt\"}}}, \"http_stream\": {\"qualities\": {\"720p\": {\"url\": \"h/720.ts\", \"bandwidth\": 2500000, \"duration\": 1020000, \"resolution\": [1280, 720], \"codec\": \"avc1.64001f,mp4a.40.2\"}, \"360p\": {\"url\": \"\"}}}, \"mp4\": {\"1080p\": {\"url\": \"/m/1080.mp4\", \"resolution\": [1920, 0], \"codec\": \"avc1.640028\"}, \"audio\": {\"url\": \"a.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode formats",
+   "url": "https://www.stream.cz/kdo-to-zaplati/zdrazil-vam-dodavatel-elektrinu-a-plyn-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"id\": 1, \"spl\": \"https://v39-a.sdn.example/vmd/abc/\", \"name\": \"B\\u016fh\", \"perex\": \"Popis\", \"duration\": 1020, \"views\": \"5000\"}}}"
+    },
+    {
+     "url": "https://v39-a.sdn.example/vmd/abc/spl2,3",
+     "body": "{\"data\": {\"subtitles\": {\"cs\": {\"language\": \"cs\", \"urls\": {\"vtt\": \"sub/cs.vtt\", \"srt\": \"sub/cs.srt\"}}, \"x\": {\"urls\": {\"vtt\": \"n.vtt\"}}}, \"http_stream\": {\"qualities\": {\"720p\": {\"url\": \"h/720.ts\", \"bandwidth\": 2500000, \"duration\": 1020000, \"resolution\": [1280, 720], \"codec\": \"avc1.64001f,mp4a.40.2\"}, \"360p\": {\"url\": \"\"}}}, \"mp4\": {\"1080p\": {\"url\": \"/m/1080.mp4\", \"resolution\": [1920, 0], \"codec\": \"avc1.640028\"}, \"audio\": {\"url\": \"a.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "redirect",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"id\": 1, \"spl\": \"https://v39-a.sdn.example/vmd/abc/\", \"name\": \"B\\u016fh\", \"perex\": \"Popis\", \"duration\": 1020, \"views\": \"5000\"}}}"
+    },
+    {
+     "url": "https://v39-a.sdn.example/vmd/abc/spl2,3",
+     "body": "{\"Location\": \"https://v2.sdn.example/spl/\"}"
+    },
+    {
+     "url": "https://v2.sdn.example/spl/",
+     "body": "{\"data\": {\"mp4\": {\"480p\": {\"url\": \"x.mp4\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"id\": 1, \"spl\": \"https://v39-a.sdn.example/vmd/abc/\", \"name\": \"B\\u016fh\", \"perex\": \"Popis\", \"duration\": 1020, \"views\": \"5000\"}}}"
+    },
+    {
+     "url": "https://v39-a.sdn.example/vmd/abc/spl2,3",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no formats",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"id\": 1, \"spl\": \"https://v39-a.sdn.example/vmd/abc/\", \"name\": \"B\\u016fh\", \"perex\": \"Popis\", \"duration\": 1020, \"views\": \"5000\"}}}"
+    },
+    {
+     "url": "https://v39-a.sdn.example/vmd/abc/spl2,3",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  },
+  {
+   "name": "no episode",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": null}}"
+    }
+   ]
+  },
+  {
+   "name": "no spl",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": [
+    {
+     "url": "https://www.televizeseznam.cz/api/graphql",
+     "method": "POST",
+     "request_body": "{\"variables\": {\"urlName\": \"57953890\"}, \"query\": \"\\n                    query LoadEpisode($urlName : String){ episode(urlName: $urlName){ ...VideoDetailFragmentOnEpisode } }\\n                    fragment VideoDetailFragmentOnEpisode on Episode {\\n                        id\\n                        spl\\n                        urlName\\n                        name\\n                        perex\\n                        duration\\n                        views\\n                    }\"}",
+     "body": "{\"data\": {\"episode\": {\"name\": \"x\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "graphql missing",
+   "url": "https://www.televizeseznam.cz/video/lajna/buh-57953890",
+   "responses": []
+  }
+ ]
+}

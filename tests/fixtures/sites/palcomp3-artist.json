@@ -1,0 +1,57 @@
+{
+ "cases": [
+  {
+   "name": "artist",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"artistID\": 358396, \"name\": \"Conde do Forró\", \"musics\": {\"nodes\": [{\"musicID\": 1, \"title\": \"Um\", \"mp3File\": \"https://cdn.example/1.mp3\"}, {\"musicID\": 2, \"title\": \"Dois\", \"hls\": \"https://cdn.example/2.m3u8\", \"plays\": \"9\"}]}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "artist flat",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"artistID\": 358396, \"name\": \"Conde\", \"musics\": {\"nodes\": [{\"musicID\": 1, \"title\": \"Um\", \"mp3File\": \"https://cdn.example/1.mp3\"}, {\"musicID\": 2, \"title\": \"Dois\", \"hls\": \"https://cdn.example/2.m3u8\", \"plays\": \"9\"}]}}}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "id",
+    "--print",
+    "title"
+   ]
+  },
+  {
+   "name": "no nodes",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {\"artist\": {\"name\": \"X\", \"musics\": {\"nodes\": \"x\"}}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no artist",
+   "url": "https://www.palcomp3.com.br/condedoforro/",
+   "responses": [
+    {
+     "url": "https://www.palcomp3.com.br/graphql/?query=%7B%0A++artist%28slug%3A+%22condedoforro%22%29+%7B%0A++++artistID%0A++++musics+%7B%0A++++++nodes+%7B%0A++++++++duration%0A++++++hls%0A++++++mp3File%0A++++++musicID%0A++++++plays%0A++++++title%0A++++++%7D%0A++++%7D%0A++++name%0A++%7D%0A%7D",
+     "body": "{\"data\": {}}"
+    }
+   ]
+  }
+ ]
+}

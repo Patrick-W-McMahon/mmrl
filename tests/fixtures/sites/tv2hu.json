@@ -1,0 +1,262 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"//stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "video json",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"//stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video formats",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"//stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "no series info",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": null}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"https://stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no thumbnail",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": null, \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"https://stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "no upload date",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": null, \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"https://stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "no title",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"https://stream.tv2play.example/hls/master.m3u8\"}}"
+    },
+    {
+     "url": "https://stream.tv2play.example/hls/master.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "no stream url",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no player id",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": \"5\"}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=None",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "m3u8 missing",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak/mintaapak-213-epizod-resz",
+     "body": "{\"contentType\": \"video\", \"id\": 249240, \"playerId\": 1180236, \"title\": \"Mintaapák - 213. epizód\", \"seriesTitle\": \"Mintaapák\", \"length\": 2049, \"description\": \"Kamilla végre bevallja.\", \"thumbnailUrl\": \"/files/thumb.jpg\", \"uploadedAt\": \"2022.05.24.\", \"seriesInfo\": {\"seasonNr\": 1, \"episodeNr\": 213}}"
+    },
+    {
+     "url": "https://tv2play.hu/api/streaming-url?playerId=1180236",
+     "body": "{\"url\": \"https://stream.tv2play.example/video.json\"}"
+    },
+    {
+     "url": "https://stream.tv2play.example/video.json",
+     "body": "{\"bitrates\": {\"hls\": \"https://stream.tv2play.example/hls/master.m3u8\"}}"
+    }
+   ]
+  },
+  {
+   "name": "show page",
+   "url": "https://tv2play.hu/mintaapak",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak",
+     "body": "{\"contentType\": \"showpage\", \"pages\": [{\"tabs\": [{\"x\": 1}, {\"ribbonIds\": [\"59\", \"60\"]}]}, {\"tabs\": [{\"ribbonIds\": [\"61\"]}]}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "show page no ribbons",
+   "url": "https://tv2play.hu/mintaapak",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak",
+     "body": "{\"contentType\": \"showpage\", \"pages\": []}"
+    }
+   ]
+  },
+  {
+   "name": "other page",
+   "url": "https://tv2play.hu/mintaapak",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak",
+     "body": "{\"contentType\": \"article\"}"
+    }
+   ]
+  },
+  {
+   "name": "no type",
+   "url": "https://tv2play.hu/mintaapak",
+   "responses": [
+    {
+     "url": "https://tv2play.hu/api/search/mintaapak",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://tv2play.hu/mintaapak/mintaapak-213-epizod-resz",
+   "responses": []
+  }
+ ]
+}

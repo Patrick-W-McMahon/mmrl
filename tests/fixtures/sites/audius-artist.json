@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "name": "artist",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "body": "{\"data\": [{\"id\": \"U1\", \"bio\": \"Bio\"}]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami/tracks",
+     "body": "{\"data\": [{\"id\": \"a\"}, {\"id\": \"b\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "artist message",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "body": "{\"message\": \"no user\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "artist unexpected",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "body": "{\"a\": 1, \"b\": 2}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "artist 500",
+   "url": "https://audius.co/kami",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/full/users/handle/kami",
+     "status": 500,
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

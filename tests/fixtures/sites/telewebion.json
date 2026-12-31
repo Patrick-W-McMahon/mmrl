@@ -1,0 +1,154 @@
+{
+ "cases": [
+  {
+   "name": "episode",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ]
+  },
+  {
+   "name": "episode json",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "episode formats",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv3/episode/0x1b3139c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-F"
+   ]
+  },
+  {
+   "name": "decimal id",
+   "url": "https://telewebion.ir/episode/28512668",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3119c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": null, \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"descriptor\": \"tv2\"}, \"tags\": null}]}}"
+    },
+    {
+     "url": "https://cdna.telewebion.ir/tv2/episode/0x1b3119c/playlist.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nhigh.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "empty descriptor",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"descriptor\": \"\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    }
+   ]
+  },
+  {
+   "name": "no episode",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": []}}"
+    }
+   ]
+  },
+  {
+   "name": "errors",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"errors\": [{\"message\": \"Bad request\"}, {\"message\": \"Nope\"}, {}]}"
+    }
+   ]
+  },
+  {
+   "name": "empty reply",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "no data",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"x\": 1}"
+    }
+   ]
+  },
+  {
+   "name": "m3u8 missing",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": [
+    {
+     "url": "https://graph.telewebion.ir/graphql",
+     "method": "POST",
+     "request_body": "{\"operationName\":\"getEpisodeDetail\",\"query\":\"query getEpisodeDetail($EpisodeId: [ID!]) @cacheControl(maxAge: 60) {\\nqueryEpisode(filter: {EpisodeID: $EpisodeId}, first: 1) {\\n  title\\n  program {\\n    ProgramID\\n    title\\n  }\\n  image\\n  view_count\\n  duration\\n  started_at\\n  created_at\\n  channel {\\n    ChannelID\\n    name\\n    descriptor\\n  }\\n  tags {\\n    name\\n  }\\n}\\n\\n}\\n\",\"variables\":{\"EpisodeId\":\"0x1b3139c\"}}",
+     "body": "{\"data\": {\"queryEpisode\": [{\"title\": \"قرعه‌کشی لیگ قهرمانان اروپا\", \"program\": {\"ProgramID\": \"0x1b2505c\", \"title\": \"+ فوتبال\"}, \"image\": \"YjFh\", \"view_count\": \"120\", \"duration\": 420, \"started_at\": \"2015-03-05T01:57:00Z\", \"created_at\": \"2015-03-05T03:26:54Z\", \"channel\": {\"ChannelID\": \"0x1b1a761\", \"name\": \"شبکه 3\", \"descriptor\": \"tv3\"}, \"tags\": [{\"name\": \"ورزشی\"}, {\"name\": 5}, {\"name\": \"اروپا\"}]}]}}"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "http://www.telewebion.ir/episode/0x1b3139c/",
+   "responses": []
+  }
+ ]
+}

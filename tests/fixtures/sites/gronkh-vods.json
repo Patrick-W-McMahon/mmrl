@@ -1,0 +1,74 @@
+{
+ "cases": [
+  {
+   "name": "vods",
+   "url": "https://gronkh.tv/vods/streams",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"900\", \"title\": \"GTV900\"}, {\"episode\": \"899\", \"title\": \"GTV899\"}, {\"episode\": \"898\", \"title\": \"GTV898\"}, {\"episode\": \"897\", \"title\": \"GTV897\"}, {\"episode\": \"896\", \"title\": \"GTV896\"}, {\"episode\": \"895\", \"title\": \"GTV895\"}, {\"episode\": \"894\", \"title\": \"GTV894\"}, {\"episode\": \"893\", \"title\": \"GTV893\"}, {\"episode\": \"892\", \"title\": \"GTV892\"}, {\"episode\": \"891\", \"title\": \"GTV891\"}, {\"episode\": \"890\", \"title\": \"GTV890\"}, {\"episode\": \"889\", \"title\": \"GTV889\"}, {\"episode\": \"888\", \"title\": \"GTV888\"}, {\"episode\": \"887\", \"title\": \"GTV887\"}, {\"episode\": \"886\", \"title\": \"GTV886\"}, {\"episode\": \"885\", \"title\": \"GTV885\"}, {\"episode\": \"884\", \"title\": \"GTV884\"}, {\"episode\": \"883\", \"title\": \"GTV883\"}, {\"episode\": \"882\", \"title\": \"GTV882\"}, {\"episode\": \"881\", \"title\": \"GTV881\"}, {\"episode\": \"880\", \"title\": \"GTV880\"}, {\"episode\": \"879\", \"title\": \"GTV879\"}, {\"episode\": \"878\", \"title\": \"GTV878\"}, {\"episode\": \"877\", \"title\": \"GTV877\"}, {\"episode\": \"876\", \"title\": \"GTV876\"}]}}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"1\"}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "vods print",
+   "url": "https://gronkh.tv/vods/streams/",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"5\", \"title\": \"T\"}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "vods end",
+   "url": "https://www.gronkh.tv/vods/streams",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"900\", \"title\": \"GTV900\"}, {\"episode\": \"899\", \"title\": \"GTV899\"}, {\"episode\": \"898\", \"title\": \"GTV898\"}, {\"episode\": \"897\", \"title\": \"GTV897\"}, {\"episode\": \"896\", \"title\": \"GTV896\"}, {\"episode\": \"895\", \"title\": \"GTV895\"}, {\"episode\": \"894\", \"title\": \"GTV894\"}, {\"episode\": \"893\", \"title\": \"GTV893\"}, {\"episode\": \"892\", \"title\": \"GTV892\"}, {\"episode\": \"891\", \"title\": \"GTV891\"}, {\"episode\": \"890\", \"title\": \"GTV890\"}, {\"episode\": \"889\", \"title\": \"GTV889\"}, {\"episode\": \"888\", \"title\": \"GTV888\"}, {\"episode\": \"887\", \"title\": \"GTV887\"}, {\"episode\": \"886\", \"title\": \"GTV886\"}, {\"episode\": \"885\", \"title\": \"GTV885\"}, {\"episode\": \"884\", \"title\": \"GTV884\"}, {\"episode\": \"883\", \"title\": \"GTV883\"}, {\"episode\": \"882\", \"title\": \"GTV882\"}, {\"episode\": \"881\", \"title\": \"GTV881\"}, {\"episode\": \"880\", \"title\": \"GTV880\"}, {\"episode\": \"879\", \"title\": \"GTV879\"}, {\"episode\": \"878\", \"title\": \"GTV878\"}, {\"episode\": \"877\", \"title\": \"GTV877\"}, {\"episode\": \"876\", \"title\": \"GTV876\"}]}}"
+    },
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=25&first=25",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "vods page missing",
+   "url": "https://gronkh.tv/vods/streams",
+   "responses": [
+    {
+     "url": "https://api.gronkh.tv/v1/search?offset=0&first=25",
+     "body": "{\"results\": {\"videos\": [{\"episode\": \"900\", \"title\": \"GTV900\"}, {\"episode\": \"899\", \"title\": \"GTV899\"}, {\"episode\": \"898\", \"title\": \"GTV898\"}, {\"episode\": \"897\", \"title\": \"GTV897\"}, {\"episode\": \"896\", \"title\": \"GTV896\"}, {\"episode\": \"895\", \"title\": \"GTV895\"}, {\"episode\": \"894\", \"title\": \"GTV894\"}, {\"episode\": \"893\", \"title\": \"GTV893\"}, {\"episode\": \"892\", \"title\": \"GTV892\"}, {\"episode\": \"891\", \"title\": \"GTV891\"}, {\"episode\": \"890\", \"title\": \"GTV890\"}, {\"episode\": \"889\", \"title\": \"GTV889\"}, {\"episode\": \"888\", \"title\": \"GTV888\"}, {\"episode\": \"887\", \"title\": \"GTV887\"}, {\"episode\": \"886\", \"title\": \"GTV886\"}, {\"episode\": \"885\", \"title\": \"GTV885\"}, {\"episode\": \"884\", \"title\": \"GTV884\"}, {\"episode\": \"883\", \"title\": \"GTV883\"}, {\"episode\": \"882\", \"title\": \"GTV882\"}, {\"episode\": \"881\", \"title\": \"GTV881\"}, {\"episode\": \"880\", \"title\": \"GTV880\"}, {\"episode\": \"879\", \"title\": \"GTV879\"}, {\"episode\": \"878\", \"title\": \"GTV878\"}, {\"episode\": \"877\", \"title\": \"GTV877\"}, {\"episode\": \"876\", \"title\": \"GTV876\"}]}}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "vods missing",
+   "url": "https://gronkh.tv/vods/streams",
+   "responses": []
+  }
+ ]
+}

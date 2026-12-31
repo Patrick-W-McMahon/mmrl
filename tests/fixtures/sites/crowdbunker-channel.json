@@ -1,0 +1,65 @@
+{
+ "cases": [
+  {
+   "name": "channel",
+   "url": "https://crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{\"items\": [{\"uid\": \"a1\"}, {\"uid\": \"\"}, {}], \"last\": \"c2\"}"
+    },
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts?after=c2",
+     "body": "{\"items\": [{\"uid\": \"b2\"}], \"last\": null}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "channel print",
+   "url": "https://crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{\"items\": [{\"uid\": \"a1\"}]}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "--print",
+    "url"
+   ]
+  },
+  {
+   "name": "empty",
+   "url": "https://www.crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "page missing",
+   "url": "https://crowdbunker.com/@Milan_UHRIN",
+   "responses": [
+    {
+     "url": "https://api.divulg.org/organization/Milan_UHRIN/posts",
+     "body": "{\"items\": [{\"uid\": \"a1\"}], \"last\": \"c2\"}"
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

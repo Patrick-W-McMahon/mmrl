@@ -1,0 +1,56 @@
+{
+ "cases": [
+  {
+   "name": "id",
+   "url": "audius:xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/tracks/xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": \"Tensei\", \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "api link",
+   "url": "audius:https://discoveryprovider.audius.co/v1/tracks/xd8gY",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/tracks/xd8gY",
+     "body": "{\"data\": {\"id\": \"xd8gY\", \"title\": null, \"description\": \"A track\", \"duration\": 245, \"genre\": \"Electronic\", \"user\": {\"name\": \"Kami\"}, \"artwork\": {\"150x150\": \"https://img/150.jpg\", \"480x480\": \"https://img/480.jpg\", \"big\": \"https://img/b.jpg\", \"bad\": \"x\"}, \"play_count\": 10, \"favorite_count\": 2, \"repost_count\": 1}}"
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "id"
+   ]
+  },
+  {
+   "name": "404",
+   "url": "audius:abc",
+   "responses": [
+    {
+     "url": "https://api.audius.co/",
+     "body": "{\"data\": [\"https://dn1.audius.example\"]}"
+    },
+    {
+     "url": "https://dn1.audius.example/v1/tracks/abc",
+     "status": 404,
+     "body": "{\"message\": \"x\"}"
+    }
+   ]
+  }
+ ]
+}

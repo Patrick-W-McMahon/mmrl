@@ -1,0 +1,75 @@
+{
+ "cases": [
+  {
+   "name": "replay",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {\"titre\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": \"Grand Angle.\", \"image\": \"https://2m.example/i.jpg\"}}}"
+    }
+   ]
+  },
+  {
+   "name": "replay json",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {\"titre\": \"Grand Angle : Jeudi 20 Octobre 2022\", \"url\": \"https://videos.2m.example/g.mp4\", \"description\": \"Grand Angle.\", \"image\": \"https://2m.example/i.jpg\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bare",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {\"url\": \"https://videos.2m.example/g.mp4\", \"image\": \"notaurl\"}}}"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no url",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": {\"News\": {}}}"
+    }
+   ]
+  },
+  {
+   "name": "no news",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{\"response\": null}"
+    }
+   ]
+  },
+  {
+   "name": "no response",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": [
+    {
+     "url": "https://2m.ma/api/watchDetail/6351d439b15e1a613b3debe8",
+     "body": "{}"
+    }
+   ]
+  },
+  {
+   "name": "api missing",
+   "url": "https://2m.ma/fr/replay/single/6351d439b15e1a613b3debe8",
+   "responses": []
+  }
+ ]
+}

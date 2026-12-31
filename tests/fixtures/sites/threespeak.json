@@ -1,0 +1,122 @@
+{
+ "cases": [
+  {
+   "name": "video",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head><meta property=\"ogvideo\" content=\"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\"></head><script>var d = JSON.parse('{\\\"title\\\": \\\"\\\", \\\"root_title\\\": \\\"Root T\\\", \\\"author\\\": \\\"dannyshine\\\", \\\"created\\\": \\\"2021-04-01T11:41:42\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"ipfs\\\\\\\": \\\\\\\"QmHash/manifest.m3u8\\\\\\\", \\\\\\\"file\\\\\\\": \\\\\\\"cWjgoxyfy.mp4\\\\\\\", \\\\\\\"duration\\\\\\\": 2703.867833, \\\\\\\"filesize\\\\\\\": 1620054781}, \\\\\\\"content\\\\\\\": {\\\\\\\"description\\\\\\\": \\\\\\\"A talk\\\\\\\", \\\\\\\"tags\\\\\\\": [\\\\\\\"a\\\\\\\", \\\\\\\"b\\\\\\\"]}}, \\\\\\\"image\\\\\\\": [\\\\\\\"https://img/1.jpg\\\\\\\"]}\\\"}');</script></html>"
+    },
+    {
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    },
+    {
+     "url": "https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "video print",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head><meta property=\"ogvideo\" content=\"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\"></head><script>var d = JSON.parse('{\\\"title\\\": \\\"\\\", \\\"root_title\\\": \\\"Root T\\\", \\\"author\\\": \\\"dannyshine\\\", \\\"created\\\": \\\"2021-04-01T11:41:42\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"ipfs\\\\\\\": \\\\\\\"QmHash/manifest.m3u8\\\\\\\", \\\\\\\"file\\\\\\\": \\\\\\\"cWjgoxyfy.mp4\\\\\\\", \\\\\\\"duration\\\\\\\": 2703.867833, \\\\\\\"filesize\\\\\\\": 1620054781}, \\\\\\\"content\\\\\\\": {\\\\\\\"description\\\\\\\": \\\\\\\"A talk\\\\\\\", \\\\\\\"tags\\\\\\\": [\\\\\\\"a\\\\\\\", \\\\\\\"b\\\\\\\"]}}, \\\\\\\"image\\\\\\\": [\\\\\\\"https://img/1.jpg\\\\\\\"]}\\\"}');</script></html>"
+    },
+    {
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    },
+    {
+     "url": "https://ipfs.3speak.tv/ipfs/QmHash/manifest.m3u8",
+     "body": "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\n360p/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n720p/index.m3u8\n"
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "upload_date",
+    "--print",
+    "thumbnail",
+    "-f",
+    "ipfs-720p"
+   ]
+  },
+  {
+   "name": "mp4 only",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"file\\\\\\\": \\\\\\\"x.mp4\\\\\\\"}}, \\\\\\\"image\\\\\\\": []}\\\"}');</script></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "hls fails",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head><meta property=\"ogvideo\" content=\"https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8\"></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\", \\\"json_metadata\\\": \\\"{\\\\\\\"video\\\\\\\": {\\\\\\\"info\\\\\\\": {\\\\\\\"file\\\\\\\": \\\\\\\"x.mp4\\\\\\\"}}}\\\"}');</script></html>"
+    },
+    {
+     "url": "https://threespeakvideo.b-cdn.net/wjgoxyfy/default.m3u8",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no formats",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\", \\\"json_metadata\\\": \\\"{}\\\"}');</script></html>"
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "no metadata",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html><head></head><script>var d = JSON.parse('{\\\"title\\\": \\\"T\\\"}');</script></html>"
+    }
+   ]
+  },
+  {
+   "name": "no json",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": [
+    {
+     "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+     "body": "<html></html>"
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://3speak.tv/watch?v=dannyshine/wjgoxyfy",
+   "responses": []
+  }
+ ]
+}

@@ -52,8 +52,6 @@ local function truthy(v)
   return true
 end
 
--- yt-dlp's parse_resolution.
-
 -- Python's str + x, for x that is not a string.
 local function concat_error(v)
   local t = v == nil and "NoneType" or (v == mmrl.null and "NoneType") or (type(v) == "boolean" and "bool")

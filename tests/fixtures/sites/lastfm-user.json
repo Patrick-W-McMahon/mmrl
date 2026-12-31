@@ -1,0 +1,31 @@
+{
+ "cases": [
+  {
+   "name": "user",
+   "url": "https://www.last.fm/user/mehq/playlists/12319471",
+   "responses": [
+    {
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=1",
+     "body": "<a data-youtube-url=\"https://www.youtube.com/watch?v=u1\"></a>"
+    },
+    {
+     "url": "https://www.last.fm/user/mehq/playlists/12319471?page=2",
+     "body": ""
+    }
+   ],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  },
+  {
+   "name": "user missing",
+   "url": "https://www.last.fm/user/mehq/playlists/12319471",
+   "responses": [],
+   "args": [
+    "--flat-playlist",
+    "-J"
+   ]
+  }
+ ]
+}

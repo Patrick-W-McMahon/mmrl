@@ -1,0 +1,244 @@
+{
+ "cases": [
+  {
+   "name": "track",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Disposition": "attachment; filename=\"a.wav\"",
+      "Content-Type": "application/octet-stream"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "track print",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": \"Wer Wenn Nöd Mir\", \"performer_name\": \"Gänsehaut\", \"artist\": \"Band\", \"composer_name\": \"C\", \"picture_url_xlarge\": null, \"picture_url\": \"https://x.ch/p.jpg\"}"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "--print",
+    "title",
+    "--print",
+    "artist",
+    "--print",
+    "tags",
+    "-f",
+    "hd"
+   ]
+  },
+  {
+   "name": "no formats",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "{\"title\": 1, \"artist\": \"A\"}"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "bad json",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<html><div class=\"single-band-genre\">Rock</div><div class=\"single-more-info\"><dl><dt>Description</dt><dd>A <b>song</b> &amp; more</dd><dt> Tag </dt><dd>rock, , pop</dd></dl></div></html>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "body": "nope"
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "json 500",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": [
+    {
+     "url": "https://neo.mx3.ch/t/1Cru",
+     "body": "<p class=\"single-more-info\">x</p>"
+    },
+    {
+     "url": "https://neo.mx3.ch/t/1Cru.json",
+     "status": 500,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset",
+     "method": "HEAD",
+     "status": 200,
+     "body": "",
+     "headers": {
+      "Content-Type": "audio/mpeg"
+     }
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=hd",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/download",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    },
+    {
+     "url": "https://neo.mx3.ch/tracks/1Cru/player_asset?quality=source",
+     "method": "HEAD",
+     "status": 404,
+     "body": ""
+    }
+   ],
+   "args": [
+    "-J"
+   ]
+  },
+  {
+   "name": "missing",
+   "url": "https://neo.mx3.ch/t/1Cru",
+   "responses": []
+  }
+ ]
+}
