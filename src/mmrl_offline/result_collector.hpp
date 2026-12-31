@@ -23,12 +23,22 @@
 //    for the requested writes, mutually disjoint and disjoint from collector
 //    internals. Only the collector's state is synchronized; callers must not
 //    access shared output memory concurrently. Destructor requires quiescence.
+//  - Opt-in attempt-aware reservation issues (sequence, attempt=1). Retry
+//    requires the exact current pending attempt, advances it atomically
+//    under this same mutex, and consumes one admitted attempt. Attempt-aware
+//    records refuse legacy scalar reports; stale/future attempts never resolve
+//    the job. Owner cancel_all() intentionally settles all pending records.
+//    Close refuses new submissions but does not prohibit retries of existing
+//    pending records. Attempt tokens are scoped metadata, not authorization.
+//    Queue admission/retry scheduling and cross-object transactions are left
+//    to the caller; a refused queue push never rolls an ordinal back.
 //  - Counters are saturating totals (except current pending/closed state).
 //    Lock failure is reported as SystemError for status operations; close may
 //    do nothing, cancel_all may return zero, and counters uses its documented
 //    fallback. status() is immutable construction status, not a lock query.
 #ifndef MMRL_OFFLINE_RESULT_COLLECTOR_HPP
 #define MMRL_OFFLINE_RESULT_COLLECTOR_HPP
+#include "mmrl_offline/attempt_ticket.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <mutex>
@@ -36,6 +46,7 @@
 namespace mmrl_offline {
 
 constexpr std::size_t kMaxCollectorCapacity = 1024;
+constexpr std::uint32_t kMaxCollectorAttempts = 64;
 
 enum class CollectorStatus : std::uint8_t {
   Ok = 0,
@@ -47,7 +58,12 @@ enum class CollectorStatus : std::uint8_t {
   UnknownTicket,
   AlreadyResolved,
   SystemError,
-  StaleTicket  // appended to retain earlier status values
+  StaleTicket, // appended to retain earlier status values
+  AttemptRequired,    // scalar report on an opted-in record
+  AttemptNotEnabled,  // attempted report on a legacy scalar record
+  StaleAttempt,       // earlier nonzero ordinal within an undiscarded record
+  UnknownAttempt,     // later ordinal never yet issued for that record
+  AttemptsExhausted
 };
 
 enum class ResultKind : std::uint8_t { Pending = 0, Completed, Failed, Cancelled };
@@ -61,6 +77,7 @@ struct CollectedResult {
   ResultKind kind = ResultKind::Pending;
   std::uint64_t value = 0;       // Completed
   std::int32_t error_code = 0;   // Failed
+  std::uint64_t attempt = 0;    // exact terminal attempt; 0 for legacy reservation
 };
 
 struct CollectorCounters {
@@ -74,6 +91,13 @@ struct CollectorCounters {
   std::uint64_t stale_tickets = 0;
   std::size_t pending = 0;  // reserved and not yet drained
   bool closed = false;
+  std::uint64_t retries = 0;
+  std::uint64_t attempt_required = 0;
+  std::uint64_t attempt_not_enabled = 0;
+  std::uint64_t stale_attempts = 0;
+  std::uint64_t unknown_attempts = 0;
+  std::uint64_t attempts_exhausted = 0;
+  std::uint64_t retry_terminal = 0;
 };
 
 class ResultCollector {
@@ -89,6 +113,15 @@ class ResultCollector {
   CollectorStatus complete(std::uint64_t ticket, std::uint64_t value) noexcept;
   CollectorStatus fail(std::uint64_t ticket, std::int32_t error_code) noexcept;
   CollectorStatus cancel(std::uint64_t ticket) noexcept;
+  // New independent opt-in contract. max_attempts includes the first try,
+  // from 1 through kMaxCollectorAttempts. No output is changed on refusal.
+  CollectorStatus reserve_attempt(std::uint64_t submitter_tag, std::uint32_t max_attempts,
+                                  QueueTicket* out) noexcept;
+  CollectorStatus retry_attempt(QueueTicket current, QueueTicket* next) noexcept;
+  CollectorStatus complete_attempt(QueueTicket ticket, std::uint64_t value) noexcept;
+  CollectorStatus fail_attempt(QueueTicket ticket, std::int32_t error_code) noexcept;
+  CollectorStatus cancel_attempt(QueueTicket ticket) noexcept;
+
 
   // Copies up to cap results of the resolved prefix into out and removes
   // them. *count gets how many were written.
@@ -100,10 +133,18 @@ class ResultCollector {
   CollectorCounters counters() const noexcept;  // default snapshot on lock failure
 
  private:
-  CollectorStatus resolve(std::uint64_t ticket, ResultKind kind, std::uint64_t value,
-                          std::int32_t error_code) noexcept;
+  struct Slot {
+    CollectedResult result;
+    std::uint32_t max_attempts = 0;
+  };
+  CollectorStatus reserve_record(std::uint64_t submitter_tag, std::uint32_t max_attempts,
+                                 QueueTicket* out) noexcept;
+  // Caller holds mu_. Preserves ticket, attempt, then terminal precedence.
+  CollectorStatus pending_locked(QueueTicket ticket, bool attempted, bool retrying, Slot** out) noexcept;
+  CollectorStatus resolve(QueueTicket ticket, bool attempted, ResultKind kind,
+                          std::uint64_t value, std::int32_t error_code) noexcept;
 
-  CollectedResult* ring_ = nullptr;
+  Slot* ring_ = nullptr;
   std::size_t capacity_ = 0;
   CollectorStatus status_ = CollectorStatus::Ok;
   mutable std::mutex mu_;

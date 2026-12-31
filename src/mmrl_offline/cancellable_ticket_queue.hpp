@@ -4,6 +4,7 @@
 // metadata; queue does not validate uniqueness or claim completion authority.
 #ifndef MMRL_OFFLINE_CANCELLABLE_TICKET_QUEUE_HPP
 #define MMRL_OFFLINE_CANCELLABLE_TICKET_QUEUE_HPP
+#include "mmrl_offline/attempt_ticket.hpp"
 #include <array>
 #include <chrono>
 #include <condition_variable>
@@ -14,11 +15,6 @@
 namespace mmrl_offline {
 
 constexpr std::size_t kMaxTicketQueueCapacity = 256;
-
-struct QueueTicket {
-  std::uint64_t sequence = 0;
-  std::uint64_t attempt = 0;
-};
 
 enum class QueueStatus : std::uint8_t {
   Ok, InvalidConfig, InvalidArgument, WouldBlock, Timeout, Closed, Cancelled,
